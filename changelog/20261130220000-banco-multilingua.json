@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": { "it": "Banco di velocità in dodici lingue", "en": "Speed bench in twelve languages", "fr": "Banc de vitesse en douze langues", "es": "Banco de velocidad en doce idiomas" },
+  "features": [{ "it": "Il banco di misura dei tempi di risposta ora include domande in dodici lingue e scritture diverse e riporta i tempi per lingua.", "en": "The response-time bench now includes questions in twelve languages and scripts and reports times per language.", "fr": "Le banc de mesure des temps de réponse inclut désormais des questions en douze langues et écritures et indique les temps par langue.", "es": "El banco de medida de tiempos de respuesta ahora incluye preguntas en doce idiomas y escrituras e informa los tiempos por idioma." }]
+}

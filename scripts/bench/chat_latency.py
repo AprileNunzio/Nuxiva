@@ -28,6 +28,8 @@ def main() -> int:
         rows = asyncio.run(runner.run_offline(args.first, args.total, args.overhead, args.rounds))
     summary = runner.summarize(rows)
     print(runner.render(summary))
+    for lang, stat in runner.by_language(rows).items():
+        print(f"{lang:<4}{stat['n']:>3}{stat['first_median_s']:>9}{stat['lane_share']:>6}")
     if args.json:
         Path(args.json).write_text(json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
     return 0

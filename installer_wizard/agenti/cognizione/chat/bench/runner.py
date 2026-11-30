@@ -12,8 +12,9 @@ GENERATE_TARGETS = (
     "agenti.agent.grounding.generate",
     "agenti.team.reasoning.generate",
     "agenti.chat.assistant.generate",
+    "agenti.chat.fastlane.lane.generate",
 )
-CLASSES = ("simple", "tools", "complex")
+CLASSES = ("simple", "tools", "complex", "global")
 
 
 def load_questions() -> list[dict]:
@@ -61,7 +62,7 @@ async def measure(question: dict, meter: Meter) -> dict:
     error = ""
     agent = ""
     try:
-        task = asyncio.create_task(assistant.handle(question["text"], meter.core, {"lang": "it"}))
+        task = asyncio.create_task(assistant.handle(question["text"], meter.core, {"lang": question.get("lang", "it")}))
         while not task.done():
             getter = asyncio.create_task(queue.get())
             done, _ = await asyncio.wait({getter, task}, return_when=asyncio.FIRST_COMPLETED)
@@ -82,11 +83,15 @@ async def measure(question: dict, meter: Meter) -> dict:
     finally:
         streaming.sink.reset(marker)
     total = time.perf_counter() - started
-    return {"class": question["class"], "text": question["text"], "first_s": first if first is not None else total,
+    return {"class": question["class"], "lang": question.get("lang", "it"), "text": question["text"], "first_s": first if first is not None else total,
             "total_s": total, "pre_model_calls": meter.pre_model_calls, "agent": agent, "error": error}
 
 
 async def run_offline(first_token_s: float = 0.9, total_s: float = 1.3, overhead_s: float = 0.45, rounds: int = 1) -> list[dict]:
+    from agenti.chat.fastlane import track
+    from agenti.locale import policy
+    track.reset()
+    policy.reset()
     meter = Meter(first_token_s, total_s, overhead_s)
     rows: list[dict] = []
     with ExitStack() as stack:
@@ -112,7 +117,7 @@ async def run_live(url: str, token: str = "", rounds: int = 1) -> list[dict]:
                 error = ""
                 try:
                     async with client.stream("POST", url.rstrip("/") + "/api/assistant/chat/stream",
-                                             json={"text": question["text"], "device": "bench"}) as response:
+                                             json={"text": question["text"], "device": "bench", "lang": question.get("lang", "it")}) as response:
                         response.raise_for_status()
                         async for line in response.aiter_lines():
                             if first is None and line.startswith("data:") and '"token"' in line:
@@ -144,6 +149,18 @@ def summarize(rows: list[dict]) -> dict:
             "lane_share": round(sum(1 for r in group if r["agent"] == "fast_lane") / len(group), 2),
         }
     return out
+
+
+def by_language(rows: list[dict]) -> dict:
+    out = {}
+    for row in rows:
+        if row["class"] not in ("simple", "global") or row["error"]:
+            continue
+        slot = out.setdefault(row.get("lang", "it"), [])
+        slot.append(row)
+    return {lang: {"n": len(group), "first_median_s": round(median(r["first_s"] for r in group), 3),
+                   "lane_share": round(sum(1 for r in group if r["agent"] == "fast_lane") / len(group), 2)}
+            for lang, group in sorted(out.items())}
 
 
 def render(summary: dict) -> str:

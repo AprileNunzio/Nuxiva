@@ -2,10 +2,16 @@ import asyncio
 import unittest
 
 from agenti.chat.bench import runner
+from agenti.chat.fastlane import track
+from agenti.locale import policy
 
 
 class BenchTest(unittest.TestCase):
-    def test_questions_cover_the_three_classes(self):
+    def setUp(self):
+        track.reset()
+        policy.reset()
+
+    def test_questions_cover_every_class(self):
         classes = {q["class"] for q in runner.load_questions()}
         self.assertEqual(classes, set(runner.CLASSES))
 
@@ -25,6 +31,14 @@ class BenchTest(unittest.TestCase):
         rows = asyncio.run(runner.run_offline(0.01, 0.02, 0.01))
         self.assertEqual(len(rows), len(runner.load_questions()))
         self.assertTrue(all(r["total_s"] >= r["first_s"] > 0 for r in rows))
+
+    def test_global_questions_span_scripts_and_the_lane_serves_them(self):
+        questions = [x for x in runner.load_questions() if x["class"] == "global"]
+        self.assertGreaterEqual(len({x["lang"] for x in questions}), 10)
+        rows = asyncio.run(runner.run_offline(0.01, 0.02, 0.01))
+        report = runner.by_language(rows)
+        for lang in ("ar", "zh", "ja", "hi", "ru", "sw"):
+            self.assertEqual(report[lang]["lane_share"], 1.0, lang)
 
     def test_render_lists_each_class(self):
         text = runner.render({"simple": {"n": 1, "errors": 0, "first_median_s": 1, "first_max_s": 1, "total_median_s": 1,
