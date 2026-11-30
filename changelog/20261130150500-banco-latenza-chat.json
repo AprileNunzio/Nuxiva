@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": {
+    "it": "Banco di misura della velocità delle risposte",
+    "en": "Response speed benchmark",
+    "fr": "Banc de mesure de la vitesse des réponses",
+    "es": "Banco de medida de la velocidad de las respuestas"
+  },
+  "features": [
+    {
+      "it": "Nuovo banco di misura: 20 domande fisse (semplici, con strumenti, complesse) per vedere quanto tempo passa prima del primo testo e quante chiamate al modello precedono la risposta.",
+      "en": "New benchmark: 20 fixed questions (simple, with tools, complex) to see how long it takes before the first text and how many model calls precede the answer.",
+      "fr": "Nouveau banc de mesure : 20 questions fixes (simples, avec outils, complexes) pour voir le temps avant le premier texte et combien d'appels au modèle précèdent la réponse.",
+      "es": "Nuevo banco de medida: 20 preguntas fijas (simples, con herramientas, complejas) para ver cuánto tarda el primer texto y cuántas llamadas al modelo preceden a la respuesta."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {"class": "simple", "text": "qual è la capitale della Francia?"},
+  {"class": "simple", "text": "chi ha scritto la Divina Commedia?"},
+  {"class": "simple", "text": "quanti giorni ha febbraio?"},
+  {"class": "simple", "text": "cos'è un buco nero?"},
+  {"class": "simple", "text": "in che anno è caduto il muro di Berlino?"},
+  {"class": "simple", "text": "chi ha dipinto la Gioconda?"},
+  {"class": "simple", "text": "qual è il fiume più lungo d'Italia?"},
+  {"class": "simple", "text": "cosa significa la parola effimero?"},
+  {"class": "simple", "text": "quanti continenti ci sono?"},
+  {"class": "simple", "text": "come si dice grazie in inglese?"},
+  {"class": "tools", "text": "accendi la luce del salotto"},
+  {"class": "tools", "text": "che tempo fa domani a Roma?"},
+  {"class": "tools", "text": "leggimi le ultime email"},
+  {"class": "tools", "text": "metti un po' di musica rilassante"},
+  {"class": "tools", "text": "cosa ho in calendario oggi?"},
+  {"class": "complex", "text": "spiegami come funziona la fotosintesi clorofilliana nel dettaglio"},
+  {"class": "complex", "text": "confronta i vantaggi di Rust e Go per un server di rete"},
+  {"class": "complex", "text": "progetta un piano di studio di tre mesi per imparare la chitarra"},
+  {"class": "complex", "text": "analizza pro e contro dell'energia nucleare in Italia"},
+  {"class": "complex", "text": "scrivi uno script per rinominare tutti i file di una cartella"}
+]
