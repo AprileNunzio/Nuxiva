@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": {
+    "it": "Widget della vista futuristica senza titoli né riquadri",
+    "en": "Futuristic view widgets without titles or boxes",
+    "fr": "Widgets de la vue futuriste sans titres ni cadres",
+    "es": "Widgets de la vista futurista sin títulos ni recuadros"
+  },
+  "features": [
+    {
+      "it": "I widget della pagina 80 non mostrano più il titolo in maiuscolo: restano icona e frase principale, e il titolo viene comunque letto dagli screen reader.",
+      "en": "Page 80 widgets no longer show the uppercase title: the icon and main line remain, and screen readers still read the title.",
+      "fr": "Les widgets de la page 80 n'affichent plus le titre en majuscules : l'icône et la phrase principale restent, et les lecteurs d'écran lisent toujours le titre.",
+      "es": "Los widgets de la página 80 ya no muestran el título en mayúsculas: quedan el icono y la frase principal, y los lectores de pantalla siguen leyendo el título."
+    },
+    {
+      "it": "Tolti gli ultimi sfondi e contorni: dietro foto e video, sui pulsanti, nella modalità leggera, sui widget sopra lo schermo intero e sul riquadro del progetto in corso.",
+      "en": "The last backgrounds and outlines are gone: behind photos and videos, on buttons, in lite mode, on widgets above full screen and on the current project box.",
+      "fr": "Les derniers fonds et contours ont disparu : derrière photos et vidéos, sur les boutons, en mode léger, sur les widgets au-dessus du plein écran et sur l'encadré du projet en cours.",
+      "es": "Se quitaron los últimos fondos y contornos: detrás de fotos y vídeos, en los botones, en el modo ligero, en los widgets sobre la pantalla completa y en el recuadro del proyecto en curso."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Il testo lungo non mostra più un rettangolo scuro in fondo: ora sfuma nel display.",
+      "en": "Long text no longer shows a dark rectangle at the bottom: it now fades into the display.",
+      "fr": "Le texte long n'affiche plus de rectangle sombre en bas : il se fond désormais dans l'écran.",
+      "es": "El texto largo ya no muestra un rectángulo oscuro al final: ahora se desvanece en la pantalla."
+    }
+  ]
+}

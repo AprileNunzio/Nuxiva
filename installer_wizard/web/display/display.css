@@ -242,7 +242,7 @@ body.focus .desk > .widget, body.brain .desk > .widget { pointer-events: none; }
 .widget.takeover { padding: 0; overflow: hidden; }
 body.desk-full .desk { z-index: 10; }
 .desk > .widget.fullscreen { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; padding: 0; border-radius: 0; border: 0; background: #050811; overflow: hidden; z-index: 1 !important; pointer-events: auto !important; }
-.desk > .widget.priority-overlay { z-index: 12 !important; box-shadow: 0 8px 32px rgba(0,0,0,0.6); border-radius: 14px; }
+.desk > .widget.priority-overlay { z-index: 12 !important; box-shadow: none; border-radius: 0; text-shadow: 0 0 18px rgba(2, 6, 14, 1), 0 1px 3px rgba(2, 6, 14, 1); }
 .widget.fullscreen > .w-body { height: 100%; }
 .widget.takeover > .w-body { height: 100%; }
 @keyframes w-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
@@ -306,7 +306,7 @@ body.edge-l .edge-glow.l, body.edge-r .edge-glow.r, body.edge-u .edge-glow.u, bo
   background: rgba(41, 224, 255, 0.08); transition: transform 0.15s, background 0.15s; }
 .hand-cursor.pinch i { transform: scale(0.55); background: rgba(41, 224, 255, 0.55); }
 body.lite *, body.lite *::before, body.lite *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-body.lite .widget { background: rgba(6, 14, 26, 0.9); box-shadow: none; }
+body.lite .widget { background: none; box-shadow: none; text-shadow: 0 0 10px rgba(2, 6, 14, 1), 0 1px 2px rgba(2, 6, 14, 1); }
 body.lite .ls-box, body.lite .ear, body.lite .presence .who { background: rgba(4, 10, 20, 0.85); }
 body.tier-minimal *, body.tier-minimal *::before, body.tier-minimal *::after { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; transition-duration: 0.001s !important; box-shadow: none !important; text-shadow: none !important; }
 body.tier-minimal .edge-glow, body.tier-minimal .hand-cursor { display: none !important; }
@@ -333,11 +333,12 @@ body.tier-minimal .edge-glow, body.tier-minimal .hand-cursor { display: none !im
 @media (max-width: 900px), (orientation: portrait) { .rm-wrap { grid-template-columns: 1fr; height: auto; } .rm-map { height: 46vh; } .rm-steps { max-height: 30vh; } }
 .rm-tiles { filter: invert(1) hue-rotate(185deg) brightness(0.82) contrast(0.92) saturate(0.6); }
 
-.project-widget { position: absolute; right: 20px; top: 80px; z-index: 4; width: 220px; padding: 12px; border: 1px solid var(--cyan); border-radius: 12px; background: rgba(0, 10, 20, 0.8); backdrop-filter: blur(8px); cursor: pointer; transition: opacity 0.3s; }
+.project-widget { position: absolute; right: 20px; top: 80px; z-index: 4; width: 220px; padding: 12px; border: 0; border-radius: 0; background: none; text-shadow: 0 0 14px rgba(2, 6, 14, 0.95), 0 1px 2px rgba(2, 6, 14, 0.9); cursor: pointer; transition: opacity 0.3s; }
 .project-widget[hidden] { display: none; }
 .project-widget .pw-head { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: var(--cyan); }
+.project-widget .pw-head > :first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .project-widget .pw-name { margin-bottom: 8px; font-size: 11px; color: #aaa; }
-.project-widget .pw-track { width: 100%; height: 4px; border-radius: 2px; background: #111; overflow: hidden; }
+.project-widget .pw-track { width: 100%; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
 .project-widget .pw-bar { width: 0; height: 100%; background: var(--cyan); transition: width 0.5s; }
 body:is(.focus, .brain, .flow, .desk-full, .desk-whiteboard) .project-widget { opacity: 0; pointer-events: none; }
 body[data-surfaces-off~="rail_voice"] [data-surface="rail_voice"],

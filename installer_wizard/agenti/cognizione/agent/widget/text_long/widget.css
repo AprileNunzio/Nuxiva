@@ -4,7 +4,8 @@
 .w-text_long .tx-prog i { display: block; height: 100%; width: 0; border-radius: 1px; background: rgb(var(--tone)); transition: width 0.12s linear; }
 .w-text_long .tx-long { max-height: 400px; overflow-y: auto; font-size: 15px; line-height: 1.65; scrollbar-width: thin; scrollbar-color: rgba(var(--tone), 0.3) transparent; overflow-wrap: anywhere; outline: none; }
 .w-text_long .tx-long:focus-visible { box-shadow: 0 0 0 1px rgba(var(--tone), 0.4); border-radius: 6px; }
-.w-text_long .tx-fade { position: absolute; left: 0; right: 8px; bottom: 0; height: 44px; pointer-events: none; background: linear-gradient(transparent, var(--panel-bg, rgba(5, 11, 22, 0.95))); }
+.w-text_long .tx-fade { position: absolute; left: 0; right: 8px; bottom: 0; height: 44px; pointer-events: none; background: none; }
+.w-text_long .tx-wrap:has(> .tx-fade:not([hidden])) .tx-long { -webkit-mask-image: linear-gradient(#000 calc(100% - 44px), transparent); mask-image: linear-gradient(#000 calc(100% - 44px), transparent); }
 .w-text_long .tx-fade[hidden] { display: none; }
 .w-text_long .tx-long > :first-child { margin-top: 0; }
 .w-text_long .tx-long p { margin: 0 0 10px; }
