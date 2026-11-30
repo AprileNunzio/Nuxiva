@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": {
+    "it": "Inventario dei doppioni Python e Rust",
+    "en": "Inventory of Python and Rust duplicates",
+    "fr": "Inventaire des doublons Python et Rust",
+    "es": "Inventario de duplicados Python y Rust"
+  },
+  "features": [
+    {
+      "it": "Nuovo elenco dei punti dove esiste ancora una versione Python di una funzione già scritta in Rust, ordinato dai più sicuri da eliminare ai più delicati, per ridurre il lavoro di manutenzione un pezzo alla volta.",
+      "en": "New list of the places where a Python version of a function already written in Rust still exists, ordered from the safest to remove to the most delicate, to reduce maintenance work one piece at a time.",
+      "fr": "Nouvelle liste des endroits où il existe encore une version Python d'une fonction déjà écrite en Rust, classée des plus sûrs à supprimer aux plus délicats, pour réduire la maintenance pas à pas.",
+      "es": "Nueva lista de los puntos donde aún existe una versión Python de una función ya escrita en Rust, ordenada de los más seguros de eliminar a los más delicados, para reducir el mantenimiento pieza a pieza."
+    }
+  ]
+}
