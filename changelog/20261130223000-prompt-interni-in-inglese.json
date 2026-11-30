@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": { "it": "Istruzioni interne in inglese, risposte nella tua lingua", "en": "Internal instructions in English, answers in your language", "fr": "Instructions internes en anglais, réponses dans votre langue", "es": "Instrucciones internas en inglés, respuestas en tu idioma" },
+  "features": [{ "it": "Lavagna e descrizione delle immagini usano istruzioni interne in inglese e rispondono nella lingua dell'utente.", "en": "The whiteboard and image description use English internal instructions and answer in the user's language.", "fr": "Le tableau blanc et la description d'images utilisent des instructions internes en anglais et répondent dans la langue de l'utilisateur.", "es": "La pizarra y la descripción de imágenes usan instrucciones internas en inglés y responden en el idioma del usuario." }]
+}

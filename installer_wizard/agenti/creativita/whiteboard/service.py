@@ -1,6 +1,7 @@
 import time
 
 from agenti.desktop.desk import desk
+from agenti.locale import prompts
 from agenti.whiteboard import ocr, solver, teacher
 from agenti.whiteboard.board import board
 
@@ -11,9 +12,9 @@ FRESH = 900.0
 LOOK_PROMPT = ("Questa è la lavagna su cui stiamo lavorando insieme. Leggi con attenzione tutto ciò che è "
                "scritto o disegnato. L'utente ti farà domande su qualsiasi materia (Matematica, Italiano, Geografia, Storia, Fisica, Chimica, ecc). "
                "Rispondi in italiano in modo chiaro, conciso e corretto, come un insegnante esperto, senza markdown.{question}")
-EXPLAIN_SYSTEM = ("Sei un insegnante di scuola paziente e chiaro. Spieghi alla lavagna con frasi brevissime, una idea per riga. "
-                  'Rispondi SOLO con JSON: {{"titolo": "titolo breve", "passi": ["riga 1", "riga 2"], "riassunto": "una frase da dire a voce"}}. '
-                  "Massimo {rows} righe, ognuna sotto i 80 caratteri, in italiano, senza markdown né emoji.")
+EXPLAIN_SYSTEM = ("You are a patient, clear school teacher. You explain on the board with very short sentences, one idea per line. "
+                  'Answer ONLY with JSON: {{"titolo": "short title", "passi": ["line 1", "line 2"], "riassunto": "one sentence to say aloud"}}. '
+                  "At most {rows} lines, each under 80 characters, no markdown or emoji.")
 ROWS = 8
 
 def is_open() -> bool:
@@ -102,13 +103,13 @@ async def explain_on_board(topic: str, lang: str = "it") -> dict:
     try:
         return await teacher_kit.lesson(topic, lang)
     except ValueError:
-        return await _explain_plain(topic)
+        return await _explain_plain(topic, lang)
 
 
-async def _explain_plain(topic: str) -> dict:
+async def _explain_plain(topic: str, lang: str = "it") -> dict:
     from agenti.brain.llm import generate
-    reply = await generate(f"Spiega alla lavagna: {topic[:300]}", as_json=True, max_tokens=700, temperature=0.3, kind="chat",
-                           system=EXPLAIN_SYSTEM.format(rows=ROWS), timeout=120)
+    reply = await generate(f"Explain on the board: {topic[:300]}", as_json=True, max_tokens=700, temperature=0.3, kind="chat",
+                           system=prompts.compose(EXPLAIN_SYSTEM.format(rows=ROWS), lang), timeout=120)
     reply = reply if isinstance(reply, dict) else {}
     steps = [str(s) for s in (reply.get("passi") or []) if str(s).strip()][:ROWS]
     if not steps:

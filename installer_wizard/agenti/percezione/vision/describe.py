@@ -7,14 +7,15 @@ from agenti.brain import sight as seeing
 from agenti.brain.llm import BrainUnavailable
 from agenti.cameras import live
 from agenti.desktop.desk import desk
+from agenti.locale import prompts
 from agenti.vision import stills
 
 log = logging.getLogger("nuxiva.vision")
-PROMPT = ("Descrivi in italiano, in modo completo e concreto, tutto ciò che si vede ora nella foto: le persone (quante, cosa fanno, "
-          "abbigliamento, espressione, senza ipotizzare identità), gli oggetti e dove si trovano, eventuali testi leggibili, ambiente e "
-          "luce, movimento o situazioni insolite. Rispondi SOLO con JSON: {\"description\": testo di tre-cinque frasi da leggere ad alta "
-          "voce, \"objects\": [{\"label\": nome, \"box\": [x, y, larghezza, altezza] normalizzati tra 0 e 1}], \"text\": testi leggibili "
-          "oppure stringa vuota}.")
+PROMPT = ("Describe completely and concretely everything visible in the photo right now: the people (how many, what they do, "
+          "clothing, expression, without guessing identities), the objects and where they are, any readable text, environment and "
+          "light, movement or unusual situations. Answer ONLY with JSON: {\"description\": three to five sentences to read aloud, "
+          "\"objects\": [{\"label\": name, \"box\": [x, y, width, height] normalized between 0 and 1}], \"text\": readable text "
+          "or an empty string}.")
 HINT = "Per descrizioni più ricche serve un modello che vede le immagini: aggiungilo nel Cervello (per esempio GPT-4o, Claude, Gemini o llava)."
 DARK, DIM, BRIGHT = 45, 85, 205
 
@@ -102,7 +103,7 @@ def targets(text: str) -> list[dict]:
 
 async def look(jpeg: bytes) -> tuple[dict, str] | None:
     try:
-        data, model = await seeing.look(jpeg, PROMPT, as_json=True, max_tokens=800)
+        data, model = await seeing.look(jpeg, prompts.compose(PROMPT), as_json=True, max_tokens=800)
     except BrainUnavailable:
         return None
     except Exception as exc:
