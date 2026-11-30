@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": {
+    "it": "Il motore di ragionamento passa in attivo solo se le sue azioni sono verificabili",
+    "en": "The reasoning engine goes active only when its actions can be verified",
+    "fr": "Le moteur de raisonnement ne passe en actif que si ses actions sont vérifiables",
+    "es": "El motor de razonamiento pasa a activo solo si sus acciones son verificables"
+  },
+  "features": [
+    {
+      "it": "Nel cancello di passaggio compare la quota di azioni pianificate che si possono verificare: sotto il 90% (regolabile) la modalità attiva resta chiusa.",
+      "en": "The switch gate shows the share of planned actions that can be verified: below 90% (adjustable) active mode stays closed.",
+      "fr": "La porte de passage affiche la part d'actions prévues vérifiables : en dessous de 90 % (réglable) le mode actif reste fermé.",
+      "es": "La puerta de paso muestra la parte de acciones previstas que se pueden verificar: por debajo del 90% (ajustable) el modo activo sigue cerrado."
+    }
+  ]
+}

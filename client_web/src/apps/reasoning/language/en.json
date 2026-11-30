@@ -72,6 +72,9 @@
     "cfg_min_agreement_bps": "Minimum agreement (basis points)",
     "cfg_max_invalid_bps": "Maximum invalid plans (basis points)",
     "cfg_max_wrong_action": "Maximum unwanted actions",
-    "save": "Save"
+    "save": "Save",
+    "checkable": "Verifiable actions",
+    "reason_gate_unverifiable_actions": "Too many planned actions cannot be verified after they run.",
+    "cfg_min_checkable_bps": "Minimum verifiable actions (basis points)"
   }
 }

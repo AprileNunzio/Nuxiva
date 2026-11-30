@@ -255,6 +255,11 @@ impl RustReasonEngine {
         Ok(json!({ "shared": agreement.shared, "only_new": agreement.only_new, "only_old": agreement.only_old, "matches": agreement.matches() }).to_string())
     }
 
+    fn checkability(&self, plan_json: &str) -> PyResult<(bool, bool)> {
+        let plan = reason_plan::parse(bounded(plan_json)?).map_err(invalid)?;
+        Ok(self.engine()?.checkability(&plan))
+    }
+
     fn record(&self, sample_json: &str, now_ms: u64) -> PyResult<()> {
         let sample: Sample = serde_json::from_str(bounded(sample_json)?).map_err(invalid)?;
         self.engine()?.record(&sample, now_ms);

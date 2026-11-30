@@ -1,4 +1,4 @@
-use capability_registry::{Contract, Registry, Role};
+use capability_registry::{Contract, Effect, Registry, Role};
 use reason_plan::{Agreement, Plan, Validated, compare, parse, validate};
 use reason_understand::{Goal, MAX_USER_BYTES, Request};
 
@@ -79,6 +79,18 @@ impl Engine {
     #[must_use]
     pub fn registry(&self) -> &Registry {
         &self.registry
+    }
+
+    #[must_use]
+    pub fn checkability(&self, plan: &Plan) -> (bool, bool) {
+        let acting: Vec<&Contract> = plan
+            .steps
+            .iter()
+            .filter_map(|s| s.capability.as_deref())
+            .filter_map(|id| self.registry.get(id))
+            .filter(|c| c.effects.iter().any(|e| *e != Effect::Read))
+            .collect();
+        (!acting.is_empty(), acting.iter().all(|c| c.verifiable))
     }
 
     #[must_use]

@@ -233,3 +233,45 @@ fn catalogue_line_marks_optional_inputs() {
         "- email.send(to:contact, body:text) -> text [send_external]: Invia una email"
     );
 }
+
+#[test]
+fn the_gate_stays_closed_while_planned_actions_cannot_be_verified() {
+    let mut engine = engine();
+    let mail = reason_plan::parse(
+        r#"{"steps":[{"id":"m","capability":"email.send","args":{"to":{"from":"literal","value":"a@b.it"},"body":{"from":"literal","value":"x"}}}]}"#,
+    )
+    .expect("plan");
+    assert_eq!(engine.checkability(&mail), (true, false));
+    let read = reason_plan::parse(&good_plan()).expect("plan");
+    assert_eq!(engine.checkability(&read), (false, true));
+    let unchecked = Sample {
+        comparable: true,
+        agreed: true,
+        valid: true,
+        acting: true,
+        checkable: false,
+        ..Sample::default()
+    };
+    for day in 0..7u64 {
+        for _ in 0..30 {
+            engine.record(&unchecked, day * DAY_MS);
+        }
+    }
+    let status = engine.status(6 * DAY_MS);
+    assert!(!status.ready);
+    assert_eq!(status.checkable_bps, 0);
+    assert!(status.reasons.contains(&"reason.gate.unverifiable_actions"));
+    for _ in 0..2_000 {
+        engine.record(
+            &Sample {
+                checkable: true,
+                ..unchecked
+            },
+            6 * DAY_MS,
+        );
+    }
+    let status = engine.status(6 * DAY_MS);
+    assert!(status.checkable_bps >= 9_000, "{}", status.checkable_bps);
+    assert!(status.ready, "{:?}", status.reasons);
+    assert!(Config::parse("{\"gate\":{\"min_checkable_bps\":10001}}").is_err());
+}

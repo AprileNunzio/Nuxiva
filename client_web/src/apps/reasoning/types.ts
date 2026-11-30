@@ -6,6 +6,7 @@ export interface Gate {
   readonly min_agreement_bps: number;
   readonly max_invalid_bps: number;
   readonly max_wrong_action: number;
+  readonly min_checkable_bps: number;
 }
 
 export interface Config {
@@ -23,6 +24,7 @@ export interface GateStatus {
   readonly samples: number;
   readonly agreement_bps: number;
   readonly invalid_bps: number;
+  readonly checkable_bps: number;
   readonly wrong_action: number;
   readonly reasons: string[];
 }

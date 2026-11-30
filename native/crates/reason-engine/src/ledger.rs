@@ -18,6 +18,8 @@ pub struct Sample {
     pub missing: bool,
     pub cached: bool,
     pub wrong_action: bool,
+    pub acting: bool,
+    pub checkable: bool,
     pub latency_ms: u32,
     pub tokens: u32,
 }
@@ -32,6 +34,8 @@ pub struct Bucket {
     pub missing: u32,
     pub cached: u32,
     pub wrong_action: u32,
+    pub acting: u32,
+    pub checkable: u32,
     pub latency_ms: u64,
     pub tokens: u64,
 }
@@ -50,6 +54,8 @@ impl Bucket {
         inc(&mut self.missing, s.missing);
         inc(&mut self.cached, s.cached);
         inc(&mut self.wrong_action, s.wrong_action);
+        inc(&mut self.acting, s.acting);
+        inc(&mut self.checkable, s.acting && s.checkable);
         self.latency_ms = self.latency_ms.saturating_add(u64::from(s.latency_ms));
         self.tokens = self.tokens.saturating_add(u64::from(s.tokens));
     }
@@ -62,6 +68,8 @@ impl Bucket {
         self.missing = self.missing.saturating_add(o.missing);
         self.cached = self.cached.saturating_add(o.cached);
         self.wrong_action = self.wrong_action.saturating_add(o.wrong_action);
+        self.acting = self.acting.saturating_add(o.acting);
+        self.checkable = self.checkable.saturating_add(o.checkable);
         self.latency_ms = self.latency_ms.saturating_add(o.latency_ms);
         self.tokens = self.tokens.saturating_add(o.tokens);
     }
@@ -74,6 +82,7 @@ pub struct GateStatus {
     pub samples: u32,
     pub agreement_bps: u16,
     pub invalid_bps: u16,
+    pub checkable_bps: u16,
     pub wrong_action: u32,
     pub totals: Bucket,
     pub reasons: Vec<&'static str>,
@@ -135,6 +144,7 @@ impl Ledger {
         let days = today.saturating_sub(first).saturating_add(1);
         let agreement_bps = ratio_bps(totals.agreed, totals.comparable);
         let invalid_bps = ratio_bps(totals.invalid, totals.total);
+        let checkable_bps = ratio_bps(totals.checkable, totals.acting);
         let mut reasons = Vec::new();
         if self.days.is_empty() || days < u64::from(gate.min_days) {
             reasons.push("reason.gate.too_few_days");
@@ -148,6 +158,9 @@ impl Ledger {
         if invalid_bps > gate.max_invalid_bps {
             reasons.push("reason.gate.too_many_invalid");
         }
+        if totals.acting > 0 && checkable_bps < gate.min_checkable_bps {
+            reasons.push("reason.gate.unverifiable_actions");
+        }
         if totals.wrong_action > gate.max_wrong_action {
             reasons.push("reason.gate.wrong_actions");
         }
@@ -157,6 +170,7 @@ impl Ledger {
             samples: totals.comparable,
             agreement_bps,
             invalid_bps,
+            checkable_bps,
             wrong_action: totals.wrong_action,
             totals,
             reasons,

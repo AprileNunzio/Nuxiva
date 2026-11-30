@@ -13,6 +13,7 @@ pub struct Gate {
     pub min_agreement_bps: u16,
     pub max_invalid_bps: u16,
     pub max_wrong_action: u32,
+    pub min_checkable_bps: u16,
 }
 
 impl Default for Gate {
@@ -23,6 +24,7 @@ impl Default for Gate {
             min_agreement_bps: 9_500,
             max_invalid_bps: 500,
             max_wrong_action: 0,
+            min_checkable_bps: 9_000,
         }
     }
 }
@@ -82,7 +84,10 @@ impl Config {
         if !(1..=30).contains(&gate.min_days) || gate.min_samples == 0 {
             return Err(EngineError::Config("gate_window"));
         }
-        if !bps(gate.min_agreement_bps) || !bps(gate.max_invalid_bps) {
+        if !bps(gate.min_agreement_bps)
+            || !bps(gate.max_invalid_bps)
+            || !bps(gate.min_checkable_bps)
+        {
             return Err(EngineError::Config("gate_bps"));
         }
         Ok(())

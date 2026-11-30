@@ -50,7 +50,8 @@ async def observe(text: str, role: str, result: dict, used: list[str], connector
         if thought.valid and legacy is not None:
             agreement = json.loads(engine.compare(json.dumps(thought.checked["plan"]), json.dumps(legacy)))
             agreed = agreement["matches"]
-        sample = {"comparable": legacy is not None, "agreed": agreed, "valid": thought.valid,
+        acting, checkable = engine.checkability(json.dumps(thought.checked["plan"])) if thought.valid else (False, False)
+        sample = {"comparable": legacy is not None, "agreed": agreed, "valid": thought.valid, "acting": acting, "checkable": checkable,
                   "missing": bool((thought.checked or {}).get("missing")), "cached": bool((thought.checked or {}).get("cached")),
                   "latency_ms": min(thought.latency_ms, 2**31), "tokens": min(thought.tokens, 2**31)}
         engine.record(json.dumps(sample), state.now_ms())

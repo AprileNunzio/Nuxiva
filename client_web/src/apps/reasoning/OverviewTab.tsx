@@ -42,6 +42,7 @@ export function OverviewTab({ model: m }: { model: EngineModel }) {
           <Stat label={t('samples')} value={`${gate?.samples ?? 0} / ${status.config?.gate.min_samples ?? 0}`} />
           <Stat label={t('agreement')} value={m.percent(gate?.agreement_bps)} tone="emerald" />
           <Stat label={t('invalid')} value={m.percent(gate?.invalid_bps)} tone="amber" />
+          <Stat label={t('checkable')} value={m.percent(gate?.checkable_bps)} tone="cyan" />
           <Stat label={t('wrong_action')} value={gate?.wrong_action ?? 0} tone="rose" />
         </StatRow>
         {gate && gate.reasons.length > 0 ? (

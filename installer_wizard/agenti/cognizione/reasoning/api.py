@@ -25,6 +25,7 @@ class GateBody(BaseModel):
     min_agreement_bps: int = Field(9500, ge=0, le=10_000)
     max_invalid_bps: int = Field(500, ge=0, le=10_000)
     max_wrong_action: int = Field(0, ge=0, le=1_000)
+    min_checkable_bps: int = Field(9000, ge=0, le=10_000)
 
 
 class ConfigBody(BaseModel):

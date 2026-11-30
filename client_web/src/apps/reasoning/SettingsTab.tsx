@@ -6,7 +6,7 @@ import type { EngineModel } from './useEngine';
 
 type Limits = Record<string, readonly [number, number]>;
 const ENGINE: Limits = { retrieve_limit: [1, 24], max_corrections: [0, 3], cache_capacity: [1, 100000], understand_threshold_bps: [0, 10000] };
-const GATE: Limits = { min_days: [1, 30], min_samples: [1, 1000000], min_agreement_bps: [0, 10000], max_invalid_bps: [0, 10000], max_wrong_action: [0, 1000] };
+const GATE: Limits = { min_days: [1, 30], min_samples: [1, 1000000], min_agreement_bps: [0, 10000], max_invalid_bps: [0, 10000], max_wrong_action: [0, 1000], min_checkable_bps: [0, 10000] };
 const HOUR_MS = 3600000;
 
 function clamp(value: number, [low, high]: readonly [number, number]) {

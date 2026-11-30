@@ -72,6 +72,9 @@
     "cfg_min_agreement_bps": "Accord minimum (points de base)",
     "cfg_max_invalid_bps": "Plans non valides maximum (points de base)",
     "cfg_max_wrong_action": "Actions indésirables maximum",
-    "save": "Enregistrer"
+    "save": "Enregistrer",
+    "checkable": "Actions vérifiables",
+    "reason_gate_unverifiable_actions": "Trop d'actions prévues ne peuvent pas être vérifiées après leur exécution.",
+    "cfg_min_checkable_bps": "Actions vérifiables minimales (points de base)"
   }
 }
