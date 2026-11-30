@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": {
+    "it": "Le citazioni delle ricerche online vengono controllate sulle pagine lette",
+    "en": "Quotes from online research are checked against the pages that were read",
+    "fr": "Les citations des recherches en ligne sont vérifiées sur les pages lues",
+    "es": "Las citas de las búsquedas en línea se comprueban en las páginas leídas"
+  },
+  "features": [
+    {
+      "it": "Ogni frase tra virgolette e ogni numero di fonte nella risposta deve esistere davvero nelle pagine che Nuxiva ha letto.",
+      "en": "Every quoted sentence and every source number in the answer must really exist in the pages Nuxiva read.",
+      "fr": "Chaque phrase entre guillemets et chaque numéro de source de la réponse doit vraiment exister dans les pages lues par Nuxiva.",
+      "es": "Cada frase entre comillas y cada número de fuente de la respuesta debe existir de verdad en las páginas que Nuxiva ha leído."
+    },
+    {
+      "it": "Se una citazione non torna, la risposta viene riscritta una volta; se ancora non torna la citazione viene tolta e Nuxiva lo dice.",
+      "en": "If a quote does not match, the answer is rewritten once; if it still does not match, the quote is removed and Nuxiva says so.",
+      "fr": "Si une citation ne correspond pas, la réponse est réécrite une fois ; si elle ne correspond toujours pas, la citation est retirée et Nuxiva le dit.",
+      "es": "Si una cita no coincide, la respuesta se reescribe una vez; si sigue sin coincidir, la cita se quita y Nuxiva lo dice."
+    }
+  ]
+}

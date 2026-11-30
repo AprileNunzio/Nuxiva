@@ -1992,6 +1992,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-cite-check"
+version = "5.8.25"
+dependencies = [
+ "serde",
+]
+
+[[package]]
 name = "nuxiva-collaudo-core"
 version = "5.8.25"
 dependencies = [
@@ -2492,6 +2499,7 @@ dependencies = [
  "nuxiva-capability-registry",
  "nuxiva-chat-core",
  "nuxiva-checkin-core",
+ "nuxiva-cite-check",
  "nuxiva-collaudo-core",
  "nuxiva-config-core",
  "nuxiva-context-core",

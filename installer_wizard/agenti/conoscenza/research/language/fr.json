@@ -12,5 +12,8 @@
     "NUXIVA_RESEARCH_DAYS": "Fenêtre de fraîcheur en jours (0 = sans limite)",
     "NUXIVA_RESEARCH_MAX_SOURCES": "Sources maximales par réponse",
     "NUXIVA_SEARXNG_URL": "Adresse SearXNG privée (facultatif)"
+  },
+  "messages": {
+    "citation_removed": "J'ai retiré une citation que les sources ne confirment pas."
   }
 }

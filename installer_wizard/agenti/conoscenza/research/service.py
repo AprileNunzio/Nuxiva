@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass
 from config import env_get
 from state import store
 
-from agenti.research import extract, providers, ranking, safeweb
+from agenti.research import extract, providers, ranking, safeweb, snapshots
 
 log = logging.getLogger("nuxiva.research")
 CACHE_TTL = 600
@@ -47,6 +47,7 @@ async def _page(hit: providers.Hit, question: str, gate: asyncio.Semaphore) -> S
     if hit.via == "news":
         published = hit.published
         note = hit.title
+        snapshots.keep(hit.url, f"{hit.title}\n{hit.snippet}")
     else:
         async with gate:
             try:
@@ -56,9 +57,12 @@ async def _page(hit: providers.Hit, question: str, gate: asyncio.Semaphore) -> S
                 page = None
         if page is None:
             published, note = hit.published, hit.snippet
+            snapshots.keep(hit.url, f"{hit.title}\n{hit.snippet}")
         else:
             published = extract.published_of(page.text, page.modified) or hit.published
-            note = extract.excerpt(extract.readable(page.text), question) or hit.snippet
+            readable = extract.readable(page.text)
+            note = extract.excerpt(readable, question) or hit.snippet
+            snapshots.keep(hit.url, f"{hit.title}\n{readable}")
     value = ranking.score(host, published)
     return Source(hit.title, hit.url, host, ranking.label(ranking.reliability(host)), published, note[:600], hit.via, value)
 

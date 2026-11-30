@@ -12,5 +12,8 @@
     "NUXIVA_RESEARCH_DAYS": "Ventana de actualidad en días (0 = sin límite)",
     "NUXIVA_RESEARCH_MAX_SOURCES": "Fuentes máximas por respuesta",
     "NUXIVA_SEARXNG_URL": "Dirección de SearXNG privado (opcional)"
+  },
+  "messages": {
+    "citation_removed": "He quitado una cita que las fuentes no confirman."
   }
 }

@@ -14,6 +14,7 @@ from agenti.chat.context import session_key
 from agenti.team import runner
 from agenti.team.board import board
 from agenti.shares import archive
+from agenti.research import citations
 
 tool_scanner.sync(force=True)
 MAX_STEPS = 8
@@ -127,7 +128,10 @@ class Agent:
             except BrainUnavailable as exc:
                 return f"Il mio cervello non è raggiungibile in questo momento: {exc}"
             if move.get("answer") or not move.get("tool"):
-                return str(move.get("answer") or "Fatto, signore.")[:600]
+                answer, again = citations.settle(str(move.get("answer") or "Fatto, signore."), steps)
+                if again:
+                    continue
+                return answer[:600]
             name, args = str(move["tool"]), move.get("args") or {}
             if name not in allowed:
                 steps.append({"tool": name, "args": {}, "result": "ERRORE: strumento inesistente o non consentito"})
