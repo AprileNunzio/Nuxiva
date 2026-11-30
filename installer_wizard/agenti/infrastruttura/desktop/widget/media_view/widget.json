@@ -1,0 +1,20 @@
+{
+  "id": "media_view",
+  "personal": true,
+  "name": "Visore",
+  "icon": "🖼️",
+  "priority": 88,
+  "size": "l",
+  "ttl": 900,
+  "intents": [
+    "media_view"
+  ],
+  "description": "Immagini, foto, gallerie, pagine web in lettura ed email: tutto ripulito dal server prima di arrivare al display.",
+  "tone": "cyan",
+  "category": "media",
+  "chrome": false,
+  "simple": {
+    "icon": "image",
+    "mode": "open"
+  }
+}

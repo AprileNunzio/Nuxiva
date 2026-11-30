@@ -4,6 +4,8 @@ import display_events
 
 from agenti.agent.registry import tool
 from agenti.desktop.desk import desk
+from agenti.desktop.media import service as media
+from agenti.desktop.media.guard import MediaError
 from agenti.desktop.screens import screens
 from agenti.models3d import generator, library
 
@@ -39,6 +41,33 @@ async def show_widget(id: str, data: dict | None = None, seconds: float = 300) -
         raise ValueError(f"widget sconosciuto: {id}")
     desk.show(id, data if isinstance(data, dict) else {}, key=f"agent:{id}", ttl=float(seconds) or None)
     return f"widget {id} aperto"
+
+
+async def _media(build) -> str:
+    try:
+        data = await build
+    except MediaError as exc:
+        raise ValueError(f"contenuto non mostrabile: {exc.code}") from exc
+    media.show(data)
+    return f"mostro {data['kind']} da {data.get('source') or 'più fonti'}"
+
+
+@tool("show_image", "mostra sul display un'immagine o una foto da un indirizzo https, ripulita dal server",
+      {"url": "indirizzo https dell'immagine", "caption": "didascalia breve facoltativa"})
+async def show_image(url: str, caption: str = "") -> str:
+    return await _media(media.image_card(url, caption))
+
+
+@tool("show_gallery", "mostra sul display una galleria di foto da indirizzi https (massimo 12)",
+      {"urls": "elenco di indirizzi https", "caption": "didascalia breve facoltativa"})
+async def show_gallery(urls: list, caption: str = "") -> str:
+    return await _media(media.gallery_card(urls if isinstance(urls, list) else [], caption))
+
+
+@tool("show_web", "mostra sul display una pagina web in modalità lettura: titolo, immagine e testo, senza script",
+      {"url": "indirizzo https della pagina"})
+async def show_web(url: str) -> str:
+    return await _media(media.web_card(url))
 
 
 @tool("hide_widget", "chiude un widget", {"id": "id del widget"})

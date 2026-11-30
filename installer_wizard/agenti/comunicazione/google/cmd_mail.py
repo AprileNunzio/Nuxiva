@@ -5,6 +5,7 @@ from pathlib import Path
 from config import STATE_DIR
 from agenti.google import panels
 from agenti.google.commands import Ctx
+from agenti.desktop.media import service as media
 
 _SENDER = re.compile(r"\b(?:da|di)\s+([A-Za-zÀ-ÿ'][\wÀ-ÿ'. -]{1,40})$", re.I)
 _TOPIC = re.compile(r"\b(?:su|riguardo(?: a)?|che parla(?:no)? di|con oggetto)\s+(.{2,60})$", re.I)
@@ -62,7 +63,8 @@ async def read(text: str, ctx: Ctx) -> tuple[str, dict]:
     if not mails:
         return f"Non trovo email {label or 'recenti'}.", {"mode": "face"}
     m = mails[0]
-    body = await ctx.session.mail_text(m["id"])
+    body = await ctx.session.mail_text(m["id"], 6000)
+    media.show(media.mail_card(m, body, account=ctx.email))
     speech = f"Email di {m['from']}, oggetto «{m['subject']}». {body[:600]}"
     return speech, {"mode": "focus", "title": m["subject"], "subtitle": f"{m['from']} · {ctx.email}",
                     "panels": [panels.mail_body(m, body)]}

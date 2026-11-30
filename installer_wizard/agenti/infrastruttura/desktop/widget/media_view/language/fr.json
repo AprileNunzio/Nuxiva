@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/media_view",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Visionneuse",
+    "image": "Image",
+    "photo_n": "Photo {{n}}",
+    "photos_one": "{{n}} photo",
+    "photos_other": "{{n}} photos",
+    "skipped_one": "{{n}} non affichable",
+    "skipped_other": "{{n}} non affichables",
+    "minutes_one": "{{n}} min de lecture",
+    "minutes_other": "{{n}} min de lecture",
+    "nothing": "Rien à afficher",
+    "no_text": "Aucun texte lisible",
+    "unknown_sender": "Expéditeur inconnu",
+    "say_image": "Voici l'image",
+    "say_photos_one": "{{n}} photo",
+    "say_photos_other": "{{n}} photos",
+    "say_page": "Page en mode lecture",
+    "say_mail": "E-mail ouvert",
+    "say_nothing": "Rien à afficher"
+  }
+}

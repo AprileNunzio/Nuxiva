@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/media_view",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Viewer",
+    "image": "Image",
+    "photo_n": "Photo {{n}}",
+    "photos_one": "{{n}} photo",
+    "photos_other": "{{n}} photos",
+    "skipped_one": "{{n}} not shown",
+    "skipped_other": "{{n}} not shown",
+    "minutes_one": "{{n}} min read",
+    "minutes_other": "{{n}} min read",
+    "nothing": "Nothing to show",
+    "no_text": "No readable text",
+    "unknown_sender": "Unknown sender",
+    "say_image": "Here is the image",
+    "say_photos_one": "{{n}} photo",
+    "say_photos_other": "{{n}} photos",
+    "say_page": "Page in reading view",
+    "say_mail": "Email open",
+    "say_nothing": "Nothing to show"
+  }
+}

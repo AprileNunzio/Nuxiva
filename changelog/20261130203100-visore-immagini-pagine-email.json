@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": {
+    "it": "Nuovo visore per immagini, foto, pagine web ed email",
+    "en": "New viewer for images, photos, web pages and email",
+    "fr": "Nouvelle visionneuse pour images, photos, pages web et e-mails",
+    "es": "Nuevo visor de imágenes, fotos, páginas web y correo"
+  },
+  "features": [
+    {
+      "it": "Nuxiva può mostrare sul display immagini, gallerie di foto che scorrono da sole e pagine web in modalità lettura, con titolo, immagine, autore e tempo di lettura.",
+      "en": "Nuxiva can show images, self-advancing photo galleries and web pages in reading view on the display, with title, picture, author and reading time.",
+      "fr": "Nuxiva peut afficher des images, des galeries de photos qui défilent seules et des pages web en mode lecture, avec titre, image, auteur et temps de lecture.",
+      "es": "Nuxiva puede mostrar imágenes, galerías de fotos que avanzan solas y páginas web en modo lectura, con título, imagen, autor y tiempo de lectura."
+    },
+    {
+      "it": "Quando chiedi di leggere un'email, il messaggio completo appare anche come widget elegante, solo se davanti al display ci sei tu.",
+      "en": "When you ask to read an email, the full message also appears as an elegant widget, only when you are the one in front of the display.",
+      "fr": "Quand vous demandez de lire un e-mail, le message complet apparaît aussi en widget élégant, seulement si c'est vous qui êtes devant l'écran.",
+      "es": "Cuando pides leer un correo, el mensaje completo también aparece como widget elegante, solo si quien está delante de la pantalla eres tú."
+    },
+    {
+      "it": "Ogni contenuto esterno passa prima dal server: niente indirizzi della rete di casa, immagini ricodificate senza dati di posizione e pagine ridotte a solo testo, senza script.",
+      "en": "All external content goes through the server first: no home network addresses, images re-encoded without location data and pages reduced to plain text, without scripts.",
+      "fr": "Tout contenu externe passe d'abord par le serveur : aucune adresse du réseau domestique, images réencodées sans données de position et pages réduites au texte, sans scripts.",
+      "es": "Todo contenido externo pasa antes por el servidor: ninguna dirección de la red de casa, imágenes recodificadas sin datos de ubicación y páginas reducidas a texto, sin scripts."
+    }
+  ]
+}
