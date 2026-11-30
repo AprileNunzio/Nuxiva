@@ -6,43 +6,33 @@ from agenti.brain import llm
 from agenti.brain.llm import BrainUnavailable
 from agenti.cloud.client import Reply
 from agenti.chat import assistant, streaming
-from agenti.chat.fastlane import gate, lane
+from agenti.chat.fastlane import gate, lane, track
 
 
 class GateTest(unittest.TestCase):
-    def test_standalone_general_questions_are_eligible(self):
+    def test_short_single_sentences_pass_in_any_script(self):
         for text in (
             "qual è la capitale della Francia?",
-            "chi ha scritto la Divina Commedia?",
-            "quanti giorni ha febbraio?",
-            "cos'è un buco nero?",
-            "in che anno è caduto il muro di Berlino?",
-            "cosa significa la parola effimero?",
-            "come si dice grazie in inglese?",
             "who wrote Hamlet?",
+            "Столица Франции?",
+            "ما هي عاصمة فرنسا؟",
+            "法国的首都是哪里？",
+            "फ्रांस की राजधानी क्या है?",
         ):
             self.assertTrue(gate.standalone_question(text), text)
 
-    def test_commands_and_personal_requests_are_not_eligible(self):
-        for text in (
-            "accendi la luce del salotto",
-            "che tempo fa domani a Roma?",
-            "leggimi le ultime email",
-            "qual è il mio compleanno?",
-            "chi c'è alla porta?",
-            "quanto costa questo?",
-            "e la Spagna?",
-            "chi è lui?",
-            "metti la musica",
-            "turn on the lights",
-            "quando suona la sveglia?",
-        ):
-            self.assertFalse(gate.standalone_question(text), text)
-
-    def test_deep_or_long_questions_are_not_eligible(self):
-        self.assertFalse(gate.standalone_question("spiegami perché il cielo è blu"))
-        self.assertFalse(gate.standalone_question("qual è la differenza tra un virus e un batterio dal punto di vista medico"))
+    def test_long_or_multi_sentence_input_is_not_eligible(self):
         self.assertFalse(gate.standalone_question(""))
+        self.assertFalse(gate.standalone_question("qual è la differenza tra un virus e un batterio dal punto di vista medico"))
+        self.assertFalse(gate.standalone_question("Ho una domanda. Qual è la capitale?"))
+        self.assertFalse(gate.standalone_question("日本の首都はどこですか？東京の人口はどれくらいですか？"))
+
+    def test_limit_is_tunable(self):
+        text = "one two three four five six seven eight"
+        with mock.patch.dict("os.environ", {"NUXIVA_FAST_LANE_UNITS": "4"}):
+            self.assertFalse(gate.standalone_question(text))
+        with mock.patch.dict("os.environ", {"NUXIVA_FAST_LANE_UNITS": "boh"}):
+            self.assertEqual(gate.limit(), gate.DEFAULT_UNITS)
 
     def test_switch_turns_the_lane_off(self):
         with mock.patch.dict("os.environ", {"NUXIVA_FAST_LANE": "0"}):
@@ -60,6 +50,9 @@ class Claims:
 
 
 class LaneTest(unittest.TestCase):
+    def setUp(self):
+        track.reset()
+
     def test_connector_claims_veto_the_lane(self):
         self.assertTrue(lane.eligible("chi ha scritto la Divina Commedia?", Claims([])))
         self.assertFalse(lane.eligible("chi ha scritto la Divina Commedia?", Claims(["music"])))
@@ -84,6 +77,33 @@ class LaneTest(unittest.TestCase):
         self.assertTrue(result["fast_lane"])
         self.assertEqual(result["agent"], lane.AGENT)
         self.assertIn("Dante", [e.get("t") for e in events if e["type"] == "token"])
+
+    def test_model_escalation_hides_the_marker_and_falls_back(self):
+        async def fake(text, **kwargs):
+            kwargs["on_token"]("ESCA")
+            kwargs["on_token"]("LATE")
+            return "ESCALATE"
+
+        async def go():
+            queue: asyncio.Queue = asyncio.Queue()
+            marker = streaming.sink.set(queue)
+            try:
+                with mock.patch.object(lane, "generate", fake):
+                    result = await lane.answer("qual è il mio compleanno?", "it", 0.0)
+            finally:
+                streaming.sink.reset(marker)
+            return result, [queue.get_nowait() for _ in range(queue.qsize())]
+
+        result, events = asyncio.run(go())
+        self.assertIsNone(result)
+        self.assertEqual([e for e in events if e["type"] == "token"], [])
+
+    def test_frequent_escalations_switch_the_lane_off(self):
+        for _ in range(track.MIN_SAMPLES + 4):
+            track.record(True)
+        self.assertFalse(lane.eligible("chi ha scritto Hamlet?", Claims([])))
+        track.reset()
+        self.assertTrue(lane.eligible("chi ha scritto Hamlet?", Claims([])))
 
     def test_unavailable_brain_returns_none_so_the_full_path_runs(self):
         async def broken(*args, **kwargs):
@@ -114,19 +134,17 @@ class LaneTest(unittest.TestCase):
             result = asyncio.run(assistant.handle("qual è la capitale della Francia?", core, {"lang": "it"}))
         self.assertNotEqual(result.get("agent"), lane.AGENT)
 
-    def test_handle_skips_the_lane_for_commands(self):
-        called = []
-
-        async def fake(*args, **kwargs):
-            called.append(1)
-            return "x"
+    def test_handle_hands_commands_back_to_the_full_path(self):
+        async def fake(text, **kwargs):
+            kwargs["on_token"]("ESCALATE")
+            return "ESCALATE"
 
         async def core(_query):
             return {"speech_output": "ok", "agent_id": "core_mock"}
 
         with mock.patch.object(lane, "generate", fake):
-            asyncio.run(assistant.handle("accendi la luce del salotto", core, {"lang": "it"}))
-        self.assertEqual(called, [])
+            result = asyncio.run(assistant.handle("accendi la luce del salotto", core, {"lang": "it"}))
+        self.assertNotEqual(result.get("agent"), lane.AGENT)
 
 
 class GenerateStreamingTest(unittest.TestCase):

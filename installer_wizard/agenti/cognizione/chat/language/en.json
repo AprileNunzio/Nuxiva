@@ -12,7 +12,8 @@
     "NUXIVA_FAST_LANE": "Instant answers to simple general questions (no tools)",
     "NUXIVA_REPLY_BUDGET": "Maximum length of the spoken part of an answer, in characters (longer answers go to the screen)",
     "NUXIVA_PIVOT": "Language the internal skills work in (language code)",
-    "NUXIVA_TRANSLATION_FLOOR": "Threshold below which a language is not translated because translation is unreliable (0-0.95)"
+    "NUXIVA_TRANSLATION_FLOOR": "Threshold below which a language is not translated because translation is unreliable (0-0.95)",
+    "NUXIVA_FAST_LANE_UNITS": "Maximum length, in word units, of a question for the fast lane"
   },
   "reflex": {
     "temporal_morning": "Good morning",

@@ -12,7 +12,8 @@
     "NUXIVA_FAST_LANE": "Réponses immédiates aux questions générales simples (sans outils)",
     "NUXIVA_REPLY_BUDGET": "Longueur maximale de la partie parlée d'une réponse, en caractères (les réponses plus longues vont à l'écran)",
     "NUXIVA_PIVOT": "Langue dans laquelle travaillent les compétences internes (code de langue)",
-    "NUXIVA_TRANSLATION_FLOOR": "Seuil en dessous duquel une langue n'est pas traduite car la traduction est peu fiable (0-0,95)"
+    "NUXIVA_TRANSLATION_FLOOR": "Seuil en dessous duquel une langue n'est pas traduite car la traduction est peu fiable (0-0,95)",
+    "NUXIVA_FAST_LANE_UNITS": "Longueur maximale, en unités de mots, d'une question pour la voie rapide"
   },
   "reflex": {
     "temporal_morning": "Bonjour",

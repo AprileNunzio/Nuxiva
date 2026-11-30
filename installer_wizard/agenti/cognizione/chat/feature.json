@@ -38,6 +38,12 @@
       "default": "320"
     },
     {
+      "key": "NUXIVA_FAST_LANE_UNITS",
+      "label": "Lunghezza massima, in unità di parole, di una domanda per la corsia rapida",
+      "type": "number",
+      "default": "10"
+    },
+    {
       "key": "NUXIVA_PIVOT",
       "label": "Lingua in cui lavorano le abilità interne (codice lingua)",
       "type": "text",

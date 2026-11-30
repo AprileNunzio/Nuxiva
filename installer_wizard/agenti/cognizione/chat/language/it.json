@@ -12,7 +12,8 @@
     "NUXIVA_FAST_LANE": "Risposte immediate alle domande generali semplici (senza strumenti)",
     "NUXIVA_REPLY_BUDGET": "Lunghezza massima della parte parlata di una risposta, in caratteri (le risposte più lunghe vanno a schermo)",
     "NUXIVA_PIVOT": "Lingua in cui lavorano le abilità interne (codice lingua)",
-    "NUXIVA_TRANSLATION_FLOOR": "Soglia sotto cui una lingua non viene tradotta perché la traduzione è inaffidabile (0-0,95)"
+    "NUXIVA_TRANSLATION_FLOOR": "Soglia sotto cui una lingua non viene tradotta perché la traduzione è inaffidabile (0-0,95)",
+    "NUXIVA_FAST_LANE_UNITS": "Lunghezza massima, in unità di parole, di una domanda per la corsia rapida"
   },
   "reflex": {
     "temporal_morning": "Buongiorno",

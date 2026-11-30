@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": { "it": "Corsia rapida valida in ogni lingua", "en": "Fast lane works in every language", "fr": "Voie rapide valable dans toutes les langues", "es": "Carril rápido válido en todos los idiomas" },
+  "features": [{ "it": "Le domande brevi ricevono risposta immediata in qualsiasi lingua: se serve altro, la risposta passa da sola al percorso completo. Se succede troppo spesso, la corsia si disattiva da sola.", "en": "Short questions get an immediate answer in any language: when more is needed, the request moves to the full path on its own. If that happens too often, the lane turns itself off.", "fr": "Les questions courtes reçoivent une réponse immédiate dans toutes les langues : si besoin de plus, la demande passe d'elle-même au parcours complet. Si cela arrive trop souvent, la voie se désactive seule.", "es": "Las preguntas cortas reciben respuesta inmediata en cualquier idioma: si hace falta más, la petición pasa sola al recorrido completo. Si ocurre demasiado, el carril se desactiva solo." }]
+}
