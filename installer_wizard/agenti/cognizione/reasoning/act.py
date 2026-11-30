@@ -23,9 +23,10 @@ def active() -> bool:
 def _reply(report: dict, invoker: Invoker, lang: str) -> str:
     done = [s for s in report["steps"] if s["status"] in DONE and s.get("output")]
     text = done[-1]["output"] if done else ""
-    if not report["complete"]:
-        text = f"{text}\n{traces.message('partial', lang)}".strip()
-    return text
+    notes = [traces.message(key, lang) for key, hit in (("contradicted", any(s["status"] == "contradicted" for s in report["steps"])),
+                                                         ("unverified", bool(report.get("unverified"))),
+                                                         ("partial", not report["complete"])) if hit]
+    return "\n".join([text, *notes]).strip()
 
 
 async def attempt(text: str, role: str, lang: str) -> dict | None:

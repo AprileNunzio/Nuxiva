@@ -50,7 +50,7 @@ def tool_contract(row: dict, schema_of) -> dict | None:
     tags = ["tool"] + (["inferred"] if inferred else []) + ([row["agent"]] if ID.fullmatch(row.get("agent") or "") else [])
     return {"id": name, "version": 1, "origin": "local", "summary": summary(row.get("description")),
             "inputs": inputs_of(name, schema_of), "output": "text", "effects": effects, "reversible": reversible,
-            "min_role": "family" if row.get("full_only") or not reversible else "guest", "nodes": [NODE], "tags": tags[:12]}
+            "verifiable": callable(row.get("verify")), "min_role": "family" if row.get("full_only") or not reversible else "guest", "nodes": [NODE], "tags": tags[:12]}
 
 
 def connector_contract(name: str, description: str) -> dict | None:

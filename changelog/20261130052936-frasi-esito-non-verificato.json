@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": {
+    "it": "Nuxiva dice «fatto» solo quando lo ha verificato",
+    "en": "Nuxiva says \"done\" only when it has verified it",
+    "fr": "Nuxiva ne dit « fait » que lorsqu'il l'a vérifié",
+    "es": "Nuxiva dice «hecho» solo cuando lo ha verificado"
+  },
+  "features": [
+    {
+      "it": "Con il motore di ragionamento attivo, se un'azione non si può verificare Nuxiva lo dice; se il controllo la smentisce non la dà per fatta.",
+      "en": "With the reasoning engine active, Nuxiva says so when an action cannot be verified, and never counts it as done when the check contradicts it.",
+      "fr": "Avec le moteur de raisonnement actif, Nuxiva le dit quand une action ne peut pas être vérifiée et ne la compte jamais comme faite si la vérification la contredit.",
+      "es": "Con el motor de razonamiento activo, Nuxiva lo dice cuando una acción no se puede verificar y nunca la da por hecha si la comprobación la desmiente."
+    }
+  ]
+}

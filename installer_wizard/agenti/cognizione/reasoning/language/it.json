@@ -8,6 +8,8 @@
     "Il journal delle esecuzioni è cifrato e impedisce invii duplicati dopo un riavvio."
   ],
   "messages": {
-    "partial": "Ho completato solo una parte del piano: il resto richiede un controllo."
+    "partial": "Ho completato solo una parte del piano: il resto richiede un controllo.",
+    "unverified": "L'ho fatto, ma non ho potuto verificare che sia andato a buon fine.",
+    "contradicted": "Il controllo dice che un'azione non è riuscita: non la considero fatta."
   }
 }

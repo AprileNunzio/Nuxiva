@@ -12,8 +12,8 @@ STEP_TIMEOUT = 240
 REFUSED = ("ERRORE", "NEGATO")
 
 
-def _ok(output: str) -> str:
-    return json.dumps({"ok": True, "output": output}, ensure_ascii=False)
+def _ok(output: str, evidence: str = "unverified") -> str:
+    return json.dumps({"ok": True, "output": output, "evidence": evidence}, ensure_ascii=False)
 
 
 def _fail(kind: str) -> str:
@@ -84,6 +84,10 @@ class Invoker:
             if refusal or registry.needs_confirm(name, args):
                 return _fail("permanent")
             result = await runner.run_as(name, args)
+        except runner.NotVerified as exc:
+            self.errors.append(f"{name}: {str(exc)[:160]}")
+            self.agent = name
+            return _ok(str(exc)[:400], "contradicted")
         except PermissionError as exc:
             self.errors.append(f"{name}: {str(exc)[:160]}")
             return _fail("permanent")
@@ -97,4 +101,4 @@ class Invoker:
             self.errors.append(f"{name}: {result[:160]}")
             return _fail("permanent")
         self.agent = name
-        return _ok(result)
+        return _ok(result, "verified" if callable(registry.TOOLS[name].get("verify")) else "unverified")
