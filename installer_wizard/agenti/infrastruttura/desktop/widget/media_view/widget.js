@@ -65,7 +65,11 @@
 
   const VIEWS = { image, gallery, web, mail };
 
-  function stop(el) { clearInterval(el._mvT); el._mvT = 0; }
+  function stop(el) {
+    clearInterval(el._mvT);
+    el._mvT = 0;
+    if (el._mvRO) { el._mvRO.disconnect(); el._mvRO = null; }
+  }
 
   function pick(el, i) {
     const imgs = el.querySelectorAll(".mv-stage > .mv-img"), thumbs = el.querySelectorAll(".mv-thumb");
@@ -85,6 +89,10 @@
     el.querySelectorAll(".mv-read").forEach((read) => {
       requestAnimationFrame(() => fade(read));
       read.addEventListener("scroll", () => fade(read), { passive: true });
+      if (window.ResizeObserver) {
+        el._mvRO = el._mvRO || new ResizeObserver((entries) => entries.forEach((e) => fade(e.target)));
+        el._mvRO.observe(read);
+      }
     });
     const thumbs = el.querySelector(".mv-thumbs");
     if (!thumbs) return;

@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": { "it": "Visore: niente spazio vuoto sotto i testi brevi", "en": "Viewer: no empty space under short texts", "fr": "Visionneuse : plus d'espace vide sous les textes courts", "es": "Visor: sin espacio vacío bajo los textos cortos" },
+  "fixes": [{ "it": "Nel visore le email e le pagine brevi non lasciano più uno spazio vuoto prima degli allegati: la sfumatura compare solo quando il testo scorre davvero.", "en": "In the viewer, short emails and pages no longer leave empty space before attachments: the fade appears only when the text actually scrolls.", "fr": "Dans la visionneuse, les e-mails et pages courts ne laissent plus d'espace vide avant les pièces jointes : le fondu n'apparaît que si le texte défile vraiment.", "es": "En el visor, los correos y páginas cortos ya no dejan un espacio vacío antes de los adjuntos: el desvanecido aparece solo cuando el texto se desplaza de verdad." }]
+}
