@@ -12,6 +12,7 @@ from pathlib import Path
 import psutil
 
 from agenti._registry import AgentRegistry, root
+from backend import install_profile
 from config import AGENTS_DIR, EDITABLE_KEYS, STATE_DIR, is_secret, read_env, write_env
 from state import store
 
@@ -171,6 +172,8 @@ class Registry:
                 return value
             if value == "0":
                 return "0"
+        if not (t.get("env") and read_env().get(t["env"], "")) and install_profile.starts_off(m["id"], m):
+            return "0"
         if t.get("initial") in MODES and not (t.get("env") and read_env().get(t["env"], "")):
             return t["initial"]
         if t.get("hook") and t["hook"] in self.hooks:

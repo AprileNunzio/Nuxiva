@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": {
+    "it": "Profilo leggero: parti solo con ciò che serve",
+    "en": "Light profile: start only with what you need",
+    "fr": "Profil léger : démarrez seulement avec ce qu'il faut",
+    "es": "Perfil ligero: empieza solo con lo necesario"
+  },
+  "features": [
+    {
+      "it": "Nuovo profilo leggero: con NUXIVA_PROFILE=light partono solo chat, voce, Telegram, Google e le funzioni di base, e tutto il resto si attiva quando serve dal pannello funzioni.",
+      "en": "New light profile: with NUXIVA_PROFILE=light only chat, voice, Telegram, Google and the basics start, and everything else can be turned on when needed from the features panel.",
+      "fr": "Nouveau profil léger : avec NUXIVA_PROFILE=light seuls le chat, la voix, Telegram, Google et l'essentiel démarrent, et tout le reste s'active au besoin depuis le panneau des fonctions.",
+      "es": "Nuevo perfil ligero: con NUXIVA_PROFILE=light solo arrancan el chat, la voz, Telegram, Google y lo básico, y todo lo demás se activa cuando hace falta desde el panel de funciones."
+    }
+  ]
+}
