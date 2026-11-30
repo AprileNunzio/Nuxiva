@@ -231,8 +231,7 @@ async def assistant_chat(text: str, device: str, heard_lang: str | None = None, 
     operations.chat(device, flow.tracker.id if flow.tracker else "", result)
     if isinstance(result.get("ui"), dict):
         result["ui"].setdefault("presence", presence(result["reply"], result["ui"]))
-        volume = shaping_decide.gain(reply_ctx)
-        if volume < 1.0:
+        if (volume := shaping_decide.gain(reply_ctx)) < 1.0:
             result["ui"].setdefault("voice", {"gain": volume})
     if not internal:
         dialogue.remember(device, said, result["reply"], result.get("intent", ""), _speaker_name(heard.get("speaker") or ""))

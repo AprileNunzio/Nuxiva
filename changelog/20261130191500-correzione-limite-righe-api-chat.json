@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": {
+    "it": "Correzione interna al modulo della chat",
+    "en": "Internal fix to the chat module",
+    "fr": "Correction interne du module de chat",
+    "es": "Corrección interna del módulo de chat"
+  },
+  "fixes": [
+    {
+      "it": "Sistemato un file della chat che superava il limite di righe del progetto; nessun cambiamento visibile nell'uso.",
+      "en": "Fixed a chat file that exceeded the project line limit; no visible change in use.",
+      "fr": "Correction d'un fichier du chat dépassant la limite de lignes du projet ; aucun changement visible à l'usage.",
+      "es": "Corregido un archivo del chat que superaba el límite de líneas del proyecto; sin cambios visibles en el uso."
+    }
+  ]
+}
