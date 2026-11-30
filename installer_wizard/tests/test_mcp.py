@@ -7,7 +7,7 @@ from unittest import mock
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from agenti.capabilities import api, audit, mcp, schema, tokens
+from agenti.capabilities import api, audit, consent, mcp, schema, tokens
 
 
 def rpc(method: str, params: dict | None = None, ident: int | None = 1) -> dict:
@@ -99,11 +99,23 @@ class ProtocolTest(TokenBase):
 
     def test_risky_actions_need_a_risky_token_and_an_explicit_confirmation(self):
         args = {"agent": "music", "key": "NUXIVA_PASSWORD", "value": "x"}
+        consent.clear()
+        forged = self.ask(self.risky, "tools/call", {"name": "agent_set", "arguments": {**args, "_confirm": True}})["result"]
+        self.assertTrue(forged["isError"])
+        self.assertIn("non è più accettato", forged["content"][0]["text"])
         refused = self.ask(self.risky, "tools/call", {"name": "agent_set", "arguments": args})["result"]
         self.assertTrue(refused["isError"])
-        self.assertIn("_confirm", refused["content"][0]["text"])
-        confirmed = self.ask(self.risky, "tools/call", {"name": "agent_set", "arguments": {**args, "_confirm": True}})["result"]
+        ticket = consent.pending()[0]["id"]
+        self.assertIn(ticket, refused["content"][0]["text"])
+        early = self.ask(self.risky, "tools/call", {"name": "agent_set", "arguments": {**args, "_consent": ticket}})["result"]
+        self.assertIn("non ancora data", early["content"][0]["text"])
+        changed = self.ask(self.risky, "tools/call", {"name": "agent_set", "arguments": {**args, "value": "y", "_consent": ticket}})["result"]
+        self.assertIn("non corrisponde", changed["content"][0]["text"])
+        self.assertTrue(consent.decide(ticket, True, "nunzio"))
+        confirmed = self.ask(self.risky, "tools/call", {"name": "agent_set", "arguments": {**args, "_consent": ticket}})["result"]
         self.assertIn("non ha l'impostazione", confirmed["content"][0]["text"])
+        replayed = self.ask(self.risky, "tools/call", {"name": "agent_set", "arguments": {**args, "_consent": ticket}})["result"]
+        self.assertIn("scaduto o sconosciuto", replayed["content"][0]["text"])
         delegated = self.ask(self.safe, "tools/call", {"name": "agent_ask", "arguments": {"agent": "agent", "tool": "run_command", "args": {"command": "ls"}}})
         self.assertIn("error", delegated)
 

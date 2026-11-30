@@ -25,7 +25,7 @@ Qualsiasi assistente AI, locale o cloud, deve poter scoprire e usare tutto ciò 
 2. Copia la configurazione mostrata (il token compare una sola volta) nel client.
 3. Due livelli di token:
    - **standard**: musica, telecamere, widget, coordinamento, letture;
-   - **accesso completo**: tutti gli strumenti, anche file, comandi, impostazioni e fucina. Le azioni delicate richiedono `_confirm=true` dopo la conferma dell'utente.
+   - **accesso completo**: tutti gli strumenti, anche file, comandi, impostazioni e fucina. Le azioni delicate restituiscono un codice `_consent`: la persona le conferma o le rifiuta nel pannello **Strumenti MCP** (entro 120 secondi) e solo dopo il client richiama lo strumento con gli stessi argomenti e `_consent`. Il client non può confermare da solo: `_confirm` viene rifiutato.
 4. Per revocare: pulsante **Revoca** accanto al token.
 
 Cosa vede il client:

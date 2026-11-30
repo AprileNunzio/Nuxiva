@@ -43,6 +43,13 @@
     "verdict_completed": "Completata",
     "verdict_denied": "Negata",
     "verdict_failed": "Fallita",
-    "verdict_timed_out": "Scaduta"
+    "verdict_timed_out": "Scaduta",
+    "consents_title": "Conferme richieste dai client",
+    "consents_hint": "Un client MCP chiede di eseguire un'azione delicata. Solo tu puoi confermarla: il client non può farlo da solo.",
+    "consents_empty": "Nessuna conferma in attesa",
+    "consents_waiting": "{n} in attesa",
+    "consent_approve": "Conferma",
+    "consent_deny": "Rifiuta",
+    "consent_from": "da {client}, scade tra {s} s"
   }
 }

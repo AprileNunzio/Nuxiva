@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": {
+    "it": "Le azioni delicate chieste dai client MCP le conferma solo la persona",
+    "en": "Sensitive actions requested by MCP clients are confirmed only by the person",
+    "fr": "Les actions sensibles demandées par les clients MCP ne sont confirmées que par la personne",
+    "es": "Las acciones delicadas pedidas por los clientes MCP solo las confirma la persona"
+  },
+  "features": [
+    {
+      "it": "Nell'app Strumenti MCP compaiono le conferme in attesa con strumento, client e argomenti: Conferma o Rifiuta entro 120 secondi.",
+      "en": "The MCP Tools app shows waiting confirmations with tool, client and arguments: Confirm or Refuse within 120 seconds.",
+      "fr": "L'application Outils MCP affiche les confirmations en attente avec outil, client et arguments : Confirmer ou Refuser sous 120 secondes.",
+      "es": "La app Herramientas MCP muestra las confirmaciones pendientes con herramienta, cliente y argumentos: Confirmar o Rechazar en 120 segundos."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Un client MCP non può più confermarsi da solo un'azione delicata: la conferma vale una sola volta, solo per quel client e per quegli argomenti esatti.",
+      "en": "An MCP client can no longer confirm a sensitive action by itself: a confirmation works once, only for that client and those exact arguments.",
+      "fr": "Un client MCP ne peut plus confirmer seul une action sensible : une confirmation vaut une seule fois, pour ce client et ces arguments exacts.",
+      "es": "Un cliente MCP ya no puede confirmarse solo una acción delicada: la confirmación vale una sola vez, solo para ese cliente y esos argumentos exactos."
+    }
+  ]
+}

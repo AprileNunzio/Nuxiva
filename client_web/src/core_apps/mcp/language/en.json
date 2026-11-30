@@ -43,6 +43,13 @@
     "verdict_completed": "Completed",
     "verdict_denied": "Denied",
     "verdict_failed": "Failed",
-    "verdict_timed_out": "Timed out"
+    "verdict_timed_out": "Timed out",
+    "consents_title": "Confirmations requested by clients",
+    "consents_hint": "An MCP client asks to run a sensitive action. Only you can confirm it: the client cannot do it by itself.",
+    "consents_empty": "No confirmation waiting",
+    "consents_waiting": "{n} waiting",
+    "consent_approve": "Confirm",
+    "consent_deny": "Refuse",
+    "consent_from": "from {client}, expires in {s} s"
   }
 }

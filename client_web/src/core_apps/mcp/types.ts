@@ -63,3 +63,12 @@ export interface McpAudit {
   readonly head: string;
   readonly records: readonly McpAuditRecord[];
 }
+
+export interface McpConsent {
+  readonly id: string;
+  readonly label: string;
+  readonly tool: string;
+  readonly args: Readonly<Record<string, string>>;
+  readonly at: number;
+  readonly expires_in: number;
+}

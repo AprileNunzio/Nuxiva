@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse, Response, StreamingResponse
 from access import require_admin, session_user
 from agenti.agent import registry
 from agenti.agent.paths import level
-from agenti.capabilities import audit, catalog, manifest, mcp, schema, tokens
+from agenti.capabilities import audit, catalog, consent, manifest, mcp, schema, tokens
 
 public_routes = APIRouter()
 admin_routes = APIRouter()
@@ -59,6 +59,20 @@ async def token_revoke(token_id: str, _: str = Depends(require_admin)):
 @admin_routes.get("/api/mcp/audit")
 async def calls(_: str = Depends(require_admin)):
     return {"calls": audit.recent()}
+
+
+@admin_routes.get("/api/mcp/consents")
+async def consent_list(_: str = Depends(require_admin)):
+    return {"consents": consent.pending()}
+
+
+@admin_routes.post("/api/mcp/consents/{consent_id}/{choice}")
+async def consent_decide(consent_id: str, choice: str, user: str = Depends(require_admin)):
+    if choice not in ("approve", "deny"):
+        raise HTTPException(404, "Scelta sconosciuta")
+    if not consent.decide(consent_id, choice == "approve", user):
+        raise HTTPException(404, "Conferma scaduta o sconosciuta")
+    return {"ok": True}
 
 
 def authorize(request: Request) -> dict:

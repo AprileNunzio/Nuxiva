@@ -7,7 +7,7 @@ from agenti.authz.principal import act_as, current
 from agenti.authz.access_control import allows, principal_for_role
 from agenti.authz import risk
 from agenti.authz.policy import policy
-from agenti.capabilities import audit, catalog, schema
+from agenti.capabilities import audit, catalog, consent, schema
 from agenti.sentinel.collectors import operations
 from agenti.team import roster, runner
 
@@ -16,7 +16,8 @@ INFO = {"name": "nuxiva-os", "version": "5.8.25"}
 SAFE_AGENTS = {"music", "cameras", "desktop", "agent", "whiteboard", "hands"}
 SCOPED_READ = frozenset({"firewall_status", "firewall_incidents", "firewall_trusted"})
 INSTRUCTIONS = ("Nuxiva OS: ogni strumento appartiene a un agente con una priorità. Leggi il prompt «panoramica» e le risorse nuxiva://capabilities e "
-                "nuxiva://team per sapere cosa fa la squadra. Le azioni delicate richiedono _confirm=true dopo la conferma dell'utente.")
+                "nuxiva://team per sapere cosa fa la squadra. Le azioni delicate restituiscono un codice _consent: la persona le conferma nell'app Nuxiva "
+                "(Strumenti MCP) e solo dopo richiami lo stesso strumento con gli stessi argomenti e _consent.")
 
 
 class RpcError(Exception):
@@ -59,15 +60,18 @@ async def call(params: dict, token: dict) -> dict:
     args = dict(params.get("arguments") or {})
     if name not in visible(token):
         raise RpcError(-32602, f"strumento «{name}» sconosciuto o non consentito a questo token")
-    confirmed = args.pop("_confirm", False) is True
+    if "_confirm" in args:
+        return text("_confirm non è più accettato: la conferma la dà solo la persona nell'app Nuxiva. Richiama senza _confirm per ottenere un codice _consent", True)
+    ticket = args.pop("_consent", None)
     missing = [k for k in schema.input_schema(name)["required"] if k not in args]
     if missing:
         return text(f"mancano gli argomenti: {', '.join(missing)}", True)
     if registry.needs_confirm(name, args):
         if not token["risky"]:
             return text("azione che richiede la conferma dell'utente: questo token non può eseguirla", True)
-        if not confirmed:
-            return text("azione delicata: chiedi conferma all'utente e richiama con _confirm=true", True)
+        refusal = consented(ticket, token, name, args)
+        if refusal:
+            return refusal
     started = time.time()
     principal = principal_for_role(token.get("role", "administrator" if token["risky"] else "operator"), f"mcp:{token.get('id') or 'token'}")
     acting = act_as(principal)
@@ -79,6 +83,23 @@ async def call(params: dict, token: dict) -> dict:
         current.reset(acting)
     audit.record(token, "tools/call", name, not reply["isError"], (time.time() - started) * 1000)
     return reply
+
+
+def consented(ticket: object, token: dict, name: str, args: dict) -> dict | None:
+    if ticket is None:
+        try:
+            ident = consent.request(token["id"], token.get("label", ""), name, args)
+        except OverflowError:
+            return text("troppe conferme in attesa: riprova più tardi", True)
+        return text(f"azione delicata in attesa: la persona deve confermarla nell'app Nuxiva (Strumenti MCP) entro {int(consent.TTL)} secondi, "
+                    f"poi richiama con gli stessi argomenti e _consent={ident}", True)
+    verdict = consent.redeem(ticket, token["id"], name, args)
+    if verdict == "approved":
+        return None
+    return text({"pending": "conferma non ancora data dalla persona: riprova tra poco con lo stesso _consent",
+                 "denied": "la persona ha rifiutato questa azione",
+                 "mismatch": "il codice _consent non corrisponde a questo strumento, a questi argomenti o a questo token",
+                 "expired": "codice _consent scaduto o sconosciuto: richiama senza _consent per chiederne uno nuovo"}.get(verdict, "codice _consent non valido"), True)
 
 
 def read(params: dict, token: dict) -> dict:
