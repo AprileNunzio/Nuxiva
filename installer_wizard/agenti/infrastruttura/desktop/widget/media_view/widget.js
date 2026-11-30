@@ -63,7 +63,17 @@
       ${attachments.length ? `<ul class="mv-att">${attachments.map((a) => `<li>${ctx.icon("file")}<span>${ctx.esc(a)}</span></li>`).join("")}</ul>` : ""}`;
   }
 
-  const VIEWS = { image, gallery, web, mail };
+  function feed(d, ctx) {
+    const items = ctx.arr(d.items, 8).filter((i) => i && typeof i === "object" && ctx.str(i.title, 200));
+    if (!items.length) return ctx.empty(ctx.t("nothing"));
+    return `<ul class="mv-feed">${items.map((i) => {
+      const when = i.published ? ctx.when(i.published, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+      return `<li class="mv-item">${i.image ? picture(i.image, ctx, "", "mv-thumb-img") : ""}
+        <span class="mv-itext"><b>${ctx.esc(ctx.str(i.title, 200))}</b>${ctx.str(i.summary, 320) ? `<small>${ctx.esc(ctx.str(i.summary, 320))}</small>` : ""}${meta([ctx.str(i.host, 120), when], ctx)}</span></li>`;
+    }).join("")}</ul>`;
+  }
+
+  const VIEWS = { image, gallery, web, mail, feed };
 
   function stop(el) {
     clearInterval(el._mvT);
@@ -123,6 +133,7 @@
       if (data.kind === "gallery") return ctx.str(data.caption, 120) || ctx.count("say_photos", ctx.arr(data.items, 12).length);
       if (data.kind === "web") return ctx.str(data.title, 120) || ctx.t("say_page");
       if (data.kind === "mail") return ctx.str(data.subject, 120) || ctx.t("say_mail");
+      if (data.kind === "feed") return ctx.str(data.title, 120) || ctx.count("say_news", ctx.arr(data.items, 8).length);
       return ctx.t("say_nothing");
     },
     render,

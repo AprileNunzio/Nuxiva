@@ -8,7 +8,7 @@ import httpx
 import numpy as np
 
 from agenti import _widget_check
-from agenti.desktop.media import fetch, guard, images, reader, service
+from agenti.desktop.media import feed, fetch, guard, images, reader, service
 from agenti.desktop.media.guard import MediaError
 from agenti.desktop.media.vault import Vault, vault
 
@@ -166,6 +166,41 @@ class ServiceTest(unittest.TestCase):
         self.assertEqual(card["subject"], "Ciao")
         self.assertEqual(card["body"], "Riga 1\n\nRiga 2")
         self.assertEqual(card["kind"], "mail")
+
+
+RSS = b"""<?xml version="1.0"?><rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Notizie</title>
+<item><title>Primo titolo</title><link>https://news.example/a</link><pubDate>Mon, 30 Nov 2026 10:00:00 GMT</pubDate>
+<description>&lt;p&gt;Riassunto con &lt;script&gt;alert(1)&lt;/script&gt;&lt;b&gt;testo&lt;/b&gt; abbastanza lungo da essere tenuto nel riepilogo.&lt;/p&gt;</description>
+<media:content url="https://news.example/i.jpg" type="image/jpeg"/></item>
+<item><title>Secondo</title><link>https://news.example/b</link></item></channel></rss>"""
+
+
+class FeedTest(unittest.TestCase):
+    def test_parses_text_only_entries(self):
+        parsed = feed.parse(RSS, "https://news.example/feed")
+        self.assertEqual(parsed.title, "Notizie")
+        self.assertEqual([e.title for e in parsed.entries], ["Primo titolo", "Secondo"])
+        first = parsed.entries[0]
+        self.assertEqual(first.image, "https://news.example/i.jpg")
+        self.assertEqual(first.host, "news.example")
+        self.assertNotIn("alert", first.summary)
+        self.assertIn("testo", first.summary)
+
+    def test_entities_and_garbage_are_refused(self):
+        bomb = b'<?xml version="1.0"?><!DOCTYPE x [<!ENTITY a "aaaa">]><rss><channel><item><title>&a;</title></item></channel></rss>'
+        for raw in (bomb, b"not xml", b"<rss><channel></channel></rss>"):
+            with self.subTest(raw=raw[:20]), self.assertRaises(MediaError):
+                feed.parse(raw, "https://x.example/")
+
+    def test_feed_card_goes_through_the_vault(self):
+        def handler(request):
+            if request.url.path == "/i.jpg":
+                return httpx.Response(200, headers={"content-type": "image/jpeg"}, content=jpeg_with_exif())
+            return httpx.Response(200, headers={"content-type": "application/rss+xml"}, content=RSS)
+        card = asyncio.run(service.feed_card("https://news.example/feed", resolver_for({}), httpx.MockTransport(handler)))
+        self.assertEqual(card["kind"], "feed")
+        self.assertTrue(card["items"][0]["image"]["src"].startswith("/api/media/blob/"))
+        self.assertIsNone(card["items"][1]["image"])
 
 
 class WidgetTest(unittest.TestCase):

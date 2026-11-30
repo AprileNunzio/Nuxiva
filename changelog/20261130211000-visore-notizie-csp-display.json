@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": {
+    "it": "Notizie nel visore e controllo di sicurezza del display",
+    "en": "News in the viewer and display security check",
+    "fr": "Actualités dans la visionneuse et contrôle de sécurité de l'écran",
+    "es": "Noticias en el visor y control de seguridad de la pantalla"
+  },
+  "features": [
+    {
+      "it": "Nuxiva può mostrare sul display le ultime notizie di un feed RSS o Atom, con titolo, riassunto e immagini rotonde sfumate, tutto ripulito dal server.",
+      "en": "Nuxiva can show the latest headlines of an RSS or Atom feed on the display, with title, summary and soft round pictures, all sanitized by the server.",
+      "fr": "Nuxiva peut afficher les dernières actualités d'un flux RSS ou Atom, avec titre, résumé et images rondes estompées, le tout nettoyé par le serveur.",
+      "es": "Nuxiva puede mostrar las últimas noticias de un feed RSS o Atom, con título, resumen e imágenes redondas difuminadas, todo depurado por el servidor."
+    },
+    {
+      "it": "La pagina del display segnala al server i contenuti che una politica di sicurezza stretta bloccherebbe, così potremo attivarla senza rompere nulla.",
+      "en": "The display page reports to the server the content a strict security policy would block, so we can enable it without breaking anything.",
+      "fr": "La page de l'écran signale au serveur le contenu qu'une politique de sécurité stricte bloquerait, afin de pouvoir l'activer sans rien casser.",
+      "es": "La página de la pantalla informa al servidor del contenido que bloquearía una política de seguridad estricta, para poder activarla sin romper nada."
+    }
+  ]
+}

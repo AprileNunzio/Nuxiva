@@ -18,7 +18,7 @@ TOOLS: dict[str, Risk] = {
     "team_roster": Risk.INFO, "agent_info": Risk.INFO, "agent_inbox": Risk.INFO, "agent_valuta": Risk.INFO, "ceo_overview": Risk.INFO, "list_automations": Risk.INFO,
     "list_tasks": Risk.INFO, "list_custom_tools": Risk.INFO, "music_now": Risk.INFO, "music_search": Risk.INFO,
     "music_outputs": Risk.INFO,
-    "show_widget": Risk.HOME, "show_image": Risk.HOME, "show_gallery": Risk.HOME, "show_web": Risk.HOME, "hide_widget": Risk.HOME, "move_widget": Risk.HOME, "avatar": Risk.HOME,
+    "show_widget": Risk.HOME, "show_image": Risk.HOME, "show_gallery": Risk.HOME, "show_web": Risk.HOME, "show_feed": Risk.HOME, "hide_widget": Risk.HOME, "move_widget": Risk.HOME, "avatar": Risk.HOME,
     "show_model": Risk.HOME, "run_automation": Risk.FILES, "toggle_automation": Risk.FILES, "emit_event": Risk.FILES,
     "agent_tell": Risk.FILES, "agent_ask": Risk.HOME, "ceo_delegate": Risk.FILES, "close_camera": Risk.HOME, "music_control": Risk.HOME,
     "music_play": Risk.HOME,

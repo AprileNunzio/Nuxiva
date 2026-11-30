@@ -2,7 +2,7 @@ import asyncio
 from datetime import datetime
 
 from agenti.desktop.desk import desk
-from agenti.desktop.media import fetch, images, reader
+from agenti.desktop.media import feed, fetch, images, reader
 from agenti.desktop.media.guard import MediaError
 from agenti.desktop.media.text import body, clean
 from agenti.desktop.media.vault import vault
@@ -52,6 +52,22 @@ async def web_card(url: str, resolver=None, transport=None) -> dict:
     return {"kind": "web", "title": page.title, "description": page.description, "site": page.site or got.host,
             "author": page.author, "published": page.published, "host": got.host, "image": cover,
             "blocks": page.blocks, "words": words, "source": got.host}
+
+
+async def feed_card(url: str, resolver=None, transport=None) -> dict:
+    got = await fetch.get(url, feed.TYPES, PAGE_BYTES, resolver, transport)
+    parsed = await asyncio.to_thread(feed.parse, got.body, got.url)
+    covers = await asyncio.gather(*(picture(e.image, resolver, transport) if e.image else _none() for e in parsed.entries[:4]),
+                                  return_exceptions=True)
+    items = []
+    for index, entry in enumerate(parsed.entries):
+        cover = covers[index] if index < len(covers) and isinstance(covers[index], dict) else None
+        items.append({"title": entry.title, "summary": entry.summary, "published": entry.published, "host": entry.host, "image": cover})
+    return {"kind": "feed", "title": parsed.title, "items": items, "source": got.host}
+
+
+async def _none():
+    return None
 
 
 def mail_card(message: dict, text: str, attachments: list[str] | None = None, account: str = "") -> dict:

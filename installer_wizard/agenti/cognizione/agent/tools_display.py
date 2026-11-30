@@ -70,6 +70,12 @@ async def show_web(url: str) -> str:
     return await _media(media.web_card(url))
 
 
+@tool("show_feed", "mostra sul display le ultime notizie di un feed RSS o Atom https, con immagini ripulite",
+      {"url": "indirizzo https del feed"})
+async def show_feed(url: str) -> str:
+    return await _media(media.feed_card(url))
+
+
 @tool("hide_widget", "chiude un widget", {"id": "id del widget"})
 async def hide_widget(id: str) -> str:
     desk.hide(id)

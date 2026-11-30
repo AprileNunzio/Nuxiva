@@ -10,6 +10,7 @@ from agenti.desktop.camera_sessions import (
     SESSION_HEADER, TTL_SECONDS, camera_owner, camera_sessions, require_camera_enabled,
 )
 from agenti.desktop.desk import FILES, desk
+from agenti.desktop import csp
 from agenti.desktop.media import api as media_api
 from agenti.desktop.remote_presence import probe_kind, remote_presence, viewer
 from agenti.desktop.sources import PROVIDERS, SOURCES
@@ -21,6 +22,7 @@ public_routes = APIRouter()
 admin_routes = APIRouter()
 public_routes.add_api_route("/api/display/remote-media/camera/probe", probe_camera, methods=["POST"])
 public_routes.include_router(media_api.public_routes)
+public_routes.include_router(csp.public_routes)
 admin_routes.include_router(media_api.admin_routes)
 
 

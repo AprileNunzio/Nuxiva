@@ -17,6 +17,7 @@ from agenti.locale.api import page_language
 from settings import apply_config
 import display_events
 from snapshot import full_snapshot, shared_snapshot, sse, sse_delta
+from agenti.desktop import csp as display_csp
 from agenti.desktop.display_scope import remote_display_scope
 from state import INSTALL_LOG, store
 from steps import STEP_BY_ID
@@ -63,6 +64,8 @@ def _display_response(request: Request, res: Response) -> Response:
     if not has_display:
         res.set_cookie(auth.DISPLAY_COOKIE, auth.issue("display"), max_age=auth.SESSION_TTL,
                        httponly=True, samesite="lax", secure=request.url.scheme == "https", path="/")
+    for name, value in display_csp.headers().items():
+        res.headers[name] = value
     return res
 
 

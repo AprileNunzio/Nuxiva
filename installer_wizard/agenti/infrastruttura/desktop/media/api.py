@@ -11,7 +11,7 @@ admin_routes = APIRouter()
 HEADERS = {"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff",
            "Content-Security-Policy": "default-src 'none'; sandbox", "Cross-Origin-Resource-Policy": "same-origin",
            "Referrer-Policy": "no-referrer"}
-KINDS = {"image", "gallery", "web"}
+KINDS = {"image", "gallery", "web", "feed"}
 
 
 @public_routes.get("/api/media/blob/{token}")
@@ -38,6 +38,8 @@ async def media_show(request: Request, _: str = Depends(require_admin)):
         elif kind == "gallery":
             urls = payload.get("urls")
             data = await service.gallery_card(urls if isinstance(urls, list) else [], str(payload.get("caption") or ""))
+        elif kind == "feed":
+            data = await service.feed_card(str(payload.get("url") or ""))
         else:
             data = await service.web_card(str(payload.get("url") or ""))
     except MediaError as exc:

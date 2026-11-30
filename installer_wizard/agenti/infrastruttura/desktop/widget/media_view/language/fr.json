@@ -22,6 +22,8 @@
     "say_photos_other": "{{n}} photos",
     "say_page": "Page en mode lecture",
     "say_mail": "E-mail ouvert",
-    "say_nothing": "Rien à afficher"
+    "say_nothing": "Rien à afficher",
+    "say_news_one": "{{n}} actualité",
+    "say_news_other": "{{n}} actualités"
   }
 }

@@ -1952,6 +1952,104 @@
    ]
   },
   {
+   "id": "show_image",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show an image or photo from an https address on the display, sanitized by the server.",
+   "inputs": [
+    {
+     "name": "url",
+     "ty": "url",
+     "required": true
+    },
+    {
+     "name": "caption",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "show_gallery",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show a gallery of photos from https addresses on the display.",
+   "inputs": [
+    {
+     "name": "urls",
+     "ty": "json",
+     "required": true
+    },
+    {
+     "name": "caption",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "show_web",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show a web page in reading view on the display, text only without scripts.",
+   "inputs": [
+    {
+     "name": "url",
+     "ty": "url",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "show_feed",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show the latest headlines of an RSS or Atom feed on the display.",
+   "inputs": [
+    {
+     "name": "url",
+     "ty": "url",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
    "id": "hide_widget",
    "version": 1,
    "origin": "local",

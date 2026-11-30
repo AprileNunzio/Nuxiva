@@ -22,6 +22,8 @@
     "say_photos_other": "{{n}} photos",
     "say_page": "Page in reading view",
     "say_mail": "Email open",
-    "say_nothing": "Nothing to show"
+    "say_nothing": "Nothing to show",
+    "say_news_one": "{{n}} headline",
+    "say_news_other": "{{n}} headlines"
   }
 }
