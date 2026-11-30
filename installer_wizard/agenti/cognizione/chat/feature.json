@@ -30,6 +30,12 @@
       "label": "Risposte immediate alle domande generali semplici (senza strumenti)",
       "type": "bool",
       "default": "1"
+    },
+    {
+      "key": "NUXIVA_REPLY_BUDGET",
+      "label": "Lunghezza massima della parte parlata di una risposta, in caratteri (le risposte più lunghe vanno a schermo)",
+      "type": "number",
+      "default": "320"
     }
   ],
   "icon3d": "./icon.png",

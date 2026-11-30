@@ -1,5 +1,9 @@
 import re
 
+from agenti.chat.shaping import context as shaping_context
+from agenti.chat.shaping.decide import shape
+from agenti.chat.shaping.measure import measure
+
 _BULLET = re.compile(r"^\s*(?:[-*•]|\d+[.)])\s+(.*)")
 EXPLAIN_FIRST = re.compile(r"\b(spiega\w*|perch[ée]|come funziona|cos'?è|che cos'?è|differenz\w*|quando si usa|"
                            r"a cosa serve|mi (dici|racconti)|insegna\w*|impara\w*)\b", re.I)
@@ -103,9 +107,10 @@ def presence(reply: str, ui: dict) -> str:
 def plan_text(reply: str, question: str) -> tuple[str, dict]:
     lines = [ln.strip() for ln in reply.splitlines() if ln.strip()]
     bullets = [m.group(1) for ln in lines if (m := _BULLET.match(ln))]
-    if len(reply) <= 320 and len(bullets) < 3:
+    shaped = shape(shaping_context.current.get(), measure(reply), reply)
+    if not shaped.full:
         return reply, {"mode": "face"}
-    speech = " ".join(_sentences(reply)[:2])
+    speech = shaped.speak
     intro = [ln for ln in lines if not _BULLET.match(ln)]
     body = "\n\n".join(intro)
     panels = []

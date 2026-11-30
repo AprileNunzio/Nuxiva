@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": {
+    "it": "Le risposte si adattano a te: più brevi, più lunghe o a bassa voce",
+    "en": "Answers adapt to you: shorter, longer or at a low voice",
+    "fr": "Les réponses s'adaptent à vous : plus courtes, plus longues ou à voix basse",
+    "es": "Las respuestas se adaptan a ti: más cortas, más largas o en voz baja"
+  },
+  "features": [
+    {
+      "it": "Nuxiva decide da sola quanto della risposta leggere ad alta voce e quanto mostrare sullo schermo, in base a canale, ora, presenza di altre persone e a quanto tendi a interromperla o a chiedere approfondimenti. Funziona in qualsiasi lingua.",
+      "en": "Nuxiva decides by itself how much of an answer to read aloud and how much to show on screen, based on channel, time of day, presence of other people and how often you interrupt it or ask for more detail. It works in any language.",
+      "fr": "Nuxiva décide seule quelle part de la réponse lire à voix haute et quelle part afficher à l'écran, selon le canal, l'heure, la présence d'autres personnes et la fréquence de vos interruptions ou demandes de précisions. Cela fonctionne dans toutes les langues.",
+      "es": "Nuxiva decide por sí sola cuánto de la respuesta leer en voz alta y cuánto mostrar en pantalla, según el canal, la hora, la presencia de otras personas y la frecuencia con que la interrumpes o pides más detalle. Funciona en cualquier idioma."
+    },
+    {
+      "it": "Di notte o quando in stanza ci sono altre persone la voce si abbassa gradualmente e le risposte parlate si accorciano. La lunghezza di partenza si regola dalle impostazioni.",
+      "en": "At night or when other people are in the room the voice gradually lowers and spoken answers get shorter. The starting length can be tuned in the settings.",
+      "fr": "La nuit ou quand d'autres personnes sont dans la pièce, la voix baisse progressivement et les réponses parlées raccourcissent. La longueur de départ se règle dans les paramètres.",
+      "es": "De noche o cuando hay otras personas en la habitación la voz baja gradualmente y las respuestas habladas se acortan. La longitud inicial se ajusta en los ajustes."
+    }
+  ]
+}

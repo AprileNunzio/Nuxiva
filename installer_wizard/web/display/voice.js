@@ -223,7 +223,7 @@
 
     function setVolume(v) { volume = Math.max(0, Math.min(1, v)); if (gain) gain.gain.setTargetAtTime(volume, ctx.currentTime, 0.2); }
 
-    return { speak, stream, serverStream, stop, setVolume, isSpeaking: () => active };
+    return { speak, stream, serverStream, stop, setVolume, getVolume: () => volume, isSpeaking: () => active };
   })();
 
   function systemSpeak(text, lang, onStart) {
@@ -287,6 +287,7 @@
   };
 
   D.setVoiceVolume = (v) => Voice.setVolume(v);
+  D.getVoiceVolume = () => Voice.getVolume();
   D.voiceServerStream = () => Voice.serverStream();
   D.voiceStop = () => Voice.stop();
 

@@ -23,6 +23,7 @@ from agenti.brain.residency import primary
 from agenti.brain.trace import trace
 from agenti.capabilities import manifest as capabilities
 from agenti.chat import duplex_feed
+from agenti.chat.shaping import context as shaping_context, decide as shaping_decide
 from agenti.chat import addressee, assistant, brain_chain, brain_engine, intents, interrupt, personal_memory, speaker, streaming, turns, voice_id, wake
 from agenti.chat.dialogue import dialogue
 from agenti.chat.interactions import trail
@@ -189,6 +190,8 @@ async def assistant_chat(text: str, device: str, heard_lang: str | None = None, 
     async def core_call(query: str) -> dict:
         return await _core_call(query, device, speech_lang)
 
+    reply_ctx = shaping_context.build(device, principal.slug if principal else "", bool(heard.get("followup")))
+    shaping_context.activate(reply_ctx)
     flow = ChatJourney(said, text, device, heard.get("speaker") or "utente", internal=internal)
     enroll = voice_id.command(text)
     if guard.attempt(said) or guard.attempt(text):
@@ -228,6 +231,9 @@ async def assistant_chat(text: str, device: str, heard_lang: str | None = None, 
     operations.chat(device, flow.tracker.id if flow.tracker else "", result)
     if isinstance(result.get("ui"), dict):
         result["ui"].setdefault("presence", presence(result["reply"], result["ui"]))
+        volume = shaping_decide.gain(reply_ctx)
+        if volume < 1.0:
+            result["ui"].setdefault("voice", {"gain": volume})
     if not internal:
         dialogue.remember(device, said, result["reply"], result.get("intent", ""), _speaker_name(heard.get("speaker") or ""))
         trail.record(device, said, text, result, heard)

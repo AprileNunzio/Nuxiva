@@ -145,6 +145,19 @@
     box.hidden = false;
   }
 
+  let voiceBase = null;
+  function applyVoiceGain(ui) {
+    if (!D.setVoiceVolume || !D.getVoiceVolume) return;
+    const gain = ui.voice && Number(ui.voice.gain);
+    if (Number.isFinite(gain) && gain > 0 && gain < 1) {
+      if (voiceBase === null) voiceBase = D.getVoiceVolume();
+      D.setVoiceVolume(voiceBase * gain);
+    } else if (voiceBase !== null) {
+      D.setVoiceVolume(voiceBase);
+      voiceBase = null;
+    }
+  }
+
   function show(text, d, spoken = false) {
     D.answeredAt = Date.now();
     parseActions(d);
@@ -158,6 +171,7 @@
     D.setMode(ui.mode);
     if (ui.camera && D.setCamera) D.setCamera(ui.camera === "on");
     if (ui.agency && D.agency) D.agency.sync(ui.agency);
+    applyVoiceGain(ui);
     if (spoken) $("say").textContent = d.reply;
     else { D.typeInto($("say"), d.reply); D.speak(d.reply, d.lang); }
     if (ui.mode === "face" || ui.mode === "focus") setTimeout(() => D.refreshBrain(true), 1500);

@@ -9,7 +9,8 @@
   "settings": {
     "NUXIVA_ADDRESSEE_THRESHOLD": "Qué tan seguro debe estar de que le hablas antes de responder (0.2 tímido - 0.95 cauto)",
     "NUXIVA_ADDRESSEE_ALONE": "Confianza adicional cuando estás solo en la habitación (0 - 1)",
-    "NUXIVA_FAST_LANE": "Respuestas inmediatas a preguntas generales simples (sin herramientas)"
+    "NUXIVA_FAST_LANE": "Respuestas inmediatas a preguntas generales simples (sin herramientas)",
+    "NUXIVA_REPLY_BUDGET": "Longitud máxima de la parte hablada de una respuesta, en caracteres (las respuestas más largas van a la pantalla)"
   },
   "reflex": {
     "temporal_morning": "Buenos días",

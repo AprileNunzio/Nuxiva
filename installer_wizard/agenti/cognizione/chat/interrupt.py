@@ -5,6 +5,8 @@ import time
 import uuid
 from collections import OrderedDict
 
+from agenti.chat.shaping import learner
+
 log = logging.getLogger("nuxiva.chat.interrupt")
 
 TTL_SECONDS = 180.0
@@ -26,6 +28,7 @@ def _clean(text: str) -> str:
 
 def remember(device: str, spoken: str, unspoken: str, now: float | None = None) -> str:
     key, moment = str(device or "")[:MAX_DEVICE], time.time() if now is None else now
+    learner.flag_interrupt(key)
     ref = "ir-" + uuid.uuid4().hex[:16]
     with _lock:
         _entries[key] = {"ref": ref, "spoken": _clean(spoken), "unspoken": _clean(unspoken), "at": moment}
