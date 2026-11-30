@@ -1,0 +1,15 @@
+.widget.w-network_devices :is(.nd-types span, .nd-ic, .nd-new, .nd-unk, .nd-row.warn .nd-ic),
+.widget.w-ssh_sessions :is(.sh-alert, .sh-alert.warn, .sh-row, .sh-row.root, .sh-from em, .sh-from em.bad),
+.widget.w-kanban_board :is(.kb-col, .kb-col h5 b, .kb-col.done h5 b, .kb-card, .kb-col.doing .kb-card, .kb-tag),
+.widget.w-calculator :is(.calc-grid button, .calc-grid button.calc-eq, .calc-log button:hover, .calc-log button:focus-visible),
+.widget.w-sport_table :is(.st-tab, .st-tab.on, .st-me, .st-table tr.me td),
+.widget.w-sport_match :is(.sm-flash, .sm-flash.red, .sm-out, .sm-out.won, .sm-out.lost) { background: none; box-shadow: none; }
+.widget.w-ssh_sessions .sh-alert { border: 0; padding-left: 10px; box-shadow: inset 2px 0 0 currentColor; }
+.widget.w-ssh_sessions .sh-row.ext { box-shadow: inset 2px 0 0 var(--red); }
+.widget.w-sport_table .st-tab { border: 0; padding: 5px 4px; }
+.widget.w-sport_table .st-tab.on { color: rgb(var(--tone)); text-shadow: 0 0 12px rgba(var(--tone), 0.8); }
+.widget.w-calculator .calc-grid button.calc-eq { color: rgb(var(--tone)); text-shadow: 0 0 12px rgba(var(--tone), 0.8); }
+.widget.w-calculator .calc-grid button:active { transform: scale(0.94); opacity: 0.7; }
+.widget.w-kanban_board .kb-col { padding: 8px 0; }
+.widget.w-sport_table .st-table tr.me td { color: rgb(var(--tone)); }
+.widget.w-network_devices .nd-new, .widget.w-network_devices .nd-unk, .widget.w-ssh_sessions .sh-from em, .widget.w-sport_match .sm-out.won { padding-left: 0; padding-right: 0; }

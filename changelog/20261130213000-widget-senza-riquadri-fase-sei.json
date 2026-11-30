@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": {
+    "it": "Widget di rete, sicurezza, attività e sport senza riquadri",
+    "en": "Network, security, task and sports widgets without boxes",
+    "fr": "Widgets réseau, sécurité, tâches et sport sans cadres",
+    "es": "Widgets de red, seguridad, tareas y deporte sin recuadros"
+  },
+  "features": [
+    {
+      "it": "Dispositivi di rete, sessioni SSH, bacheca attività, calcolatrice e sport perdono righe, pillole e pulsanti con sfondo: restano testo, luce e una barra sottile per gli avvisi.",
+      "en": "Network devices, SSH sessions, task board, calculator and sports lose boxed rows, pills and filled buttons: text, glow and a thin bar for alerts remain.",
+      "fr": "Appareils réseau, sessions SSH, tableau des tâches, calculatrice et sport perdent lignes encadrées, pastilles et boutons remplis : restent le texte, la lueur et une fine barre pour les alertes.",
+      "es": "Dispositivos de red, sesiones SSH, tablero de tareas, calculadora y deporte pierden filas con recuadro, píldoras y botones rellenos: quedan el texto, el brillo y una barra fina para los avisos."
+    }
+  ]
+}
