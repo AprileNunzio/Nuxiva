@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": {
+    "it": "Corsia rapida per le domande generali semplici",
+    "en": "Fast lane for simple general questions",
+    "fr": "Voie rapide pour les questions générales simples",
+    "es": "Vía rápida para preguntas generales simples"
+  },
+  "features": [
+    {
+      "it": "Le domande generali brevi e autonome, come «qual è la capitale della Francia?», ricevono la risposta subito, mentre viene scritta, senza passare dall'instradamento completo. Comandi, casa, posta e richieste personali seguono il percorso di sempre.",
+      "en": "Short standalone general questions, such as \"what is the capital of France?\", are answered right away as the text is written, without going through the full routing. Commands, home, mail and personal requests follow the usual path.",
+      "fr": "Les questions générales courtes et autonomes, comme « quelle est la capitale de la France ? », reçoivent la réponse tout de suite, pendant qu'elle s'écrit, sans passer par l'aiguillage complet. Commandes, maison, courrier et demandes personnelles suivent le chemin habituel.",
+      "es": "Las preguntas generales breves e independientes, como «¿cuál es la capital de Francia?», reciben la respuesta al instante, mientras se escribe, sin pasar por el enrutamiento completo. Órdenes, casa, correo y peticiones personales siguen el camino de siempre."
+    },
+    {
+      "it": "Nuova impostazione per spegnere la corsia rapida: se qualcosa non ti convince basta disattivarla.",
+      "en": "New setting to turn the fast lane off: if something does not convince you, just disable it.",
+      "fr": "Nouveau réglage pour désactiver la voie rapide : si quelque chose ne vous convainc pas, il suffit de la désactiver.",
+      "es": "Nuevo ajuste para apagar la vía rápida: si algo no te convence, basta con desactivarla."
+    }
+  ]
+}

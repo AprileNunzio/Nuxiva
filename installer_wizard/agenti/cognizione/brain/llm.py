@@ -18,6 +18,7 @@ from agenti.brain.usage.ledger import usage_ledger
 from agenti.brain.residency import keep_alive, touch
 from agenti.cloud.catalog import is_cloud
 from agenti.cloud.client import CloudError, complete
+from agenti.cloud.stream import complete_stream
 
 _FENCE = re.compile(r"^```(?:json)?\s*|\s*```$", re.I)
 
@@ -142,7 +143,7 @@ def _govern(system: str) -> str:
 
 async def generate(prompt: str, *, as_json: bool = False, max_tokens: int | None = 500, temperature: float = 0.1,
                    kind: str = "deep", system: str = "", prefer: list[str] | None = None, timeout: float = 240,
-                   govern: bool = True, component: str = "", privacy: str = "", person: str = ""):
+                   govern: bool = True, component: str = "", privacy: str = "", person: str = "", on_token=None):
     if component:
         from agenti.brain.routing import assignment_service
         tuned = assignment_service.tuning(component)
@@ -176,10 +177,14 @@ async def generate(prompt: str, *, as_json: bool = False, max_tokens: int | None
         started = time.perf_counter()
         try:
             if is_cloud(model):
-                reply = await complete(model, [{"role": "user", "content": prompt}], system, max_tokens=max_tokens,
-                                       temperature=temperature, json_mode=as_json)
+                if on_token is not None and not as_json:
+                    reply = await complete_stream(model, [{"role": "user", "content": prompt}], system, max_tokens=max_tokens,
+                                                  temperature=temperature, on_token=on_token)
+                else:
+                    reply = await complete(model, [{"role": "user", "content": prompt}], system, max_tokens=max_tokens,
+                                           temperature=temperature, json_mode=as_json)
                 text = reply.text
-                if not as_json:
+                if not as_json and on_token is None:
                     token_sink.emit(text)
             else:
                 target = getattr(_ollama, "side_effect", None) or _ollama

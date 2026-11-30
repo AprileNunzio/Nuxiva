@@ -8,7 +8,8 @@
   ],
   "settings": {
     "NUXIVA_ADDRESSEE_THRESHOLD": "Confidence threshold required before responding (0.2 timid - 0.95 cautious)",
-    "NUXIVA_ADDRESSEE_ALONE": "Bonus confidence when alone in the room (0 - 1)"
+    "NUXIVA_ADDRESSEE_ALONE": "Bonus confidence when alone in the room (0 - 1)",
+    "NUXIVA_FAST_LANE": "Instant answers to simple general questions (no tools)"
   },
   "reflex": {
     "temporal_morning": "Good morning",

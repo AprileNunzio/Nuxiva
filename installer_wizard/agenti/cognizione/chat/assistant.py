@@ -16,6 +16,7 @@ from agenti.chat import context as request_context
 from agenti.chat.claims import ConnectorClaims
 from agenti.chat.compose import compose_generic
 from agenti.chat.intents import detect_intent
+from agenti.chat.fastlane import lane as fast_lane
 from agenti.chat.skill_dispatch import run_skill
 from agenti.chat.skills.people import person_info_skill
 from agenti.locale.pivot import pivot
@@ -127,6 +128,10 @@ async def handle(text: str, core_call, speech_lang: dict | None = None) -> dict:
     if visual is not None:
         return holo.follow(visual, text, lang)
     switched = bool((speech_lang or {}).get("switched"))
+    if not switched and fast_lane.eligible(text, CLAIMS):
+        quick = await fast_lane.answer(text, lang, started)
+        if quick is not None:
+            return quick
     routing = text if switched else await pivot.to_pivot(text, lang)
     from agenti.reasoning import act as reasoning, pipeline as reasoning_pipeline, shadow as reasoning_shadow
     role = reasoning_pipeline.role_of(acting().role)

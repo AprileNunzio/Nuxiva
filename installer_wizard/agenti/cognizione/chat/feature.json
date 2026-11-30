@@ -24,6 +24,12 @@
       "label": "Fiducia in più quando sei solo nella stanza (0 - 1)",
       "type": "number",
       "default": "0.35"
+    },
+    {
+      "key": "NUXIVA_FAST_LANE",
+      "label": "Risposte immediate alle domande generali semplici (senza strumenti)",
+      "type": "bool",
+      "default": "1"
     }
   ],
   "icon3d": "./icon.png",
