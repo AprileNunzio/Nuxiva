@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useI18n } from './I18nContext';
 import { useAssistantIdentity } from '../identity/IdentityContext';
 import { dictionaryText } from './dictionaryText';
+import { baseOf } from './resolveLanguage';
 
 const colocatedModules = (import.meta as any).glob(
   '/src/**/language/*.json',
@@ -115,6 +116,9 @@ export function useScopedI18n(scope: string) {
     }
     if (scopeData[lang]) {
       return scopeData[lang];
+    }
+    if (scopeData[baseOf(lang)]) {
+      return scopeData[baseOf(lang)];
     }
     if (scopeData['en']) {
       return scopeData['en'];

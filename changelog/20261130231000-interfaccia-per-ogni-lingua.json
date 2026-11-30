@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": { "it": "Interfaccia pronta per ogni lingua", "en": "Interface ready for every language", "fr": "Interface prête pour toutes les langues", "es": "Interfaz lista para cualquier idioma" },
+  "features": [{ "it": "L'interfaccia sceglie la lingua del browser anche nelle varianti regionali, usa l'inglese quando manca una traduzione e si dispone da destra a sinistra per arabo, ebraico, persiano e urdu.", "en": "The interface picks the browser language including regional variants, uses English when a translation is missing, and switches to right-to-left layout for Arabic, Hebrew, Persian and Urdu.", "fr": "L'interface choisit la langue du navigateur, variantes régionales comprises, utilise l'anglais quand une traduction manque et passe en lecture de droite à gauche pour l'arabe, l'hébreu, le persan et l'ourdou.", "es": "La interfaz elige el idioma del navegador, incluidas las variantes regionales, usa inglés cuando falta una traducción y pasa a disposición de derecha a izquierda para árabe, hebreo, persa y urdu." }]
+}

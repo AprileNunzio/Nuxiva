@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { SupportedLanguage, TRANSLATIONS, TranslationKey } from './translations';
 import { availableLanguages } from './languageRegistry';
+import { dictionaryFor, directionOf, resolveLanguage } from './resolveLanguage';
 
 interface I18nContextType {
   lang: SupportedLanguage;
@@ -11,15 +12,13 @@ interface I18nContextType {
 const I18nContext = createContext<I18nContextType | null>(null);
 
 export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [lang, setLangState] = useState<SupportedLanguage>(() => {
-    const saved = localStorage.getItem('nuxiva_ui_lang');
-    if (availableLanguages.includes(saved)) {
-      return saved;
-    }
-    const nav = navigator.language.slice(0, 2).toLowerCase();
-    if (availableLanguages.includes(nav)) return nav;
-    return availableLanguages.includes('it') ? 'it' : availableLanguages[0] || 'en';
-  });
+  const [lang, setLangState] = useState<SupportedLanguage>(() =>
+    resolveLanguage([localStorage.getItem('nuxiva_ui_lang'), ...navigator.languages, navigator.language], availableLanguages));
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = directionOf(lang);
+  }, [lang]);
 
   const setLang = (newLang: SupportedLanguage) => {
     setLangState(newLang);
@@ -27,8 +26,8 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const t = (key: TranslationKey): string => {
-    const dict = TRANSLATIONS[lang] || TRANSLATIONS.it;
-    return dict[key] || TRANSLATIONS.it[key] || key;
+    const dict = dictionaryFor<Record<string, string>>(TRANSLATIONS, lang);
+    return dict?.[key] || TRANSLATIONS.en[key] || key;
   };
 
   return (
@@ -52,7 +51,7 @@ export const ScopedI18nProvider: React.FC<{
   onChange: (lang: SupportedLanguage) => void;
   children: React.ReactNode;
 }> = ({ lang, onChange, children }) => (
-  <I18nContext.Provider value={{ lang, setLang: onChange, t: (key) => TRANSLATIONS[lang]?.[key] || TRANSLATIONS.it[key] || key }}>
+  <I18nContext.Provider value={{ lang, setLang: onChange, t: (key) => dictionaryFor<Record<string, string>>(TRANSLATIONS, lang)?.[key] || TRANSLATIONS.en[key] || key }}>
     {children}
   </I18nContext.Provider>
 );
