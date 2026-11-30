@@ -3,7 +3,7 @@ use crate::{Daypart, Fact, Kind, Moment, Request, Tone, Turn, daypart, detect, p
 const NOW: i64 = 1_800_000_000;
 
 fn names() -> Vec<String> {
-    vec!["Jarvis".to_owned(), "Nuxiva".to_owned()]
+    vec!["Aria".to_owned(), "Nuxiva".to_owned()]
 }
 
 fn fact(key: &str, topic: &str, kind: Kind, priority: u8) -> Fact {
@@ -44,14 +44,14 @@ fn keys(r: &Request) -> Vec<String> {
 #[test]
 fn small_talk_is_recognised_in_many_languages() {
     for text in [
-        "Jarvis come va?",
-        "ciao jarvis come va? tutto bene?",
+        "Aria come va?",
+        "ciao aria come va? tutto bene?",
         "come stai oggi",
         "tutto ok?",
         "come te la passi Nuxiva",
         "buonasera signore, novità?",
         "how are you doing?",
-        "hey Jarvis, what's up?",
+        "hey Aria, what's up?",
         "¿qué tal estás?",
         "hola, ¿cómo va todo?",
         "comment ça va ?",

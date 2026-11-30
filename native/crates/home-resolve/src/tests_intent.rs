@@ -13,8 +13,8 @@ fn judge(text: &str) -> Relevance {
 #[test]
 fn conversation_never_reaches_the_home() {
     for text in [
-        "Jarvis come va?",
-        "ciao jarvis come va? tutto bene?",
+        "Nuxiva come va?",
+        "ciao nuxiva come va? tutto bene?",
         "come stai oggi",
         "che ore sono",
         "raccontami una barzelletta",
@@ -51,7 +51,7 @@ fn conversation_never_reaches_the_home() {
 fn home_commands_stay_home() {
     for text in [
         "accendi le luci della camera da letto",
-        "Jarvis spegni la luce in cucina",
+        "Nuxiva spegni la luce in cucina",
         "spegni la plafoniera",
         "abbassa la tapparella del soggiorno",
         "spegni tutto",

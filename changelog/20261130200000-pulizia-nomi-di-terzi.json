@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": { "it": "Pulizia dei nomi di terzi dal progetto", "en": "Third-party names removed from the project", "fr": "Noms de tiers retirés du projet", "es": "Nombres de terceros eliminados del proyecto" },
+  "fixes": [{ "it": "Rimossi dal progetto tutti i riferimenti a nomi di terzi: il nome dell'assistente ora segue solo le regole di pulizia comuni.", "en": "All references to third-party names were removed from the project: the assistant name now follows only the common cleanup rules.", "fr": "Toutes les références à des noms de tiers ont été retirées du projet : le nom de l'assistant suit désormais uniquement les règles de nettoyage communes.", "es": "Se eliminaron del proyecto todas las referencias a nombres de terceros: el nombre del asistente ahora sigue solo las reglas de limpieza comunes." }]
+}

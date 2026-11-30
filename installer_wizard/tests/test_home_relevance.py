@@ -10,8 +10,8 @@ from tests.test_home_resolve_native import catalog
 
 READY = native_core.symbol("RustHomeResolver") is not None
 CHATTER = (
-    "Jarvis come va?",
-    "ciao jarvis come va? tutto bene?",
+    "Nuxiva come va?",
+    "ciao nuxiva come va? tutto bene?",
     "come stai oggi",
     "che ore sono",
     "raccontami una barzelletta",
@@ -29,7 +29,7 @@ CHATTER = (
 )
 COMMANDS = (
     "accendi le luci della camera da letto",
-    "Jarvis spegni la luce in cucina",
+    "Nuxiva spegni la luce in cucina",
     "spegni la macchina del caffè",
     "abbassa la tapparella del soggiorno",
     "turn on the bedroom lights",

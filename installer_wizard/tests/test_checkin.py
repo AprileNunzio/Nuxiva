@@ -82,7 +82,7 @@ class CheckinTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_small_talk_is_detected_and_tasks_are_not(self):
-        for text in ("ciao jarvis come va? tutto bene?", "how are you?", "¿qué tal?", "comment ça va ?"):
+        for text in ("ciao nuxiva come va? tutto bene?", "how are you?", "¿qué tal?", "comment ça va ?"):
             self.assertIsNotNone(service.detect(text), text)
         for text in ("che ore sono", "accendi la luce", "come va installato il server su windows"):
             self.assertIsNone(service.detect(text), text)
@@ -90,7 +90,7 @@ class CheckinTests(unittest.TestCase):
     def test_answer_uses_real_facts_and_never_invents(self):
         invented = mock.AsyncMock(return_value="Tutto bene, ha 37 email non lette.")
         with mock.patch("agenti.brain.llm.generate", invented):
-            speech, ui = asyncio.run(service.answer("ciao jarvis come va? tutto bene?"))
+            speech, ui = asyncio.run(service.answer("ciao nuxiva come va? tutto bene?"))
         self.assertNotIn("37", speech)
         self.assertIn("Napoli", speech)
         self.assertEqual(ui, {"mode": "face"})
