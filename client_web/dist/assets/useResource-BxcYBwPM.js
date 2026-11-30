@@ -1,0 +1,1 @@
+import"./useResource-WRQ4lj7a.js";
