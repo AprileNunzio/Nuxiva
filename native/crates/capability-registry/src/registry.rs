@@ -65,6 +65,7 @@ impl Registry {
         if !contract.origin.trusted() {
             contract.effects = Effect::all();
             contract.reversible = false;
+            contract.verifiable = false;
             contract.state = State::Degraded;
         }
         self.contracts.insert(contract.id.clone(), contract);

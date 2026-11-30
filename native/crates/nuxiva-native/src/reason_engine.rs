@@ -8,7 +8,9 @@ use pyo3::prelude::*;
 use reason_engine::{
     Checked, Config, Engine, Ledger, Mode, Prepared, Sample, SealedJournal, Switch, Verdict,
 };
-use reason_exec::{ApprovalGate, Call, Executor, Failure, Invoker, Never, Report, Status};
+use reason_exec::{
+    ApprovalGate, Call, Evidence, Executor, Failure, Invoker, Never, Outcome, Report, Status,
+};
 use serde_json::{Value, json};
 
 const JOURNAL_LIMIT: usize = 4_096;
@@ -47,6 +49,7 @@ fn status_key(status: &Status) -> &'static str {
     match status {
         Status::Done(_) => "done",
         Status::Replayed(_) => "replayed",
+        Status::Contradicted => "contradicted",
         Status::Failed => "failed",
         Status::Denied => "denied",
         Status::Indeterminate => "indeterminate",
@@ -66,10 +69,11 @@ fn report_json(report: &Report) -> Value {
                 "status": status_key(&s.status),
                 "output": s.status.output(),
                 "attempts": s.attempts,
+                "evidence": s.evidence.key(),
             })
         })
         .collect();
-    json!({ "complete": report.complete(), "needs_human": report.needs_human(), "steps": steps })
+    json!({ "complete": report.complete(), "needs_human": report.needs_human(), "unverified": report.unverified(), "steps": steps })
 }
 
 struct DenyAll;
@@ -94,7 +98,7 @@ fn failure(text: &str) -> Failure {
 }
 
 impl Invoker for PyInvoker {
-    fn invoke(&mut self, call: &Call<'_>) -> Result<String, Failure> {
+    fn invoke(&mut self, call: &Call<'_>) -> Result<Outcome, Failure> {
         let args = serde_json::to_string(call.args).map_err(|_| Failure::NotStarted)?;
         Python::attach(|py| {
             let raw: String = match self
@@ -110,11 +114,18 @@ impl Invoker for PyInvoker {
             };
             let parsed: Value = serde_json::from_str(&raw).map_err(|_| Failure::Permanent)?;
             if parsed.get("ok").and_then(Value::as_bool) == Some(true) {
-                return Ok(parsed
+                let evidence = match parsed.get("evidence") {
+                    None => Evidence::Unverified,
+                    Some(value) => value
+                        .as_str()
+                        .and_then(Evidence::parse)
+                        .ok_or(Failure::Permanent)?,
+                };
+                let output = parsed
                     .get("output")
                     .and_then(Value::as_str)
-                    .unwrap_or_default()
-                    .to_owned());
+                    .unwrap_or_default();
+                return Ok(Outcome::new(output, evidence));
             }
             Err(failure(
                 parsed
@@ -341,7 +352,7 @@ impl RustReasonEngine {
 }
 
 impl Invoker for &mut PyInvoker {
-    fn invoke(&mut self, call: &Call<'_>) -> Result<String, Failure> {
+    fn invoke(&mut self, call: &Call<'_>) -> Result<Outcome, Failure> {
         (**self).invoke(call)
     }
 }

@@ -8,6 +8,7 @@ fn outcome_of(status: &Status) -> StepOutcome {
     match status {
         Status::Done(_) => StepOutcome::Done,
         Status::Replayed(_) => StepOutcome::Replayed,
+        Status::Contradicted => StepOutcome::Contradicted,
         Status::Failed => StepOutcome::Failed,
         Status::Denied => StepOutcome::Denied,
         Status::Indeterminate => StepOutcome::Indeterminate,

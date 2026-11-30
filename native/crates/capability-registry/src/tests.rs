@@ -23,6 +23,7 @@ fn contract(id: &str, origin: Origin) -> Contract {
         output: ValueType::Image,
         effects: BTreeSet::from([Effect::Read]),
         reversible: true,
+        verifiable: false,
         min_role: Role::Family,
         nodes: BTreeSet::from(["server".into()]),
         tags: BTreeSet::new(),

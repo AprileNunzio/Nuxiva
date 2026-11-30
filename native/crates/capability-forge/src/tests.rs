@@ -21,6 +21,7 @@ fn contract(id: &str, effects: &[Effect], version: u32) -> Contract {
         output: ValueType::Text,
         effects: effects.iter().copied().collect(),
         reversible: !effects.iter().any(|e| e.irreversible_risk()),
+        verifiable: false,
         min_role: Role::Family,
         nodes: BTreeSet::from(["server".into()]),
         tags: BTreeSet::new(),

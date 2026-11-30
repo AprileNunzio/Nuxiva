@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 
 use chacha20poly1305::aead::{Aead, KeyInit, Payload};
 use chacha20poly1305::{XChaCha20Poly1305, XNonce};
-use reason_exec::{ExecError, ExecResult, Journal, Record};
+use reason_exec::{Evidence, ExecError, ExecResult, Journal, Record};
 use serde::{Deserialize, Serialize};
 use zeroize::Zeroizing;
 
@@ -22,6 +22,8 @@ struct Line {
     r: u8,
     #[serde(default)]
     o: String,
+    #[serde(default)]
+    e: u8,
 }
 
 pub struct SealedJournal {
@@ -49,18 +51,35 @@ fn key_ok(key: &str) -> bool {
     key.len() == 64 && key.bytes().all(|b| b.is_ascii_hexdigit())
 }
 
-fn encode(record: &Record) -> (u8, String) {
+fn encode(record: &Record) -> (u8, String, u8) {
     match record {
-        Record::Started => (0, String::new()),
-        Record::Succeeded(out) => (1, out.clone()),
-        Record::Failed => (2, String::new()),
+        Record::Started => (0, String::new(), 0),
+        Record::Succeeded(out, evidence) => (1, out.clone(), evidence_code(*evidence)),
+        Record::Failed => (2, String::new(), 0),
     }
 }
 
-fn decode(code: u8, out: String) -> Option<Record> {
+const fn evidence_code(evidence: Evidence) -> u8 {
+    match evidence {
+        Evidence::Unverified => 0,
+        Evidence::Verified => 1,
+        Evidence::Contradicted => 2,
+    }
+}
+
+const fn evidence_of(code: u8) -> Option<Evidence> {
+    match code {
+        0 => Some(Evidence::Unverified),
+        1 => Some(Evidence::Verified),
+        2 => Some(Evidence::Contradicted),
+        _ => None,
+    }
+}
+
+fn decode(code: u8, out: String, evidence: u8) -> Option<Record> {
     match code {
         0 => Some(Record::Started),
-        1 => Some(Record::Succeeded(out)),
+        1 => Some(Record::Succeeded(out, evidence_of(evidence)?)),
         2 => Some(Record::Failed),
         _ => None,
     }
@@ -148,17 +167,18 @@ impl SealedJournal {
         if !key_ok(&parsed.k) {
             return Err(ExecError::Journal("corrupt"));
         }
-        let record = decode(parsed.r, parsed.o).ok_or(ExecError::Journal("corrupt"))?;
+        let record = decode(parsed.r, parsed.o, parsed.e).ok_or(ExecError::Journal("corrupt"))?;
         Ok((parsed.k, record))
     }
 
     fn seal_line(&self, key: &str, record: &Record) -> ExecResult<String> {
-        let (r, o) = encode(record);
+        let (r, o, e) = encode(record);
         let plain = Zeroizing::new(
             serde_json::to_vec(&Line {
                 k: key.to_owned(),
                 r,
                 o,
+                e,
             })
             .map_err(|_| ExecError::Journal("encode"))?,
         );

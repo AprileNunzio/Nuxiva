@@ -10,6 +10,7 @@ pub const MAX_ISSUES: u32 = 10_000;
 pub enum StepOutcome {
     Done,
     Replayed,
+    Contradicted,
     Failed,
     Indeterminate,
     Missing,

@@ -2,7 +2,7 @@ use std::collections::BTreeMap;
 
 use model_router::{Placement, Profile, Task};
 use reason_eval::Verdict;
-use reason_exec::{Report, Status, StepReport};
+use reason_exec::{Evidence, Report, Status, StepReport};
 
 use crate::{
     Key, Learner, Ledger, MAX_STEP_BPS, MIN_TRIALS, Signal, StepOutcome, Subject, WINDOW, apply,
@@ -221,22 +221,36 @@ fn executor_reports_and_eval_verdicts_become_signals() {
                 step: "a".into(),
                 status: Status::Done("ok".into()),
                 attempts: 1,
+                evidence: Evidence::Verified,
             },
             StepReport {
                 step: "b".into(),
                 status: Status::Failed,
                 attempts: 3,
+                evidence: Evidence::Unverified,
             },
             StepReport {
                 step: "c".into(),
                 status: Status::Denied,
                 attempts: 0,
+                evidence: Evidence::Unverified,
             },
         ],
     };
     let reward = score(&from_report(&report)).expect("score");
     assert_eq!(reward.signals, 2);
     assert_eq!(reward.score_bps, 0);
+    let contradicted = Report {
+        steps: vec![StepReport {
+            step: "d".into(),
+            status: Status::Contradicted,
+            attempts: 1,
+            evidence: Evidence::Contradicted,
+        }],
+    };
+    let reward = score(&from_report(&contradicted)).expect("score");
+    assert_eq!(reward.signals, 1);
+    assert!(reward.score_bps < 0);
     let verdict = Verdict {
         intent_match: true,
         success: true,

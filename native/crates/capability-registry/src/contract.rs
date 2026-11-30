@@ -30,6 +30,8 @@ pub struct Contract {
     pub output: ValueType,
     pub effects: BTreeSet<Effect>,
     pub reversible: bool,
+    #[serde(default)]
+    pub verifiable: bool,
     pub min_role: Role,
     pub nodes: BTreeSet<String>,
     #[serde(default)]

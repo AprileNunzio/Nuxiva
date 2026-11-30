@@ -1,5 +1,7 @@
 use std::collections::BTreeMap;
 
+use crate::outcome::Outcome;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Failure {
     Retryable,
@@ -15,7 +17,7 @@ pub struct Call<'a> {
 }
 
 pub trait Invoker {
-    fn invoke(&mut self, call: &Call<'_>) -> Result<String, Failure>;
+    fn invoke(&mut self, call: &Call<'_>) -> Result<Outcome, Failure>;
 }
 
 pub trait ApprovalGate {

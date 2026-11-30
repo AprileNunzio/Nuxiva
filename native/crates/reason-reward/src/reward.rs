@@ -44,7 +44,7 @@ fn document(valid: bool, issues: u32) -> i32 {
 fn step(outcome: StepOutcome) -> Option<i32> {
     match outcome {
         StepOutcome::Done | StepOutcome::Replayed => Some(SCORE_MAX),
-        StepOutcome::Failed => Some(SCORE_MIN),
+        StepOutcome::Failed | StepOutcome::Contradicted => Some(SCORE_MIN),
         StepOutcome::Indeterminate | StepOutcome::Missing => Some(-HALF),
         StepOutcome::Skipped | StepOutcome::Cancelled | StepOutcome::Denied => None,
     }

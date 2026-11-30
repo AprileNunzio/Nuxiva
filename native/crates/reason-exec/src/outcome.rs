@@ -1,7 +1,59 @@
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Evidence {
+    Verified,
+    #[default]
+    Unverified,
+    Contradicted,
+}
+
+impl Evidence {
+    #[must_use]
+    pub const fn key(self) -> &'static str {
+        match self {
+            Self::Verified => "verified",
+            Self::Unverified => "unverified",
+            Self::Contradicted => "contradicted",
+        }
+    }
+
+    #[must_use]
+    pub fn parse(text: &str) -> Option<Self> {
+        match text {
+            "verified" => Some(Self::Verified),
+            "unverified" => Some(Self::Unverified),
+            "contradicted" => Some(Self::Contradicted),
+            _ => None,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Outcome {
+    pub output: String,
+    pub evidence: Evidence,
+}
+
+impl Outcome {
+    #[must_use]
+    pub fn new(output: impl Into<String>, evidence: Evidence) -> Self {
+        Self {
+            output: output.into(),
+            evidence,
+        }
+    }
+}
+
+impl From<String> for Outcome {
+    fn from(output: String) -> Self {
+        Self::new(output, Evidence::Unverified)
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Status {
     Done(String),
     Replayed(String),
+    Contradicted,
     Failed,
     Denied,
     Indeterminate,
@@ -25,6 +77,7 @@ pub struct StepReport {
     pub step: String,
     pub status: Status,
     pub attempts: u8,
+    pub evidence: Evidence,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -49,7 +102,21 @@ impl Report {
     pub fn needs_human(&self) -> Vec<&str> {
         self.steps
             .iter()
-            .filter(|s| matches!(s.status, Status::Indeterminate | Status::Denied))
+            .filter(|s| {
+                matches!(
+                    s.status,
+                    Status::Indeterminate | Status::Denied | Status::Contradicted
+                )
+            })
+            .map(|s| s.step.as_str())
+            .collect()
+    }
+
+    #[must_use]
+    pub fn unverified(&self) -> Vec<&str> {
+        self.steps
+            .iter()
+            .filter(|s| s.status.output().is_some() && s.evidence == Evidence::Unverified)
             .map(|s| s.step.as_str())
             .collect()
     }

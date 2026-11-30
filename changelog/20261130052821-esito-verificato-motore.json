@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": {
+    "it": "Il motore di ragionamento distingue un'azione verificata da una solo tentata",
+    "en": "The reasoning engine tells a verified action apart from one that was only attempted",
+    "fr": "Le moteur de raisonnement distingue une action vérifiée d'une action seulement tentée",
+    "es": "El motor de razonamiento distingue una acción verificada de una solo intentada"
+  },
+  "features": [
+    {
+      "it": "Ogni passo di un piano ricorda se il risultato è stato verificato, non verificato o smentito, anche dopo un riavvio.",
+      "en": "Every plan step remembers whether its result was verified, unverified or contradicted, even after a restart.",
+      "fr": "Chaque étape d'un plan retient si son résultat a été vérifié, non vérifié ou contredit, même après un redémarrage.",
+      "es": "Cada paso de un plan recuerda si su resultado fue verificado, no verificado o desmentido, incluso tras un reinicio."
+    },
+    {
+      "it": "Un passo smentito ferma i passi che dipendono da lui, non viene ripetuto e conta come errore nell'apprendimento.",
+      "en": "A contradicted step stops the steps that depend on it, is never repeated and counts as an error for learning.",
+      "fr": "Une étape contredite arrête les étapes qui en dépendent, n'est jamais répétée et compte comme une erreur pour l'apprentissage.",
+      "es": "Un paso desmentido detiene los pasos que dependen de él, no se repite y cuenta como error para el aprendizaje."
+    }
+  ]
+}

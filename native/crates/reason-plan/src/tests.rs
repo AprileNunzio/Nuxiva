@@ -30,6 +30,7 @@ fn contract(
         output,
         effects: effects.iter().copied().collect::<BTreeSet<_>>(),
         reversible,
+        verifiable: false,
         min_role: role,
         nodes: BTreeSet::from(["server".into()]),
         tags: BTreeSet::new(),

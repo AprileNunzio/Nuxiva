@@ -7,7 +7,7 @@ use reason_understand::Goal;
 
 use crate::error::{ExecError, ExecResult};
 use crate::journal::{Journal, Record, step_key};
-use crate::outcome::{Report, Status, StepReport};
+use crate::outcome::{Evidence, Report, Status, StepReport};
 use crate::port::{ApprovalGate, Call, Cancel, Failure, Invoker};
 
 pub const MAX_OUTPUT_BYTES: usize = 64 * 1024;
@@ -63,16 +63,18 @@ where
             let step = steps
                 .get(id)
                 .ok_or_else(|| ExecError::UnknownStep(id.to_owned()))?;
-            let status = self.step(step, validated, goal, plan_hash, &outputs, &mut blocked)?;
-            if let Some(out) = status.0.output() {
+            let (status, attempts, evidence) =
+                self.step(step, validated, goal, plan_hash, &outputs, &mut blocked)?;
+            if let Some(out) = status.output() {
                 outputs.insert(step.id.clone(), out.to_owned());
             } else {
                 blocked.insert(step.id.clone());
             }
             report.steps.push(StepReport {
                 step: step.id.clone(),
-                status: status.0,
-                attempts: status.1,
+                status,
+                attempts,
+                evidence,
             });
         }
         Ok(report)
@@ -86,19 +88,19 @@ where
         plan_hash: &str,
         outputs: &BTreeMap<String, String>,
         blocked: &mut BTreeSet<String>,
-    ) -> ExecResult<(Status, u8)> {
+    ) -> ExecResult<Settled> {
         if self.cancel.cancelled() {
-            return Ok((Status::Cancelled, 0));
+            return Ok(plain(Status::Cancelled, 0));
         }
         let Some(capability) = &step.capability else {
-            return Ok((Status::Missing, 0));
+            return Ok(plain(Status::Missing, 0));
         };
         let depends_on_blocked = step
             .args
             .values()
             .any(|arg| matches!(arg, Arg::Step { step: dep } if blocked.contains(dep)));
         if depends_on_blocked {
-            return Ok((Status::Skipped, 0));
+            return Ok(plain(Status::Skipped, 0));
         }
         let args = resolve(step, goal, outputs)?;
         let contract = self
@@ -107,15 +109,20 @@ where
             .ok_or_else(|| ExecError::UnknownStep(step.id.clone()))?;
         let key = step_key(plan_hash, &step.id, &args);
         match self.journal.last(&key).cloned() {
-            Some(Record::Succeeded(out)) => return Ok((Status::Replayed(out), 0)),
+            Some(Record::Succeeded(_, Evidence::Contradicted)) => {
+                return Ok((Status::Contradicted, 0, Evidence::Contradicted));
+            }
+            Some(Record::Succeeded(out, evidence)) => {
+                return Ok((Status::Replayed(out), 0, evidence));
+            }
             Some(Record::Started) if has_side_effects(contract) && !contract.reversible => {
-                return Ok((Status::Indeterminate, 0));
+                return Ok(plain(Status::Indeterminate, 0));
             }
             _ => {}
         }
         if validated.approvals.contains(&step.id) && !self.gate.approve(&step.id, capability, &args)
         {
-            return Ok((Status::Denied, 0));
+            return Ok(plain(Status::Denied, 0));
         }
         self.attempt(capability, &key, &args, contract)
     }
@@ -126,11 +133,11 @@ where
         key: &str,
         args: &BTreeMap<String, String>,
         contract: &Contract,
-    ) -> ExecResult<(Status, u8)> {
+    ) -> ExecResult<Settled> {
         let mut attempts = 0u8;
         loop {
             if self.cancel.cancelled() {
-                return Ok((Status::Cancelled, attempts));
+                return Ok(plain(Status::Cancelled, attempts));
             }
             attempts = attempts.saturating_add(1);
             self.journal.append(key, Record::Started)?;
@@ -140,13 +147,18 @@ where
                 args,
             };
             match self.invoker.invoke(&call) {
-                Ok(out) if out.len() <= MAX_OUTPUT_BYTES => {
-                    self.journal.append(key, Record::Succeeded(out.clone()))?;
-                    return Ok((Status::Done(out), attempts));
+                Ok(outcome) if outcome.output.len() <= MAX_OUTPUT_BYTES => {
+                    let evidence = settle(contract, outcome.evidence);
+                    self.journal
+                        .append(key, Record::Succeeded(outcome.output.clone(), evidence))?;
+                    if evidence == Evidence::Contradicted {
+                        return Ok((Status::Contradicted, attempts, evidence));
+                    }
+                    return Ok((Status::Done(outcome.output), attempts, evidence));
                 }
                 Ok(_) => {
                     self.journal.append(key, Record::Failed)?;
-                    return Ok((Status::Failed, attempts));
+                    return Ok(plain(Status::Failed, attempts));
                 }
                 Err(failure) => {
                     self.journal.append(key, Record::Failed)?;
@@ -156,11 +168,26 @@ where
                         Failure::Permanent => false,
                     };
                     if !safe_to_repeat || attempts >= MAX_ATTEMPTS {
-                        return Ok((Status::Failed, attempts));
+                        return Ok(plain(Status::Failed, attempts));
                     }
                 }
             }
         }
+    }
+}
+
+type Settled = (Status, u8, Evidence);
+
+const fn plain(status: Status, attempts: u8) -> Settled {
+    (status, attempts, Evidence::Unverified)
+}
+
+fn settle(contract: &Contract, claimed: Evidence) -> Evidence {
+    match claimed {
+        Evidence::Contradicted => Evidence::Contradicted,
+        _ if !has_side_effects(contract) => Evidence::Verified,
+        Evidence::Verified if !contract.verifiable => Evidence::Unverified,
+        other => other,
     }
 }
 

@@ -1,5 +1,5 @@
 use capability_registry::Role;
-use reason_exec::{Journal, Record, step_key};
+use reason_exec::{Evidence, Journal, Record, step_key};
 use serde_json::json;
 
 use crate::{Config, DAY_MS, Engine, Ledger, Mode, Prepared, Sample, SealedJournal, Verdict, line};
@@ -180,7 +180,10 @@ fn sealed_journal_survives_restart_and_detects_tampering() {
         let mut journal = SealedJournal::open(&path, [7; 32], 64).expect("open");
         journal.append(&key, Record::Started).expect("started");
         journal
-            .append(&key, Record::Succeeded("segreto".into()))
+            .append(
+                &key,
+                Record::Succeeded("segreto".into(), Evidence::Verified),
+            )
             .expect("done");
     }
     let raw = std::fs::read_to_string(&path).expect("read");
@@ -188,7 +191,7 @@ fn sealed_journal_survives_restart_and_detects_tampering() {
     let reopened = SealedJournal::open(&path, [7; 32], 64).expect("reopen");
     assert_eq!(
         reopened.last(&key),
-        Some(&Record::Succeeded("segreto".into()))
+        Some(&Record::Succeeded("segreto".into(), Evidence::Verified))
     );
     assert!(SealedJournal::open(&path, [8; 32], 64).is_err());
     assert!(

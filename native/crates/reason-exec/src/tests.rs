@@ -5,8 +5,8 @@ use reason_plan::{Plan, Validated, parse, validate};
 use reason_understand::{Goal, parse as parse_goal};
 
 use crate::{
-    ApprovalGate, Call, Cancel, Executor, Failure, Invoker, Journal, MemoryJournal, Never, Record,
-    Status, step_key,
+    ApprovalGate, Call, Cancel, Executor, Failure, Invoker, Journal, MemoryJournal, Never, Outcome,
+    Record, Status, step_key,
 };
 
 fn contract(
@@ -32,6 +32,7 @@ fn contract(
         output,
         effects: effects.iter().copied().collect::<BTreeSet<_>>(),
         reversible,
+        verifiable: false,
         min_role: Role::Family,
         nodes: BTreeSet::from(["server".into()]),
         tags: BTreeSet::new(),
@@ -82,7 +83,7 @@ const PLAN: &str = r#"{"steps":[
 {"id":"tg","capability":"telegram.send_photo","args":{"photo":{"from":"step","step":"find"},"to":{"from":"entity","role":"recipient"}}},
 {"id":"mail","capability":"email.send","args":{"attachment":{"from":"step","step":"find"},"to":{"from":"entity","role":"recipient"}}}]}"#;
 
-fn prepared() -> (Registry, Plan, Validated, Goal) {
+pub(crate) fn prepared() -> (Registry, Plan, Validated, Goal) {
     let registry = registry();
     let plan = parse(PLAN).expect("plan");
     let goal = goal();
@@ -91,20 +92,25 @@ fn prepared() -> (Registry, Plan, Validated, Goal) {
 }
 
 #[derive(Default)]
-struct Script {
-    results: BTreeMap<String, VecDeque<Result<String, Failure>>>,
-    calls: Vec<(String, BTreeMap<String, String>)>,
+pub(crate) struct Script {
+    results: BTreeMap<String, VecDeque<Result<Outcome, Failure>>>,
+    pub(crate) calls: Vec<(String, BTreeMap<String, String>)>,
 }
 
 impl Script {
-    fn on(mut self, capability: &str, results: Vec<Result<String, Failure>>) -> Self {
+    pub(crate) fn on(self, capability: &str, results: Vec<Result<String, Failure>>) -> Self {
+        let results = results.into_iter().map(|r| r.map(Outcome::from)).collect();
+        self.with(capability, results)
+    }
+
+    pub(crate) fn with(mut self, capability: &str, results: Vec<Result<Outcome, Failure>>) -> Self {
         self.results.insert(capability.into(), results.into());
         self
     }
 }
 
 impl Invoker for &mut Script {
-    fn invoke(&mut self, call: &Call<'_>) -> Result<String, Failure> {
+    fn invoke(&mut self, call: &Call<'_>) -> Result<Outcome, Failure> {
         self.calls.push((call.capability.into(), call.args.clone()));
         self.results
             .get_mut(call.capability)
@@ -113,7 +119,7 @@ impl Invoker for &mut Script {
     }
 }
 
-struct Gate(BTreeSet<&'static str>, Vec<String>);
+pub(crate) struct Gate(BTreeSet<&'static str>, Vec<String>);
 
 impl ApprovalGate for &mut Gate {
     fn approve(&mut self, step: &str, _capability: &str, _args: &BTreeMap<String, String>) -> bool {
@@ -130,7 +136,7 @@ impl Cancel for Stop {
     }
 }
 
-fn everything() -> Gate {
+pub(crate) fn everything() -> Gate {
     Gate(BTreeSet::from(["tg", "mail"]), Vec::new())
 }
 

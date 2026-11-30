@@ -1,11 +1,12 @@
 use std::collections::BTreeMap;
 
 use crate::error::{ExecError, ExecResult};
+use crate::outcome::Evidence;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Record {
     Started,
-    Succeeded(String),
+    Succeeded(String, Evidence),
     Failed,
 }
 
