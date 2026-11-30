@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": { "it": "Lingue: traduzione decisa in modo adattivo", "en": "Languages: translation decided adaptively", "fr": "Langues : traduction décidée de façon adaptative", "es": "Idiomas: traducción decidida de forma adaptativa" },
+  "features": [{ "it": "Nuxiva decide da solo se tradurre una lingua: se la traduzione risulta inaffidabile passa alla richiesta diretta. La lingua interna e la soglia si possono regolare nelle impostazioni.", "en": "Nuxiva decides by itself whether to translate a language: when translation proves unreliable it switches to direct requests. The internal language and the threshold can be tuned in the settings.", "fr": "Nuxiva décide seul s'il faut traduire une langue : si la traduction s'avère peu fiable, il passe à la requête directe. La langue interne et le seuil se règlent dans les paramètres.", "es": "Nuxiva decide por sí mismo si traducir un idioma: si la traducción resulta poco fiable pasa a la petición directa. El idioma interno y el umbral se ajustan en los ajustes." }]
+}

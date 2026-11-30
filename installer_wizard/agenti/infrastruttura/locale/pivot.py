@@ -2,20 +2,22 @@ import logging
 from collections import OrderedDict
 
 from agenti.voices import languages
+from agenti.locale import policy
 
-PIVOT = "it"
 CACHE_SIZE = 256
 MAX_CHARS = 1200
 log = logging.getLogger("nuxiva.locale")
 
-TO_PIVOT = ("Traduci in italiano la richiesta dell'utente, mantenendo nomi propri, numeri, orari e unità. "
-            "Rispondi solo con la traduzione, senza virgolette né commenti.")
+TO_PIVOT = ("Translate the user's request into {name}. Keep names, numbers, times and units unchanged. "
+            "Answer only with the translation, no quotes or comments.")
 FROM_PIVOT = ("Translate the assistant reply into {name}. Keep names, numbers, units, code blocks and line breaks unchanged. "
               "Answer only with the translation, no quotes or comments.")
 
 
 class Pivot:
-    PIVOT = PIVOT
+    @property
+    def PIVOT(self) -> str:
+        return policy.routing_language()
 
     def __init__(self) -> None:
         self.cache: OrderedDict[tuple[str, str, str], str] = OrderedDict()
@@ -37,23 +39,28 @@ class Pivot:
                                  timeout=20, govern=False)
         except (BrainUnavailable, ValueError) as exc:
             log.warning("Traduzione non disponibile: %s", exc)
+            policy.note(key[1], False)
             return text
         out = str(out or "").strip().strip('"«»').strip()
+        policy.note(key[1], bool(out))
         return self._remember(key, out) if out else text
 
+    @staticmethod
+    def _name(code: str) -> str:
+        return languages.LANGS.get(code, (code, code, ()))[1]
+
     async def to_pivot(self, text: str, lang: str) -> str:
-        if languages.base(lang) in ("", PIVOT) or not text.strip():
+        if not policy.decide(lang).translate_in or not text.strip():
             return text
-        return await self._translate(text, TO_PIVOT, ("in", lang, text))
+        return await self._translate(text, TO_PIVOT.format(name=self._name(self.PIVOT)), ("in", lang, text))
 
     async def from_pivot(self, text: str, lang: str, force: bool = False) -> str:
         target = languages.base(lang)
-        if target in ("", PIVOT) or not text.strip():
+        if not policy.decide(target).translate_out or not text.strip():
             return text
         if not force and languages.detect(text, target) == target:
             return text
-        name = languages.LANGS.get(target, (target, target, ()))[1]
-        return await self._translate(text, FROM_PIVOT.format(name=name), ("out", target, text))
+        return await self._translate(text, FROM_PIVOT.format(name=self._name(target)), ("out", target, text))
 
 
 pivot = Pivot()
