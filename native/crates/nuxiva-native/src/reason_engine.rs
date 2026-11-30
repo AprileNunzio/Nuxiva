@@ -1,16 +1,16 @@
-use std::collections::BTreeMap;
 use std::path::Path;
 use std::sync::{Mutex, MutexGuard};
 
 use capability_registry::Role;
+use consent_core::Book;
 use pyo3::exceptions::{PyRuntimeError, PyValueError};
 use pyo3::prelude::*;
 use reason_engine::{
     Checked, Config, Engine, Ledger, Mode, Prepared, Sample, SealedJournal, Switch, Verdict,
 };
-use reason_exec::{
-    ApprovalGate, Call, Evidence, Executor, Failure, Invoker, Never, Outcome, Report, Status,
-};
+use reason_exec::{Call, Evidence, Executor, Failure, Invoker, Never, Outcome, Report, Status};
+
+use crate::reason_consent::{ConsentGate, who};
 use serde_json::{Value, json};
 
 const JOURNAL_LIMIT: usize = 4_096;
@@ -52,6 +52,7 @@ fn status_key(status: &Status) -> &'static str {
         Status::Contradicted => "contradicted",
         Status::Failed => "failed",
         Status::Denied => "denied",
+        Status::AwaitingConsent(_) => "awaiting_consent",
         Status::Indeterminate => "indeterminate",
         Status::Missing => "missing",
         Status::Skipped => "skipped",
@@ -73,15 +74,12 @@ fn report_json(report: &Report) -> Value {
             })
         })
         .collect();
-    json!({ "complete": report.complete(), "needs_human": report.needs_human(), "unverified": report.unverified(), "steps": steps })
-}
-
-struct DenyAll;
-
-impl ApprovalGate for DenyAll {
-    fn approve(&mut self, _: &str, _: &str, _: &BTreeMap<String, String>) -> bool {
-        false
-    }
+    let awaiting: Vec<Value> = report
+        .awaiting()
+        .into_iter()
+        .map(|(step, consent)| json!({ "step": step, "consent": consent }))
+        .collect();
+    json!({ "complete": report.complete(), "needs_human": report.needs_human(), "unverified": report.unverified(), "awaiting": awaiting, "steps": steps })
 }
 
 struct PyInvoker {
@@ -141,6 +139,7 @@ impl Invoker for PyInvoker {
 #[derive(Debug)]
 pub struct RustReasonEngine {
     inner: Mutex<Engine>,
+    consent: Mutex<Book>,
 }
 
 impl RustReasonEngine {
@@ -160,8 +159,10 @@ impl RustReasonEngine {
             Some(raw) => Config::parse(raw).map_err(invalid)?,
             None => Config::default(),
         };
+        let book = Book::random().map_err(|e| PyRuntimeError::new_err(e.to_string()))?;
         Ok(Self {
             inner: Mutex::new(Engine::new(config)),
+            consent: Mutex::new(book),
         })
     }
 
@@ -306,7 +307,32 @@ impl RustReasonEngine {
         Ok(())
     }
 
+    fn consent_pending(&self, who_json: &str, now_ms: u64) -> PyResult<String> {
+        let asker = who(who_json)?;
+        let book = self
+            .consent
+            .lock()
+            .map_err(|_| PyRuntimeError::new_err("consent.poisoned"))?;
+        Ok(json!(book.pending(&asker, now_ms)).to_string())
+    }
+
+    fn consent_decide(
+        &self,
+        consent_id: &str,
+        who_json: &str,
+        approve: bool,
+        now_ms: u64,
+    ) -> PyResult<()> {
+        let asker = who(who_json)?;
+        self.consent
+            .lock()
+            .map_err(|_| PyRuntimeError::new_err("consent.poisoned"))?
+            .decide(consent_id, &asker, approve, now_ms)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
     #[allow(clippy::too_many_arguments)]
+    #[pyo3(signature = (raw_goal, user, role_name, plan_json, journal_dir, key, invoker, who_json=None, now_ms=0))]
     fn execute(
         &self,
         py: Python<'_>,
@@ -317,7 +343,10 @@ impl RustReasonEngine {
         journal_dir: &str,
         key: &[u8],
         invoker: Py<PyAny>,
+        who_json: Option<&str>,
+        now_ms: u64,
     ) -> PyResult<String> {
+        let asker = who_json.map(who).transpose()?;
         let key: [u8; 32] = key
             .try_into()
             .map_err(|_| PyValueError::new_err("reason.journal.key"))?;
@@ -340,7 +369,12 @@ impl RustReasonEngine {
         };
         let outcome = py.detach(|| {
             let journal = SealedJournal::open(&path, key, JOURNAL_LIMIT)?;
-            let mut executor = Executor::new(&registry, &mut caller, DenyAll, journal, Never);
+            let gate = ConsentGate {
+                book: &self.consent,
+                who: asker,
+                now_ms,
+            };
+            let mut executor = Executor::new(&registry, &mut caller, gate, journal, Never);
             executor.run(&checked.plan, &checked.validated, &goal, &checked.hash)
         });
         if let Some(error) = caller.error.take() {

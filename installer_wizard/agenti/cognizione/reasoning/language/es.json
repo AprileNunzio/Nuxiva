@@ -10,6 +10,9 @@
   "messages": {
     "partial": "Solo he completado una parte del plan: el resto necesita una revisión.",
     "unverified": "Lo he hecho, pero no he podido verificar que haya funcionado.",
-    "contradicted": "La comprobación dice que una acción no ha salido bien: no la doy por hecha."
+    "contradicted": "La comprobación dice que una acción no ha salido bien: no la doy por hecha.",
+    "confirm": "Antes de seguir necesito tu confirmación para: {actions}. ¿Confirmas?",
+    "cancelled": "De acuerdo, no hago nada.",
+    "consent_refused": "No puedo aceptar esta confirmación: debe llegar de la misma persona y del mismo dispositivo, en menos de un minuto."
   }
 }

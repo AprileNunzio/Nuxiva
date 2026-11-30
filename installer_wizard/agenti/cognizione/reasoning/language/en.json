@@ -10,6 +10,9 @@
   "messages": {
     "partial": "I completed only part of the plan: the rest needs a check.",
     "unverified": "I did it, but I could not verify that it worked.",
-    "contradicted": "The check says an action did not succeed: I am not counting it as done."
+    "contradicted": "The check says an action did not succeed: I am not counting it as done.",
+    "confirm": "Before going ahead I need your confirmation for: {actions}. Do you confirm?",
+    "cancelled": "All right, I will not do anything.",
+    "consent_refused": "I cannot accept this confirmation: it must come from the same person and the same device, within a minute."
   }
 }

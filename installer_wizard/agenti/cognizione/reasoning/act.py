@@ -4,7 +4,7 @@ import time
 
 from state import store
 
-from agenti.reasoning import models, pipeline, state, traces
+from agenti.reasoning import consent, models, pipeline, state, traces
 from agenti.reasoning.contracts import CHAT
 from agenti.reasoning.invoker import Invoker
 
@@ -29,6 +29,30 @@ def _reply(report: dict, invoker: Invoker, lang: str) -> str:
     return "\n".join([text, *notes]).strip()
 
 
+def _actions(row: dict, awaiting: list[dict]) -> str:
+    steps = {s["id"]: s.get("capability") or s["id"] for s in row["plan"].get("steps", [])}
+    return ", ".join(sorted({steps.get(a["step"], a["step"]) for a in awaiting}))
+
+
+async def _run(row: dict) -> tuple[dict, Invoker]:
+    invoker = Invoker(row["text"], asyncio.get_running_loop())
+    report = json.loads(await asyncio.to_thread(state.engine().execute, row["goal"], row["text"], row["role"], json.dumps(row["plan"]),
+                                                state.journal_dir(), state.key(), invoker, consent.who(), state.now_ms()))
+    return report, invoker
+
+
+def _answer(report: dict, invoker: Invoker, row: dict, started: float) -> dict | None:
+    if report.get("awaiting"):
+        consent.hold({**row, "consents": [a["consent"] for a in report["awaiting"]]})
+        reply = traces.message("confirm", row["lang"]).format(actions=_actions(row, report["awaiting"]))
+        return {"reply": reply, "ui": {"mode": "face"}, "intent": "reasoning", "agent": "reasoning · conferma",
+                "elapsed_ms": int((time.time() - started) * 1000), "plan": row["public"]}
+    if not any(s["status"] in DONE for s in report["steps"]):
+        return None
+    return {"reply": _reply(report, invoker, row["lang"]), "ui": invoker.ui, "intent": "reasoning",
+            "agent": f"reasoning · {invoker.agent or 'plan'}", "elapsed_ms": int((time.time() - started) * 1000), "plan": row["public"]}
+
+
 async def attempt(text: str, role: str, lang: str) -> dict | None:
     started = time.time()
     try:
@@ -39,17 +63,45 @@ async def attempt(text: str, role: str, lang: str) -> dict | None:
     if not thought.executable or CHAT in thought.capabilities:
         traces.add("fallback", thought.public())
         return None
-    invoker = Invoker(text, asyncio.get_running_loop())
+    row = {"goal": thought.raw_goal, "text": text, "role": role, "lang": lang, "plan": thought.checked["plan"], "public": thought.public()}
     try:
-        report = json.loads(await asyncio.to_thread(state.engine().execute, thought.raw_goal, text, role,
-                                                    json.dumps(thought.checked["plan"]), state.journal_dir(), state.key(), invoker))
+        report, invoker = await _run(row)
     except (ValueError, OSError) as exc:
         store.event("ERROR", f"Esecuzione del piano non riuscita, uso il percorso precedente: {exc}", "reasoning")
         traces.add("error", thought.public(), error=str(exc)[:200])
         return None
     executed = any(s["status"] in DONE for s in report["steps"])
-    traces.add("active", thought.public(), complete=report["complete"], executed=executed, errors=invoker.errors[:4])
-    if not executed:
+    traces.add("active", thought.public(), complete=report["complete"], executed=executed, errors=invoker.errors[:4],
+               awaiting=len(report.get("awaiting", [])))
+    return _answer(report, invoker, row, started)
+
+
+async def answer_pending(text: str) -> dict | None:
+    from agenti.agent.commands import NO, YES
+    row = consent.waiting()
+    if row is None:
         return None
-    return {"reply": _reply(report, invoker, lang), "ui": invoker.ui, "intent": "reasoning", "agent": f"reasoning · {invoker.agent or 'plan'}",
-            "elapsed_ms": int((time.time() - started) * 1000), "plan": thought.public()}
+    yes, no = bool(YES.search(text)), bool(NO.search(text))
+    consent.take()
+    if not (yes or no):
+        consent.decide(row, False)
+        return None
+    started = time.time()
+    failed = consent.decide(row, yes)
+    if not yes:
+        return {"reply": traces.message("cancelled", row["lang"]), "ui": {"mode": "face"}, "intent": "reasoning",
+                "agent": "reasoning · conferma", "elapsed_ms": 0, "plan": row["public"]}
+    if failed:
+        store.event("WARN", f"Conferma non accettata: {', '.join(failed[:3])}", "reasoning")
+        return {"reply": traces.message("consent_refused", row["lang"]), "ui": {"mode": "face"}, "intent": "reasoning",
+                "agent": "reasoning · conferma", "elapsed_ms": 0, "plan": row["public"]}
+    try:
+        report, invoker = await _run(row)
+    except (ValueError, OSError) as exc:
+        store.event("ERROR", f"Ripresa del piano non riuscita: {exc}", "reasoning")
+        return {"reply": traces.message("partial", row["lang"]), "ui": {"mode": "face"}, "intent": "reasoning",
+                "agent": "reasoning · conferma", "elapsed_ms": 0, "plan": row["public"]}
+    traces.add("resumed", row["public"], complete=report["complete"], errors=invoker.errors[:4])
+    return _answer(report, invoker, row, started) or {"reply": traces.message("partial", row["lang"]), "ui": invoker.ui,
+                                                       "intent": "reasoning", "agent": "reasoning · conferma",
+                                                       "elapsed_ms": int((time.time() - started) * 1000), "plan": row["public"]}

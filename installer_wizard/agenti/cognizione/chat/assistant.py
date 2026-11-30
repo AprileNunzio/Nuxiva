@@ -111,6 +111,10 @@ async def handle(text: str, core_call, speech_lang: dict | None = None) -> dict:
     exact = strict_reply.deterministic(text)
     if exact is not None:
         return _exact_reply(exact, "algoritmo", started)
+    from agenti.reasoning import act as reasoning_act
+    consented = await reasoning_act.answer_pending(text)
+    if consented is not None:
+        return await _translated(consented, text, lang, by_model=False)
     json_only = bool(strict_reply.JSON_ONLY.match(text.strip()))
     if json_only or strict_reply.CHAT_ONLY.search(text):
         return await _text_only(text, lang, started, json_only=json_only)

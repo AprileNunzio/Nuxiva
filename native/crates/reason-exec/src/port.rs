@@ -20,8 +20,15 @@ pub trait Invoker {
     fn invoke(&mut self, call: &Call<'_>) -> Result<Outcome, Failure>;
 }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Approval {
+    Granted,
+    Denied,
+    Pending(String),
+}
+
 pub trait ApprovalGate {
-    fn approve(&mut self, step: &str, capability: &str, args: &BTreeMap<String, String>) -> bool;
+    fn approve(&mut self, step: &str, call: &Call<'_>) -> Approval;
 }
 
 pub trait Cancel {

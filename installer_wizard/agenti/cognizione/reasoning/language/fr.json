@@ -10,6 +10,9 @@
   "messages": {
     "partial": "Je n'ai terminé qu'une partie du plan : le reste demande une vérification.",
     "unverified": "Je l'ai fait, mais je n'ai pas pu vérifier que cela a fonctionné.",
-    "contradicted": "La vérification indique qu'une action n'a pas réussi : je ne la considère pas comme faite."
+    "contradicted": "La vérification indique qu'une action n'a pas réussi : je ne la considère pas comme faite.",
+    "confirm": "Avant de continuer j'ai besoin de votre confirmation pour : {actions}. Confirmez-vous ?",
+    "cancelled": "D'accord, je ne fais rien.",
+    "consent_refused": "Je ne peux pas accepter cette confirmation : elle doit venir de la même personne et du même appareil, dans la minute."
   }
 }

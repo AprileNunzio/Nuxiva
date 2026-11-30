@@ -56,6 +56,7 @@ pub enum Status {
     Contradicted,
     Failed,
     Denied,
+    AwaitingConsent(String),
     Indeterminate,
     Missing,
     Skipped,
@@ -105,7 +106,10 @@ impl Report {
             .filter(|s| {
                 matches!(
                     s.status,
-                    Status::Indeterminate | Status::Denied | Status::Contradicted
+                    Status::Indeterminate
+                        | Status::Denied
+                        | Status::Contradicted
+                        | Status::AwaitingConsent(_)
                 )
             })
             .map(|s| s.step.as_str())
@@ -118,6 +122,17 @@ impl Report {
             .iter()
             .filter(|s| s.status.output().is_some() && s.evidence == Evidence::Unverified)
             .map(|s| s.step.as_str())
+            .collect()
+    }
+
+    #[must_use]
+    pub fn awaiting(&self) -> Vec<(&str, &str)> {
+        self.steps
+            .iter()
+            .filter_map(|s| match &s.status {
+                Status::AwaitingConsent(id) => Some((s.step.as_str(), id.as_str())),
+                _ => None,
+            })
             .collect()
     }
 }

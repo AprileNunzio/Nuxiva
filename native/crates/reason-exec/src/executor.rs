@@ -8,7 +8,7 @@ use reason_understand::Goal;
 use crate::error::{ExecError, ExecResult};
 use crate::journal::{Journal, Record, step_key};
 use crate::outcome::{Evidence, Report, Status, StepReport};
-use crate::port::{ApprovalGate, Call, Cancel, Failure, Invoker};
+use crate::port::{Approval, ApprovalGate, Call, Cancel, Failure, Invoker};
 
 pub const MAX_OUTPUT_BYTES: usize = 64 * 1024;
 pub const MAX_ATTEMPTS: u8 = 3;
@@ -120,9 +120,17 @@ where
             }
             _ => {}
         }
-        if validated.approvals.contains(&step.id) && !self.gate.approve(&step.id, capability, &args)
-        {
-            return Ok(plain(Status::Denied, 0));
+        if validated.approvals.contains(&step.id) {
+            let call = Call {
+                capability,
+                key: &key,
+                args: &args,
+            };
+            match self.gate.approve(&step.id, &call) {
+                Approval::Granted => {}
+                Approval::Denied => return Ok(plain(Status::Denied, 0)),
+                Approval::Pending(id) => return Ok(plain(Status::AwaitingConsent(id), 0)),
+            }
         }
         self.attempt(capability, &key, &args, contract)
     }

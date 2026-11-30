@@ -70,6 +70,7 @@ mod percept;
 mod planner;
 mod presence;
 mod proactivity;
+mod reason_consent;
 mod reason_engine;
 mod reason_lab;
 mod reflect;

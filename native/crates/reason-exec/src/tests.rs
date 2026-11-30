@@ -5,8 +5,8 @@ use reason_plan::{Plan, Validated, parse, validate};
 use reason_understand::{Goal, parse as parse_goal};
 
 use crate::{
-    ApprovalGate, Call, Cancel, Executor, Failure, Invoker, Journal, MemoryJournal, Never, Outcome,
-    Record, Status, step_key,
+    Approval, ApprovalGate, Call, Cancel, Executor, Failure, Invoker, Journal, MemoryJournal,
+    Never, Outcome, Record, Status, step_key,
 };
 
 fn contract(
@@ -122,9 +122,13 @@ impl Invoker for &mut Script {
 pub(crate) struct Gate(BTreeSet<&'static str>, Vec<String>);
 
 impl ApprovalGate for &mut Gate {
-    fn approve(&mut self, step: &str, _capability: &str, _args: &BTreeMap<String, String>) -> bool {
+    fn approve(&mut self, step: &str, _call: &Call<'_>) -> Approval {
         self.1.push(step.into());
-        self.0.contains(step)
+        if self.0.contains(step) {
+            Approval::Granted
+        } else {
+            Approval::Denied
+        }
     }
 }
 

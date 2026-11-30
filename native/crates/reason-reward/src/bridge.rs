@@ -10,7 +10,7 @@ fn outcome_of(status: &Status) -> StepOutcome {
         Status::Replayed(_) => StepOutcome::Replayed,
         Status::Contradicted => StepOutcome::Contradicted,
         Status::Failed => StepOutcome::Failed,
-        Status::Denied => StepOutcome::Denied,
+        Status::Denied | Status::AwaitingConsent(_) => StepOutcome::Denied,
         Status::Indeterminate => StepOutcome::Indeterminate,
         Status::Missing => StepOutcome::Missing,
         Status::Skipped => StepOutcome::Skipped,

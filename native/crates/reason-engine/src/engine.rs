@@ -21,7 +21,7 @@ pub struct Checked {
 impl Checked {
     #[must_use]
     pub fn executable(&self) -> bool {
-        self.validated.missing.is_empty() && self.validated.approvals.is_empty()
+        self.validated.missing.is_empty()
     }
 }
 
