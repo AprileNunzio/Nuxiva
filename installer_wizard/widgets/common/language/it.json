@@ -7,6 +7,8 @@
   "dictionary": {
     "waiting": "In attesa di dati",
     "live": "In diretta",
-    "empty_widget": "Nessun dato disponibile"
+    "empty_widget": "Nessun dato disponibile",
+    "meta_stale": "dato fermo, aggiornato {{when}}",
+    "meta_source": "fonte: {{name}}"
   }
 }

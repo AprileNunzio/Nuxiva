@@ -69,6 +69,10 @@
   NuxivaDesk.register("g_notify", {
     headline(d, ctx) {
       const data = d && typeof d === "object" ? d : {};
+      if (data.kind !== "brief") {
+        const line = ctx.str(data.title, 120) || ctx.str(data.from, 120);
+        if (line) return { text: line };
+      }
       const n = ctx.arr(data.items, 50).length;
       return n ? { text: ctx.count("say_n", n) } : { text: ctx.t("say_none"), tone: "ok" };
     }, render, destroy: stop });

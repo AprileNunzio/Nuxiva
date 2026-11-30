@@ -4,7 +4,7 @@
   const hooks = { speak: () => {}, onStage: () => {}, screen: 0, satellite: false, quiet: false, clientId: "", sessionMode: "shared" };
   const EDGE = 28;
   const bodyOf = (el) => el.querySelector(":scope > .w-body");
-  const simple = (card) => { if (window.NuxivaDeskSimple) window.NuxivaDeskSimple.apply(card, ctxFor(card.inst.id), scheduleLayout); };
+  const simple = (card) => { if (window.NuxivaDeskSimple) window.NuxivaDeskSimple.apply(card, ctxFor(card.inst.id), scheduleLayout); if (window.NuxivaDeskMeta) window.NuxivaDeskMeta.apply(card, ctxFor(card.inst.id)); };
   const gov = (id, fn, el, mount) => (window.nuxivaGovernor ? window.nuxivaGovernor.measure(id, fn, el, mount) : fn());
 
   const { esc, lang, locale, plain, lines, pair, str, num, arr, pick, stamp, fmt, when, ago, copy } = window.NuxivaDeskKit;
@@ -161,6 +161,7 @@
     const sig = JSON.stringify(inst.data);
     if (card && card.sig === sig && card.rev === inst.rev) {
       card.inst = inst;
+      if (window.NuxivaDeskMeta) window.NuxivaDeskMeta.apply(card, ctxFor(inst.id));
       return card;
     }
     let impl;
@@ -191,6 +192,7 @@
     if (!card) return;
     cards.delete(key);
     if (window.NuxivaDeskSimple) window.NuxivaDeskSimple.forget(key);
+    if (window.NuxivaDeskMeta) window.NuxivaDeskMeta.forget(key);
     try { card.impl.destroy && card.impl.destroy(bodyOf(card.el)); } catch (err) { console.warn(`widget ${card.inst.id} destroy:`, err); }
     if (window.NuxivaDisplay && window.NuxivaDisplay.presence === "mini" && document.body.dataset.nucleus !== "ambient_stream") {
       const hasFull = [...cards.values()].some((c) => c.inst && c.inst.fullscreen);

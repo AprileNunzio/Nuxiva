@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": {
+    "it": "Più dettagli sui widget: dato fermo e fonte",
+    "en": "More widget details: stale data and source",
+    "fr": "Plus de détails sur les widgets : donnée figée et source",
+    "es": "Más detalles en los widgets: dato detenido y fuente"
+  },
+  "features": [
+    {
+      "it": "Ogni widget che dovrebbe aggiornarsi da solo avvisa con una riga discreta quando il dato è fermo da troppo tempo e mostra la fonte quando la conosce.",
+      "en": "Every widget that should refresh on its own shows a discreet line when its data has been stale for too long, and shows the source when known.",
+      "fr": "Chaque widget censé se mettre à jour seul indique discrètement quand sa donnée est figée depuis trop longtemps et affiche la source quand elle est connue.",
+      "es": "Cada widget que debería actualizarse solo avisa con una línea discreta cuando el dato lleva demasiado tiempo detenido y muestra la fuente cuando la conoce."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "La notifica di appuntamenti ed email non dice più «nessuna novità» mentre mostra un appuntamento: ora riporta il titolo.",
+      "en": "The appointment and email notice no longer says \"nothing new\" while showing an appointment: it now shows the title.",
+      "fr": "La notification de rendez-vous et d'e-mails ne dit plus « rien de nouveau » en affichant un rendez-vous : elle indique désormais le titre.",
+      "es": "El aviso de citas y correos ya no dice «nada nuevo» mientras muestra una cita: ahora muestra el título."
+    }
+  ]
+}

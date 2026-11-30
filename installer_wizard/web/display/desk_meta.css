@@ -1,0 +1,5 @@
+.widget > .wm { margin-top: 6px; font: 500 var(--wg-fs-micro)/1.4 var(--mono); letter-spacing: 0.08em; color: var(--text-faint); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.widget > .wm[hidden] { display: none; }
+.widget > .wm.stale { color: rgba(var(--wg-warn-rgb), 0.85); }
+.widget.fullscreen > .wm, .widget.takeover > .wm { display: none; }
+@media (forced-colors: active) { .widget > .wm { color: CanvasText; } }
