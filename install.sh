@@ -11,6 +11,7 @@ REPO_URL="${NUXIVA_REPO:-$DEFAULT_REPO}"
 BRANCH="${NUXIVA_BRANCH:-main}"
 REF="${NUXIVA_REF:-}"
 EXPECT_SHA256="${NUXIVA_SHA256:-}"
+PROFILE="${NUXIVA_PROFILE:-}"
 MODE=install
 CHECK_ONLY=0
 PASS=()
@@ -44,7 +45,7 @@ load_messages() {
         [ref_bad]="Commit non valido: servono 40 caratteri esadecimali"
         [start]="Avvio dell'installazione di base" [checked]="Controlli completati: il sistema è pronto"
         [failed]="Installazione interrotta" [uninstall]="Avvio della disinstallazione"
-        [usage]="Uso: install.sh [--check] [--uninstall [--purge] [--yes]] [--branch NOME] [--ref COMMIT] [--sha256 HASH] [--force-apt]" ) ;;
+        [usage]="Uso: install.sh [--check] [--uninstall [--purge] [--yes]] [--branch NOME] [--ref COMMIT] [--sha256 HASH] [--profile full|light] [--force-apt]" ) ;;
     fr) M=(
         [title]="Installation de Nuxiva" [checks]="Vérification du système"
         [os_bad]="Système non pris en charge : Debian 12 ou Ubuntu 22.04 ou plus récent avec apt-get est requis. Détecté : %s"
@@ -67,7 +68,7 @@ load_messages() {
         [ref_bad]="Commit non valide : 40 caractères hexadécimaux sont requis"
         [start]="Lancement de l'installation de base" [checked]="Vérifications terminées : le système est prêt"
         [failed]="Installation interrompue" [uninstall]="Lancement de la désinstallation"
-        [usage]="Usage : install.sh [--check] [--uninstall [--purge] [--yes]] [--branch NOM] [--ref COMMIT] [--sha256 HASH] [--force-apt]" ) ;;
+        [usage]="Usage : install.sh [--check] [--uninstall [--purge] [--yes]] [--branch NOM] [--ref COMMIT] [--sha256 HASH] [--profile full|light] [--force-apt]" ) ;;
     es) M=(
         [title]="Instalación de Nuxiva" [checks]="Comprobación del sistema"
         [os_bad]="Sistema no compatible: se necesita Debian 12 o Ubuntu 22.04 o posterior con apt-get. Detectado: %s"
@@ -90,7 +91,7 @@ load_messages() {
         [ref_bad]="Commit no válido: se necesitan 40 caracteres hexadecimales"
         [start]="Inicio de la instalación base" [checked]="Comprobaciones terminadas: el sistema está listo"
         [failed]="Instalación interrumpida" [uninstall]="Inicio de la desinstalación"
-        [usage]="Uso: install.sh [--check] [--uninstall [--purge] [--yes]] [--branch NOMBRE] [--ref COMMIT] [--sha256 HASH] [--force-apt]" ) ;;
+        [usage]="Uso: install.sh [--check] [--uninstall [--purge] [--yes]] [--branch NOMBRE] [--ref COMMIT] [--sha256 HASH] [--profile full|light] [--force-apt]" ) ;;
     *) M=(
         [title]="Nuxiva installer" [checks]="Checking the system"
         [os_bad]="Unsupported system: Debian 12 or Ubuntu 22.04 or later with apt-get is required. Detected: %s"
@@ -113,7 +114,7 @@ load_messages() {
         [ref_bad]="Invalid commit: 40 hexadecimal characters are required"
         [start]="Starting the base installation" [checked]="Checks complete: the system is ready"
         [failed]="Installation stopped" [uninstall]="Starting the uninstaller"
-        [usage]="Usage: install.sh [--check] [--uninstall [--purge] [--yes]] [--branch NAME] [--ref COMMIT] [--sha256 HASH] [--force-apt]" ) ;;
+        [usage]="Usage: install.sh [--check] [--uninstall [--purge] [--yes]] [--branch NAME] [--ref COMMIT] [--sha256 HASH] [--profile full|light] [--force-apt]" ) ;;
     esac
 }
 
@@ -151,12 +152,15 @@ parse_args() {
             --ref=*) REF=${1#*=} ;;
             --sha256) [ $# -ge 2 ] || fail "%s" "${M[usage]}"; EXPECT_SHA256=$2; shift ;;
             --sha256=*) EXPECT_SHA256=${1#*=} ;;
+            --profile) [ $# -ge 2 ] || fail "%s" "${M[usage]}"; PROFILE=$2; shift ;;
+            --profile=*) PROFILE=${1#*=} ;;
             *) PASS+=("$1") ;;
         esac
         shift
     done
     [[ "$BRANCH" =~ ^[A-Za-z0-9._/-]{1,100}$ ]] && [[ "$BRANCH" != *..* ]] || fail "%s" "${M[usage]}"
     [ -z "$REF" ] || [[ "$REF" =~ ^[0-9a-f]{40}$ ]] || fail "%s" "${M[ref_bad]}"
+    [ -z "$PROFILE" ] || [[ "$PROFILE" =~ ^(full|light)$ ]] || fail "%s" "${M[usage]}"
     [ -z "$EXPECT_SHA256" ] || [[ "$EXPECT_SHA256" =~ ^[0-9a-f]{64}$ ]] || fail "%s" "${M[verify_bad]}"
     REPO_URL="${REPO_URL%/}"; REPO_URL="${REPO_URL%.git}"
     [[ "$REPO_URL" =~ ^https://github\.com/([A-Za-z0-9_.-]{1,100})/([A-Za-z0-9_.-]{1,100})$ ]] || fail "%s" "${M[repo_bad]}"
@@ -198,7 +202,7 @@ check_root() {
     (( CHECK_ONLY )) && return 0
     local self="${BASH_SOURCE[0]:-}"
     if [ -n "$self" ] && [ -f "$self" ] && command -v sudo >/dev/null 2>&1 && ( : </dev/tty ) 2>/dev/null; then
-        exec sudo env "NUXIVA_REPO=$REPO_URL" "NUXIVA_BRANCH=$BRANCH" "NUXIVA_REF=$REF" "NUXIVA_SHA256=$EXPECT_SHA256" \
+        exec sudo env "NUXIVA_REPO=$REPO_URL" "NUXIVA_BRANCH=$BRANCH" "NUXIVA_REF=$REF" "NUXIVA_SHA256=$EXPECT_SHA256" "NUXIVA_PROFILE=$PROFILE" \
             "NUXIVA_LANG=${NUXIVA_LANG:-${LANG:-}}" bash "$self" "${ORIG_ARGS[@]}" </dev/tty
     fi
     say " ${C_BAD}${G_BAD}${C_OFF} ${M[root_bad]}"
@@ -357,7 +361,7 @@ main() {
     if (( CHECK_ONLY )); then ok "${M[checked]}"; exit 0; fi
     step "${M[start]}"
     printf '\n' >&2
-    NUXIVA_REPO="https://github.com/$SLUG.git" NUXIVA_BRANCH="$BRANCH" NUXIVA_REF="$REF" \
+    NUXIVA_REPO="https://github.com/$SLUG.git" NUXIVA_BRANCH="$BRANCH" NUXIVA_REF="$REF" NUXIVA_PROFILE="$PROFILE" \
         bash "$WORK/bootstrap.sh" "${PASS[@]}" || exit $?
 }
 

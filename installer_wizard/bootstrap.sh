@@ -534,7 +534,7 @@ choose_language
 if [ "$EUID" -ne 0 ]; then
     if [ -f "$0" ] && command -v sudo >/dev/null 2>&1 && ( : </dev/tty ) 2>/dev/null; then
         echo "${T[sudo]}" >&2
-        exec sudo env "NUXIVA_BOOTSTRAP_LANG=$UI_LANG" "NUXIVA_LANG_CHOSEN=$UI_LANG_CHOSEN" "NUXIVA_REPO=$REPO_URL" "NUXIVA_BRANCH=$BRANCH" "NUXIVA_REF=$PIN_REF" bash "$0" "$@" </dev/tty
+        exec sudo env "NUXIVA_BOOTSTRAP_LANG=$UI_LANG" "NUXIVA_LANG_CHOSEN=$UI_LANG_CHOSEN" "NUXIVA_REPO=$REPO_URL" "NUXIVA_BRANCH=$BRANCH" "NUXIVA_REF=$PIN_REF" "NUXIVA_PROFILE=${NUXIVA_PROFILE:-}" bash "$0" "$@" </dev/tty
     fi
     echo "${T[error]}: ${T[root]}" >&2
     echo "  curl -fsSL https://raw.githubusercontent.com/AprileNunzio/Nuxiva/main/install.sh | sudo bash" >&2
@@ -800,6 +800,10 @@ do_config() {
     if [ "$UI_LANG_CHOSEN" = 1 ] && [[ "$UI_LANG" =~ ^[a-z]{2,3}$ ]]; then
         sed -i '/^NUXIVA_UI_LANG=/d' /etc/nuxiva/nuxiva.env
         echo "NUXIVA_UI_LANG=$UI_LANG" >> /etc/nuxiva/nuxiva.env
+    fi
+    if [[ "${NUXIVA_PROFILE:-}" =~ ^(full|light)$ ]]; then
+        sed -i '/^NUXIVA_PROFILE=/d' /etc/nuxiva/nuxiva.env
+        echo "NUXIVA_PROFILE=$NUXIVA_PROFILE" >> /etc/nuxiva/nuxiva.env
     fi
     getent group nuxiva-admin >/dev/null || groupadd --system nuxiva-admin || return 1
     ADMINS=()

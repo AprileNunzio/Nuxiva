@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": { "it": "Installazione leggera da riga di comando", "en": "Light install from the command line", "fr": "Installation légère en ligne de commande", "es": "Instalación ligera desde la línea de comandos" },
+  "features": [{ "it": "L'installatore accetta l'opzione --profile light per partire con le sole funzioni essenziali, adatte a dispositivi piccoli.", "en": "The installer accepts the --profile light option to start with essential features only, suited to small devices.", "fr": "L'installateur accepte l'option --profile light pour démarrer avec les seules fonctions essentielles, adaptées aux petits appareils.", "es": "El instalador acepta la opción --profile light para empezar solo con las funciones esenciales, adecuadas para dispositivos pequeños." }]
+}
