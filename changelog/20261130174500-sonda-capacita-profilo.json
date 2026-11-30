@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": {
+    "it": "Nuxiva consiglia il profilo giusto per la tua macchina",
+    "en": "Nuxiva recommends the right profile for your machine",
+    "fr": "Nuxiva recommande le bon profil pour votre machine",
+    "es": "Nuxiva recomienda el perfil adecuado para tu máquina"
+  },
+  "features": [
+    {
+      "it": "Nuxiva misura memoria, processore, scheda grafica, modelli locali, servizi esterni configurati e velocità dei modelli, e ne ricava un consiglio: profilo leggero o completo, cervello locale o esterno, riconoscimento vocale locale o online. Le soglie si possono regolare dalle impostazioni.",
+      "en": "Nuxiva measures memory, processor, graphics card, local models, configured external services and model speed, and derives a recommendation: light or full profile, local or external brain, local or online speech recognition. The thresholds can be tuned from the settings.",
+      "fr": "Nuxiva mesure la mémoire, le processeur, la carte graphique, les modèles locaux, les services externes configurés et la vitesse des modèles, et en tire une recommandation : profil léger ou complet, cerveau local ou externe, reconnaissance vocale locale ou en ligne. Les seuils sont réglables dans les paramètres.",
+      "es": "Nuxiva mide memoria, procesador, tarjeta gráfica, modelos locales, servicios externos configurados y velocidad de los modelos, y de ahí saca una recomendación: perfil ligero o completo, cerebro local o externo, reconocimiento de voz local o en línea. Los umbrales se pueden ajustar en los ajustes."
+    }
+  ]
+}

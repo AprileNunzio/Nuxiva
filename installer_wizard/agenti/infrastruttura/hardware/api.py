@@ -37,6 +37,14 @@ async def admin_capabilities(_: str = Depends(require_admin)):
     return {"capabilities": hardware_service.capabilities}
 
 
+@admin_routes.get("/api/hardware/profile")
+async def recommended_profile(_: str = Depends(require_admin)):
+    from agenti.hardware.profile import score, signals
+    from backend import install_profile
+    found = await signals.collect()
+    return {"current": install_profile.current(), "signals": found.__dict__, "recommendation": score.recommend(found).to_dict()}
+
+
 @admin_routes.get("/api/hardware/repositories")
 async def repositories_status(_: str = Depends(require_admin)):
 

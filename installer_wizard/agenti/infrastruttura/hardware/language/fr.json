@@ -26,5 +26,14 @@
     "hardware_device": "Périphérique {bus} {id}",
     "hardware_network_interface": "Interface réseau {id}",
     "hardware_bluetooth_controller": "Contrôleur Bluetooth {id}"
+  },
+  "profile": {
+    "capacity_high": "Cette machine a assez de ressources pour exécuter beaucoup de fonctions en local.",
+    "capacity_low": "Cette machine a des ressources limitées : un profil léger est conseillé.",
+    "no_gpu": "Aucun GPU détecté.",
+    "no_brain": "Aucun cerveau joignable : il faut une clé API ou un modèle local.",
+    "cloud_brain": "Au moins un service externe est configuré.",
+    "local_brain": "Des modèles locaux sont installés.",
+    "slow_brain": "Les modèles répondent lentement : un service plus rapide est conseillé."
   }
 }

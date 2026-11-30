@@ -26,5 +26,14 @@
     "hardware_device": "Dispositivo {bus} {id}",
     "hardware_network_interface": "Interfaz de red {id}",
     "hardware_bluetooth_controller": "Controlador Bluetooth {id}"
+  },
+  "profile": {
+    "capacity_high": "Esta máquina tiene recursos suficientes para ejecutar muchas funciones en local.",
+    "capacity_low": "Esta máquina tiene recursos limitados: conviene un perfil ligero.",
+    "no_gpu": "No se detectó ninguna GPU.",
+    "no_brain": "Ningún cerebro accesible: hace falta una clave API o un modelo local.",
+    "cloud_brain": "Hay al menos un servicio externo configurado.",
+    "local_brain": "Hay modelos locales instalados.",
+    "slow_brain": "Los modelos responden despacio: conviene un servicio más rápido."
   }
 }
