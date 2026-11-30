@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "locale": "es"
+  },
+  "dictionary": {
+    "title": "Elige cómo arranca Nuxiva",
+    "body": "He mirado tu máquina y los servicios conectados: esto es lo que recomiendo. Puedes cambiar de idea en cualquier momento.",
+    "machine_title": "Tu máquina",
+    "capacity_label": "Capacidad estimada",
+    "capacity_percent": "Capacidad {value}%",
+    "signal_ram": "{value} GB de RAM",
+    "signal_cores": "{value} núcleos",
+    "signal_gpu": "GPU de {value} GB",
+    "signal_no_gpu": "Sin GPU",
+    "signal_local_models": "{value} modelos locales",
+    "signal_cloud": "{value} servicios externos",
+    "choose_label": "Perfil de instalación",
+    "recommended": "Recomendado",
+    "profile_light_title": "Ligero",
+    "profile_light_body": "Arranca al instante con chat, voz, Telegram, correo y agenda. Ideal para máquinas pequeñas o para quien usa servicios externos.",
+    "profile_full_title": "Completo",
+    "profile_full_body": "Activa todas las funciones: casa, visión, investigación, creatividad, herramientas avanzadas. Requiere una máquina adecuada.",
+    "details": "Qué se activa ({count})",
+    "reversible": "Las funciones apagadas no se eliminan: puedes activarlas desde el panel de funciones o pasar a Completo cuando quieras.",
+    "apply": "Aplicar {profile}",
+    "later": "Decidir después",
+    "apply_failed": "No pude aplicar el perfil. Inténtalo de nuevo en un momento.",
+    "reason_capacity_high": "La máquina tiene recursos suficientes para muchas funciones en local.",
+    "reason_capacity_low": "La máquina tiene recursos limitados: es mejor el perfil ligero.",
+    "reason_no_gpu": "No se detectó ninguna GPU.",
+    "reason_no_brain": "Ningún cerebro accesible: hace falta una clave API o un modelo local.",
+    "reason_cloud_brain": "Hay al menos un servicio externo configurado.",
+    "reason_local_brain": "Hay modelos locales instalados.",
+    "reason_slow_brain": "Los modelos responden despacio: conviene un servicio más rápido."
+  }
+}

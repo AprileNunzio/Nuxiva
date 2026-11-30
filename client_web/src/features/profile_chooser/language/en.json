@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "locale": "en"
+  },
+  "dictionary": {
+    "title": "Choose how Nuxiva starts",
+    "body": "I looked at your machine and the services you connected: here is what I recommend. You can change your mind at any time.",
+    "machine_title": "Your machine",
+    "capacity_label": "Estimated capacity",
+    "capacity_percent": "Capacity {value}%",
+    "signal_ram": "{value} GB of RAM",
+    "signal_cores": "{value} cores",
+    "signal_gpu": "GPU with {value} GB",
+    "signal_no_gpu": "No GPU",
+    "signal_local_models": "{value} local models",
+    "signal_cloud": "{value} external services",
+    "choose_label": "Installation profile",
+    "recommended": "Recommended",
+    "profile_light_title": "Light",
+    "profile_light_body": "Starts right away with chat, voice, Telegram, mail and calendar. Ideal for small machines or for those using external services.",
+    "profile_full_title": "Full",
+    "profile_full_body": "Turns on every feature: home, vision, research, creativity, advanced tools. Needs a suitable machine.",
+    "details": "What gets turned on ({count})",
+    "reversible": "Features that are off are not removed: you can turn them on from the features panel or switch to Full whenever you like.",
+    "apply": "Apply {profile}",
+    "later": "Decide later",
+    "apply_failed": "I could not apply the profile. Please try again shortly.",
+    "reason_capacity_high": "The machine has enough resources for many local features.",
+    "reason_capacity_low": "The machine has limited resources: the light profile is better.",
+    "reason_no_gpu": "No GPU detected.",
+    "reason_no_brain": "No reachable brain: an API key or a local model is needed.",
+    "reason_cloud_brain": "At least one external service is configured.",
+    "reason_local_brain": "Local models are installed.",
+    "reason_slow_brain": "Models respond slowly: a faster service is advisable."
+  }
+}

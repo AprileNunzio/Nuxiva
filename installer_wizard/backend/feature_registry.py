@@ -297,9 +297,30 @@ class Registry:
             raise ValueError("Modalità non valida")
         if not self.features[fid].get("toggle"):
             raise ValueError("Questa funzionalità è sempre attiva")
-        self._rec(fid)["mode"] = mode
+        rec = self._rec(fid)
+        rec["mode"] = mode
+        rec.pop("by_profile", None)
         self._save_state()
         store.touch()
+
+    def apply_profile(self, profile: str) -> dict:
+        if profile not in install_profile.PROFILES:
+            raise ValueError("Profilo non valido")
+        off, restored = [], []
+        for fid, m in self.features.items():
+            if not m.get("toggle"):
+                continue
+            rec = self._rec(fid)
+            if profile == "light" and install_profile.LIGHT and fid not in install_profile.LIGHT and rec.get("mode") != "0":
+                rec["mode"], rec["by_profile"] = "0", True
+                off.append(fid)
+            elif profile == "full" and rec.get("by_profile"):
+                rec["mode"] = "auto"
+                rec.pop("by_profile", None)
+                restored.append(fid)
+        self._save_state()
+        store.touch()
+        return {"off": off, "restored": restored}
 
     def set_pinned(self, fid: str, pinned: bool) -> None:
         if fid not in self.features:

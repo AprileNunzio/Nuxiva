@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": {
+    "it": "Al primo accesso Nuxiva propone il profilo adatto alla tua macchina",
+    "en": "On first sign-in Nuxiva proposes the profile that suits your machine",
+    "fr": "À la première connexion, Nuxiva propose le profil adapté à votre machine",
+    "es": "En el primer acceso Nuxiva propone el perfil adecuado para tu máquina"
+  },
+  "features": [
+    {
+      "it": "Nella console sulla porta 8080 compare una finestra che mostra le risorse della macchina, i servizi collegati e il profilo consigliato, con l'elenco delle funzioni che si attivano. Puoi scegliere Leggera o Completa, oppure decidere dopo.",
+      "en": "The console on port 8080 shows a window with the machine's resources, the connected services and the recommended profile, with the list of features that get turned on. You can pick Light or Full, or decide later.",
+      "fr": "La console du port 8080 affiche une fenêtre avec les ressources de la machine, les services connectés et le profil recommandé, avec la liste des fonctions activées. Vous pouvez choisir Léger ou Complet, ou décider plus tard.",
+      "es": "La consola del puerto 8080 muestra una ventana con los recursos de la máquina, los servicios conectados y el perfil recomendado, con la lista de funciones que se activan. Puedes elegir Ligero o Completo, o decidir después."
+    },
+    {
+      "it": "Passando alla Completa si riattivano solo le funzioni che il profilo leggero aveva spento, non quelle che avevi spento tu.",
+      "en": "Switching to Full turns back on only the features the light profile had turned off, not those you had turned off yourself.",
+      "fr": "Passer à Complet ne réactive que les fonctions que le profil léger avait désactivées, pas celles que vous aviez désactivées vous-même.",
+      "es": "Al pasar a Completo solo se reactivan las funciones que el perfil ligero había apagado, no las que apagaste tú."
+    }
+  ]
+}

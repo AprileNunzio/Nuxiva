@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { AppShell } from './app_shell/AppShell';
 import { AuthGate } from './features/auth_gate';
+import { ProfileChooser } from './features/profile_chooser';
 import { ErrorToastHost } from './shared/errors/ErrorToastHost';
 import { GlobalErrorBoundary } from './shared/errors/GlobalErrorBoundary';
 import { I18nProvider } from './shared/i18n/I18nContext';
@@ -21,7 +22,7 @@ function ApplicationSurface() {
       takeover: true,
     }} /></Suspense>;
   }
-  return <AuthGate><AppShell /></AuthGate>;
+  return <AuthGate><AppShell /><ProfileChooser /></AuthGate>;
 }
 
 export const App: React.FC = () => (

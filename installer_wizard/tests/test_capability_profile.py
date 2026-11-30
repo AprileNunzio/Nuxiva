@@ -78,13 +78,31 @@ class CollectTest(unittest.TestCase):
 
 
 class RouteTest(unittest.TestCase):
-    def test_route_returns_current_signals_and_recommendation(self):
+    def test_route_returns_signals_recommendation_and_feature_rows(self):
         from agenti.hardware import api
-        with mock.patch.object(signals, "collect", mock.AsyncMock(return_value=sig(ram=2, cores=4, cloud=1))):
+        from agenti.hardware.profile import choice
+        rows = [{"id": "ear", "name": "Ear", "icon": "", "category": "percezione", "light": True}]
+        with mock.patch.object(signals, "collect", mock.AsyncMock(return_value=sig(ram=2, cores=4, cloud=1))), \
+                mock.patch.object(choice, "feature_rows", return_value=rows), \
+                mock.patch.object(choice, "chosen", return_value=False):
             body = asyncio.run(api.recommended_profile("admin"))
         self.assertIn(body["current"], ("full", "light"))
+        self.assertFalse(body["chosen"])
         self.assertEqual(body["signals"]["cloud_ready"], 1)
         self.assertEqual(body["recommendation"]["profile"], "light")
+        self.assertEqual(body["features"], rows)
+
+    def test_choose_route_rejects_unknown_profiles(self):
+        from fastapi import HTTPException
+        from agenti.hardware import api
+
+        class Request:
+            async def json(self):
+                return {"profile": "boh"}
+
+        with self.assertRaises(HTTPException) as caught:
+            asyncio.run(api.choose_profile(Request(), "admin"))
+        self.assertEqual(caught.exception.status_code, 400)
 
 
 class ReasonKeysTest(unittest.TestCase):

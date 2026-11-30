@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "locale": "fr"
+  },
+  "dictionary": {
+    "title": "Choisissez comment Nuxiva démarre",
+    "body": "J'ai regardé votre machine et les services connectés : voici ce que je recommande. Vous pouvez changer d'avis à tout moment.",
+    "machine_title": "Votre machine",
+    "capacity_label": "Capacité estimée",
+    "capacity_percent": "Capacité {value} %",
+    "signal_ram": "{value} Go de RAM",
+    "signal_cores": "{value} cœurs",
+    "signal_gpu": "GPU de {value} Go",
+    "signal_no_gpu": "Aucun GPU",
+    "signal_local_models": "{value} modèles locaux",
+    "signal_cloud": "{value} services externes",
+    "choose_label": "Profil d'installation",
+    "recommended": "Recommandé",
+    "profile_light_title": "Léger",
+    "profile_light_body": "Démarre tout de suite avec chat, voix, Telegram, courrier et agenda. Idéal pour les petites machines ou pour ceux qui utilisent des services externes.",
+    "profile_full_title": "Complet",
+    "profile_full_body": "Active toutes les fonctions : maison, vision, recherche, créativité, outils avancés. Demande une machine adaptée.",
+    "details": "Ce qui s'active ({count})",
+    "reversible": "Les fonctions désactivées ne sont pas supprimées : vous pouvez les réactiver depuis le panneau des fonctions ou passer à Complet quand vous voulez.",
+    "apply": "Appliquer {profile}",
+    "later": "Décider plus tard",
+    "apply_failed": "Je n'ai pas pu appliquer le profil. Réessayez dans un instant.",
+    "reason_capacity_high": "La machine a assez de ressources pour de nombreuses fonctions en local.",
+    "reason_capacity_low": "La machine a des ressources limitées : le profil léger est préférable.",
+    "reason_no_gpu": "Aucun GPU détecté.",
+    "reason_no_brain": "Aucun cerveau joignable : il faut une clé API ou un modèle local.",
+    "reason_cloud_brain": "Au moins un service externe est configuré.",
+    "reason_local_brain": "Des modèles locaux sont installés.",
+    "reason_slow_brain": "Les modèles répondent lentement : un service plus rapide est conseillé."
+  }
+}

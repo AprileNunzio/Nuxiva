@@ -39,10 +39,23 @@ async def admin_capabilities(_: str = Depends(require_admin)):
 
 @admin_routes.get("/api/hardware/profile")
 async def recommended_profile(_: str = Depends(require_admin)):
-    from agenti.hardware.profile import score, signals
+    from agenti.hardware.profile import choice, score, signals
     from backend import install_profile
     found = await signals.collect()
-    return {"current": install_profile.current(), "signals": found.__dict__, "recommendation": score.recommend(found).to_dict()}
+    return {"current": install_profile.current(), "chosen": choice.chosen(), "signals": found.__dict__,
+            "recommendation": score.recommend(found).to_dict(), "features": choice.feature_rows()}
+
+
+@admin_routes.post("/api/hardware/profile")
+async def choose_profile(request: Request, user: str = Depends(require_admin)):
+    from agenti.hardware.profile import choice
+    try:
+        body = await request.json()
+        result = choice.apply(str(body.get("profile", "")))
+    except (ValueError, AttributeError) as exc:
+        raise HTTPException(400, str(exc)) from exc
+    store.event("INFO", f"Profilo di installazione scelto: {result['profile']} ({user})", "hardware")
+    return result
 
 
 @admin_routes.get("/api/hardware/repositories")

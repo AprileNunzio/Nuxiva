@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "locale": "it"
+  },
+  "dictionary": {
+    "title": "Scegli come far partire Nuxiva",
+    "body": "Ho guardato la tua macchina e i servizi che hai collegato: ecco cosa consiglio. Puoi cambiare idea in qualsiasi momento.",
+    "machine_title": "La tua macchina",
+    "capacity_label": "Capacità stimata",
+    "capacity_percent": "Capacità {value}%",
+    "signal_ram": "{value} GB di RAM",
+    "signal_cores": "{value} core",
+    "signal_gpu": "GPU con {value} GB",
+    "signal_no_gpu": "Nessuna GPU",
+    "signal_local_models": "{value} modelli locali",
+    "signal_cloud": "{value} servizi esterni",
+    "choose_label": "Profilo di installazione",
+    "recommended": "Consigliato",
+    "profile_light_title": "Leggera",
+    "profile_light_body": "Parte subito con chat, voce, Telegram, posta e agenda. Ideale per macchine piccole o per chi usa servizi esterni.",
+    "profile_full_title": "Completa",
+    "profile_full_body": "Attiva tutte le funzioni: casa, visione, ricerca, creatività, strumenti avanzati. Richiede una macchina adatta.",
+    "details": "Cosa si attiva ({count})",
+    "reversible": "Le funzioni spente non vengono rimosse: puoi riattivarle dal pannello funzioni o passare a Completa quando vuoi.",
+    "apply": "Applica {profile}",
+    "later": "Decido dopo",
+    "apply_failed": "Non sono riuscito ad applicare il profilo. Riprova tra poco.",
+    "reason_capacity_high": "La macchina ha risorse sufficienti per molte funzioni in locale.",
+    "reason_capacity_low": "La macchina ha risorse limitate: meglio il profilo leggero.",
+    "reason_no_gpu": "Nessuna GPU rilevata.",
+    "reason_no_brain": "Nessun cervello raggiungibile: serve una chiave API o un modello locale.",
+    "reason_cloud_brain": "Almeno un servizio esterno è configurato.",
+    "reason_local_brain": "Sono installati modelli locali.",
+    "reason_slow_brain": "I modelli rispondono lentamente: conviene un servizio più rapido."
+  }
+}
