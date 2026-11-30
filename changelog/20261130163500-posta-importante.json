@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": {
+    "it": "Nuxiva segnala solo le email che contano",
+    "en": "Nuxiva announces only the emails that matter",
+    "fr": "Nuxiva n'annonce que les courriels qui comptent",
+    "es": "Nuxiva anuncia solo los correos que importan"
+  },
+  "features": [
+    {
+      "it": "Le nuove email vengono filtrate: promozioni, newsletter e messaggi automatici non vengono più annunciati, mentre quelle importanti o urgenti passano sempre.",
+      "en": "New emails are filtered: promotions, newsletters and automatic messages are no longer announced, while important or urgent ones always get through.",
+      "fr": "Les nouveaux courriels sont filtrés : promotions, newsletters et messages automatiques ne sont plus annoncés, tandis que les importants ou urgents passent toujours.",
+      "es": "Los correos nuevos se filtran: promociones, boletines y mensajes automáticos ya no se anuncian, mientras que los importantes o urgentes siempre pasan."
+    },
+    {
+      "it": "Nuova impostazione per scegliere cosa segnalare: tutte le email, tutte tranne le promozioni oppure solo quelle importanti.",
+      "en": "New setting to choose what to announce: all emails, all except promotions, or only important ones.",
+      "fr": "Nouveau réglage pour choisir quoi annoncer : tous les courriels, tous sauf les promotions ou seulement les importants.",
+      "es": "Nuevo ajuste para elegir qué anunciar: todos los correos, todos menos las promociones o solo los importantes."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Se arrivano più email insieme, Nuxiva ora guarda le ultime cinque invece della sola più recente, così non perde quella importante nascosta dietro una promozione.",
+      "en": "When several emails arrive together, Nuxiva now looks at the latest five instead of only the newest, so it does not miss the important one hidden behind a promotion.",
+      "fr": "Quand plusieurs courriels arrivent ensemble, Nuxiva regarde maintenant les cinq derniers et non plus seulement le plus récent, afin de ne pas manquer l'important caché derrière une promotion.",
+      "es": "Cuando llegan varios correos a la vez, Nuxiva ahora mira los últimos cinco en lugar de solo el más reciente, para no perder el importante escondido tras una promoción."
+    }
+  ]
+}

@@ -36,6 +36,17 @@
       "label": "Client Secret OAuth",
       "type": "secret",
       "default": ""
+    },
+    {
+      "key": "NUXIVA_MAIL_TRIAGE",
+      "label": "Quali nuove email segnalare (all = tutte, filtered = senza promozioni e newsletter, important = solo importanti)",
+      "type": "select",
+      "default": "filtered",
+      "options": [
+        "all",
+        "filtered",
+        "important"
+      ]
     }
   ],
   "icon3d": "./icon.png",

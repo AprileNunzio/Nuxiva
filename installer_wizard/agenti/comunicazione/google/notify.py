@@ -7,13 +7,14 @@ from datetime import date, datetime, timedelta
 from config import STATE_DIR
 from state import store
 
-from agenti.google import timing
+from agenti.google import timing, triage
 from agenti.google.session import Session
 from agenti.people import identity
 
 log = logging.getLogger("nuxiva.google")
 FRESH_SECONDS = 12 * 3600
 FOLLOW_UP_SECONDS = 15 * 60
+MAIL_WINDOW = 5
 TTL = 180
 REMINDED_FILE = STATE_DIR / "google_reminded.json"
 
@@ -102,19 +103,22 @@ class Notifier:
                    key=f"gcalnew:{profile['slug']}")
 
     async def mail(self, profile: dict, session: Session) -> None:
-        total, mails = await session.mails(limit=1)
+        total, mails = await session.mails(limit=MAIL_WINDOW)
         session.unread = total
         if not mails:
             self._new(profile, "mail", [])
             return
-        m = mails[0]
         first_look = f"{profile['slug']}:mail" not in self.known
-        new = self._new(profile, "mail", [m["id"]])
-        if first_look and time.time() - m["at"] > FRESH_SECONDS or not first_look and not new:
+        new = self._new(profile, "mail", [m["id"] for m in mails])
+        fresh = [m for m in mails if time.time() - m["at"] <= FRESH_SECONDS] if first_look else [m for m in mails if m["id"] in (new or [])]
+        shown = [m for m in fresh if triage.wanted(m)]
+        if not shown:
             return
+        m = shown[0]
         name, private = identity.first_name(profile), identity.alone(profile)
         from agenti.automations.bus import emit
-        emit("email_new", {"person": name, "from": m["from"], "subject": m["subject"], "unread": total})
+        emit("email_new", {"person": name, "from": m["from"], "subject": m["subject"], "unread": total,
+                           "importance": triage.importance(m)})
         self._show(profile, "mail", {"icon": "✉️", "title": m["subject"] if private else "Nuova email",
                                      "from": m["from"] if private else "",
                                      "text": m["snippet"][:120] if private else f"{total} non lette",

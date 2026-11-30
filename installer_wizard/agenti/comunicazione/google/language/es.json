@@ -12,7 +12,8 @@
   ],
   "settings": {
     "NUXIVA_GOOGLE_CLIENT_ID": "ID de cliente de OAuth",
-    "NUXIVA_GOOGLE_CLIENT_SECRET": "Secreto de cliente de OAuth"
+    "NUXIVA_GOOGLE_CLIENT_SECRET": "Secreto de cliente de OAuth",
+    "NUXIVA_MAIL_TRIAGE": "Qué correos nuevos anunciar (all = todos, filtered = sin promociones ni boletines, important = solo los importantes)"
   },
   "guide": {
     "title": "Cómo obtener el Client ID y el Client Secret de Google",

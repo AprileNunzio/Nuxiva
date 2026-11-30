@@ -70,12 +70,16 @@ class GoogleData:
         out = []
         for m in data.get("messages", [])[:limit]:
             msg = await self._get(f"{base}/messages/{m['id']}", format="metadata",
-                                  metadataHeaders=["From", "Subject", "Date"])
+                                  metadataHeaders=["From", "Subject", "Date", "List-Unsubscribe", "Precedence"])
             h = {x["name"].lower(): x["value"] for x in msg.get("payload", {}).get("headers", [])}
             sender = re.sub(r"\s*<[^>]+>", "", h.get("from", "")).strip('" ') or h.get("from", "")
+            address = re.search(r"<([^>]+)>", h.get("from", ""))
             out.append({"id": m["id"], "from": sender, "subject": h.get("subject") or "(senza oggetto)",
                         "snippet": msg.get("snippet", ""),
-                        "at": int(msg.get("internalDate", "0")) / 1000})
+                        "at": int(msg.get("internalDate", "0")) / 1000,
+                        "labels": list(msg.get("labelIds") or []),
+                        "bulk": "list-unsubscribe" in h or h.get("precedence", "").lower() in ("bulk", "list", "junk"),
+                        "address": address.group(1) if address else h.get("from", "")})
         return total, out
 
     async def tasks(self, limit: int = 20) -> list[dict]:
