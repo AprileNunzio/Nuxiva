@@ -311,7 +311,7 @@ class Registry:
             if not m.get("toggle"):
                 continue
             rec = self._rec(fid)
-            if profile == "light" and install_profile.LIGHT and fid not in install_profile.LIGHT and rec.get("mode") != "0":
+            if profile == "light" and not install_profile.essential(m) and rec.get("mode") != "0":
                 rec["mode"], rec["by_profile"] = "0", True
                 off.append(fid)
             elif profile == "full" and rec.get("by_profile"):

@@ -1,5 +1,6 @@
 {
   "id": "ear",
+  "essential": true,
   "name": "Ascolto vocale",
   "icon": "🎙",
   "category": "percezione",

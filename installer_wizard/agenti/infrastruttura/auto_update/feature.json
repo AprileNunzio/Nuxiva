@@ -1,5 +1,6 @@
 {
   "id": "auto_update",
+  "essential": true,
   "name": "Aggiornamenti automatici",
   "icon": "⟳",
   "category": "sistema",

@@ -17,7 +17,7 @@ def feature_rows() -> list[dict]:
         if not manifest.get("toggle") or manifest.get("surface") == "hidden":
             continue
         rows.append({"id": fid, "name": manifest.get("name", fid), "icon": manifest.get("icon", ""),
-                     "category": manifest.get("category", ""), "light": fid in install_profile.LIGHT})
+                     "category": manifest.get("category", ""), "light": install_profile.essential(manifest)})
     return sorted(rows, key=lambda r: (not r["light"], r["category"], r["name"]))
 
 

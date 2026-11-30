@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": { "it": "Profilo leggero deciso dai moduli", "en": "Light profile decided by the modules", "fr": "Profil léger décidé par les modules", "es": "Perfil ligero decidido por los módulos" },
+  "features": [{ "it": "Ogni funzione dichiara se è essenziale: il profilo leggero si adatta da solo ai moduli presenti, senza elenchi da aggiornare.", "en": "Each feature declares whether it is essential: the light profile adapts by itself to the modules present, with no lists to maintain.", "fr": "Chaque fonction déclare si elle est essentielle : le profil léger s'adapte seul aux modules présents, sans listes à maintenir.", "es": "Cada función declara si es esencial: el perfil ligero se adapta solo a los módulos presentes, sin listas que mantener." }]
+}

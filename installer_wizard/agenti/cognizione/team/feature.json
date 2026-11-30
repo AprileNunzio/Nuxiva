@@ -1,5 +1,6 @@
 {
   "id": "team",
+  "essential": true,
   "name": "Squadra di agenti",
   "icon": "👥",
   "category": "assistente",

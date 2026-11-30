@@ -1,5 +1,6 @@
 {
   "id": "governor",
+  "essential": true,
   "name": "Gestione delle risorse",
   "icon": "📊",
   "category": "sistema",

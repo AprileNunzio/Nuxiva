@@ -1,5 +1,6 @@
 {
   "id": "google",
+  "essential": true,
   "name": "Google",
   "icon": "🟦",
   "category": "comunicazione",

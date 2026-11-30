@@ -5,7 +5,7 @@ from backend import feature_registry, install_profile
 
 
 def manifest(fid, toggle=True, env=None):
-    base = {"id": fid, "name": fid}
+    base = {"id": fid, "name": fid, "essential": fid == "telegram"}
     if toggle:
         base["toggle"] = {"env": env or f"NUXIVA_{fid.upper()}"}
     return base

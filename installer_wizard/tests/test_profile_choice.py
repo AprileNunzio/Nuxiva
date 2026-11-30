@@ -2,13 +2,16 @@ import unittest
 from unittest import mock
 
 from agenti.hardware.profile import choice
-from backend import feature_registry, install_profile
+from backend import feature_registry
+
+ESSENTIAL = {"ear", "telegram"}
 
 
 def registry_with(modes):
     reg = feature_registry.Registry.__new__(feature_registry.Registry)
     reg.hooks = {}
-    reg.features = {fid: {"id": fid, "name": fid, "toggle": {"env": f"NUXIVA_{fid.upper()}"}} for fid in modes}
+    reg.features = {fid: {"id": fid, "name": fid, "toggle": {"env": f"NUXIVA_{fid.upper()}"}, "essential": fid in ESSENTIAL}
+                    for fid in modes}
     reg.features["chat"] = {"id": "chat", "name": "chat"}
     reg.state = {"features": {fid: {"mode": mode} for fid, mode in modes.items()}}
     reg._save_state = lambda: None
@@ -75,7 +78,7 @@ class ChoiceTest(unittest.TestCase):
         with mock.patch.object(choice, "registry", reg):
             rows = choice.feature_rows()
         self.assertEqual([r["id"] for r in rows], ["ear", "home_assistant"])
-        self.assertEqual([r["light"] for r in rows], [install_profile.LIGHT.issuperset({"ear"}), False])
+        self.assertEqual([r["light"] for r in rows], [True, False])
 
 
 if __name__ == "__main__":

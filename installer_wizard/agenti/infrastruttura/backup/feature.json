@@ -1,5 +1,6 @@
 {
   "id": "backup",
+  "essential": true,
   "name": "Backup",
   "icon": "🗄",
   "category": "sistema",

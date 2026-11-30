@@ -1,18 +1,6 @@
 from config import env_get
 
-LIGHT = frozenset({
-    "agent",
-    "auto_update",
-    "backup",
-    "ear",
-    "google",
-    "governor",
-    "team",
-    "telegram",
-    "understanding",
-    "vault",
-})
-PROFILES = {"full": None, "light": LIGHT}
+PROFILES = ("full", "light")
 DEFAULT = "full"
 
 
@@ -21,8 +9,11 @@ def current() -> str:
     return value if value in PROFILES else DEFAULT
 
 
+def essential(manifest: dict) -> bool:
+    return bool(manifest.get("essential"))
+
+
 def starts_off(feature_id: str, manifest: dict) -> bool:
-    keep = PROFILES[current()]
-    if keep is None or not manifest.get("toggle"):
+    if current() != "light" or not manifest.get("toggle"):
         return False
-    return feature_id not in keep
+    return not essential(manifest)

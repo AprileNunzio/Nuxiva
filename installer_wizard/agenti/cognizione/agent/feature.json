@@ -1,5 +1,6 @@
 {
   "id": "agent",
+  "essential": true,
   "name": "Agente con strumenti",
   "icon": "🛠",
   "category": "assistente",
