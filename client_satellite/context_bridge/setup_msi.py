@@ -28,7 +28,7 @@ executables = [
 
 setup(
     name="NUXIVA Satellite",
-    version="5.8.25",
+    version="5.8.26",
     description="Client Desktop Interattivo e Context Bridge per NUXIVA",
     author="NunzioTech",
     options={"build_exe": build_exe_options},
