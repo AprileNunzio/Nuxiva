@@ -11,6 +11,8 @@ import httpx
 from config import STATE_DIR, env_get
 from state import store
 
+from agenti.telegram import fulltext
+
 log = logging.getLogger("nuxiva.telegram")
 DATA_FILE = STATE_DIR / "telegram.json"
 API = "https://api.telegram.org"
@@ -287,6 +289,8 @@ class TelegramBot:
             return
         await self.send(chat_id, esc(result["reply"]))
         ui = result.get("ui") or {}
+        for part in fulltext.chunks(fulltext.panels_text(ui)):
+            await self.send(chat_id, esc(part))
         for panel in ui.get("panels", []):
             if panel.get("type") == "forecast":
                 days = panel["data"]["days"]

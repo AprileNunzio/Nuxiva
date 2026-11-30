@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "title": {
+    "it": "Su Telegram arriva anche il testo completo delle risposte lunghe",
+    "en": "Telegram also receives the full text of long answers",
+    "fr": "Telegram reçoit aussi le texte complet des longues réponses",
+    "es": "Telegram recibe también el texto completo de las respuestas largas"
+  },
+  "fixes": [
+    {
+      "it": "Quando una risposta è lunga, la voce legge una sintesi breve e il testo completo, prima mostrato solo sullo schermo, ora arriva anche su Telegram subito dopo la sintesi.",
+      "en": "When an answer is long, the voice reads a short summary and the full text, previously shown only on screen, now also reaches Telegram right after the summary.",
+      "fr": "Quand une réponse est longue, la voix lit un court résumé et le texte complet, auparavant affiché seulement à l'écran, arrive maintenant aussi sur Telegram juste après le résumé.",
+      "es": "Cuando una respuesta es larga, la voz lee un breve resumen y el texto completo, antes visible solo en pantalla, ahora llega también a Telegram justo después del resumen."
+    }
+  ]
+}
