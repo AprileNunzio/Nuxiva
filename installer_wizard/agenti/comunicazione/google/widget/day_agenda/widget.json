@@ -1,0 +1,28 @@
+{
+  "id": "day_agenda",
+  "name": "Agenda della giornata",
+  "icon": "📅",
+  "priority": 62,
+  "size": "m",
+  "ttl": 0,
+  "intents": [
+    "day_agenda",
+    "agenda",
+    "appuntamenti",
+    "impegni"
+  ],
+  "description": "Gli impegni di oggi e domani della persona davanti allo schermo, su una linea del tempo con il prossimo in evidenza e il conto alla rovescia. Compare solo se ci sono impegni in arrivo.",
+  "tone": "blue",
+  "refresh": 60,
+  "category": "personal",
+  "personal": true,
+  "chrome": false,
+  "levels": {
+    "soon": { "priority": 86, "tone": "amber" },
+    "later": { "priority": 62 }
+  },
+  "simple": {
+    "icon": "calendar",
+    "mode": "open"
+  }
+}

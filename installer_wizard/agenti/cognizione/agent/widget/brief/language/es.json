@@ -13,9 +13,6 @@
     "bf_away_errors": "Errores: {{n}}",
     "bf_away_devices": "Dispositivos nuevos: {{n}}",
     "bf_away_people": "En casa ahora: {{names}}",
-    "bf_away_quiet": "Nada nuevo",
-    "bf_mesh_title": "Red Nuxiva",
-    "bf_mesh_online": "Nodos activos: {{n}} de {{total}}",
-    "bf_mesh_offline": "No accesible: {{name}}"
+    "bf_away_quiet": "Nada nuevo"
   }
 }

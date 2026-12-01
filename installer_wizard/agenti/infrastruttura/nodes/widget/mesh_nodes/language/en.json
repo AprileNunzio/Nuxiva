@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/mesh_nodes",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Mesh",
+    "chip": "{{on}}/{{all}} active",
+    "none": "No nodes connected",
+    "online_one": "node active",
+    "online_other": "nodes active",
+    "say_ok_one": "The node is up",
+    "say_ok_other": "All {{n}} nodes are up",
+    "say_off_one": "One node is down",
+    "say_off_other": "{{n}} nodes are down",
+    "say_busy_one": "One node is under strain",
+    "say_busy_other": "{{n}} nodes are under strain",
+    "m_cpu": "CPU",
+    "m_ram": "RAM",
+    "m_gpu": "GPU",
+    "battery": "Battery",
+    "load": "Load {{n}}%",
+    "seen": "Seen {{when}}",
+    "offline": "Offline",
+    "t_satellite": "Audio satellite",
+    "t_desktop": "PC assistant",
+    "t_display": "Display",
+    "t_server": "Server",
+    "t_esp32": "Microcontroller",
+    "t_android": "Phone",
+    "t_ios": "Phone",
+    "t_sensor": "Sensor",
+    "t_other": "Node",
+    "simple_title": "How are the nodes?"
+  }
+}

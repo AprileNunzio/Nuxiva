@@ -1,0 +1,23 @@
+{
+  "id": "pending_confirm",
+  "name": "Conferme in attesa",
+  "icon": "✋",
+  "priority": 88,
+  "size": "m",
+  "ttl": 0,
+  "intents": [
+    "pending_confirm",
+    "conferme",
+    "approvazioni"
+  ],
+  "description": "Le azioni che Nuxiva vuole fare e aspettano il tuo sì: cosa farebbe, perché e quanto tempo resta per decidere, con i pulsanti per approvare o rifiutare. Compare solo se c'è qualcosa da decidere.",
+  "tone": "amber",
+  "refresh": 5,
+  "category": "conversation",
+  "personal": true,
+  "chrome": false,
+  "simple": {
+    "icon": "check",
+    "mode": "open"
+  }
+}

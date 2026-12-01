@@ -59,6 +59,7 @@
   },
   "widgets": [
     "contact_card",
+    "day_agenda",
     "g_notify",
     "sync_pulse"
   ]

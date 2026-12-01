@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/pending_confirm",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "To confirm",
+    "none": "Nothing to confirm",
+    "count_one": "{{n}} request",
+    "count_other": "{{n}} requests",
+    "say_some_one": "I need your OK for one thing",
+    "say_some_other": "I need your OK for {{n}} things",
+    "k_plan": "Nuxiva plan",
+    "k_tool": "Requested action",
+    "left": "expires in {{n}} s",
+    "yes": "Yes",
+    "no": "No",
+    "simple_title": "What needs my OK?"
+  }
+}

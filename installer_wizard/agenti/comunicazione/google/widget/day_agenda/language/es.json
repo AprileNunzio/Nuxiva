@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/day_agenda",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Agenda",
+    "none": "No hay compromisos próximos",
+    "today": "Hoy",
+    "tomorrow": "Mañana",
+    "all_day": "Todo el día",
+    "in": "Empieza {{when}}",
+    "ends": "Termina {{when}}",
+    "busy_appointment": "Cita",
+    "busy_event": "Evento",
+    "busy_birthday": "Cumpleaños",
+    "count_one": "{{n}} compromiso",
+    "count_other": "{{n}} compromisos",
+    "say_count_one": "Tienes un compromiso",
+    "say_count_other": "Tienes {{n}} compromisos",
+    "say_next": "Próximo: {{title}} a las {{time}}",
+    "say_now": "Ahora: {{title}}",
+    "simple_title": "¿Qué tengo en la agenda?"
+  }
+}

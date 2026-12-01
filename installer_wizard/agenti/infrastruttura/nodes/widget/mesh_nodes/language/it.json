@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/mesh_nodes",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Mesh",
+    "chip": "{{on}}/{{all}} attivi",
+    "none": "Nessun nodo collegato",
+    "online_one": "nodo attivo",
+    "online_other": "nodi attivi",
+    "say_ok_one": "Il nodo è attivo",
+    "say_ok_other": "Tutti i {{n}} nodi sono attivi",
+    "say_off_one": "Un nodo è spento",
+    "say_off_other": "{{n}} nodi sono spenti",
+    "say_busy_one": "Un nodo è sotto sforzo",
+    "say_busy_other": "{{n}} nodi sono sotto sforzo",
+    "m_cpu": "CPU",
+    "m_ram": "RAM",
+    "m_gpu": "GPU",
+    "battery": "Batteria",
+    "load": "Carico {{n}}%",
+    "seen": "Visto {{when}}",
+    "offline": "Spento",
+    "t_satellite": "Satellite audio",
+    "t_desktop": "Assistente PC",
+    "t_display": "Display",
+    "t_server": "Server",
+    "t_esp32": "Microcontrollore",
+    "t_android": "Telefono",
+    "t_ios": "Telefono",
+    "t_sensor": "Sensore",
+    "t_other": "Nodo",
+    "simple_title": "Come stanno i nodi?"
+  }
+}

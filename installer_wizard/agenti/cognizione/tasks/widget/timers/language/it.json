@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/timers",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Timer",
+    "none": "Nessun timer attivo",
+    "done": "Finito",
+    "unnamed": "Timer",
+    "count_one": "{{n}} timer",
+    "count_other": "{{n}} timer",
+    "say_left": "{{name}}: mancano {{time}}",
+    "say_done": "{{name}} è finito",
+    "simple_title": "Quanto manca?"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/day_agenda",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Agenda",
+    "none": "No upcoming events",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "all_day": "All day",
+    "in": "Starts {{when}}",
+    "ends": "Ends {{when}}",
+    "busy_appointment": "Appointment",
+    "busy_event": "Event",
+    "busy_birthday": "Birthday",
+    "count_one": "{{n}} event",
+    "count_other": "{{n}} events",
+    "say_count_one": "You have one event",
+    "say_count_other": "You have {{n}} events",
+    "say_next": "Next: {{title}} at {{time}}",
+    "say_now": "Now: {{title}}",
+    "simple_title": "What's on my agenda?"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "timers",
+  "name": "Timer",
+  "icon": "⏱",
+  "priority": 70,
+  "size": "m",
+  "ttl": 0,
+  "intents": [
+    "timer",
+    "timers",
+    "conto alla rovescia"
+  ],
+  "description": "Timer avviati a voce con conto alla rovescia, anello di avanzamento e avviso quando finiscono; compare solo se c'è un timer attivo.",
+  "tone": "green",
+  "refresh": 1,
+  "category": "personal",
+  "chrome": false,
+  "levels": {
+    "ring": { "priority": 95, "tone": "amber", "essential": true },
+    "run": { "priority": 70 }
+  },
+  "simple": {
+    "icon": "timer",
+    "mode": "open"
+  }
+}

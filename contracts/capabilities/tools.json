@@ -3319,6 +3319,71 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "set_timer",
+   "version": 1,
+   "origin": "local",
+   "summary": "Start a countdown timer shown on the display that rings when it ends.",
+   "inputs": [
+    {
+     "name": "seconds",
+     "ty": "number",
+     "required": true
+    },
+    {
+     "name": "label",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "cancel_timer",
+   "version": 1,
+   "origin": "local",
+   "summary": "Stop one named timer or all running timers.",
+   "inputs": [
+    {
+     "name": "label",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "list_timers",
+   "version": 1,
+   "origin": "local",
+   "summary": "List running timers with the time left.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

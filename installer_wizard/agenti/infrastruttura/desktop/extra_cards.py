@@ -2,7 +2,6 @@ import time
 from datetime import datetime
 
 AWAY_MIN = 3600
-MESH_URGENT = 60
 
 
 def _ts(entry: dict) -> float:
@@ -19,18 +18,6 @@ def _span(seconds: float) -> str:
 
 def line(key: str, **params) -> dict:
     return {"key": key, "params": {k: str(v)[:120] for k, v in params.items()}}
-
-
-def mesh() -> tuple[str, dict, int] | None:
-    from agenti.nodes.registry import registry
-    nodes = registry.listing()
-    if not nodes:
-        return None
-    online = [n for n in nodes if n.get("online")]
-    lines = [line("bf_mesh_online", n=len(online), total=len(nodes))]
-    lines += [line("bf_mesh_offline", name=n.get("name", "?")) for n in nodes if not n.get("online")][:4]
-    priority = MESH_URGENT if len(online) < len(nodes) else 25
-    return "brief", {"title": line("bf_mesh_title"), "lines": lines}, priority
 
 
 def welcome(events: list, since: float, now: float | None = None, home_names: list[str] | None = None,

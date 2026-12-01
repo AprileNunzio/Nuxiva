@@ -44,6 +44,7 @@ class Notifier:
         self.known: dict[str, set] = {}
         self.briefed: dict[str, str] = {}
         self.last: dict[str, tuple[str, float]] = {}
+        self.agenda: dict[str, tuple[float, list[dict]]] = {}
 
     @staticmethod
     def _desk():
@@ -90,6 +91,7 @@ class Notifier:
     async def calendar(self, profile: dict, session: Session) -> None:
         now = datetime.now().astimezone()
         events = await session.events(now, now + timedelta(days=7), 50)
+        self.agenda[profile["slug"]] = (time.time(), events)
         new = self._new(profile, "calendar", [e["id"] for e in events])
         added = [e for e in events if new and e["id"] in new]
         if not added:

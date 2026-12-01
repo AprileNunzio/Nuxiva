@@ -134,5 +134,8 @@
         }
       ]
     }
+  ],
+  "widgets": [
+    "mesh_nodes"
   ]
 }

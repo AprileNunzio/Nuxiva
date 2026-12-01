@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/timers",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Minuteur",
+    "none": "Aucun minuteur actif",
+    "done": "Terminé",
+    "unnamed": "Minuteur",
+    "count_one": "{{n}} minuteur",
+    "count_other": "{{n}} minuteurs",
+    "say_left": "{{name}} : encore {{time}}",
+    "say_done": "{{name}} est terminé",
+    "simple_title": "Combien de temps reste-t-il ?"
+  }
+}

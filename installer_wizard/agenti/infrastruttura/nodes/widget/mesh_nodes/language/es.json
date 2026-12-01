@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/mesh_nodes",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Malla",
+    "chip": "{{on}}/{{all}} activos",
+    "none": "Ningún nodo conectado",
+    "online_one": "nodo activo",
+    "online_other": "nodos activos",
+    "say_ok_one": "El nodo está activo",
+    "say_ok_other": "Los {{n}} nodos están activos",
+    "say_off_one": "Un nodo está apagado",
+    "say_off_other": "{{n}} nodos están apagados",
+    "say_busy_one": "Un nodo está sobrecargado",
+    "say_busy_other": "{{n}} nodos están sobrecargados",
+    "m_cpu": "CPU",
+    "m_ram": "RAM",
+    "m_gpu": "GPU",
+    "battery": "Batería",
+    "load": "Carga {{n}}%",
+    "seen": "Visto {{when}}",
+    "offline": "Desconectado",
+    "t_satellite": "Satélite de audio",
+    "t_desktop": "Asistente de PC",
+    "t_display": "Pantalla",
+    "t_server": "Servidor",
+    "t_esp32": "Microcontrolador",
+    "t_android": "Teléfono",
+    "t_ios": "Teléfono",
+    "t_sensor": "Sensor",
+    "t_other": "Nodo",
+    "simple_title": "¿Cómo están los nodos?"
+  }
+}

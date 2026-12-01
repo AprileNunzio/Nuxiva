@@ -1,0 +1,27 @@
+{
+  "id": "mesh_nodes",
+  "name": "Mesh dei nodi",
+  "icon": "🛰",
+  "priority": 30,
+  "size": "l",
+  "ttl": 0,
+  "intents": [
+    "mesh_nodes",
+    "nodi",
+    "mesh",
+    "satelliti"
+  ],
+  "description": "Server, nodi e satelliti di Nuxiva: chi è acceso, carico di processore, memoria e scheda video, temperatura e modelli in esecuzione. Sale in evidenza se un nodo si spegne.",
+  "tone": "violet",
+  "refresh": 20,
+  "category": "system",
+  "chrome": false,
+  "levels": {
+    "alert": { "priority": 78, "tone": "amber" },
+    "calm": { "priority": 30 }
+  },
+  "simple": {
+    "icon": "network",
+    "mode": "collapse"
+  }
+}

@@ -11,7 +11,7 @@ from config import STATE_DIR, WIDGETS_DIR
 from agenti._widgets import manifests as widget_manifests, system_dirs as widget_system_dirs
 from agenti.desktop import manifest
 from agenti.desktop.manifest import clamp_refresh, level_look, level_of
-from agenti.desktop.widget_catalog import item_fields, register_categories, report_conformance
+from agenti.desktop.widget_catalog import install_catalog, item_fields, report_conformance
 from agenti.desktop.novelty import AUTO_CAP, Novelty
 from agenti.desktop import presence_bridge
 from agenti.desktop.privacy import privacy
@@ -89,7 +89,7 @@ class Desk:
             manifest.normalize(m, folder, widget_system_dirs(SYSTEM_DIR))
             report_conformance(m, folder)
             found[m["id"]] = m
-        register_categories(found)
+        install_catalog(found, self.sources)
         new = [w for w in found if w not in self.widgets and self.widgets]
         self.widgets, self.errors = found, errors
         for w in new:
@@ -401,7 +401,7 @@ class Desk:
     async def _providers(self) -> None:
         now = time.time()
         for key, inst in list(self.instances.items()):
-            fn = self.providers.get(inst["id"])
+            fn = None if key.startswith("bind:") else self.providers.get(inst["id"])
             every = self.refresh_of(inst["id"])
             if not fn or not every or now - inst.get("refreshed_at", 0.0) < every:
                 continue
@@ -457,7 +457,7 @@ class Desk:
             if ok:
                 current = self.instances.get(key)
                 if not current or current["data"] != value:
-                    self.show(m["id"], value if isinstance(value, dict) else {"value": value}, key=key, ttl=m.get("ttl", 0))
+                    self.show(m["id"], value if isinstance(value, dict) else {"value": value}, key=key, ttl=0)
                 elif self.refresh_of(m["id"]):
                     self.refresh_instance(key, current["data"])
             elif key in self.instances:

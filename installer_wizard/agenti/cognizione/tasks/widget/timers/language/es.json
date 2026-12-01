@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/timers",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Temporizador",
+    "none": "Ningún temporizador activo",
+    "done": "Terminado",
+    "unnamed": "Temporizador",
+    "count_one": "{{n}} temporizador",
+    "count_other": "{{n}} temporizadores",
+    "say_left": "{{name}}: faltan {{time}}",
+    "say_done": "{{name}} ha terminado",
+    "simple_title": "¿Cuánto falta?"
+  }
+}

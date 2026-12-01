@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/day_agenda",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Agenda",
+    "none": "Nessun impegno in arrivo",
+    "today": "Oggi",
+    "tomorrow": "Domani",
+    "all_day": "Tutto il giorno",
+    "in": "Inizia {{when}}",
+    "ends": "Finisce {{when}}",
+    "busy_appointment": "Appuntamento",
+    "busy_event": "Evento",
+    "busy_birthday": "Compleanno",
+    "count_one": "{{n}} impegno",
+    "count_other": "{{n}} impegni",
+    "say_count_one": "Hai un impegno in agenda",
+    "say_count_other": "Hai {{n}} impegni in agenda",
+    "say_next": "Prossimo: {{title}} alle {{time}}",
+    "say_now": "Adesso: {{title}}",
+    "simple_title": "Cosa ho in agenda?"
+  }
+}

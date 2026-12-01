@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/mesh_nodes",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Maillage",
+    "chip": "{{on}}/{{all}} actifs",
+    "none": "Aucun nœud connecté",
+    "online_one": "nœud actif",
+    "online_other": "nœuds actifs",
+    "say_ok_one": "Le nœud est actif",
+    "say_ok_other": "Les {{n}} nœuds sont actifs",
+    "say_off_one": "Un nœud est éteint",
+    "say_off_other": "{{n}} nœuds sont éteints",
+    "say_busy_one": "Un nœud est surchargé",
+    "say_busy_other": "{{n}} nœuds sont surchargés",
+    "m_cpu": "CPU",
+    "m_ram": "RAM",
+    "m_gpu": "GPU",
+    "battery": "Batterie",
+    "load": "Charge {{n}} %",
+    "seen": "Vu {{when}}",
+    "offline": "Hors ligne",
+    "t_satellite": "Satellite audio",
+    "t_desktop": "Assistant PC",
+    "t_display": "Écran",
+    "t_server": "Serveur",
+    "t_esp32": "Microcontrôleur",
+    "t_android": "Téléphone",
+    "t_ios": "Téléphone",
+    "t_sensor": "Capteur",
+    "t_other": "Nœud",
+    "simple_title": "Comment vont les nœuds ?"
+  }
+}

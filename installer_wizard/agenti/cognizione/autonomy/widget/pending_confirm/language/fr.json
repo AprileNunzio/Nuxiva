@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/pending_confirm",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "À confirmer",
+    "none": "Rien à confirmer",
+    "count_one": "{{n}} demande",
+    "count_other": "{{n}} demandes",
+    "say_some_one": "J'attends ton accord pour une chose",
+    "say_some_other": "J'attends ton accord pour {{n}} choses",
+    "k_plan": "Plan de Nuxiva",
+    "k_tool": "Action demandée",
+    "left": "expire dans {{n}} s",
+    "yes": "Oui",
+    "no": "Non",
+    "simple_title": "Qu'est-ce que je dois confirmer ?"
+  }
+}

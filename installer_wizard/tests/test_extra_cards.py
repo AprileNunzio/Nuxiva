@@ -31,17 +31,6 @@ class WelcomeTest(unittest.TestCase):
         self.assertEqual([ln["key"] for ln in data["lines"]], ["bf_away_for", "bf_away_quiet"])
 
 
-class MeshTest(unittest.TestCase):
-    def test_offline_nodes_raise_priority(self):
-        nodes = [{"name": "Sala", "online": True}, {"name": "Garage", "online": False}]
-        with mock.patch("agenti.nodes.registry.registry.listing", return_value=nodes):
-            _, data, priority = extra_cards.mesh()
-        self.assertEqual(priority, extra_cards.MESH_URGENT)
-        self.assertEqual(data["lines"][1], {"key": "bf_mesh_offline", "params": {"name": "Garage"}})
-        with mock.patch("agenti.nodes.registry.registry.listing", return_value=[]):
-            self.assertIsNone(extra_cards.mesh())
-
-
 class AwayTrackingTest(unittest.TestCase):
     def test_short_absence_is_forgotten_on_return(self):
         sec = secretary.Secretary.__new__(secretary.Secretary)

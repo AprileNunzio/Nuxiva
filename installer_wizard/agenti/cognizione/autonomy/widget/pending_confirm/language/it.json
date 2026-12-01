@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/pending_confirm",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Da confermare",
+    "none": "Niente da confermare",
+    "count_one": "{{n}} richiesta",
+    "count_other": "{{n}} richieste",
+    "say_some_one": "Aspetto il tuo sì per una cosa",
+    "say_some_other": "Aspetto il tuo sì per {{n}} cose",
+    "k_plan": "Piano di Nuxiva",
+    "k_tool": "Azione richiesta",
+    "left": "scade tra {{n}} s",
+    "yes": "Sì",
+    "no": "No",
+    "simple_title": "Cosa devo confermare?"
+  }
+}

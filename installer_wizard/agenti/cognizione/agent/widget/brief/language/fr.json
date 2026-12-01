@@ -13,9 +13,6 @@
     "bf_away_errors": "Erreurs : {{n}}",
     "bf_away_devices": "Nouveaux appareils : {{n}}",
     "bf_away_people": "À la maison : {{names}}",
-    "bf_away_quiet": "Rien de nouveau",
-    "bf_mesh_title": "Réseau Nuxiva",
-    "bf_mesh_online": "Nœuds actifs : {{n}} sur {{total}}",
-    "bf_mesh_offline": "Injoignable : {{name}}"
+    "bf_away_quiet": "Rien de nouveau"
   }
 }

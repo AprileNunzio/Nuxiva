@@ -86,7 +86,7 @@ class Secretary:
                 continue
             if card:
                 out.append((name, card))
-        for name, build in (("mesh", extra_cards.mesh), ("welcome", self.welcome)):
+        for name, build in (("welcome", self.welcome),):
             try:
                 card = build()
             except Exception:

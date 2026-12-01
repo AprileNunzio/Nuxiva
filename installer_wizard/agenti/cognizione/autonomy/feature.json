@@ -29,6 +29,7 @@
   "surface": "hidden",
   "widgets": [
     "ideas",
-    "proactive"
+    "proactive",
+    "pending_confirm"
   ]
 }
