@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/home_entrance",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Entradas",
+    "none": "Todo cerrado",
+    "open_one": "{{n}} abierto",
+    "open_other": "{{n}} abiertos",
+    "k_door": "Puerta abierta",
+    "k_window": "Ventana abierta",
+    "k_garage": "Garaje o portón abierto",
+    "k_lock": "Sin cerrar con llave",
+    "jammed": "Cerradura atascada",
+    "lock": "Cerrar",
+    "nobody": "No hay nadie en casa",
+    "say_open_one": "Hay algo abierto",
+    "say_open_other": "Hay {{n}} aperturas abiertas",
+    "say_locks_one": "Una cerradura no está cerrada",
+    "say_locks_other": "{{n}} cerraduras no están cerradas",
+    "simple_title": "¿Está todo cerrado?"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/home_lights",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Lumières",
+    "none": "Toutes les lumières sont éteintes",
+    "on_one": "{{n}} allumée",
+    "on_other": "{{n}} allumées",
+    "busy": "quelqu'un est là",
+    "free": "vide",
+    "say_on_one": "Une lumière est allumée",
+    "say_on_other": "{{n}} lumières sont allumées",
+    "say_waste_one": "Lumières allumées dans une pièce vide",
+    "say_waste_other": "Lumières allumées dans {{n}} pièces vides",
+    "simple_title": "Quelles lumières sont allumées ?"
+  }
+}

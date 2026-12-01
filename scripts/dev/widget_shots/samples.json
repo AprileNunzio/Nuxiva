@@ -840,5 +840,259 @@
  "tv_player": {
   "name": "Rai 1",
   "state": "playing"
+ },
+ "mesh_nodes": {
+  "level": "alert",
+  "online": 3,
+  "total": 4,
+  "nodes": [
+   {
+    "id": "srv",
+    "name": "Server principale",
+    "type": "server",
+    "online": true,
+    "metrics": {
+     "cpu": 38,
+     "ram": 61,
+     "gpu": 72,
+     "temp": 58
+    },
+    "ip": "192.168.1.10",
+    "version": "5.8.26",
+    "seen": 1763000000,
+    "models": [
+     "modello-8b"
+    ]
+   },
+   {
+    "id": "sal",
+    "name": "Satellite salotto",
+    "type": "satellite",
+    "online": true,
+    "metrics": {
+     "cpu": 12,
+     "ram": 40,
+     "temp": 44
+    },
+    "ip": "192.168.1.21",
+    "version": "5.8.26",
+    "seen": 1763000000
+   },
+   {
+    "id": "pc",
+    "name": "PC studio",
+    "type": "desktop",
+    "online": true,
+    "metrics": {
+     "cpu": 93,
+     "ram": 78,
+     "gpu": 20
+    },
+    "ip": "192.168.1.30",
+    "version": "5.8.25",
+    "seen": 1763000000
+   },
+   {
+    "id": "cam",
+    "name": "Display cucina",
+    "type": "display",
+    "online": false,
+    "metrics": {},
+    "ip": "192.168.1.40",
+    "version": "5.8.20",
+    "seen": 1762996400
+   }
+  ]
+ },
+ "timers": {
+  "level": "run",
+  "timers": [
+   {
+    "id": "a1",
+    "label": "Pasta",
+    "start": 1763000000,
+    "end": 1763000480,
+    "done": false
+   },
+   {
+    "id": "b2",
+    "label": "Lavatrice",
+    "start": 1762999000,
+    "end": 1763002600,
+    "done": false
+   }
+  ]
+ },
+ "pending_confirm": {
+  "items": [
+   {
+    "kind": "plan",
+    "id": "ab12cd",
+    "title": "Spegnere le luci del giardino",
+    "text": "Nessuno è in giardino da 40 minuti e le luci sono accese.",
+    "at": 1762999900
+   },
+   {
+    "kind": "tool",
+    "id": "cs_x1",
+    "title": "Inviare email al commercialista",
+    "text": "to: studio, oggetto: fatture novembre",
+    "at": 1762999950,
+    "expires_in": 42
+   }
+  ]
+ },
+ "day_agenda": {
+  "level": "soon",
+  "person": "Nunzio",
+  "private": true,
+  "items": [
+   {
+    "title": "Cliente Rossi",
+    "where": "Via Roma 12",
+    "start": 1763000900,
+    "end": 1763004500,
+    "all_day": false,
+    "kind": "appointment"
+   },
+   {
+    "title": "Palestra",
+    "where": "",
+    "start": 1763013600,
+    "end": 1763017200,
+    "all_day": false,
+    "kind": "appointment"
+   },
+   {
+    "title": "Compleanno di Anna",
+    "where": "",
+    "start": 1763046000,
+    "end": 1763132399,
+    "all_day": true,
+    "kind": "birthday"
+   }
+  ]
+ },
+ "home_arrival": {
+  "items": [
+   {
+    "name": "Anna Bianchi",
+    "away": 12600,
+    "at": 1762999880
+   },
+   {
+    "name": "Luca",
+    "away": 3600,
+    "at": 1762999700
+   }
+  ]
+ },
+ "weather_tomorrow": {
+  "place": "Napoli",
+  "level": "warn",
+  "day": {
+   "iso": "2026-12-02",
+   "icon": "rain",
+   "tmin": 2,
+   "tmax": 7,
+   "feels_min": -1,
+   "feels_max": 5,
+   "rain": 85,
+   "rain_sum": 6.2,
+   "snow_sum": 0,
+   "gust": 38,
+   "uv": 1
+  },
+  "advice": {
+   "layers": 3,
+   "items": [
+    "umbrella",
+    "gloves"
+   ],
+   "reasons": [
+    "rain",
+    "cold"
+   ],
+   "swing": -6,
+   "feel": 1.4,
+   "notable": true
+  }
+ },
+ "home_lights": {
+  "level": "waste",
+  "rooms": [
+   {
+    "area": "Cucina",
+    "occupied": false,
+    "sensed": true,
+    "lights": [
+     {
+      "id": "light.cucina",
+      "name": "Soffitto",
+      "on": true,
+      "level": 80
+     },
+     {
+      "id": "light.pensili",
+      "name": "Pensili",
+      "on": true,
+      "level": 40
+     }
+    ]
+   },
+   {
+    "area": "Salotto",
+    "occupied": true,
+    "sensed": true,
+    "lights": [
+     {
+      "id": "light.lampada",
+      "name": "Lampada",
+      "on": true,
+      "level": 60
+     },
+     {
+      "id": "light.led",
+      "name": "Strisce LED",
+      "on": false,
+      "level": null
+     }
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "scene.cena",
+    "name": "Cena"
+   },
+   {
+    "id": "scene.film",
+    "name": "Film"
+   }
+  ]
+ },
+ "home_entrance": {
+  "level": "alert",
+  "nobody": true,
+  "items": [
+   {
+    "id": "lock.ingresso",
+    "name": "Porta d'ingresso",
+    "kind": "lock",
+    "since": 1762998200,
+    "area": "Ingresso",
+    "can_lock": true,
+    "jammed": false
+   },
+   {
+    "id": "binary_sensor.finestra_bagno",
+    "name": "Finestra bagno",
+    "kind": "window",
+    "since": 1762996400,
+    "area": "Bagno",
+    "can_lock": false,
+    "jammed": false
+   }
+  ]
  }
 }

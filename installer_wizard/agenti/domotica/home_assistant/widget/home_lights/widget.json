@@ -1,0 +1,27 @@
+{
+  "id": "home_lights",
+  "name": "Luci e scene",
+  "icon": "💡",
+  "priority": 45,
+  "size": "m",
+  "ttl": 0,
+  "intents": [
+    "home_lights",
+    "luci",
+    "scene"
+  ],
+  "description": "Le luci accese stanza per stanza con un tocco per spegnerle o riaccenderle e le scene della casa; sale in evidenza se restano accese in stanze vuote. Compare solo se c'è almeno una luce accesa.",
+  "tone": "amber",
+  "refresh": 10,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "waste": { "priority": 70 },
+    "on": { "priority": 45 }
+  },
+  "simple": {
+    "icon": "light",
+    "mode": "collapse"
+  }
+}

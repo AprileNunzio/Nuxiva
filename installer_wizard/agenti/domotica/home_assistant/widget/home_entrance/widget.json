@@ -1,0 +1,28 @@
+{
+  "id": "home_entrance",
+  "name": "Porte, finestre e serrature",
+  "icon": "🚪",
+  "priority": 60,
+  "size": "m",
+  "ttl": 0,
+  "intents": [
+    "home_entrance",
+    "porte",
+    "finestre",
+    "serrature"
+  ],
+  "description": "Porte, finestre e garage aperti e serrature non chiuse, con da quanto tempo e un tocco per chiudere a chiave; diventa urgente di notte o quando in casa non c'è nessuno. Compare solo se qualcosa è aperto.",
+  "tone": "blue",
+  "refresh": 10,
+  "category": "safety",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": { "priority": 90, "tone": "red", "essential": true },
+    "info": { "priority": 60 }
+  },
+  "simple": {
+    "icon": "door",
+    "mode": "open"
+  }
+}

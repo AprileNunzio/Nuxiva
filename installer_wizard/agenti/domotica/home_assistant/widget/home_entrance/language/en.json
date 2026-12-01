@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/home_entrance",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Entrances",
+    "none": "Everything is closed",
+    "open_one": "{{n}} open",
+    "open_other": "{{n}} open",
+    "k_door": "Door open",
+    "k_window": "Window open",
+    "k_garage": "Garage or gate open",
+    "k_lock": "Not locked",
+    "jammed": "Lock jammed",
+    "lock": "Lock",
+    "nobody": "Nobody is home",
+    "say_open_one": "Something is open",
+    "say_open_other": "{{n}} openings are open",
+    "say_locks_one": "One lock is not locked",
+    "say_locks_other": "{{n}} locks are not locked",
+    "simple_title": "Is everything closed?"
+  }
+}

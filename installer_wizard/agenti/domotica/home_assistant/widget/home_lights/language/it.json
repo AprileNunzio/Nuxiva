@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/home_lights",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Luci",
+    "none": "Tutte le luci sono spente",
+    "on_one": "{{n}} accesa",
+    "on_other": "{{n}} accese",
+    "busy": "c'è qualcuno",
+    "free": "vuota",
+    "say_on_one": "Una luce è accesa",
+    "say_on_other": "{{n}} luci sono accese",
+    "say_waste_one": "Luci accese in una stanza vuota",
+    "say_waste_other": "Luci accese in {{n}} stanze vuote",
+    "simple_title": "Quali luci sono accese?"
+  }
+}

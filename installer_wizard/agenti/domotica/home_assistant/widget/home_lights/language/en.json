@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/home_lights",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Lights",
+    "none": "All lights are off",
+    "on_one": "{{n}} on",
+    "on_other": "{{n}} on",
+    "busy": "someone is here",
+    "free": "empty",
+    "say_on_one": "One light is on",
+    "say_on_other": "{{n}} lights are on",
+    "say_waste_one": "Lights on in an empty room",
+    "say_waste_other": "Lights on in {{n}} empty rooms",
+    "simple_title": "Which lights are on?"
+  }
+}

@@ -1,0 +1,20 @@
+.w-home_lights .hl-rooms { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.w-home_lights .hl-room { display: flex; flex-direction: column; gap: 6px; animation: hl-in 0.45s ease-out both; animation-delay: calc(var(--i) * 50ms); }
+.w-home_lights .hl-area { display: flex; align-items: baseline; gap: 8px; }
+.w-home_lights .hl-area b { font-size: 13px; font-weight: 500; color: var(--text); }
+.w-home_lights .hl-area small { font-size: 11px; color: var(--text-faint); }
+.w-home_lights .hl-room.empty .hl-area small { color: var(--amber); }
+.w-home_lights .hl-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.w-home_lights .hl-pill { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.04); color: var(--text-dim); font: inherit; font-size: 12px; cursor: pointer; transition: background 0.3s, color 0.3s; }
+.w-home_lights .hl-pill i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); transition: background 0.3s, transform 0.3s; }
+.w-home_lights .hl-pill.on { color: var(--text); background: rgba(255, 196, 80, calc(0.08 + var(--lv) * 0.16)); }
+.w-home_lights .hl-pill.on i { background: #ffc450; transform: scale(1.15); }
+.w-home_lights .hl-pill.on i::after { content: ""; position: absolute; width: 10px; height: 10px; margin: 0; border-radius: 50%; background: #ffc450; opacity: 0.5; animation: hl-glow 2.4s ease-in-out infinite; }
+.w-home_lights .hl-pill small { color: var(--text-faint); }
+.w-home_lights .hl-pill:disabled { opacity: 0.6; }
+.w-home_lights .hl-pill:focus-visible { outline: 2px solid rgb(var(--tone)); outline-offset: 2px; }
+.w-home_lights .hl-scenes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.w-home_lights .hl-scenes .wk-btn.done { color: var(--green); }
+@keyframes hl-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes hl-glow { 50% { transform: scale(2.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .w-home_lights .hl-room, .w-home_lights .hl-pill.on i::after { animation: none; } }

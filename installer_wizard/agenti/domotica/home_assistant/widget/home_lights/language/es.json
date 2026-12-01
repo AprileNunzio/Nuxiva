@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/home_lights",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Luces",
+    "none": "Todas las luces están apagadas",
+    "on_one": "{{n}} encendida",
+    "on_other": "{{n}} encendidas",
+    "busy": "hay alguien",
+    "free": "vacía",
+    "say_on_one": "Una luz está encendida",
+    "say_on_other": "{{n}} luces están encendidas",
+    "say_waste_one": "Luces encendidas en una habitación vacía",
+    "say_waste_other": "Luces encendidas en {{n}} habitaciones vacías",
+    "simple_title": "¿Qué luces están encendidas?"
+  }
+}

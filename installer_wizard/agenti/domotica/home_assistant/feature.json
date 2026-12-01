@@ -86,6 +86,8 @@
     "alarm",
     "energy_chart",
     "home_rooms",
-    "thermostat"
+    "thermostat",
+    "home_entrance",
+    "home_lights"
   ]
 }
