@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/indoor_air",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Air intérieur",
+    "none": "L'air est bon dans toutes les pièces",
+    "chip_one": "{{n}} pièce",
+    "chip_other": "{{n}} pièces",
+    "do_ventilate": "ouvre les fenêtres",
+    "do_dry": "trop humide",
+    "do_humidify": "air trop sec",
+    "say_ventilate": "Air vicié dans {{area}} : ouvre les fenêtres",
+    "say_dry": "Trop d'humidité dans {{area}}",
+    "say_humidify": "Air trop sec dans {{area}}",
+    "simple_title": "Comment est l'air à la maison ?"
+  }
+}

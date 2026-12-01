@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/home_batteries",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Piles",
+    "none": "Toutes les piles sont chargées",
+    "low": "faible",
+    "chip_one": "{{n}} à changer",
+    "chip_other": "{{n}} à changer",
+    "more_one": "et une autre",
+    "more_other": "et {{n}} autres",
+    "fine_one": "Une autre pile est en bon état",
+    "fine_other": "{{n}} autres piles sont en bon état",
+    "say_one": "Pile presque vide : {{name}}",
+    "say_many_one": "Une pile est presque vide",
+    "say_many_other": "{{n}} piles sont presque vides",
+    "simple_title": "Quelles piles dois-je changer ?"
+  }
+}

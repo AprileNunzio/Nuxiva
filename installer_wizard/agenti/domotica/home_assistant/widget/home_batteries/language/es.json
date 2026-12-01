@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/home_batteries",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Baterías",
+    "none": "Todas las baterías están cargadas",
+    "low": "baja",
+    "chip_one": "{{n}} por cambiar",
+    "chip_other": "{{n}} por cambiar",
+    "more_one": "y una más",
+    "more_other": "y {{n}} más",
+    "fine_one": "Otra batería está bien",
+    "fine_other": "Otras {{n}} baterías están bien",
+    "say_one": "Batería casi agotada: {{name}}",
+    "say_many_one": "Una batería está casi agotada",
+    "say_many_other": "{{n}} baterías están casi agotadas",
+    "simple_title": "¿Qué baterías debo cambiar?"
+  }
+}

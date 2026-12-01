@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/backup_status",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Backups",
+    "none": "Backups are up to date",
+    "chip_failed": "failed",
+    "chip_overdue": "late",
+    "chip_never": "never made",
+    "last": "Last good backup {{ago}}",
+    "no_copy": "Nothing to restore from",
+    "failed_at": "Failed",
+    "kept": "Kept",
+    "every": "Every",
+    "seal": "Fingerprint",
+    "sealed": "recorded",
+    "unsealed": "missing",
+    "copies_one": "{{n}} backup",
+    "copies_other": "{{n}} backups",
+    "hours_one": "{{n}} hour",
+    "hours_other": "{{n}} hours",
+    "now": "Back up now",
+    "made": "Backup done",
+    "retry": "Failed, try again",
+    "say_failed": "The automatic backup failed",
+    "say_overdue": "Backup is late, the last one was {{ago}}",
+    "say_never": "You have no backup yet",
+    "simple_title": "Are my backups OK?",
+    "hint_failed": "Your current state is not protected: make one by hand",
+    "hint_overdue": "Your latest changes are not safe yet",
+    "hint_never": "A backup now protects you from faults and mistakes"
+  }
+}

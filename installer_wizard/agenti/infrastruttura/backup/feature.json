@@ -80,5 +80,8 @@
     "technique": "3d",
     "id": "7q3OyYPrttmB",
     "url": "https://img.icons8.com/?size=240&id=7q3OyYPrttmB&format=png"
-  }
+  },
+  "widgets": [
+    "backup_status"
+  ]
 }

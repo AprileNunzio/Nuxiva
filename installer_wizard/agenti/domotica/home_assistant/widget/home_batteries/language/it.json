@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/home_batteries",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Batterie",
+    "none": "Tutte le batterie sono cariche",
+    "low": "scarica",
+    "chip_one": "{{n}} da cambiare",
+    "chip_other": "{{n}} da cambiare",
+    "more_one": "e un'altra",
+    "more_other": "e altre {{n}}",
+    "fine_one": "Un'altra batteria è a posto",
+    "fine_other": "Altre {{n}} batterie sono a posto",
+    "say_one": "Batteria quasi scarica: {{name}}",
+    "say_many_one": "Una batteria è quasi scarica",
+    "say_many_other": "{{n}} batterie sono quasi scariche",
+    "simple_title": "Quali batterie devo cambiare?"
+  }
+}

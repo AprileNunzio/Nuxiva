@@ -88,6 +88,8 @@
     "home_rooms",
     "thermostat",
     "home_entrance",
-    "home_lights"
+    "home_lights",
+    "home_batteries",
+    "indoor_air"
   ]
 }

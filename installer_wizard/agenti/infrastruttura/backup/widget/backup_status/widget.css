@@ -1,0 +1,19 @@
+.w-backup_status .bs-hero { display: flex; align-items: center; gap: 12px; }
+.w-backup_status .bs-orb { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--amber); background: rgba(255, 180, 60, 0.12); flex: none; }
+.w-backup_status .bs-orb::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 1.5px solid currentColor; opacity: 0.4; animation: bs-ring 2.6s ease-out infinite; }
+.w-backup_status .bs-orb svg { width: 20px; height: 20px; }
+.w-backup_status .bs-hero.failed .bs-orb { color: var(--red); background: rgba(255, 90, 90, 0.12); }
+.w-backup_status .bs-hero.never .bs-orb::after { animation: none; }
+.w-backup_status .bs-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.w-backup_status .bs-text b { font-size: 14px; font-weight: 500; color: var(--text); }
+.w-backup_status .bs-text small { font-size: 12px; color: var(--text-dim); }
+.w-backup_status .bs-facts { display: grid; gap: 6px; margin: 12px 0 0; }
+.w-backup_status .bs-facts div { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; }
+.w-backup_status .bs-facts dt { color: var(--text-faint); }
+.w-backup_status .bs-facts dd { margin: 0; color: var(--text-dim); }
+.w-backup_status .bs-now { margin-top: 12px; }
+.w-backup_status .bs-now.busy svg { animation: bs-spin 1s linear infinite; }
+.w-backup_status .bs-now.done { color: var(--green); }
+@keyframes bs-ring { from { transform: scale(0.9); opacity: 0.5; } to { transform: scale(1.35); opacity: 0; } }
+@keyframes bs-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .w-backup_status .bs-orb::after, .w-backup_status .bs-now.busy svg { animation: none; } }

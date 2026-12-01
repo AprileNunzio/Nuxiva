@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/indoor_air",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Aria in casa",
+    "none": "L'aria è buona in tutte le stanze",
+    "chip_one": "{{n}} stanza",
+    "chip_other": "{{n}} stanze",
+    "do_ventilate": "apri le finestre",
+    "do_dry": "troppo umido",
+    "do_humidify": "aria troppo secca",
+    "say_ventilate": "Aria viziata in {{area}}: apri le finestre",
+    "say_dry": "Troppa umidità in {{area}}",
+    "say_humidify": "Aria troppo secca in {{area}}",
+    "simple_title": "Com'è l'aria in casa?"
+  }
+}

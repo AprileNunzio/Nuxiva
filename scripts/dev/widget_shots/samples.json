@@ -1094,5 +1094,68 @@
     "jammed": false
    }
   ]
+ },
+ "home_batteries": {
+  "level": "critical",
+  "items": [
+   {
+    "id": "sensor.porta_battery",
+    "name": "Sensore porta ingresso",
+    "area": "Ingresso",
+    "pct": 4
+   },
+   {
+    "id": "sensor.tele_battery",
+    "name": "Telecomando TV",
+    "area": "Salotto",
+    "pct": 12
+   },
+   {
+    "id": "binary_sensor.fumo_battery",
+    "name": "Rilevatore fumo",
+    "area": "Cucina",
+    "pct": null
+   }
+  ],
+  "more": 0,
+  "fine": 14
+ },
+ "indoor_air": {
+  "level": "bad",
+  "rooms": [
+   {
+    "area": "Camera da letto",
+    "advice": "ventilate",
+    "weight": 2,
+    "co2": 1680,
+    "hum": 58,
+    "temp": 21.4
+   },
+   {
+    "area": "Bagno",
+    "advice": "dry",
+    "weight": 1,
+    "hum": 71,
+    "temp": 23.0
+   },
+   {
+    "area": "Salotto",
+    "advice": "",
+    "weight": 0,
+    "co2": 640,
+    "hum": 48,
+    "temp": 20.8
+   }
+  ]
+ },
+ "backup_status": {
+  "level": "failed",
+  "last": 1795876837,
+  "failed": 1796130637,
+  "count": 7,
+  "size": 182452224,
+  "hours": 24,
+  "next": null,
+  "verified": true
  }
 }

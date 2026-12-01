@@ -1,0 +1,28 @@
+{
+  "id": "backup_status",
+  "name": "Copie di sicurezza",
+  "icon": "🗄",
+  "priority": 50,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "backup_status",
+    "backup",
+    "copie di sicurezza"
+  ],
+  "description": "Avvisa quando la copia di sicurezza automatica è fallita, è in ritardo o non è mai stata fatta, con l'ultima copia valida e il tasto per farne una subito. Quando tutto è in regola resta nascosto.",
+  "tone": "amber",
+  "refresh": 300,
+  "category": "system",
+  "sensitivity": "personal",
+  "chrome": false,
+  "levels": {
+    "failed": { "priority": 72, "tone": "red" },
+    "overdue": { "priority": 50 },
+    "never": { "priority": 44 }
+  },
+  "simple": {
+    "icon": "shield",
+    "mode": "collapse"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/backup_status",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Sauvegardes",
+    "none": "Les sauvegardes sont à jour",
+    "chip_failed": "échouée",
+    "chip_overdue": "en retard",
+    "chip_never": "jamais faite",
+    "last": "Dernière sauvegarde valide {{ago}}",
+    "no_copy": "Rien à restaurer",
+    "failed_at": "Échec",
+    "kept": "Conservées",
+    "every": "Toutes les",
+    "seal": "Empreinte",
+    "sealed": "enregistrée",
+    "unsealed": "absente",
+    "copies_one": "{{n}} sauvegarde",
+    "copies_other": "{{n}} sauvegardes",
+    "hours_one": "{{n}} heure",
+    "hours_other": "{{n}} heures",
+    "now": "Sauvegarder maintenant",
+    "made": "Sauvegarde faite",
+    "retry": "Échec, réessaie",
+    "say_failed": "La sauvegarde automatique a échoué",
+    "say_overdue": "Sauvegarde en retard, la dernière date de {{ago}}",
+    "say_never": "Tu n'as encore aucune sauvegarde",
+    "simple_title": "Mes sauvegardes sont-elles à jour ?",
+    "hint_failed": "L'état actuel n'est pas protégé : fais-en une à la main",
+    "hint_overdue": "Tes dernières modifications ne sont pas encore à l'abri",
+    "hint_never": "Une sauvegarde maintenant te protège des pannes et des erreurs"
+  }
+}

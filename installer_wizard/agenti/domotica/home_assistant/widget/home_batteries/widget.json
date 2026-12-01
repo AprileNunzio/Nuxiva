@@ -1,0 +1,27 @@
+{
+  "id": "home_batteries",
+  "name": "Batterie scariche",
+  "icon": "🔋",
+  "priority": 40,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "home_batteries",
+    "batterie",
+    "pile"
+  ],
+  "description": "Sensori, telecomandi e dispositivi della casa con la batteria quasi scarica, dal più urgente; compare solo quando c'è qualcosa da cambiare.",
+  "tone": "amber",
+  "refresh": 300,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "critical": { "priority": 62, "tone": "red" },
+    "low": { "priority": 40 }
+  },
+  "simple": {
+    "icon": "bolt",
+    "mode": "collapse"
+  }
+}

@@ -20,6 +20,7 @@ ID_RE = re.compile(r"^[0-9a-f]{12}$")
 CHUNK = 1 << 20
 CHECK_SECONDS = 600
 _lock = threading.RLock()
+failure: dict = {}
 
 
 def enabled() -> bool:
@@ -106,6 +107,7 @@ def _create_sync(kind: str) -> dict:
 
 async def create(kind: str = "manual") -> dict:
     row = await asyncio.to_thread(_create_sync, kind)
+    failure.clear()
     store.event("INFO", f"Backup creato ({kind}, {row['size']} byte)", "backup")
     return row
 
@@ -165,6 +167,7 @@ async def tick() -> None:
             await create("auto")
         except (OSError, tarfile.TarError) as exc:
             log.error("Backup automatico fallito: %s", exc)
+            failure.update(ts=time.time(), kind=type(exc).__name__)
             store.event("ERROR", f"Backup automatico fallito: {exc}", "backup")
 
 

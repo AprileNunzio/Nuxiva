@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/backup_status",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Copie di sicurezza",
+    "none": "Le copie di sicurezza sono in regola",
+    "chip_failed": "fallita",
+    "chip_overdue": "in ritardo",
+    "chip_never": "mai fatta",
+    "last": "Ultima copia valida {{ago}}",
+    "no_copy": "Nessuna copia da ripristinare",
+    "failed_at": "Fallita",
+    "kept": "Conservate",
+    "every": "Ogni",
+    "seal": "Impronta",
+    "sealed": "registrata",
+    "unsealed": "assente",
+    "copies_one": "{{n}} copia",
+    "copies_other": "{{n}} copie",
+    "hours_one": "{{n}} ora",
+    "hours_other": "{{n}} ore",
+    "now": "Fai una copia adesso",
+    "made": "Copia fatta",
+    "retry": "Non riuscita, riprova",
+    "say_failed": "La copia di sicurezza automatica non è riuscita",
+    "say_overdue": "Copia di sicurezza in ritardo, l'ultima è di {{ago}}",
+    "say_never": "Non hai ancora nessuna copia di sicurezza",
+    "simple_title": "Le copie di sicurezza sono a posto?",
+    "hint_failed": "Lo stato di adesso non è protetto: fanne una a mano",
+    "hint_overdue": "Le ultime modifiche non sono ancora al sicuro",
+    "hint_never": "Una copia ora ti protegge da guasti e errori"
+  }
+}

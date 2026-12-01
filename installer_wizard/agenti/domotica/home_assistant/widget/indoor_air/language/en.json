@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/indoor_air",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Indoor air",
+    "none": "The air is good in every room",
+    "chip_one": "{{n}} room",
+    "chip_other": "{{n}} rooms",
+    "do_ventilate": "open the windows",
+    "do_dry": "too humid",
+    "do_humidify": "air too dry",
+    "say_ventilate": "Stale air in {{area}}: open the windows",
+    "say_dry": "Too much humidity in {{area}}",
+    "say_humidify": "Air too dry in {{area}}",
+    "simple_title": "How is the air at home?"
+  }
+}

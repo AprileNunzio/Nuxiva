@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/home_batteries",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Batteries",
+    "none": "All batteries are charged",
+    "low": "low",
+    "chip_one": "{{n}} to replace",
+    "chip_other": "{{n}} to replace",
+    "more_one": "and one more",
+    "more_other": "and {{n}} more",
+    "fine_one": "One other battery is fine",
+    "fine_other": "{{n}} other batteries are fine",
+    "say_one": "Battery almost flat: {{name}}",
+    "say_many_one": "One battery is almost flat",
+    "say_many_other": "{{n}} batteries are almost flat",
+    "simple_title": "Which batteries need replacing?"
+  }
+}

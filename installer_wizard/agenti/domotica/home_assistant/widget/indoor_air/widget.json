@@ -1,0 +1,28 @@
+{
+  "id": "indoor_air",
+  "name": "Aria in casa",
+  "icon": "🌬",
+  "priority": 42,
+  "size": "m",
+  "ttl": 0,
+  "intents": [
+    "indoor_air",
+    "aria",
+    "umidità",
+    "co2"
+  ],
+  "description": "Anidride carbonica, umidità e temperatura delle stanze con il consiglio giusto: arieggiare, deumidificare o umidificare. Compare solo quando l'aria di una stanza va sistemata.",
+  "tone": "cyan",
+  "refresh": 120,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "bad": { "priority": 60, "tone": "amber" },
+    "stale": { "priority": 42 }
+  },
+  "simple": {
+    "icon": "wind",
+    "mode": "collapse"
+  }
+}

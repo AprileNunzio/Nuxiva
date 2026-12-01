@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/indoor_air",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Aire interior",
+    "none": "El aire es bueno en todas las habitaciones",
+    "chip_one": "{{n}} habitación",
+    "chip_other": "{{n}} habitaciones",
+    "do_ventilate": "abre las ventanas",
+    "do_dry": "demasiado húmedo",
+    "do_humidify": "aire demasiado seco",
+    "say_ventilate": "Aire cargado en {{area}}: abre las ventanas",
+    "say_dry": "Demasiada humedad en {{area}}",
+    "say_humidify": "Aire demasiado seco en {{area}}",
+    "simple_title": "¿Cómo está el aire en casa?"
+  }
+}
