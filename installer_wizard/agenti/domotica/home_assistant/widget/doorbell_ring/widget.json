@@ -1,0 +1,26 @@
+{
+  "id": "doorbell_ring",
+  "name": "Campanello",
+  "icon": "🔔",
+  "priority": 92,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "doorbell_ring",
+    "campanello",
+    "suonato"
+  ],
+  "description": "Hanno suonato alla porta: compare per tre minuti dopo lo squillo del campanello, con quale ingresso e quando, poi sparisce da solo.",
+  "tone": "violet",
+  "refresh": 3,
+  "category": "safety",
+  "sensitivity": "public",
+  "chrome": false,
+  "levels": {
+    "ring": { "priority": 92 }
+  },
+  "simple": {
+    "icon": "bell",
+    "mode": "collapse"
+  }
+}

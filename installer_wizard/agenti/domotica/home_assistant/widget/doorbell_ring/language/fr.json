@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/doorbell_ring",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "title": "On a sonné à la porte",
+    "none": "Personne n'a sonné",
+    "simple_title": "Quelqu'un a sonné ?",
+    "say_ring": "On a sonné : {{name}}"
+  }
+}

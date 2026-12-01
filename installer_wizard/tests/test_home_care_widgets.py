@@ -82,3 +82,37 @@ class ApplianceTest(unittest.TestCase):
         self.assertEqual(src._watts(ent, {"state": "1.5", "attrs": {"unit_of_measurement": "kW"}}), 1500.0)
         self.assertIsNone(src._watts(ent, {"state": "unavailable", "attrs": {"unit_of_measurement": "W"}}))
         self.assertIsNone(src._watts(ent, {"state": "12", "attrs": {"unit_of_measurement": "kWh"}}))
+
+
+class VacuumMediaDoorbellTest(unittest.TestCase):
+    def test_vacuum_shows_only_while_busy_and_error_wins(self):
+        src = load("robot_vacuum")
+        ents = {"vacuum.a": {"domain": "vacuum", "name": "A", "controllable": True}, "vacuum.b": {"domain": "vacuum", "name": "B"}}
+        with mock.patch.object(home, "brain", brain(ents, {"vacuum.a": {"state": "docked"}, "vacuum.b": {"state": "idle"}}, {})):
+            self.assertIsNone(src.source())
+        busy = {"vacuum.a": {"state": "cleaning", "attrs": {"battery_level": 64.4}}, "vacuum.b": {"state": "error"}}
+        with mock.patch.object(home, "brain", brain(ents, busy, {})):
+            data = src.source()
+        self.assertEqual((data["level"], data["items"][0]["id"], data["items"][1]["battery"], data["items"][1]["can_dock"]), ("error", "vacuum.b", 64, True))
+
+    def test_media_lists_only_playing_players(self):
+        src = load("house_media")
+        ents = {"media_player.tv": {"domain": "media_player", "name": "TV"}, "media_player.cassa": {"domain": "media_player", "name": "Cassa"}}
+        states = {"media_player.tv": {"state": "playing", "attrs": {"media_title": "Notizie", "volume_level": 0.224}}, "media_player.cassa": {"state": "paused"}}
+        with mock.patch.object(home, "brain", brain(ents, states, {"salotto": ["media_player.tv"]})):
+            data = src.source()
+        self.assertEqual([(x["title"], x["area"], x["volume"]) for x in data["items"]], [("Notizie", "Salotto", 22)])
+        with mock.patch.object(home, "brain", brain(ents, {**states, "media_player.tv": {"state": "idle"}}, {})):
+            self.assertIsNone(src.source())
+
+    def test_doorbell_rings_for_three_minutes(self):
+        src = load("doorbell_ring")
+        ents = {"event.porta": {"domain": "event", "device_class": "doorbell", "name": "Porta"}}
+        with mock.patch.object(src.time, "time", return_value=1_800_000_100.0):
+            with mock.patch.object(home, "brain", brain(ents, {"event.porta": {"state": "2027-01-15T07:00:00+00:00"}}, {})):
+                self.assertIsNone(src.source())
+            at = src.datetime.fromtimestamp(1_800_000_000.0).astimezone().isoformat()
+            with mock.patch.object(home, "brain", brain(ents, {"event.porta": {"state": at}}, {})):
+                self.assertEqual(src.source()["items"][0]["name"], "Porta")
+            with mock.patch.object(home, "brain", brain(ents, {"event.porta": {"state": "unknown"}}, {})):
+                self.assertIsNone(src.source())

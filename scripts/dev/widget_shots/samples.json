@@ -1228,5 +1228,59 @@
     "peak": 1950
    }
   ]
+ },
+ "robot_vacuum": {
+  "level": "busy",
+  "items": [
+   {
+    "id": "vacuum.robot",
+    "name": "Robot",
+    "state": "cleaning",
+    "battery": 64,
+    "since": 1796140223,
+    "fan": "turbo",
+    "can_dock": true,
+    "weight": 2
+   }
+  ]
+ },
+ "house_media": {
+  "items": [
+   {
+    "id": "media_player.tv_salotto",
+    "name": "TV salotto",
+    "area": "Salotto",
+    "title": "Telegiornale",
+    "artist": "",
+    "app": "TV",
+    "kind": "tvshow",
+    "volume": 22,
+    "muted": false,
+    "can_pause": true
+   },
+   {
+    "id": "media_player.cassa_cucina",
+    "name": "Cassa cucina",
+    "area": "Cucina",
+    "title": "Notturno in mi bemolle",
+    "artist": "Orchestra da camera",
+    "app": "Radio",
+    "kind": "music",
+    "volume": 35,
+    "muted": false,
+    "can_pause": true
+   }
+  ],
+  "more": 0
+ },
+ "doorbell_ring": {
+  "level": "ring",
+  "items": [
+   {
+    "id": "event.campanello",
+    "name": "Ingresso principale",
+    "at": 1796141458
+   }
+  ]
  }
 }

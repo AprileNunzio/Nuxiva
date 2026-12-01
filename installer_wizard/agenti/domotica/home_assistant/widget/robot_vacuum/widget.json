@@ -1,0 +1,27 @@
+{
+  "id": "robot_vacuum",
+  "name": "Robot aspirapolvere",
+  "icon": "🧹",
+  "priority": 30,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "robot_vacuum",
+    "robot",
+    "aspirapolvere"
+  ],
+  "description": "Il robot aspirapolvere mentre pulisce, torna alla base o si è bloccato, con la batteria e un tocco per rimandarlo alla base. Compare solo quando è in movimento o in errore.",
+  "tone": "cyan",
+  "refresh": 15,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "error": { "priority": 66, "tone": "amber" },
+    "busy": { "priority": 30 }
+  },
+  "simple": {
+    "icon": "home",
+    "mode": "collapse"
+  }
+}

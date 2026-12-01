@@ -1,0 +1,18 @@
+.w-robot_vacuum .rv-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.w-robot_vacuum .rv-item { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; }
+.w-robot_vacuum .rv-stage { position: relative; width: 52px; height: 30px; overflow: hidden; border-bottom: 1px dashed rgba(255, 255, 255, 0.12); }
+.w-robot_vacuum .rv-bot { position: absolute; left: 0; bottom: 3px; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, rgba(var(--tone), 0.9), rgba(var(--tone), 0.4)); box-shadow: 0 0 10px rgba(var(--tone), 0.4); }
+.w-robot_vacuum .rv-bot i { position: absolute; top: 4px; left: 50%; width: 6px; height: 3px; margin-left: -3px; border-radius: 2px; background: #fff; opacity: 0.85; }
+.w-robot_vacuum .cleaning .rv-bot { animation: rv-sweep 3.2s ease-in-out infinite; }
+.w-robot_vacuum .returning .rv-bot { animation: rv-home 2.4s ease-in infinite; }
+.w-robot_vacuum .error .rv-bot { left: 15px; background: radial-gradient(circle, #ffb04a, #e0602c); animation: rv-shake 0.5s ease-in-out infinite; }
+.w-robot_vacuum .paused .rv-bot { left: 15px; opacity: 0.6; }
+.w-robot_vacuum .rv-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.w-robot_vacuum .rv-text b { font-size: 13px; font-weight: 500; color: var(--text); }
+.w-robot_vacuum .rv-text small { font-size: 11px; color: var(--text-dim); }
+.w-robot_vacuum .error .rv-text small:first-of-type { color: var(--amber); }
+.w-robot_vacuum .wk-btn.done { color: var(--green); }
+@keyframes rv-sweep { 0%, 100% { transform: translateX(0) rotate(0deg); } 50% { transform: translateX(30px) rotate(180deg); } }
+@keyframes rv-home { from { transform: translateX(30px); } to { transform: translateX(0); } }
+@keyframes rv-shake { 50% { transform: translateX(2px); } }
+@media (prefers-reduced-motion: reduce) { .w-robot_vacuum .rv-bot { animation: none !important; } }

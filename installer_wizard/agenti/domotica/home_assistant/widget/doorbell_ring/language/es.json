@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/doorbell_ring",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "title": "Han llamado al timbre",
+    "none": "Nadie ha llamado",
+    "simple_title": "¿Ha llamado alguien?",
+    "say_ring": "Han llamado: {{name}}"
+  }
+}

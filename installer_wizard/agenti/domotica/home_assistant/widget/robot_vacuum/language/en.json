@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/robot_vacuum",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "The robot is docked",
+    "st_cleaning": "cleaning",
+    "st_returning": "returning to base",
+    "st_error": "stuck",
+    "st_paused": "paused",
+    "say_cleaning": "{{name}} is cleaning",
+    "say_returning": "{{name}} is heading home",
+    "say_error": "{{name}} is stuck",
+    "say_paused": "{{name}} is paused",
+    "battery": "battery {{n}}%",
+    "dock": "Send home",
+    "sent": "On its way",
+    "retry": "Try again",
+    "simple_title": "What is the robot doing?"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "title": { "it": "Nuovi widget casa: robot aspirapolvere, musica in riproduzione e campanello", "en": "New home widgets: robot vacuum, music playing and doorbell", "fr": "Nouveaux widgets maison : robot aspirateur, musique en lecture et sonnette", "es": "Nuevos widgets del hogar: robot aspirador, música en reproducción y timbre" },
+  "features": [
+    { "it": "Robot aspirapolvere: mentre pulisce, torna alla base o si blocca, con la batteria e un tocco per rimandarlo alla base.", "en": "Robot vacuum: while cleaning, returning to base or stuck, with the battery and a tap to send it home.", "fr": "Robot aspirateur : pendant le nettoyage, le retour à la base ou un blocage, avec la batterie et une touche pour le renvoyer à la base.", "es": "Robot aspirador: mientras limpia, vuelve a la base o se atasca, con la batería y un toque para mandarlo a la base." },
+    { "it": "In riproduzione in casa: cosa suonano televisori e casse stanza per stanza, con titolo, volume e pausa.", "en": "Playing at home: what TVs and speakers are playing room by room, with title, volume and pause.", "fr": "En lecture à la maison : ce que jouent téléviseurs et enceintes pièce par pièce, avec titre, volume et pause.", "es": "En reproducción en casa: lo que suenan televisores y altavoces habitación por habitación, con título, volumen y pausa." },
+    { "it": "Campanello: per tre minuti dopo uno squillo mostra quale ingresso ha suonato e quando, con un suono di avviso.", "en": "Doorbell: for three minutes after a ring it shows which entrance rang and when, with a notification sound.", "fr": "Sonnette : pendant trois minutes après une sonnerie, il montre quelle entrée a sonné et quand, avec un son d'avertissement.", "es": "Timbre: durante tres minutos tras una llamada muestra qué entrada ha sonado y cuándo, con un sonido de aviso." },
+    { "it": "Suoni di avviso anche per pericoli in casa, fine ciclo degli elettrodomestici e robot bloccato.", "en": "Notification sounds also for home hazards, appliances finishing and a stuck robot.", "fr": "Sons d'avertissement aussi pour les dangers à la maison, la fin de cycle des appareils et le robot bloqué.", "es": "Sonidos de aviso también para peligros en casa, fin de ciclo de los electrodomésticos y robot atascado." }
+  ]
+}

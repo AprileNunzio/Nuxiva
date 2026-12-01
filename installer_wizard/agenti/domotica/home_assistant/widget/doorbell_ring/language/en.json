@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/doorbell_ring",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "title": "Someone rang the doorbell",
+    "none": "Nobody rang",
+    "simple_title": "Did someone ring?",
+    "say_ring": "Doorbell: {{name}}"
+  }
+}

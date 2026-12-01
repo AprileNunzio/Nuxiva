@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/doorbell_ring",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "title": "Hanno suonato alla porta",
+    "none": "Nessuno ha suonato",
+    "simple_title": "Ha suonato qualcuno?",
+    "say_ring": "Hanno suonato: {{name}}"
+  }
+}

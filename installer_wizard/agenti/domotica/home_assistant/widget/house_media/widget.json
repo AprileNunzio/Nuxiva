@@ -1,0 +1,23 @@
+{
+  "id": "house_media",
+  "name": "In riproduzione in casa",
+  "icon": "🎶",
+  "priority": 26,
+  "size": "m",
+  "ttl": 0,
+  "intents": [
+    "house_media",
+    "cosa suona",
+    "in riproduzione"
+  ],
+  "description": "Cosa stanno riproducendo televisori e casse della casa, stanza per stanza, con titolo, volume e un tocco per mettere in pausa. Compare solo quando qualcosa suona.",
+  "tone": "violet",
+  "refresh": 15,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "simple": {
+    "icon": "music",
+    "mode": "collapse"
+  }
+}

@@ -1,7 +1,7 @@
 (() => {
   const D = window.NuxivaDisplay, S = window.NuxivaSfx;
   const THINK_AFTER = 700, WORK_AFTER = 5000, QUIET_WAKE_MS = 1500, URGENT = ["alert", "doorbell"];
-  const NOTIFY = { "alert:error": "alert", alert: "notify", alarm: "alert", reminder: "reminder", notice: "notify", g_notify: "notify" };
+  const NOTIFY = { "alert:error": "alert", alert: "notify", alarm: "alert", reminder: "reminder", notice: "notify", g_notify: "notify", "home_hazard:danger": "alert", doorbell_ring: "notify", "appliance_cycle:done": "notify", "robot_vacuum:error": "notify" };
   let cfg = null, seenCues = new Set(), seenDesk = null, earState = "idle", timers = [];
 
   const on = () => cfg && cfg.enabled;

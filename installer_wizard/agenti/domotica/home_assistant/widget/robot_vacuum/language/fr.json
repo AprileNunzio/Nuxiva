@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/robot_vacuum",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Le robot est sur sa base",
+    "st_cleaning": "nettoie",
+    "st_returning": "retourne à la base",
+    "st_error": "bloqué",
+    "st_paused": "en pause",
+    "say_cleaning": "{{name}} fait le ménage",
+    "say_returning": "{{name}} rentre à sa base",
+    "say_error": "{{name}} est bloqué",
+    "say_paused": "{{name}} est en pause",
+    "battery": "batterie {{n}} %",
+    "dock": "À la base",
+    "sent": "En route",
+    "retry": "Réessaie",
+    "simple_title": "Que fait le robot ?"
+  }
+}

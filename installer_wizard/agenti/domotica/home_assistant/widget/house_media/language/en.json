@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/house_media",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Nothing is playing at home",
+    "playing": "Playing",
+    "muted": "muted",
+    "pause": "Pause",
+    "say_one": "{{title}} in {{where}}",
+    "say_bare": "Something is playing in {{where}}",
+    "say_many_one": "Playing in one room",
+    "say_many_other": "Playing in {{n}} rooms",
+    "simple_title": "What's playing at home?"
+  }
+}

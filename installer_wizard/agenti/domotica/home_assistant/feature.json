@@ -93,6 +93,9 @@
     "indoor_air",
     "home_hazard",
     "heating_window",
-    "appliance_cycle"
+    "appliance_cycle",
+    "robot_vacuum",
+    "house_media",
+    "doorbell_ring"
   ]
 }
