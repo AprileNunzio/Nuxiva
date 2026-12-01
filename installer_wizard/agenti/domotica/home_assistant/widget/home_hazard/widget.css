@@ -1,0 +1,22 @@
+.w-home_hazard .hz-hero { display: flex; align-items: center; gap: 16px; padding-top: 6px; }
+.w-home_hazard .hz-beacon { position: relative; display: grid; place-items: center; width: 56px; height: 56px; flex: none; border-radius: 50%; color: #fff; background: radial-gradient(circle at 40% 35%, #ffb04a, #e8452c); box-shadow: 0 0 24px rgba(232, 69, 44, 0.55); }
+.w-home_hazard .k-moisture .hz-beacon { background: radial-gradient(circle at 40% 35%, #7fd0ff, #2a7ae8); box-shadow: 0 0 24px rgba(42, 122, 232, 0.55); }
+.w-home_hazard .k-safety .hz-beacon, .w-home_hazard .k-problem .hz-beacon { background: radial-gradient(circle at 40% 35%, #ffe08a, #e0a020); box-shadow: 0 0 18px rgba(224, 160, 32, 0.45); }
+.w-home_hazard .hz-beacon svg { position: relative; width: 26px; height: 26px; z-index: 1; }
+.w-home_hazard .hz-beacon i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid currentColor; color: inherit; opacity: 0; }
+.w-home_hazard .danger .hz-beacon i { color: #ff6a4a; animation: hz-ring 1.6s ease-out infinite; }
+.w-home_hazard .danger.k-moisture .hz-beacon i { color: #5ab4f0; }
+.w-home_hazard .danger .hz-beacon i + i { animation-delay: 0.8s; }
+.w-home_hazard .danger .hz-beacon { animation: hz-throb 1.6s ease-in-out infinite; }
+.w-home_hazard .hz-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.w-home_hazard .hz-text b { font-size: 17px; font-weight: 600; color: var(--text); }
+.w-home_hazard .hz-text small { font-size: 12px; color: var(--text-dim); }
+.w-home_hazard .hz-act { margin: 12px 0 0; font-size: 13px; color: var(--text); }
+.w-home_hazard .hz-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.w-home_hazard .hz-list li { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.w-home_hazard .hz-list svg { width: 14px; height: 14px; color: var(--amber); }
+.w-home_hazard .hz-list b { font-weight: 500; color: var(--text); }
+.w-home_hazard .hz-list small { color: var(--text-faint); }
+@keyframes hz-ring { from { transform: scale(1); opacity: 0.8; } to { transform: scale(2); opacity: 0; } }
+@keyframes hz-throb { 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .w-home_hazard .hz-beacon, .w-home_hazard .hz-beacon i { animation: none !important; } }

@@ -1160,5 +1160,73 @@
  },
  "all_clear": {
   "topic": "mail"
+ },
+ "home_hazard": {
+  "level": "danger",
+  "items": [
+   {
+    "id": "binary_sensor.perdita_bagno",
+    "kind": "moisture",
+    "name": "Sensore perdita",
+    "area": "Bagno",
+    "since": 1796141188,
+    "weight": 2
+   },
+   {
+    "id": "binary_sensor.fumo_cucina",
+    "kind": "problem",
+    "name": "Rilevatore fumo",
+    "area": "Cucina",
+    "since": 1796137683,
+    "weight": 1
+   }
+  ]
+ },
+ "heating_window": {
+  "level": "waste",
+  "rooms": [
+   {
+    "area": "Camera da letto",
+    "climate": "climate.camera",
+    "mode": "heat",
+    "current": 19.5,
+    "target": 21,
+    "can_off": true,
+    "openings": [
+     {
+      "name": "Finestra",
+      "since": 1796140743
+     }
+    ],
+    "since": 1796140743
+   }
+  ]
+ },
+ "appliance_cycle": {
+  "level": "done",
+  "items": [
+   {
+    "id": "sensor.lavatrice_power",
+    "name": "Lavatrice",
+    "area": "Bagno",
+    "state": "done",
+    "start": null,
+    "done": 1796141043,
+    "ran": 5520,
+    "watts": 1,
+    "peak": 2100
+   },
+   {
+    "id": "sensor.lavastoviglie_power",
+    "name": "Lavastoviglie",
+    "area": "Cucina",
+    "state": "running",
+    "start": 1796138583,
+    "done": null,
+    "ran": 0,
+    "watts": 64,
+    "peak": 1950
+   }
+  ]
  }
 }

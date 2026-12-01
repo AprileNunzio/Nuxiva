@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/home_hazard",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "No hazard detected",
+    "simple_title": "Is there any hazard at home?",
+    "title_smoke": "Smoke detected",
+    "say_smoke": "Smoke in {{area}}",
+    "act_smoke": "Check the room now and get out if you see flames",
+    "title_carbon_monoxide": "Carbon monoxide",
+    "say_carbon_monoxide": "Carbon monoxide in {{area}}",
+    "act_carbon_monoxide": "Open the windows, switch off boiler and stoves and go outside",
+    "title_gas": "Gas leak",
+    "say_gas": "Gas in {{area}}",
+    "act_gas": "Don't switch anything on, shut off the gas, open the windows and leave",
+    "title_heat": "Unusual heat",
+    "say_heat": "Unusual heat in {{area}}",
+    "act_heat": "Check the appliances and sockets in the room",
+    "title_moisture": "Water leak",
+    "say_moisture": "Water on the floor in {{area}}",
+    "act_moisture": "Shut off the water and unplug nearby sockets",
+    "title_safety": "Safety sensor triggered",
+    "say_safety": "Safety sensor triggered in {{area}}",
+    "act_safety": "Take a look at the room",
+    "title_problem": "A sensor reports a problem",
+    "say_problem": "Problem reported in {{area}}",
+    "act_problem": "Check the device"
+  }
+}

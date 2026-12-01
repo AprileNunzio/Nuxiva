@@ -1,0 +1,26 @@
+{
+  "id": "heating_window",
+  "name": "Finestra aperta col clima acceso",
+  "icon": "🪟",
+  "priority": 58,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "heating_window",
+    "finestra aperta",
+    "riscaldamento"
+  ],
+  "description": "Avvisa quando in una stanza il riscaldamento o il condizionatore lavora mentre una finestra o una porta è aperta da più di due minuti, con un tocco per spegnerlo. Compare solo in quel caso.",
+  "tone": "amber",
+  "refresh": 30,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "waste": { "priority": 58 }
+  },
+  "simple": {
+    "icon": "therm",
+    "mode": "collapse"
+  }
+}

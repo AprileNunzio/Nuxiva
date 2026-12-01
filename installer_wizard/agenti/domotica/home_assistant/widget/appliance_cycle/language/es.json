@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/appliance_cycle",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Ningún electrodoméstico funcionando",
+    "say_done": "{{name}} ha terminado",
+    "say_running": "{{name}} está funcionando",
+    "finished": "Terminado {{ago}}",
+    "for": "Funcionando desde hace {{time}}",
+    "lasted": "ciclo de {{time}}",
+    "peak": "pico {{w}} W",
+    "simple_title": "¿Han terminado los electrodomésticos?"
+  }
+}

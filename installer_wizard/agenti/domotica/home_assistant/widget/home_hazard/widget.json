@@ -1,0 +1,28 @@
+{
+  "id": "home_hazard",
+  "name": "Pericolo in casa",
+  "icon": "🚨",
+  "priority": 70,
+  "size": "m",
+  "ttl": 0,
+  "intents": [
+    "home_hazard",
+    "fumo",
+    "allagamento",
+    "gas"
+  ],
+  "description": "Fumo, monossido, gas, calore anomalo o perdita d'acqua rilevati dai sensori della casa, con la stanza e da quanto tempo. Compare solo durante un allarme reale e resta in primo piano finché il sensore non torna a riposo.",
+  "tone": "red",
+  "refresh": 5,
+  "category": "safety",
+  "sensitivity": "public",
+  "chrome": false,
+  "levels": {
+    "danger": { "priority": 99, "tone": "red", "essential": true },
+    "check": { "priority": 70, "tone": "amber" }
+  },
+  "simple": {
+    "icon": "fire",
+    "mode": "collapse"
+  }
+}

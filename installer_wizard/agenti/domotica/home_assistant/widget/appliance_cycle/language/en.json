@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/appliance_cycle",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "No appliance running",
+    "say_done": "{{name}} has finished",
+    "say_running": "{{name}} is running",
+    "finished": "Finished {{ago}}",
+    "for": "Running for {{time}}",
+    "lasted": "{{time}} cycle",
+    "peak": "peak {{w}} W",
+    "simple_title": "Have the appliances finished?"
+  }
+}

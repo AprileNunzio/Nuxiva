@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/heating_window",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Aucune fenêtre ouverte avec la climatisation allumée",
+    "say_heat": "Chauffage allumé fenêtre ouverte dans {{area}}",
+    "say_cool": "Climatisation allumée fenêtre ouverte dans {{area}}",
+    "temps": "{{now}}° maintenant, réglé sur {{target}}°",
+    "off": "Éteindre",
+    "done": "Éteint",
+    "retry": "Réessaie",
+    "simple_title": "Est-ce que je gaspille de l'énergie fenêtres ouvertes ?"
+  }
+}

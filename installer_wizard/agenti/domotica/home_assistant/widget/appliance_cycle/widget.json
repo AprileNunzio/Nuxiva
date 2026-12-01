@@ -1,0 +1,28 @@
+{
+  "id": "appliance_cycle",
+  "name": "Elettrodomestici al lavoro",
+  "icon": "🧺",
+  "priority": 36,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "appliance_cycle",
+    "lavatrice",
+    "lavastoviglie",
+    "elettrodomestici"
+  ],
+  "description": "Riconosce dal consumo delle prese intelligenti quando lavatrice, lavastoviglie, asciugatrice o forno lavorano e quando hanno finito, con la durata del ciclo. Compare solo durante il ciclo e per mezz'ora dopo la fine.",
+  "tone": "cyan",
+  "refresh": 20,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "done": { "priority": 60, "tone": "green" },
+    "running": { "priority": 36 }
+  },
+  "simple": {
+    "icon": "bolt",
+    "mode": "collapse"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/home_hazard",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Nessun pericolo rilevato",
+    "simple_title": "C'è qualche pericolo in casa?",
+    "title_smoke": "Fumo rilevato",
+    "say_smoke": "Fumo in {{area}}",
+    "act_smoke": "Controlla subito la stanza ed esci se vedi fiamme",
+    "title_carbon_monoxide": "Monossido di carbonio",
+    "say_carbon_monoxide": "Monossido in {{area}}",
+    "act_carbon_monoxide": "Apri le finestre, spegni caldaia e stufe ed esci all'aperto",
+    "title_gas": "Fuga di gas",
+    "say_gas": "Gas in {{area}}",
+    "act_gas": "Non accendere nulla, chiudi il gas, apri le finestre ed esci",
+    "title_heat": "Calore anomalo",
+    "say_heat": "Calore anomalo in {{area}}",
+    "act_heat": "Controlla elettrodomestici e prese della stanza",
+    "title_moisture": "Perdita d'acqua",
+    "say_moisture": "Acqua a terra in {{area}}",
+    "act_moisture": "Chiudi l'acqua e stacca le prese vicine",
+    "title_safety": "Sensore di sicurezza attivo",
+    "say_safety": "Sensore di sicurezza attivo in {{area}}",
+    "act_safety": "Dai un'occhiata alla stanza",
+    "title_problem": "Un sensore segnala un problema",
+    "say_problem": "Problema segnalato in {{area}}",
+    "act_problem": "Controlla il dispositivo"
+  }
+}

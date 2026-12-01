@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/home_hazard",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Aucun danger détecté",
+    "simple_title": "Y a-t-il un danger à la maison ?",
+    "title_smoke": "Fumée détectée",
+    "say_smoke": "Fumée dans {{area}}",
+    "act_smoke": "Vérifie la pièce tout de suite et sors si tu vois des flammes",
+    "title_carbon_monoxide": "Monoxyde de carbone",
+    "say_carbon_monoxide": "Monoxyde dans {{area}}",
+    "act_carbon_monoxide": "Ouvre les fenêtres, éteins chaudière et poêles et sors",
+    "title_gas": "Fuite de gaz",
+    "say_gas": "Gaz dans {{area}}",
+    "act_gas": "N'allume rien, coupe le gaz, ouvre les fenêtres et sors",
+    "title_heat": "Chaleur anormale",
+    "say_heat": "Chaleur anormale dans {{area}}",
+    "act_heat": "Vérifie les appareils et les prises de la pièce",
+    "title_moisture": "Fuite d'eau",
+    "say_moisture": "De l'eau au sol dans {{area}}",
+    "act_moisture": "Coupe l'eau et débranche les prises proches",
+    "title_safety": "Capteur de sécurité déclenché",
+    "say_safety": "Capteur de sécurité déclenché dans {{area}}",
+    "act_safety": "Jette un œil à la pièce",
+    "title_problem": "Un capteur signale un problème",
+    "say_problem": "Problème signalé dans {{area}}",
+    "act_problem": "Vérifie l'appareil"
+  }
+}

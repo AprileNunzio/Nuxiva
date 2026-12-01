@@ -1,0 +1,18 @@
+.w-heating_window .hw-rooms { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.w-heating_window .hw-room { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; animation: hw-in 0.45s ease-out both; animation-delay: calc(var(--i) * 60ms); }
+.w-heating_window .hw-anim { position: relative; width: 44px; height: 36px; }
+.w-heating_window .hw-win { position: absolute; left: 0; top: 2px; width: 22px; height: 30px; border: 1.5px solid var(--text-dim); border-radius: 3px; perspective: 60px; }
+.w-heating_window .hw-win i { position: absolute; inset: 2px; background: rgba(140, 200, 255, 0.18); border: 1px solid rgba(140, 200, 255, 0.5); transform-origin: left center; animation: hw-open 3s ease-in-out infinite; }
+.w-heating_window .hw-flow { position: absolute; left: 24px; top: 6px; display: flex; flex-direction: column; gap: 5px; }
+.w-heating_window .hw-flow b { display: block; width: 14px; height: 2px; border-radius: 2px; background: #ff8a4a; animation: hw-flow 1.4s linear infinite; }
+.w-heating_window .hw-room.cool .hw-flow b { background: #5ab4f0; }
+.w-heating_window .hw-flow b:nth-child(2) { animation-delay: 0.45s; }
+.w-heating_window .hw-flow b:nth-child(3) { animation-delay: 0.9s; }
+.w-heating_window .hw-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.w-heating_window .hw-text b { font-size: 13px; font-weight: 500; color: var(--text); }
+.w-heating_window .hw-text small { font-size: 11px; color: var(--text-dim); }
+.w-heating_window .hw-off.done { color: var(--green); }
+@keyframes hw-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes hw-open { 0%, 100% { transform: rotateY(-35deg); } 50% { transform: rotateY(-55deg); } }
+@keyframes hw-flow { from { transform: translateX(0); opacity: 1; } to { transform: translateX(16px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .w-heating_window .hw-room, .w-heating_window .hw-win i, .w-heating_window .hw-flow b { animation: none; } }

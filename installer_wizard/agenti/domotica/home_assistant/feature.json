@@ -90,6 +90,9 @@
     "home_entrance",
     "home_lights",
     "home_batteries",
-    "indoor_air"
+    "indoor_air",
+    "home_hazard",
+    "heating_window",
+    "appliance_cycle"
   ]
 }

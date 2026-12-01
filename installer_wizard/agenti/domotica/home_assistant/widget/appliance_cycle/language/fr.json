@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/appliance_cycle",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Aucun appareil en marche",
+    "say_done": "{{name}} a terminé",
+    "say_running": "{{name}} est en marche",
+    "finished": "Terminé {{ago}}",
+    "for": "En marche depuis {{time}}",
+    "lasted": "cycle de {{time}}",
+    "peak": "pic {{w}} W",
+    "simple_title": "Les appareils ont-ils terminé ?"
+  }
+}

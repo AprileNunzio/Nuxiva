@@ -1,0 +1,84 @@
+import importlib.util
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
+
+from agenti.home_assistant import home
+
+BASE = Path(__file__).resolve().parents[1] / "agenti" / "domotica" / "home_assistant" / "widget"
+
+
+def load(name: str):
+    spec = importlib.util.spec_from_file_location(f"{name}_home_care_test", BASE / name / "source.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def brain(entities: dict, states: dict, areas: dict):
+    return SimpleNamespace(entities=entities, states=states, areas={a: {"name": a.title()} for a in areas}, area_entities=areas)
+
+
+class HazardTest(unittest.TestCase):
+    def test_gas_outranks_leak_and_quiet_sensors_hide_it(self):
+        src = load("home_hazard")
+        ents = {"binary_sensor.leak": {"domain": "binary_sensor", "device_class": "moisture", "name": "Perdita"},
+                "binary_sensor.gas": {"domain": "binary_sensor", "device_class": "gas", "name": "Gas"},
+                "binary_sensor.door": {"domain": "binary_sensor", "device_class": "door", "name": "Porta"}}
+        quiet = {"binary_sensor.leak": {"state": "off"}, "binary_sensor.gas": {"state": "off"}, "binary_sensor.door": {"state": "on"}}
+        with mock.patch.object(home, "brain", brain(ents, quiet, {"cucina": ["binary_sensor.gas"]})):
+            self.assertIsNone(src.source())
+        loud = {**quiet, "binary_sensor.leak": {"state": "on"}, "binary_sensor.gas": {"state": "on"}}
+        with mock.patch.object(home, "brain", brain(ents, loud, {"cucina": ["binary_sensor.gas"]})):
+            data = src.source()
+        self.assertEqual(data["level"], "danger")
+        self.assertEqual([(x["kind"], x["area"]) for x in data["items"]], [("gas", "Cucina"), ("moisture", "")])
+
+
+class HeatingWindowTest(unittest.TestCase):
+    def test_only_rooms_heating_with_an_opening_open_for_a_while(self):
+        src = load("heating_window")
+        ents = {"climate.c": {"domain": "climate", "controllable": True}, "binary_sensor.w": {"domain": "binary_sensor", "device_class": "window", "name": "Finestra"}}
+        heat = {"state": "heat", "attrs": {"hvac_action": "heating", "current_temperature": 19.46, "temperature": 21}}
+        areas = {"camera": ["climate.c", "binary_sensor.w"]}
+        with mock.patch.object(src.time, "time", return_value=10_000.0):
+            with mock.patch.object(home, "brain", brain(ents, {"climate.c": heat, "binary_sensor.w": {"state": "on", "lc": 9_950.0}}, areas)):
+                self.assertIsNone(src.source())
+            with mock.patch.object(home, "brain", brain(ents, {"climate.c": {**heat, "attrs": {"hvac_action": "idle"}}, "binary_sensor.w": {"state": "on", "lc": 1.0}}, areas)):
+                self.assertIsNone(src.source())
+            with mock.patch.object(home, "brain", brain(ents, {"climate.c": heat, "binary_sensor.w": {"state": "on", "lc": 1.0}}, areas)):
+                room = src.source()["rooms"][0]
+        self.assertEqual((room["area"], room["mode"], room["current"], room["can_off"]), ("Camera", "heat", 19.5, True))
+
+
+class ApplianceTest(unittest.TestCase):
+    def test_cycle_is_recognised_from_power_and_short_bursts_are_ignored(self):
+        src = load("appliance_cycle")
+        track = {}
+        src.step(track, 2000.0, 0.0)
+        self.assertEqual(src.phase(track, 60.0), "")
+        src.step(track, 80.0, 1800.0)
+        self.assertEqual(src.phase(track, 1800.0), "running")
+        src.step(track, 1.0, 3600.0)
+        src.step(track, 1.0, 3600.0 + src.SETTLE)
+        self.assertEqual(src.phase(track, 3700.0 + src.SETTLE), "done")
+        self.assertEqual(track["ran"], 3600.0)
+        self.assertEqual(src.phase(track, 3600.0 + src.SHOW_DONE + 1), "")
+        kettle = {}
+        src.step(kettle, 2000.0, 0.0)
+        src.step(kettle, 0.0, 200.0)
+        src.step(kettle, 0.0, 200.0 + src.SETTLE)
+        self.assertEqual(src.phase(kettle, 400.0 + src.SETTLE), "")
+        fridge = {}
+        src.step(fridge, 90.0, 0.0)
+        src.step(fridge, 0.0, 1500.0)
+        src.step(fridge, 0.0, 1500.0 + src.SETTLE)
+        self.assertEqual(src.phase(fridge, 1700.0 + src.SETTLE), "")
+
+    def test_watts_reads_units_and_rejects_garbage(self):
+        src = load("appliance_cycle")
+        ent = {"domain": "sensor", "device_class": "power"}
+        self.assertEqual(src._watts(ent, {"state": "1.5", "attrs": {"unit_of_measurement": "kW"}}), 1500.0)
+        self.assertIsNone(src._watts(ent, {"state": "unavailable", "attrs": {"unit_of_measurement": "W"}}))
+        self.assertIsNone(src._watts(ent, {"state": "12", "attrs": {"unit_of_measurement": "kWh"}}))
