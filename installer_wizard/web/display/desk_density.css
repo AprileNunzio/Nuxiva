@@ -1,0 +1,4 @@
+.widget[data-density="min"] :is(.wk-more, .wm, .wk-head) { display: none; }
+.widget[data-density="min"] { --wg-fs-body: clamp(0.74rem, 0.7rem + 0.2vw, 0.95rem); --wg-fs-value: clamp(0.88rem, 0.78rem + 0.4vw, 1.2rem); --wg-fs-hero: clamp(1.15rem, 1rem + 0.8vw, 1.9rem); }
+.widget[data-density="max"] { --wg-fs-label: clamp(0.85rem, 0.78rem + 0.3vw, 1.15rem); --wg-fs-body: clamp(0.98rem, 0.9rem + 0.34vw, 1.3rem); --wg-fs-value: clamp(1.2rem, 1rem + 0.8vw, 1.9rem); --wg-fs-hero: clamp(1.9rem, 1.4rem + 1.8vw, 3.6rem); }
+.widget[data-density] { transition: font-size 0.4s var(--wg-ease); }

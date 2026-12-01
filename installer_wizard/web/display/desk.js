@@ -326,6 +326,7 @@
   function layout() {
     overflow = false;
     const current = lastList.map((i) => cards.get(i.key)).filter(Boolean);
+    if (window.NuxivaDeskDensity) window.NuxivaDeskDensity.apply(current, window.innerWidth);
     if (layoutFullscreen(current)) return;
     if (hooks.layout) { hooks.layout({ cards: current, place, measure }); return; }
     const W = window.innerWidth, H = window.innerHeight;

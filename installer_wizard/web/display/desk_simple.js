@@ -28,15 +28,21 @@
   function apply(card, ctx) {
     const inst = card.inst;
     if (!inst || !inst.simple) return;
-    const hero = node(card);
     const title = clean(ctx.t("simple_title"), 60) || clean(inst.name, 60);
     const line = say(card.impl, inst.data, ctx);
     card.el.classList.add("simple", "simple-open");
     card.el.classList.remove("simple-collapsed");
+    const alert = Boolean(line.text) && (line.tone === "warn" || line.tone === "bad");
+    const old = card.el.querySelector(":scope > .ws");
+    if (!alert) {
+      if (old) old.remove();
+      return;
+    }
+    const hero = node(card);
     hero.dataset.say = line.tone;
-    hero.innerHTML = `<span class="ws-icon">${ctx.icon(inst.simple.icon)}</span>`
-      + `<span class="ws-text"><span class="ws-title">${ctx.esc(title)}</span>`
-      + `${line.text ? `<span class="ws-say${line.tone ? ` say-${line.tone}` : ""}">${ctx.esc(line.text)}</span>` : ""}</span>`;
+    hero.setAttribute("role", "status");
+    hero.innerHTML = `<span class="ws-text"><span class="ws-title">${ctx.esc(title)}</span>`
+      + `<span class="ws-say say-${line.tone}">${ctx.esc(line.text)}</span></span>`;
   }
 
   function forget() {}

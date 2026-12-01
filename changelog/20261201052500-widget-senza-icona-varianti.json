@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "title": {
+    "it": "Widget senza icona e striscia, con versioni minimal e grande",
+    "en": "Widgets without icon and line, with minimal and large versions",
+    "fr": "Widgets sans icône ni trait, avec versions minimale et grande",
+    "es": "Widgets sin icono ni línea, con versiones mínima y grande"
+  },
+  "features": [
+    {
+      "it": "Tolti l'icona e la striscia sopra i widget: restano solo i contenuti, come nel widget del cuore con il battito. L'intestazione compare solo per gli avvisi.",
+      "en": "The icon and line above widgets are gone: only the content remains, like the heart widget with its pulse. A heading appears only for alerts.",
+      "fr": "L'icône et le trait au-dessus des widgets ont disparu : il ne reste que le contenu, comme le widget du cœur avec son pouls. Un titre n'apparaît que pour les alertes.",
+      "es": "Se quitaron el icono y la línea sobre los widgets: queda solo el contenido, como en el widget del corazón con su pulso. Un encabezado aparece solo en los avisos."
+    },
+    {
+      "it": "Ogni widget ha ora tre versioni scelte da sole: minimal quando ce ne sono molti a schermo, normale, e grande quando deve stare in primo piano, per esempio se lo chiedi a voce. Per ora le versioni complete sono su battito e visore.",
+      "en": "Every widget now has three automatically chosen versions: minimal when many are on screen, standard, and large when it must take the foreground, for example when you ask for it by voice. Full versions are ready for the heartbeat and viewer widgets.",
+      "fr": "Chaque widget a maintenant trois versions choisies automatiquement : minimale quand il y en a beaucoup à l'écran, standard, et grande quand il doit passer au premier plan, par exemple si vous le demandez à voix haute. Les versions complètes sont prêtes pour le pouls et la visionneuse.",
+      "es": "Cada widget tiene ahora tres versiones elegidas automáticamente: mínima cuando hay muchos en pantalla, estándar y grande cuando debe pasar a primer plano, por ejemplo si lo pides por voz. Las versiones completas están listas para el pulso y el visor."
+    }
+  ]
+}

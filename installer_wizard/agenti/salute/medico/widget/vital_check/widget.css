@@ -49,3 +49,8 @@
   .w-vital_check .vc-live { mask: none; stroke-opacity: 0.6; }
 }
 body.tier-minimal .w-vital_check .vc-heart i { display: none; }
+.widget.w-vital_check[data-density="min"] .vc-ecg, .widget.w-vital_check[data-density="min"] .vc-breath, .widget.w-vital_check[data-density="min"] .vc-who { display: none; }
+.widget.w-vital_check[data-density="min"] .vc-row { gap: 0; }
+.widget.w-vital_check[data-density="max"] .vc-heart { --size: clamp(64px, 5vw, 120px); }
+.widget.w-vital_check[data-density="max"] .vc-bpm b { font-size: clamp(72px, 6vw, 140px); }
+.widget.w-vital_check[data-density="max"] .vc-ecg { height: clamp(48px, 4vw, 96px); }
