@@ -1,0 +1,8 @@
+{
+  "failed": "I couldn't complete \"{task}\".",
+  "skipped": "I put \"{task}\" on hold because it depended on a step that didn't succeed.",
+  "deferred": "As soon as you answer I'll also take care of: {tasks}.",
+  "empty": "\"{task}\" is done.",
+  "joiner": "; ",
+  "held": "\"{task}\" depends on an action waiting for your confirmation: ask me again whenever you like."
+}

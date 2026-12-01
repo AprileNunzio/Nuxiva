@@ -2489,6 +2489,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-multitask-core"
+version = "5.8.26"
+dependencies = [
+ "blake3",
+ "serde",
+ "serde_json",
+ "unicode-normalization",
+]
+
+[[package]]
 name = "nuxiva-native"
 version = "5.8.26"
 dependencies = [
@@ -2549,6 +2559,7 @@ dependencies = [
  "nuxiva-mcp-servers",
  "nuxiva-memory-core",
  "nuxiva-molecule-core",
+ "nuxiva-multitask-core",
  "nuxiva-node-core",
  "nuxiva-nvr-core",
  "nuxiva-peer-core",

@@ -62,6 +62,7 @@ mod mcp;
 mod memory;
 mod mesh;
 mod molecule;
+mod multitask;
 mod node;
 mod node_telemetry;
 mod nvr;
@@ -180,6 +181,7 @@ fn nuxiva_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     reason_engine::register(m)?;
     home_resolve::register(m)?;
     citations::register(m)?;
+    multitask::register(m)?;
     checkin::register(m)?;
     seal::register(m)?;
     brain::register(m)?;

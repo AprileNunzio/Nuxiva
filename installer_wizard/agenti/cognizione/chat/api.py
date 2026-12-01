@@ -24,7 +24,7 @@ from agenti.brain.trace import trace
 from agenti.capabilities import manifest as capabilities
 from agenti.chat import duplex_feed
 from agenti.chat.shaping import context as shaping_context, decide as shaping_decide
-from agenti.chat import addressee, assistant, brain_chain, brain_engine, intents, interrupt, personal_memory, speaker, streaming, turns, voice_id, wake
+from agenti.chat import addressee, brain_chain, intents, interrupt, multitask, personal_memory, speaker, streaming, turns, voice_id, wake
 from agenti.chat.dialogue import dialogue
 from agenti.chat.interactions import trail
 from agenti.chat.journey_flow import ChatJourney
@@ -208,7 +208,8 @@ async def assistant_chat(text: str, device: str, heard_lang: str | None = None, 
         turn_id = flow.tracker.id if flow.tracker else ""
         with turns.running(turn_id) as turn:
             try:
-                result = await brain_engine.answer(text, principal.slug if principal else "") or await assistant.handle(text, core_call, speech_lang)
+                result = await multitask.answer(text, core_call, speech_lang, principal.slug if principal else "", device, internal,
+                                                _speaker_name(heard.get("speaker") or ""))
             except asyncio.CancelledError:
                 flow.cancelled()
                 if turn and turn.stopping:
@@ -234,7 +235,7 @@ async def assistant_chat(text: str, device: str, heard_lang: str | None = None, 
         if (volume := shaping_decide.gain(reply_ctx)) < 1.0:
             result["ui"].setdefault("voice", {"gain": volume})
     if not internal:
-        dialogue.remember(device, said, result["reply"], result.get("intent", ""), _speaker_name(heard.get("speaker") or ""))
+        result.pop("dialogue_recorded", False) or dialogue.remember(device, said, result["reply"], result.get("intent", ""), _speaker_name(heard.get("speaker") or ""))
         trail.record(device, said, text, result, heard)
     result["lang"] = languages.detect(result.get("reply") or "", speech_lang["lang"])
     result["language"] = {**speech_lang, "label": languages.label(speech_lang["lang"])}
@@ -308,8 +309,7 @@ async def _stream_chat(text: str, device: str, lang: str | None, heard: dict | N
     if client_id:
         request_context.client.set(client_id)
     queue: asyncio.Queue = asyncio.Queue()
-    marker = streaming.sink.set(queue)
-    principal = turns.owner.set(owner)
+    marker, principal = streaming.sink.set(queue), turns.owner.set(owner)
     try:
         task = asyncio.create_task(assistant_chat(text, device, lang, heard))
     finally:

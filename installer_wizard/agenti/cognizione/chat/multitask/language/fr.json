@@ -1,0 +1,8 @@
+{
+  "failed": "Je n'ai pas pu terminer « {task} ».",
+  "skipped": "J'ai mis « {task} » en attente car cela dépendait d'une étape qui n'a pas abouti.",
+  "deferred": "Dès que vous répondez, je m'occupe aussi de : {tasks}.",
+  "empty": "« {task} » est fait.",
+  "joiner": " ; ",
+  "held": "« {task} » dépend d'une action qui attend votre confirmation : redemandez-le-moi quand vous voulez."
+}

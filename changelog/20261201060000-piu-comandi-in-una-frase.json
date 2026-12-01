@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "title": {
+    "it": "Più comandi in una sola frase, eseguiti tutti e in parallelo",
+    "en": "Several commands in one sentence, all carried out and in parallel",
+    "fr": "Plusieurs commandes dans une seule phrase, toutes exécutées et en parallèle",
+    "es": "Varios comandos en una sola frase, todos ejecutados y en paralelo"
+  },
+  "features": [
+    {
+      "it": "Se in una frase chiedi più cose, Nuxiva le distingue, le esegue tutte e risponde una volta sola con l'esito di ciascuna, in qualsiasi lingua.",
+      "en": "When one sentence asks for several things, Nuxiva tells them apart, carries them all out and answers once with the result of each, in any language.",
+      "fr": "Quand une phrase demande plusieurs choses, Nuxiva les distingue, les exécute toutes et répond une seule fois avec le résultat de chacune, dans n'importe quelle langue.",
+      "es": "Cuando una frase pide varias cosas, Nuxiva las distingue, las ejecuta todas y responde una sola vez con el resultado de cada una, en cualquier idioma."
+    },
+    {
+      "it": "Le richieste indipendenti partono insieme; quelle che hanno bisogno del risultato di un'altra aspettano il loro turno.",
+      "en": "Independent requests start together; those that need another one's result wait their turn.",
+      "fr": "Les demandes indépendantes démarrent ensemble ; celles qui ont besoin du résultat d'une autre attendent leur tour.",
+      "es": "Las peticiones independientes empiezan a la vez; las que necesitan el resultado de otra esperan su turno."
+    },
+    {
+      "it": "Le azioni che chiedono conferma restano protette: le altre azioni aspettano la tua risposta e nessuna richiesta inventata viene mai eseguita.",
+      "en": "Actions that need confirmation stay protected: the other actions wait for your answer and no invented request is ever carried out.",
+      "fr": "Les actions qui demandent une confirmation restent protégées : les autres attendent votre réponse et aucune demande inventée n'est jamais exécutée.",
+      "es": "Las acciones que piden confirmación siguen protegidas: las demás esperan tu respuesta y nunca se ejecuta una petición inventada."
+    },
+    {
+      "it": "Nuxiva impara da sola come separi le richieste nella tua lingua, così valuta solo le frasi che ne contengono davvero più di una.",
+      "en": "Nuxiva learns by itself how you separate requests in your language, so it only examines sentences that really contain more than one.",
+      "fr": "Nuxiva apprend seule comment vous séparez les demandes dans votre langue, et n'examine que les phrases qui en contiennent vraiment plusieurs.",
+      "es": "Nuxiva aprende sola cómo separas las peticiones en tu idioma, así solo analiza las frases que de verdad contienen más de una."
+    }
+  ],
+  "fixes": []
+}
