@@ -181,7 +181,7 @@
     cancelAnimationFrame(st.raf);
     if (st.scene) st.scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => { if (m.map) m.map.dispose(); m.dispose(); }); });
     if (st.controls) st.controls.dispose();
-    if (st.renderer) st.renderer.dispose();
+    if (st.view) st.view.detach();
   };
 
   function mount(el, raw, ctx) {
@@ -207,9 +207,6 @@
     const { obj, clips } = await loadModel(d, onProgress);
     if (!st.alive) return;
     const stage = st.el.querySelector(".v3-stage"), canvas = stage.querySelector("canvas");
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-    if (THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, 0.01, 1000);
     scene.add(new THREE.HemisphereLight(0xdff6ff, 0x0b1a2a, 1.0));
     const sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.position.set(3, 5, 4); scene.add(sun);
@@ -257,23 +254,15 @@
       }
     };
     const clock = new THREE.Clock();
-    const frame = () => {
-      if (!st.alive || !st.el.isConnected) { dispose(st); return; }
-      st.raf = requestAnimationFrame(frame);
-      if (ctx.resting(st.el)) return;
-      const w = stage.clientWidth, h = stage.clientHeight;
-      if (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio())) {
-        renderer.setSize(w, h, false); camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix();
-      }
+    const tick = () => {
       const dt = clock.getDelta();
       if (mixer) mixer.update(dt);
       controls.update();
-      renderer.render(scene, camera);
     };
-    st.renderer = renderer;
     st.scene = scene;
     st.controls = controls;
-    frame();
+    st.view = NuxivaGL.attach({ canvas, scene, camera, tick, resting: () => ctx.resting(st.el), gone: () => dispose(st),
+      encoding: THREE.sRGBEncoding || THREE.LinearEncoding });
   }
 
   NuxivaDesk.register("viewer_3d", {

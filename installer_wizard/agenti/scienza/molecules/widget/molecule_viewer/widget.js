@@ -19,7 +19,7 @@
     cancelAnimationFrame(st.raf);
     if (st.scene) st.scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
     if (st.controls) st.controls.dispose();
-    if (st.renderer) st.renderer.dispose();
+    if (st.view) st.view.detach();
   }
 
   async function draw(st, ctx) {
@@ -61,15 +61,13 @@
     await ensure();
     if (!st.alive) return;
     const stage = st.el.querySelector(".mol-stage"), canvas = stage.querySelector("canvas");
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, 0.01, 100);
     st.pivot = new THREE.Group();
     scene.add(st.pivot);
     const controls = new THREE.OrbitControls(camera, canvas);
     controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1.2;
     camera.position.set(0, 0, 4.4); controls.update();
-    Object.assign(st, { renderer, scene, controls });
+    Object.assign(st, { scene, controls });
     const tools = stage.querySelector(".mol-tools");
     const mark = () => {
       tools.querySelectorAll("[data-scheme]").forEach((b) => { const on = b.dataset.scheme === st.scheme; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
@@ -90,18 +88,8 @@
     await draw(st, ctx);
     const msg = st.el.querySelector(".mol-msg");
     if (msg) msg.remove();
-    const frame = () => {
-      if (!st.alive || !st.el.isConnected) { dispose(st); return; }
-      st.raf = requestAnimationFrame(frame);
-      if (ctx.resting(st.el)) return;
-      const w = stage.clientWidth, h = stage.clientHeight, ratio = renderer.getPixelRatio();
-      if (canvas.width !== Math.floor(w * ratio) || canvas.height !== Math.floor(h * ratio)) {
-        renderer.setSize(w, h, false); camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix();
-      }
-      controls.update();
-      renderer.render(scene, camera);
-    };
-    frame();
+    if (!st.alive) return;
+    st.view = NuxivaGL.attach({ canvas, scene, camera, resting: () => ctx.resting(st.el), tick: () => controls.update(), gone: () => dispose(st) });
   }
 
   NuxivaDesk.register("molecule_viewer", {

@@ -197,9 +197,6 @@
     if (!st.alive) return;
     st.stage = st.el.querySelector(".s3-stage");
     const canvas = st.stage.querySelector("canvas");
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-    st.renderer = renderer;
     st.scene = new THREE.Scene();
     st.camera = new THREE.PerspectiveCamera(40, 1, 0.1, 5000);
     st.scene.add(new THREE.HemisphereLight(0xdff6ff, 0x0b1a2a, 1.0));
@@ -214,19 +211,8 @@
     fit(st);
     st.stage.querySelector(".s3-msg").remove();
     pick(st, canvas);
-    const frame = () => {
-      if (!st.alive || !st.el.isConnected) { renderer.dispose(); return; }
-      st.raf = requestAnimationFrame(frame);
-      if (ctx.resting(st.el)) return;
-      const w = st.stage.clientWidth, h = st.stage.clientHeight;
-      if (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio())) {
-        renderer.setSize(w, h, false); st.camera.aspect = w / Math.max(1, h); st.camera.updateProjectionMatrix();
-      }
-      st.controls.update();
-      renderer.render(st.scene, st.camera);
-      labels(st);
-    };
-    frame();
+    st.view = NuxivaGL.attach({ canvas, scene: st.scene, camera: st.camera, resting: () => !st.alive || ctx.resting(st.el),
+      tick: () => st.controls.update(), after: () => labels(st), gone: () => stop(st.el) });
   }
 
   function pick(st, canvas) {
@@ -360,7 +346,7 @@
     cancelAnimationFrame(st.raf);
     clearTimeout(st.timer);
     clearTimeout(st.flushTimer);
-    if (st.renderer) st.renderer.dispose();
+    if (st.view) st.view.detach();
     if (st.onGesture) el.removeEventListener("nuxiva-gesture", st.onGesture);
     el.onclick = el.onchange = el.onkeydown = null;
     el._s3 = null;

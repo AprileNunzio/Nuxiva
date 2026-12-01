@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "title": {
+    "it": "Widget 3D: tutti insieme con un solo motore grafico",
+    "en": "3D widgets: all together with a single graphics engine",
+    "fr": "Widgets 3D : tous ensemble avec un seul moteur graphique",
+    "es": "Widgets 3D: todos juntos con un solo motor gráfico"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "I visori 3D, lo studio 3D e le molecole condividono un unico motore grafico: con più di 16 widget 3D a schermo il browser non spegne più i più vecchi, e oltre quattro alla volta si ridisegnano a turno per restare fluidi.",
+      "en": "The 3D viewers, the 3D studio and the molecules share a single graphics engine: with more than 16 3D widgets on screen the browser no longer shuts down the oldest ones, and beyond four at a time they redraw in turn to stay smooth.",
+      "fr": "Les visionneuses 3D, le studio 3D et les molécules partagent un seul moteur graphique : avec plus de 16 widgets 3D à l'écran, le navigateur n'éteint plus les plus anciens, et au-delà de quatre ils se redessinent à tour de rôle pour rester fluides.",
+      "es": "Los visores 3D, el estudio 3D y las moléculas comparten un único motor gráfico: con más de 16 widgets 3D en pantalla el navegador ya no apaga los más antiguos, y a partir de cuatro se redibujan por turnos para seguir fluidos."
+    }
+  ]
+}
