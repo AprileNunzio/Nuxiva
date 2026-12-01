@@ -1,7 +1,5 @@
 from datetime import datetime, timedelta
 
-import psutil
-
 from state import store
 
 READY_PHASES = ("READY", "DEGRADED")
@@ -54,15 +52,6 @@ def components_down() -> dict | None:
              "since": c.get("since"), "failures": int(c.get("failures") or 0), "critical": k in CRITICAL}
             for k, c in (store.components or {}).items() if c.get("status") == "down"]
     return {"items": down[:8]} if down else None
-
-
-def system_monitor() -> dict | None:
-    from agenti.governor.service import governor
-    last = governor.last or {}
-    if "cpu" not in last or "mem" not in last:
-        return None
-    return {"cpu": last["cpu"], "ram": last["mem"], "swap": last.get("swap"), "load": last.get("load"), "temp": last.get("temp"),
-            "pressure": last.get("pressure"), "high": bool(last.get("high")), "cores": psutil.cpu_count() or 0}
 
 
 def system_health() -> dict | None:
@@ -118,5 +107,5 @@ def defense_view() -> dict:
 
 
 SOURCES = {"defense_status": defense_status, "defense_incidents": defense_status, "person_health": person_health, "person_mood": person_mood, "person_sync": person_sync, "person_checkup": person_checkup, "sun_cycle": sun_cycle, "home_rooms": home_rooms, "update_ready": update_ready, "components_down": components_down}
-PROVIDERS = {"defense_status": defense_view, "defense_incidents": defense_view, "system_monitor": system_monitor, "system_health": system_health, "network_devices": network_devices,
+PROVIDERS = {"defense_status": defense_view, "defense_incidents": defense_view, "system_health": system_health, "network_devices": network_devices,
              "sun_cycle": sun_cycle, "weather": weather}

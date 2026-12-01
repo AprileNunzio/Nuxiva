@@ -42,9 +42,7 @@
   },
   "surface": "settings",
   "widgets": [
-    "alert_error",
-    "alert_info",
-    "alert_warning",
+    "alert",
     "brief",
     "calculator",
     "clipboard_sync",

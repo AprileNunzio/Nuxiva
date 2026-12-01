@@ -18,6 +18,10 @@
     "simple_title": "Is the computer OK?",
     "say_hot": "The computer is too hot",
     "say_tired": "The computer is a bit tired",
-    "say_ok": "The computer is fine"
+    "say_ok": "The computer is fine",
+    "load": "Load per core",
+    "cores": "cores",
+    "swap": "Swap",
+    "pressure": "Pressure"
   }
 }

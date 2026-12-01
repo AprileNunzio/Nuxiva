@@ -18,6 +18,10 @@
     "simple_title": "L'ordinateur va bien ?",
     "say_hot": "L'ordinateur est trop chaud",
     "say_tired": "L'ordinateur est un peu fatigué",
-    "say_ok": "L'ordinateur va bien"
+    "say_ok": "L'ordinateur va bien",
+    "load": "Charge par cœur",
+    "cores": "cœurs",
+    "swap": "Swap",
+    "pressure": "Pression"
   }
 }

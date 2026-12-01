@@ -1,7 +1,7 @@
 (() => {
   const D = window.NuxivaDisplay, S = window.NuxivaSfx;
   const THINK_AFTER = 700, WORK_AFTER = 5000, QUIET_WAKE_MS = 1500, URGENT = ["alert", "doorbell"];
-  const NOTIFY = { alert_error: "alert", alarm: "alert", reminder: "reminder", alert_warning: "notify", notice: "notify", g_notify: "notify", alert_info: "notify" };
+  const NOTIFY = { "alert:error": "alert", alert: "notify", alarm: "alert", reminder: "reminder", notice: "notify", g_notify: "notify" };
   let cfg = null, seenCues = new Set(), seenDesk = null, earState = "idle", timers = [];
 
   const on = () => cfg && cfg.enabled;
@@ -77,7 +77,7 @@
       if (seenCues.size > 200) seenCues = new Set([...seenCues].slice(-50));
     },
     desk(list) {
-      const keys = new Map((list || []).map((i) => [i.key, i.id]));
+      const keys = new Map((list || []).map((i) => [i.key, NOTIFY[`${i.id}:${i.level}`] ? `${i.id}:${i.level}` : i.id]));
       if (seenDesk) {
         for (const [key, id] of keys) {
           if (!seenDesk.has(key) && NOTIFY[id]) { play(NOTIFY[id], NOTIFY[id] === "alert" ? "cue" : "notify"); break; }

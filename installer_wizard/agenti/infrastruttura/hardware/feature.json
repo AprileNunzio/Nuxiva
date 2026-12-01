@@ -19,7 +19,6 @@
   "surface": "hidden",
   "widgets": [
     "system_health",
-    "system_monitor",
     "usb_monitor"
   ]
 }

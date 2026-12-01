@@ -25,6 +25,17 @@
     "last": "Dernier",
     "simple_title": "Match",
     "say_vs": "{{home}} contre {{away}}",
-    "say_score": "{{home}} {{hs}} - {{aws}} {{away}}"
+    "say_score": "{{home}} {{hs}} - {{aws}} {{away}}",
+    "hockey": "Hockey",
+    "period_in_progress": "En cours",
+    "hk_chip_final": "Terminé",
+    "chip_ot": "Prolongation",
+    "chip_faceoff": "Mise en jeu",
+    "period_n": "Période {{n}}",
+    "periods": "Périodes",
+    "shots": "Tirs au but",
+    "tag_pp": "En supériorité numérique",
+    "tag_sh": "En infériorité numérique",
+    "tag_en": "Cage vide"
   }
 }

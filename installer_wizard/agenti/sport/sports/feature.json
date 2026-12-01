@@ -29,7 +29,6 @@
   },
   "widgets": [
     "f1_race",
-    "hockey_match",
     "sport_match",
     "sport_table"
   ]

@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/alert",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label_error": "Error",
+    "label_warning": "Aviso",
+    "label_info": "Información",
+    "chip_error": "Crítico",
+    "chip_warning": "Atención",
+    "fallback_error": "Error del sistema",
+    "fallback_warning": "Atención",
+    "fallback_info": "Información",
+    "simple_title": "Ten cuidado"
+  }
+}

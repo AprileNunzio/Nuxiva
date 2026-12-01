@@ -9,6 +9,28 @@
     return `<svg class="sh-spark" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.join(" ")}"/></svg>`;
   };
 
+  const chart = (series) => {
+    const line = (h) => h.map((v, i) => `${((i / (KEEP - 1)) * 300).toFixed(1)},${(58 - (v / 100) * 54).toFixed(1)}`).join(" ");
+    return `<svg class="sh-chart" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">${[25, 50, 75].map((g) => `<line x1="0" x2="300" y1="${58 - g * 0.54}" y2="${58 - g * 0.54}" class="grid"/>`).join("")}
+      ${series.filter(([h]) => h.length > 1).map(([h, cls]) => `<polyline class="${cls}" transform="translate(${(((KEEP - h.length) / (KEEP - 1)) * 300).toFixed(1)} 0)" points="${line(h)}"/>`).join("")}</svg>`;
+  };
+
+  const more = (raw, hist, ctx) => {
+    const d = raw && typeof raw === "object" ? raw : {};
+    const load = ctx.num(d.load), swap = ctx.num(d.swap), pressure = ctx.num(d.pressure), cores = Math.floor(ctx.num(d.cores) || 0);
+    const stat = (icon, label, value, s = "") => `<div class="sh-stat${s ? ` ${s}` : ""}">${ctx.icon(icon)}<span><small>${ctx.esc(label)}</small><b class="mono">${ctx.esc(value)}</b></span></div>`;
+    const stats = [
+      load !== null ? stat("gauge", ctx.t("load"), `${ctx.fmt(load, { maximumFractionDigits: 2 })}${cores ? ` · ${cores} ${ctx.t("cores")}` : ""}`, load >= 1 ? "warn" : "") : "",
+      swap !== null ? stat("memory", ctx.t("swap"), `${Math.round(swap)}%`, swap > 40 ? "warn" : "") : "",
+      pressure !== null ? stat("trend", ctx.t("pressure"), `${Math.round(pressure)}%`, d.high === true ? "bad" : pressure >= 70 ? "warn" : "") : "",
+    ].join("");
+    const cpu = hist.cpu || [], mem = hist.memory || [];
+    const graph = cpu.length > 2 || mem.length > 2;
+    if (!graph && !stats) return "";
+    return `<div class="wk-more sh-more">${graph ? `${chart([[cpu, "c"], [mem, "r"]])}<div class="sh-legend"><span class="c">${ctx.esc(ctx.t("res_cpu"))}</span><span class="r">${ctx.esc(ctx.t("res_memory"))}</span></div>` : ""}
+      ${stats ? `<div class="sh-stats">${stats}</div>` : ""}</div>`;
+  };
+
   NuxivaDesk.register("system_health", {
     headline(d, ctx) {
       const data = d && typeof d === "object" ? d : {};
@@ -47,7 +69,7 @@
           return `<li class="sh-row${s ? ` ${s}` : ""}"><span class="sh-ic">${ctx.icon(ICON[i.id] || "chip")}</span>
             <span class="sh-main"><span class="sh-top"><b>${ctx.esc(i.label)}</b><span class="sh-val mono">${ctx.esc(i.value || (i.pct === null ? "—" : `${Math.round(i.pct)}%`))}${Math.abs(trend) >= 5 ? `<em class="${trend > 0 ? "up" : "down"}">${trend > 0 ? "▲" : "▼"}</em>` : ""}</span></span>
               ${i.pct !== null ? ctx.bar(i.pct, s) : ""}</span>${spark(h)}</li>`;
-        }).join("")}</ul>` : ctx.empty(ctx.t("unavailable"))}`;
+        }).join("")}</ul>${more(d.detail, hist, ctx)}` : ctx.empty(ctx.t("unavailable"))}`;
     },
   });
 })();

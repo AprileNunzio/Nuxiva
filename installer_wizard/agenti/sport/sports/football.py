@@ -67,6 +67,7 @@ def parse_event(e: dict, league: str) -> dict | None:
     sides = {str(teams[s]["team"].get("id", "")): s for s in ("home", "away")}
     events = [x for x in (_detail(d, sides) for d in comp.get("details") or []) if x]
     out = {"id": str(e.get("id", "")), "league": league, "league_name": BY_CODE[league].name if league in BY_CODE else league,
+           "sport": BY_CODE[league].sport if league in BY_CODE else "",
            "start": str(e.get("date", "")), "state": state if state in (LIVE, PRE, POST) else PRE,
            "clock": str(status.get("displayClock") or "")[:10],
            "detail": str((status.get("type") or {}).get("shortDetail") or "")[:40],

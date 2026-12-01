@@ -10,7 +10,7 @@ from pathlib import Path
 from config import STATE_DIR, WIDGETS_DIR
 from agenti._widgets import manifests as widget_manifests, system_dirs as widget_system_dirs
 from agenti.desktop import manifest
-from agenti.desktop.manifest import clamp_refresh
+from agenti.desktop.manifest import clamp_refresh, level_look, level_of
 from agenti.desktop.widget_catalog import item_fields, register_categories, report_conformance
 from agenti.desktop.novelty import AUTO_CAP, Novelty
 from agenti.desktop import presence_bridge
@@ -169,7 +169,9 @@ class Desk:
         key = key or wid
         if self.snoozed(key, data):
             return
-        ttl = ttl if ttl is not None else m.get("ttl")
+        level, spec = level_of(m, data)
+        ttl = ttl if ttl is not None else spec.get("ttl", m.get("ttl"))
+        priority = priority if priority is not None else spec.get("priority")
         if data and not key.startswith(("test:", "recall:")):
             self.last[wid] = data
         old = self.instances.get(key)
@@ -181,6 +183,7 @@ class Desk:
             "sticky": bool(m.get("sticky")),
             "expires_at": time.time() + float(ttl) if ttl else None,
             "client_id": client_id or (old.get("client_id") if old else None),
+            "level": level,
         }
         self.publish()
 
@@ -290,7 +293,7 @@ class Desk:
                 continue
             m = self.widgets[i["id"]]
             prio = i["priority"] if i["priority"] is not None else self.priority(i["id"])
-            out.append({**i, **item_fields(m), "priority": prio, "pos": self.position(i["id"]),
+            out.append({**i, **item_fields(m), **level_look(m, i.get("level")), "priority": prio, "pos": self.position(i["id"]),
                         "takeover": prio >= 90 and m["size"] == "full", "fullscreen": bool(i.get("fullscreen")),
                         "refresh": self.refresh_of(i["id"]), "client_id": i.get("client_id"),
                         "weight": gpu.weight(m.get("cost"), m["size"], None)})

@@ -7,10 +7,13 @@
   "tone": "blue",
   "ttl": 90,
   "intents": [
-    "network"
+    "network",
+    "lan_device",
+    "net_topology",
+    "rete"
   ],
   "panel_type": "list",
-  "description": "I dispositivi connessi alla rete di casa, quando chiedi chi è connesso.",
+  "description": "I dispositivi della rete di casa: elenco con i nuovi e gli sconosciuti in evidenza, mappa della rete nella versione dettagliata e scheda completa quando compare un dispositivo nuovo.",
   "refresh": 30,
   "category": "system",
   "chrome": false,

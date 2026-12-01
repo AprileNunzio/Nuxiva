@@ -25,6 +25,17 @@
     "last": "Último",
     "simple_title": "Partido",
     "say_vs": "{{home}} contra {{away}}",
-    "say_score": "{{home}} {{hs}} - {{aws}} {{away}}"
+    "say_score": "{{home}} {{hs}} - {{aws}} {{away}}",
+    "hockey": "Hockey",
+    "period_in_progress": "En juego",
+    "hk_chip_final": "Final",
+    "chip_ot": "Prórroga",
+    "chip_faceoff": "Saque neutral",
+    "period_n": "Periodo {{n}}",
+    "periods": "Periodos",
+    "shots": "Tiros a puerta",
+    "tag_pp": "En superioridad numérica",
+    "tag_sh": "En inferioridad numérica",
+    "tag_en": "Portería vacía"
   }
 }

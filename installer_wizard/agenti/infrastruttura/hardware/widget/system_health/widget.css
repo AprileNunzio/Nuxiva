@@ -18,3 +18,21 @@
 .w-system_health .sh-row.warn .sh-spark polyline { stroke: var(--amber); }
 .w-system_health .sh-row.bad .sh-spark polyline { stroke: var(--red); }
 @media (prefers-reduced-motion: reduce) { .w-system_health .sh-row.bad .sh-ic::after { animation: none; } }
+.w-system_health .sh-more { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.w-system_health .sh-chart { width: 100%; height: 60px; }
+.w-system_health .sh-chart .grid { stroke: rgba(255, 255, 255, 0.06); stroke-dasharray: 2 4; vector-effect: non-scaling-stroke; }
+.w-system_health .sh-chart polyline { fill: none; stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.w-system_health .sh-chart .c { stroke: rgb(var(--tone)); }
+.w-system_health .sh-chart .r { stroke: #a78bfa; }
+.w-system_health .sh-legend { display: flex; gap: 14px; font: 600 10px var(--mono); letter-spacing: 0.08em; }
+.w-system_health .sh-legend span::before { content: ""; display: inline-block; width: 8px; height: 2px; margin-right: 5px; vertical-align: 3px; background: currentColor; }
+.w-system_health .sh-legend .c { color: rgb(var(--tone)); }
+.w-system_health .sh-legend .r { color: #a78bfa; }
+.w-system_health .sh-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px; }
+.w-system_health .sh-stat { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 10px; }
+.w-system_health .sh-stat .wk-svg { width: 15px; height: 15px; color: rgb(var(--tone)); flex: none; }
+.w-system_health .sh-stat span { display: flex; flex-direction: column; min-width: 0; }
+.w-system_health .sh-stat small { font-size: 10px; color: var(--text-faint); }
+.w-system_health .sh-stat b { font-size: 12.5px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.w-system_health .sh-stat.warn .wk-svg, .w-system_health .sh-stat.warn b { color: var(--amber); }
+.w-system_health .sh-stat.bad .wk-svg, .w-system_health .sh-stat.bad b { color: #ffb4b4; }

@@ -25,6 +25,17 @@
     "last": "Last",
     "simple_title": "Match",
     "say_vs": "{{home}} against {{away}}",
-    "say_score": "{{home}} {{hs}} - {{aws}} {{away}}"
+    "say_score": "{{home}} {{hs}} - {{aws}} {{away}}",
+    "hockey": "Hockey",
+    "period_in_progress": "In progress",
+    "hk_chip_final": "Final",
+    "chip_ot": "Overtime",
+    "chip_faceoff": "Faceoff",
+    "period_n": "Period {{n}}",
+    "periods": "Periods",
+    "shots": "Shots on goal",
+    "tag_pp": "Power play",
+    "tag_sh": "Short-handed",
+    "tag_en": "Empty net"
   }
 }

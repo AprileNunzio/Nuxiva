@@ -7,10 +7,11 @@
   "tone": "cyan",
   "ttl": 60,
   "intents": [
-    "system"
+    "system",
+    "system_monitor"
   ],
   "panel_type": "stats",
-  "description": "Processore, memoria, disco e temperatura quando chiedi lo stato del sistema.",
+  "description": "Processore, memoria, disco e temperatura; nella versione dettagliata anche andamento, carico per core, swap e pressione della memoria.",
   "refresh": 30,
   "category": "system",
   "chrome": false,

@@ -30,7 +30,9 @@ def resources() -> tuple[str, dict, int]:
     if last.get("temp"):
         items.append({"id": "temperature", "value": f"{last['temp']:.0f} °C", "percent": min(100, last["temp"])})
     hot = any(i["percent"] >= HOT for i in items)
-    return "system_health", {"items": items}, 80 if hot else 45
+    detail = {k: last[k] for k in ("swap", "load", "pressure") if isinstance(last.get(k), (int, float))}
+    detail.update(cores=psutil.cpu_count() or 0, high=bool(last.get("high")))
+    return "system_health", {"items": items, "detail": detail}, 80 if hot else 45
 
 
 def systems() -> tuple[str, dict, int]:

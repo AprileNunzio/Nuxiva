@@ -25,6 +25,17 @@
     "last": "Ultima",
     "simple_title": "Partita",
     "say_vs": "{{home}} contro {{away}}",
-    "say_score": "{{home}} {{hs}} - {{aws}} {{away}}"
+    "say_score": "{{home}} {{hs}} - {{aws}} {{away}}",
+    "hockey": "Hockey",
+    "period_in_progress": "In corso",
+    "hk_chip_final": "Finale",
+    "chip_ot": "Overtime",
+    "chip_faceoff": "Ingaggio",
+    "period_n": "{{n}}° periodo",
+    "periods": "Periodi",
+    "shots": "Tiri in porta",
+    "tag_pp": "In superiorità numerica",
+    "tag_sh": "In inferiorità numerica",
+    "tag_en": "A porta vuota"
   }
 }

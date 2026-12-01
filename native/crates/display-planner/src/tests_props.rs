@@ -35,7 +35,7 @@ const WIDGETS: [&str; 8] = [
     "alarm",
     "tv_player",
     "clock",
-    "system_monitor",
+    "system_health",
 ];
 const SIZES: [Size; 5] = [Size::S, Size::M, Size::L, Size::Xl, Size::Full];
 const LEVELS: [Sensitivity; 4] = [

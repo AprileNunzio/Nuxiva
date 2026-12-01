@@ -43,7 +43,7 @@ class PrivacyTest(unittest.TestCase):
     def test_personal_widgets_are_flagged_and_others_are_not(self):
         for wid in ("g_notify", "contact_card", "document_viewer", "route", "cam_stream", "reminder"):
             self.assertTrue(self.desk.widgets[wid]["personal"], wid)
-        for wid in ("weather", "system_monitor", "music"):
+        for wid in ("weather", "system_health", "music"):
             self.assertFalse(self.desk.widgets[wid]["personal"], wid)
 
     def test_personal_widgets_close_after_the_user_leaves_and_others_stay(self):

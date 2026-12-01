@@ -40,6 +40,41 @@ def clean_simple(raw) -> dict:
     return {"icon": icon, "mode": mode}
 
 
+LEVEL_RE = re.compile(r"^[a-z]{1,16}$")
+MAX_LEVELS = 8
+
+
+def clean_levels(raw) -> dict:
+    if not isinstance(raw, dict):
+        return {}
+    out = {}
+    for name, spec in list(raw.items())[:MAX_LEVELS]:
+        if not isinstance(name, str) or not LEVEL_RE.match(name) or not isinstance(spec, dict):
+            continue
+        level = {}
+        if isinstance(spec.get("priority"), int) and not isinstance(spec.get("priority"), bool):
+            level["priority"] = max(0, min(100, spec["priority"]))
+        if isinstance(spec.get("ttl"), (int, float)) and not isinstance(spec.get("ttl"), bool) and spec["ttl"] > 0:
+            level["ttl"] = min(float(spec["ttl"]), float(REFRESH_MAX))
+        if spec.get("tone") in TONES:
+            level["tone"] = spec["tone"]
+        if isinstance(spec.get("essential"), bool):
+            level["essential"] = spec["essential"]
+        out[name] = level
+    return out
+
+
+def level_of(m: dict, data) -> tuple[str | None, dict]:
+    levels = m.get("levels") or {}
+    level = data.get("level") if isinstance(data, dict) else None
+    return (level, levels[level]) if isinstance(level, str) and level in levels else (None, {})
+
+
+def level_look(m: dict, level) -> dict:
+    spec = (m.get("levels") or {}).get(level) if isinstance(level, str) else None
+    return {k: v for k, v in (spec or {}).items() if k in ("tone", "essential")}
+
+
 def normalize(m: dict, folder: Path, system_dirs: tuple[Path, ...]) -> None:
     m["priority"] = max(0, min(100, int(m.get("priority", 50))))
     m["size"] = m.get("size") if m.get("size") in SIZES else "m"
@@ -57,6 +92,7 @@ def normalize(m: dict, folder: Path, system_dirs: tuple[Path, ...]) -> None:
     m["tone"] = m.get("tone") if m.get("tone") in TONES else "cyan"
     m["refresh"] = clamp_refresh(m.get("refresh"))
     m["cost"] = clean_cost(m.get("cost"))
+    m["levels"] = clean_levels(m.get("levels"))
     m["source"] = "system" if any(folder.is_relative_to(d) for d in system_dirs) else (m.get("source") if m.get("source") in ("ai", "user") else "user")
     m["dir"] = str(folder)
     m["has_css"] = (folder / "widget.css").exists()

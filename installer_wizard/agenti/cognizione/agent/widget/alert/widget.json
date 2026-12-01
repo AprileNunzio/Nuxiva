@@ -1,0 +1,45 @@
+{
+  "id": "alert",
+  "name": "Avviso",
+  "icon": "🚨",
+  "priority": 95,
+  "size": "l",
+  "intents": [
+    "alert",
+    "alert_error",
+    "alert_warning",
+    "alert_info",
+    "error",
+    "avviso"
+  ],
+  "description": "Avvisi di sistema con tre livelli: errore critico in rosso, attenzione in ambra, informazione in azzurro.",
+  "ttl": 45,
+  "tone": "red",
+  "essential": true,
+  "category": "safety",
+  "chrome": false,
+  "simple": {
+    "icon": "error",
+    "mode": "open"
+  },
+  "levels": {
+    "error": {
+      "priority": 95,
+      "ttl": 45,
+      "tone": "red",
+      "essential": true
+    },
+    "warning": {
+      "priority": 90,
+      "ttl": 30,
+      "tone": "amber",
+      "essential": true
+    },
+    "info": {
+      "priority": 85,
+      "ttl": 15,
+      "tone": "cyan",
+      "essential": false
+    }
+  }
+}

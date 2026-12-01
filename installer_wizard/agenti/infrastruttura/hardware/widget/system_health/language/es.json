@@ -18,6 +18,10 @@
     "simple_title": "¿El ordenador está bien?",
     "say_hot": "El ordenador está demasiado caliente",
     "say_tired": "El ordenador está un poco cansado",
-    "say_ok": "El ordenador está bien"
+    "say_ok": "El ordenador está bien",
+    "load": "Carga por núcleo",
+    "cores": "núcleos",
+    "swap": "Swap",
+    "pressure": "Presión"
   }
 }

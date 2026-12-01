@@ -8,10 +8,12 @@
   "intents": [
     "sport_match",
     "partita",
-    "calcio"
+    "calcio",
+    "hockey",
+    "hockey_match"
   ],
   "ttl": 120,
-  "description": "Partita della squadra preferita: diretta, gol, risultato o prossimo incontro.",
+  "description": "Partita della squadra preferita in qualsiasi sport: diretta, gol, risultato o prossimo incontro; per l'hockey anche periodi, tiri e superiorità numerica.",
   "tone": "green",
   "category": "info",
   "chrome": false,

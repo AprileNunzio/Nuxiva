@@ -16,7 +16,7 @@
    }
   ]
  },
- "alert_error": {
+ "alert": {
   "title": "Backup non riuscito",
   "content": "Il disco esterno non risponde.",
   "hint": "Ricollega il disco e riprova.",
@@ -25,20 +25,8 @@
    "Disco USB-02 assente",
    "Ultimo salvataggio 3 giorni fa"
   ],
-  "at": 1763000000
- },
- "alert_info": {
-  "title": "Nuova versione pronta",
-  "content": "L'aggiornamento verrà installato stanotte.",
-  "source": "updater",
-  "at": 1763000000
- },
- "alert_warning": {
-  "title": "Disco quasi pieno",
-  "content": "Resta il 6% di spazio libero.",
-  "hint": "Elimina file vecchi.",
-  "source": "storage",
-  "at": 1763000000
+  "at": 1763000000,
+  "level": "error"
  },
  "api_costs": {
   "today": 0.84,
@@ -305,49 +293,10 @@
    }
   ]
  },
- "lan_device": {
-  "name": "Telefono sconosciuto",
-  "ip": "192.168.1.57",
-  "mac": "AA:BB:CC:11:22:33",
-  "vendor": "Xiaomi",
-  "known": false,
-  "ports": [
-   80,
-   443
-  ],
-  "first_seen": 1763000000
- },
  "mood_aura": {
   "person": "Nunzio",
   "mood": "calm",
   "face": true
- },
- "net_topology": {
-  "gateway": "192.168.1.1",
-  "subnet": "192.168.1.0/24",
-  "devices": [
-   {
-    "label": "Router",
-    "ip": "192.168.1.1",
-    "type": "router",
-    "online": true,
-    "trusted": true
-   },
-   {
-    "label": "TV salotto",
-    "ip": "192.168.1.20",
-    "type": "tv",
-    "online": true,
-    "trusted": true
-   },
-   {
-    "label": "Sconosciuto",
-    "ip": "192.168.1.57",
-    "type": "phone",
-    "online": true,
-    "trusted": false
-   }
-  ]
  },
  "network_devices": {
   "devices": [
@@ -531,15 +480,13 @@
     "label": "Temperatura",
     "value": "52 °C"
    }
-  ]
- },
- "system_monitor": {
-  "cpu": 34,
-  "mem": 61,
-  "swap": 4,
-  "temp": 52,
-  "load": 1.4,
-  "cores": 8
+  ],
+  "detail": {
+   "swap": 4,
+   "load": 1.4,
+   "cores": 8,
+   "pressure": 12
+  }
  },
  "text_long": {
   "title": "Ricetta",
@@ -823,18 +770,45 @@
   ]
  },
  "sport_match": {
-  "league_name": "Serie A",
-  "state": "in",
-  "home": {
-   "name": "Roma",
-   "score": 2
-  },
-  "away": {
-   "name": "Lazio",
-   "score": 1
-  },
-  "clock": "67'",
-  "venue": "Stadio Olimpico"
+  "kind": "live",
+  "match": {
+   "league_name": "Serie A",
+   "state": "in",
+   "home": {
+    "name": "Roma",
+    "abbr": "ROM",
+    "color": "8e1f2f",
+    "score": 2
+   },
+   "away": {
+    "name": "Lazio",
+    "abbr": "LAZ",
+    "color": "87d8f7",
+    "score": 1
+   },
+   "clock": "67'",
+   "venue": "Stadio Olimpico",
+   "events": [
+    {
+     "kind": "goal",
+     "side": "home",
+     "player": "Rossi",
+     "minute": "12'"
+    },
+    {
+     "kind": "goal",
+     "side": "away",
+     "player": "Bianchi",
+     "minute": "40'"
+    },
+    {
+     "kind": "goal",
+     "side": "home",
+     "player": "Verdi",
+     "minute": "61'"
+    }
+   ]
+  }
  },
  "sport_table": {
   "league_name": "Serie A",
@@ -855,19 +829,6 @@
     "points": 27
    }
   ]
- },
- "hockey_match": {
-  "league_name": "NHL",
-  "state": "in",
-  "home": {
-   "name": "Rangers",
-   "score": 3
-  },
-  "away": {
-   "name": "Bruins",
-   "score": 2
-  },
-  "period": 2
  },
  "listening": {
   "state": "listening"
