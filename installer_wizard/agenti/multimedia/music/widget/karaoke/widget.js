@@ -142,6 +142,7 @@
 
   function frame(el, ctx) {
     el._kaRaf = requestAnimationFrame(() => frame(el, ctx));
+    if (ctx.resting(el)) return;
     const d = el._d || {}, st = el._ka;
     if (!st) return;
     const start = ctx.num(d.started_at);

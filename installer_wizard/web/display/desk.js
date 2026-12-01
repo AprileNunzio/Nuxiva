@@ -95,7 +95,8 @@
   };
   const detail = (obj) => (obj && typeof obj === "object" ? ` data-detail="${esc(JSON.stringify(obj).slice(0, 8000))}"` : "");
   const empty = (text) => `<div class="wk-empty">${esc(text)}</div>`;
-  const ctx = { esc, mmss, icon, head, bar, ring, pct, detail, plain, lines, pair, empty, str, num, arr, pick, stamp, fmt, when, ago, copy, locale, lang, speak: (t) => hooks.speak(t), now: () => Date.now() / 1000 };
+  const resting = (el) => document.hidden || Boolean(el && el.closest(".widget.hidden"));
+  const ctx = { esc, mmss, resting, icon, head, bar, ring, pct, detail, plain, lines, pair, empty, str, num, arr, pick, stamp, fmt, when, ago, copy, locale, lang, speak: (t) => hooks.speak(t), now: () => Date.now() / 1000 };
   const i18n = () => window.NuxivaScopedI18n;
   const scopeOf = (id) => `widgets/${id}`;
   const COMMON = scopeOf("common");
@@ -266,14 +267,18 @@
     }
     return null;
   }
-  const measure = (card, w) => {
-    const s = card.el.style, prior = s.transition;
-    s.transition = "none";
-    s.width = `${Math.round(w)}px`; s.height = "";
-    const h = card.el.offsetHeight;
-    s.transition = prior;
-    return h;
-  };
+  const measure = (card, w) => measureAll([card], w).get(card);
+  function measureAll(list, w) {
+    const priors = list.map((c) => {
+      const s = c.el.style, prior = s.transition;
+      s.transition = "none";
+      s.width = `${Math.round(w)}px`; s.height = "";
+      return prior;
+    });
+    const heights = new Map(list.map((c) => [c, c.el.offsetHeight]));
+    list.forEach((c, i) => { c.el.style.transition = priors[i]; });
+    return heights;
+  }
   const reserved = () => (document.body.matches(".desk-full, .desk-whiteboard") ? [] : [...document.querySelectorAll("[data-desk-reserve]:not([hidden])")])
     .filter((el) => getComputedStyle(el).display !== "none")
     .map((el) => el.getBoundingClientRect())
@@ -372,10 +377,11 @@
       const portTop = TOP + avatarH + GAP;
       const cols = Math.max(1, W >= 560 ? 2 : 1), colW = Math.floor((W - 2 * M - GAP * (cols - 1)) / cols);
       const colTops = Array(cols).fill(portTop);
+      const heights = measureAll(normal, colW);
       for (const c of normal) {
         let chosen = 0;
         for (let i = 1; i < cols; i++) { if (colTops[i] < colTops[chosen]) chosen = i; }
-        const w = colW, h = measure(c, w), x = M + chosen * (colW + GAP), y = colTops[chosen];
+        const w = colW, h = heights.get(c), x = M + chosen * (colW + GAP), y = colTops[chosen];
         place(c, x, y, w);
         colTops[chosen] = y + h + GAP;
         blocked.push({ x, y, w, h });
@@ -386,8 +392,9 @@
       const grid = window.NuxivaDeskGrid.wings(W, M, GAP);
       const colTops = grid.xs.map(() => TOP);
       const obstacles = blocked.concat(fixed);
+      const heights = measureAll(normal, grid.colW);
       for (const c of window.NuxivaDeskGrid.rotate(normal, rotation, steady)) {
-        const w = grid.colW, h = measure(c, w), spot = window.NuxivaDeskGrid.fit(grid, colTops, h, BOTTOM, obstacles, GAP);
+        const w = grid.colW, h = heights.get(c), spot = window.NuxivaDeskGrid.fit(grid, colTops, h, BOTTOM, obstacles, GAP);
         if (!spot) { c.el.classList.add("hidden"); overflow = true; continue; }
         const x = grid.xs[spot.i], y = spot.y;
         place(c, x, y, w);

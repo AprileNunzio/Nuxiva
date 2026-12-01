@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "title": {
+    "it": "Pagina 80 più fluida con molti widget",
+    "en": "Smoother page 80 with many widgets",
+    "fr": "Page 80 plus fluide avec de nombreux widgets",
+    "es": "Página 80 más fluida con muchos widgets"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "I widget non visibili in quel momento non consumano più processore: le loro animazioni e le scene 3D restano in pausa finché tornano a schermo.",
+      "en": "Widgets that are not currently visible no longer use the processor: their animations and 3D scenes stay paused until they are back on screen.",
+      "fr": "Les widgets non visibles n'utilisent plus le processeur : leurs animations et scènes 3D restent en pause jusqu'à leur retour à l'écran.",
+      "es": "Los widgets que no están a la vista ya no consumen procesador: sus animaciones y escenas 3D quedan en pausa hasta que vuelven a la pantalla."
+    },
+    {
+      "it": "La disposizione dei widget misura tutte le altezze in un solo passaggio, così con decine di widget la pagina non si blocca più a ogni aggiornamento.",
+      "en": "The widget layout measures all heights in a single pass, so with dozens of widgets the page no longer stalls on every update.",
+      "fr": "La disposition des widgets mesure toutes les hauteurs en une seule passe : avec des dizaines de widgets, la page ne se fige plus à chaque mise à jour.",
+      "es": "La disposición de los widgets mide todas las alturas en una sola pasada, así con decenas de widgets la página ya no se traba en cada actualización."
+    },
+    {
+      "it": "Sui dispositivi lenti la modalità leggera ora ferma anche le animazioni decorative dei widget e usa un'ombra del testo semplice: lavoro grafico ridotto di circa cinque volte a parità di aspetto.",
+      "en": "On slow devices the light mode now also stops decorative widget animations and uses a simple text shadow: about five times less graphics work with the same look.",
+      "fr": "Sur les appareils lents, le mode léger arrête aussi les animations décoratives des widgets et utilise une ombre de texte simple : environ cinq fois moins de travail graphique pour le même rendu.",
+      "es": "En dispositivos lentos el modo ligero ahora también detiene las animaciones decorativas de los widgets y usa una sombra de texto sencilla: unas cinco veces menos trabajo gráfico con el mismo aspecto."
+    }
+  ]
+}

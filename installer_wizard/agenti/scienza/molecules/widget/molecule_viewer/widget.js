@@ -93,7 +93,7 @@
     const frame = () => {
       if (!st.alive || !st.el.isConnected) { dispose(st); return; }
       st.raf = requestAnimationFrame(frame);
-      if (document.hidden) return;
+      if (ctx.resting(st.el)) return;
       const w = stage.clientWidth, h = stage.clientHeight, ratio = renderer.getPixelRatio();
       if (canvas.width !== Math.floor(w * ratio) || canvas.height !== Math.floor(h * ratio)) {
         renderer.setSize(w, h, false); camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix();

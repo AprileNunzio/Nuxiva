@@ -228,6 +228,7 @@ body.brain .presence { display: none; }
 .desk > .widget { position: absolute; pointer-events: auto;
                   transition: left 0.7s cubic-bezier(.2,.8,.2,1), top 0.7s cubic-bezier(.2,.8,.2,1), width 0.7s cubic-bezier(.2,.8,.2,1), height 0.7s, opacity 0.4s; }
 .desk > .widget.hidden { opacity: 0 !important; visibility: hidden; pointer-events: none; transition: opacity 0.4s, visibility 0s 0.4s; }
+.desk > .widget.hidden, .desk > .widget.hidden * { animation-play-state: paused !important; }
 body.focus .desk, body.brain .desk { opacity: 0; pointer-events: none; }
 body.focus .desk > .widget, body.brain .desk > .widget { pointer-events: none; }
 .widget { padding: 6px 4px; border-radius: 16px; background: none; border: 0; box-shadow: none; box-sizing: border-box;
@@ -306,7 +307,9 @@ body.edge-l .edge-glow.l, body.edge-r .edge-glow.r, body.edge-u .edge-glow.u, bo
   background: rgba(41, 224, 255, 0.08); transition: transform 0.15s, background 0.15s; }
 .hand-cursor.pinch i { transform: scale(0.55); background: rgba(41, 224, 255, 0.55); }
 body.lite *, body.lite *::before, body.lite *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-body.lite .widget { background: none; box-shadow: none; text-shadow: 0 0 10px rgba(2, 6, 14, 1), 0 1px 2px rgba(2, 6, 14, 1); }
+body.lite .widget { background: none; box-shadow: none; }
+body.lite .desk > .widget, body.lite .desk > .widget * { text-shadow: 0 1px 2px rgba(2, 6, 14, 1) !important; }
+body.lite .desk > .widget *, body.lite .desk > .widget *::before, body.lite .desk > .widget *::after, body.lite .widget.essential.urgent { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; }
 body.lite .ls-box, body.lite .ear, body.lite .presence .who { background: rgba(4, 10, 20, 0.85); }
 body.tier-minimal *, body.tier-minimal *::before, body.tier-minimal *::after { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; transition-duration: 0.001s !important; box-shadow: none !important; text-shadow: none !important; }
 body.tier-minimal .edge-glow, body.tier-minimal .hand-cursor { display: none !important; }

@@ -216,6 +216,8 @@
     pick(st, canvas);
     const frame = () => {
       if (!st.alive || !st.el.isConnected) { renderer.dispose(); return; }
+      st.raf = requestAnimationFrame(frame);
+      if (ctx.resting(st.el)) return;
       const w = st.stage.clientWidth, h = st.stage.clientHeight;
       if (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio())) {
         renderer.setSize(w, h, false); st.camera.aspect = w / Math.max(1, h); st.camera.updateProjectionMatrix();
@@ -223,7 +225,6 @@
       st.controls.update();
       renderer.render(st.scene, st.camera);
       labels(st);
-      st.raf = requestAnimationFrame(frame);
     };
     frame();
   }

@@ -77,7 +77,7 @@
     const loop = (now) => {
       if (!canvas.isConnected) { stop(el); return; }
       v.raf = requestAnimationFrame(loop);
-      if (document.hidden || now - v.last < 1000 / FPS) return;
+      if (NuxivaDesk.ctx.resting(canvas) || now - v.last < 1000 / FPS) return;
       v.last = now;
       draw(now);
     };
