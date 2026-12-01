@@ -63,7 +63,7 @@ pub fn visible(c: &Candidate, ctx: &Context) -> bool {
 }
 
 #[must_use]
-pub fn cap_for(screen: &Screen, ctx: &Context, policy: &PlannerPolicy) -> u8 {
+pub fn base_cap(screen: &Screen, ctx: &Context, policy: &PlannerPolicy) -> u8 {
     if let Some(cap) = ctx.cap {
         return cap.min(32);
     }
@@ -75,6 +75,27 @@ pub fn cap_for(screen: &Screen, ctx: &Context, policy: &PlannerPolicy) -> u8 {
         Mode::Project => policy.cap_project,
         Mode::Ambient => policy.cap_ambient,
     }
+}
+
+#[must_use]
+pub fn cap_for(screen: &Screen, ctx: &Context, policy: &PlannerPolicy) -> u8 {
+    let base = base_cap(screen, ctx, policy);
+    ctx.capacity
+        .map_or(base, |c| base.max(u8::try_from(c).unwrap_or(u8::MAX)))
+}
+
+#[must_use]
+pub fn dense(screen: &Screen, ctx: &Context, policy: &PlannerPolicy) -> bool {
+    cap_for(screen, ctx, policy) > base_cap(screen, ctx, policy)
+}
+
+#[must_use]
+pub fn budget_for(screen: &Screen, ctx: &Context, policy: &PlannerPolicy) -> f32 {
+    let (cap, base) = (
+        cap_for(screen, ctx, policy),
+        base_cap(screen, ctx, policy).max(1),
+    );
+    screen.budget * f32::from(cap) / f32::from(base)
 }
 
 fn order(a: &Scored, b: &Scored, cands: &[Candidate]) -> std::cmp::Ordering {
@@ -102,6 +123,7 @@ pub fn select(
         cap: cap_for(screen, ctx, policy),
         ..Selection::default()
     };
+    let budget = budget_for(screen, ctx, policy);
     let mut pool = Vec::new();
     for (index, c) in cands.iter().enumerate().take(policy.max_candidates) {
         let parts = score(c, screen.budget, policy);
@@ -162,7 +184,7 @@ pub fn select(
                 out.hidden.push((item, Reason::Cognitive));
                 continue;
             }
-            if spent + cost > screen.budget {
+            if spent + cost > budget {
                 out.hidden.push((item, Reason::Budget));
                 continue;
             }

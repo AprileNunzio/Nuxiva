@@ -63,6 +63,20 @@ class FakeEngineTests(unittest.TestCase):
         self.assertIn("weather", bridge.previous[0])
         self.assertEqual(bridge.explain()["screens"]["0"]["explain"][0]["reason"], "privacy")
 
+    def test_the_display_capacity_reaches_the_planner_only_when_measured(self):
+        seen = []
+
+        def spy(payload):
+            seen.append(json.loads(payload)["context"])
+            return self.fake(payload)
+        for room in (0, 48):
+            with mock.patch.object(planner_bridge, "_native", return_value=spy), \
+                    mock.patch.object(planner_bridge, "enabled", return_value=True), \
+                    mock.patch.object(planner_bridge.displays, "capacity", return_value=room):
+                PlannerBridge().apply({"desk": [dict(i) for i in ITEMS]}, {"kind": "mixed"})
+        self.assertTrue(all("capacity" not in c for c in seen[:1]))
+        self.assertEqual({c.get("capacity") for c in seen[1:]}, {48})
+
     def test_engine_errors_fall_back_to_the_classic_layout(self):
         def broken(_):
             raise ValueError("bad")

@@ -1,6 +1,6 @@
 (() => {
   const impls = {}, loading = {}, cards = new Map();
-  let host = null, resizeObs = null, lastList = [], allList = [], layoutRaf = 0, lastZone = "", screens = [];
+  let host = null, resizeObs = null, sightObs = null, lastList = [], allList = [], layoutRaf = 0, lastZone = "", screens = [];
   const hooks = { speak: () => {}, onStage: () => {}, screen: 0, satellite: false, quiet: false, clientId: "", sessionMode: "shared" };
   const EDGE = 28;
   const bodyOf = (el) => el.querySelector(":scope > .w-body");
@@ -95,7 +95,7 @@
   };
   const detail = (obj) => (obj && typeof obj === "object" ? ` data-detail="${esc(JSON.stringify(obj).slice(0, 8000))}"` : "");
   const empty = (text) => `<div class="wk-empty">${esc(text)}</div>`;
-  const resting = (el) => document.hidden || Boolean(el && el.closest(".widget.hidden"));
+  const resting = (el) => document.hidden || Boolean(el && el.closest(".widget.hidden, .widget.far"));
   const ctx = { esc, mmss, resting, icon, head, bar, ring, pct, detail, plain, lines, pair, empty, str, num, arr, pick, stamp, fmt, when, ago, copy, locale, lang, speak: (t) => hooks.speak(t), now: () => Date.now() / 1000 };
   const i18n = () => window.NuxivaScopedI18n;
   const scopeOf = (id) => `widgets/${id}`;
@@ -180,11 +180,12 @@
       host.appendChild(el);
       if (!inst.browser_only) enableDrag(card);
       if (resizeObs) resizeObs.observe(el);
+      if (sightObs) sightObs.observe(el);
       try { gov(inst.id, () => impl.render(bodyOf(el), inst.data, ctxFor(inst.id)), el, true); simple(card); } catch (err) { console.warn(`widget ${inst.id}:`, err); }
       if ((inst.takeover || (inst.data && inst.data.announce)) && inst.data && inst.data.speak) ctx.speak(inst.data.speak);
     } else {
       card.sig = sig; card.inst = inst;
-      if (card.placed && card.el.classList.contains("hidden")) card.stale = true;
+      if ((card.placed && card.el.classList.contains("hidden")) || card.el.classList.contains("far")) card.stale = true;
       else refresh(card);
     }
     return card;
@@ -199,6 +200,7 @@
     const card = cards.get(key);
     if (!card) return;
     cards.delete(key);
+    if (sightObs) sightObs.unobserve(card.el);
     if (window.NuxivaDeskSimple) window.NuxivaDeskSimple.forget(key);
     if (window.NuxivaDeskMeta) window.NuxivaDeskMeta.forget(key);
     try { card.impl.destroy && card.impl.destroy(bodyOf(card.el)); } catch (err) { console.warn(`widget ${card.inst.id} destroy:`, err); }
@@ -213,7 +215,7 @@
 
   const place = (card, x, y, w, h) => {
     const s = card.el.style;
-    card.x = Math.round(x); card.y = Math.round(y); card.w = Math.round(w);
+    card.x = Math.round(x); card.y = Math.round(y); card.w = Math.round(w); card.mh = card.hs ? card.hs.get(card.w) : 0;
     if (!card.placed) { s.transition = "none"; s.translate = `${card.x}px ${card.y}px`; getComputedStyle(card.el).translate; s.transition = ""; }
     s.translate = `${card.x}px ${card.y}px`; s.width = `${Math.round(w)}px`;
     s.height = h ? `${Math.round(h)}px` : "";
@@ -238,16 +240,18 @@
   const VOICE_ONLY = 0.2;
   const measure = (card, w) => measureAll([card], w).get(card);
   function measureAll(list, w) {
-    const width = Math.round(w), dirty = list.filter((c) => c.dirty !== false || c.mw !== width);
+    const width = Math.round(w);
+    for (const c of list) if (c.dirty !== false || !c.hs) { c.hs = new Map(); c.dirty = false; }
+    const dirty = list.filter((c) => !c.hs.has(width));
     const priors = dirty.map((c) => {
       const s = c.el.style, prior = s.transition;
       s.transition = "none";
       s.width = `${width}px`; s.height = "";
       return prior;
     });
-    dirty.forEach((c) => { c.mh = c.el.offsetHeight; c.mw = width; c.dirty = false; });
+    dirty.forEach((c) => c.hs.set(width, c.el.offsetHeight));
     dirty.forEach((c, i) => { c.el.style.transition = priors[i]; });
-    return new Map(list.map((c) => [c, c.mh]));
+    return new Map(list.map((c) => [c, c.hs.get(width)]));
   }
   const reserved = () => (document.body.matches(".desk-full, .desk-whiteboard") ? [] : [...document.querySelectorAll("[data-desk-reserve]:not([hidden])")])
     .filter((el) => getComputedStyle(el).display !== "none")
@@ -295,11 +299,8 @@
     return true;
   }
 
-  let rotation = 0, overflow = false;
   const steady = (c) => c.inst.urgent || c.inst.essential || (c.inst.priority || 0) >= 80;
-  setInterval(() => { if (overflow && !document.hidden) { rotation += 1; scheduleLayout(); } }, 20000);
   function layout() {
-    overflow = false;
     const current = lastList.map((i) => cards.get(i.key)).filter(Boolean);
     if (window.NuxivaDeskDensity) window.NuxivaDeskDensity.apply(current, window.innerWidth);
     if (layoutFullscreen(current)) return;
@@ -359,18 +360,9 @@
       zone = { x: M, y: TOP - 20, w: W - 2 * M, h: Math.max(160, avatarH) };
     } else if (normal.length) {
       const availW = W - 2 * M;
-      const grid = window.NuxivaDeskGrid.wings(W, M, GAP);
-      const colTops = grid.xs.map(() => TOP);
-      const obstacles = blocked.concat(fixed);
-      const heights = measureAll(normal, grid.colW);
-      for (const c of window.NuxivaDeskGrid.rotate(normal, rotation, steady)) {
-        const w = grid.colW, h = heights.get(c), spot = window.NuxivaDeskGrid.fit(grid, colTops, h, BOTTOM, obstacles, GAP);
-        if (!spot) { c.el.classList.add("hidden"); overflow = true; continue; }
-        const x = grid.xs[spot.i], y = spot.y;
-        place(c, x, y, w);
-        colTops[spot.i] = y + h + GAP;
-        blocked.push({ x, y, w, h });
-      }
+      const order = window.NuxivaDeskGrid.rotate(normal, 0, steady);
+      const packed = window.NuxivaDeskGrid.pack({ order, W, M, GAP, top: TOP, bottom: BOTTOM, obstacles: blocked.concat(fixed), measureAll });
+      for (const s of packed.spots) { place(s.card, s.x, s.y, s.w); blocked.push({ x: s.x, y: s.y, w: s.w, h: s.h }); }
       const leftBlocked = blocked.filter((b) => b.x < W / 2);
       const rightBlocked = blocked.filter((b) => b.x >= W / 2);
       const leftEdge = leftBlocked.length ? Math.max(...leftBlocked.map((b) => b.x + b.w)) : M;
@@ -396,12 +388,21 @@
     let changed = false;
     for (const e of entries) {
       const card = e.target._card;
-      if (!card || Math.round(e.borderBoxSize?.[0]?.inlineSize ?? e.target.offsetWidth) !== card.mw) continue;
+      const known = card && card.hs && card.hs.get(Math.round(e.borderBoxSize?.[0]?.inlineSize ?? e.target.offsetWidth));
+      if (known === undefined) continue;
       const h = Math.round(e.borderBoxSize?.[0]?.blockSize ?? e.target.offsetHeight);
-      if (card.el.style.height || h === card.mh) continue;
+      if (card.el.style.height || h === known) continue;
       card.dirty = true; changed = true;
     }
     if (changed) scheduleLayout();
+  }
+  function sight(entries) {
+    for (const e of entries) {
+      const card = e.target._card;
+      if (!card) continue;
+      card.el.classList.toggle("far", !e.isIntersecting);
+      if (e.isIntersecting && card.stale && !card.el.classList.contains("hidden")) refresh(card);
+    }
   }
   const scheduleLayout = () => { cancelAnimationFrame(layoutRaf); layoutRaf = requestAnimationFrame(layout); };
 
@@ -432,7 +433,7 @@
     fetch("/api/desk/hello", { method: "POST", headers: { "Content-Type": "application/json", "X-Nuxiva-Client": hooks.clientId || "" },
       body: JSON.stringify({ screen: hooks.screen, x: hooks.x || 0, w: window.innerWidth, h: window.innerHeight,
         local: ["127.0.0.1", "localhost"].includes(location.hostname), ear: window.nuxivaEar ? `${window.nuxivaEar.state} ${window.nuxivaEar.link}` : "",
-        perf: window.nuxivaPerf ? window.nuxivaPerf.text : "", client: hooks.clientId || "",
+        perf: window.nuxivaPerf ? window.nuxivaPerf.text : "", client: hooks.clientId || "", capacity: window.nuxivaGovernor ? window.nuxivaGovernor.capacity : 0,
         surface: window.NuxivaSurface ? window.NuxivaSurface.describe() : null }) }).catch(() => {});
   }
 
@@ -445,8 +446,9 @@
     window.addEventListener("wheel", (e) => {
       if (host && host.scrollHeight > host.clientHeight) host.scrollTop += e.deltaY;
     }, { passive: true });
-    window.addEventListener("nuxiva-policy", () => render(allList));
+    window.addEventListener("nuxiva-policy", () => { render(allList); if (!hooks.quiet) hello(); });
     if (window.ResizeObserver) resizeObs = new ResizeObserver(resized);
+    if (window.IntersectionObserver) sightObs = new IntersectionObserver(sight, { root: host, rootMargin: "25% 0px" });
     render(allList);
   }
 

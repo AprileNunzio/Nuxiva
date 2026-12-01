@@ -1,12 +1,16 @@
 (() => {
-  const MIN_COL = 230, MAX_COL = 380, MAX_PER_WING = 4;
+  const LEVELS = Object.freeze([
+    { center: 0.28, floor: 260, min: 230, max: 380, per: 4 },
+    { center: 0.16, floor: 200, min: 215, max: 320, per: 6 },
+    { center: 0, floor: 0, min: 205, max: 280, per: 12 },
+  ]);
 
-  function wings(W, M, GAP) {
+  function wings(W, M, GAP, level = LEVELS[0]) {
     const availW = W - 2 * M;
-    const centerW = Math.max(260, Math.min(520, W * 0.28));
-    const wingW = Math.max(MIN_COL, (availW - centerW - 2 * GAP) / 2);
-    const per = Math.max(1, Math.min(MAX_PER_WING, Math.floor((wingW + GAP) / (MIN_COL + GAP))));
-    const colW = Math.max(MIN_COL - 20, Math.min(MAX_COL, Math.floor((wingW - GAP * (per - 1)) / per)));
+    const centerW = level.center ? Math.max(level.floor, Math.min(520, W * level.center)) : 0;
+    const wingW = Math.max(level.min, (availW - centerW - 2 * GAP) / 2);
+    const per = Math.max(1, Math.min(level.per, Math.floor((wingW + GAP) / (level.min + GAP))));
+    const colW = Math.max(level.min - 15, Math.min(level.max, Math.floor((wingW - GAP * (per - 1)) / per)));
     const left = Array.from({ length: per }, (_, i) => M + i * (colW + GAP));
     const right = Array.from({ length: per }, (_, i) => W - M - colW - (per - 1 - i) * (colW + GAP));
     const xs = [...left, ...right];
@@ -36,6 +40,26 @@
       if (group.length) return group.reduce((a, b) => (b.y < a.y ? b : a));
     }
     return null;
+  }
+
+  function lowest(grid, tops, h, obstacles, gap) {
+    return grid.order.map((i) => ({ i, y: settle(grid.xs[i], tops[i], grid.colW, h, obstacles, gap) }))
+      .reduce((a, b) => (b.y < a.y ? b : a));
+  }
+
+  function pack({ order, W, M, GAP, top, bottom, obstacles, measureAll }) {
+    for (let k = 0; k < LEVELS.length; k++) {
+      const last = k === LEVELS.length - 1, grid = wings(W, M, GAP, LEVELS[k]);
+      const heights = measureAll(order, grid.colW), tops = grid.xs.map(() => top), spots = [];
+      for (const card of order) {
+        const h = heights.get(card), spot = fit(grid, tops, h, bottom, obstacles, GAP) || (last ? lowest(grid, tops, h, obstacles, GAP) : null);
+        if (!spot) break;
+        spots.push({ card, x: grid.xs[spot.i], y: spot.y, w: grid.colW, h });
+        tops[spot.i] = spot.y + h + GAP;
+      }
+      if (spots.length === order.length) return { spots, level: k };
+    }
+    return { spots: [], level: -1 };
   }
 
   function rotate(list, offset, keep) {
@@ -88,5 +112,5 @@
     return null;
   }
 
-  window.NuxivaDeskGrid = Object.freeze({ wings, fit, settle, rotate, hits, clearSpot, PIN_GAP });
+  window.NuxivaDeskGrid = Object.freeze({ LEVELS, wings, fit, settle, pack, rotate, hits, clearSpot, PIN_GAP });
 })();

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "title": {
+    "it": "Pagina 80: tutti i widget insieme, quanti ne regge il display",
+    "en": "Page 80: all widgets together, as many as the display can handle",
+    "fr": "Page 80 : tous les widgets ensemble, autant que l'écran peut en gérer",
+    "es": "Página 80: todos los widgets juntos, tantos como aguante la pantalla"
+  },
+  "features": [
+    {
+      "it": "La pagina 80 non mostra più pochi widget a rotazione: la griglia si infittisce (colonne più strette, poi anche al centro) finché entrano tutti, e se sono ancora di più la pagina scorre.",
+      "en": "Page 80 no longer shows a few rotating widgets: the grid gets denser (narrower columns, then the centre too) until they all fit, and if there are even more the page scrolls.",
+      "fr": "La page 80 n'affiche plus quelques widgets en rotation : la grille se densifie (colonnes plus étroites, puis aussi au centre) jusqu'à ce que tous tiennent, et s'il y en a encore plus la page défile.",
+      "es": "La página 80 ya no muestra unos pocos widgets en rotación: la cuadrícula se densifica (columnas más estrechas, luego también en el centro) hasta que caben todos, y si hay todavía más la página se desplaza."
+    },
+    {
+      "it": "Il numero di widget a schermo si adatta da solo alle prestazioni misurate del dispositivo su cui è aperto il display: cresce finché la grafica resta fluida e cala se rallenta, e il valore raggiunto viene ricordato.",
+      "en": "The number of widgets on screen adapts by itself to the measured performance of the device showing the display: it grows while graphics stay smooth and drops if they slow down, and the reached value is remembered.",
+      "fr": "Le nombre de widgets à l'écran s'adapte tout seul aux performances mesurées de l'appareil qui affiche l'écran : il augmente tant que l'affichage reste fluide et diminue s'il ralentit, et la valeur atteinte est mémorisée.",
+      "es": "El número de widgets en pantalla se adapta solo al rendimiento medido del dispositivo que muestra la pantalla: crece mientras los gráficos siguen fluidos y baja si se ralentizan, y el valor alcanzado se recuerda."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "I widget fuori dalla parte visibile restano in pausa e si aggiornano quando ci si scorre sopra.",
+      "en": "Widgets outside the visible area stay paused and update when you scroll to them.",
+      "fr": "Les widgets hors de la zone visible restent en pause et se mettent à jour quand on fait défiler jusqu'à eux.",
+      "es": "Los widgets fuera de la zona visible quedan en pausa y se actualizan al desplazarse hasta ellos."
+    }
+  ]
+}

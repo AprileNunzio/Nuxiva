@@ -21,9 +21,10 @@ class LayoutSourceTest(unittest.TestCase):
         self.assertIn("colTops[chosen] = y + h + GAP", source)
 
     def test_lateral_first_and_center_keepout(self):
-        source = DESK.read_text()
-        self.assertIn("NuxivaDeskGrid.wings", source)
-        self.assertIn("NuxivaDeskGrid.fit", source)
+        source, grid = DESK.read_text(), GRID.read_text()
+        self.assertIn("NuxivaDeskGrid.pack", source)
+        self.assertIn("wings(W, M, GAP, LEVELS[k])", grid)
+        self.assertIn("fit(grid, tops, h, bottom, obstacles, GAP)", grid)
         self.assertIn("hooks.onStage(stage)", source)
 
     @unittest.skipUnless(shutil.which("node"), "node assente")
@@ -66,7 +67,38 @@ if (R([{ n: "x", s: true }], 3, keep).length !== 1) throw new Error("fixed");
 """
         done = subprocess.run(["node", "-e", script, str(GRID)], capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr)
-        self.assertIn("NuxivaDeskGrid.rotate(normal, rotation, steady)", DESK.read_text(encoding="utf-8"))
+        self.assertIn("NuxivaDeskGrid.rotate(normal, 0, steady)", DESK.read_text(encoding="utf-8"))
+
+    @unittest.skipUnless(shutil.which("node"), "node assente")
+    def test_pack_shows_every_widget_densifying_before_scrolling(self):
+        script = """
+global.window = {};
+require(process.argv[1]);
+const G = window.NuxivaDeskGrid;
+const H = 1080, GAP = 14, TOP = 124, BOTTOM = H - 104;
+const measureAll = (list, w) => new Map(list.map((c) => [c, Math.round(c.base * 300 / w)]));
+for (const W of [1280, 1920, 3840]) {
+  let previous = -1;
+  for (const n of [3, 12, 30, 80, 300]) {
+    const order = Array.from({ length: n }, (_, i) => ({ base: 90 + (i * 37) % 160 }));
+    const pinned = [{ x: W - 320, y: 110, w: 300, h: 220 }];
+    const { spots, level } = G.pack({ order, W, M: 26, GAP, top: TOP, bottom: BOTTOM, obstacles: pinned, measureAll });
+    if (spots.length !== n) throw new Error("missing " + W + " " + n);
+    if (level < previous) throw new Error("less dense with more widgets " + W + " " + n);
+    previous = level;
+    const boxes = pinned.concat(spots);
+    for (let a = 0; a < boxes.length; a++) for (let b = a + 1; b < boxes.length; b++) {
+      const p = boxes[a], q = boxes[b];
+      if (p.x < q.x + q.w && q.x < p.x + p.w && p.y < q.y + q.h && q.y < p.y + p.h) throw new Error("overlap " + W + " " + n);
+    }
+    if (spots.some((s) => s.x < 0 || s.x + s.w > W || s.y < TOP)) throw new Error("outside " + W + " " + n);
+    if (level < G.LEVELS.length - 1 && spots.some((s) => s.y + s.h > BOTTOM)) throw new Error("scroll before densest " + W + " " + n);
+  }
+  if (previous !== G.LEVELS.length - 1) throw new Error("300 widgets should reach the densest level " + W);
+}
+"""
+        done = subprocess.run(["node", "-e", script, str(GRID)], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
 
     @unittest.skipUnless(shutil.which("node"), "node assente")
     def test_syntax(self):

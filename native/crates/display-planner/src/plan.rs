@@ -5,7 +5,7 @@ use crate::grid::{Grid, Slot, rows_for};
 use crate::nucleus::{self, Form, Nucleus};
 use crate::policy::PlannerPolicy;
 use crate::score::Parts;
-use crate::select::{Reason, Scored, Selection, select};
+use crate::select::{Reason, Scored, Selection, dense, select};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -201,8 +201,11 @@ pub fn plan(input: &Input, policy: &PlannerPolicy) -> Result<ScenePlan, PlanErro
         input.now_ms,
         policy,
     );
-    let (nucleus, shown, left) = lay(&sel, cands, &input.previous, rows, policy);
+    let (nucleus, mut shown, mut left) = lay(&sel, cands, &input.previous, rows, policy);
     let full = nucleus.form == Form::WhisperPill;
+    if !full && dense(&input.screen, &input.context, policy) {
+        shown.extend(left.drain(..).map(|s| (s.index, None)));
+    }
     let mut explain = Vec::new();
     let mut placed = Vec::new();
     for (index, slot) in &shown {

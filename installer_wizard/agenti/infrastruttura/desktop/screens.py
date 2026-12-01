@@ -76,15 +76,17 @@ class Screens:
         self.clients = {k: v for k, v in self.clients.items() if now - v["at"] < ALIVE * 4}
         store.displays = [{k: v for k, v in c.items() if k != "at"} for c in self.clients.values()]
 
-    def hello(self, n: int, x: int, w: int, h: int, local: bool = False, ear: str = "", surface: dict | None = None) -> bool:
+    def hello(self, n: int, x: int, w: int, h: int, local: bool = False, ear: str = "", surface: dict | None = None,
+              capacity: int = 0) -> bool:
         known = set(s["n"] for s in self.active())
         previous = self.seen.get(n, {})
         if previous.get("local") and not local and time.time() - previous.get("at", 0) < ALIVE:
             return False
         described = clean_surface(surface) if isinstance(surface, dict) else previous.get("surface") or clean_surface({"width": w, "height": h})
-        self.seen[n] = {"n": n, "x": x, "w": w, "h": h, "local": local, "ear": ear, "surface": described, "at": time.time()}
+        self.seen[n] = {"n": n, "x": x, "w": w, "h": h, "local": local, "ear": ear, "surface": described, "at": time.time(),
+                        "capacity": max(0, int(capacity))}
         self.publish()
-        return n not in known
+        return n not in known or previous.get("capacity", 0) != max(0, int(capacity))
 
     def active(self) -> list[dict]:
         now = time.time()
@@ -93,6 +95,10 @@ class Screens:
 
     def publish(self) -> None:
         store.screens = surfaces.annotate(self.active())
+
+    def capacity(self, n: int) -> int:
+        entry = self.seen.get(n) or {}
+        return int(entry.get("capacity") or 0) if time.time() - entry.get("at", 0) < ALIVE else 0
 
     def numbers(self) -> list[int]:
         return [s["n"] for s in self.active()] or [0]

@@ -18,6 +18,8 @@ from agenti.music import karaoke as music_karaoke, music
 from agenti.nodes.display_link import display_node
 from state import store
 
+ROOM_LIMIT = 400
+
 public_routes = APIRouter()
 admin_routes = APIRouter()
 public_routes.add_api_route("/api/display/remote-media/camera/probe", probe_camera, methods=["POST"])
@@ -183,7 +185,8 @@ async def desk_hello(request: Request):
                           int(body.get("w", 0)), int(body.get("h", 0)),
                           bool(body.get("local")) and is_local(request), str(body.get("ear") or "")[:260],
                           str(body.get("perf") or "")[:420], request.client.host if request.client else "",
-                          body.get("surface") if isinstance(body.get("surface"), dict) else None)
+                          body.get("surface") if isinstance(body.get("surface"), dict) else None,
+                          max(0, min(ROOM_LIMIT, int(body.get("capacity") or 0))))
     except (TypeError, ValueError):
         raise HTTPException(400, "Schermo non valido")
     return {"ok": True}

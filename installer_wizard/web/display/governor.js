@@ -1,9 +1,10 @@
 (() => {
-  const DEVICE_KEY = "nuxiva-device";
+  const DEVICE_KEY = "nuxiva-device", ROOM_KEY = "nuxiva-widget-room";
+  const ROOM_MAX = 400, SMOOTH_P95 = 20, ROUGH_P95 = 34, ADAPT_EVERY = 10000;
   const ID_OK = /^[A-Za-z0-9_-]{6,40}$/;
   const REPORT_EVERY = 30000, POLICY_EVERY = 120000;
   const STOP = Symbol("stop");
-  const st = { policy: null, tier: "full", costs: {}, seen: {}, spent: 0, applied: false, reportFails: 0 };
+  const st = { policy: null, tier: "full", costs: {}, seen: {}, spent: 0, applied: false, reportFails: 0, room: 0, wanted: 0, kept: 0 };
 
   const randomId = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("");
   function deviceId() {
@@ -14,6 +15,7 @@
     } catch (err) { return randomId(); }
   }
   const DEVICE = deviceId();
+  try { st.room = Math.max(0, Math.min(ROOM_MAX, Number(localStorage.getItem(ROOM_KEY)) || 0)); } catch (err) { st.room = 0; }
 
   function setTier(tier) {
     if (tier === st.tier && st.applied) return;
@@ -52,15 +54,21 @@
     return declared + (c ? Math.min(3, c / 8) : 0);
   }
 
+  const slotsFor = (p) => Math.min(ROOM_MAX, Math.max(1, p.max_active) + st.room);
+
   function limit(list) {
-    if (list.length && list.every((i) => i.planned)) return list;
     const p = st.policy;
+    if (list.length && list.every((i) => i.planned)) {
+      st.kept = list.length;
+      st.wanted = p && p.enabled && list.length >= slotsFor(p) ? list.length + 1 : list.length;
+      return list;
+    }
     if (!p || !p.enabled) return list;
     const forced = (i) => i.takeover || i.intent || i.pos || i.urgent;
     const must = list.filter(forced);
     const rest = list.filter((i) => !forced(i)).sort((a, b) => (b.priority || 0) - (a.priority || 0));
-    const budget = Number(p.budget) || Infinity;
-    const slots = Math.max(1, p.max_active);
+    const base = Math.max(1, p.max_active), slots = slotsFor(p);
+    const budget = (Number(p.budget) || Infinity) * (slots / base);
     let spent = must.reduce((sum, i) => sum + weightOf(i), 0);
     const keep = new Set(must);
     for (const i of rest) {
@@ -71,6 +79,7 @@
       spent += w;
     }
     st.spent = Math.round(spent * 10) / 10;
+    st.wanted = list.length; st.kept = keep.size;
     return list.filter((i) => keep.has(i));
   }
 
@@ -134,8 +143,22 @@
     } catch (err) { st.reportFails++; }
   }
 
+  function adapt() {
+    const p = st.policy, perf = window.nuxivaPerf && window.nuxivaPerf.stats;
+    if (!p || !p.enabled || !perf || !perf.fps || document.hidden) return;
+    const step = Math.max(1, Math.ceil((Math.max(1, p.max_active) + st.room) / 4));
+    let next = st.room;
+    if (perf.p95 > ROUGH_P95 || perf.janks > 10) next = Math.max(0, st.room - step);
+    else if (st.tier === "full" && perf.p95 <= SMOOTH_P95 && perf.janks <= 2 && st.wanted > st.kept) next = Math.min(ROOM_MAX, st.room + step);
+    if (next === st.room) return;
+    st.room = next;
+    try { localStorage.setItem(ROOM_KEY, String(next)); } catch (err) { console.warn("Spazio widget non salvato", err); }
+    window.dispatchEvent(new CustomEvent("nuxiva-policy", { detail: p }));
+  }
+
   pull();
   setInterval(pull, POLICY_EVERY);
+  setInterval(adapt, ADAPT_EVERY);
   setInterval(report, REPORT_EVERY);
   setTimeout(report, 5000);
   window.nuxivaGovernor = {
@@ -143,6 +166,8 @@
     get tier() { return st.tier; },
     get policy() { return st.policy; },
     get spent() { return st.spent; },
+    get room() { return st.room; },
+    get capacity() { return st.policy && st.policy.enabled ? slotsFor(st.policy) : 0; },
     gpu: GPU,
   };
 })();

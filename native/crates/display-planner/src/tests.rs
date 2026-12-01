@@ -46,6 +46,7 @@ pub fn ctx(audience: AudienceKind, mode: Mode) -> Context {
         guest_public: false,
         trust_guests: false,
         cap: None,
+        capacity: None,
     }
 }
 

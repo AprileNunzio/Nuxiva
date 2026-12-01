@@ -22,4 +22,6 @@ pub use policy::PlannerPolicy;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]
+mod tests_dense;
+#[cfg(test)]
 mod tests_props;

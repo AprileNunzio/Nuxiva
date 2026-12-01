@@ -7,6 +7,7 @@ from state import store
 
 from agenti.desktop import audience_view
 from agenti.desktop.privacy import flag
+from agenti.desktop.screens import screens as displays
 from agenti.desktop.surfaces import surfaces
 import native_module
 
@@ -95,6 +96,9 @@ class PlannerBridge:
                 c["interacted_ms"] = learner.interaction_ms(c["key"], now)
             previous = {"shown": {k: v for k, v in self.previous.get(screen, {}).items()}}
             here = {**ctx, "audience": surfaces.audience_for(screen, ctx["audience"])}
+            room = displays.capacity(screen)
+            if room > 0:
+                here["capacity"] = room
             payload = {"screen": {"id": screen}, "context": here, "candidates": mine, "previous": previous,
                        "now_ms": int(now * 1000)}
             out[screen] = json.loads(engine(json.dumps(payload)))

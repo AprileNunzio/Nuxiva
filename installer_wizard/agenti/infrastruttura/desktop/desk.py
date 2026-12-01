@@ -152,9 +152,9 @@ class Desk:
         self.publish()
 
     def screen_hello(self, n: int, x: int, w: int, h: int, local: bool = False, ear: str = "", perf: str = "",
-                     client: str = "", surface: dict | None = None) -> None:
+                     client: str = "", surface: dict | None = None, capacity: int = 0) -> None:
         screens.perf(client or "?", n, local, w, h, perf)
-        if screens.hello(n, x, w, h, local, ear, surface):
+        if screens.hello(n, x, w, h, local, ear, surface, capacity):
             self.publish()
 
     def position(self, wid: str):

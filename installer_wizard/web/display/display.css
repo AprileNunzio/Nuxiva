@@ -228,7 +228,7 @@ body.brain .presence { display: none; }
 .desk > .widget { position: absolute; left: 0; top: 0; pointer-events: auto; isolation: isolate;
                   transition: translate 0.7s cubic-bezier(.2,.8,.2,1), width 0.7s cubic-bezier(.2,.8,.2,1), height 0.7s, opacity 0.4s; }
 .desk > .widget.hidden { opacity: 0 !important; visibility: hidden; pointer-events: none; transition: opacity 0.4s, visibility 0s 0.4s; }
-.desk > .widget.hidden, .desk > .widget.hidden::after, .desk > .widget.hidden *, .desk > .widget.hidden *::before, .desk > .widget.hidden *::after { animation-play-state: paused !important; }
+.desk > .widget:is(.hidden, .far), .desk > .widget:is(.hidden, .far)::after, .desk > .widget:is(.hidden, .far) *, .desk > .widget:is(.hidden, .far) *::before, .desk > .widget:is(.hidden, .far) *::after { animation-play-state: paused !important; }
 body.focus .desk, body.brain .desk { opacity: 0; pointer-events: none; }
 body.focus .desk > .widget, body.brain .desk > .widget { pointer-events: none; }
 .widget { padding: 6px 4px; border-radius: 16px; background: none; border: 0; box-shadow: none; box-sizing: border-box;

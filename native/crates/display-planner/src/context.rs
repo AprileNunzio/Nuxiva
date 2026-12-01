@@ -54,6 +54,8 @@ pub struct Context {
     pub trust_guests: bool,
     #[serde(default)]
     pub cap: Option<u8>,
+    #[serde(default)]
+    pub capacity: Option<u16>,
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
