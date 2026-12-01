@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "title": { "it": "Banco prestazioni allineato al contesto 3D condiviso", "en": "Performance bench aligned with the shared 3D context", "fr": "Banc de performances aligné sur le contexte 3D partagé", "es": "Banco de rendimiento alineado con el contexto 3D compartido" },
+  "fixes": [{ "it": "Il banco di misura della pagina 80 carica il motore 3D condiviso, così i widget 3D vengono misurati come sul display reale.", "en": "The page 80 measuring bench loads the shared 3D engine, so 3D widgets are measured as on the real display.", "fr": "Le banc de mesure de la page 80 charge le moteur 3D partagé, les widgets 3D sont donc mesurés comme sur l'écran réel.", "es": "El banco de medición de la página 80 carga el motor 3D compartido, así los widgets 3D se miden como en la pantalla real." }]
+}

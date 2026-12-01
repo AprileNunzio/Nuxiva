@@ -18,7 +18,7 @@ const PAGE = `<!doctype html><html lang="it"><head><meta charset="utf-8">
 <script src="/static/display/weather_icons.js"></script><script src="/static/display/weather_charts.js"></script>
 <script src="/static/display/weather_hourly.js"></script><script src="/static/display/desk_simple.js"></script>
 <script src="/static/display/desk_meta.js"></script><script src="/static/display/desk_density.js"></script>
-<script src="/static/display/desk_grid.js"></script><script src="/static/display/desk.js"></script>
+<script src="/static/display/desk_grid.js"></script><script src="/static/display/gl_shared.js"></script><script src="/static/display/desk.js"></script>
 <script>
 window.frames_ = []; let last = 0;
 (function f(t){ if (last) window.frames_.push(t - last); last = t; requestAnimationFrame(f); })(performance.now());
