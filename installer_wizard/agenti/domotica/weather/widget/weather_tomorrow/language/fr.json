@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/weather_tomorrow",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Demain",
+    "r_rain": "De la pluie est prévue demain",
+    "r_snow": "De la neige est prévue demain",
+    "r_cold": "Il fera froid demain",
+    "r_hot": "Il fera chaud demain",
+    "r_wind": "Vent fort demain",
+    "r_swing": "Demain {{n}}° {{dir}} qu'aujourd'hui",
+    "r_none": "Le temps de demain",
+    "warmer": "de plus",
+    "colder": "de moins",
+    "layers_0": "Habille-toi léger.",
+    "layers_1": "Une veste légère suffit.",
+    "layers_2": "Je te conseille une veste.",
+    "layers_3": "Je te conseille de t'habiller chaudement.",
+    "layers_4": "Couvre-toi bien, en couches.",
+    "bring": "Prends {{what}}.",
+    "i_umbrella": "un parapluie",
+    "i_boots": "des bottes de neige",
+    "i_gloves": "des gants et une écharpe",
+    "i_windproof": "un coupe-vent",
+    "i_sunscreen": "de la crème solaire",
+    "i_light": "des vêtements légers",
+    "f_rain": "pluie",
+    "f_gust": "rafales",
+    "f_uv": "UV",
+    "simple_title": "Comment m'habiller demain ?"
+  }
+}

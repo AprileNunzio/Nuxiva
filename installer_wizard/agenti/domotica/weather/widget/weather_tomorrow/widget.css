@@ -1,0 +1,22 @@
+.w-weather_tomorrow .wt-hero { display: grid; grid-template-columns: auto auto 1fr; gap: 12px; align-items: center; animation: wt-in 0.6s ease-out both; }
+.w-weather_tomorrow .wt-ic { width: 64px; height: 64px; display: grid; place-items: center; animation: wt-float 5s ease-in-out infinite; }
+.w-weather_tomorrow .wt-ic .wk-svg { width: 40px; height: 40px; color: rgb(var(--tone)); }
+.w-weather_tomorrow .wt-temp { display: flex; flex-direction: column; line-height: 1; }
+.w-weather_tomorrow .wt-temp b { font-size: var(--wg-fs-hero, 2.2rem); font-weight: 300; color: var(--text); }
+.w-weather_tomorrow .wt-temp small { font-size: 13px; color: var(--text-faint); margin-top: 4px; }
+.w-weather_tomorrow .wt-lead { font-size: var(--wg-fs-value, 1rem); color: var(--text); }
+.w-weather_tomorrow .wt-tip { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 13px; color: var(--text-dim); }
+.w-weather_tomorrow .wt-layers { display: inline-flex; flex-direction: column-reverse; gap: 2px; flex: none; }
+.w-weather_tomorrow .wt-layers i { width: 18px; height: 4px; border-radius: 2px; background: rgba(var(--tone), 0.15); }
+.w-weather_tomorrow .wt-layers i.on { background: rgb(var(--tone)); }
+.w-weather_tomorrow .wt-items { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; }
+.w-weather_tomorrow .wt-items span { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text); animation: wt-in 0.5s ease-out both; animation-delay: calc(0.2s + var(--i) * 80ms); }
+.w-weather_tomorrow .wt-items .wk-svg { width: 14px; height: 14px; color: rgb(var(--tone)); }
+.w-weather_tomorrow .wt-facts { display: flex; gap: 16px; margin-top: 12px; }
+.w-weather_tomorrow .wt-facts span { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-dim); }
+.w-weather_tomorrow .wt-facts b { font-weight: 500; color: var(--text); }
+.w-weather_tomorrow .wt-facts small { color: var(--text-faint); }
+.w-weather_tomorrow .wt-facts .wk-svg { width: 13px; height: 13px; }
+@keyframes wt-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes wt-float { 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .w-weather_tomorrow .wt-hero, .w-weather_tomorrow .wt-ic, .w-weather_tomorrow .wt-items span { animation: none; } }

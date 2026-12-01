@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/home_arrival",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Casa",
+    "none": "Ninguna llegada reciente",
+    "back": "{{name}} ha vuelto a casa",
+    "away": "Fuera durante {{span}}",
+    "minutes_one": "{{n}} minuto",
+    "minutes_other": "{{n}} minutos",
+    "hours_one": "{{n}} hora",
+    "hours_other": "{{n}} horas",
+    "days_one": "{{n}} día",
+    "days_other": "{{n}} días",
+    "say_one": "{{name}} ha vuelto a casa",
+    "say_many": "Han vuelto {{names}}",
+    "simple_title": "¿Quién ha vuelto?"
+  }
+}

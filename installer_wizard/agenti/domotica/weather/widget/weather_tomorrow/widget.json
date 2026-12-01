@@ -1,0 +1,26 @@
+{
+  "id": "weather_tomorrow",
+  "name": "Domani come vestirsi",
+  "icon": "🧥",
+  "priority": 58,
+  "size": "m",
+  "ttl": 0,
+  "intents": [
+    "weather_tomorrow",
+    "meteo domani",
+    "come mi vesto"
+  ],
+  "description": "La sera, solo se domani cambia qualcosa (pioggia, neve, freddo, caldo, vento o un salto di temperatura): il tempo di domani con il consiglio su come vestirsi e cosa portare.",
+  "tone": "cyan",
+  "refresh": 600,
+  "category": "info",
+  "chrome": false,
+  "levels": {
+    "warn": { "priority": 72, "tone": "amber" },
+    "info": { "priority": 58 }
+  },
+  "simple": {
+    "icon": "partly",
+    "mode": "open"
+  }
+}

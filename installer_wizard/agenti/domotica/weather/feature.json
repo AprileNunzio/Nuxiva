@@ -193,6 +193,7 @@
     ]
   },
   "widgets": [
-    "weather"
+    "weather",
+    "weather_tomorrow"
   ]
 }

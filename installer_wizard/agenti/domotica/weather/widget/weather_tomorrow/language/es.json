@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/weather_tomorrow",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Mañana",
+    "r_rain": "Mañana se espera lluvia",
+    "r_snow": "Mañana se espera nieve",
+    "r_cold": "Mañana hará frío",
+    "r_hot": "Mañana hará calor",
+    "r_wind": "Mañana habrá viento fuerte",
+    "r_swing": "Mañana {{n}}° {{dir}} que hoy",
+    "r_none": "El tiempo de mañana",
+    "warmer": "más",
+    "colder": "menos",
+    "layers_0": "Vístete ligero.",
+    "layers_1": "Basta una chaqueta ligera.",
+    "layers_2": "Te aconsejo una chaqueta.",
+    "layers_3": "Te aconsejo abrigarte.",
+    "layers_4": "Abrígate muy bien, por capas.",
+    "bring": "Lleva {{what}}.",
+    "i_umbrella": "el paraguas",
+    "i_boots": "botas de nieve",
+    "i_gloves": "guantes y bufanda",
+    "i_windproof": "un cortavientos",
+    "i_sunscreen": "protector solar",
+    "i_light": "ropa fresca",
+    "f_rain": "lluvia",
+    "f_gust": "ráfagas",
+    "f_uv": "UV",
+    "simple_title": "¿Cómo me visto mañana?"
+  }
+}

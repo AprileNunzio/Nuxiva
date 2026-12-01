@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/weather_tomorrow",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Tomorrow",
+    "r_rain": "Rain is expected tomorrow",
+    "r_snow": "Snow is expected tomorrow",
+    "r_cold": "It will be cold tomorrow",
+    "r_hot": "It will be hot tomorrow",
+    "r_wind": "Strong wind tomorrow",
+    "r_swing": "Tomorrow {{n}}° {{dir}} than today",
+    "r_none": "Tomorrow's weather",
+    "warmer": "warmer",
+    "colder": "colder",
+    "layers_0": "Dress light.",
+    "layers_1": "A light jacket is enough.",
+    "layers_2": "I suggest a jacket.",
+    "layers_3": "I suggest dressing warmly.",
+    "layers_4": "Wrap up well in layers.",
+    "bring": "Bring {{what}}.",
+    "i_umbrella": "an umbrella",
+    "i_boots": "snow boots",
+    "i_gloves": "gloves and a scarf",
+    "i_windproof": "a windproof layer",
+    "i_sunscreen": "sunscreen",
+    "i_light": "light clothes",
+    "f_rain": "rain",
+    "f_gust": "gusts",
+    "f_uv": "UV",
+    "simple_title": "What should I wear tomorrow?"
+  }
+}

@@ -4,7 +4,7 @@ import time
 
 import httpx
 
-from agenti.people import people
+from agenti.people import arrivals as arrivals_log, people
 from config import env_get
 from state import store
 
@@ -165,13 +165,14 @@ class PresenceMonitor:
         now = time.time()
         stable = [p for p in people_list if now - p["since"] >= STABLE_SECONDS
                   and (p.get("liveness") or {}).get("state") != "spoof"]
-        arrivals = []
+        arrivals, away_for = [], {}
         for p in stable:
             if not p["known"]:
                 continue
             away = now - self.last_seen.get(p["slug"], 0)
             if away > GREET_AGAIN_AFTER and now - self.greeted.get(p["slug"], 0) > GREET_AGAIN_AFTER:
                 arrivals.append(p)
+                away_for[p["slug"]] = away if self.last_seen.get(p["slug"]) else 0.0
         for p in people_list:
             if p["known"]:
                 self.last_seen[p["slug"]] = now
@@ -190,6 +191,7 @@ class PresenceMonitor:
             names = sorted({p["name"] for p in arrivals})
             for p in arrivals:
                 self.greeted[p["slug"]] = now
+                arrivals_log.record(p["slug"], p["name"], away_for.get(p["slug"], 0.0), now)
             text = f"{_salutation()}, {_join(names)}."
             today = {r["slug"]: r for r in people.reminders(days=0)}
             for p in arrivals:

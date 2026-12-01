@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/home_arrival",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Home",
+    "none": "No recent arrivals",
+    "back": "{{name}} is back home",
+    "away": "Away for {{span}}",
+    "minutes_one": "{{n}} minute",
+    "minutes_other": "{{n}} minutes",
+    "hours_one": "{{n}} hour",
+    "hours_other": "{{n}} hours",
+    "days_one": "{{n}} day",
+    "days_other": "{{n}} days",
+    "say_one": "{{name}} is back home",
+    "say_many": "{{names}} are back",
+    "simple_title": "Who is back?"
+  }
+}

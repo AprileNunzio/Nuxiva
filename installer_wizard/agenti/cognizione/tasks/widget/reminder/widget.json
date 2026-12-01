@@ -7,14 +7,26 @@
   "size": "m",
   "ttl": 300,
   "intents": [
-    "reminder"
+    "reminder",
+    "promemoria",
+    "ricordami"
   ],
-  "description": "Promemoria.",
+  "description": "Promemoria con ora e luogo: compare un'ora prima con il conto alla rovescia, diventa urgente negli ultimi minuti e suona all'ora giusta; solo per chi l'ha chiesto.",
   "tone": "amber",
   "category": "personal",
   "chrome": false,
   "simple": {
     "icon": "bell",
     "mode": "collapse"
+  },
+  "refresh": 15,
+  "levels": {
+    "due": {
+      "priority": 92,
+      "essential": true
+    },
+    "ahead": {
+      "priority": 75
+    }
   }
 }

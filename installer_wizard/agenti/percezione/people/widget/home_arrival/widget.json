@@ -1,0 +1,23 @@
+{
+  "id": "home_arrival",
+  "name": "Bentornato a casa",
+  "icon": "🏠",
+  "priority": 80,
+  "size": "m",
+  "ttl": 0,
+  "intents": [
+    "home_arrival",
+    "chi è tornato",
+    "arrivi"
+  ],
+  "description": "Annuncia chi è appena tornato a casa e da quanto tempo era via, con un'entrata animata; resta pochi minuti e compare solo quando qualcuno arriva.",
+  "tone": "green",
+  "refresh": 20,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "simple": {
+    "icon": "home",
+    "mode": "open"
+  }
+}

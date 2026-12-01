@@ -41,10 +41,11 @@ def _score(raw) -> int | None:
 
 
 def _team(t: dict) -> dict:
-    color = str(t.get("color") or "")
+    color, alt = str(t.get("color") or ""), str(t.get("alternateColor") or "")
     return {"id": str(t.get("id", "")), "name": str(t.get("displayName") or t.get("name") or "")[:60],
             "short": str(t.get("shortDisplayName") or t.get("displayName") or "")[:30],
-            "abbr": str(t.get("abbreviation") or "")[:5], "color": color if _COLOR.match(color) else ""}
+            "abbr": str(t.get("abbreviation") or "")[:5], "color": color if _COLOR.match(color) else "",
+            "alt": alt if _COLOR.match(alt) else ""}
 
 
 def _detail(d: dict, sides: dict) -> dict | None:

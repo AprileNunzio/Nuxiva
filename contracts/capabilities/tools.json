@@ -3384,6 +3384,76 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "set_reminder",
+   "version": 1,
+   "origin": "local",
+   "summary": "Save a reminder with date and time, shown on the display an hour before and rung on time.",
+   "inputs": [
+    {
+     "name": "text",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "when",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "where",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "cancel_reminder",
+   "version": 1,
+   "origin": "local",
+   "summary": "Delete reminders matching the given words.",
+   "inputs": [
+    {
+     "name": "text",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "list_reminders",
+   "version": 1,
+   "origin": "local",
+   "summary": "List reminders for the next seven days.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

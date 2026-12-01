@@ -1,0 +1,17 @@
+.w-home_arrival .ha-hero { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; padding: 6px 0 4px; animation: ha-in 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.w-home_arrival .ha-door { position: absolute; left: 4px; top: 50%; width: 56px; height: 56px; transform: translateY(-50%); pointer-events: none; }
+.w-home_arrival .ha-door i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid hsl(var(--h) 80% 60% / 0.6); opacity: 0; animation: ha-ripple 2.6s ease-out infinite; }
+.w-home_arrival .ha-door i:nth-child(2) { animation-delay: 0.8s; }
+.w-home_arrival .ha-door i:nth-child(3) { animation-delay: 1.6s; }
+.w-home_arrival .ha-avatar { position: relative; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 20px; color: #06110c; background: linear-gradient(135deg, hsl(var(--h) 85% 68%), hsl(calc(var(--h) + 40) 80% 55%)); }
+.w-home_arrival .ha-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.w-home_arrival .ha-txt b { font-size: var(--wg-fs-value, 1.2rem); font-weight: 500; color: var(--text); }
+.w-home_arrival .ha-txt small { font-size: 12.5px; color: var(--text-dim); }
+.w-home_arrival .ha-more { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.w-home_arrival .ha-more li { display: grid; grid-template-columns: 24px 1fr auto; gap: 8px; align-items: center; font-size: 12.5px; color: var(--text); }
+.w-home_arrival .ha-more small { color: var(--text-faint); font-size: 11px; }
+.w-home_arrival .ha-mini { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 600; color: #06110c; background: hsl(var(--h) 80% 65%); }
+.widget[data-density="min"].w-home_arrival .ha-avatar { width: 40px; height: 40px; font-size: 15px; }
+@keyframes ha-in { from { opacity: 0; transform: translateX(-18px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes ha-ripple { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(2.1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .w-home_arrival .ha-hero, .w-home_arrival .ha-door i { animation: none; } }

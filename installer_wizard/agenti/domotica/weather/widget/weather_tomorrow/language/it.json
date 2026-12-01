@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/weather_tomorrow",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Domani",
+    "r_rain": "Domani è prevista pioggia",
+    "r_snow": "Domani è prevista neve",
+    "r_cold": "Domani farà freddo",
+    "r_hot": "Domani farà caldo",
+    "r_wind": "Domani ci sarà vento forte",
+    "r_swing": "Domani {{n}}° {{dir}} di oggi",
+    "r_none": "Il tempo di domani",
+    "warmer": "in più",
+    "colder": "in meno",
+    "layers_0": "Vestiti leggero.",
+    "layers_1": "Basta una giacca leggera.",
+    "layers_2": "Ti consiglio una giacca.",
+    "layers_3": "Ti consiglio di vestirti pesante.",
+    "layers_4": "Copriti molto bene, a strati.",
+    "bring": "Porta {{what}}.",
+    "i_umbrella": "l'ombrello",
+    "i_boots": "scarpe da neve",
+    "i_gloves": "guanti e sciarpa",
+    "i_windproof": "un antivento",
+    "i_sunscreen": "la crema solare",
+    "i_light": "abiti freschi",
+    "f_rain": "pioggia",
+    "f_gust": "raffiche",
+    "f_uv": "UV",
+    "simple_title": "Come mi vesto domani?"
+  }
+}

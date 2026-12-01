@@ -20,5 +20,11 @@
   "simple": {
     "icon": "lan",
     "mode": "collapse"
+  },
+  "levels": {
+    "alert": {
+      "priority": 90,
+      "tone": "amber"
+    }
   }
 }

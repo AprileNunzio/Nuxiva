@@ -42,6 +42,7 @@
     }
   ],
   "widgets": [
+    "home_arrival",
     "mood_aura",
     "people_seen"
   ]

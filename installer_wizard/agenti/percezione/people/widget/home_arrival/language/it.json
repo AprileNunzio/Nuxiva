@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/home_arrival",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Casa",
+    "none": "Nessun arrivo recente",
+    "back": "{{name}} è di nuovo a casa",
+    "away": "Era via da {{span}}",
+    "minutes_one": "{{n}} minuto",
+    "minutes_other": "{{n}} minuti",
+    "hours_one": "{{n}} ora",
+    "hours_other": "{{n}} ore",
+    "days_one": "{{n}} giorno",
+    "days_other": "{{n}} giorni",
+    "say_one": "{{name}} è di nuovo a casa",
+    "say_many": "Di nuovo a casa: {{names}}",
+    "simple_title": "Chi è tornato?"
+  }
+}
