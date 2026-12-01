@@ -45,5 +45,48 @@
     return [...fixed, ...rest.slice(k), ...rest.slice(0, k)];
   }
 
-  window.NuxivaDeskGrid = Object.freeze({ wings, fit, settle, rotate });
+  const PIN_GAP = 14;
+  const hits = (a, b) => a.x < b.x + b.w + PIN_GAP && a.x + a.w + PIN_GAP > b.x && a.y < b.y + b.h + PIN_GAP && a.y + a.h + PIN_GAP > b.y;
+  function clearSpot(want, blocked, box) {
+    if (!blocked.some((b) => hits(want, b))) {
+      if (want.x >= box.x0 && want.x + want.w <= box.x1 && want.y >= box.y0 && want.y + want.h <= box.y1) {
+        return { x: want.x, y: want.y };
+      }
+    }
+    const candidates = [];
+    for (const o of blocked) {
+      const opts = [
+        { x: want.x, y: o.y + o.h + PIN_GAP },
+        { x: want.x, y: o.y - want.h - PIN_GAP },
+        { x: o.x + o.w + PIN_GAP, y: want.y },
+        { x: o.x - want.w - PIN_GAP, y: want.y },
+        { x: o.x, y: o.y + o.h + PIN_GAP },
+        { x: o.x + o.w + PIN_GAP, y: o.y },
+        { x: box.x0, y: o.y + o.h + PIN_GAP },
+        { x: box.x1 - want.w, y: o.y + o.h + PIN_GAP },
+      ];
+      for (const p of opts) {
+        if (p.x >= box.x0 && p.x + want.w <= box.x1 && p.y >= box.y0 && p.y + want.h <= box.y1) {
+          if (!blocked.some((b) => hits({ x: p.x, y: p.y, w: want.w, h: want.h }, b))) {
+            candidates.push(p);
+          }
+        }
+      }
+    }
+    if (candidates.length) {
+      candidates.sort((a, b) => Math.hypot(a.x - want.x, a.y - want.y) - Math.hypot(b.x - want.x, b.y - want.y));
+      return candidates[0];
+    }
+    for (let y = box.y0; y <= box.y1 - want.h; y += 24) {
+      for (let x = box.x0; x <= box.x1 - want.w; x += 24) {
+        const test = { x, y, w: want.w, h: want.h };
+        if (!blocked.some((b) => hits(test, b))) {
+          return { x, y };
+        }
+      }
+    }
+    return null;
+  }
+
+  window.NuxivaDeskGrid = Object.freeze({ wings, fit, settle, rotate, hits, clearSpot, PIN_GAP });
 })();

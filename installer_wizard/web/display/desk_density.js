@@ -16,7 +16,7 @@
     const crowded = optional.length > capacity(W);
     for (const card of cards) {
       const next = level(card.inst, crowded);
-      if (LEVELS.has(next) && card.el.dataset.density !== next) card.el.dataset.density = next;
+      if (LEVELS.has(next) && card.el.dataset.density !== next) { card.el.dataset.density = next; card.dirty = true; }
     }
   }
 

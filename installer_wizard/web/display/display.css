@@ -225,8 +225,8 @@ body.brain .presence { display: none; }
 .desk::-webkit-scrollbar { width: 6px; }
 .desk::-webkit-scrollbar-track { background: transparent; }
 .desk::-webkit-scrollbar-thumb { background: rgba(41,224,255,0.35); border-radius: 4px; }
-.desk > .widget { position: absolute; pointer-events: auto; isolation: isolate;
-                  transition: left 0.7s cubic-bezier(.2,.8,.2,1), top 0.7s cubic-bezier(.2,.8,.2,1), width 0.7s cubic-bezier(.2,.8,.2,1), height 0.7s, opacity 0.4s; }
+.desk > .widget { position: absolute; left: 0; top: 0; pointer-events: auto; isolation: isolate;
+                  transition: translate 0.7s cubic-bezier(.2,.8,.2,1), width 0.7s cubic-bezier(.2,.8,.2,1), height 0.7s, opacity 0.4s; }
 .desk > .widget.hidden { opacity: 0 !important; visibility: hidden; pointer-events: none; transition: opacity 0.4s, visibility 0s 0.4s; }
 .desk > .widget.hidden, .desk > .widget.hidden::after, .desk > .widget.hidden *, .desk > .widget.hidden *::before, .desk > .widget.hidden *::after { animation-play-state: paused !important; }
 body.focus .desk, body.brain .desk { opacity: 0; pointer-events: none; }
@@ -242,7 +242,7 @@ body.focus .desk > .widget, body.brain .desk > .widget { pointer-events: none; }
 .widget.essential.size-s { padding: var(--wg-pad-y) var(--wg-pad-x); }
 .widget.takeover { padding: 0; overflow: hidden; }
 body.desk-full .desk { z-index: 10; }
-.desk > .widget.fullscreen { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; padding: 0; border-radius: 0; border: 0; background: #050811; overflow: hidden; z-index: 1 !important; pointer-events: auto !important; }
+.desk > .widget.fullscreen { position: fixed !important; inset: 0 !important; translate: none !important; width: 100vw !important; height: 100vh !important; padding: 0; border-radius: 0; border: 0; background: #050811; overflow: hidden; z-index: 1 !important; pointer-events: auto !important; }
 .desk > .widget.priority-overlay { z-index: 12 !important; box-shadow: none; border-radius: 0; text-shadow: 0 1px 0 rgba(2, 6, 14, 1); }
 .widget.fullscreen > .w-body { height: 100%; }
 .widget.takeover > .w-body { height: 100%; }

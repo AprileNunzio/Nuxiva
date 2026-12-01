@@ -52,13 +52,13 @@
     let sx, sy, ox, oy, moved;
     el.addEventListener("pointerdown", (e) => {
       if (e.button || card.inst.fullscreen || e.target.closest("button, input, select, textarea, a")) return;
-      sx = e.clientX; sy = e.clientY; ox = el.offsetLeft; oy = el.offsetTop; moved = false;
+      sx = e.clientX; sy = e.clientY; ox = card.x || 0; oy = card.y || 0; moved = false;
       try { el.setPointerCapture(e.pointerId); } catch (err) {}
       const move = (ev) => {
         const dx = ev.clientX - sx, dy = ev.clientY - sy;
         if (!moved && Math.hypot(dx, dy) < 6) return;
         moved = true; el.classList.add("dragging");
-        el.style.left = `${ox + dx}px`; el.style.top = `${oy + dy}px`;
+        card.x = ox + dx; card.y = oy + dy; el.style.translate = `${card.x}px ${card.y}px`;
         edgeHint(ev.clientX, ev.clientY);
       };
       const up = (ev) => {
@@ -68,7 +68,7 @@
         if (!moved) return;
         if (edgeDrop(card, ev.clientX, ev.clientY)) return;
         const W = window.innerWidth, H = window.innerHeight;
-        const cx = (el.offsetLeft + el.offsetWidth / 2) / W, cy = (el.offsetTop + el.offsetHeight / 2) / H;
+        const cx = (card.x + el.offsetWidth / 2) / W, cy = (card.y + el.offsetHeight / 2) / H;
         card.inst.pos = { x: cx, y: cy };
         postPos(card.inst.id, cx, cy);
         scheduleLayout();
@@ -174,7 +174,8 @@
       el.dataset.key = inst.key;
       if (inst.browser_only) el.dataset.browserOnly = "true";
       el.innerHTML = '<div class="w-body"></div>';
-      card = { el, sig, rev: inst.rev, impl, inst, placed: false };
+      card = { el, sig, rev: inst.rev, impl, inst, placed: false, dirty: true };
+      el._card = card;
       cards.set(inst.key, card);
       host.appendChild(el);
       if (!inst.browser_only) enableDrag(card);
@@ -183,9 +184,15 @@
       if ((inst.takeover || (inst.data && inst.data.announce)) && inst.data && inst.data.speak) ctx.speak(inst.data.speak);
     } else {
       card.sig = sig; card.inst = inst;
-      try { gov(inst.id, () => (impl.update || impl.render)(bodyOf(card.el), inst.data, ctxFor(inst.id)), card.el, false); simple(card); } catch (err) { console.warn(`widget ${inst.id}:`, err); }
+      if (card.placed && card.el.classList.contains("hidden")) card.stale = true;
+      else refresh(card);
     }
     return card;
+  }
+  function refresh(card) {
+    const { impl, inst } = card;
+    card.stale = false; card.dirty = true;
+    try { gov(inst.id, () => (impl.update || impl.render)(bodyOf(card.el), inst.data, ctxFor(inst.id)), card.el, false); simple(card); } catch (err) { console.warn(`widget ${inst.id}:`, err); }
   }
 
   function remove(key, now) {
@@ -206,9 +213,12 @@
 
   const place = (card, x, y, w, h) => {
     const s = card.el.style;
-    s.left = `${Math.round(x)}px`; s.top = `${Math.round(y)}px`; s.width = `${Math.round(w)}px`;
+    card.x = Math.round(x); card.y = Math.round(y); card.w = Math.round(w);
+    if (!card.placed) { s.transition = "none"; s.translate = `${card.x}px ${card.y}px`; getComputedStyle(card.el).translate; s.transition = ""; }
+    s.translate = `${card.x}px ${card.y}px`; s.width = `${Math.round(w)}px`;
     s.height = h ? `${Math.round(h)}px` : "";
     card.el.classList.remove("hidden");
+    if (card.stale) refresh(card);
     if (!card.placed) {
       card.placed = true;
       card.el.classList.add("enter");
@@ -219,65 +229,25 @@
     const r = Math.min(W, H) * 0.36, cx = W / 2, cy = H * 0.46;
     return cards.some((c) => {
       if (c.el.classList.contains("hidden")) return false;
-      const x0 = c.el.offsetLeft, y0 = c.el.offsetTop, x1 = x0 + c.el.offsetWidth, y1 = y0 + c.el.offsetHeight;
+      const x0 = c.x || 0, y0 = c.y || 0, x1 = x0 + (c.w || 0), y1 = y0 + (c.mh || 0);
       const nx = Math.max(x0, Math.min(cx, x1)), ny = Math.max(y0, Math.min(cy, y1));
       return (nx - cx) ** 2 + (ny - cy) ** 2 < r * r;
     });
   }
-  const PIN_GAP = 14;
+  const { hits, clearSpot, PIN_GAP } = window.NuxivaDeskGrid;
   const VOICE_ONLY = 0.2;
-  const hits = (a, b) => a.x < b.x + b.w + PIN_GAP && a.x + a.w + PIN_GAP > b.x && a.y < b.y + b.h + PIN_GAP && a.y + a.h + PIN_GAP > b.y;
-  function clearSpot(want, blocked, box) {
-    if (!blocked.some((b) => hits(want, b))) {
-      if (want.x >= box.x0 && want.x + want.w <= box.x1 && want.y >= box.y0 && want.y + want.h <= box.y1) {
-        return { x: want.x, y: want.y };
-      }
-    }
-    const candidates = [];
-    for (const o of blocked) {
-      const opts = [
-        { x: want.x, y: o.y + o.h + PIN_GAP },
-        { x: want.x, y: o.y - want.h - PIN_GAP },
-        { x: o.x + o.w + PIN_GAP, y: want.y },
-        { x: o.x - want.w - PIN_GAP, y: want.y },
-        { x: o.x, y: o.y + o.h + PIN_GAP },
-        { x: o.x + o.w + PIN_GAP, y: o.y },
-        { x: box.x0, y: o.y + o.h + PIN_GAP },
-        { x: box.x1 - want.w, y: o.y + o.h + PIN_GAP },
-      ];
-      for (const p of opts) {
-        if (p.x >= box.x0 && p.x + want.w <= box.x1 && p.y >= box.y0 && p.y + want.h <= box.y1) {
-          if (!blocked.some((b) => hits({ x: p.x, y: p.y, w: want.w, h: want.h }, b))) {
-            candidates.push(p);
-          }
-        }
-      }
-    }
-    if (candidates.length) {
-      candidates.sort((a, b) => Math.hypot(a.x - want.x, a.y - want.y) - Math.hypot(b.x - want.x, b.y - want.y));
-      return candidates[0];
-    }
-    for (let y = box.y0; y <= box.y1 - want.h; y += 24) {
-      for (let x = box.x0; x <= box.x1 - want.w; x += 24) {
-        const test = { x, y, w: want.w, h: want.h };
-        if (!blocked.some((b) => hits(test, b))) {
-          return { x, y };
-        }
-      }
-    }
-    return null;
-  }
   const measure = (card, w) => measureAll([card], w).get(card);
   function measureAll(list, w) {
-    const priors = list.map((c) => {
+    const width = Math.round(w), dirty = list.filter((c) => c.dirty !== false || c.mw !== width);
+    const priors = dirty.map((c) => {
       const s = c.el.style, prior = s.transition;
       s.transition = "none";
-      s.width = `${Math.round(w)}px`; s.height = "";
+      s.width = `${width}px`; s.height = "";
       return prior;
     });
-    const heights = new Map(list.map((c) => [c, c.el.offsetHeight]));
-    list.forEach((c, i) => { c.el.style.transition = priors[i]; });
-    return heights;
+    dirty.forEach((c) => { c.mh = c.el.offsetHeight; c.mw = width; c.dirty = false; });
+    dirty.forEach((c, i) => { c.el.style.transition = priors[i]; });
+    return new Map(list.map((c) => [c, c.mh]));
   }
   const reserved = () => (document.body.matches(".desk-full, .desk-whiteboard") ? [] : [...document.querySelectorAll("[data-desk-reserve]:not([hidden])")])
     .filter((el) => getComputedStyle(el).display !== "none")
@@ -420,6 +390,18 @@
     const stage = zone ? { ...zone, cx: zone.x + zone.w / 2, cy: zone.y + zone.h / 2 } : null;
     const sig = JSON.stringify(stage);
     if (sig !== lastZone) { lastZone = sig; hooks.onStage(stage); }
+    if (window.NuxivaDeskDensity) { window.NuxivaDeskDensity.apply(current, W); if (current.some((c) => c.dirty)) scheduleLayout(); }
+  }
+  function resized(entries) {
+    let changed = false;
+    for (const e of entries) {
+      const card = e.target._card;
+      if (!card || Math.round(e.borderBoxSize?.[0]?.inlineSize ?? e.target.offsetWidth) !== card.mw) continue;
+      const h = Math.round(e.borderBoxSize?.[0]?.blockSize ?? e.target.offsetHeight);
+      if (card.el.style.height || h === card.mh) continue;
+      card.dirty = true; changed = true;
+    }
+    if (changed) scheduleLayout();
   }
   const scheduleLayout = () => { cancelAnimationFrame(layoutRaf); layoutRaf = requestAnimationFrame(layout); };
 
@@ -464,7 +446,7 @@
       if (host && host.scrollHeight > host.clientHeight) host.scrollTop += e.deltaY;
     }, { passive: true });
     window.addEventListener("nuxiva-policy", () => render(allList));
-    if (window.ResizeObserver) resizeObs = new ResizeObserver(scheduleLayout);
+    if (window.ResizeObserver) resizeObs = new ResizeObserver(resized);
     render(allList);
   }
 

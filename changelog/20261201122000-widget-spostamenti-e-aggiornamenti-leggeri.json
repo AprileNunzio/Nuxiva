@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "title": {
+    "it": "Widget che si spostano e si aggiornano senza scatti",
+    "en": "Widgets move and update without stutter",
+    "fr": "Les widgets se déplacent et se mettent à jour sans saccades",
+    "es": "Los widgets se mueven y se actualizan sin tirones"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Gli spostamenti dei widget sullo schermo li esegue la scheda grafica, senza ricalcolare la pagina a ogni fotogramma.",
+      "en": "Widget movements on screen are handled by the graphics card, without recomputing the page on every frame.",
+      "fr": "Les déplacements des widgets à l'écran sont gérés par la carte graphique, sans recalculer la page à chaque image.",
+      "es": "Los movimientos de los widgets en pantalla los gestiona la tarjeta gráfica, sin recalcular la página en cada fotograma."
+    },
+    {
+      "it": "I widget non visibili si aggiornano solo quando tornano a schermo e le altezze già misurate vengono riusate: con 200 widget e aggiornamenti continui la pagina passa da 8 a 17 fotogrammi al secondo su un processore lento, con 96 widget da 26 a 41.",
+      "en": "Hidden widgets update only when they come back on screen and measured heights are reused: with 200 widgets and constant updates the page goes from 8 to 17 frames per second on a slow processor, with 96 widgets from 26 to 41.",
+      "fr": "Les widgets masqués ne se mettent à jour qu'à leur retour à l'écran et les hauteurs déjà mesurées sont réutilisées : avec 200 widgets et des mises à jour continues, la page passe de 8 à 17 images par seconde sur un processeur lent, avec 96 widgets de 26 à 41.",
+      "es": "Los widgets ocultos solo se actualizan cuando vuelven a la pantalla y se reutilizan las alturas ya medidas: con 200 widgets y actualizaciones continuas la página pasa de 8 a 17 fotogramas por segundo en un procesador lento, con 96 widgets de 26 a 41."
+    }
+  ]
+}
