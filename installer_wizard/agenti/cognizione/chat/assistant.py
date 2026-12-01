@@ -26,6 +26,7 @@ from agenti.understanding import router as understanding
 
 CONNECTORS = {"places": "agenti.places.commands", "vault": "agenti.vault.commands", "selftest": "agenti.selftest.commands", "sounds": "agenti.sounds.commands", "whiteboard": "agenti.whiteboard.commands", "games": "agenti.games.commands", "screens": "agenti.desktop.commands", "models3d": "agenti.models3d.commands", "documents": "agenti.documents.commands", "music": "agenti.music.commands", "livecam": "agenti.cameras.commands", "vision": "agenti.vision.sight", "gservices": "agenti.google.commands", "maps": "agenti.maps.maps", "sports": "agenti.sports.commands", "tv": "agenti.tv.commands", "experts": "agenti.experts.commands"}
 
+REFUSAL_MAX = 200
 EARLY = ("whiteboard", "livecam", "games")
 _DISCOVERED_CONNECTORS = discover_feature_connectors()
 CONNECTORS = {**_DISCOVERED_CONNECTORS, **CONNECTORS}
@@ -409,7 +410,8 @@ async def _converse(text: str, core_call, unrouted: bool = False) -> tuple[str, 
         data = await core_call(text)
         probe.note(f"Modello: {data.get('agent_id') or 'core'}")
     reply = data.get("speech_output") or "…"
-    refused = not reply.strip(" .…") or bool(actions.REFUSAL.search(reply)) or actions.promised(reply)
+    blank = not reply.strip(" .…")
+    refused = blank or ((bool(actions.REFUSAL.search(reply)) or actions.promised(reply)) and len(reply.strip()) <= REFUSAL_MAX)
     if refused and not actions.ACTIONISH.search(text):
         found = await _diagnose(text)
         if found:

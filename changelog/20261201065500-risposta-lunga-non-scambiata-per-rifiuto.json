@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "title": {
+    "it": "Niente più «Non ho capito la richiesta» in mezzo a una risposta",
+    "en": "No more \"I did not understand the request\" in the middle of an answer",
+    "fr": "Plus de « Je n'ai pas compris la demande » au milieu d'une réponse",
+    "es": "Se acabó el «No he entendido la petición» en mitad de una respuesta"
+  },
+  "fixes": [
+    {
+      "it": "Una risposta lunga e corretta che conteneva per caso una frase come «non posso dirti con certezza» veniva scambiata per un rifiuto e sostituita da «Non ho capito la richiesta», interrompendo la voce. Ora solo le risposte brevi possono essere trattate come rifiuto.",
+      "en": "A long, correct answer that happened to contain a phrase like \"I cannot say for certain\" was mistaken for a refusal and replaced by \"I did not understand the request\", cutting the voice off. Now only short answers can be treated as a refusal.",
+      "fr": "Une réponse longue et correcte contenant par hasard une phrase comme « je ne peux pas dire avec certitude » était prise pour un refus et remplacée par « Je n'ai pas compris la demande », coupant la voix. Désormais seules les réponses courtes peuvent être traitées comme un refus.",
+      "es": "Una respuesta larga y correcta que contenía por casualidad una frase como «no puedo decirte con certeza» se confundía con una negativa y se sustituía por «No he entendido la petición», cortando la voz. Ahora solo las respuestas cortas pueden tratarse como negativa."
+    }
+  ]
+}

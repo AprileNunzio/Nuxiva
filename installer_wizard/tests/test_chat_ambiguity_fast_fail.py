@@ -54,6 +54,21 @@ class ChatAmbiguityFastFailTest(unittest.TestCase):
         self.assertTrue(called["core"])
         self.assertEqual(result["reply"], "Non ho capito la richiesta. Puoi ripetere?")
 
+    def test_long_answer_mentioning_a_refusal_phrase_is_kept(self):
+        answer = ("Il Colosseo fu inaugurato nell'anno 80 dopo Cristo sotto Tito. Non posso dirti con certezza il numero esatto di "
+                  "spettatori, ma le stime parlano di cinquantamila persone, con gradinate divise per classi sociali e un sistema "
+                  "di uscite che permetteva di svuotarlo in pochi minuti.")
+
+        async def fake_core_call(_text):
+            return {"speech_output": answer, "agent_id": "core_mock"}
+
+        with mock.patch.object(understanding_router, "enabled", return_value=True), \
+             mock.patch.object(understanding_router, "route", mock.AsyncMock(return_value=understanding_router.Decision())), \
+             mock.patch.object(home_brain, "handle", mock.AsyncMock(return_value=None)):
+            result = asyncio.run(assistant.handle("parlami del Colosseo", fake_core_call, {"lang": "it"}))
+
+        self.assertEqual(result["reply"], answer)
+
     def test_unrouted_conversational_request_returns_model_answer_when_not_refused(self):
         called = {"agent": False, "core": False}
 
