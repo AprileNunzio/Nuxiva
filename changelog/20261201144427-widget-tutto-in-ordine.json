@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "title": { "it": "Conferma animata «tutto in ordine» quando chiedi e non c'è nulla di nuovo", "en": "Animated “all clear” confirmation when you ask and there is nothing new", "fr": "Confirmation animée « tout est en ordre » quand tu demandes et qu'il n'y a rien de nouveau", "es": "Confirmación animada «todo en orden» cuando preguntas y no hay nada nuevo" },
+  "features": [
+    { "it": "Quando chiedi la posta e non ci sono email nuove, oppure timer o promemoria e non ce ne sono, compare per pochi secondi una conferma breve con un segno di spunta animato, poi sparisce da sola. Non resta mai fissa sullo schermo.", "en": "When you ask for your mail and there is no new email, or for timers or reminders and there are none, a short confirmation with an animated tick appears for a few seconds and then goes away on its own. It never stays on screen.", "fr": "Quand tu demandes ton courrier et qu'il n'y a aucun nouvel e-mail, ou tes minuteurs ou rappels et qu'il n'y en a pas, une courte confirmation avec une coche animée apparaît quelques secondes puis disparaît d'elle-même. Elle ne reste jamais à l'écran.", "es": "Cuando preguntas por el correo y no hay mensajes nuevos, o por temporizadores o recordatorios y no hay ninguno, aparece unos segundos una confirmación breve con una marca animada y luego desaparece sola. Nunca se queda fija en la pantalla." }
+  ]
+}

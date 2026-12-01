@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/all_clear",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "title_mail": "Aucun nouvel e-mail",
+    "hint_mail": "Ta boîte de réception est à jour",
+    "say_mail": "Tu n'as aucun nouvel e-mail",
+    "title_agenda": "Aucun rendez-vous",
+    "hint_agenda": "Ton agenda est libre",
+    "say_agenda": "Tu n'as aucun rendez-vous prévu",
+    "title_reminders": "Aucun rappel",
+    "hint_reminders": "Rien à retenir pour l'instant",
+    "say_reminders": "Tu n'as aucun rappel à venir",
+    "title_timers": "Aucun minuteur actif",
+    "hint_timers": "Tu peux en lancer un à la voix",
+    "say_timers": "Il n'y a aucun minuteur actif",
+    "title_alerts": "Tout est en ordre",
+    "hint_alerts": "Rien à signaler",
+    "say_alerts": "Tout est en ordre",
+    "title_updates": "Aucune mise à jour",
+    "hint_updates": "Tu utilises la dernière version",
+    "say_updates": "Il n'y a pas de mise à jour",
+    "simple_title": "Tout est en ordre"
+  }
+}

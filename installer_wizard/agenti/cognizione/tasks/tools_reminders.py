@@ -1,6 +1,7 @@
 from datetime import datetime
 
 from agenti.agent.registry import tool
+from agenti.desktop import all_clear
 from agenti.authz.principal import acting
 from agenti.tasks.reminders import parse_when, reminders
 
@@ -22,5 +23,6 @@ async def cancel_reminder(text: str) -> str:
 async def list_reminders() -> str:
     items = reminders.upcoming()
     if not items:
+        all_clear.confirm("reminders")
         return "nessun promemoria nei prossimi sette giorni"
     return "\n".join(f"- {datetime.fromtimestamp(r['at']):%d/%m %H:%M} {r['text']}" for r in items)

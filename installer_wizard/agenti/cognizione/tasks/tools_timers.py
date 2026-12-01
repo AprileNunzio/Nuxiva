@@ -1,6 +1,7 @@
 import time
 
 from agenti.agent.registry import tool
+from agenti.desktop import all_clear
 from agenti.tasks.timers import MAX_SECONDS, timers
 
 
@@ -31,6 +32,7 @@ async def list_timers() -> str:
     active, _ = timers.tick()
     running = [t for t in active if not t["done"]]
     if not running:
+        all_clear.confirm("timers")
         return "nessun timer attivo"
     now = time.time()
     return "\n".join(f"- {t['label'] or 'senza nome'}: {int(t['end'] - now)} secondi" for t in running)

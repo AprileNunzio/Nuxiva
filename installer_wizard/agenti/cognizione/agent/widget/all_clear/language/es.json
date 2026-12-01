@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/all_clear",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "title_mail": "Ningún correo nuevo",
+    "hint_mail": "Tu bandeja de entrada está al día",
+    "say_mail": "No tienes correos nuevos",
+    "title_agenda": "Ninguna cita",
+    "hint_agenda": "Tu agenda está libre",
+    "say_agenda": "No tienes citas programadas",
+    "title_reminders": "Ningún recordatorio",
+    "hint_reminders": "Nada que recordar por ahora",
+    "say_reminders": "No tienes recordatorios próximos",
+    "title_timers": "Ningún temporizador activo",
+    "hint_timers": "Puedes iniciar uno por voz",
+    "say_timers": "No hay temporizadores activos",
+    "title_alerts": "Todo en orden",
+    "hint_alerts": "Nada que señalar",
+    "say_alerts": "Todo está en orden",
+    "title_updates": "Ninguna actualización",
+    "hint_updates": "Estás usando la última versión",
+    "say_updates": "No hay actualizaciones",
+    "simple_title": "Todo en orden"
+  }
+}

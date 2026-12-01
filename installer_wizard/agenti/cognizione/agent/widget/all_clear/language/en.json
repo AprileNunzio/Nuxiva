@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/all_clear",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "title_mail": "No new email",
+    "hint_mail": "Your inbox is all caught up",
+    "say_mail": "You have no new email",
+    "title_agenda": "No appointments",
+    "hint_agenda": "Your calendar is free",
+    "say_agenda": "You have no appointments coming up",
+    "title_reminders": "No reminders",
+    "hint_reminders": "Nothing to remember for now",
+    "say_reminders": "You have no reminders coming up",
+    "title_timers": "No running timers",
+    "hint_timers": "You can start one by voice",
+    "say_timers": "There are no running timers",
+    "title_alerts": "All clear",
+    "hint_alerts": "Nothing to report",
+    "say_alerts": "Everything is fine",
+    "title_updates": "No updates",
+    "hint_updates": "You are on the latest version",
+    "say_updates": "There are no updates",
+    "simple_title": "All clear"
+  }
+}

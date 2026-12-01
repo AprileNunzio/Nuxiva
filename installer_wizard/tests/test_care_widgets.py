@@ -72,3 +72,13 @@ class BackupTest(unittest.TestCase):
         self.assertEqual(src._state(status, {"ts": now - 60}, now)["level"], "failed")
         self.assertIsNone(src._state({**late, "interval_hours": 0}, {}, now))
         self.assertIsNone(src._state({**late, "enabled": False}, {}, now))
+
+
+class AllClearTest(unittest.TestCase):
+    def test_only_known_topics_are_confirmed(self):
+        from agenti.desktop import all_clear
+        with mock.patch("agenti.desktop.desk.desk.show") as show:
+            all_clear.confirm("mail")
+            show.assert_called_once_with("all_clear", {"topic": "mail"}, key="all_clear:mail")
+            with self.assertRaises(ValueError):
+                all_clear.confirm("<script>")

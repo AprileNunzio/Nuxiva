@@ -1,0 +1,20 @@
+{
+  "id": "all_clear",
+  "name": "Tutto in ordine",
+  "icon": "✅",
+  "priority": 30,
+  "size": "s",
+  "ttl": 9,
+  "intents": [
+    "all_clear"
+  ],
+  "description": "Conferma breve e animata quando hai chiesto qualcosa e non c'è nulla di nuovo: nessuna email, nessun appuntamento, nessun promemoria. Compare solo come risposta e sparisce da sola dopo pochi secondi.",
+  "tone": "green",
+  "category": "conversation",
+  "sensitivity": "household",
+  "chrome": false,
+  "simple": {
+    "icon": "check",
+    "mode": "collapse"
+  }
+}

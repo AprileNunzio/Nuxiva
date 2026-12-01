@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/all_clear",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "title_mail": "Nessuna nuova email",
+    "hint_mail": "La casella è in ordine",
+    "say_mail": "Non hai nuove email",
+    "title_agenda": "Nessun appuntamento",
+    "hint_agenda": "L'agenda è libera",
+    "say_agenda": "Non hai appuntamenti in programma",
+    "title_reminders": "Nessun promemoria",
+    "hint_reminders": "Niente da ricordare per ora",
+    "say_reminders": "Non hai promemoria in arrivo",
+    "title_timers": "Nessun timer attivo",
+    "hint_timers": "Puoi avviarne uno a voce",
+    "say_timers": "Non ci sono timer attivi",
+    "title_alerts": "Tutto in ordine",
+    "hint_alerts": "Nessun avviso da segnalare",
+    "say_alerts": "È tutto in ordine",
+    "title_updates": "Nessun aggiornamento",
+    "hint_updates": "Stai usando l'ultima versione",
+    "say_updates": "Non ci sono aggiornamenti",
+    "simple_title": "Tutto in ordine"
+  }
+}

@@ -5,6 +5,7 @@ from pathlib import Path
 from config import STATE_DIR
 from agenti.google import panels
 from agenti.google.commands import Ctx
+from agenti.desktop import all_clear
 from agenti.desktop.media import service as media
 
 _SENDER = re.compile(r"\b(?:da|di)\s+([A-Za-zÀ-ÿ'][\wÀ-ÿ'. -]{1,40})$", re.I)
@@ -38,6 +39,8 @@ async def inbox(text: str, ctx: Ctx) -> tuple[str, dict]:
     if not ctx.private:
         return _private_reply(ctx, total if not label else len(mails))
     if not mails:
+        if not label:
+            all_clear.confirm("mail")
         return (f"Non trovo email {label}." if label else f"{ctx.name}, nessuna email da leggere. Casella in ordine."), \
             {"mode": "face"}
     if label:
