@@ -19,7 +19,8 @@
 .w-thinking_tree .tt-node.done .tt-dot { border-color: var(--green); color: var(--green); }
 .w-thinking_tree .tt-node.fail .tt-dot { border-color: var(--red); color: var(--red); }
 .w-thinking_tree .tt-node.fail .tt-txt { text-decoration: line-through; text-decoration-color: rgba(255, 90, 90, 0.5); color: var(--text-faint); }
-.w-thinking_tree .tt-node.now .tt-dot { border-color: rgb(var(--tone)); color: rgb(var(--tone)); animation: tt-pulse 1.4s ease-in-out infinite; }
+.w-thinking_tree .tt-node.now .tt-dot { border-color: rgb(var(--tone)); color: rgb(var(--tone)); position: relative; }
+.w-thinking_tree .tt-node.now .tt-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 4px rgba(var(--tone), 0.15); opacity: 0; animation: wk-glow 1.4s ease-in-out infinite; }
 .w-thinking_tree .tt-node.now .tt-txt { color: var(--text); }
 .w-thinking_tree .tt-node.ask .tt-dot { border-color: var(--amber); color: var(--amber); }
 .w-thinking_tree .tt-node.final .tt-dot { border-color: var(--amber); color: var(--amber); }
@@ -28,5 +29,4 @@
 .w-thinking_tree .tt-final { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(var(--tone), 0.1); border: 1px solid rgba(var(--tone), 0.3); font-size: 13.5px; color: var(--text); }
 .w-thinking_tree .tt-final .wk-svg { width: 16px; height: 16px; flex: none; color: var(--amber); margin-top: 2px; }
 .w-thinking_tree .tt-final small { display: block; font: 600 9.5px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 2px; }
-@keyframes tt-pulse { 50% { box-shadow: 0 0 0 4px rgba(var(--tone), 0.15); } }
-@media (prefers-reduced-motion: reduce) { .w-thinking_tree .tt-node.now .tt-dot { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .w-thinking_tree .tt-node.now .tt-dot::after { animation: none; } }

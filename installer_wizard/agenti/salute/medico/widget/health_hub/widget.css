@@ -33,10 +33,10 @@
 
 .w-health_hub .hh-sig { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .w-health_hub .hh-sig li { padding: 3px 10px; border-radius: 999px; font-size: 11px; border: 1px solid rgba(255, 181, 71, 0.6); color: #ffd28a; }
-.w-health_hub .hh-sig li.alert { border-color: rgba(255, 77, 106, 0.8); color: #ff9aac; animation: hh-alert 1.6s ease-in-out infinite; }
+.w-health_hub .hh-sig li.alert { border-color: rgba(255, 77, 106, 0.8); color: #ff9aac; position: relative; }
+.w-health_hub .hh-sig li.alert::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: 0 0 12px rgba(255, 77, 106, 0.55); opacity: 0; animation: wk-glow 1.6s ease-in-out infinite; }
 
-@keyframes hh-alert { 50% { box-shadow: 0 0 12px rgba(255, 77, 106, 0.55); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .w-health_hub .hh-sig li.alert { animation: none; }
+  .w-health_hub .hh-sig li.alert::after { animation: none; }
 }

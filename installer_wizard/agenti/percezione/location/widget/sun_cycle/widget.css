@@ -1,5 +1,5 @@
 .w-sun_cycle .sc-arc { display: block; width: 100%; height: auto; margin: 2px 0 6px; overflow: visible; }
-.w-sun_cycle .sc-sun { fill: rgb(var(--tone)); filter: drop-shadow(0 0 6px rgb(var(--tone))); animation: sc-glow 3s ease-in-out infinite; }
+.w-sun_cycle .sc-sun { fill: rgb(var(--tone)); filter: drop-shadow(0 0 8px rgb(var(--tone))); }
 .w-sun_cycle .sc-moon { fill: #cbd5e1; opacity: 0.7; filter: drop-shadow(0 0 4px rgba(203, 213, 225, 0.6)); }
 .w-sun_cycle .sc-arc.night { opacity: 0.75; }
 .w-sun_cycle .sc-ends { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; }
@@ -15,5 +15,4 @@
 .w-sun_cycle .sc-day em { margin-left: auto; font: 600 10.5px var(--mono); font-style: normal; }
 .w-sun_cycle .sc-day em.up { color: var(--green); }
 .w-sun_cycle .sc-day em.down { color: var(--amber); }
-@keyframes sc-glow { 50% { filter: drop-shadow(0 0 10px rgb(var(--tone))); } }
 @media (prefers-reduced-motion: reduce) { .w-sun_cycle .sc-sun { animation: none; } }

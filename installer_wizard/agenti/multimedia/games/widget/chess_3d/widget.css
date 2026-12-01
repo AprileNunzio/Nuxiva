@@ -229,7 +229,7 @@
 
 @keyframes chess-busy {
   50% {
-    border-color: rgb(var(--tone));
+    opacity: 0.6;
   }
 }
 

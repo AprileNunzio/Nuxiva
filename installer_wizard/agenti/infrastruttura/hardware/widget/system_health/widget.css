@@ -3,7 +3,8 @@
 .w-system_health .sh-ic { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(var(--tone), 0.12); color: rgb(var(--tone)); }
 .w-system_health .sh-ic .wk-svg { width: 16px; height: 16px; }
 .w-system_health .sh-row.warn .sh-ic { background: rgba(255, 190, 70, 0.14); color: var(--amber); }
-.w-system_health .sh-row.bad .sh-ic { background: rgba(255, 90, 90, 0.16); color: var(--red); animation: sh-beat 1.4s ease-in-out infinite; }
+.w-system_health .sh-row.bad .sh-ic { background: rgba(255, 90, 90, 0.16); color: var(--red); position: relative; }
+.w-system_health .sh-row.bad .sh-ic::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 4px rgba(255, 90, 90, 0.15); opacity: 0; animation: wk-glow 1.4s ease-in-out infinite; }
 .w-system_health .sh-main { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .w-system_health .sh-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .w-system_health .sh-top b { font-weight: 500; font-size: 13px; color: var(--text); }
@@ -16,5 +17,4 @@
 .w-system_health .sh-spark polyline { fill: none; stroke: rgba(var(--tone), 0.8); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .w-system_health .sh-row.warn .sh-spark polyline { stroke: var(--amber); }
 .w-system_health .sh-row.bad .sh-spark polyline { stroke: var(--red); }
-@keyframes sh-beat { 50% { box-shadow: 0 0 0 4px rgba(255, 90, 90, 0.15); } }
-@media (prefers-reduced-motion: reduce) { .w-system_health .sh-row.bad .sh-ic { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .w-system_health .sh-row.bad .sh-ic::after { animation: none; } }

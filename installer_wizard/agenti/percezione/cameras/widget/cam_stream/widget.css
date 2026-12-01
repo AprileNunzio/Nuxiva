@@ -7,8 +7,8 @@
 .w-cam_stream .cs-rec { text-transform: uppercase; }
 .w-cam_stream .cs-rec::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--red); box-shadow: 0 0 6px var(--red); vertical-align: 1px; animation: wk-blink 1.6s ease-in-out infinite; }
 .w-cam_stream .cs-clock { font-variant-numeric: tabular-nums; }
-.w-cam_stream .cs-motion { box-shadow: 0 0 0 2px rgba(var(--tone), 0.85) inset, 0 0 26px rgba(var(--tone), 0.35); animation: cs-alarm 1.8s ease-in-out infinite; }
+.w-cam_stream .cs-motion { box-shadow: 0 0 0 2px rgba(var(--tone), 0.4) inset, 0 0 8px rgba(var(--tone), 0.15); }
+.w-cam_stream .cs-motion::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 2px rgba(var(--tone), 0.85) inset, 0 0 22px rgba(var(--tone), 0.35) inset; opacity: 0; animation: wk-glow 1.8s ease-in-out infinite; z-index: 1; }
 .w-cam_stream .cs-alert { position: absolute; z-index: 2; left: 50%; bottom: 10px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: rgba(var(--tone), 0.85); color: #fff; font: 600 10px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
 .w-cam_stream .cs-kv { margin-top: 10px; }
-@keyframes cs-alarm { 50% { box-shadow: 0 0 0 2px rgba(var(--tone), 0.4) inset, 0 0 8px rgba(var(--tone), 0.15); } }
-@media (prefers-reduced-motion: reduce) { .w-cam_stream .cs-motion, .w-cam_stream .cs-rec::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .w-cam_stream .cs-motion::after, .w-cam_stream .cs-rec::before { animation: none; } }

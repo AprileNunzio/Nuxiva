@@ -8,8 +8,12 @@
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   box-shadow: none;
-  text-shadow: 0 0 14px rgba(2, 6, 14, 0.95), 0 1px 2px rgba(2, 6, 14, 0.9);
+  text-shadow: 0 1px 0 rgba(2, 6, 14, 0.95);
 }
+
+.desk > .widget:not(.fullscreen):not(.takeover)::before { content: ""; position: absolute; inset: -14px; z-index: -1; pointer-events: none; border-radius: 32px;
+  background: radial-gradient(closest-side, rgba(2, 6, 14, 0.6), rgba(2, 6, 14, 0.38) 55%, rgba(2, 6, 14, 0)); }
+.desk > .widget.priority-overlay::before { background: radial-gradient(closest-side, rgba(2, 6, 14, 0.85), rgba(2, 6, 14, 0.6) 60%, rgba(2, 6, 14, 0)); }
 
 .widget > .w-body { position: relative; z-index: 2; }
 

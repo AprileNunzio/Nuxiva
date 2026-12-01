@@ -18,5 +18,5 @@
 .w-alarm .al-test .al-ring, .w-alarm .al-test .al-icon { animation-duration: 5.6s; }
 .w-alarm .al-test .al-icon { color: var(--amber); }
 @keyframes al-ring { from { transform: scale(0.72); opacity: 0.9; } to { transform: scale(1.6); opacity: 0; } }
-@keyframes al-beat { 50% { transform: scale(1.08); filter: drop-shadow(0 0 28px rgba(var(--tone), 0.8)); } }
+@keyframes al-beat { 50% { transform: scale(1.08); } }
 @media (prefers-reduced-motion: reduce) { .w-alarm .al-ring, .w-alarm .al-icon { animation: none; } .w-alarm .al-ring { opacity: 0.5; } .w-alarm .al-ring.r2, .w-alarm .al-ring.r3 { display: none; } }

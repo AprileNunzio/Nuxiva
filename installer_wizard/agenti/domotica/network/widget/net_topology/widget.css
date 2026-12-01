@@ -1,6 +1,6 @@
 .w-net_topology .nt-wrap { position: relative; width: 100%; color: rgb(var(--tone)); }
 .w-net_topology .nt-map { display: block; width: 100%; height: auto; overflow: visible; }
-.w-net_topology .nt-link { stroke: rgba(var(--tone), 0.45); stroke-width: 1.2; stroke-dasharray: 3 5; animation: nt-flow var(--d) linear infinite; }
+.w-net_topology .nt-link { stroke: rgba(var(--tone), 0.45); stroke-width: 1.2; stroke-dasharray: 3 5; }
 .w-net_topology .nt-link.off { stroke: rgba(255, 255, 255, 0.12); stroke-dasharray: 2 6; animation: none; }
 .w-net_topology .nt-node { cursor: pointer; outline: none; }
 .w-net_topology .nt-node circle { fill: rgba(5, 14, 26, 0.95); stroke: rgba(var(--tone), 0.7); stroke-width: 1.4; transition: stroke 0.2s, r 0.2s; }
@@ -18,6 +18,5 @@
 .w-net_topology .nt-hub text { fill: var(--text); font-weight: 600; }
 .w-net_topology .nt-halo { animation: nt-pulse 3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
 .w-net_topology .nt-info { min-height: 16px; margin-top: 4px; font: 11px var(--mono); color: var(--text-dim); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@keyframes nt-flow { to { stroke-dashoffset: -16; } }
 @keyframes nt-pulse { 50% { transform: scale(1.18); opacity: 0.6; } }
 @media (prefers-reduced-motion: reduce) { .w-net_topology .nt-link, .w-net_topology .nt-halo { animation: none; } }

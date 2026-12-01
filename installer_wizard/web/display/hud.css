@@ -91,9 +91,9 @@
 .wk-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 
 @keyframes wk-blink { 50% { opacity: 0.3; } }
-@keyframes wk-breathe { 50% { text-shadow: 0 0 18px rgba(var(--tone), 0.55), 0 1px 2px rgba(2, 6, 14, 0.9); } }
-.widget.essential.urgent { animation: wk-breathe 2.8s ease-in-out infinite; }
+@keyframes wk-glow { 50% { opacity: 1; } }
+.desk > .widget.essential.urgent::after { content: ""; position: absolute; inset: -14px; z-index: -1; pointer-events: none; border-radius: 32px; background: radial-gradient(closest-side, rgba(var(--tone), 0.22), rgba(var(--tone), 0)); opacity: 0; animation: wk-glow 2.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .wk-chip.live::before, .widget.essential.urgent { animation: none; }
+  .wk-chip.live::before, .desk > .widget.essential.urgent::after { animation: none; }
   .wk-bar > i, .wk-ring .value { transition: none; }
 }

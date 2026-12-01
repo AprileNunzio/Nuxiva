@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "title": {
+    "it": "Widget con animazioni e bagliori leggeri",
+    "en": "Widgets with lightweight animations and glows",
+    "fr": "Widgets aux animations et halos légers",
+    "es": "Widgets con animaciones y brillos ligeros"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Le pulsazioni, i lampeggi e i bagliori dei widget ora li disegna la scheda grafica: con 24 widget a schermo il lavoro di disegno a riposo scende da circa 1,5 secondi ogni 4 a quasi zero, con lo stesso aspetto.",
+      "en": "Widget pulses, blinks and glows are now drawn by the graphics card: with 24 widgets on screen the idle drawing work drops from about 1.5 seconds every 4 to almost zero, with the same look.",
+      "fr": "Les pulsations, clignotements et halos des widgets sont désormais dessinés par la carte graphique : avec 24 widgets à l'écran, le travail de dessin au repos passe d'environ 1,5 seconde toutes les 4 à presque zéro, avec le même rendu.",
+      "es": "Los pulsos, parpadeos y brillos de los widgets ahora los dibuja la tarjeta gráfica: con 24 widgets en pantalla el trabajo de dibujo en reposo baja de unos 1,5 segundos cada 4 a casi cero, con el mismo aspecto."
+    },
+    {
+      "it": "Il testo dei widget resta leggibile sopra l'avatar grazie a un alone scuro disegnato una volta sola, invece di un'ombra sfocata ricalcolata lettera per lettera.",
+      "en": "Widget text stays readable over the avatar thanks to a dark halo drawn once, instead of a blurred shadow recomputed letter by letter.",
+      "fr": "Le texte des widgets reste lisible au-dessus de l'avatar grâce à un halo sombre dessiné une seule fois, au lieu d'une ombre floue recalculée lettre par lettre.",
+      "es": "El texto de los widgets sigue siendo legible sobre el avatar gracias a un halo oscuro dibujado una sola vez, en lugar de una sombra difuminada recalculada letra por letra."
+    }
+  ]
+}
