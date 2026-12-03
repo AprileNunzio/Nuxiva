@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "title": {
+    "it": "Il consolidamento notturno del modello non si ferma più a chiedere conferma",
+    "en": "The nightly model consolidation no longer stops to ask for confirmation",
+    "fr": "La consolidation nocturne du modèle ne s'arrête plus pour demander confirmation",
+    "es": "La consolidación nocturna del modelo ya no se detiene a pedir confirmación"
+  },
+  "fixes": [
+    {
+      "it": "L'addestramento notturno falliva ogni volta perché chiedeva una conferma senza un terminale: ora parte già confermato.",
+      "en": "Nightly training failed every time because it asked for confirmation without a terminal: it now starts already confirmed.",
+      "fr": "L'entraînement nocturne échouait à chaque fois car il demandait une confirmation sans terminal : il démarre désormais déjà confirmé.",
+      "es": "El entrenamiento nocturno fallaba siempre porque pedía una confirmación sin terminal: ahora arranca ya confirmado."
+    }
+  ]
+}

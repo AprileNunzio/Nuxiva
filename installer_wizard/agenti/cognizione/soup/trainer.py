@@ -127,7 +127,7 @@ class SoupTrainer:
         with log_path.open("a", encoding="utf-8") as fh:
             fh.write(f"\n[{datetime.now():%Y-%m-%d %H:%M}] $ soup {' '.join(args)}\n")
         self.proc = await asyncio.create_subprocess_exec(
-            "nice", "-n", "15", str(SOUP_BIN), *args, cwd=str(WORK),
+            "nice", "-n", "15", str(SOUP_BIN), *args, cwd=str(WORK), stdin=asyncio.subprocess.DEVNULL,
             stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT)
         lines = []
         try:
@@ -183,7 +183,7 @@ class SoupTrainer:
             if on_gpu:
                 await self._unload_ollama()
             self.phase = "Addestramento LoRA"
-            await self._run("train", "--config", "soup.yaml", timeout=6 * 3600)
+            await self._run("train", "--config", "soup.yaml", "--yes", timeout=6 * 3600)
             self.phase = "Esportazione GGUF"
             try:
                 await self._run("export", "--model", "./output", "--format", "gguf", "--quant", "q4_k_m", timeout=3600)
