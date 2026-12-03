@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "title": {
+    "it": "Sicurezza: aggiornata una libreria di rete del gioco di scacchi 3D",
+    "en": "Security: updated a networking library used by the 3D chess game",
+    "fr": "Sécurité : bibliothèque réseau du jeu d'échecs 3D mise à jour",
+    "es": "Seguridad: biblioteca de red del ajedrez 3D actualizada"
+  },
+  "fixes": [
+    {
+      "it": "Corretta una vulnerabilità di esaurimento memoria nella libreria WebSocket usata dal gioco di scacchi 3D.",
+      "en": "Fixed a memory exhaustion vulnerability in the WebSocket library used by the 3D chess game.",
+      "fr": "Correction d'une vulnérabilité d'épuisement mémoire dans la bibliothèque WebSocket du jeu d'échecs 3D.",
+      "es": "Corregida una vulnerabilidad de agotamiento de memoria en la biblioteca WebSocket del ajedrez 3D."
+    }
+  ]
+}
