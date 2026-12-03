@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "title": {
+    "it": "Il tasto Stamp funziona anche sui server senza cartella dei supporti rimovibili",
+    "en": "The Print Screen key works on servers without a removable media folder",
+    "fr": "La touche Impr écran fonctionne aussi sur les serveurs sans dossier de supports amovibles",
+    "es": "La tecla Impr Pant funciona también en servidores sin carpeta de medios extraíbles"
+  },
+  "fixes": [
+    {
+      "it": "Il servizio degli screenshot non partiva su Debian server perché mancava la cartella /run/media: ora le cartelle assenti vengono ignorate e il tasto Stamp torna a salvare.",
+      "en": "The screenshot service did not start on Debian server because the /run/media folder was missing: missing folders are now skipped and Print Screen saves again.",
+      "fr": "Le service de captures d'écran ne démarrait pas sur Debian serveur car le dossier /run/media manquait : les dossiers absents sont désormais ignorés et Impr écran enregistre à nouveau.",
+      "es": "El servicio de capturas no arrancaba en Debian server porque faltaba la carpeta /run/media: ahora las carpetas ausentes se ignoran y Impr Pant vuelve a guardar."
+    }
+  ]
+}
