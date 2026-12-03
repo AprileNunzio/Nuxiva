@@ -171,7 +171,8 @@
     _place() {
       const { w, h } = this, narrow = w < h;
       if (document.body.classList.contains("desk-full") || document.body.classList.contains("presence-mini") || (this.presence && this.presence <= 0.35)) {
-        return narrow ? { x: w - 60, y: 56, s: 0.28 } : { x: w - 80, y: 72, s: 0.30 };
+        const m = miniSpot(w, h);
+        return { x: m.x, y: m.y, s: m.s };
       }
       if (this.mode === "focus") return narrow ? { x: w / 2, y: h * 0.17, s: 0.34 } : { x: w * 0.13, y: h * 0.3, s: 0.42 };
       const z = this.stage;
@@ -301,5 +302,12 @@
     }
   }
 
-  global.NuxivaAvatar = { choose, probe, setDevicePref, watchFps, ThoughtCore, MODES };
+  const HALO = 1.45;
+  function miniSpot(w, h) {
+    const narrow = w < h, s = narrow ? 0.28 : 0.30, r = Math.min(w, h) * 0.34 * s * HALO;
+    const clock = document.querySelector(".clock"), box = clock ? clock.getBoundingClientRect() : null;
+    const edge = narrow ? 14 : 26, top = box && box.height ? box.bottom + 10 : 20;
+    return { x: w - edge - r, y: top + r, s, r };
+  }
+  global.NuxivaAvatar = { miniSpot, choose, probe, setDevicePref, watchFps, ThoughtCore, MODES };
 })(window);

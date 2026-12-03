@@ -253,11 +253,18 @@
     dirty.forEach((c, i) => { c.el.style.transition = priors[i]; });
     return new Map(list.map((c) => [c, c.hs.get(width)]));
   }
+  function miniZone() {
+    const A = window.NuxivaAvatar, D = window.NuxivaDisplay;
+    if (!A || !A.miniSpot || document.body.matches(".desk-whiteboard") || !(document.body.matches(".presence-mini, .desk-full") || (D && D.presence === "mini"))) return [];
+    const m = A.miniSpot(window.innerWidth, window.innerHeight);
+    return [{ x: m.x - m.r, y: m.y - m.r, w: 2 * m.r, h: 2 * m.r }];
+  }
   const reserved = () => (document.body.matches(".desk-full, .desk-whiteboard") ? [] : [...document.querySelectorAll("[data-desk-reserve]:not([hidden])")])
     .filter((el) => getComputedStyle(el).display !== "none")
     .map((el) => el.getBoundingClientRect())
     .filter((r) => r.width > 0 && r.height > 0)
-    .map((r) => ({ x: r.left, y: r.top, w: r.width, h: r.height }));
+    .map((r) => ({ x: r.left, y: r.top, w: r.width, h: r.height }))
+    .concat(miniZone());
 
   function layoutFullscreen(ordered) {
     const full = ordered.find((c) => c.inst.fullscreen);

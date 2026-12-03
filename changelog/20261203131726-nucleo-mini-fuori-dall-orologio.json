@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "title": {
+    "it": "Il nucleo rimpicciolito non copre più l'orologio né i widget",
+    "en": "The shrunken core no longer covers the clock or the widgets",
+    "fr": "Le noyau réduit ne couvre plus l'horloge ni les widgets",
+    "es": "El núcleo reducido ya no cubre el reloj ni los widgets"
+  },
+  "fixes": [
+    {
+      "it": "Quando il nucleo si rimpicciolisce in alto a destra si posiziona sotto l'orologio e i widget gli lasciano sempre lo spazio.",
+      "en": "When the core shrinks to the top right it sits below the clock and widgets always leave it room.",
+      "fr": "Quand le noyau se réduit en haut à droite, il se place sous l'horloge et les widgets lui laissent toujours la place.",
+      "es": "Cuando el núcleo se reduce arriba a la derecha se coloca bajo el reloj y los widgets siempre le dejan espacio."
+    }
+  ]
+}
