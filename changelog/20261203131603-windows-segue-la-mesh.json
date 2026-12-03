@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "title": {
+    "it": "Il PC Windows si allinea alla versione della mesh",
+    "en": "The Windows PC aligns to the mesh version",
+    "fr": "Le PC Windows s'aligne sur la version du maillage",
+    "es": "El PC con Windows se alinea con la versión de la malla"
+  },
+  "features": [
+    {
+      "it": "L'assistente Windows installa esattamente la versione della mesh, anche acceso in ritardo, senza saltare a versioni più nuove e solo con firma verificata.",
+      "en": "The Windows assistant installs exactly the mesh version, even when started late, never jumping to newer versions and only with a verified signature.",
+      "fr": "L'assistant Windows installe exactement la version du maillage, même démarré en retard, sans sauter vers des versions plus récentes et seulement avec signature vérifiée.",
+      "es": "El asistente de Windows instala exactamente la versión de la malla, incluso si se inicia tarde, sin saltar a versiones más nuevas y solo con firma verificada."
+    }
+  ],
+  "fixes": []
+}

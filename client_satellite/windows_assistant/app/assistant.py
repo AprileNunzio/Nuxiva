@@ -131,6 +131,7 @@ class Assistant:
         if isinstance(reply.get("sync"), dict):
             self.doc_sync.apply_config(reply["sync"])
         self._agent_named(agent_name.clean(reply.get("assistant_name")))
+        self.updater.apply_plan(reply.get("reconcile"))
         for command in reply.get("commands") or []:
             if command == "identify":
                 self.ui.dispatch.post(self.ui.show_panel)

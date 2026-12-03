@@ -95,3 +95,41 @@ class TranslationTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PlanTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        root = Path(self.tmp.name)
+        for name, value in (("UPDATES_DIR", root), ("STATE_FILE", root / "state.json")):
+            patcher = mock.patch.object(updater, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        self.worker = updater.Updater(lambda text: None, lambda: None, lambda key, **v: key)
+
+    def test_garbage_plans_are_ignored(self):
+        for raw in (None, "x", {"action": "explode", "mesh": "9.0.0"}, {"action": "align", "mesh": "9.x"}, {"action": "align"}):
+            self.worker.apply_plan(raw)
+        self.assertIsNone(self.worker.plan)
+
+    def test_align_plan_wakes_and_pins(self):
+        self.worker.apply_plan({"action": "align", "mesh": "99.0.0"})
+        self.assertTrue(self.worker.wake.is_set())
+        self.assertEqual(self.worker.pin(), "99.0.0")
+        self.assertTrue(self.worker.allowed())
+
+    def test_hold_plan_blocks_checks_without_waking(self):
+        self.worker.apply_plan({"action": "hold", "mesh": "99.0.0", "reason": "backoff"})
+        self.assertFalse(self.worker.wake.is_set())
+        self.assertFalse(self.worker.allowed())
+
+    def test_no_plan_keeps_legacy_behaviour(self):
+        self.assertTrue(self.worker.allowed())
+        self.assertIsNone(self.worker.pin())
+
+    def test_stale_plan_is_ignored(self):
+        self.worker.apply_plan({"action": "hold", "mesh": "99.0.0"})
+        self.worker.plan["at"] -= updater.PLAN_TTL + 1
+        self.assertTrue(self.worker.allowed())
+        self.assertIsNone(self.worker.pin())

@@ -121,6 +121,22 @@ class LatestTest(unittest.TestCase):
         self.assertEqual(get.call_args.kwargs["accept"], "application/vnd.github+json")
 
 
+class PinTest(unittest.TestCase):
+    def found(self, *versions):
+        return [releases.Candidate(v, f"v{v}", {"manifest.json": "m", "manifest.sig": "s"}) for v in versions]
+
+    def test_pin_selects_exactly_the_mesh_version(self):
+        chosen = releases.choose(self.found("5.8.20", "5.8.22", "5.8.30"), "5.8.10", "5.8.22")
+        self.assertEqual(chosen.version, "5.8.22")
+
+    def test_pin_never_goes_beyond_or_below_the_mesh(self):
+        self.assertIsNone(releases.choose(self.found("5.8.30"), "5.8.10", "5.8.22"))
+        self.assertIsNone(releases.choose(self.found("5.8.20"), "5.8.25", "5.8.22"))
+
+    def test_without_pin_the_latest_is_chosen(self):
+        self.assertEqual(releases.choose(self.found("5.8.20", "5.8.30"), "5.8.10").version, "5.8.30")
+
+
 class StateTest(unittest.TestCase):
     def setUp(self):
         import tempfile

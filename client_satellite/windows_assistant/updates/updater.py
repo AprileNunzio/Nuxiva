@@ -17,6 +17,8 @@ CHECK_EVERY = 6 * 3600
 FIRST_CHECK = 300
 RETRY_DELAYS = (300, 900, 3600, 3 * 3600)
 NOTIFY_AFTER = 3
+PLAN_TTL = 48 * 3600
+PLAN_ACTIONS = frozenset({"align", "hold", "none"})
 SECURITY_CODES = frozenset({"invalid_signature", "hash_mismatch"})
 UPDATES_DIR = paths.DATA_DIR / "updates"
 STATE_FILE = UPDATES_DIR / "state.json"
@@ -61,6 +63,8 @@ class Updater(threading.Thread):
         self.wake = threading.Event()
         self.stop_flag = threading.Event()
         self.failures = 0
+        self.plan: dict | None = None
+        self.busy = False
         self.info = read_state()
         if self.info.get("target") == paths.VERSION:
             self.mark(state="idle", target=None, last_success=int(time.time()), last_error=None)
@@ -97,6 +101,32 @@ class Updater(threading.Thread):
     def check_now(self) -> None:
         self.wake.set()
 
+    def apply_plan(self, raw: object) -> None:
+        if not isinstance(raw, dict) or raw.get("action") not in PLAN_ACTIONS:
+            return
+        mesh = raw.get("mesh")
+        try:
+            if not isinstance(mesh, str):
+                return
+            manifest.version_key(mesh)
+        except manifest.UpdateRejected:
+            return
+        self.plan = {"action": raw["action"], "mesh": mesh, "at": time.time()}
+        if raw["action"] == "align" and not self.busy and not self.failures and manifest.newer(mesh, paths.VERSION):
+            self.wake.set()
+
+    def pin(self) -> str | None:
+        plan = self.plan
+        if plan and time.time() - plan["at"] < PLAN_TTL:
+            return plan["mesh"]
+        return None
+
+    def allowed(self) -> bool:
+        plan = self.plan
+        if not plan or time.time() - plan["at"] >= PLAN_TTL:
+            return True
+        return plan["action"] == "align"
+
     def delay(self) -> int:
         if not self.failures:
             return CHECK_EVERY
@@ -111,17 +141,21 @@ class Updater(threading.Thread):
         while not self.stop_flag.is_set():
             self.wake.clear()
             try:
-                self.cycle()
-                self.failures = 0
+                if self.allowed():
+                    self.busy = True
+                    self.cycle()
+                    self.failures = 0
             except UpdateCancelled:
                 return
             except UpdateFailure as failure:
                 self.fail(failure)
+            finally:
+                self.busy = False
             self.wake.wait(self.delay())
 
     def cycle(self) -> None:
         self.mark(state="checking", last_check=int(time.time()))
-        found = releases.latest(paths.VERSION, self.stop_flag)
+        found = releases.latest(paths.VERSION, self.stop_flag, self.pin())
         if found is None:
             self.mark(state="idle", target=None, last_error=None)
             return

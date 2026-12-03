@@ -53,8 +53,10 @@ def candidates(releases: object) -> list[Candidate]:
     return sorted(found, key=lambda item: manifest.version_key(item.version))
 
 
-def choose(found: list[Candidate], current: str) -> Candidate | None:
+def choose(found: list[Candidate], current: str, pin: str | None = None) -> Candidate | None:
     newer = [item for item in found if manifest.newer(item.version, current)]
+    if pin:
+        newer = [item for item in newer if item.version == pin]
     if not newer:
         return None
     signed = [item for item in newer if item.signed]
@@ -65,10 +67,10 @@ def choose(found: list[Candidate], current: str) -> Candidate | None:
     raise UpdateFailure("release_unsigned", newer[-1].tag)
 
 
-def latest(current: str, stop: threading.Event) -> Candidate | None:
+def latest(current: str, stop: threading.Event, pin: str | None = None) -> Candidate | None:
     raw = fetch.get(RELEASES, LIST_LIMIT, stop, accept=fetch.JSON)
     try:
         releases = json.loads(raw.decode("utf-8"))
     except (UnicodeDecodeError, ValueError) as exc:
         raise UpdateFailure("server_rejected", "release list unreadable") from exc
-    return choose(candidates(releases), current)
+    return choose(candidates(releases), current, pin)
