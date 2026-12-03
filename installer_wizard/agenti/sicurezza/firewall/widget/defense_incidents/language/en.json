@@ -33,6 +33,7 @@
     "simple_title": "What happened to the network",
     "say_n_one": "I turned away one attempt",
     "say_n_other": "I turned away {{n}} attempts",
-    "say_none": "No attempts, all quiet"
+    "say_none": "No attempts, all quiet",
+    "times": "×{{n}}"
   }
 }

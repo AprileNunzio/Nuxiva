@@ -52,12 +52,12 @@
       const last = k === LEVELS.length - 1, grid = wings(W, M, GAP, LEVELS[k]);
       const heights = measureAll(order, grid.colW), tops = grid.xs.map(() => top), spots = [];
       for (const card of order) {
-        const h = heights.get(card), spot = fit(grid, tops, h, bottom, obstacles, GAP) || (last ? lowest(grid, tops, h, obstacles, GAP) : null);
-        if (!spot) break;
+        const h = heights.get(card), spot = fit(grid, tops, h, bottom, obstacles, GAP);
+        if (!spot) { if (last) continue; break; }
         spots.push({ card, x: grid.xs[spot.i], y: spot.y, w: grid.colW, h });
         tops[spot.i] = spot.y + h + GAP;
       }
-      if (spots.length === order.length) return { spots, level: k };
+      if (last || spots.length === order.length) return { spots, level: k };
     }
     return { spots: [], level: -1 };
   }

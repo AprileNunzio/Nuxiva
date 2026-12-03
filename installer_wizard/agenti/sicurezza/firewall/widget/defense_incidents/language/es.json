@@ -33,6 +33,7 @@
     "simple_title": "Qué ha pasado en la red",
     "say_n_one": "He rechazado un intento",
     "say_n_other": "He rechazado {{n}} intentos",
-    "say_none": "Ningún intento, todo tranquilo"
+    "say_none": "Ningún intento, todo tranquilo",
+    "times": "×{{n}}"
   }
 }

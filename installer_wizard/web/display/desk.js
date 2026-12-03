@@ -346,13 +346,18 @@
     } else if (normal.length && portrait) {
       const avatarH = Math.round(H * 0.36);
       const portTop = TOP + avatarH + GAP;
+      const lowReserve = fixed.filter((r) => r.y > H / 2).reduce((y, r) => Math.min(y, r.y - GAP), BOTTOM);
+      const portBottom = Math.min(BOTTOM, lowReserve);
       const cols = Math.max(1, W >= 560 ? 2 : 1), colW = Math.floor((W - 2 * M - GAP * (cols - 1)) / cols);
       const colTops = Array(cols).fill(portTop);
       const heights = measureAll(normal, colW);
-      for (const c of normal) {
+      const portOrder = window.NuxivaDeskGrid.rotate(normal, 0, steady);
+      normal.forEach((c) => c.el.classList.add("hidden"));
+      for (const c of portOrder) {
         let chosen = 0;
         for (let i = 1; i < cols; i++) { if (colTops[i] < colTops[chosen]) chosen = i; }
         const w = colW, h = heights.get(c), x = M + chosen * (colW + GAP), y = colTops[chosen];
+        if (y + h > portBottom) continue;
         place(c, x, y, w);
         colTops[chosen] = y + h + GAP;
         blocked.push({ x, y, w, h });
@@ -361,6 +366,7 @@
     } else if (normal.length) {
       const availW = W - 2 * M;
       const order = window.NuxivaDeskGrid.rotate(normal, 0, steady);
+      normal.forEach((c) => c.el.classList.add("hidden"));
       const packed = window.NuxivaDeskGrid.pack({ order, W, M, GAP, top: TOP, bottom: BOTTOM, obstacles: blocked.concat(fixed), measureAll });
       for (const s of packed.spots) { place(s.card, s.x, s.y, s.w); blocked.push({ x: s.x, y: s.y, w: s.w, h: s.h }); }
       const leftBlocked = blocked.filter((b) => b.x < W / 2);
@@ -443,9 +449,6 @@
     if (!hooks.quiet) { hello(); setInterval(hello, 10000); }
     ["l", "r", "u", "d"].forEach((side) => { const g = document.createElement("div"); g.className = `edge-glow ${side}`; document.body.appendChild(g); });
     window.addEventListener("resize", scheduleLayout);
-    window.addEventListener("wheel", (e) => {
-      if (host && host.scrollHeight > host.clientHeight) host.scrollTop += e.deltaY;
-    }, { passive: true });
     window.addEventListener("nuxiva-policy", () => { render(allList); if (!hooks.quiet) hello(); });
     if (window.ResizeObserver) resizeObs = new ResizeObserver(resized);
     if (window.IntersectionObserver) sightObs = new IntersectionObserver(sight, { root: host, rootMargin: "25% 0px" });

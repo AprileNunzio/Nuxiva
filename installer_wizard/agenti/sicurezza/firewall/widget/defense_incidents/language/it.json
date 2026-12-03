@@ -33,6 +33,7 @@
     "simple_title": "Cosa è successo alla rete",
     "say_n_one": "Ho respinto un tentativo",
     "say_n_other": "Ho respinto {{n}} tentativi",
-    "say_none": "Nessun tentativo, tutto tranquillo"
+    "say_none": "Nessun tentativo, tutto tranquillo",
+    "times": "×{{n}}"
   }
 }

@@ -21,7 +21,7 @@
 .wk-chip.ok { color: var(--green); }
 
 .wk-hero { display: flex; align-items: flex-end; gap: 12px; }
-.wk-num { font-size: var(--wg-fs-hero); font-weight: 200; line-height: 0.9; letter-spacing: -0.04em; color: var(--hud-text); font-variant-numeric: tabular-nums; }
+.wk-num { font-size: var(--wg-fs-hero); font-weight: 300; line-height: 0.9; letter-spacing: -0.04em; color: var(--hud-text); font-variant-numeric: tabular-nums; }
 .wk-num small, .wk-num sup { font-size: 0.42em; font-weight: 300; letter-spacing: 0; color: var(--text-dim); }
 .wk-num sup { vertical-align: top; }
 .wk-num.sm { font-size: var(--wg-fs-value); }

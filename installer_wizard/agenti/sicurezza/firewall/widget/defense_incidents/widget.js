@@ -29,17 +29,25 @@
     },
     render(el, raw, ctx) {
       const d = raw && typeof raw === "object" ? raw : {};
-      const incidents = ctx.arr(d.incidents, 5).filter((i) => i && typeof i === "object");
+      const all = ctx.arr(d.incidents, 100).filter((i) => i && typeof i === "object");
+      const groups = new Map();
+      for (const i of all) {
+        const kind = KINDS.has(i.kind) ? i.kind : "port_scan";
+        const code = ctx.str(i.country, 2);
+        const place = i.origin === "lan" ? ctx.t("from_home") : code && CODE.test(code) ? `${flag(code)} ${country(code)}` : ctx.t("from_internet");
+        const level = LEVELS.has(i.level) ? i.level : "low";
+        const key = `${kind}|${place}|${level}`;
+        const hit = groups.get(key);
+        if (hit) hit.n += 1; else groups.set(key, { kind, place, level, n: 1 });
+      }
+      const incidents = [...groups.values()].slice(0, 5);
       const defenses = ctx.arr(d.defenses, 6).filter((i) => i && typeof i === "object" && DEFENSES.has(i.kind));
-      const head = ctx.head({ icon: "alert", label: ctx.t("label"), chip: incidents.length ? ctx.count("incidents", incidents.length) : "", live: incidents.length > 0, state: incidents.length ? "bad" : "" });
+      const head = ctx.head({ icon: "alert", label: ctx.t("label"), chip: all.length ? ctx.count("incidents", all.length) : "", live: all.length > 0, state: incidents.length ? "bad" : "" });
       if (!incidents.length && !defenses.length) { el.innerHTML = `${head}${ctx.empty(ctx.t("none"))}`; return; }
       el.innerHTML = `${head}
         <ul class="di-list">${incidents.map((i) => {
-          const kind = KINDS.has(i.kind) ? i.kind : "port_scan";
-          const code = ctx.str(i.country, 2);
-          const place = i.origin === "lan" ? ctx.t("from_home") : code && CODE.test(code) ? `${flag(code)} ${country(code)}` : ctx.t("from_internet");
-          const level = LEVELS.has(i.level) ? i.level : "low";
-          return `<li class="${level}"><b>${ctx.esc(ctx.t(`k_${kind}`))}</b><span>${ctx.esc(place)}</span></li>`;
+          const times = i.n > 1 ? `<em class="di-n">${ctx.esc(ctx.t("times", { n: i.n }))}</em>` : "";
+          return `<li class="${i.level}"><b>${ctx.esc(ctx.t(`k_${i.kind}`))}${times}</b><span>${ctx.esc(i.place)}</span></li>`;
         }).join("")}</ul>
         ${defenses.length ? `<h5 class="di-title">${ctx.esc(ctx.t("done"))}</h5><ul class="di-defs">${defenses.map((x) => `<li><span>${ctx.esc(ctx.t(`d_${x.kind}`))}</span><small>${ctx.esc(ctx.t("for", { t: left(ctx.num(x.expires) || 0, ctx) }))}</small></li>`).join("")}</ul>` : ""}`;
     },

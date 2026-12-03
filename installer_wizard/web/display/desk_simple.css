@@ -6,8 +6,8 @@
 .ws[data-say="warn"] { --tone: var(--wg-warn-rgb); }
 .ws[data-say="bad"] { --tone: var(--wg-bad-rgb); }
 .ws-text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.ws-title { font: 500 var(--wg-fs-micro)/1.2 var(--mono); letter-spacing: var(--wg-track); text-transform: uppercase; color: rgba(var(--tone), 0.85); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ws-say { font-size: var(--wg-fs-value); line-height: 1.15; font-weight: 300; letter-spacing: -0.01em; color: var(--text); overflow-wrap: break-word; hyphens: manual; text-wrap: balance; background: var(--wg-ink); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.ws-title { font: 500 var(--wg-fs-micro)/1.2 var(--mono); letter-spacing: var(--wg-track); text-transform: uppercase; color: rgba(var(--tone), 1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ws-say { font-size: var(--wg-fs-value); line-height: 1.15; font-weight: 500; text-shadow: none; letter-spacing: -0.01em; color: var(--text); overflow-wrap: break-word; hyphens: manual; text-wrap: balance; background: var(--wg-ink); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .widget.simple > .w-body { margin-top: 6px; font-size: var(--wg-fs-body); }
 .widget.simple .wk-head > .wk-svg, .widget.simple .wk-head > .wk-k, .widget.simple .wk-head > .wk-n { display: none; }
 .widget.simple .wk-head { margin-bottom: 4px; }

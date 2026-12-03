@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "title": {
+    "it": "Pagina 80 sempre a schermo intero, più leggibile e senza ripetizioni",
+    "en": "Page 80 always fits the screen, easier to read and without repetition",
+    "fr": "Page 80 toujours à l'écran, plus lisible et sans répétitions",
+    "es": "Página 80 siempre en pantalla, más legible y sin repeticiones"
+  },
+  "fixes": [
+    {
+      "it": "Niente più barra di scorrimento: i widget che non entrano restano nascosti invece di allungare la pagina.",
+      "en": "No more scrollbar: widgets that do not fit stay hidden instead of stretching the page.",
+      "fr": "Plus de barre de défilement : les widgets qui ne tiennent pas restent masqués au lieu d'allonger la page.",
+      "es": "Sin barra de desplazamiento: los widgets que no caben quedan ocultos en lugar de alargar la página."
+    },
+    {
+      "it": "Titoli più spessi e testi più chiari e grandi, più facili da leggere su sfondo scuro.",
+      "en": "Thicker titles and lighter, larger text, easier to read on a dark background.",
+      "fr": "Titres plus épais et textes plus clairs et plus grands, plus faciles à lire sur fond sombre.",
+      "es": "Títulos más gruesos y textos más claros y grandes, más fáciles de leer sobre fondo oscuro."
+    },
+    {
+      "it": "Gli attacchi identici sono raggruppati in una sola riga con il numero di volte.",
+      "en": "Identical attacks are grouped in a single line with a counter.",
+      "fr": "Les attaques identiques sont regroupées sur une seule ligne avec un compteur.",
+      "es": "Los ataques idénticos se agrupan en una sola línea con un contador."
+    },
+    {
+      "it": "Il pulsante Media e Periferiche Web non copre più gli altri widget.",
+      "en": "The Web Media and Peripherals button no longer covers other widgets.",
+      "fr": "Le bouton Médias et périphériques Web ne recouvre plus les autres widgets.",
+      "es": "El botón de medios y periféricos web ya no cubre otros widgets."
+    }
+  ]
+}

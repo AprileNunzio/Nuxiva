@@ -33,6 +33,7 @@
     "simple_title": "Ce qui s'est passé sur le réseau",
     "say_n_one": "J'ai repoussé une tentative",
     "say_n_other": "J'ai repoussé {{n}} tentatives",
-    "say_none": "Aucune tentative, tout est calme"
+    "say_none": "Aucune tentative, tout est calme",
+    "times": "×{{n}}"
   }
 }

@@ -74,6 +74,8 @@
     PageText.plain(status, "");
   }
 
+  if (window.ResizeObserver) new ResizeObserver(() => window.NuxivaDesk?.relayout()).observe(panel);
+
   function apply(policy) {
     const previous = D.remoteMedia;
     D.remoteMedia = policy;
@@ -87,6 +89,7 @@
     if (!previous?.camera_probe && policy.camera_probe && lease) scheduleProbe();
     if (previous?.microphone && !policy.microphone) D.Ear.disableRemote();
     panel.hidden = !policy.camera_preview && !policy.microphone;
+    window.NuxivaDesk?.relayout();
     camera.hidden = !policy.camera_preview;
     probe.hidden = !policy.camera_probe || !stream;
     microphone.hidden = !policy.microphone;
