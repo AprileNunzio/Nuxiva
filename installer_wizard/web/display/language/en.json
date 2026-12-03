@@ -5,6 +5,7 @@
     "version": "2.0.0"
   },
   "dictionary": {
+    "remote_locked_hint": "Widgets stay hidden on this device until I recognise you: open the webcam panel and look at the camera, sign in as an administrator over HTTPS or turn on the remote display in the display settings.",
     "remote_media_probe": "Test recognition (send one frame)",
     "remote_media_probe_auto": "Automatic recognition on: look at the webcam.",
     "remote_media_probe_working": "Checking…",

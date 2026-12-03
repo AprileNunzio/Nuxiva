@@ -184,9 +184,9 @@
       }
       ws = null;
       wsFails++;
-      if (wsFails % 5 === 1) report(false, `servizio di ascolto non raggiungibile da ${location.host}/ws/ear (codice ${e.code}, tentativo ${wsFails})`);
+      if (wsFails === 3 || wsFails % 30 === 0) report(false, `servizio di ascolto non raggiungibile da ${location.host}/ws/ear (codice ${e.code}, tentativo ${wsFails})`);
       setState("off", ["ear_reconnecting", {}]);
-      setTimeout(connect, 3000);
+      setTimeout(connect, Math.min(60000, 1500 * 2 ** Math.min(wsFails, 6)) + Math.floor(Math.random() * 1000));
     };
     sock.onmessage = (e) => {
       stats.msgs++;

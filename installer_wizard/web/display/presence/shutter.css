@@ -118,3 +118,22 @@ body.nucleus-only[data-gate="on"] .privacy-veil {
 .w-dg-btn:hover {
   background: rgba(14, 165, 233, 0.36);
 }
+
+.remote-lock-hint {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(92vw, 560px);
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(2, 6, 23, 0.82);
+  color: #e0f2fe;
+  font-size: clamp(12px, 1.6vw, 14px);
+  line-height: 1.45;
+  text-align: center;
+  z-index: 40;
+  pointer-events: none;
+}

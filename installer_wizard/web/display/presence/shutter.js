@@ -126,6 +126,19 @@
     if (changed) window.dispatchEvent(new CustomEvent("nuxiva:audience", { detail: { kind: value } }));
   }
 
+  let lockHint = null;
+  function hint(show) {
+    if (!show) { if (lockHint) lockHint.hidden = true; return; }
+    if (!lockHint) {
+      lockHint = document.createElement("p");
+      lockHint.className = "remote-lock-hint";
+      lockHint.setAttribute("role", "status");
+      document.body.appendChild(lockHint);
+    }
+    lockHint.textContent = t("remote_locked_hint", "");
+    lockHint.hidden = !lockHint.textContent;
+  }
+
   function gate(audience) {
     document.body.dataset.gate = audience && audience.gate === true ? "on" : "off";
   }
@@ -136,6 +149,8 @@
     gate(audience);
     const resolved = effectiveKind(audience && audience.kind, state);
     apply(resolved, audience?.browser_desk === true && audience.gate === false);
+    const D = window.NuxivaDisplay;
+    hint(!!(D && !D.local) && audience?.gate === true && document.body.classList.contains("nucleus-only"));
   });
   window.NuxivaShutter = Object.freeze({ get kind() { return kind; }, apply, syncCards });
 })();

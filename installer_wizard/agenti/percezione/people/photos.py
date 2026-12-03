@@ -21,6 +21,18 @@ def delete_photo(folder: Path, photo_id: str, kind_of) -> None:
             shutil.copyfile(remaining[0], primary)
 
 
+def primary_twin(folder: Path) -> str:
+    primary = folder / "photo.jpg"
+    if not primary.is_file():
+        return ""
+    size = primary.stat().st_size
+    digest = hashlib.sha256(primary.read_bytes()).digest()
+    for path in (folder / "photos").glob("*.jpg"):
+        if path.is_file() and path.stat().st_size == size and hashlib.sha256(path.read_bytes()).digest() == digest:
+            return path.name
+    return ""
+
+
 def clear_samples(folder: Path) -> int:
     removed = 0
     for name in ("embeddings.npy", "embeddings_ir.npy"):

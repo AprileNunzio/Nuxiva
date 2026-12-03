@@ -5,6 +5,7 @@
     "version": "2.0.0"
   },
   "dictionary": {
+    "remote_locked_hint": "Su questo dispositivo i widget restano nascosti finché non ti riconosco: apri il pannello della webcam e guarda la telecamera, entra come amministratore in HTTPS oppure attiva il display remoto nelle impostazioni del display.",
     "remote_media_probe": "Verifica riconoscimento (invia un fotogramma)",
     "remote_media_probe_auto": "Riconoscimento automatico attivo: guarda la webcam.",
     "remote_media_probe_working": "Verifica in corso…",

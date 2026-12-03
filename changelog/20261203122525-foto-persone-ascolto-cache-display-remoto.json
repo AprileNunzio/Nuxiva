@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "title": {
+    "it": "Foto delle persone, ascolto meno rumoroso, disco più pulito e avviso sul display remoto",
+    "en": "People photos, quieter listening, cleaner disk and a hint on the remote display",
+    "fr": "Photos des personnes, écoute moins bruyante, disque plus propre et aide sur l'écran distant",
+    "es": "Fotos de personas, escucha menos ruidosa, disco más limpio y aviso en la pantalla remota"
+  },
+  "fixes": [
+    {
+      "it": "Nella scheda di una persona la foto principale non compare più due volte e, una volta cancellata, non ritorna.",
+      "en": "In a person's card the main photo no longer appears twice and, once deleted, does not come back.",
+      "fr": "Dans la fiche d'une personne, la photo principale n'apparaît plus deux fois et ne revient plus une fois supprimée.",
+      "es": "En la ficha de una persona la foto principal ya no aparece dos veces y, una vez borrada, no vuelve."
+    },
+    {
+      "it": "Quando la pagina perde il collegamento all'ascolto ritenta con attese crescenti e segnala il problema molto più di rado.",
+      "en": "When the page loses its connection to listening it retries with growing waits and reports the problem far less often.",
+      "fr": "Quand la page perd la connexion à l'écoute, elle réessaie avec des attentes croissantes et signale le problème bien plus rarement.",
+      "es": "Cuando la página pierde la conexión con la escucha reintenta con esperas crecientes y avisa del problema mucho menos."
+    },
+    {
+      "it": "La manutenzione svuota la cache dei pacchetti Python quando supera 1 GB e, se il disco è quasi pieno, rimuove i file intermedi della compilazione nativa.",
+      "en": "Maintenance empties the Python package cache when it exceeds 1 GB and, when the disk is almost full, removes the native build intermediate files.",
+      "fr": "La maintenance vide le cache des paquets Python au-delà de 1 Go et, si le disque est presque plein, supprime les fichiers intermédiaires de la compilation native.",
+      "es": "El mantenimiento vacía la caché de paquetes de Python cuando supera 1 GB y, si el disco está casi lleno, borra los archivos intermedios de la compilación nativa."
+    },
+    {
+      "it": "Su un dispositivo remoto con i widget nascosti compare un avviso che spiega come sbloccarli.",
+      "en": "On a remote device with hidden widgets a hint explains how to unlock them.",
+      "fr": "Sur un appareil distant aux widgets masqués, un message explique comment les débloquer.",
+      "es": "En un dispositivo remoto con los widgets ocultos aparece un aviso que explica cómo desbloquearlos."
+    }
+  ]
+}

@@ -240,7 +240,9 @@ async def admin_person_photos(slug: str, _: str = Depends(require_admin)):
     photos_dir.mkdir(parents=True, exist_ok=True)
     items = []
     primary = d / "photo.jpg"
-    if primary.is_file():
+    from agenti.people.photos import primary_twin
+    twin = primary_twin(d)
+    if primary.is_file() and not twin:
         stat = primary.stat()
         items.append({
             "id": "photo_primary",
@@ -256,7 +258,7 @@ async def admin_person_photos(slug: str, _: str = Depends(require_admin)):
         items.append({
             "id": f.name,
             "filename": f.name,
-            "is_primary": False,
+            "is_primary": f.name == twin,
             "url": f"/api/people/{clean}/photos/{f.name}",
             "kind": views.kind_of(f.stem),
             "created_at": stat.st_mtime,

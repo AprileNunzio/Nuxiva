@@ -5,6 +5,7 @@
     "version": "2.0.0"
   },
   "dictionary": {
+    "remote_locked_hint": "En este dispositivo los widgets siguen ocultos hasta que te reconozca: abre el panel de la webcam y mira la cámara, entra como administrador por HTTPS o activa la pantalla remota en los ajustes de la pantalla.",
     "remote_media_probe": "Probar reconocimiento (enviar un fotograma)",
     "remote_media_probe_auto": "Reconocimiento automático activo: mira a la webcam.",
     "remote_media_probe_working": "Verificando…",

@@ -5,6 +5,7 @@
     "version": "2.0.0"
   },
   "dictionary": {
+    "remote_locked_hint": "Sur cet appareil, les widgets restent masqués tant que je ne vous reconnais pas : ouvrez le panneau webcam et regardez la caméra, connectez-vous en administrateur en HTTPS ou activez l'écran distant dans les réglages de l'écran.",
     "remote_media_probe": "Tester la reconnaissance (envoyer une image)",
     "remote_media_probe_auto": "Reconnaissance automatique active : regardez la webcam.",
     "remote_media_probe_working": "Vérification en cours…",
