@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import time
 
-from agenti.cameras import enroll
+from agenti.cameras import enroll, netguard, secret_source
 from agenti.cameras.cameras import CAM_DIR, cameras
 from agenti.cameras.segments import SegmentError, strip_audio, video_args
 from agenti.nvr.archive import archive
@@ -19,8 +19,7 @@ def _source_args(cam: dict) -> list:
     if cam["kind"] == "webcam":
         dev = cam["url"] or "0"
         return ["-f", "v4l2", "-i", dev if dev.startswith("/dev/") else f"/dev/video{dev}"]
-    return ["-rtsp_transport", "tcp", "-i", cam["url"]] if cam["url"].lower().startswith(("rtsp://", "rtsps://")) \
-        else ["-i", cam["url"]]
+    return secret_source.input_args(cam["url"])
 
 
 def _nvr_settings() -> dict:
@@ -67,10 +66,15 @@ class Recorder:
                 *video_args(cam), *(["-c:a", "aac"] if self._audio_ok(cam) else ["-an"]), "-f", "segment", "-segment_time", str(SEGMENT_SECONDS),
                 "-reset_timestamps", "1", "-segment_format_options", "movflags=+faststart", "-strftime", "1", str(incoming / "seg_%Y%m%d_%H%M%S.mp4")]
         try:
-            proc = await asyncio.create_subprocess_exec(*args, stdout=asyncio.subprocess.DEVNULL,
-                                                        stderr=asyncio.subprocess.PIPE)
-        except OSError as exc:
-            store.event("WARN", f"Telecamera {cam['name']}: avvio registrazione non riuscito ({exc})", "cameras")
+            feed = None if cam["kind"] == "webcam" else secret_source.feed(cam["url"])
+            proc = await asyncio.create_subprocess_exec(*args, stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.PIPE,
+                                                        stdin=asyncio.subprocess.PIPE if feed else asyncio.subprocess.DEVNULL)
+            if feed:
+                proc.stdin.write(feed)
+                await proc.stdin.drain()
+                proc.stdin.close()
+        except (OSError, ConnectionError) as exc:
+            store.event("WARN", f"Telecamera {cam['name']}: avvio registrazione non riuscito ({netguard.redact(str(exc), cam['url'])})", "cameras")
             return
         self.procs[cam["id"]] = {"proc": proc, "sig": self._sig_of(cam)}
         task = asyncio.create_task(self._watch(cam, proc))
@@ -84,7 +88,7 @@ class Recorder:
         while line := await proc.stderr.readline():
             text = line.decode("utf-8", "replace").strip()
             if text:
-                tail.append("".join(ch if ch.isprintable() else " " for ch in text)[:200])
+                tail.append(netguard.redact("".join(ch if ch.isprintable() else " " for ch in text), cam["url"])[:200])
         code = await proc.wait()
         if code in (0, -15, 255) and not tail:
             self.backoff.pop(cam["id"], None)

@@ -10,7 +10,7 @@ import unicodedata
 from fastapi.responses import Response, StreamingResponse
 
 from config import env_get
-from agenti.cameras import options, capture
+from agenti.cameras import options, capture, secret_source
 from agenti.cameras.cameras import cameras
 from agenti.vision.proxy import frame, ir_frame, vision_stream
 from agenti.vision.webcams import webcams
@@ -124,10 +124,8 @@ def match(text: str, rows: list[dict] | None = None) -> list[dict]:
 
 def ffmpeg_input(source: dict) -> list[str]:
     target = source["device"]
-    if source["kind"] == "ip" and target.lower().startswith(("rtsp://", "rtsps://")):
-        return ["-rtsp_transport", "tcp", "-i", target]
     if source["kind"] == "ip":
-        return ["-i", target]
+        return secret_source.input_args(target)
     path = target if target.startswith("/dev/") else f"/dev/video{target}"
     mode = source.get("capture_mode") or {}
     negotiated = []
@@ -136,6 +134,10 @@ def ffmpeg_input(source: dict) -> list[str]:
     if mode.get("width") and mode.get("height"):
         negotiated += ["-video_size", f"{int(mode['width'])}x{int(mode['height'])}"]
     return ["-f", "v4l2", *negotiated, "-i", path]
+
+
+def ffmpeg_feed(source: dict) -> bytes | None:
+    return secret_source.feed(source["device"]) if source["kind"] == "ip" else None
 
 
 def ffmpeg_command(source: dict, fps: int, width: int, single: bool = False) -> list[str]:
@@ -163,7 +165,7 @@ async def stream(source: dict):
     if _active["count"] >= limit:
         raise RuntimeError("Troppe telecamere in diretta: chiudine una")
     command = ffmpeg_command(source, fps, max(width, 1280))
-    first = await capture.snapshot(source["id"], command)
+    first = await capture.snapshot(source["id"], command, ffmpeg_feed(source))
     if not first:
         raise RuntimeError("Flusso della telecamera non disponibile")
     _active["count"] += 1
@@ -176,7 +178,7 @@ async def stream(source: dict):
                 if data:
                     yield b"--frame\r\nContent-Type: image/jpeg\r\nContent-Length: " + str(len(data)).encode() + b"\r\n\r\n" + data + b"\r\n"
                 await asyncio.sleep(1 / fps)
-                data = await capture.snapshot(source["id"], command)
+                data = await capture.snapshot(source["id"], command, ffmpeg_feed(source))
                 if not data:
                     break
         finally:
@@ -195,13 +197,13 @@ async def snapshot_bytes(source: dict) -> bytes | None:
         command = ffmpeg_command(source, fps, max(width, 1280))
     except RuntimeError:
         return None
-    result = await capture.snapshot(source["id"], command)
+    result = await capture.snapshot(source["id"], command, ffmpeg_feed(source))
     return result or None
 
 
-def run_once(command: list[str]) -> bytes:
+def run_once(command: list[str], feed: bytes | None = None) -> bytes:
     try:
-        return subprocess.run(command, capture_output=True, timeout=SNAPSHOT_TIMEOUT, check=False).stdout
+        return subprocess.run(command, input=feed, capture_output=True, timeout=SNAPSHOT_TIMEOUT, check=False).stdout
     except (OSError, subprocess.SubprocessError):
         return b""
 

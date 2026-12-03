@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "title": {
+    "it": "Le password delle telecamere non sono più visibili nell'elenco dei processi",
+    "en": "Camera passwords are no longer visible in the process list",
+    "fr": "Les mots de passe des caméras ne sont plus visibles dans la liste des processus",
+    "es": "Las contraseñas de las cámaras ya no son visibles en la lista de procesos"
+  },
+  "fixes": [
+    {
+      "it": "Utente e password delle telecamere di rete non compaiono più nella riga di comando dei processi video, leggibile da qualunque utente locale: l'indirizzo arriva al processo da un canale privato e i messaggi di errore lo mascherano.",
+      "en": "Network camera user names and passwords no longer appear in the video processes' command line, which any local user could read: the address reaches the process through a private channel and error messages mask it.",
+      "fr": "Les identifiants des caméras réseau n'apparaissent plus dans la ligne de commande des processus vidéo, lisible par tout utilisateur local : l'adresse arrive au processus par un canal privé et les messages d'erreur la masquent.",
+      "es": "El usuario y la contraseña de las cámaras de red ya no aparecen en la línea de comandos de los procesos de vídeo, legible por cualquier usuario local: la dirección llega al proceso por un canal privado y los mensajes de error la ocultan."
+    }
+  ]
+}

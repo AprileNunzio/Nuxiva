@@ -1,4 +1,5 @@
 import asyncio
+import hashlib
 import time
 
 IDLE_SECONDS = 20.0
@@ -6,8 +7,9 @@ MAX_BUFFER = 6_000_000
 
 
 class CameraCapture:
-    def __init__(self, command):
+    def __init__(self, command, feed=None):
         self.command = command
+        self.feed = feed
         self.latest = b""
         self.updated = 0.0
         self.requested = time.monotonic()
@@ -32,7 +34,12 @@ class CameraCapture:
         try:
             process = await asyncio.create_subprocess_exec(
                 *self.command, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL,
+                stdin=asyncio.subprocess.PIPE if self.feed else asyncio.subprocess.DEVNULL,
             )
+            if self.feed:
+                process.stdin.write(self.feed)
+                await process.stdin.drain()
+                process.stdin.close()
             buffer = bytearray()
             while time.monotonic() - self.requested < IDLE_SECONDS:
                 try:
@@ -53,7 +60,7 @@ class CameraCapture:
                     self.ready.set()
                 if len(buffer) > MAX_BUFFER:
                     buffer.clear()
-        except OSError:
+        except (OSError, ConnectionError):
             self.latest = b""
         finally:
             if process is not None:
@@ -69,13 +76,13 @@ class CameraCapture:
 _captures = {}
 
 
-async def snapshot(source_id, command):
-    key = (source_id, tuple(command))
+async def snapshot(source_id, command, feed=None):
+    key = (source_id, tuple(command), hashlib.sha256(feed).hexdigest() if feed else "")
     for old_key, capture in list(_captures.items()):
         if capture.task is not None and capture.task.done() and time.monotonic() - capture.requested > IDLE_SECONDS:
             _captures.pop(old_key, None)
     capture = _captures.get(key)
     if capture is None:
-        capture = CameraCapture(command)
+        capture = CameraCapture(command, feed)
         _captures[key] = capture
     return await capture.read()

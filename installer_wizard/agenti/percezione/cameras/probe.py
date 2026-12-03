@@ -28,7 +28,8 @@ def grab(url: str) -> tuple[bytes, str]:
     command = [exe, "-nostdin", "-loglevel", "error", *live.ffmpeg_input({"kind": "ip", "device": url}), "-frames:v", "1",
                "-f", "image2", "-c:v", "mjpeg", "pipe:1"]
     try:
-        result = subprocess.run(command, capture_output=True, timeout=TIMEOUT, check=False)
+        result = subprocess.run(command, input=live.ffmpeg_feed({"kind": "ip", "device": url}), capture_output=True,
+                                timeout=TIMEOUT, check=False)
     except subprocess.TimeoutExpired:
         return b"", "nessuna risposta entro il tempo limite"
     except OSError as exc:
