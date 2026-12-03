@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/valve_open",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Y a-t-il des vannes ouvertes ?",
+    "say_one": "Vanne ouverte : {{name}}",
+    "say_other": "{{n}} vannes ouvertes",
+    "none": "Rien à signaler",
+    "more_one": "et un autre",
+    "more_other": "et {{n}} autres"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/siren_on",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "¿Suena una sirena?",
+    "say_one": "{{name}} está sonando",
+    "say_other": "{{n}} sirenas están sonando",
+    "none": "Nada que señalar",
+    "more_one": "y uno más",
+    "more_other": "y {{n}} más"
+  }
+}

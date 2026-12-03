@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/aqi_poor",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "How is the air quality?",
+    "say_one": "Poor air quality: index {{value}}",
+    "say_other": "Poor air quality in {{n}} places",
+    "none": "Nothing to report",
+    "more_one": "and one more",
+    "more_other": "and {{n}} more",
+    "side_low": "below normal",
+    "side_high": "above normal"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "pm25_high",
+  "name": "Polveri sottili PM2.5",
+  "icon": "🌫",
+  "priority": 42,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "pm25_high",
+    "pm2.5",
+    "polveri sottili"
+  ],
+  "description": "Segnala quando le polveri sottili PM2.5 di una stanza o dell'esterno superano i valori consigliati, con il livello misurato. Compare solo quando l'aria è carica.",
+  "tone": "amber",
+  "refresh": 120,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 64,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 42
+    }
+  },
+  "simple": {
+    "icon": "fog",
+    "mode": "collapse"
+  }
+}

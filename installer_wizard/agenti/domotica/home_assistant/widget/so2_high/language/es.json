@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/so2_high",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "¿El dióxido de azufre está alto?",
+    "say_one": "Dióxido de azufre alto: {{value}}",
+    "say_other": "Dióxido de azufre alto en {{n}} lugares",
+    "none": "Nada que señalar",
+    "more_one": "y uno más",
+    "more_other": "y {{n}} más",
+    "side_low": "por debajo de lo normal",
+    "side_high": "por encima de lo normal"
+  }
+}

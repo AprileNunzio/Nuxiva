@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/vibration_detected",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Are there vibrations?",
+    "say_one": "Vibration detected by {{name}}",
+    "say_other": "Vibration detected by {{n}} sensors",
+    "none": "Nothing to report",
+    "more_one": "and one more",
+    "more_other": "and {{n}} more"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/aqi_poor",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "¿Cómo está la calidad del aire?",
+    "say_one": "Calidad del aire deficiente: índice {{value}}",
+    "say_other": "Calidad del aire deficiente en {{n}} lugares",
+    "none": "Nada que señalar",
+    "more_one": "y uno más",
+    "more_other": "y {{n}} más",
+    "side_low": "por debajo de lo normal",
+    "side_high": "por encima de lo normal"
+  }
+}

@@ -1,0 +1,17 @@
+.wf-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.wf-item { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; animation: wf-in 0.45s ease-out both; animation-delay: calc(var(--i) * 55ms); }
+.wf-ico { position: relative; display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 11px; color: rgb(var(--tone)); background: rgba(var(--tone), 0.12); }
+.wf-ico svg { width: 17px; height: 17px; }
+.wf-ico i { position: absolute; inset: -3px; border-radius: 14px; border: 1.5px solid rgb(var(--tone)); opacity: 0; animation: wf-ring 2.6s ease-out infinite; }
+.wf-item.crit .wf-ico { color: var(--red); background: rgba(255, 90, 90, 0.12); }
+.wf-item.crit .wf-ico i { border-color: var(--red); }
+.wf-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wf-text b { font-size: 13px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wf-text small { font-size: 11px; color: var(--text-dim); }
+.wf-item.crit .wf-text small:first-of-type { color: var(--red); }
+.wf-val { font-size: 18px; color: var(--text); white-space: nowrap; }
+.wf-item.crit .wf-val { color: var(--red); }
+.wf-foot { margin: 10px 0 0; font-size: 11px; color: var(--text-faint); }
+@keyframes wf-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes wf-ring { from { transform: scale(0.9); opacity: 0.55; } to { transform: scale(1.3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wf-item, .wf-ico i { animation: none; } }

@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/rain_heavy",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Sta piovendo forte?",
+    "say_one": "Pioggia intensa: {{value}}",
+    "say_other": "Pioggia intensa in {{n}} punti",
+    "none": "Niente da segnalare",
+    "more_one": "e un altro",
+    "more_other": "e altri {{n}}",
+    "side_low": "sotto il normale",
+    "side_high": "sopra il normale"
+  }
+}

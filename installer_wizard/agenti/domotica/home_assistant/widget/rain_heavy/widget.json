@@ -1,0 +1,32 @@
+{
+  "id": "rain_heavy",
+  "name": "Pioggia intensa",
+  "icon": "🌧",
+  "priority": 50,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "rain_heavy",
+    "pioggia",
+    "pluviometro"
+  ],
+  "description": "Segnala quando il pluviometro misura pioggia intensa, con i millimetri all'ora.",
+  "tone": "amber",
+  "refresh": 120,
+  "category": "info",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 72,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 50
+    }
+  },
+  "simple": {
+    "icon": "rain",
+    "mode": "collapse"
+  }
+}

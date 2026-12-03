@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/cold_alert",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "¿Hay frío anómalo?",
+    "say_one": "Frío anómalo en {{area}}",
+    "say_other": "Frío anómalo en {{n}} lugares",
+    "none": "Nada que señalar",
+    "more_one": "y uno más",
+    "more_other": "y {{n}} más"
+  }
+}

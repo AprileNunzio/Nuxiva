@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/noise_loud",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Y a-t-il du bruit à la maison ?",
+    "say_one": "Bruit fort dans {{area}} : {{value}}",
+    "say_other": "Bruit fort dans {{n}} pièces",
+    "none": "Rien à signaler",
+    "more_one": "et un autre",
+    "more_other": "et {{n}} autres",
+    "side_low": "sous la normale",
+    "side_high": "au-dessus de la normale"
+  }
+}

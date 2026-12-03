@@ -1,0 +1,32 @@
+{
+  "id": "connection_lost",
+  "name": "Connessione persa",
+  "icon": "🔗",
+  "priority": 52,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "connection_lost",
+    "internet",
+    "connessione"
+  ],
+  "description": "Segnala quando un sensore di connettività dichiara che un collegamento è caduto: router, linea internet, ponte radio.",
+  "tone": "amber",
+  "refresh": 30,
+  "category": "system",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 74,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 52
+    }
+  },
+  "simple": {
+    "icon": "network",
+    "mode": "collapse"
+  }
+}

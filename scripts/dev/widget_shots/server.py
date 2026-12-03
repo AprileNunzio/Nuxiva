@@ -19,6 +19,9 @@ from config import UI_LANGUAGES, WIDGETS_DIR
 
 WEB = WIZARD / "web"
 SAMPLES = json.loads((HERE / "samples.json").read_text(encoding="utf-8"))
+_FAMILY = HERE / "samples_family.json"
+if _FAMILY.exists():
+    SAMPLES.update(json.loads(_FAMILY.read_text(encoding="utf-8")))
 EPOCH = 1763000000
 
 

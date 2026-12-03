@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/valve_open",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Are any valves open?",
+    "say_one": "Valve open: {{name}}",
+    "say_other": "{{n}} valves open",
+    "none": "Nothing to report",
+    "more_one": "and one more",
+    "more_other": "and {{n}} more"
+  }
+}

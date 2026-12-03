@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/pm10_high",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Come sono le polveri PM10?",
+    "say_one": "Polveri PM10 alte in {{area}}: {{value}}",
+    "say_other": "Polveri PM10 alte in {{n}} punti",
+    "none": "Niente da segnalare",
+    "more_one": "e un altro",
+    "more_other": "e altri {{n}}",
+    "side_low": "sotto il normale",
+    "side_high": "sopra il normale"
+  }
+}

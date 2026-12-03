@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/cold_alert",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Y a-t-il un froid anormal ?",
+    "say_one": "Froid anormal dans {{area}}",
+    "say_other": "Froid anormal à {{n}} endroits",
+    "none": "Rien à signaler",
+    "more_one": "et un autre",
+    "more_other": "et {{n}} autres"
+  }
+}

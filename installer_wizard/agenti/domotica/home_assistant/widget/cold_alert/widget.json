@@ -1,0 +1,32 @@
+{
+  "id": "cold_alert",
+  "name": "Freddo rilevato",
+  "icon": "🥶",
+  "priority": 50,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "cold_alert",
+    "gelo",
+    "congelatore"
+  ],
+  "description": "Segnala quando un sensore dichiara freddo anomalo: congelatore guasto, gelo in cantina, tubi a rischio.",
+  "tone": "cyan",
+  "refresh": 30,
+  "category": "safety",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 72,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 50
+    }
+  },
+  "simple": {
+    "icon": "therm",
+    "mode": "collapse"
+  }
+}

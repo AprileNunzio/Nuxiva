@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/ozone_high",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "L'ozono è alto?",
+    "say_one": "Ozono alto: {{value}}",
+    "say_other": "Ozono alto in {{n}} punti",
+    "none": "Niente da segnalare",
+    "more_one": "e un altro",
+    "more_other": "e altri {{n}}",
+    "side_low": "sotto il normale",
+    "side_high": "sopra il normale"
+  }
+}

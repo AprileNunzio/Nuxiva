@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/power_outage",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "C'è corrente?",
+    "say_one": "Manca la corrente su {{name}}",
+    "say_other": "Manca la corrente su {{n}} linee",
+    "none": "Niente da segnalare",
+    "more_one": "e un altro",
+    "more_other": "e altri {{n}}"
+  }
+}

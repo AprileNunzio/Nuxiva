@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/tamper_alert",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Qualcuno ha manomesso un sensore?",
+    "say_one": "Manomissione di {{name}}",
+    "say_other": "Manomissione di {{n}} dispositivi",
+    "none": "Niente da segnalare",
+    "more_one": "e un altro",
+    "more_other": "e altri {{n}}"
+  }
+}

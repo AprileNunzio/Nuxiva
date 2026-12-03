@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/ph_off",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Is the pH right?",
+    "say_one": "pH out of range: {{value}}",
+    "say_other": "pH out of range in {{n}} places",
+    "none": "Nothing to report",
+    "more_one": "and one more",
+    "more_other": "and {{n}} more",
+    "side_low": "below normal",
+    "side_high": "above normal"
+  }
+}

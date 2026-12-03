@@ -1,0 +1,32 @@
+{
+  "id": "sound_detected",
+  "name": "Suono rilevato",
+  "icon": "👂",
+  "priority": 44,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "sound_detected",
+    "suono",
+    "rumore"
+  ],
+  "description": "Segnala quando un sensore sonoro rileva un suono: un vetro, un pianto, un allarme in casa.",
+  "tone": "amber",
+  "refresh": 30,
+  "category": "safety",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 66,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 44
+    }
+  },
+  "simple": {
+    "icon": "mic",
+    "mode": "collapse"
+  }
+}

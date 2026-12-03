@@ -1,0 +1,32 @@
+{
+  "id": "noise_loud",
+  "name": "Rumore forte",
+  "icon": "🔊",
+  "priority": 36,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "noise_loud",
+    "rumore",
+    "decibel"
+  ],
+  "description": "Segnala quando un sensore sonoro misura rumore forte, con i decibel e la stanza.",
+  "tone": "amber",
+  "refresh": 120,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 58,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 36
+    }
+  },
+  "simple": {
+    "icon": "wave",
+    "mode": "collapse"
+  }
+}

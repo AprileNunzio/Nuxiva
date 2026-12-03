@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/sound_detected",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "As-tu entendu un bruit ?",
+    "say_one": "Bruit détecté dans {{area}}",
+    "say_other": "Bruit détecté dans {{n}} pièces",
+    "none": "Rien à signaler",
+    "more_one": "et un autre",
+    "more_other": "et {{n}} autres"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/ph_off",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Le pH est-il bon ?",
+    "say_one": "pH hors norme : {{value}}",
+    "say_other": "pH hors norme à {{n}} endroits",
+    "none": "Rien à signaler",
+    "more_one": "et un autre",
+    "more_other": "et {{n}} autres",
+    "side_low": "sous la normale",
+    "side_high": "au-dessus de la normale"
+  }
+}

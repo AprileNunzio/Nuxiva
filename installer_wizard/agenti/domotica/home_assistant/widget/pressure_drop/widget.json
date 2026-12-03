@@ -1,0 +1,32 @@
+{
+  "id": "pressure_drop",
+  "name": "Pressione in calo",
+  "icon": "📉",
+  "priority": 34,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "pressure_drop",
+    "pressione",
+    "barometro"
+  ],
+  "description": "Segnala quando la pressione atmosferica scende sotto i valori che annunciano maltempo.",
+  "tone": "amber",
+  "refresh": 120,
+  "category": "info",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 56,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 34
+    }
+  },
+  "simple": {
+    "icon": "gauge",
+    "mode": "collapse"
+  }
+}

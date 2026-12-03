@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/mower_status",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Que fait la tondeuse ?",
+    "say_one": "{{name}} tond la pelouse",
+    "say_other": "{{n}} tondeuses au travail",
+    "none": "Rien à signaler",
+    "more_one": "et un autre",
+    "more_other": "et {{n}} autres"
+  }
+}

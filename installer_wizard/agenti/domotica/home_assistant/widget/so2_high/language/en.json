@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/so2_high",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Is sulphur dioxide high?",
+    "say_one": "High sulphur dioxide: {{value}}",
+    "say_other": "High sulphur dioxide in {{n}} places",
+    "none": "Nothing to report",
+    "more_one": "and one more",
+    "more_other": "and {{n}} more",
+    "side_low": "below normal",
+    "side_high": "above normal"
+  }
+}

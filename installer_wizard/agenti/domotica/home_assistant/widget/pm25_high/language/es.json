@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/pm25_high",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "¿Cómo están las partículas finas?",
+    "say_one": "Partículas finas altas en {{area}}: {{value}}",
+    "say_other": "Partículas finas altas en {{n}} lugares",
+    "none": "Nada que señalar",
+    "more_one": "y uno más",
+    "more_other": "y {{n}} más",
+    "side_low": "por debajo de lo normal",
+    "side_high": "por encima de lo normal"
+  }
+}

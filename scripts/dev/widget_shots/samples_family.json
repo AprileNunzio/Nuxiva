@@ -1,0 +1,408 @@
+{
+ "pm25_high": {
+  "level": "watch",
+  "kind": "range",
+  "items": [
+   {
+    "name": "Sensore salotto",
+    "area": "Salotto",
+    "since": 1762998500,
+    "critical": false,
+    "value": 48,
+    "unit": "µg/m³",
+    "side": "high"
+   }
+  ],
+  "more": 0
+ },
+ "pm10_high": {
+  "level": "watch",
+  "kind": "range",
+  "items": [
+   {
+    "name": "Sensore balcone",
+    "area": "Balcone",
+    "since": 1762998500,
+    "critical": false,
+    "value": 72,
+    "unit": "µg/m³",
+    "side": "high"
+   }
+  ],
+  "more": 0
+ },
+ "voc_high": {
+  "level": "watch",
+  "kind": "range",
+  "items": [
+   {
+    "name": "Sensore cucina",
+    "area": "Cucina",
+    "since": 1762998500,
+    "critical": false,
+    "value": 720,
+    "unit": "µg/m³",
+    "side": "high"
+   }
+  ],
+  "more": 0
+ },
+ "ozone_high": {
+  "level": "watch",
+  "kind": "range",
+  "items": [
+   {
+    "name": "Stazione esterna",
+    "area": "Giardino",
+    "since": 1762998500,
+    "critical": false,
+    "value": 135,
+    "unit": "µg/m³",
+    "side": "high"
+   }
+  ],
+  "more": 0
+ },
+ "no2_high": {
+  "level": "watch",
+  "kind": "range",
+  "items": [
+   {
+    "name": "Stazione strada",
+    "area": "Esterno",
+    "since": 1762998500,
+    "critical": false,
+    "value": 230,
+    "unit": "µg/m³",
+    "side": "high"
+   }
+  ],
+  "more": 0
+ },
+ "so2_high": {
+  "level": "watch",
+  "kind": "range",
+  "items": [
+   {
+    "name": "Stazione zona",
+    "area": "Esterno",
+    "since": 1762998500,
+    "critical": false,
+    "value": 380,
+    "unit": "µg/m³",
+    "side": "high"
+   }
+  ],
+  "more": 0
+ },
+ "co_level": {
+  "level": "watch",
+  "kind": "range",
+  "items": [
+   {
+    "name": "Sensore caldaia",
+    "area": "Lavanderia",
+    "since": 1762998500,
+    "critical": false,
+    "value": 48,
+    "unit": "ppm",
+    "side": "high"
+   }
+  ],
+  "more": 0
+ },
+ "aqi_poor": {
+  "level": "watch",
+  "kind": "range",
+  "items": [
+   {
+    "name": "Indice città",
+    "area": "Esterno",
+    "since": 1762998500,
+    "critical": false,
+    "value": 118,
+    "unit": "",
+    "side": "high"
+   }
+  ],
+  "more": 0
+ },
+ "noise_loud": {
+  "level": "watch",
+  "kind": "range",
+  "items": [
+   {
+    "name": "Sensore soggiorno",
+    "area": "Soggiorno",
+    "since": 1762998500,
+    "critical": false,
+    "value": 78,
+    "unit": "dB",
+    "side": "high"
+   }
+  ],
+  "more": 0
+ },
+ "pressure_drop": {
+  "level": "watch",
+  "kind": "range",
+  "items": [
+   {
+    "name": "Stazione meteo",
+    "area": "Giardino",
+    "since": 1762998500,
+    "critical": false,
+    "value": 996,
+    "unit": "hPa",
+    "side": "low"
+   }
+  ],
+  "more": 0
+ },
+ "ph_off": {
+  "level": "watch",
+  "kind": "range",
+  "items": [
+   {
+    "name": "Sonda piscina",
+    "area": "Giardino",
+    "since": 1762998500,
+    "critical": false,
+    "value": 8.4,
+    "unit": "pH",
+    "side": "high"
+   }
+  ],
+  "more": 0
+ },
+ "power_high": {
+  "level": "watch",
+  "kind": "range",
+  "items": [
+   {
+    "name": "Contatore generale",
+    "area": "Quadro",
+    "since": 1762998500,
+    "critical": false,
+    "value": 3350,
+    "unit": "W",
+    "side": "high"
+   }
+  ],
+  "more": 0
+ },
+ "current_high": {
+  "level": "watch",
+  "kind": "range",
+  "items": [
+   {
+    "name": "Linea forno",
+    "area": "Cucina",
+    "since": 1762998500,
+    "critical": false,
+    "value": 17.5,
+    "unit": "A",
+    "side": "high"
+   }
+  ],
+  "more": 0
+ },
+ "wind_strong": {
+  "level": "watch",
+  "kind": "range",
+  "items": [
+   {
+    "name": "Anemometro tetto",
+    "area": "Tetto",
+    "since": 1762998500,
+    "critical": false,
+    "value": 62,
+    "unit": "km/h",
+    "side": "high"
+   }
+  ],
+  "more": 0
+ },
+ "rain_heavy": {
+  "level": "watch",
+  "kind": "range",
+  "items": [
+   {
+    "name": "Pluviometro",
+    "area": "Giardino",
+    "since": 1762998500,
+    "critical": false,
+    "value": 14,
+    "unit": "mm/h",
+    "side": "high"
+   }
+  ],
+  "more": 0
+ },
+ "signal_weak": {
+  "level": "watch",
+  "kind": "range",
+  "items": [
+   {
+    "name": "Sensore garage",
+    "area": "Garage",
+    "since": 1762998500,
+    "critical": false,
+    "value": -86,
+    "unit": "dBm",
+    "side": "low"
+   }
+  ],
+  "more": 0
+ },
+ "vibration_detected": {
+  "level": "watch",
+  "kind": "on",
+  "items": [
+   {
+    "name": "Sensore finestra",
+    "area": "Camera",
+    "since": 1762998500,
+    "critical": false,
+    "state": "on",
+    "class": ""
+   }
+  ],
+  "more": 0
+ },
+ "tamper_alert": {
+  "level": "alert",
+  "kind": "on",
+  "items": [
+   {
+    "name": "Sirena esterna",
+    "area": "Ingresso",
+    "since": 1762998500,
+    "critical": true,
+    "state": "on",
+    "class": ""
+   }
+  ],
+  "more": 0
+ },
+ "sound_detected": {
+  "level": "watch",
+  "kind": "on",
+  "items": [
+   {
+    "name": "Microfono ingresso",
+    "area": "Ingresso",
+    "since": 1762998500,
+    "critical": false,
+    "state": "on",
+    "class": ""
+   }
+  ],
+  "more": 0
+ },
+ "cold_alert": {
+  "level": "watch",
+  "kind": "on",
+  "items": [
+   {
+    "name": "Sensore cantina",
+    "area": "Cantina",
+    "since": 1762998500,
+    "critical": false,
+    "state": "on",
+    "class": ""
+   }
+  ],
+  "more": 0
+ },
+ "running_now": {
+  "level": "watch",
+  "kind": "on",
+  "items": [
+   {
+    "name": "Pompa irrigazione",
+    "area": "Giardino",
+    "since": 1762998500,
+    "critical": false,
+    "state": "on",
+    "class": ""
+   }
+  ],
+  "more": 0
+ },
+ "power_outage": {
+  "level": "alert",
+  "kind": "on",
+  "items": [
+   {
+    "name": "Quadro cantina",
+    "area": "Cantina",
+    "since": 1762998500,
+    "critical": true,
+    "state": "off",
+    "class": ""
+   }
+  ],
+  "more": 0
+ },
+ "connection_lost": {
+  "level": "watch",
+  "kind": "on",
+  "items": [
+   {
+    "name": "Linea internet",
+    "area": "Studio",
+    "since": 1762998500,
+    "critical": false,
+    "state": "off",
+    "class": ""
+   }
+  ],
+  "more": 0
+ },
+ "valve_open": {
+  "level": "watch",
+  "kind": "state",
+  "items": [
+   {
+    "name": "Valvola irrigazione",
+    "area": "Giardino",
+    "since": 1762998500,
+    "critical": false,
+    "state": "open",
+    "class": ""
+   }
+  ],
+  "more": 0
+ },
+ "siren_on": {
+  "level": "alert",
+  "kind": "state",
+  "items": [
+   {
+    "name": "Sirena interna",
+    "area": "Ingresso",
+    "since": 1762998500,
+    "critical": true,
+    "state": "on",
+    "class": ""
+   }
+  ],
+  "more": 0
+ },
+ "mower_status": {
+  "level": "watch",
+  "kind": "state",
+  "items": [
+   {
+    "name": "Tagliaerba",
+    "area": "Giardino",
+    "since": 1762998500,
+    "critical": false,
+    "state": "mowing",
+    "class": ""
+   }
+  ],
+  "more": 0
+ }
+}

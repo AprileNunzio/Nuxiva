@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/sound_detected",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Hai sentito un suono?",
+    "say_one": "Suono rilevato in {{area}}",
+    "say_other": "Suoni rilevati in {{n}} stanze",
+    "none": "Niente da segnalare",
+    "more_one": "e un altro",
+    "more_other": "e altri {{n}}"
+  }
+}

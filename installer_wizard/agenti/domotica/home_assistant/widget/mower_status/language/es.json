@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/mower_status",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "¿Qué hace el cortacésped?",
+    "say_one": "{{name}} está cortando el césped",
+    "say_other": "{{n}} cortacéspedes trabajando",
+    "none": "Nada que señalar",
+    "more_one": "y uno más",
+    "more_other": "y {{n}} más"
+  }
+}

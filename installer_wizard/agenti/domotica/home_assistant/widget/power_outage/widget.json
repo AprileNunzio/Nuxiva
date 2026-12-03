@@ -1,0 +1,32 @@
+{
+  "id": "power_outage",
+  "name": "Manca la corrente",
+  "icon": "🔦",
+  "priority": 68,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "power_outage",
+    "blackout",
+    "corrente"
+  ],
+  "description": "Segnala quando un sensore di alimentazione dichiara che manca la corrente, utile per frigo, pompe e allarmi.",
+  "tone": "amber",
+  "refresh": 30,
+  "category": "safety",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 90,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 68
+    }
+  },
+  "simple": {
+    "icon": "bolt",
+    "mode": "collapse"
+  }
+}

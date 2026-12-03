@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/voc_high",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Are there volatile compounds in the air?",
+    "say_one": "Air loaded with volatile compounds in {{area}}",
+    "say_other": "Volatile compounds high in {{n}} rooms",
+    "none": "Nothing to report",
+    "more_one": "and one more",
+    "more_other": "and {{n}} more",
+    "side_low": "below normal",
+    "side_high": "above normal"
+  }
+}

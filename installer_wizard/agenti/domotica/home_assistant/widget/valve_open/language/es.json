@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/valve_open",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "¿Hay válvulas abiertas?",
+    "say_one": "Válvula abierta: {{name}}",
+    "say_other": "{{n}} válvulas abiertas",
+    "none": "Nada que señalar",
+    "more_one": "y uno más",
+    "more_other": "y {{n}} más"
+  }
+}

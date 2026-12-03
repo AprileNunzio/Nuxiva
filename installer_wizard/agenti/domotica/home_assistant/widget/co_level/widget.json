@@ -1,0 +1,33 @@
+{
+  "id": "co_level",
+  "name": "Monossido di carbonio misurato",
+  "icon": "☠",
+  "priority": 60,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "co_level",
+    "monossido",
+    "co"
+  ],
+  "description": "Segnala quando un sensore misura monossido di carbonio sopra il livello sicuro: apri le finestre e controlla caldaia e stufe.",
+  "tone": "amber",
+  "refresh": 120,
+  "category": "safety",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 82,
+      "tone": "red",
+      "essential": true
+    },
+    "watch": {
+      "priority": 60
+    }
+  },
+  "simple": {
+    "icon": "alert",
+    "mode": "collapse"
+  }
+}

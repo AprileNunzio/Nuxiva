@@ -1,0 +1,31 @@
+{
+  "id": "ozone_high",
+  "name": "Ozono alto",
+  "icon": "☁",
+  "priority": 34,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "ozone_high",
+    "ozono"
+  ],
+  "description": "Segnala quando l'ozono misurato supera i livelli di attenzione, con il valore e il punto di misura.",
+  "tone": "amber",
+  "refresh": 120,
+  "category": "info",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 56,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 34
+    }
+  },
+  "simple": {
+    "icon": "cloud",
+    "mode": "collapse"
+  }
+}

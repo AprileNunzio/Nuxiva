@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/signal_weak",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "I dispositivi hanno un buon segnale?",
+    "say_one": "Segnale debole su {{name}}: {{value}}",
+    "say_other": "Segnale debole su {{n}} dispositivi",
+    "none": "Niente da segnalare",
+    "more_one": "e un altro",
+    "more_other": "e altri {{n}}",
+    "side_low": "sotto il normale",
+    "side_high": "sopra il normale"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "ph_off",
+  "name": "pH fuori norma",
+  "icon": "🧫",
+  "priority": 36,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "ph_off",
+    "ph",
+    "piscina",
+    "acquario"
+  ],
+  "description": "Segnala quando il pH di piscina, acquario o acqua misurata esce dall'intervallo giusto.",
+  "tone": "amber",
+  "refresh": 120,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 58,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 36
+    }
+  },
+  "simple": {
+    "icon": "drop",
+    "mode": "collapse"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/wind_strong",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Y a-t-il un vent fort ?",
+    "say_one": "Vent fort : {{value}}",
+    "say_other": "Vent fort à {{n}} endroits",
+    "none": "Rien à signaler",
+    "more_one": "et un autre",
+    "more_other": "et {{n}} autres",
+    "side_low": "sous la normale",
+    "side_high": "au-dessus de la normale"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "valve_open",
+  "name": "Valvola aperta",
+  "icon": "🚿",
+  "priority": 38,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "valve_open",
+    "valvola",
+    "irrigazione"
+  ],
+  "description": "Segnala quando una valvola dell'acqua o del gas resta aperta più del dovuto, con un avviso per chiuderla.",
+  "tone": "cyan",
+  "refresh": 30,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 60,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 38
+    }
+  },
+  "simple": {
+    "icon": "drop",
+    "mode": "collapse"
+  }
+}

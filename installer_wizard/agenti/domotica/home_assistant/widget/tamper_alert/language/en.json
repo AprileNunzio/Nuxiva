@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/tamper_alert",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Has anyone tampered with a sensor?",
+    "say_one": "Tampering with {{name}}",
+    "say_other": "Tampering with {{n}} devices",
+    "none": "Nothing to report",
+    "more_one": "and one more",
+    "more_other": "and {{n}} more"
+  }
+}

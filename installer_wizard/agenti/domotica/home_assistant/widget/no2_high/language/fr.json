@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/no2_high",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Comment est le dioxyde d'azote ?",
+    "say_one": "Dioxyde d'azote élevé : {{value}}",
+    "say_other": "Dioxyde d'azote élevé à {{n}} endroits",
+    "none": "Rien à signaler",
+    "more_one": "et un autre",
+    "more_other": "et {{n}} autres",
+    "side_low": "sous la normale",
+    "side_high": "au-dessus de la normale"
+  }
+}

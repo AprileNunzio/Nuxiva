@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/running_now",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Cosa è in funzione?",
+    "say_one": "{{name}} è in funzione",
+    "say_other": "{{n}} apparecchi in funzione",
+    "none": "Niente da segnalare",
+    "more_one": "e un altro",
+    "more_other": "e altri {{n}}"
+  }
+}

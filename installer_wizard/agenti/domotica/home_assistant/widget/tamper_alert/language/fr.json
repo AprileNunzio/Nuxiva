@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/tamper_alert",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Quelqu'un a-t-il touché un capteur ?",
+    "say_one": "Sabotage de {{name}}",
+    "say_other": "Sabotage de {{n}} appareils",
+    "none": "Rien à signaler",
+    "more_one": "et un autre",
+    "more_other": "et {{n}} autres"
+  }
+}

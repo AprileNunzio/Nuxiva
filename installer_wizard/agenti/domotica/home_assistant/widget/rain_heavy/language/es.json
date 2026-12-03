@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/rain_heavy",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "¿Está lloviendo fuerte?",
+    "say_one": "Lluvia intensa: {{value}}",
+    "say_other": "Lluvia intensa en {{n}} lugares",
+    "none": "Nada que señalar",
+    "more_one": "y uno más",
+    "more_other": "y {{n}} más",
+    "side_low": "por debajo de lo normal",
+    "side_high": "por encima de lo normal"
+  }
+}

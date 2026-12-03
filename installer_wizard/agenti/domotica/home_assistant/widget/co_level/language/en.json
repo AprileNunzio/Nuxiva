@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/co_level",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Is there carbon monoxide?",
+    "say_one": "Carbon monoxide in {{area}}: {{value}}",
+    "say_other": "Carbon monoxide in {{n}} rooms",
+    "none": "Nothing to report",
+    "more_one": "and one more",
+    "more_other": "and {{n}} more",
+    "side_low": "below normal",
+    "side_high": "above normal"
+  }
+}

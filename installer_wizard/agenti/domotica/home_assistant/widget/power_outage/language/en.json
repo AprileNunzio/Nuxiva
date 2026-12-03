@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/power_outage",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Is there power?",
+    "say_one": "Power lost on {{name}}",
+    "say_other": "Power lost on {{n}} lines",
+    "none": "Nothing to report",
+    "more_one": "and one more",
+    "more_other": "and {{n}} more"
+  }
+}

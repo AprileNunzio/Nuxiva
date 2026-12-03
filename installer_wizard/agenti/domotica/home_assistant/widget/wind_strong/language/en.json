@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/wind_strong",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Is there strong wind?",
+    "say_one": "Strong wind: {{value}}",
+    "say_other": "Strong wind in {{n}} places",
+    "none": "Nothing to report",
+    "more_one": "and one more",
+    "more_other": "and {{n}} more",
+    "side_low": "below normal",
+    "side_high": "above normal"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "voc_high",
+  "name": "Composti organici nell'aria",
+  "icon": "🧪",
+  "priority": 38,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "voc_high",
+    "voc",
+    "aria viziata"
+  ],
+  "description": "Segnala quando i composti organici volatili nell'aria, da vernici, detersivi o fumi di cucina, sono troppo alti: è il momento di arieggiare.",
+  "tone": "amber",
+  "refresh": 120,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 60,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 38
+    }
+  },
+  "simple": {
+    "icon": "drop",
+    "mode": "collapse"
+  }
+}

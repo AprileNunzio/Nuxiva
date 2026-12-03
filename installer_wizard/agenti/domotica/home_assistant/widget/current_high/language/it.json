@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/current_high",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "La corrente è troppo alta?",
+    "say_one": "Corrente alta su {{name}}: {{value}}",
+    "say_other": "Corrente alta su {{n}} linee",
+    "none": "Niente da segnalare",
+    "more_one": "e un altro",
+    "more_other": "e altri {{n}}",
+    "side_low": "sotto il normale",
+    "side_high": "sopra il normale"
+  }
+}

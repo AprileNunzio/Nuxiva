@@ -1,0 +1,31 @@
+{
+  "id": "no2_high",
+  "name": "Biossido di azoto",
+  "icon": "🚗",
+  "priority": 32,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "no2_high",
+    "no2"
+  ],
+  "description": "Segnala quando il biossido di azoto supera i livelli di attenzione, tipico del traffico intenso.",
+  "tone": "amber",
+  "refresh": 120,
+  "category": "info",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 54,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 32
+    }
+  },
+  "simple": {
+    "icon": "cloud",
+    "mode": "collapse"
+  }
+}

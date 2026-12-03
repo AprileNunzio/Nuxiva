@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/connection_lost",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Le connessioni funzionano?",
+    "say_one": "Connessione persa: {{name}}",
+    "say_other": "{{n}} connessioni perse",
+    "none": "Niente da segnalare",
+    "more_one": "e un altro",
+    "more_other": "e altri {{n}}"
+  }
+}

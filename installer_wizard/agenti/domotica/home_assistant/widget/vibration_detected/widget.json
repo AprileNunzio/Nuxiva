@@ -1,0 +1,32 @@
+{
+  "id": "vibration_detected",
+  "name": "Vibrazioni rilevate",
+  "icon": "📳",
+  "priority": 48,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "vibration_detected",
+    "vibrazione",
+    "urto"
+  ],
+  "description": "Segnala quando un sensore rileva vibrazioni: una porta battuta, un urto o un terremoto lieve.",
+  "tone": "amber",
+  "refresh": 30,
+  "category": "safety",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 70,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 48
+    }
+  },
+  "simple": {
+    "icon": "wave",
+    "mode": "collapse"
+  }
+}

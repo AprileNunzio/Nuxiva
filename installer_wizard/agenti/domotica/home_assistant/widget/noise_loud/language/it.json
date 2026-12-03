@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/noise_loud",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "C'è rumore in casa?",
+    "say_one": "Rumore forte in {{area}}: {{value}}",
+    "say_other": "Rumore forte in {{n}} stanze",
+    "none": "Niente da segnalare",
+    "more_one": "e un altro",
+    "more_other": "e altri {{n}}",
+    "side_low": "sotto il normale",
+    "side_high": "sopra il normale"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "so2_high",
+  "name": "Anidride solforosa",
+  "icon": "🌋",
+  "priority": 32,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "so2_high",
+    "so2"
+  ],
+  "description": "Segnala quando l'anidride solforosa supera i livelli di attenzione.",
+  "tone": "amber",
+  "refresh": 120,
+  "category": "info",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 54,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 32
+    }
+  },
+  "simple": {
+    "icon": "cloud",
+    "mode": "collapse"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "mower_status",
+  "name": "Tagliaerba al lavoro",
+  "icon": "🌱",
+  "priority": 26,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "mower_status",
+    "tagliaerba",
+    "prato"
+  ],
+  "description": "Mostra quando il tagliaerba robot sta tagliando, e lo segnala se si è bloccato o è in errore.",
+  "tone": "green",
+  "refresh": 30,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 48,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 26
+    }
+  },
+  "simple": {
+    "icon": "home",
+    "mode": "collapse"
+  }
+}

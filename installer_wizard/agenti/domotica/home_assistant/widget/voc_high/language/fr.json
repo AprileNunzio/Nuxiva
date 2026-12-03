@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/voc_high",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Y a-t-il des composés organiques dans l'air ?",
+    "say_one": "Air chargé de composés organiques dans {{area}}",
+    "say_other": "Composés organiques élevés dans {{n}} pièces",
+    "none": "Rien à signaler",
+    "more_one": "et un autre",
+    "more_other": "et {{n}} autres",
+    "side_low": "sous la normale",
+    "side_high": "au-dessus de la normale"
+  }
+}

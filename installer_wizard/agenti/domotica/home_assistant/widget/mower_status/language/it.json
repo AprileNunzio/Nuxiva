@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/mower_status",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Cosa fa il tagliaerba?",
+    "say_one": "{{name}} sta tagliando l'erba",
+    "say_other": "{{n}} tagliaerba al lavoro",
+    "none": "Niente da segnalare",
+    "more_one": "e un altro",
+    "more_other": "e altri {{n}}"
+  }
+}

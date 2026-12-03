@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/mower_status",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "What is the mower doing?",
+    "say_one": "{{name}} is mowing the lawn",
+    "say_other": "{{n}} mowers working",
+    "none": "Nothing to report",
+    "more_one": "and one more",
+    "more_other": "and {{n}} more"
+  }
+}

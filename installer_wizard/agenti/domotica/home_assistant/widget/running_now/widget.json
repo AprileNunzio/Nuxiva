@@ -1,0 +1,32 @@
+{
+  "id": "running_now",
+  "name": "In funzione",
+  "icon": "⚙",
+  "priority": 24,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "running_now",
+    "in funzione",
+    "attivo"
+  ],
+  "description": "Mostra gli apparecchi che i sensori dichiarano in funzione, per sapere cosa sta lavorando adesso.",
+  "tone": "cyan",
+  "refresh": 30,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 46,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 24
+    }
+  },
+  "simple": {
+    "icon": "cpu",
+    "mode": "collapse"
+  }
+}

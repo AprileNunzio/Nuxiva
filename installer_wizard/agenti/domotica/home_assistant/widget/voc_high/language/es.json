@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/voc_high",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "¿Hay compuestos orgánicos en el aire?",
+    "say_one": "Aire cargado de compuestos orgánicos en {{area}}",
+    "say_other": "Compuestos orgánicos altos en {{n}} habitaciones",
+    "none": "Nada que señalar",
+    "more_one": "y uno más",
+    "more_other": "y {{n}} más",
+    "side_low": "por debajo de lo normal",
+    "side_high": "por encima de lo normal"
+  }
+}

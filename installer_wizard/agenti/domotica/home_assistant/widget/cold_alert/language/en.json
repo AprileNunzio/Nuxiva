@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/cold_alert",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Is there unusual cold?",
+    "say_one": "Unusual cold in {{area}}",
+    "say_other": "Unusual cold in {{n}} places",
+    "none": "Nothing to report",
+    "more_one": "and one more",
+    "more_other": "and {{n}} more"
+  }
+}

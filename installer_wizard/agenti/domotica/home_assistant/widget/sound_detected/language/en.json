@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/sound_detected",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Did you hear a sound?",
+    "say_one": "Sound detected in {{area}}",
+    "say_other": "Sound detected in {{n}} rooms",
+    "none": "Nothing to report",
+    "more_one": "and one more",
+    "more_other": "and {{n}} more"
+  }
+}

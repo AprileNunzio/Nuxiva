@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/co_level",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "C'è monossido di carbonio?",
+    "say_one": "Monossido di carbonio in {{area}}: {{value}}",
+    "say_other": "Monossido di carbonio in {{n}} stanze",
+    "none": "Niente da segnalare",
+    "more_one": "e un altro",
+    "more_other": "e altri {{n}}",
+    "side_low": "sotto il normale",
+    "side_high": "sopra il normale"
+  }
+}

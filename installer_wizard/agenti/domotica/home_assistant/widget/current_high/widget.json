@@ -1,0 +1,32 @@
+{
+  "id": "current_high",
+  "name": "Corrente elevata",
+  "icon": "🔌",
+  "priority": 44,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "current_high",
+    "ampere",
+    "sovraccarico"
+  ],
+  "description": "Segnala quando una linea o una presa assorbe una corrente molto alta, vicina al limite dell'impianto.",
+  "tone": "amber",
+  "refresh": 120,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 66,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 44
+    }
+  },
+  "simple": {
+    "icon": "bolt",
+    "mode": "collapse"
+  }
+}

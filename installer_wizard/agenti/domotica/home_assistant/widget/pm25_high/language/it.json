@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/pm25_high",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Come sono le polveri sottili?",
+    "say_one": "Polveri sottili alte in {{area}}: {{value}}",
+    "say_other": "Polveri sottili alte in {{n}} punti",
+    "none": "Niente da segnalare",
+    "more_one": "e un altro",
+    "more_other": "e altri {{n}}",
+    "side_low": "sotto il normale",
+    "side_high": "sopra il normale"
+  }
+}

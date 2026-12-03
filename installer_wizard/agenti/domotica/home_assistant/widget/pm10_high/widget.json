@@ -1,0 +1,31 @@
+{
+  "id": "pm10_high",
+  "name": "Polveri PM10",
+  "icon": "🌫",
+  "priority": 40,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "pm10_high",
+    "pm10"
+  ],
+  "description": "Segnala quando le polveri PM10 superano i valori consigliati in casa o fuori, con il livello misurato.",
+  "tone": "amber",
+  "refresh": 120,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 62,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 40
+    }
+  },
+  "simple": {
+    "icon": "fog",
+    "mode": "collapse"
+  }
+}

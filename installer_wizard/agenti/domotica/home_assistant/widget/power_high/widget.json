@@ -1,0 +1,33 @@
+{
+  "id": "power_high",
+  "name": "Consumo elevato",
+  "icon": "⚡",
+  "priority": 44,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "power_high",
+    "consumo",
+    "potenza",
+    "contatore"
+  ],
+  "description": "Segnala quando un sensore di potenza misura un consumo molto alto, utile per evitare il distacco del contatore.",
+  "tone": "amber",
+  "refresh": 120,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 66,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 44
+    }
+  },
+  "simple": {
+    "icon": "bolt",
+    "mode": "collapse"
+  }
+}

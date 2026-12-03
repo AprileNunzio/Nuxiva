@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/power_high",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Sto consumando troppo?",
+    "say_one": "Consumo alto: {{value}} su {{name}}",
+    "say_other": "Consumo alto su {{n}} linee",
+    "none": "Niente da segnalare",
+    "more_one": "e un altro",
+    "more_other": "e altri {{n}}",
+    "side_low": "sotto il normale",
+    "side_high": "sopra il normale"
+  }
+}

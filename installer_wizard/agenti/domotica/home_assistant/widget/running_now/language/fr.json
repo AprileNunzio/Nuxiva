@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/running_now",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Qu'est-ce qui fonctionne ?",
+    "say_one": "{{name}} est en marche",
+    "say_other": "{{n}} appareils en marche",
+    "none": "Rien à signaler",
+    "more_one": "et un autre",
+    "more_other": "et {{n}} autres"
+  }
+}

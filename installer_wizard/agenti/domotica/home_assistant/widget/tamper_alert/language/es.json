@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/tamper_alert",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "¿Alguien ha manipulado un sensor?",
+    "say_one": "Manipulación de {{name}}",
+    "say_other": "Manipulación de {{n}} dispositivos",
+    "none": "Nada que señalar",
+    "more_one": "y uno más",
+    "more_other": "y {{n}} más"
+  }
+}

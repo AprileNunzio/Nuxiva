@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/pressure_drop",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Is the pressure falling?",
+    "say_one": "Low pressure: {{value}}, bad weather coming",
+    "say_other": "Low pressure at {{n}} stations",
+    "none": "Nothing to report",
+    "more_one": "and one more",
+    "more_other": "and {{n}} more",
+    "side_low": "below normal",
+    "side_high": "above normal"
+  }
+}

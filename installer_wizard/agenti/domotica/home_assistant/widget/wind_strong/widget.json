@@ -1,0 +1,32 @@
+{
+  "id": "wind_strong",
+  "name": "Vento forte",
+  "icon": "🌬",
+  "priority": 46,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "wind_strong",
+    "vento",
+    "anemometro"
+  ],
+  "description": "Segnala quando l'anemometro misura vento forte, con la velocità in chilometri orari.",
+  "tone": "amber",
+  "refresh": 120,
+  "category": "info",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 68,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 46
+    }
+  },
+  "simple": {
+    "icon": "wind",
+    "mode": "collapse"
+  }
+}

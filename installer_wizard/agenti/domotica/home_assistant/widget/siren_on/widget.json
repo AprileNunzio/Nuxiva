@@ -1,0 +1,33 @@
+{
+  "id": "siren_on",
+  "name": "Sirena suona",
+  "icon": "🚨",
+  "priority": 88,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "siren_on",
+    "sirena",
+    "allarme"
+  ],
+  "description": "Segnala quando una sirena è accesa, con il nome della sirena e da quanto suona.",
+  "tone": "red",
+  "refresh": 30,
+  "category": "safety",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 110,
+      "tone": "red",
+      "essential": true
+    },
+    "watch": {
+      "priority": 88
+    }
+  },
+  "simple": {
+    "icon": "alert",
+    "mode": "collapse"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "aqi_poor",
+  "name": "Qualità dell'aria",
+  "icon": "🍃",
+  "priority": 40,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "aqi_poor",
+    "aqi",
+    "smog"
+  ],
+  "description": "Segnala quando l'indice di qualità dell'aria è scadente o pessimo, con il valore dell'indice.",
+  "tone": "amber",
+  "refresh": 120,
+  "category": "info",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 62,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 40
+    }
+  },
+  "simple": {
+    "icon": "wind",
+    "mode": "collapse"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "tamper_alert",
+  "name": "Manomissione",
+  "icon": "🛡",
+  "priority": 70,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "tamper_alert",
+    "manomissione",
+    "sabotaggio"
+  ],
+  "description": "Segnala quando un sensore o una sirena viene manomesso, aperto o staccato.",
+  "tone": "amber",
+  "refresh": 30,
+  "category": "safety",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 92,
+      "tone": "red",
+      "essential": true
+    },
+    "watch": {
+      "priority": 70
+    }
+  },
+  "simple": {
+    "icon": "shield",
+    "mode": "collapse"
+  }
+}

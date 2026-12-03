@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/ozone_high",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Is ozone high?",
+    "say_one": "High ozone: {{value}}",
+    "say_other": "High ozone in {{n}} places",
+    "none": "Nothing to report",
+    "more_one": "and one more",
+    "more_other": "and {{n}} more",
+    "side_low": "below normal",
+    "side_high": "above normal"
+  }
+}

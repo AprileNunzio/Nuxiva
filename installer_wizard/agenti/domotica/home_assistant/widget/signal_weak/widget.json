@@ -1,0 +1,33 @@
+{
+  "id": "signal_weak",
+  "name": "Segnale debole",
+  "icon": "📶",
+  "priority": 28,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "signal_weak",
+    "segnale",
+    "wifi",
+    "dbm"
+  ],
+  "description": "Segnala quando un dispositivo ha un segnale radio debole, con la potenza in dBm: è il momento di avvicinarlo o aggiungere un ripetitore.",
+  "tone": "amber",
+  "refresh": 120,
+  "category": "system",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "alert": {
+      "priority": 50,
+      "tone": "red"
+    },
+    "watch": {
+      "priority": 28
+    }
+  },
+  "simple": {
+    "icon": "wifi",
+    "mode": "collapse"
+  }
+}

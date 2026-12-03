@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/pm25_high",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "How are the fine particles?",
+    "say_one": "Fine particles high in {{area}}: {{value}}",
+    "say_other": "Fine particles high in {{n}} places",
+    "none": "Nothing to report",
+    "more_one": "and one more",
+    "more_other": "and {{n}} more",
+    "side_low": "below normal",
+    "side_high": "above normal"
+  }
+}

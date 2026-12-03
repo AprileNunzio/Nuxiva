@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/voc_high",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "simple_title": "Ci sono composti organici nell'aria?",
+    "say_one": "Aria carica di composti organici in {{area}}",
+    "say_other": "Composti organici alti in {{n}} stanze",
+    "none": "Niente da segnalare",
+    "more_one": "e un altro",
+    "more_other": "e altri {{n}}",
+    "side_low": "sotto il normale",
+    "side_high": "sopra il normale"
+  }
+}
