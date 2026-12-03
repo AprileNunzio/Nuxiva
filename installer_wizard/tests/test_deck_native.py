@@ -6,7 +6,6 @@ from unittest import mock
 
 import native_core
 
-from agenti.desktop import manifest
 from agenti.desktop.deck import forget_stage, service, signals
 from agenti.desktop.desk import Desk
 
