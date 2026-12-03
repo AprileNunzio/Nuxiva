@@ -99,6 +99,8 @@
     "doorbell_ring",
     "charging_now",
     "plant_care",
-    "device_updates"
+    "device_updates",
+    "water_flow",
+    "devices_offline"
   ]
 }

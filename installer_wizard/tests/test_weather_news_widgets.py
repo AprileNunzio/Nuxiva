@@ -52,3 +52,12 @@ class WarningTest(unittest.TestCase):
             self.assertIsNone(src.source())
         with cached({"alerts": [{"event": "Caldo", "severity": "severe", "level": ""}]}):
             self.assertEqual(src.source()["level"], "orange")
+
+
+class MoonTest(unittest.TestCase):
+    def test_only_full_or_new_moon_nights(self):
+        src = load("moon_tonight")
+        self.assertEqual(src._event(14.8), "full")
+        self.assertEqual(src._event(0.3), "new")
+        self.assertEqual(src._event(29.2), "new")
+        self.assertEqual(src._event(7.0), "")

@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/water_flow",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Aucun débit d'eau anormal",
+    "for": "depuis {{n}} min",
+    "hint_day": "Vérifie robinets et chasses d'eau",
+    "hint_night": "La nuit personne ne l'utilise : fuite possible",
+    "rate": "Débit",
+    "used": "Consommés",
+    "meter": "Compteur",
+    "simple_title": "De l'eau coule-t-elle ?",
+    "say_run": "L'eau coule sans arrêt depuis {{n}} minutes"
+  }
+}

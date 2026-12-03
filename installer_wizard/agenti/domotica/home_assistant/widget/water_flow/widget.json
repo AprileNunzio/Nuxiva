@@ -1,0 +1,26 @@
+{
+  "id": "water_flow",
+  "name": "Acqua che scorre",
+  "icon": "🚰",
+  "priority": 72,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "water_flow",
+    "acqua",
+    "contatore acqua"
+  ],
+  "description": "Avvisa quando il contatore dell'acqua registra un flusso continuo troppo a lungo, segno di un rubinetto aperto o di una perdita: più di 45 minuti di giorno, più di 15 di notte. Mostra portata, durata e litri consumati.",
+  "tone": "cyan",
+  "refresh": 30,
+  "category": "safety",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "leak": { "priority": 80, "tone": "amber" }
+  },
+  "simple": {
+    "icon": "drop",
+    "mode": "collapse"
+  }
+}

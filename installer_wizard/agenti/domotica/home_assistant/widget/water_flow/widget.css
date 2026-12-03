@@ -1,0 +1,16 @@
+.w-water_flow .wf-hero { display: flex; align-items: center; gap: 14px; }
+.w-water_flow .wf-tap { position: relative; display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 50%; color: #8fd0ff; background: radial-gradient(circle at 40% 35%, rgba(90, 180, 240, 0.35), rgba(90, 180, 240, 0.08)); overflow: hidden; }
+.w-water_flow .wf-tap svg { width: 22px; height: 22px; animation: wf-bob 1.6s ease-in-out infinite; }
+.w-water_flow .wf-tap i { position: absolute; bottom: -4px; left: 50%; width: 60px; height: 60px; margin-left: -30px; border-radius: 42%; background: rgba(90, 180, 240, 0.18); animation: wf-wave 4s linear infinite; }
+.w-water_flow .wf-tap i + i { animation-duration: 6s; opacity: 0.6; }
+.w-water_flow .wf-tap i + i + i { animation-duration: 9s; opacity: 0.4; }
+.w-water_flow .wf-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.w-water_flow .wf-text b { font-size: 20px; font-weight: 400; color: var(--text); }
+.w-water_flow .wf-text small { font-size: 12px; color: var(--amber); }
+.w-water_flow .wf-facts { display: grid; gap: 6px; margin: 12px 0 0; }
+.w-water_flow .wf-facts div { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; }
+.w-water_flow .wf-facts dt { color: var(--text-faint); }
+.w-water_flow .wf-facts dd { margin: 0; color: var(--text-dim); }
+@keyframes wf-wave { from { transform: translateY(26px) rotate(0); } to { transform: translateY(26px) rotate(360deg); } }
+@keyframes wf-bob { 50% { transform: translateY(2px); } }
+@media (prefers-reduced-motion: reduce) { .w-water_flow .wf-tap svg, .w-water_flow .wf-tap i { animation: none; } }

@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/water_flow",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "No unusual water flow",
+    "for": "for {{n}} min",
+    "hint_day": "Check taps and toilets",
+    "hint_night": "Nobody uses it at night: possible leak",
+    "rate": "Flow",
+    "used": "Used",
+    "meter": "Meter",
+    "simple_title": "Is water running?",
+    "say_run": "Water has been running non-stop for {{n}} minutes"
+  }
+}

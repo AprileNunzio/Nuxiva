@@ -1,0 +1,27 @@
+{
+  "id": "moon_tonight",
+  "name": "La luna stasera",
+  "icon": "🌕",
+  "priority": 24,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "moon_tonight",
+    "luna piena",
+    "luna"
+  ],
+  "description": "La sera della luna piena, o della luna nuova con il cielo sereno per guardare le stelle, compare con la luna illuminata e se il cielo permette di vederla. Gli altri giorni resta nascosto.",
+  "tone": "violet",
+  "refresh": 1800,
+  "category": "ambient",
+  "sensitivity": "public",
+  "chrome": false,
+  "levels": {
+    "full": { "priority": 26 },
+    "new": { "priority": 20 }
+  },
+  "simple": {
+    "icon": "moon",
+    "mode": "collapse"
+  }
+}

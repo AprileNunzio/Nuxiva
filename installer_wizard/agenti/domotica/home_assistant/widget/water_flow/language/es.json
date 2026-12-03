@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/water_flow",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Ningún flujo de agua anómalo",
+    "for": "desde hace {{n}} min",
+    "hint_day": "Revisa grifos y cisternas",
+    "hint_night": "De noche nadie la usa: posible fuga",
+    "rate": "Caudal",
+    "used": "Consumidos",
+    "meter": "Contador",
+    "simple_title": "¿Corre el agua?",
+    "say_run": "El agua corre sin parar desde hace {{n}} minutos"
+  }
+}

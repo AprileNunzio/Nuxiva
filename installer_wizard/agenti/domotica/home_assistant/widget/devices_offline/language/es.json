@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/devices_offline",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Todos los dispositivos importantes responden",
+    "offline": "no responde",
+    "critical": "seguridad sin cubrir",
+    "hint": "Revisa la alimentación, la batería y la red del dispositivo",
+    "more_one": "y uno más",
+    "more_other": "y {{n}} más",
+    "say_one": "{{name}} no responde",
+    "say_many_one": "Un dispositivo no responde",
+    "say_many_other": "{{n}} dispositivos no responden",
+    "simple_title": "¿Hay algún dispositivo desconectado?"
+  }
+}

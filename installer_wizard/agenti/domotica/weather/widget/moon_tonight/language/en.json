@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/moon_tonight",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "No special moon tonight",
+    "title_full": "Full moon tonight",
+    "title_new": "New moon: a dark sky for stargazing",
+    "say_full": "There's a full moon tonight",
+    "say_new": "New moon and clear sky tonight: great for stars",
+    "sky_clear": "clear sky",
+    "sky_cloudy": "cloudy sky",
+    "next_full": "Next new moon on {{date}}",
+    "next_new": "Next full moon on {{date}}",
+    "simple_title": "What's the moon like tonight?"
+  }
+}

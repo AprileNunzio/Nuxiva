@@ -152,3 +152,31 @@ class ChargePlantUpdateTest(unittest.TestCase):
             self.assertEqual(([x["name"] for x in data["items"]], data["older"]), (["Router"], 1))
             with mock.patch.object(home, "brain", brain(ents, {"update.a": {"state": "off"}, "update.b": {"state": "on", "lc": 1.0}}, {})):
                 self.assertIsNone(src.source())
+
+
+class WaterOfflineTest(unittest.TestCase):
+    def test_flow_must_be_continuous_and_night_is_stricter(self):
+        src = load("water_flow")
+        self.assertEqual(src.track("m", 0.5, 0.0), 0.0)
+        self.assertEqual(src.track("m", 0.5, 1000.0), 1000.0)
+        self.assertTrue(src.suspicious(1000.0, 3))
+        self.assertFalse(src.suspicious(1000.0, 14))
+        self.assertEqual(src.track("m", 0.0, 1100.0), 0.0)
+        self.assertEqual(src.track("m", 0.5, 1200.0), 0.0)
+        self.assertEqual(src._flow({"domain": "sensor", "device_class": "volume_flow_rate"}, {"state": "0.06", "attrs": {"unit_of_measurement": "m³/h"}}), 1.0)
+
+    def test_offline_needs_ha_online_and_a_grace_period(self):
+        src = load("devices_offline")
+        ents = {"lock.porta": {"domain": "lock", "name": "Porta"}, "camera.g": {"domain": "camera", "name": "Giardino"}, "light.x": {"domain": "light", "name": "X"}}
+        states = {"lock.porta": {"state": "unavailable", "lc": 1.0}, "camera.g": {"state": "unavailable", "lc": 1.0}, "light.x": {"state": "unavailable", "lc": 1.0}}
+        b = brain(ents, states, {})
+        b.online = True
+        with mock.patch.object(home, "brain", b):
+            data = src.source()
+        self.assertEqual((data["level"], [x["name"] for x in data["items"]]), ("critical", ["Porta", "Giardino"]))
+        b.online = False
+        with mock.patch.object(home, "brain", b):
+            self.assertIsNone(src.source())
+        b.online = True
+        with mock.patch.object(src.time, "time", return_value=100.0), mock.patch.object(home, "brain", b):
+            self.assertIsNone(src.source())

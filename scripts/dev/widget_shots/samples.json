@@ -1397,5 +1397,48 @@
   ],
   "more": 0,
   "older": 2
+ },
+ "moon_tonight": {
+  "level": "full",
+  "illumination": 99,
+  "age": 14.6,
+  "clear": true,
+  "next": "2026-12-19",
+  "place": "Napoli"
+ },
+ "water_flow": {
+  "level": "leak",
+  "night": true,
+  "items": [
+   {
+    "id": "sensor.acqua_flow",
+    "name": "Contatore acqua",
+    "flow": 0.8,
+    "running": 1500,
+    "litres": 20
+   }
+  ]
+ },
+ "devices_offline": {
+  "level": "critical",
+  "items": [
+   {
+    "id": "binary_sensor.fumo_cucina",
+    "name": "Rilevatore fumo cucina",
+    "domain": "binary_sensor",
+    "class": "smoke",
+    "critical": true,
+    "since": 1796296484
+   },
+   {
+    "id": "camera.giardino",
+    "name": "Telecamera giardino",
+    "domain": "camera",
+    "class": "",
+    "critical": false,
+    "since": 1796298584
+   }
+  ],
+  "more": 0
  }
 }

@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/moon_tonight",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Pas de lune particulière ce soir",
+    "title_full": "Pleine lune ce soir",
+    "title_new": "Nouvelle lune : ciel sombre pour les étoiles",
+    "say_full": "C'est la pleine lune ce soir",
+    "say_new": "Nouvelle lune et ciel dégagé ce soir : parfait pour les étoiles",
+    "sky_clear": "ciel dégagé",
+    "sky_cloudy": "ciel nuageux",
+    "next_full": "Prochaine nouvelle lune le {{date}}",
+    "next_new": "Prochaine pleine lune le {{date}}",
+    "simple_title": "Comment est la lune ce soir ?"
+  }
+}

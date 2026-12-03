@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/water_flow",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Nessun flusso d'acqua anomalo",
+    "for": "da {{n}} min",
+    "hint_day": "Controlla rubinetti e scarichi",
+    "hint_night": "Di notte nessuno la usa: possibile perdita",
+    "rate": "Portata",
+    "used": "Consumati",
+    "meter": "Contatore",
+    "simple_title": "C'è acqua che scorre?",
+    "say_run": "L'acqua scorre senza sosta da {{n}} minuti"
+  }
+}

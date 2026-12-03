@@ -196,6 +196,7 @@
     "weather",
     "weather_tomorrow",
     "weather_warning",
-    "rain_soon"
+    "rain_soon",
+    "moon_tonight"
   ]
 }

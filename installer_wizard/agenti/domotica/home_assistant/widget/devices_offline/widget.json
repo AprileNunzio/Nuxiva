@@ -1,0 +1,27 @@
+{
+  "id": "devices_offline",
+  "name": "Dispositivi scollegati",
+  "icon": "📴",
+  "priority": 40,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "devices_offline",
+    "scollegati",
+    "non risponde"
+  ],
+  "description": "Telecamere, serrature, allarme, sensori di fumo o di perdita e climatizzatori che non rispondono da più di dieci minuti; quelli di sicurezza vanno in primo piano. Compare solo quando qualcosa di importante è scollegato.",
+  "tone": "amber",
+  "refresh": 60,
+  "category": "safety",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "critical": { "priority": 74, "tone": "red" },
+    "watched": { "priority": 40 }
+  },
+  "simple": {
+    "icon": "wifi",
+    "mode": "collapse"
+  }
+}

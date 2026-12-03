@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/devices_offline",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "All important devices are responding",
+    "offline": "not responding",
+    "critical": "safety not covered",
+    "hint": "Check the device's power, battery and network",
+    "more_one": "and one more",
+    "more_other": "and {{n}} more",
+    "say_one": "{{name}} is not responding",
+    "say_many_one": "One device is not responding",
+    "say_many_other": "{{n}} devices are not responding",
+    "simple_title": "Is any device offline?"
+  }
+}

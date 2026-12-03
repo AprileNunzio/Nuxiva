@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/devices_offline",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Tous les appareils importants répondent",
+    "offline": "ne répond pas",
+    "critical": "sécurité non assurée",
+    "hint": "Vérifie l'alimentation, la batterie et le réseau de l'appareil",
+    "more_one": "et un autre",
+    "more_other": "et {{n}} autres",
+    "say_one": "{{name}} ne répond pas",
+    "say_many_one": "Un appareil ne répond pas",
+    "say_many_other": "{{n}} appareils ne répondent pas",
+    "simple_title": "Un appareil est-il déconnecté ?"
+  }
+}

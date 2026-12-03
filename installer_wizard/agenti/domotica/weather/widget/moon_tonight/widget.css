@@ -1,0 +1,16 @@
+.w-moon_tonight .mt-hero { display: flex; align-items: center; gap: 16px; }
+.w-moon_tonight .mt-sky { position: relative; width: 64px; height: 56px; flex: none; }
+.w-moon_tonight .mt-moon { position: absolute; left: 14px; top: 10px; width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #fffbe8, #e9e1c4 55%, #c8bf9e); box-shadow: 0 0 22px rgba(255, 246, 210, 0.55), 0 0 60px rgba(255, 246, 210, 0.2); animation: mt-glow 4s ease-in-out infinite; }
+.w-moon_tonight .new .mt-moon { background: #1a1d2b; box-shadow: inset -3px 0 0 rgba(255, 255, 255, 0.18), 0 0 14px rgba(140, 150, 255, 0.15); animation: none; }
+.w-moon_tonight .mt-sky i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: 0.2; animation: mt-twinkle 2.6s ease-in-out infinite; }
+.w-moon_tonight .mt-sky .s1 { left: 4px; top: 6px; }
+.w-moon_tonight .mt-sky .s2 { left: 56px; top: 12px; animation-delay: 0.7s; }
+.w-moon_tonight .mt-sky .s3 { left: 8px; top: 46px; animation-delay: 1.3s; }
+.w-moon_tonight .mt-sky .s4 { left: 54px; top: 44px; animation-delay: 1.9s; }
+.w-moon_tonight .new .mt-sky i { opacity: 0.6; }
+.w-moon_tonight .mt-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.w-moon_tonight .mt-text b { font-size: 15px; font-weight: 500; color: var(--text); }
+.w-moon_tonight .mt-text small { font-size: 12px; color: var(--text-dim); }
+@keyframes mt-glow { 50% { box-shadow: 0 0 30px rgba(255, 246, 210, 0.75), 0 0 80px rgba(255, 246, 210, 0.3); } }
+@keyframes mt-twinkle { 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .w-moon_tonight .mt-moon, .w-moon_tonight .mt-sky i { animation: none; } }

@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/moon_tonight",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Nessuna luna speciale stasera",
+    "title_full": "Luna piena stasera",
+    "title_new": "Luna nuova: cielo buio per le stelle",
+    "say_full": "Stasera c'è la luna piena",
+    "say_new": "Stasera luna nuova e cielo sereno: ottimo per le stelle",
+    "sky_clear": "cielo sereno",
+    "sky_cloudy": "nuvole in cielo",
+    "next_full": "Prossima luna nuova il {{date}}",
+    "next_new": "Prossima luna piena il {{date}}",
+    "simple_title": "Com'è la luna stasera?"
+  }
+}

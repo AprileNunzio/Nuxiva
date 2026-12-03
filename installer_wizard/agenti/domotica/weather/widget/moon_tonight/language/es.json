@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/moon_tonight",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Ninguna luna especial esta noche",
+    "title_full": "Luna llena esta noche",
+    "title_new": "Luna nueva: cielo oscuro para las estrellas",
+    "say_full": "Esta noche hay luna llena",
+    "say_new": "Luna nueva y cielo despejado esta noche: ideal para las estrellas",
+    "sky_clear": "cielo despejado",
+    "sky_cloudy": "cielo nublado",
+    "next_full": "Próxima luna nueva el {{date}}",
+    "next_new": "Próxima luna llena el {{date}}",
+    "simple_title": "¿Cómo está la luna esta noche?"
+  }
+}
