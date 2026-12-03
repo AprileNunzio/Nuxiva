@@ -10,6 +10,8 @@ from server.core.orchestrator.brain_routing import brain_order_for, keep_alive_f
 from server.features.llm_gateway.contracts import LLMRequest
 from server.features.llm_gateway.supervisor_bridge import is_remote_ref
 from server.features.llm_gateway.tuning import apply as apply_tuning
+from server.features.cpu_engine import client as cpu_client
+from server.features.cpu_engine.selector import selector as cpu_selector
 
 logger = logging.getLogger("nuxiva.llm_gateway.stream")
 
@@ -22,11 +24,15 @@ def chain_for(request: LLMRequest) -> list[str]:
     return [m for m in request.models if m] or brain_order_for(request.component) or [settings.NUXIVA_LLM_MODEL or request.model_name]
 
 
-def payload_for(model: str, request: LLMRequest, chain: list[str]) -> dict:
+def messages_for(request: LLMRequest) -> list[dict]:
     messages = [{"role": m.role, "content": m.content} for m in request.messages]
     if request.system_prompt:
         messages.insert(0, {"role": "system", "content": request.system_prompt})
-    return {"model": model, "messages": messages, "stream": True,
+    return messages
+
+
+def payload_for(model: str, request: LLMRequest, chain: list[str]) -> dict:
+    return {"model": model, "messages": messages_for(request), "stream": True,
             "keep_alive": keep_alive_for(model, "24h" if model == (request.pinned or chain[0]) else "5m"),
             "options": {"temperature": request.temperature, "num_predict": request.max_tokens}}
 
@@ -50,23 +56,28 @@ async def ollama_chunks(base_url: str, payload: dict) -> AsyncGenerator[str, Non
 
 async def stream(gateway, request: LLMRequest) -> AsyncGenerator[str, None]:
     request = apply_tuning(request)
-    chain = chain_for(request)
+    chain = await cpu_selector.prefer(chain_for(request), settings.NUXIVA_LLM_MODEL)
     target_url = gateway.get_ollama_url()
     errors = []
     for model in chain:
         if is_remote_ref(model):
             continue
         started = False
+        is_cpu = cpu_client.is_cpu_ref(model)
         try:
             logger.info("Routing LLM request to base_url: %s for model: %s", target_url, model)
-            async with aclosing(ollama_chunks(target_url, payload_for(model, request, chain))) as chunks:
+            source = (cpu_client.chunks(settings.CPU_ENGINE_URL, messages_for(request), request.temperature, request.max_tokens)
+                      if is_cpu else ollama_chunks(target_url, payload_for(model, request, chain)))
+            async with aclosing(source) as chunks:
                 async for piece in chunks:
                     started = True
-                    gateway.last_stream_model = f"ollama/{model}"
+                    gateway.last_stream_model = model if is_cpu else f"ollama/{model}"
                     yield piece
             if started:
                 return
-        except (httpx.HTTPError, ValueError, StreamUnavailable) as exc:
+        except (httpx.HTTPError, ValueError, StreamUnavailable, cpu_client.EngineUnavailable) as exc:
+            if is_cpu:
+                cpu_selector.reset()
             if started:
                 raise
             errors.append(f"{model}: {exc}")

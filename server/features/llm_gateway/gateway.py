@@ -11,6 +11,8 @@ from server.core.orchestrator.brain_routing import brain_order_for, keep_alive_f
 from server.features.llm_gateway.supervisor_bridge import BridgeError, CallTrace, bridge, is_remote_ref
 from server.features.llm_gateway.contracts import SYNTHETIC_MODEL, LLMRequest, LLMResponse
 from server.features.llm_gateway.tuning import apply as apply_tuning
+from server.features.cpu_engine import client as cpu_client
+from server.features.cpu_engine.selector import selector as cpu_selector
 from server.shared.i18n.provider import global_translator
 
 logger = logging.getLogger("nuxiva.llm_gateway")
@@ -109,6 +111,7 @@ class LLMGateway:
 
     async def _call_ollama(self, request: LLMRequest, start_time: float) -> LLMResponse:
         chain = [m for m in request.models if m] or brain_order_for(request.component) or [settings.NUXIVA_LLM_MODEL or request.model_name]
+        chain = await cpu_selector.prefer(chain, settings.NUXIVA_LLM_MODEL)
         messages = [{"role": m.role, "content": m.content} for m in request.messages]
         if request.system_prompt:
             messages.insert(0, {"role": "system", "content": request.system_prompt})
@@ -120,7 +123,9 @@ class LLMGateway:
             started = time.time()
             try:
                 content, tokens = await self._complete_one(model, messages, request, chain)
-            except (httpx.HTTPError, BridgeError, ValueError) as exc:
+            except (httpx.HTTPError, BridgeError, cpu_client.EngineUnavailable, ValueError) as exc:
+                if cpu_client.is_cpu_ref(model):
+                    cpu_selector.reset()
                 msg = global_translator.translate(self._module_path, "errors.model_unavailable", model=model, exc=exc)
                 logger.warning(msg)
                 errors.append(msg)
@@ -137,7 +142,7 @@ class LLMGateway:
                 await trace.done(model, (time.time() - started) * 1000, content)
             return LLMResponse(
                 content=content,
-                model_used=model if is_remote_ref(model) else f"ollama/{model}",
+                model_used=model if is_remote_ref(model) or cpu_client.is_cpu_ref(model) else f"ollama/{model}",
                 tokens_consumed=tokens,
                 duration_ms=(time.time() - start_time) * 1000,
             )
@@ -148,6 +153,8 @@ class LLMGateway:
         raise RuntimeError("; ".join(errors) or fallback_msg)
 
     async def _complete_one(self, model: str, messages: list, request: LLMRequest, chain: list) -> tuple:
+        if cpu_client.is_cpu_ref(model):
+            return await cpu_client.complete(settings.CPU_ENGINE_URL, messages, request.temperature, request.max_tokens)
         if is_remote_ref(model):
             reply = await bridge.complete(model, [m for m in messages if m["role"] != "system"],
                                           request.system_prompt, request.max_tokens, request.temperature)

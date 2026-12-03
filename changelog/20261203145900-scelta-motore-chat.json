@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "title": {
+    "it": "La chat sceglie da sola tra motore CPU e Ollama in base alla macchina",
+    "en": "Chat picks between the CPU engine and Ollama on its own, based on the machine",
+    "fr": "Le chat choisit seul entre le moteur CPU et Ollama selon la machine",
+    "es": "El chat elige solo entre el motor de CPU y Ollama según la máquina"
+  },
+  "features": [
+    {
+      "it": "Nuxiva rileva scheda grafica, istruzioni del processore e memoria: con la scheda grafica risponde Ollama, solo con il processore può rispondere il motore CPU, se installato e più veloce nella misura. Se il motore non risponde, la richiesta passa subito a Ollama.",
+      "en": "Nuxiva detects the graphics card, processor instructions and memory: with a graphics card Ollama answers, on CPU alone the CPU engine can answer if installed and faster in the measurement. If the engine does not answer, the request moves to Ollama at once.",
+      "fr": "Nuxiva détecte la carte graphique, les instructions du processeur et la mémoire : avec une carte graphique c'est Ollama qui répond, avec le seul processeur le moteur CPU peut répondre s'il est installé et plus rapide à la mesure. S'il ne répond pas, la demande passe aussitôt à Ollama.",
+      "es": "Nuxiva detecta la tarjeta gráfica, las instrucciones del procesador y la memoria: con tarjeta gráfica responde Ollama, solo con el procesador puede responder el motor de CPU si está instalado y es más rápido en la medición. Si no responde, la petición pasa enseguida a Ollama."
+    }
+  ]
+}

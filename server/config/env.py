@@ -25,6 +25,12 @@ class ServerSettings(BaseSettings):
     GOOGLE_API_KEY: str = ""
     GEMINI_API_KEY: str = ""
     NUXIVA_LLM_MODEL: str = ""
+    CPU_ENGINE_MODE: Literal["auto", "off", "force"] = "auto"
+    CPU_ENGINE_URL: str = "http://127.0.0.1:18081"
+    CPU_ENGINE_MARKER_PATH: str = "/var/lib/nuxiva/cpu-engine/installed.json"
+    CPU_ENGINE_BENCH_PATH: str = "/var/lib/nuxiva/cpu-engine/bench.json"
+    CPU_ENGINE_MIN_RAM_MIB: int = 7600
+    CPU_ENGINE_MIN_SPEEDUP: float = 1.1
     NUXIVA_CLAUDE_MODEL: str = "claude-sonnet-5-5"
     NUXIVA_OPENAI_MODEL: str = "gpt-4.1-mini"
     NUXIVA_GEMINI_MODEL: str = "gemini-2.5-flash"
