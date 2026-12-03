@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/room_temperature",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Toutes les pièces sont confortables",
+    "cold": "trop froide",
+    "hot": "trop chaude",
+    "tip_cold": "Ferme portes et fenêtres",
+    "tip_cold_climate": "Tu peux monter le chauffage",
+    "tip_hot": "Aère ou baisse les volets",
+    "tip_hot_climate": "Tu peux allumer la climatisation",
+    "say_cold": "{{area}} est froide : {{t}}°",
+    "say_hot": "{{area}} est chaude : {{t}}°",
+    "simple_title": "Quelles pièces sont froides ou chaudes ?"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/awning_weather",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "No awning at risk",
+    "title_rain": "Rain is coming with the awning out",
+    "title_wind": "Wind gusts with the awning out",
+    "say_rain": "Retract {{name}}: rain is coming",
+    "say_wind": "Retract {{name}}: strong wind coming",
+    "close": "Retract {{name}}",
+    "closing": "Closing",
+    "simple_title": "Should I retract the awnings?"
+  }
+}

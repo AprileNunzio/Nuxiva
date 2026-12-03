@@ -1,0 +1,14 @@
+.w-awning_weather .aw-hero { display: flex; align-items: center; gap: 14px; }
+.w-awning_weather .aw-scene { position: relative; display: grid; place-items: end center; width: 52px; height: 44px; flex: none; color: #8fd0ff; }
+.w-awning_weather .aw-scene svg { width: 20px; height: 20px; animation: aw-fall 1.4s ease-in-out infinite; }
+.w-awning_weather .wind .aw-scene svg { color: #cfd8e8; animation: aw-gust 1.2s ease-in-out infinite; }
+.w-awning_weather .aw-canvas { position: absolute; top: 2px; left: 2px; right: 2px; height: 14px; border-radius: 2px 2px 8px 8px; background: repeating-linear-gradient(90deg, #ff9a4a 0 7px, #fff1e0 7px 14px); transform-origin: top; animation: aw-flap 1.8s ease-in-out infinite; }
+.w-awning_weather .aw-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.w-awning_weather .aw-text b { font-size: 14px; font-weight: 500; color: var(--text); }
+.w-awning_weather .aw-text small { font-size: 12px; color: var(--text-dim); }
+.w-awning_weather .aw-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.w-awning_weather .aw-actions .wk-btn.done { color: var(--green); }
+@keyframes aw-flap { 50% { transform: scaleY(0.82) skewX(-6deg); } }
+@keyframes aw-fall { 50% { transform: translateY(3px); } }
+@keyframes aw-gust { 50% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .w-awning_weather .aw-canvas, .w-awning_weather .aw-scene svg { animation: none !important; } }

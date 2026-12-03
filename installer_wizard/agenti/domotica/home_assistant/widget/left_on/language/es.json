@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/left_on",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "No se ha quedado nada encendido",
+    "left": "Última salida {{ago}}",
+    "nobody": "No hay nadie en casa",
+    "all_off": "Apagar todo",
+    "done": "Todo apagado",
+    "partial": "Algunos no se han apagado, reintenta",
+    "more_one": "y uno más",
+    "more_other": "y {{n}} más",
+    "say_one": "Casa vacía: se ha quedado un dispositivo encendido",
+    "say_other": "Casa vacía: se han quedado {{n}} dispositivos encendidos",
+    "simple_title": "¿He dejado algo encendido?"
+  }
+}

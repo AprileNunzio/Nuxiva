@@ -1,0 +1,10 @@
+.w-left_on .lo-lead { margin: 0 0 10px; font-size: 12px; color: var(--amber); }
+.w-left_on .lo-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.w-left_on .lo-list li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 12px; color: var(--text); background: rgba(255, 196, 80, 0.1); animation: lo-in 0.4s ease-out both; animation-delay: calc(var(--i) * 40ms); }
+.w-left_on .lo-list svg { width: 13px; height: 13px; color: #ffc450; animation: lo-glow 2.2s ease-in-out infinite; }
+.w-left_on .lo-foot { margin: 8px 0 0; font-size: 11px; color: var(--text-faint); }
+.w-left_on .lo-all { margin-top: 12px; }
+.w-left_on .lo-all.done { color: var(--green); }
+@keyframes lo-in { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+@keyframes lo-glow { 50% { opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .w-left_on .lo-list li, .w-left_on .lo-list svg { animation: none; } }

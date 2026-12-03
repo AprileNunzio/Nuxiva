@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/room_temperature",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Tutte le stanze sono confortevoli",
+    "cold": "troppo fredda",
+    "hot": "troppo calda",
+    "tip_cold": "Chiudi porte e finestre",
+    "tip_cold_climate": "Puoi alzare il riscaldamento",
+    "tip_hot": "Arieggia o abbassa le tapparelle",
+    "tip_hot_climate": "Puoi accendere il condizionatore",
+    "say_cold": "{{area}} è fredda: {{t}}°",
+    "say_hot": "{{area}} è calda: {{t}}°",
+    "simple_title": "Quali stanze sono fredde o calde?"
+  }
+}

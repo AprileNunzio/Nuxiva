@@ -1440,5 +1440,57 @@
    }
   ],
   "more": 0
+ },
+ "awning_weather": {
+  "level": "rain",
+  "items": [
+   {
+    "id": "cover.tenda_terrazzo",
+    "name": "Tenda terrazzo",
+    "can_close": true
+   }
+  ]
+ },
+ "room_temperature": {
+  "level": "cold",
+  "rooms": [
+   {
+    "area": "Studio",
+    "temp": 15.8,
+    "state": "cold",
+    "climate": "climate.studio"
+   },
+   {
+    "area": "Mansarda",
+    "temp": 29.1,
+    "state": "hot",
+    "climate": ""
+   }
+  ]
+ },
+ "left_on": {
+  "level": "away",
+  "left": 1796301304,
+  "items": [
+   {
+    "id": "light.cucina",
+    "name": "Cucina",
+    "kind": "light",
+    "can_off": true
+   },
+   {
+    "id": "light.bagno",
+    "name": "Bagno",
+    "kind": "light",
+    "can_off": true
+   },
+   {
+    "id": "media_player.tv",
+    "name": "TV salotto",
+    "kind": "media_player",
+    "can_off": true
+   }
+  ],
+  "more": 0
  }
 }

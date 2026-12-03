@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/left_on",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Non è rimasto acceso nulla",
+    "left": "Ultima uscita {{ago}}",
+    "nobody": "In casa non c'è nessuno",
+    "all_off": "Spegni tutto",
+    "done": "Tutto spento",
+    "partial": "Alcuni non si sono spenti, riprova",
+    "more_one": "e un altro",
+    "more_other": "e altri {{n}}",
+    "say_one": "Casa vuota: è rimasto acceso un dispositivo",
+    "say_other": "Casa vuota: sono rimasti accesi {{n}} dispositivi",
+    "simple_title": "Ho lasciato qualcosa acceso?"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "left_on",
+  "name": "Lasciato acceso",
+  "icon": "🏠",
+  "priority": 62,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "left_on",
+    "lasciato acceso",
+    "spegni tutto"
+  ],
+  "description": "Quando in casa non c'è più nessuno da almeno dieci minuti mostra luci, televisori, ventilatori e clima rimasti accesi, con un tocco per spegnere tutto. Compare solo in quel caso.",
+  "tone": "amber",
+  "refresh": 60,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "away": { "priority": 62 }
+  },
+  "simple": {
+    "icon": "home",
+    "mode": "collapse"
+  }
+}

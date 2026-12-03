@@ -1,0 +1,27 @@
+{
+  "id": "room_temperature",
+  "name": "Stanze troppo fredde o calde",
+  "icon": "🌡",
+  "priority": 38,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "room_temperature",
+    "temperatura stanze",
+    "fa freddo"
+  ],
+  "description": "Le stanze della casa troppo fredde o troppo calde rispetto al comfort, con la temperatura attuale; tiene conto della notte. Compare solo quando una stanza esce dalla zona di comfort.",
+  "tone": "cyan",
+  "refresh": 300,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "cold": { "priority": 40 },
+    "hot": { "priority": 40, "tone": "amber" }
+  },
+  "simple": {
+    "icon": "therm",
+    "mode": "collapse"
+  }
+}

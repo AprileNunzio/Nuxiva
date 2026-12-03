@@ -1,0 +1,27 @@
+{
+  "id": "awning_weather",
+  "name": "Tende da sole e maltempo",
+  "icon": "⛱",
+  "priority": 66,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "awning_weather",
+    "tenda da sole",
+    "ritira la tenda"
+  ],
+  "description": "Avvisa quando una tenda da sole è aperta e sta per piovere entro un'ora o arrivano raffiche di vento, con un tocco per ritirarla. Compare solo in quel caso.",
+  "tone": "amber",
+  "refresh": 120,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "wind": { "priority": 72 },
+    "rain": { "priority": 66 }
+  },
+  "simple": {
+    "icon": "wind",
+    "mode": "collapse"
+  }
+}

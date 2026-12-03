@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/room_temperature",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Todas las habitaciones son confortables",
+    "cold": "demasiado fría",
+    "hot": "demasiado calurosa",
+    "tip_cold": "Cierra puertas y ventanas",
+    "tip_cold_climate": "Puedes subir la calefacción",
+    "tip_hot": "Ventila o baja las persianas",
+    "tip_hot_climate": "Puedes encender el aire acondicionado",
+    "say_cold": "{{area}} está fría: {{t}}°",
+    "say_hot": "{{area}} está calurosa: {{t}}°",
+    "simple_title": "¿Qué habitaciones están frías o calurosas?"
+  }
+}

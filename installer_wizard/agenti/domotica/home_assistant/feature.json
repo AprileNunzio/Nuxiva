@@ -101,6 +101,9 @@
     "plant_care",
     "device_updates",
     "water_flow",
-    "devices_offline"
+    "devices_offline",
+    "awning_weather",
+    "room_temperature",
+    "left_on"
   ]
 }

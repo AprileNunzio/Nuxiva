@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/awning_weather",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Nessuna tenda a rischio",
+    "title_rain": "Sta per piovere con la tenda aperta",
+    "title_wind": "Raffiche di vento con la tenda aperta",
+    "say_rain": "Ritira {{name}}: sta per piovere",
+    "say_wind": "Ritira {{name}}: arriva vento forte",
+    "close": "Ritira {{name}}",
+    "closing": "In chiusura",
+    "simple_title": "Devo ritirare le tende?"
+  }
+}

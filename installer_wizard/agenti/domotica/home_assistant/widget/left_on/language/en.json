@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/left_on",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Nothing was left on",
+    "left": "Last person left {{ago}}",
+    "nobody": "Nobody is home",
+    "all_off": "Turn everything off",
+    "done": "All off",
+    "partial": "Some didn't turn off, try again",
+    "more_one": "and one more",
+    "more_other": "and {{n}} more",
+    "say_one": "Empty home: one device was left on",
+    "say_other": "Empty home: {{n}} devices were left on",
+    "simple_title": "Did I leave anything on?"
+  }
+}

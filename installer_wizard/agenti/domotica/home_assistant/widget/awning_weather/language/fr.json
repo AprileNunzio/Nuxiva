@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/awning_weather",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Aucun store en danger",
+    "title_rain": "La pluie arrive avec le store ouvert",
+    "title_wind": "Rafales de vent avec le store ouvert",
+    "say_rain": "Rentre {{name}} : la pluie arrive",
+    "say_wind": "Rentre {{name}} : vent fort en approche",
+    "close": "Rentrer {{name}}",
+    "closing": "Fermeture",
+    "simple_title": "Dois-je rentrer les stores ?"
+  }
+}

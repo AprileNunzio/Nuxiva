@@ -1,0 +1,13 @@
+.w-room_temperature .rt-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.w-room_temperature .rt-item { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; animation: rt-in 0.45s ease-out both; animation-delay: calc(var(--i) * 60ms); }
+.w-room_temperature .rt-therm { position: relative; width: 10px; height: 34px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.w-room_temperature .rt-therm i { position: absolute; left: 0; right: 0; bottom: 0; height: calc(15% + var(--f) * 85%); border-radius: 6px; background: linear-gradient(to top, #5ab4f0, #9ad8ff); animation: rt-fill 0.9s ease-out both; }
+.w-room_temperature .rt-item.hot .rt-therm i { background: linear-gradient(to top, #ff7a4a, #ffb36a); }
+.w-room_temperature .rt-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.w-room_temperature .rt-text b { font-size: 13px; font-weight: 500; color: var(--text); }
+.w-room_temperature .rt-text small { font-size: 11px; color: var(--text-dim); }
+.w-room_temperature .rt-val { font-size: 20px; color: #9ad8ff; }
+.w-room_temperature .rt-item.hot .rt-val { color: #ffb36a; }
+@keyframes rt-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes rt-fill { from { height: 0; } }
+@media (prefers-reduced-motion: reduce) { .w-room_temperature .rt-item, .w-room_temperature .rt-therm i { animation: none; } }

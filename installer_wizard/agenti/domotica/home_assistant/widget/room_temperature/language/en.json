@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/room_temperature",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "All rooms are comfortable",
+    "cold": "too cold",
+    "hot": "too hot",
+    "tip_cold": "Close doors and windows",
+    "tip_cold_climate": "You can turn the heating up",
+    "tip_hot": "Air the room or lower the shutters",
+    "tip_hot_climate": "You can turn on the air conditioning",
+    "say_cold": "{{area}} is cold: {{t}}°",
+    "say_hot": "{{area}} is hot: {{t}}°",
+    "simple_title": "Which rooms are cold or hot?"
+  }
+}

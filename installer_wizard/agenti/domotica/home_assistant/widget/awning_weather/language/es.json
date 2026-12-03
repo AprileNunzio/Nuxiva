@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/awning_weather",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Ningún toldo en riesgo",
+    "title_rain": "Va a llover con el toldo abierto",
+    "title_wind": "Ráfagas de viento con el toldo abierto",
+    "say_rain": "Recoge {{name}}: va a llover",
+    "say_wind": "Recoge {{name}}: llega viento fuerte",
+    "close": "Recoger {{name}}",
+    "closing": "Cerrando",
+    "simple_title": "¿Debo recoger los toldos?"
+  }
+}

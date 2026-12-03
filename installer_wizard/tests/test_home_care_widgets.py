@@ -180,3 +180,40 @@ class WaterOfflineTest(unittest.TestCase):
         b.online = True
         with mock.patch.object(src.time, "time", return_value=100.0), mock.patch.object(home, "brain", b):
             self.assertIsNone(src.source())
+
+
+class AwningRoomLeftOnTest(unittest.TestCase):
+    def test_awning_only_when_open_and_weather_turns(self):
+        src = load("awning_weather")
+        ents = {"cover.t": {"domain": "cover", "device_class": "awning", "name": "Tenda", "controllable": True}}
+        b = brain(ents, {"cover.t": {"state": "open"}}, {})
+        with mock.patch.object(home, "brain", b), mock.patch.object(src, "_risk", return_value=""):
+            self.assertIsNone(src.source())
+        with mock.patch.object(home, "brain", b), mock.patch.object(src, "_risk", return_value="wind"):
+            self.assertEqual(src.source()["level"], "wind")
+        with mock.patch.object(home, "brain", brain(ents, {"cover.t": {"state": "closed"}}, {})), mock.patch.object(src, "_risk", return_value="rain"):
+            self.assertIsNone(src.source())
+
+    def test_room_temperature_needs_an_indoor_signal(self):
+        src = load("room_temperature")
+        self.assertEqual((src.verdict(16.0, 14), src.verdict(16.0, 2), src.verdict(29.0, 14)), ("cold", "", "hot"))
+        ents = {"sensor.t1": {"domain": "sensor", "device_class": "temperature"}, "binary_sensor.m": {"domain": "binary_sensor", "device_class": "motion"},
+                "sensor.t2": {"domain": "sensor", "device_class": "temperature"}}
+        states = {"sensor.t1": {"state": "30"}, "sensor.t2": {"state": "35"}, "binary_sensor.m": {"state": "off"}}
+        with mock.patch.object(home, "brain", brain(ents, states, {"studio": ["sensor.t1", "binary_sensor.m"], "giardino": ["sensor.t2"]})):
+            data = src.source()
+        self.assertEqual([(r["area"], r["state"]) for r in data["rooms"]], [("Studio", "hot")])
+
+    def test_left_on_waits_until_everyone_is_out(self):
+        src = load("left_on")
+        self.assertIsNone(src.away_since([{"home": True, "since": 1.0}, {"home": False, "since": 2.0}]))
+        self.assertEqual(src.away_since([{"home": False, "since": 1.0}, {"home": False, "since": 5.0}]), 5.0)
+        ents = {"light.a": {"domain": "light", "name": "Cucina", "controllable": True}, "switch.frigo": {"domain": "switch", "name": "Frigo"}}
+        b = brain(ents, {"light.a": {"state": "on"}, "switch.frigo": {"state": "on"}}, {})
+        b.people_home = lambda: [{"home": False, "since": 1.0}]
+        with mock.patch.object(home, "brain", b):
+            data = src.source()
+        self.assertEqual([x["id"] for x in data["items"]], ["light.a"])
+        b.people_home = lambda: [{"home": False, "since": src.time.time()}]
+        with mock.patch.object(home, "brain", b):
+            self.assertIsNone(src.source())
