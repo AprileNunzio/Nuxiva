@@ -1,6 +1,6 @@
 {
   "name": "nuxiva-web-console",
-  "version": "5.8.26",
+  "version": "5.8.27",
   "private": true,
   "type": "module",
   "scripts": {
