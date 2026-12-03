@@ -164,8 +164,8 @@
     showTiming(d);
     $("you").textContent = `« ${text} »`;
     if (enrollUi(d)) return;
-    const ui = d.ui || { mode: "face" };
-    if (ui.mode === "focus") { D.renderStage(ui); D.typeInto($("focus-say"), d.reply); }
+    const ui = D.Deck ? D.Deck.prepare(d.ui || { mode: "face" }) : d.ui || { mode: "face" };
+    if (ui.mode === "focus") { if (!ui.keepStage) D.renderStage(ui); D.typeInto($("focus-say"), d.reply); }
     D.personalUi = ui.mode === "focus" && ui.personal ? { at: Date.now() } : null;
     D.setPresence(ui.presence || "normal");
     D.setMode(ui.mode);
@@ -175,6 +175,7 @@
     if (spoken) $("say").textContent = d.reply;
     else { D.typeInto($("say"), d.reply); D.speak(d.reply, d.lang); }
     if (ui.mode === "face" || ui.mode === "focus") setTimeout(() => D.refreshBrain(true), 1500);
+    if (D.Deck) D.Deck.announce(d.reply, ui);
   }
 
   async function predict(text, answering) {

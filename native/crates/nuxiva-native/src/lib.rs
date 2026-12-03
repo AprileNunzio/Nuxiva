@@ -23,6 +23,7 @@ mod config;
 mod context;
 mod cortex;
 mod creations;
+mod deck;
 mod defense;
 mod devid;
 mod dialog;
@@ -182,6 +183,7 @@ fn nuxiva_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     home_resolve::register(m)?;
     citations::register(m)?;
     multitask::register(m)?;
+    deck::register(m)?;
     checkin::register(m)?;
     seal::register(m)?;
     brain::register(m)?;

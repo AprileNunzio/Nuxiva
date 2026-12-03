@@ -2091,6 +2091,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-deck-core"
+version = "5.8.26"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-defense-core"
 version = "5.8.26"
 dependencies = [
@@ -2528,6 +2536,7 @@ dependencies = [
  "nuxiva-cortex-core",
  "nuxiva-crdt-core",
  "nuxiva-creations-core",
+ "nuxiva-deck-core",
  "nuxiva-defense-core",
  "nuxiva-devid-core",
  "nuxiva-dialog-core",

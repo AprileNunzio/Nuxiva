@@ -244,7 +244,7 @@ async def assistant_chat(text: str, device: str, heard_lang: str | None = None, 
     if not internal:
         study.engine.note_query(text, result.get("intent", ""))
         cid = client_id or device
-        desk.on_intent(result.get("intent", ""), result.get("ui") or {}, client_id=cid)
+        desk.on_intent(result.get("intent", ""), result.get("ui") or {}, client_id=cid, text=f"{said} {result.get('reply', '')}")
         store.live_dialogue = {
             "id": f"dlg_{int(time.time() * 1000)}",
             "user_text": said,

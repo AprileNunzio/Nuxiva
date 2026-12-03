@@ -9,7 +9,7 @@ from pathlib import Path
 
 from config import STATE_DIR, WIDGETS_DIR
 from agenti._widgets import manifests as widget_manifests, system_dirs as widget_system_dirs
-from agenti.desktop import arbiter, manifest, presence_bridge
+from agenti.desktop import manifest, presence_bridge
 from agenti.desktop.manifest import clamp_refresh, level_look, level_of
 from agenti.desktop.widget_catalog import install_catalog, item_fields, report_conformance
 from agenti.desktop.novelty import AUTO_CAP, Novelty
@@ -252,15 +252,9 @@ class Desk:
             self.publish()
         return len(keys)
 
-    def on_intent(self, intent: str, ui: dict, client_id: str | None = None) -> None:
-        self.request_started()
-        wanted = {i for i, m in self.widgets.items() if intent in m["intents"] and not m.get("standalone")}
-        changed = arbiter.apply(self.instances, self.widgets, wanted)
-        for m in self.widgets.values():
-            if m["id"] in wanted:
-                panel = next((p for p in ui.get("panels", []) if p.get("type") == m.get("panel_type")), None)
-                self.show(m["id"], (panel or {}).get("data") or {"title": ui.get("title", "")}, intent=True, client_id=client_id)
-        changed and self.publish()
+    def on_intent(self, intent: str, ui: dict, client_id: str | None = None, text: str = "") -> dict | None:
+        from agenti.desktop.deck import arrive
+        return arrive(self, intent, ui, client_id, text)
 
     def dismiss_intents(self, keep: set | None = None) -> None:
         keys = [k for k, i in self.instances.items() if i.get("intent") and not i.get("sticky") and i["id"] not in (keep or set())]

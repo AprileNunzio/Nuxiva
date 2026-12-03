@@ -107,9 +107,9 @@ class ArbiterTests(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name)
-        widget(self.root, "zmeteo", intents=["zmeteo"])
-        widget(self.root, "zmeteo_domani", intents=["zmeteo_domani"])
-        widget(self.root, "znotizie", intents=["znotizie"])
+        widget(self.root, "zmeteo", intents=["zmeteo"], category="info")
+        widget(self.root, "zmeteo_domani", intents=["zmeteo_domani"], category="info")
+        widget(self.root, "znotizie", intents=["znotizie"], category="work")
         widget(self.root, "lavagna", standalone=True, size="full")
         widget(self.root, "partita", sticky=True, size="full")
         from agenti.desktop import desk as desk_module
@@ -120,7 +120,7 @@ class ArbiterTests(unittest.TestCase):
             self.addCleanup(patch.stop)
         self.desk = Desk()
         self.desk.scan()
-        self.desk.show("zmeteo", {"title": "Napoli"}, intent=True, fullscreen=True)
+        self.desk.show("zmeteo", {"title": "Napoli", "location": "Napoli"}, intent=True, fullscreen=True)
 
     def test_unrelated_plain_answer_closes_the_old_widget(self):
         self.desk.on_intent("conversation", {})
@@ -133,7 +133,7 @@ class ArbiterTests(unittest.TestCase):
         self.assertFalse(any(i["fullscreen"] for i in self.desk.instances.values()))
 
     def test_same_context_sits_side_by_side_without_fullscreen(self):
-        self.desk.on_intent("zmeteo_domani", {"title": "Domani"})
+        self.desk.on_intent("zmeteo_domani", {"title": "Domani", "location": "Napoli"}, text="e domani a Napoli")
         self.assertIn("zmeteo", self.desk.instances)
         self.assertIn("zmeteo_domani", self.desk.instances)
         self.assertFalse(any(i["fullscreen"] for i in self.desk.instances.values()))
@@ -151,7 +151,7 @@ class ArbiterTests(unittest.TestCase):
         self.assertIn("partita", self.desk.instances)
 
     def test_a_refresh_does_not_downgrade_an_answer_widget(self):
-        self.desk.show("zmeteo", {"title": "Napoli 2"})
+        self.desk.show("zmeteo", {"title": "Napoli 2", "location": "Napoli"})
         self.assertTrue(self.desk.instances["zmeteo"]["intent"])
         self.desk.on_intent("conversation", {})
         self.assertNotIn("zmeteo", self.desk.instances)

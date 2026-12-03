@@ -42,6 +42,7 @@ nuxiva-reason-engine = { path = "../reason-engine" }
 nuxiva-home-resolve = { path = "../home-resolve" }
 nuxiva-cite-check = { path = "../cite-check" }
 nuxiva-multitask-core = { path = "../multitask-core" }
+nuxiva-deck-core = { path = "../deck-core" }
 nuxiva-consent-core = { path = "../consent-core" }
 nuxiva-checkin-core = { path = "../checkin-core" }
 nuxiva-reason-exec = { path = "../reason-exec" }

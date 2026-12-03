@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "title": {
+    "it": "Widget e domande: la risposta si vede sempre e i widget si affiancano o si chiudono da soli",
+    "en": "Widgets and questions: the answer is always visible and widgets sit side by side or close on their own",
+    "fr": "Widgets et questions : la réponse est toujours visible et les widgets se placent côte à côte ou se ferment seuls",
+    "es": "Widgets y preguntas: la respuesta siempre se ve y los widgets se colocan juntos o se cierran solos"
+  },
+  "features": [
+    {
+      "it": "Dopo ogni domanda Nuxiva decide da sola se sostituire il widget a tutto schermo, affiancarlo (stesso luogo o stesso tema, per esempio meteo e aria a Napoli) o chiuderlo se parli d'altro.",
+      "en": "After every question Nuxiva decides on its own whether to replace the full-screen widget, place it beside the new one (same place or topic, for example weather and air in Naples) or close it when you move on.",
+      "fr": "Après chaque question, Nuxiva décide seule de remplacer le widget plein écran, de le placer à côté (même lieu ou même sujet, par exemple météo et air à Naples) ou de le fermer si vous changez de sujet.",
+      "es": "Tras cada pregunta Nuxiva decide sola si sustituir el widget a pantalla completa, ponerlo al lado (mismo lugar o tema, por ejemplo tiempo y aire en Nápoles) o cerrarlo si cambias de tema."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "La risposta alla nuova domanda non resta più nascosta dietro un widget aperto: compare sempre in una scheda leggibile, su desktop e su mobile.",
+      "en": "The answer to a new question is no longer hidden behind an open widget: it always appears in a readable card, on desktop and mobile.",
+      "fr": "La réponse à une nouvelle question n'est plus cachée derrière un widget ouvert : elle apparaît toujours dans une carte lisible, sur ordinateur et mobile.",
+      "es": "La respuesta a una nueva pregunta ya no queda oculta tras un widget abierto: siempre aparece en una tarjeta legible, en escritorio y móvil."
+    }
+  ]
+}

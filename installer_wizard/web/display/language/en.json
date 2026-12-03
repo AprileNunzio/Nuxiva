@@ -674,6 +674,7 @@
     "holo_stage_shape": "shape",
     "holo_stage_texture": "materials",
     "holo_license_forge_local": "generated on the GPU node",
-    "holo_license_forge_cloud": "generated in the cloud (Meshy)"
+    "holo_license_forge_cloud": "generated in the cloud (Meshy)",
+    "deck_answer_label": "Answer to your question"
   }
 }
