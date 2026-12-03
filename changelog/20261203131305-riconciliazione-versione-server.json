@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "title": {
+    "it": "Il server indica ai nodi come allinearsi alla mesh",
+    "en": "The server tells nodes how to align with the mesh",
+    "fr": "Le serveur indique aux nœuds comment s'aligner sur le maillage",
+    "es": "El servidor indica a los nodos cómo alinearse con la malla"
+  },
+  "features": [
+    {
+      "it": "A ogni collegamento il server dice al nodo se è allineato, in ritardo o più avanti e verso quale versione muoversi, anche dopo un lungo spegnimento.",
+      "en": "On every connection the server tells the node whether it is aligned, behind or ahead and which version to move to, even after a long shutdown.",
+      "fr": "À chaque connexion le serveur indique au nœud s'il est aligné, en retard ou en avance et vers quelle version aller, même après un long arrêt.",
+      "es": "En cada conexión el servidor indica al nodo si está alineado, atrasado o adelantado y hacia qué versión ir, incluso tras un apagado largo."
+    }
+  ],
+  "fixes": []
+}

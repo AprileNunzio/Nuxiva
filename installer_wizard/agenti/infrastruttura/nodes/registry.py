@@ -6,12 +6,12 @@ import re
 import secrets
 import time
 
-from config import STATE_DIR, node_keys, read_global_env
+from config import NUXIVA_DIR, STATE_DIR, node_keys, read_global_env
 from state import store
 
 from agenti.nodes import adapt, compute, telemetry, trustpolicy, zerotrust
 from agenti.nodes.audit import audit
-from agenti.update_center import fleet
+from agenti.update_center import fleet, reconcile
 
 NODES_FILE = STATE_DIR / "nodes.json"
 PAIR_TTL = 600
@@ -24,6 +24,13 @@ COMMANDS = {"identify": "Identificati", "adapt": "Auto-adatta all'hardware", "re
             "reboot": "Riavvia il dispositivo"}
 _ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,47}$")
 _TEXT_RE = re.compile(r"[^\w\s.,:;@()/+\-'’àèéìòù]", re.U)
+
+
+def _server_version() -> str:
+    try:
+        return (NUXIVA_DIR / "VERSION").read_text(encoding="utf-8").strip()[:40]
+    except OSError:
+        return ""
 
 
 def _hash(token: str) -> str:
@@ -116,6 +123,7 @@ class Registry:
         self._adapt(node, report)
         self._announce(node, report.get("announce"))
         self._track_update(node, report.get("update"))
+        reconcile.track(node, _server_version(), time.time())
         commands, node["commands"] = node.get("commands", []), []
         self._save()
         return commands

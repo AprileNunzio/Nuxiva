@@ -3,7 +3,7 @@ import hashlib
 import time
 
 from access import require_admin
-from config import EDITABLE_KEYS, NUXIVA_DIR, NODE, node_keys, read_global_env
+from config import EDITABLE_KEYS, NUXIVA_DIR, NODE, STATE_DIR, node_keys, read_global_env
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 from fastapi.responses import FileResponse
@@ -12,6 +12,7 @@ from config import PUBLIC_PORT
 
 from agenti.nodes import compute_routes, deviceauth, enroll_routes, esp32_routes, screenshot, screenshot_routes, sensor_routes, server, sync_routes, trust_routes
 from agenti.nodes.audit import audit
+from agenti.update_center import reconcile
 from agenti.nodes.beacon import beacon
 from agenti.nodes.requests import requests
 from agenti.nodes.inbox import inbox
@@ -101,7 +102,7 @@ async def node_heartbeat(request: Request):
     host = request.url.hostname or ""
     settings = screenshot.with_default_target(registry.effective(node["id"]), host)
     return {"commands": commands, "actions": inbox.take(node["id"]), "heartbeat": 30, "agent": _agent_sha(), **apk,
-            "update_target": _server_version(), "modules": _module_shas(), "assistant_name": _assistant_name(),
+            "update_target": _server_version(), "reconcile": _reconcile(node), "modules": _module_shas(), "assistant_name": _assistant_name(),
             "settings": settings, "screenshot_auth": screenshot.credentials(settings, host, read_global_env()),
             "sync": sync_info, "custom": sorted(node.get("settings") or {})}
 
@@ -130,6 +131,15 @@ def _assistant_name() -> str:
     from identity import assistant_name
 
     return assistant_name()
+
+
+MESH_FILE = STATE_DIR / "mesh_version.json"
+
+
+def _reconcile(node: dict) -> dict:
+    now = time.time()
+    mesh = reconcile.mesh_version(MESH_FILE, _server_version(), now)
+    return reconcile.for_node(node, mesh, now)
 
 
 def _agent_path():
