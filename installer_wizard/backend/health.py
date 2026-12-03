@@ -7,6 +7,7 @@ import httpx
 
 import ear_probe
 import llm_probe
+import ollama_gpu
 
 from config import CORE_URL, STATE_DIR, kiosk_log, ollama_remote, ollama_url, read_env
 from state import store
@@ -155,6 +156,10 @@ async def probe_all() -> dict:
                 r = await client.get(f"{ollama_url()}/api/version")
                 where = f" — {ollama_url().split('//', 1)[-1]}" if ollama_remote() else ""
                 results["ollama"] = {"status": "ok", "detail": f"v{r.json().get('version', '?')}{where}"}
+                if not ollama_remote() and await ollama_gpu.mode(sh) == "cpu_fallback":
+                    results["ollama"] = {"status": "warn", "cpu_fallback": True,
+                                         "detail": results["ollama"]["detail"] + " — gira sul processore "
+                                                   "anche se la scheda grafica è presente: lo riavvio sulla GPU"}
             except (httpx.HTTPError, ValueError):
                 results["ollama"] = {"status": "down", "detail": f"Non raggiungibile ({ollama_url().split('//', 1)[-1]})"}
 

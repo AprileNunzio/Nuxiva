@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "title": {
+    "it": "Il motore neurale riparte sulla scheda grafica dopo un riavvio",
+    "en": "The neural engine restarts on the graphics card after a reboot",
+    "fr": "Le moteur neuronal redémarre sur la carte graphique après un redémarrage",
+    "es": "El motor neuronal vuelve a arrancar en la tarjeta gráfica tras un reinicio"
+  },
+  "fixes": [
+    {
+      "it": "Dopo un riavvio Ollama poteva partire prima del driver NVIDIA e restare sul processore, rendendo il chat lentissimo: ora aspetta fino a 2 minuti che la scheda grafica sia pronta.",
+      "en": "After a reboot Ollama could start before the NVIDIA driver and stay on the processor, making chat very slow: it now waits up to 2 minutes for the graphics card to be ready.",
+      "fr": "Après un redémarrage, Ollama pouvait démarrer avant le pilote NVIDIA et rester sur le processeur, rendant le chat très lent : il attend désormais jusqu'à 2 minutes que la carte graphique soit prête.",
+      "es": "Tras un reinicio Ollama podía arrancar antes del controlador NVIDIA y quedarse en el procesador, con un chat muy lento: ahora espera hasta 2 minutos a que la tarjeta gráfica esté lista."
+    },
+    {
+      "it": "Il pannello avvisa quando Ollama gira sul processore con una scheda grafica presente e lo riavvia da solo sulla GPU.",
+      "en": "The panel warns when Ollama runs on the processor while a graphics card is present and restarts it on the GPU by itself.",
+      "fr": "Le panneau signale quand Ollama tourne sur le processeur alors qu'une carte graphique est présente et le redémarre seul sur le GPU.",
+      "es": "El panel avisa cuando Ollama funciona en el procesador con una tarjeta gráfica presente y lo reinicia solo en la GPU."
+    }
+  ]
+}

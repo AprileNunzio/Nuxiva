@@ -2,6 +2,8 @@
 . "$(dirname "$0")/../lib.sh"
 
 OVERRIDE=/etc/systemd/system/ollama.service.d/nuxiva.conf
+GPU_OVERRIDE=/etc/systemd/system/ollama.service.d/nuxiva-gpu.conf
+GPU_WAIT="$NUXIVA_DIR/scripts/os/ollama/gpu-wait.sh"
 
 hardware_parallel() {
     local ram_gb
@@ -32,6 +34,34 @@ override_conf() {
         'RestartSec=3' \
         'CPUWeight=100' \
         'Nice=0'
+}
+
+gpu_override_conf() {
+    printf '%s\n' \
+        '[Unit]' \
+        'After=nvidia-persistenced.service systemd-modules-load.service' \
+        'Wants=nvidia-persistenced.service' \
+        '' \
+        '[Service]' \
+        "ExecStartPre=-/bin/bash $GPU_WAIT" \
+        'TimeoutStartSec=300'
+}
+
+sync_gpu_override() {
+    if has_nvidia_gpu || [ -e /proc/driver/nvidia/version ]; then
+        gpu_override_conf | write_if_changed "$GPU_OVERRIDE"
+        return
+    fi
+    [ -f "$GPU_OVERRIDE" ] || return 1
+    rm -f "$GPU_OVERRIDE"
+}
+
+gpu_override_current() {
+    if has_nvidia_gpu || [ -e /proc/driver/nvidia/version ]; then
+        gpu_override_conf | same_content "$GPU_OVERRIDE"
+    else
+        [ ! -f "$GPU_OVERRIDE" ]
+    fi
 }
 
 api_ok() { curl -fsS --max-time 5 "$OLLAMA_URL/api/version" >/dev/null 2>&1; }
@@ -100,6 +130,7 @@ step_check() {
     command -v ollama >/dev/null 2>&1 \
         && runner_present \
         && unit_present \
+        && gpu_override_current \
         && api_ok
 }
 
@@ -144,9 +175,10 @@ step_apply() {
 
     progress 75 "Configurazione servizio neurale"
     ensure_unit
-    if override_conf | write_if_changed "$OVERRIDE"; then
-        systemctl daemon-reload
-    fi
+    local reload=0
+    override_conf | write_if_changed "$OVERRIDE" && reload=1
+    sync_gpu_override && reload=1
+    if [ "$reload" = 1 ]; then systemctl daemon-reload; fi
     systemctl enable ollama >/dev/null 2>&1 || true
     systemctl restart ollama || true
 

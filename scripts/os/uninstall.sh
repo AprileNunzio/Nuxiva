@@ -135,7 +135,7 @@ remove_files() {
     local f
     local -a paths=(
         /usr/local/bin/nuxivactl /usr/local/bin/nuxiva-upgrade
-        /etc/systemd/system/ollama.service.d/nuxiva.conf
+        /etc/systemd/system/ollama.service.d/nuxiva.conf /etc/systemd/system/ollama.service.d/nuxiva-gpu.conf
         /etc/systemd/journald.conf.d/nuxiva.conf
         /etc/sysctl.d/90-nuxiva-memory.conf /etc/sysctl.d/99-nuxiva-hardening.conf
         /etc/modprobe.d/nuxiva-blacklist-nouveau.conf
