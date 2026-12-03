@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "title": { "it": "Nuovi widget meteo: allerte ufficiali e pioggia in arrivo", "en": "New weather widgets: official warnings and rain on the way", "fr": "Nouveaux widgets météo : alertes officielles et pluie imminente", "es": "Nuevos widgets del tiempo: avisos oficiales y lluvia en camino" },
+  "features": [
+    { "it": "Allerta meteo: le allerte ufficiali gialle, arancioni o rosse della tua zona con il fenomeno, da quando a quando e il testo dell'avviso; quella rossa resta sempre in primo piano.", "en": "Weather warning: official yellow, orange or red warnings for your area with the event, from when to when and the warning text; a red one always stays in front.", "fr": "Alerte météo : les vigilances officielles jaunes, orange ou rouges de ta zone avec le phénomène, de quand à quand et le texte de l'avis ; la rouge reste toujours au premier plan.", "es": "Alerta meteorológica: los avisos oficiales amarillos, naranjas o rojos de tu zona con el fenómeno, desde cuándo hasta cuándo y el texto del aviso; el rojo siempre queda delante." },
+    { "it": "Pioggia in arrivo: avvisa quando sta per iniziare a piovere entro un'ora o quando sta per smettere, con i minuti che mancano e l'andamento a quarti d'ora.", "en": "Rain on the way: warns when rain is about to start within the hour or about to stop, with the minutes left and the trend in 15-minute steps.", "fr": "Pluie imminente : prévient quand il va commencer à pleuvoir dans l'heure ou quand la pluie va s'arrêter, avec les minutes restantes et l'évolution par quarts d'heure.", "es": "Lluvia en camino: avisa cuando va a empezar a llover en la próxima hora o cuando va a parar, con los minutos que faltan y la evolución cada cuarto de hora." }
+  ]
+}

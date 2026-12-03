@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/rain_soon",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Ningún cambio de lluvia a la vista",
+    "in": "en {{n}} min",
+    "title_starts": "empieza a llover",
+    "title_stops": "deja de llover",
+    "say_starts": "Empieza a llover en {{n}} minutos",
+    "say_stops": "Deja de llover en {{n}} minutos",
+    "chart": "Lluvia prevista cada cuarto de hora",
+    "simple_title": "¿Va a llover?"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/weather_warning",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Nessuna allerta meteo",
+    "lvl_yellow": "Allerta gialla",
+    "lvl_orange": "Allerta arancione",
+    "lvl_red": "Allerta rossa",
+    "say_yellow": "Allerta gialla: {{event}}",
+    "say_orange": "Allerta arancione: {{event}}",
+    "say_red": "Allerta rossa: {{event}}",
+    "span": "da {{from}} a {{to}}",
+    "until": "fino a {{to}}",
+    "simple_title": "Ci sono allerte meteo?"
+  }
+}

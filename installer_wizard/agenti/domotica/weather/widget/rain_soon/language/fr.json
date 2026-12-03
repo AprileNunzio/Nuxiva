@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/rain_soon",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Aucun changement de pluie prévu",
+    "in": "dans {{n}} min",
+    "title_starts": "il commence à pleuvoir",
+    "title_stops": "la pluie s'arrête",
+    "say_starts": "Il commence à pleuvoir dans {{n}} minutes",
+    "say_stops": "La pluie s'arrête dans {{n}} minutes",
+    "chart": "Pluie prévue par quarts d'heure",
+    "simple_title": "Va-t-il pleuvoir ?"
+  }
+}

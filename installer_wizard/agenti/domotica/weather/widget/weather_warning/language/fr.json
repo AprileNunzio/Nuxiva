@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/weather_warning",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Aucune alerte météo",
+    "lvl_yellow": "Vigilance jaune",
+    "lvl_orange": "Vigilance orange",
+    "lvl_red": "Vigilance rouge",
+    "say_yellow": "Vigilance jaune : {{event}}",
+    "say_orange": "Vigilance orange : {{event}}",
+    "say_red": "Vigilance rouge : {{event}}",
+    "span": "de {{from}} à {{to}}",
+    "until": "jusqu'à {{to}}",
+    "simple_title": "Y a-t-il des alertes météo ?"
+  }
+}

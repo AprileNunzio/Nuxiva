@@ -1282,5 +1282,48 @@
     "at": 1796141458
    }
   ]
+ },
+ "weather_warning": {
+  "level": "orange",
+  "place": "Napoli",
+  "items": [
+   {
+    "event": "Temporali",
+    "headline": "Allerta arancione per temporali forti",
+    "description": "Temporali intensi con grandine e forti raffiche di vento, possibili allagamenti locali nelle zone basse.",
+    "area": "Campania",
+    "onset": 1796303148,
+    "expires": 1796407548,
+    "rank": 2,
+    "color": "orange"
+   },
+   {
+    "event": "Vento",
+    "headline": "",
+    "description": "",
+    "area": "Campania",
+    "onset": 1796299548,
+    "expires": 1796342748,
+    "rank": 1,
+    "color": "yellow"
+   }
+  ]
+ },
+ "rain_soon": {
+  "level": "starts",
+  "minutes": 30,
+  "peak": 2.4,
+  "slots": [
+   0,
+   0.05,
+   1.2,
+   2.4,
+   1.8,
+   0.6,
+   0.2,
+   0
+  ],
+  "place": "Napoli",
+  "at": 1796299548
  }
 }

@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/rain_soon",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Nessun cambio di pioggia in vista",
+    "in": "tra {{n}} min",
+    "title_starts": "inizia a piovere",
+    "title_stops": "smette di piovere",
+    "say_starts": "Tra {{n}} minuti inizia a piovere",
+    "say_stops": "Tra {{n}} minuti smette di piovere",
+    "chart": "Pioggia prevista a quarti d'ora",
+    "simple_title": "Sta per piovere?"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "rain_soon",
+  "name": "Pioggia in arrivo",
+  "icon": "🌧",
+  "priority": 55,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "rain_soon",
+    "pioggia",
+    "piove"
+  ],
+  "description": "Avvisa quando sta per iniziare a piovere entro un'ora, oppure quando la pioggia sta per smettere, con i minuti che mancano e l'andamento a quarti d'ora. Compare solo in quei momenti.",
+  "tone": "cyan",
+  "refresh": 120,
+  "category": "info",
+  "sensitivity": "public",
+  "chrome": false,
+  "levels": {
+    "starts": { "priority": 64 },
+    "stops": { "priority": 40, "tone": "green" }
+  },
+  "simple": {
+    "icon": "rain",
+    "mode": "collapse"
+  }
+}

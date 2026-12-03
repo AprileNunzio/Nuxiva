@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/weather_warning",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Ninguna alerta meteorológica",
+    "lvl_yellow": "Aviso amarillo",
+    "lvl_orange": "Aviso naranja",
+    "lvl_red": "Aviso rojo",
+    "say_yellow": "Aviso amarillo: {{event}}",
+    "say_orange": "Aviso naranja: {{event}}",
+    "say_red": "Aviso rojo: {{event}}",
+    "span": "de {{from}} a {{to}}",
+    "until": "hasta {{to}}",
+    "simple_title": "¿Hay alertas meteorológicas?"
+  }
+}

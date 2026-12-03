@@ -1,25 +1,15 @@
-import time
 from datetime import datetime
 
 FROM_HOUR = 17
 TO_HOUR = 24
-STALE = 6 * 3600
 FIELDS = ("iso", "icon", "tmin", "tmax", "feels_min", "feels_max", "rain", "rain_sum", "snow_sum", "gust", "uv", "sunrise")
-
-
-def _latest() -> dict | None:
-    from agenti.weather import provider
-    hits = [hit for hit in list(provider.cache.values()) if isinstance(hit, tuple) and len(hit) == 2]
-    if not hits:
-        return None
-    at, payload = max(hits, key=lambda h: h[0])
-    return payload if time.time() - at < STALE else None
 
 
 def source() -> dict | None:
     if not FROM_HOUR <= datetime.now().hour < TO_HOUR:
         return None
-    payload = _latest()
+    from agenti.weather.latest import payload as latest
+    payload = latest()
     days = (payload or {}).get("days") or []
     if len(days) < 2:
         return None

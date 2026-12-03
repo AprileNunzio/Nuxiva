@@ -1,0 +1,28 @@
+{
+  "id": "weather_warning",
+  "name": "Allerta meteo",
+  "icon": "⚠️",
+  "priority": 60,
+  "size": "m",
+  "ttl": 0,
+  "intents": [
+    "weather_warning",
+    "allerta meteo",
+    "allerta"
+  ],
+  "description": "Le allerte meteo ufficiali per la tua zona, gialle, arancioni o rosse, con il fenomeno, da quando a quando e il testo dell'avviso. Compare solo quando c'è un'allerta in corso o in arrivo.",
+  "tone": "amber",
+  "refresh": 300,
+  "category": "safety",
+  "sensitivity": "public",
+  "chrome": false,
+  "levels": {
+    "red": { "priority": 94, "tone": "red", "essential": true },
+    "orange": { "priority": 78, "tone": "amber" },
+    "yellow": { "priority": 52, "tone": "amber" }
+  },
+  "simple": {
+    "icon": "storm",
+    "mode": "collapse"
+  }
+}

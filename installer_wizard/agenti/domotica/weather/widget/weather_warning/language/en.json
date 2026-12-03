@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/weather_warning",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "No weather warnings",
+    "lvl_yellow": "Yellow warning",
+    "lvl_orange": "Orange warning",
+    "lvl_red": "Red warning",
+    "say_yellow": "Yellow warning: {{event}}",
+    "say_orange": "Orange warning: {{event}}",
+    "say_red": "Red warning: {{event}}",
+    "span": "from {{from}} to {{to}}",
+    "until": "until {{to}}",
+    "simple_title": "Are there weather warnings?"
+  }
+}

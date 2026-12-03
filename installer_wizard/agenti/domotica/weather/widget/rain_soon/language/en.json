@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/rain_soon",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "No rain change ahead",
+    "in": "in {{n}} min",
+    "title_starts": "rain starts",
+    "title_stops": "rain stops",
+    "say_starts": "Rain starts in {{n}} minutes",
+    "say_stops": "Rain stops in {{n}} minutes",
+    "chart": "Rain forecast in 15-minute steps",
+    "simple_title": "Is it about to rain?"
+  }
+}
