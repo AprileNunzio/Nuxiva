@@ -5,6 +5,7 @@ from pathlib import Path
 
 from agenti.desktop import manifest
 from agenti.desktop.desk import Desk
+import native_core
 
 
 def widget(root: Path, wid: str, **extra) -> None:
@@ -132,6 +133,7 @@ class ArbiterTests(unittest.TestCase):
         self.assertIn("znotizie", self.desk.instances)
         self.assertFalse(any(i["fullscreen"] for i in self.desk.instances.values()))
 
+    @unittest.skipUnless(native_core.symbol("deck_decide") is not None, "modulo nativo non disponibile")
     def test_same_context_sits_side_by_side_without_fullscreen(self):
         self.desk.on_intent("zmeteo_domani", {"title": "Domani", "location": "Napoli"}, text="e domani a Napoli")
         self.assertIn("zmeteo", self.desk.instances)

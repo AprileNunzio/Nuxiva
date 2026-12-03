@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "title": {
+    "it": "Regia dei widget: prova di affiancamento solo con il motore nativo",
+    "en": "Widget staging: side-by-side test only with the native engine",
+    "fr": "Mise en scène des widgets : test côte à côte seulement avec le moteur natif",
+    "es": "Puesta en escena de widgets: prueba lado a lado solo con el motor nativo"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Senza il motore nativo i widget si chiudono come prima; l'affiancamento per contesto richiede il motore nativo.",
+      "en": "Without the native engine widgets close as before; context side-by-side needs the native engine.",
+      "fr": "Sans le moteur natif les widgets se ferment comme avant ; le côte à côte par contexte demande le moteur natif.",
+      "es": "Sin el motor nativo los widgets se cierran como antes; el lado a lado por contexto requiere el motor nativo."
+    }
+  ]
+}
