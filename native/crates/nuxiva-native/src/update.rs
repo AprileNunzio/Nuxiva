@@ -72,6 +72,15 @@ pub fn update_fleet_sanitize(raw_json: &str, now: f64) -> PyResult<Option<String
 }
 
 #[pyfunction]
+pub fn update_reconcile(input_json: &str) -> PyResult<String> {
+    let value: serde_json::Value = serde_json::from_str(bounded(input_json)?)
+        .map_err(|e| PyValueError::new_err(e.to_string()))?;
+    let plan = nuxiva_update_core::reconcile::plan_value(&value)
+        .ok_or_else(|| PyValueError::new_err("invalid reconcile input"))?;
+    to_json(&plan)
+}
+
+#[pyfunction]
 pub fn update_fleet_overview(input_json: &str) -> PyResult<String> {
     let value: serde_json::Value = serde_json::from_str(bounded(input_json)?)
         .map_err(|e| PyValueError::new_err(e.to_string()))?;

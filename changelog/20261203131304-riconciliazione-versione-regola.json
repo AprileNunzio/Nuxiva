@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "title": {
+    "it": "Regola di riconciliazione della versione tra nodi e mesh",
+    "en": "Version reconciliation rule between nodes and mesh",
+    "fr": "Règle de réconciliation de version entre nœuds et maillage",
+    "es": "Regla de conciliación de versión entre nodos y malla"
+  },
+  "features": [
+    {
+      "it": "Un nodo in ritardo si allinea alla versione della mesh con un solo salto, solo se la firma è verificata, con pause crescenti e blocco dopo errori ripetuti.",
+      "en": "A lagging node aligns to the mesh version in a single hop, only when the signature is verified, with growing pauses and a stop after repeated errors.",
+      "fr": "Un nœud en retard s'aligne sur la version du maillage en un seul saut, uniquement si la signature est vérifiée, avec des pauses croissantes et un arrêt après des erreurs répétées.",
+      "es": "Un nodo atrasado se alinea con la versión de la malla en un solo salto, solo si la firma está verificada, con pausas crecientes y bloqueo tras errores repetidos."
+    }
+  ],
+  "fixes": []
+}

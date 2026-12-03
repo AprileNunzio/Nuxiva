@@ -7,6 +7,7 @@ pub mod fleet;
 pub mod impact;
 pub mod integrity;
 pub mod pipeline;
+pub mod reconcile;
 pub mod release_notes;
 pub mod rev;
 pub mod signature;
