@@ -91,6 +91,18 @@ def sanitize(raw: Any, now: float) -> Optional[Dict[str, Any]]:
     return _py_sanitize(raw, now)
 
 
+def _key(value: str) -> Optional[tuple]:
+    if not re.fullmatch(r"v?\d{1,9}(\.\d{1,9}){0,3}", value):
+        return None
+    parts = [int(piece) for piece in value.removeprefix("v").split(".")]
+    return tuple(parts + [0] * (4 - len(parts)))
+
+
+def _newer(candidate: str, current: str) -> bool:
+    first, second = _key(candidate), _key(current)
+    return first is not None and second is not None and first > second
+
+
 def _node_status(online: bool, version: Optional[str], server: Optional[str], update: Optional[Dict[str, Any]]) -> str:
     if not online:
         return "offline"
@@ -103,7 +115,9 @@ def _node_status(online: bool, version: Optional[str], server: Optional[str], up
         return "awaiting_user"
     if version is None:
         return "unknown"
-    return "outdated" if server and version != server else "up_to_date"
+    if server and version != server:
+        return "ahead" if _newer(version, server) else "outdated"
+    return "up_to_date"
 
 
 def _server_status(state: str, has_error: bool, available: bool) -> str:
@@ -160,7 +174,7 @@ def _py_overview(data: Dict[str, Any]) -> Dict[str, Any]:
 
     counts = {"total": len(nodes), "up_to_date": count("up_to_date"), "outdated": count("outdated"),
               "updating": count("updating"), "failed": count("failed"), "awaiting_user": count("awaiting_user"),
-              "offline": count("offline"), "unknown": count("unknown")}
+              "offline": count("offline"), "unknown": count("unknown"), "ahead": count("ahead")}
     if status == "failed" or counts["failed"]:
         summary = "attention"
     elif status == "updating" or counts["updating"]:

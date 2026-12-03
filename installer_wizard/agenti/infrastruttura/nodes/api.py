@@ -86,7 +86,8 @@ async def node_heartbeat(request: Request):
     commands = registry.heartbeat(node, body, _ip(request))
     if not was_online:
         store.event("INFO", f"Nodo online: {node['name']}", "nodes")
-    apk = await _apk_offer(body)
+    plan = _reconcile(node)
+    apk = await _apk_offer(body, plan)
     person_slug = node.get("person_slug") or "default"
     try:
         from agenti.shares import archive as shares_archive
@@ -102,17 +103,19 @@ async def node_heartbeat(request: Request):
     host = request.url.hostname or ""
     settings = screenshot.with_default_target(registry.effective(node["id"]), host)
     return {"commands": commands, "actions": inbox.take(node["id"]), "heartbeat": 30, "agent": _agent_sha(), **apk,
-            "update_target": _server_version(), "reconcile": _reconcile(node), "modules": _module_shas(), "assistant_name": _assistant_name(),
+            "update_target": _server_version(), "reconcile": plan, "modules": _module_shas(), "assistant_name": _assistant_name(),
             "settings": settings, "screenshot_auth": screenshot.credentials(settings, host, read_global_env()),
             "sync": sync_info, "custom": sorted(node.get("settings") or {})}
 
 
-async def _apk_offer(body: dict) -> dict:
+async def _apk_offer(body: dict, plan: dict | None = None) -> dict:
     if body.get("agent") != "android":
         return {}
     from agenti.rpa import android_release
 
-    found = await android_release.info()
+    if plan and plan.get("mesh") and plan.get("action") != "align":
+        return {}
+    found = await android_release.info(plan.get("mesh") if plan and plan.get("mesh") else None)
     keys = ("version", "url", "sha256")
     return {"apk": {key: found[key] for key in keys}} if all(found.get(key) for key in keys) else {}
 

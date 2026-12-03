@@ -223,6 +223,7 @@
     "fleet_status_awaiting_user": "En attente de confirmation",
     "fleet_status_offline": "Injoignable",
     "fleet_status_unknown": "Version inconnue",
+    "fleet_status_ahead": "En avance sur le maillage",
     "fleet_state_idle": "À jour",
     "fleet_state_checking": "Vérification",
     "fleet_state_downloading": "Téléchargement",

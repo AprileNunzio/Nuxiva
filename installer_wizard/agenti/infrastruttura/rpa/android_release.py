@@ -11,10 +11,10 @@ APK = "Nuxiva.apk"
 LEGACY_APK = "Nuxiva_Node.apk"
 TAG_RE = re.compile(r"(?:android-)?v(\d+(?:\.\d+){1,3})")
 CACHE_SECONDS = 3600
-_cache: tuple[float, dict] = (0.0, {})
+_cache: tuple[float, list] = (0.0, [])
 
 
-def newest(items: list) -> dict:
+def newest(items: list, pin: str | None = None) -> dict:
     best: dict = {}
     for release in items:
         tag = str(release.get("tag_name", ""))
@@ -30,6 +30,8 @@ def newest(items: list) -> dict:
         digest = releases._digest(asset.get("digest"))
         if not digest:
             continue
+        if pin and match.group(1) != pin:
+            continue
         key = tuple(int(n) for n in match.group(1).split("."))
         if not best or key > best["key"]:
             best = {"key": key, "version": match.group(1), "name": name, "url": url, "sha256": digest, "tag": tag,
@@ -37,7 +39,7 @@ def newest(items: list) -> dict:
     return {k: v for k, v in best.items() if k != "key"}
 
 
-async def info() -> dict:
+async def _items() -> list:
     global _cache
     cached_at, cached = _cache
     if cached and time.monotonic() - cached_at < CACHE_SECONDS:
@@ -46,9 +48,15 @@ async def info() -> dict:
         async with httpx.AsyncClient(timeout=10, headers={"Accept": "application/vnd.github+json"}) as client:
             response = await client.get(releases.API)
         response.raise_for_status()
-        found = newest(response.json())
+        items = response.json()
     except (httpx.HTTPError, ValueError) as exc:
         log.warning("Release dell'app Android non leggibili da GitHub: %s", exc)
         return cached
-    _cache = (time.monotonic(), found)
-    return found
+    if not isinstance(items, list):
+        return cached
+    _cache = (time.monotonic(), items)
+    return items
+
+
+async def info(pin: str | None = None) -> dict:
+    return newest(await _items(), pin)

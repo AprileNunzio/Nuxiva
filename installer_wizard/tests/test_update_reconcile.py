@@ -8,7 +8,6 @@ for p in (str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve()
         sys.path.insert(0, p)
 
 from agenti.update_center import reconcile
-from agenti.nodes.registry import Registry
 
 NOW = 100000.0
 

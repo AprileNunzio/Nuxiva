@@ -23,6 +23,7 @@ const NODE_TONE: Readonly<Record<FleetNodeStatus, string>> = {
   failed: 'text-rose-500',
   offline: 'text-[var(--md-sys-color-on-surface-variant)]',
   unknown: 'text-[var(--md-sys-color-on-surface-variant)]',
+  ahead: 'text-sky-500',
 };
 
 const KNOWN_CODES = new Set([

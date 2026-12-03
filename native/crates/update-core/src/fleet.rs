@@ -1,3 +1,4 @@
+use crate::reconcile::Version;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 
@@ -112,7 +113,12 @@ fn node_status(
         "checking" | "downloading" | "installing" => "updating",
         "awaiting_user" => "awaiting_user",
         _ => match (version, server) {
-            (Some(current), Some(wanted)) if current != wanted => "outdated",
+            (Some(current), Some(wanted)) if current != wanted => {
+                match (Version::parse(current), Version::parse(wanted)) {
+                    (Some(have), Some(want)) if have > want => "ahead",
+                    _ => "outdated",
+                }
+            }
             (None, _) => "unknown",
             _ => "up_to_date",
         },
@@ -195,6 +201,7 @@ pub fn overview(input: &Value) -> Value {
         "failed": count("failed"),
         "awaiting_user": count("awaiting_user"),
         "offline": count("offline"),
+        "ahead": count("ahead"),
         "unknown": count("unknown"),
     });
     let awaiting = count("awaiting_user");
@@ -269,6 +276,26 @@ mod tests {
     use super::*;
 
     const NOW: f64 = 1_800_000_000.0;
+
+    #[test]
+    fn node_ahead_of_the_mesh_is_reported_apart() {
+        assert_eq!(
+            node_status(true, Some("5.8.27"), Some("5.8.26"), None),
+            "ahead"
+        );
+        assert_eq!(
+            node_status(true, Some("5.8.9"), Some("5.8.10"), None),
+            "outdated"
+        );
+        assert_eq!(
+            node_status(true, Some("odd"), Some("5.8.10"), None),
+            "outdated"
+        );
+        assert_eq!(
+            node_status(true, Some("5.8.10"), Some("5.8.10"), None),
+            "up_to_date"
+        );
+    }
 
     #[test]
     fn rejects_unknown_state() {

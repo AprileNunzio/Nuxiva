@@ -34,6 +34,11 @@ class ReleaseTest(unittest.TestCase):
         self.assertEqual((chosen["version"], chosen["sha256"]), ("5.10.0", "ab" * 32))
         self.assertNotIn("key", chosen)
 
+    def test_pin_selects_only_the_mesh_version(self):
+        items = [release("android-v5.8.1"), release("android-v5.8.5"), release("android-v5.9.0")]
+        self.assertEqual(android_release.newest(items, "5.8.5")["version"], "5.8.5")
+        self.assertEqual(android_release.newest(items, "5.8.9"), {})
+
     def test_apk_without_a_digest_or_from_a_foreign_host_is_rejected(self):
         self.assertEqual(android_release.newest([release("android-v5.8.1", digest="")]), {})
         foreign = {"tag_name": "android-v5.8.1", "assets": [{"name": android_release.APK, "digest": DIGEST,
@@ -50,6 +55,10 @@ class ApkOfferTest(unittest.IsolatedAsyncioTestCase):
             offer = await api._apk_offer({"agent": "android"})
             self.assertEqual(offer, {"apk": {"version": "5.8.4", "url": found["url"], "sha256": "ab" * 32}})
             self.assertEqual(await api._apk_offer({"agent": "linux"}), {})
+            held = {"action": "hold", "mesh": "5.8.4", "reason": "backoff"}
+            self.assertEqual(await api._apk_offer({"agent": "android"}, held), {})
+            align = {"action": "align", "mesh": "5.8.4"}
+            self.assertIn("apk", await api._apk_offer({"agent": "android"}, align))
         with mock.patch.object(android_release, "info", mock.AsyncMock(return_value={})):
             self.assertEqual(await api._apk_offer({"agent": "android"}), {})
 

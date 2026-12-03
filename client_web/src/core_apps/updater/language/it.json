@@ -223,6 +223,7 @@
     "fleet_status_awaiting_user": "In attesa di conferma",
     "fleet_status_offline": "Non raggiungibile",
     "fleet_status_unknown": "Versione sconosciuta",
+    "fleet_status_ahead": "Più avanti della mesh",
     "fleet_state_idle": "Aggiornato",
     "fleet_state_checking": "Controllo",
     "fleet_state_downloading": "Download",

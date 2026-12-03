@@ -236,7 +236,7 @@ export interface UpdaterTelemetry {
 }
 
 export type FleetSummary = 'up_to_date' | 'updating' | 'outdated' | 'attention';
-export type FleetNodeStatus = 'up_to_date' | 'outdated' | 'updating' | 'failed' | 'awaiting_user' | 'offline' | 'unknown';
+export type FleetNodeStatus = 'up_to_date' | 'outdated' | 'updating' | 'failed' | 'awaiting_user' | 'offline' | 'unknown' | 'ahead';
 export type FleetState = 'idle' | 'checking' | 'downloading' | 'installing' | 'awaiting_user' | 'failed' | 'rolled_back';
 
 export interface FleetFailure {
@@ -289,5 +289,5 @@ export interface FleetOverview {
   readonly summary: FleetSummary;
   readonly server: FleetServer;
   readonly nodes: readonly FleetNode[];
-  readonly counts: Readonly<Record<'total' | 'up_to_date' | 'outdated' | 'updating' | 'failed' | 'awaiting_user' | 'offline' | 'unknown', number>>;
+  readonly counts: Readonly<Record<'total' | 'up_to_date' | 'outdated' | 'updating' | 'failed' | 'awaiting_user' | 'offline' | 'unknown' | 'ahead', number>>;
 }

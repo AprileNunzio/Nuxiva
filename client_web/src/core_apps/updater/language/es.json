@@ -223,6 +223,7 @@
     "fleet_status_awaiting_user": "Esperando confirmación",
     "fleet_status_offline": "Inaccesible",
     "fleet_status_unknown": "Versión desconocida",
+    "fleet_status_ahead": "Por delante de la malla",
     "fleet_state_idle": "Actualizado",
     "fleet_state_checking": "Comprobando",
     "fleet_state_downloading": "Descargando",

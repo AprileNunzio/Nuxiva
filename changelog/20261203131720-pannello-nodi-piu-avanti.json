@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "title": {
+    "it": "Il pannello Nodi segnala i dispositivi più avanti della mesh",
+    "en": "The Nodes panel flags devices ahead of the mesh",
+    "fr": "Le panneau Nœuds signale les appareils en avance sur le maillage",
+    "es": "El panel de Nodos señala los dispositivos por delante de la malla"
+  },
+  "features": [
+    {
+      "it": "Accanto ad allineato e in ritardo, il pannello Nodi mostra ora anche i dispositivi con una versione più recente di quella della mesh, senza chiamarli in ritardo.",
+      "en": "Next to aligned and behind, the Nodes panel now also shows devices running a newer version than the mesh, without calling them behind.",
+      "fr": "À côté d'aligné et en retard, le panneau Nœuds affiche aussi les appareils avec une version plus récente que le maillage, sans les dire en retard.",
+      "es": "Junto a alineado y atrasado, el panel de Nodos muestra también los dispositivos con una versión más reciente que la malla, sin llamarlos atrasados."
+    }
+  ],
+  "fixes": []
+}
