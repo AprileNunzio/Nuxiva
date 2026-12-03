@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "title": {
+    "it": "Il test del layout verifica che nulla esca mai dallo schermo",
+    "en": "The layout test checks that nothing ever goes beyond the screen",
+    "fr": "Le test de mise en page vérifie que rien ne sort jamais de l'écran",
+    "es": "La prueba del diseño comprueba que nada salga nunca de la pantalla"
+  },
+  "fixes": [
+    {
+      "it": "Il controllo automatico della disposizione dei widget ora riflette la pagina senza barra di scorrimento.",
+      "en": "The automatic check of widget placement now reflects the page without a scrollbar.",
+      "fr": "Le contrôle automatique de la disposition des widgets reflète désormais la page sans barre de défilement.",
+      "es": "La comprobación automática de la disposición de los widgets refleja ahora la página sin barra de desplazamiento."
+    }
+  ]
+}

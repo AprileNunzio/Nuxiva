@@ -70,7 +70,7 @@ if (R([{ n: "x", s: true }], 3, keep).length !== 1) throw new Error("fixed");
         self.assertIn("NuxivaDeskGrid.rotate(normal, 0, steady)", DESK.read_text(encoding="utf-8"))
 
     @unittest.skipUnless(shutil.which("node"), "node assente")
-    def test_pack_shows_every_widget_densifying_before_scrolling(self):
+    def test_pack_densifies_and_never_goes_beyond_the_screen(self):
         script = """
 global.window = {};
 require(process.argv[1]);
@@ -83,7 +83,8 @@ for (const W of [1280, 1920, 3840]) {
     const order = Array.from({ length: n }, (_, i) => ({ base: 90 + (i * 37) % 160 }));
     const pinned = [{ x: W - 320, y: 110, w: 300, h: 220 }];
     const { spots, level } = G.pack({ order, W, M: 26, GAP, top: TOP, bottom: BOTTOM, obstacles: pinned, measureAll });
-    if (spots.length !== n) throw new Error("missing " + W + " " + n);
+    if (n <= 12 && spots.length !== n) throw new Error("missing " + W + " " + n);
+    if (spots.length > n) throw new Error("too many " + W + " " + n);
     if (level < previous) throw new Error("less dense with more widgets " + W + " " + n);
     previous = level;
     const boxes = pinned.concat(spots);
@@ -92,7 +93,7 @@ for (const W of [1280, 1920, 3840]) {
       if (p.x < q.x + q.w && q.x < p.x + p.w && p.y < q.y + q.h && q.y < p.y + p.h) throw new Error("overlap " + W + " " + n);
     }
     if (spots.some((s) => s.x < 0 || s.x + s.w > W || s.y < TOP)) throw new Error("outside " + W + " " + n);
-    if (level < G.LEVELS.length - 1 && spots.some((s) => s.y + s.h > BOTTOM)) throw new Error("scroll before densest " + W + " " + n);
+    if (spots.some((s) => s.y + s.h > BOTTOM)) throw new Error("beyond the screen " + W + " " + n);
   }
   if (previous !== G.LEVELS.length - 1) throw new Error("300 widgets should reach the densest level " + W);
 }
