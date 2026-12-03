@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/plant_care",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Le piante stanno bene",
+    "generic": "ha bisogno di attenzione",
+    "moisture_low": "terra secca",
+    "moisture_high": "troppa acqua",
+    "conductivity_low": "serve concime",
+    "conductivity_high": "troppo concime",
+    "temperature_low": "troppo freddo",
+    "temperature_high": "troppo caldo",
+    "brightness_low": "poca luce",
+    "brightness_high": "troppa luce",
+    "humidity_low": "aria secca",
+    "humidity_high": "aria troppo umida",
+    "soil": "umidità terra {{n}}%",
+    "say_water": "{{name}} ha sete",
+    "say_care": "{{name}} ha bisogno di te",
+    "say_many_one": "Una pianta ha bisogno di te",
+    "say_many_other": "{{n}} piante hanno bisogno di te",
+    "simple_title": "Le piante stanno bene?"
+  }
+}

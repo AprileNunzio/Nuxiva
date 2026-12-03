@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/plant_care",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Tes plantes vont bien",
+    "generic": "a besoin d'attention",
+    "moisture_low": "terre sèche",
+    "moisture_high": "trop d'eau",
+    "conductivity_low": "besoin d'engrais",
+    "conductivity_high": "trop d'engrais",
+    "temperature_low": "trop froid",
+    "temperature_high": "trop chaud",
+    "brightness_low": "trop peu de lumière",
+    "brightness_high": "trop de lumière",
+    "humidity_low": "air sec",
+    "humidity_high": "air trop humide",
+    "soil": "humidité du sol {{n}} %",
+    "say_water": "{{name}} a soif",
+    "say_care": "{{name}} a besoin de toi",
+    "say_many_one": "Une plante a besoin de toi",
+    "say_many_other": "{{n}} plantes ont besoin de toi",
+    "simple_title": "Les plantes vont bien ?"
+  }
+}

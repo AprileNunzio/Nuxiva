@@ -1,0 +1,27 @@
+{
+  "id": "plant_care",
+  "name": "Piante da curare",
+  "icon": "🪴",
+  "priority": 34,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "plant_care",
+    "piante",
+    "annaffiare"
+  ],
+  "description": "Le piante con un sensore che hanno bisogno di te: terra secca da annaffiare, troppa o poca luce, freddo o caldo, concime. Compare solo quando una pianta segnala un problema.",
+  "tone": "green",
+  "refresh": 600,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "thirsty": { "priority": 42 },
+    "care": { "priority": 30 }
+  },
+  "simple": {
+    "icon": "drop",
+    "mode": "collapse"
+  }
+}

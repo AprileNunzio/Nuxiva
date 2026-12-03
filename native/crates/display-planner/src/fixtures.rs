@@ -1,6 +1,6 @@
 use crate::category::{Category, register};
 
-const WIDGETS: [(&str, Category); 88] = [
+const WIDGETS: [(&str, Category); 91] = [
     ("active_tasks", Category::Work),
     ("alarm", Category::Safety),
     ("alert", Category::Safety),
@@ -89,6 +89,9 @@ const WIDGETS: [(&str, Category); 88] = [
     ("doorbell_ring", Category::Safety),
     ("weather_warning", Category::Safety),
     ("rain_soon", Category::Info),
+    ("charging_now", Category::Home),
+    ("plant_care", Category::Home),
+    ("device_updates", Category::System),
 ];
 
 pub fn install() {

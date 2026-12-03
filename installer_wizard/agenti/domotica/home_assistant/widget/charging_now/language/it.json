@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/charging_now",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Niente in carica",
+    "charging": "in carica",
+    "plugged": "attaccato {{ago}}",
+    "say_one": "{{name}} è in carica",
+    "say_many_one": "Un dispositivo in carica",
+    "say_many_other": "{{n}} dispositivi in carica",
+    "say_full_one": "Carica completa, puoi staccarlo",
+    "say_full_other": "{{n}} dispositivi carichi, puoi staccarli",
+    "simple_title": "Cosa è in carica?"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/charging_now",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Nada cargando",
+    "charging": "cargando",
+    "plugged": "enchufado {{ago}}",
+    "say_one": "{{name}} está cargando",
+    "say_many_one": "Un dispositivo cargando",
+    "say_many_other": "{{n}} dispositivos cargando",
+    "say_full_one": "Carga completa, puedes desenchufarlo",
+    "say_full_other": "{{n}} dispositivos cargados, puedes desenchufarlos",
+    "simple_title": "¿Qué está cargando?"
+  }
+}

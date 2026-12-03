@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/device_updates",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Ninguna actualización nueva",
+    "new": "nueva versión",
+    "out": "publicada {{ago}}",
+    "installing": "instalando",
+    "more_one": "y una más",
+    "more_other": "y {{n}} más",
+    "older_one": "Una actualización más antigua pendiente",
+    "older_other": "{{n}} actualizaciones más antiguas pendientes",
+    "say_one": "Nueva actualización para {{name}}",
+    "say_many_one": "Una nueva actualización",
+    "say_many_other": "{{n}} nuevas actualizaciones de dispositivos",
+    "simple_title": "¿Hay actualizaciones de dispositivos?"
+  }
+}

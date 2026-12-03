@@ -116,3 +116,39 @@ class VacuumMediaDoorbellTest(unittest.TestCase):
                 self.assertEqual(src.source()["items"][0]["name"], "Porta")
             with mock.patch.object(home, "brain", brain(ents, {"event.porta": {"state": "unknown"}}, {})):
                 self.assertIsNone(src.source())
+
+
+class ChargePlantUpdateTest(unittest.TestCase):
+    def test_charging_reads_battery_of_the_same_device(self):
+        src = load("charging_now")
+        ents = {"binary_sensor.c": {"domain": "binary_sensor", "device_class": "battery_charging", "device_id": "d1", "name": "C"},
+                "sensor.b": {"domain": "sensor", "device_class": "battery", "device_id": "d1"}}
+        b = brain(ents, {"binary_sensor.c": {"state": "on"}, "sensor.b": {"state": "100"}}, {})
+        b.devices = {"d1": {"name": "Telefono", "entities": ["binary_sensor.c", "sensor.b"]}}
+        with mock.patch.object(home, "brain", b):
+            data = src.source()
+        self.assertEqual((data["level"], data["items"][0]["name"], data["items"][0]["pct"]), ("full", "Telefono", 100))
+        b.states["binary_sensor.c"] = {"state": "off"}
+        with mock.patch.object(home, "brain", b):
+            self.assertIsNone(src.source())
+
+    def test_plant_problems_are_parsed_without_free_text(self):
+        src = load("plant_care")
+        self.assertEqual(src.problems("moisture low, brightness high; <b>x</b>"), [{"kind": "moisture", "way": "low"}, {"kind": "brightness", "way": "high"}])
+        ents = {"plant.a": {"domain": "plant", "name": "Ficus"}, "plant.b": {"domain": "plant", "name": "Basilico"}}
+        states = {"plant.a": {"state": "problem", "attrs": {"problem": "illuminance low"}}, "plant.b": {"state": "problem", "attrs": {"problem": "moisture low", "moisture": "12.04"}}}
+        with mock.patch.object(home, "brain", brain(ents, states, {})):
+            data = src.source()
+        self.assertEqual((data["level"], data["items"][0]["name"], data["items"][0]["moisture"], data["items"][1]["issues"]), ("thirsty", "Basilico", 12.0, [{"kind": "brightness", "way": "low"}]))
+
+    def test_only_fresh_updates_are_news(self):
+        src = load("device_updates")
+        ents = {"update.a": {"domain": "update", "name": "A"}, "update.b": {"domain": "update", "name": "B"}}
+        with mock.patch.object(src.time, "time", return_value=1_000_000.0):
+            states = {"update.a": {"state": "on", "lc": 990_000.0, "attrs": {"installed_version": "1", "latest_version": "2", "title": "Router"}},
+                      "update.b": {"state": "on", "lc": 1.0}}
+            with mock.patch.object(home, "brain", brain(ents, states, {})):
+                data = src.source()
+            self.assertEqual(([x["name"] for x in data["items"]], data["older"]), (["Router"], 1))
+            with mock.patch.object(home, "brain", brain(ents, {"update.a": {"state": "off"}, "update.b": {"state": "on", "lc": 1.0}}, {})):
+                self.assertIsNone(src.source())

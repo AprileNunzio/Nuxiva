@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/charging_now",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Rien en charge",
+    "charging": "en charge",
+    "plugged": "branché {{ago}}",
+    "say_one": "{{name}} est en charge",
+    "say_many_one": "Un appareil en charge",
+    "say_many_other": "{{n}} appareils en charge",
+    "say_full_one": "Charge complète, tu peux le débrancher",
+    "say_full_other": "{{n}} appareils chargés, tu peux les débrancher",
+    "simple_title": "Qu'est-ce qui est en charge ?"
+  }
+}

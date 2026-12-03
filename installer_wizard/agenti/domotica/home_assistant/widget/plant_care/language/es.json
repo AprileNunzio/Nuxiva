@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/plant_care",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Tus plantas están bien",
+    "generic": "necesita atención",
+    "moisture_low": "tierra seca",
+    "moisture_high": "demasiada agua",
+    "conductivity_low": "necesita abono",
+    "conductivity_high": "demasiado abono",
+    "temperature_low": "demasiado frío",
+    "temperature_high": "demasiado calor",
+    "brightness_low": "poca luz",
+    "brightness_high": "demasiada luz",
+    "humidity_low": "aire seco",
+    "humidity_high": "aire demasiado húmedo",
+    "soil": "humedad del suelo {{n}} %",
+    "say_water": "{{name}} tiene sed",
+    "say_care": "{{name}} te necesita",
+    "say_many_one": "Una planta te necesita",
+    "say_many_other": "{{n}} plantas te necesitan",
+    "simple_title": "¿Están bien las plantas?"
+  }
+}

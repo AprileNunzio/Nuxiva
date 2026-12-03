@@ -96,6 +96,9 @@
     "appliance_cycle",
     "robot_vacuum",
     "house_media",
-    "doorbell_ring"
+    "doorbell_ring",
+    "charging_now",
+    "plant_care",
+    "device_updates"
   ]
 }

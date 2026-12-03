@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/charging_now",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Nothing charging",
+    "charging": "charging",
+    "plugged": "plugged in {{ago}}",
+    "say_one": "{{name}} is charging",
+    "say_many_one": "One device charging",
+    "say_many_other": "{{n}} devices charging",
+    "say_full_one": "Fully charged, you can unplug it",
+    "say_full_other": "{{n}} devices fully charged, you can unplug them",
+    "simple_title": "What is charging?"
+  }
+}

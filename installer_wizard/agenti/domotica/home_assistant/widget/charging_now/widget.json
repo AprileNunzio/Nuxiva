@@ -1,0 +1,27 @@
+{
+  "id": "charging_now",
+  "name": "In carica",
+  "icon": "🔌",
+  "priority": 28,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "charging_now",
+    "in carica",
+    "ricarica"
+  ],
+  "description": "Telefoni, auto elettrica, bici e dispositivi della casa che si stanno ricaricando, con la percentuale e da quanto sono attaccati; avvisa quando sono pieni. Compare solo mentre qualcosa è in carica.",
+  "tone": "green",
+  "refresh": 60,
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "levels": {
+    "full": { "priority": 44 },
+    "charging": { "priority": 28 }
+  },
+  "simple": {
+    "icon": "bolt",
+    "mode": "collapse"
+  }
+}

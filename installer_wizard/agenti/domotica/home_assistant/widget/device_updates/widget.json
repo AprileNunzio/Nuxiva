@@ -1,0 +1,23 @@
+{
+  "id": "device_updates",
+  "name": "Aggiornamenti dei dispositivi",
+  "icon": "⬆️",
+  "priority": 22,
+  "size": "s",
+  "ttl": 0,
+  "intents": [
+    "device_updates",
+    "firmware",
+    "aggiornamenti dispositivi"
+  ],
+  "description": "I nuovi aggiornamenti firmware e software usciti negli ultimi tre giorni per i dispositivi della casa, dalla versione installata a quella nuova. Compare solo quando c'è una novità.",
+  "tone": "cyan",
+  "refresh": 900,
+  "category": "system",
+  "sensitivity": "household",
+  "chrome": false,
+  "simple": {
+    "icon": "download",
+    "mode": "collapse"
+  }
+}

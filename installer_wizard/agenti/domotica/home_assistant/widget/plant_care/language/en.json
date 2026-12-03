@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/plant_care",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Your plants are fine",
+    "generic": "needs attention",
+    "moisture_low": "dry soil",
+    "moisture_high": "too much water",
+    "conductivity_low": "needs fertiliser",
+    "conductivity_high": "too much fertiliser",
+    "temperature_low": "too cold",
+    "temperature_high": "too hot",
+    "brightness_low": "too little light",
+    "brightness_high": "too much light",
+    "humidity_low": "dry air",
+    "humidity_high": "air too humid",
+    "soil": "soil moisture {{n}}%",
+    "say_water": "{{name}} is thirsty",
+    "say_care": "{{name}} needs you",
+    "say_many_one": "One plant needs you",
+    "say_many_other": "{{n}} plants need you",
+    "simple_title": "Are the plants OK?"
+  }
+}

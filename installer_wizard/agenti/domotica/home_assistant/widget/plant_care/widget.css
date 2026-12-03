@@ -1,0 +1,19 @@
+.w-plant_care .pc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.w-plant_care .pc-item { display: flex; align-items: center; gap: 12px; animation: pc-in 0.45s ease-out both; animation-delay: calc(var(--i) * 60ms); }
+.w-plant_care .pc-pot { position: relative; width: 34px; height: 38px; flex: none; }
+.w-plant_care .pc-pot b { position: absolute; left: 7px; bottom: 0; width: 20px; height: 13px; border-radius: 2px 2px 6px 6px; background: linear-gradient(#c97b4a, #9a5530); }
+.w-plant_care .leaf { position: absolute; bottom: 12px; left: 15px; width: 6px; height: 18px; border-radius: 50% 50% 2px 2px; background: linear-gradient(#7ee08a, #3aa65a); transform-origin: bottom center; animation: pc-sway 3.2s ease-in-out infinite; }
+.w-plant_care .leaf.l1 { transform: rotate(-32deg); height: 15px; }
+.w-plant_care .leaf.l3 { transform: rotate(32deg); height: 15px; animation-delay: -1.2s; }
+.w-plant_care .pc-item.dry .leaf { background: linear-gradient(#e0c26a, #a88a30); }
+.w-plant_care .pc-item.dry .leaf.l1 { transform: rotate(-58deg); }
+.w-plant_care .pc-item.dry .leaf.l2 { transform: rotate(-12deg); }
+.w-plant_care .pc-item.dry .leaf.l3 { transform: rotate(60deg); }
+.w-plant_care .pc-item.dry .leaf { animation: none; }
+.w-plant_care .pc-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.w-plant_care .pc-text b { font-size: 13px; font-weight: 500; color: var(--text); }
+.w-plant_care .pc-text small { font-size: 11px; color: var(--text-dim); }
+.w-plant_care .pc-item.dry .pc-text small:first-of-type { color: var(--amber); }
+@keyframes pc-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes pc-sway { 50% { rotate: 6deg; } }
+@media (prefers-reduced-motion: reduce) { .w-plant_care .pc-item, .w-plant_care .leaf { animation: none; } }

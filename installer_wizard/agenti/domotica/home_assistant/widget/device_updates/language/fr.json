@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/device_updates",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "none": "Aucune nouvelle mise à jour",
+    "new": "nouvelle version",
+    "out": "sortie {{ago}}",
+    "installing": "installation en cours",
+    "more_one": "et une autre",
+    "more_other": "et {{n}} autres",
+    "older_one": "Une mise à jour plus ancienne en attente",
+    "older_other": "{{n}} mises à jour plus anciennes en attente",
+    "say_one": "Nouvelle mise à jour pour {{name}}",
+    "say_many_one": "Une nouvelle mise à jour",
+    "say_many_other": "{{n}} nouvelles mises à jour d'appareils",
+    "simple_title": "Y a-t-il des mises à jour d'appareils ?"
+  }
+}
