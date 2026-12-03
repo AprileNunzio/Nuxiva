@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "title": {
+    "it": "Sulle macchine senza scheda grafica Nuxiva usa un motore CPU più veloce",
+    "en": "On machines without a graphics card Nuxiva uses a faster CPU engine",
+    "fr": "Sur les machines sans carte graphique Nuxiva utilise un moteur CPU plus rapide",
+    "es": "En las máquinas sin tarjeta gráfica Nuxiva usa un motor de CPU más rápido"
+  },
+  "features": [
+    {
+      "it": "Se la macchina non ha una scheda grafica utilizzabile, Nuxiva può installare un motore CPU locale per le risposte di chat: scarica sorgenti e modello a versioni fisse e verificate, resta solo in locale e passa a Ollama se non risponde. Con la scheda grafica non cambia nulla.",
+      "en": "When the machine has no usable graphics card, Nuxiva can install a local CPU engine for chat replies: it fetches sources and model at fixed, verified versions, stays local only and falls back to Ollama if it does not answer. With a graphics card nothing changes.",
+      "fr": "Si la machine n'a pas de carte graphique utilisable, Nuxiva peut installer un moteur CPU local pour les réponses du chat : sources et modèle à des versions fixes et vérifiées, uniquement en local, avec repli sur Ollama s'il ne répond pas. Avec une carte graphique rien ne change.",
+      "es": "Si la máquina no tiene una tarjeta gráfica utilizable, Nuxiva puede instalar un motor de CPU local para las respuestas del chat: fuentes y modelo en versiones fijas y verificadas, solo en local y con retorno a Ollama si no responde. Con tarjeta gráfica no cambia nada."
+    }
+  ]
+}

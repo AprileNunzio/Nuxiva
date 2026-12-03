@@ -50,6 +50,8 @@ STEPS = [
     Step("vpn", "43-vpn.sh", "VPN", "WireGuard, OpenVPN e IPsec per entrare in casa da fuori e collegarsi ad altre reti", 1,
          critical=False),
     Step("ollama", "50-ollama.sh", "Motore neurale", "Runtime di inferenza locale Ollama", 8, critical=False),
+    Step("cpu_engine", "52-cpu-engine.sh", "Motore CPU", "Inferenza locale veloce su macchine senza scheda grafica", 6,
+         critical=False, background=True, priority=20, size_gb=7.5),
     Step("voice", "55-voice.sh", "Voce neurale", "Sintesi vocale italiana offline", 4, critical=False,
          background=True, priority=10, size_gb=1.0),
     Step("bluetooth", "56-bluetooth.sh", "Bluetooth", "Casse, cuffie e microfoni senza fili", 1, critical=False),
@@ -237,7 +239,7 @@ async def _run_script(step: Step, action: str, stream: bool, quiet: bool = False
 
 
 
-_LOCAL_LLM_STEPS = {"ollama", "models", "brain", "warmup"}
+_LOCAL_LLM_STEPS = {"ollama", "cpu_engine", "models", "brain", "warmup"}
 
 
 def _local_llm_step_skipped(step: Step) -> bool:

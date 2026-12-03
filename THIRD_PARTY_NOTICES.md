@@ -54,6 +54,11 @@ Models installed manually are shown with "license unknown" until the administrat
 
 ## Models, voices and data that require attribution
 
+- **CPU engine** (installed only on machines without a usable GPU): `opensetlabs/openset-llm` (MIT, Open Set Labs) on the
+  PrismML fork of llama.cpp (MIT, The ggml authors), model **Ternary-Bonsai-2-27B** by PrismML (Apache-2.0) derived from
+  **Qwen3.8-27B** (Apache-2.0), with the multi-token-prediction head from `unsloth/Qwen3.8-27B-GGUF` (Apache-2.0).
+  Sources and weights are fetched at fixed revisions and checked against SHA-256 in `scripts/os/cpu-engine/pins.env`;
+  nothing is redistributed by Nuxiva. If you redistribute the weights, include the Apache-2.0 text and these notices.
 - **Kokoro-82M** by hexgrad, voices and weights, Apache-2.0; runtime `kokoro-onnx` by thewh1teagle, MIT.
 - **WeSpeaker ResNet34** speaker model trained on **VoxCeleb** (A. Nagrani, J. S. Chung, A. Zisserman et al.),
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), distributed through `k2-fsa/sherpa-onnx` (Apache-2.0).
