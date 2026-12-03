@@ -11,10 +11,12 @@ function sanitizeDraft(draft: CameraDraft): CameraDraft {
   if (kind === 'webcam' && !url) {
     url = '0';
   }
+  const preview_url = kind === 'webcam' ? '' : draft.preview_url.trim().slice(0, 300);
   return {
     name,
     kind,
     url,
+    preview_url,
     retention_min: Number(draft.retention_min) || 5,
   };
 }

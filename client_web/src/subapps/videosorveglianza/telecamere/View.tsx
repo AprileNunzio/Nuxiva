@@ -19,6 +19,7 @@ export function View() {
   const [name, setName] = useState('');
   const [kind, setKind] = useState('rtsp');
   const [url, setUrl] = useState('');
+  const [previewUrl, setPreviewUrl] = useState('');
   const [retention, setRetention] = useState(5);
 
   const loadData = useCallback(async () => {
@@ -53,12 +54,14 @@ export function View() {
       name: name.trim(),
       kind,
       url: url.trim(),
+      preview_url: previewUrl.trim(),
       retention_min: retention,
     });
 
     if (created) {
       setName('');
       setUrl('');
+      setPreviewUrl('');
       setShowAdd(false);
       await loadData();
     }
@@ -246,6 +249,22 @@ export function View() {
                   className="w-full rounded-xl border border-outline-variant bg-surface-container-high px-3 py-2 text-xs text-on-surface outline-none focus:border-primary"
                 />
               </div>
+
+              {needsUrl && (
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-on-surface-variant">
+                    {t('field_preview_url')}
+                  </label>
+                  <input
+                    type="text"
+                    value={previewUrl}
+                    onChange={(e) => setPreviewUrl(e.target.value)}
+                    autoComplete="off"
+                    className="w-full rounded-xl border border-outline-variant bg-surface-container-high px-3 py-2 text-xs text-on-surface outline-none focus:border-primary"
+                  />
+                  <p className="mt-1 text-[11px] text-on-surface-variant">{t('field_preview_hint')}</p>
+                </div>
+              )}
 
               <div>
                 <label className="mb-1 block text-xs font-semibold text-on-surface-variant">

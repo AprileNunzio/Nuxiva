@@ -10,7 +10,7 @@ import unicodedata
 from fastapi.responses import Response, StreamingResponse
 
 from config import env_get
-from agenti.cameras import options, capture, secret_source
+from agenti.cameras import options, capture, presets, secret_source
 from agenti.cameras.cameras import cameras
 from agenti.vision.proxy import frame, ir_frame, vision_stream
 from agenti.vision.webcams import webcams
@@ -27,6 +27,8 @@ STOP_WORDS = {"il", "lo", "la", "le", "i", "gli", "di", "del", "della", "dello",
 ORDINALS = {"prima": 1, "primo": 1, "uno": 1, "seconda": 2, "secondo": 2, "due": 2, "terza": 3, "terzo": 3, "tre": 3, "quarta": 4, "quarto": 4, "quattro": 4,
             "1": 1, "2": 2, "3": 3, "4": 4}
 _active = {"count": 0}
+_preview_failed: dict[str, float] = {}
+PREVIEW_RETRY = 3600
 
 
 def number(key: str, default: int, lo: int, hi: int) -> int:
@@ -77,7 +79,7 @@ def all_rows() -> list[dict]:
     for cam in sorted(cameras.items.values(), key=lambda c: c.get("created", 0)):
         if cam.get("kind") != "webcam" and cam.get("url"):
             rows.append({"id": f"c-{cam['id']}", "name": cam["name"], "kind": "ip", "device": cam["url"], "node": "", "main": False,
-                         "ir": False, "stream": True})
+                         "ir": False, "stream": True, "preview": cam.get("preview_url") or ""})
     seen: dict[str, int] = {}
     for row in rows:
         seen[row["name"]] = seen.get(row["name"], 0) + 1
@@ -152,6 +154,34 @@ def ffmpeg_command(source: dict, fps: int, width: int, single: bool = False) -> 
     return args + ["-f", "mpjpeg", "-boundary_tag", "frame", "pipe:1"]
 
 
+def preview_key(url: str) -> str:
+    return hashlib.sha256(url.encode("utf-8")).hexdigest()
+
+
+def candidates(source: dict) -> list[dict]:
+    if source["kind"] != "ip":
+        return [source]
+    out, now = [], time.monotonic()
+    for url, explicit in ((source.get("preview") or "", True), (presets.sub_stream(source["device"]), False)):
+        if not url or url == source["device"] or any(c["device"] == url for c in out):
+            continue
+        if not explicit and _preview_failed.get(preview_key(url), 0) > now:
+            continue
+        out.append({**source, "device": url, "derived": not explicit})
+    return [*out, source]
+
+
+async def first_frame(source: dict, fps: int, width: int) -> tuple[list[str], dict, bytes]:
+    for option in candidates(source):
+        command = ffmpeg_command(option, fps, width)
+        data = await capture.snapshot(option["id"], command, ffmpeg_feed(option))
+        if data:
+            return command, option, data
+        if option.get("derived"):
+            _preview_failed[preview_key(option["device"])] = time.monotonic() + PREVIEW_RETRY
+    return [], source, b""
+
+
 def settings() -> tuple[int, int, int]:
     return number("NUXIVA_LIVECAM_FPS", 8, 2, 25), number("NUXIVA_LIVECAM_WIDTH", 640, 320, 1920), number("NUXIVA_LIVECAM_MAX", 2, 1, 6)
 
@@ -164,8 +194,7 @@ async def stream(source: dict):
     fps, width, limit = settings()
     if _active["count"] >= limit:
         raise RuntimeError("Troppe telecamere in diretta: chiudine una")
-    command = ffmpeg_command(source, fps, max(width, 1280))
-    first = await capture.snapshot(source["id"], command, ffmpeg_feed(source))
+    command, chosen, first = await first_frame(source, fps, width)
     if not first:
         raise RuntimeError("Flusso della telecamera non disponibile")
     _active["count"] += 1
@@ -178,7 +207,7 @@ async def stream(source: dict):
                 if data:
                     yield b"--frame\r\nContent-Type: image/jpeg\r\nContent-Length: " + str(len(data)).encode() + b"\r\n\r\n" + data + b"\r\n"
                 await asyncio.sleep(1 / fps)
-                data = await capture.snapshot(source["id"], command, ffmpeg_feed(source))
+                data = await capture.snapshot(chosen["id"], command, ffmpeg_feed(chosen))
                 if not data:
                     break
         finally:
@@ -194,10 +223,9 @@ async def snapshot_bytes(source: dict) -> bytes | None:
         return await frame()
     fps, width, _ = settings()
     try:
-        command = ffmpeg_command(source, fps, max(width, 1280))
+        _, _, result = await first_frame(source, fps, width)
     except RuntimeError:
         return None
-    result = await capture.snapshot(source["id"], command, ffmpeg_feed(source))
     return result or None
 
 

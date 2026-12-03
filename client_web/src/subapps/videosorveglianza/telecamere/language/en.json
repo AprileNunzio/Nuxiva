@@ -24,6 +24,8 @@
     "field_name": "Camera Name",
     "field_kind": "Camera Type",
     "field_url": "Stream Address (RTSP / HTTP)",
+    "field_preview_url": "Secondary stream for live view (optional)",
+    "field_preview_hint": "Low-resolution address of the same camera: live view becomes much lighter. If left empty Nuxiva tries to work it out by itself.",
     "field_device": "Local Device (e.g. 0 or /dev/video0)",
     "field_retention": "Retention Period",
     "minutes": "{n} minutes",

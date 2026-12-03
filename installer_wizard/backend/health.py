@@ -358,6 +358,11 @@ class Watchdog:
             await sh("docker", "system", "prune", "-f", timeout=300)
             await sh("journalctl", "--vacuum-size=200M", timeout=60)
 
+    async def _voice_idle(self) -> None:
+        from agenti.voicestudio import idle_guard
+        await idle_guard.tick(sh, lambda cpu, minutes: store.event(
+            "WARN", f"Studio delle voci: {cpu}% di processore senza richieste da {minutes} minuti, lo riavvio", "voice"))
+
     async def run(self) -> None:
         while True:
             await asyncio.sleep(self.INTERVAL)
@@ -371,6 +376,7 @@ class Watchdog:
                 log.exception("Errore sonde: %s", exc)
                 continue
             publish(results)
+            await self._voice_idle()
 
             broken = []
             for key, res in results.items():

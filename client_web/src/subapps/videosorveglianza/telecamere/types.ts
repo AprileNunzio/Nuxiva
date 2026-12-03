@@ -9,6 +9,7 @@ export interface CameraRow {
   readonly consent?: boolean;
   readonly recording?: boolean;
   readonly has_url?: boolean;
+  readonly has_preview?: boolean;
 }
 
 export interface CameraSource {
@@ -34,5 +35,6 @@ export interface CameraDraft {
   readonly name: string;
   readonly kind: string;
   readonly url: string;
+  readonly preview_url: string;
   readonly retention_min: number;
 }

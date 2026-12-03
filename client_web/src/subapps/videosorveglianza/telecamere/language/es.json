@@ -24,6 +24,8 @@
     "field_name": "Nombre Identificativo",
     "field_kind": "Tipo de Cámara",
     "field_url": "Dirección Streaming (RTSP / HTTP)",
+    "field_preview_url": "Flujo secundario para el directo (opcional)",
+    "field_preview_hint": "Dirección de baja resolución de la misma cámara: el directo pesa mucho menos. Si queda vacío, Nuxiva intenta deducirla solo.",
     "field_device": "Dispositivo Local (ej. 0 o /dev/video0)",
     "field_retention": "Tiempo de Retención",
     "minutes": "{n} minutos",

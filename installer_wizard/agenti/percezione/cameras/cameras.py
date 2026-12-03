@@ -54,11 +54,16 @@ class Cameras:
             raise ValueError("URL della telecamera non valido")
         elif kind == "rtsps" and not url.lower().startswith("rtsps://"):
             raise ValueError("Per RTSPS usa un indirizzo rtsps://")
+        preview = str(body.get("preview_url", base.get("preview_url", "")) or "").strip()
+        if kind == "webcam" or not preview:
+            preview = ""
+        elif not _URL_RE.match(preview) or (kind == "rtsps" and not preview.lower().startswith("rtsps://")):
+            raise ValueError("URL del flusso secondario non valido")
         retention = int(body.get("retention_min", base.get("retention_min", 5)))
         if retention not in RETENTIONS:
             retention = 5
         device_id = str(body.get("device_id", base.get("device_id", "")))
-        return {"name": name, "kind": kind, "url": url, "node": str(body.get("node", base.get("node", "")))[:60],
+        return {"name": name, "kind": kind, "url": url, "preview_url": preview, "node": str(body.get("node", base.get("node", "")))[:60],
                 "device_id": device_id if kind == "webcam" and _DEVICE_RE.fullmatch(device_id) else "",
                 "retention_min": retention,
                 "enabled": bool(body.get("enabled", base.get("enabled", False))),
@@ -90,9 +95,10 @@ class Cameras:
 
     @staticmethod
     def _safe(c: dict) -> dict:
-        out = {k: v for k, v in c.items() if k != "url"}
+        out = {k: v for k, v in c.items() if k not in ("url", "preview_url")}
         out["recording"] = Cameras._recording(c)
         out["has_url"] = bool(c.get("url"))
+        out["has_preview"] = bool(c.get("preview_url"))
         return out
 
     def listing(self) -> dict:

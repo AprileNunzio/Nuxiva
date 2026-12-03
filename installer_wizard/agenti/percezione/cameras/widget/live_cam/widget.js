@@ -11,6 +11,7 @@
     clearTimeout(s.flash);
     clearInterval(s.clock);
     document.removeEventListener("visibilitychange", s.onVis);
+    if (s.seen) s.seen.disconnect();
     if (s.img) { s.img.onload = null; s.img.onerror = null; s.img.removeAttribute("src"); }
     el._lc = null;
   }
@@ -70,7 +71,7 @@
       st.clock = setInterval(() => { if (!el.isConnected) stop(el); else tick(); }, 1000);
       if (!valid) { box.classList.add("err"); return; }
       const connect = () => {
-        if (st.dead || document.hidden) return;
+        if (st.dead || document.hidden || st.shown === false) return;
         img.onload = () => { if (st.dead) return; st.fails = 0; note.hidden = true; box.classList.add("on"); box.classList.remove("err"); };
         img.onerror = () => {
           if (st.dead) return;
@@ -87,10 +88,17 @@
       };
       st.onVis = () => {
         if (st.dead) return;
-        if (document.hidden) { clearTimeout(st.retry); img.removeAttribute("src"); box.classList.remove("on"); }
+        if (document.hidden || st.shown === false) { clearTimeout(st.retry); img.removeAttribute("src"); box.classList.remove("on"); }
         else { note.hidden = false; msg.textContent = ctx.t("connecting"); connect(); }
       };
       document.addEventListener("visibilitychange", st.onVis);
+      if ("IntersectionObserver" in window) {
+        st.seen = new IntersectionObserver((entries) => {
+          const shown = entries.some((e) => e.isIntersecting);
+          if (shown !== (st.shown !== false)) { st.shown = shown; st.onVis(); }
+        });
+        st.seen.observe(el);
+      }
       connect();
     },
     update(el, d, ctx) {

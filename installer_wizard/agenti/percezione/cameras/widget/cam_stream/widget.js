@@ -28,6 +28,8 @@
     s.dead = true;
     clearTimeout(s.retry);
     clearInterval(s.clock);
+    document.removeEventListener("visibilitychange", s.onVis);
+    if (s.seen) s.seen.disconnect();
     if (s.img) { s.img.removeAttribute("src"); s.img.onload = null; s.img.onerror = null; }
     el._cam = null;
   }
@@ -51,7 +53,7 @@
           <dt>${ctx.esc(ctx.t("source"))}</dt><dd class="cs-name">${ctx.esc(wantedName || "—")}</dd>
           <dt>${ctx.esc(ctx.t("state"))}</dt><dd class="${motion ? "wk-accent" : "wk-faint"}">${ctx.esc(ctx.t(motion ? "motion" : "no_motion"))}${motionAt ? ` · ${ctx.esc(ctx.ago(motionAt))}` : ""}</dd>
         </dl>`;
-      const st = { dead: false, retry: 0, clock: 0, fails: 0, img: el.querySelector("img") };
+      const st = { dead: false, retry: 0, clock: 0, fails: 0, img: el.querySelector("img"), shown: true, id: "", onVis: null, seen: null };
       el._cam = st;
       const note = el.querySelector(".cs-note");
       const clock = el.querySelector(".cs-clock");
@@ -60,8 +62,9 @@
       tick();
       st.clock = setInterval(() => { if (!el.isConnected) stop(el); else tick(); }, 1000);
       const fail = (key) => { note.hidden = false; note.textContent = ctx.t(key); el.querySelector(".cs-feed").classList.remove("on"); };
+      const watching = () => st.shown && !document.hidden;
       const connect = (id) => {
-        if (st.dead) return;
+        if (st.dead || !watching()) return;
         const snap = st.fails >= 3;
         st.img.onload = () => {
           if (st.dead) return;
@@ -89,6 +92,18 @@
         if (st.dead) return;
         if (!id) { fail("no_stream"); return; }
         st.img.alt = wantedName || id;
+        st.id = id;
+        const pause = () => { clearTimeout(st.retry); st.img.removeAttribute("src"); el.querySelector(".cs-feed").classList.remove("on"); };
+        const resume = () => { if (watching()) { pause(); note.hidden = false; note.textContent = ctx.t("connecting"); connect(st.id); } else pause(); };
+        st.onVis = resume;
+        document.addEventListener("visibilitychange", st.onVis);
+        if ("IntersectionObserver" in window) {
+          st.seen = new IntersectionObserver((entries) => {
+            const shown = entries.some((e) => e.isIntersecting);
+            if (shown !== st.shown) { st.shown = shown; resume(); }
+          });
+          st.seen.observe(el);
+        }
         connect(id);
       })();
     },

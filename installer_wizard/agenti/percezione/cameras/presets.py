@@ -1,3 +1,4 @@
+import re
 from urllib.parse import quote
 
 from agenti.cameras.netguard import HOST_RE, private_address
@@ -34,3 +35,21 @@ def build(brand: str, host: str, user: str = "", password: str = "", channel: in
     if not 1 <= number <= 65535:
         raise ValueError("Porta non valida")
     return f"rtsp://{auth}{host}:{number}{path}"
+
+
+SUB_STREAMS = (
+    (re.compile(r"(/Streaming/Channels/\d+0)1(\b|$)", re.I), r"\g<1>2\2"),
+    (re.compile(r"([?&]subtype=)0(\b|$)", re.I), r"\g<1>1\2"),
+    (re.compile(r"(/h264Preview_\d+_)main(\b|$)", re.I), r"\1sub\2"),
+    (re.compile(r"(/h264/ch\d+/)main(/)", re.I), r"\1sub\2"),
+    (re.compile(r"(/videoMain)(\b|$)"), r"/videoSub\2"),
+    (re.compile(r"(:554/stream)1$", re.I), r"\g<1>2"),
+)
+
+
+def sub_stream(url: str) -> str:
+    for pattern, replacement in SUB_STREAMS:
+        candidate, count = pattern.subn(replacement, url, count=1)
+        if count:
+            return candidate
+    return ""

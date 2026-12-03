@@ -24,6 +24,8 @@
     "field_name": "Nom d'Identification",
     "field_kind": "Type de Caméra",
     "field_url": "Adresse de Streaming (RTSP / HTTP)",
+    "field_preview_url": "Flux secondaire pour le direct (facultatif)",
+    "field_preview_hint": "Adresse basse résolution de la même caméra : le direct devient beaucoup plus léger. Si vide, Nuxiva essaie de la déduire seul.",
     "field_device": "Périphérique Local (ex. 0 ou /dev/video0)",
     "field_retention": "Durée de Conservation",
     "minutes": "{n} minutes",

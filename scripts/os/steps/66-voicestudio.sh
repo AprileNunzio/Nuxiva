@@ -13,7 +13,16 @@ CAPS="http://127.0.0.1:$PORT/.well-known/voicestudio-speech"
 wanted() { [ "${NUXIVA_VOICESTUDIO:-0}" = "1" ] && [ "${NUXIVA_VOICESTUDIO_WHERE:-local}" != "remote" ]; }
 have_docker() { command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; }
 gpu_flags() { has_usable_gpu && docker info 2>/dev/null | grep -qi nvidia && echo "--gpus all" || true; }
-signature() { printf '%s|%s|%s' "$IMAGE" "$(gpu_flags)" "$(printf '%s' "${NUXIVA_VOICESTUDIO_KEY:-}" | sha1sum | cut -c1-12)"; }
+cpu_limit() {
+    local cores wanted
+    cores=$(nproc 2>/dev/null || echo 2)
+    wanted="${NUXIVA_VOICESTUDIO_CPUS:-}"
+    [[ "$wanted" =~ ^[0-9]{1,3}$ ]] && [ "$wanted" -ge 1 ] || wanted=$(( cores / 2 ))
+    [ "$wanted" -lt 1 ] && wanted=1
+    [ "$wanted" -gt "$cores" ] && wanted=$cores
+    echo "$wanted"
+}
+signature() { printf '%s|%s|%s|cpu%s' "$IMAGE" "$(gpu_flags)" "$(printf '%s' "${NUXIVA_VOICESTUDIO_KEY:-}" | sha1sum | cut -c1-12)" "$(cpu_limit)"; }
 running_signature() { docker container inspect -f '{{ index .Config.Labels "nuxiva.signature" }}' "$NAME" 2>/dev/null || true; }
 running() { [ "$(docker container inspect -f '{{.State.Running}}' "$NAME" 2>/dev/null)" = "true" ]; }
 healthy() {
@@ -36,11 +45,10 @@ step_check() {
         ! have_docker || ! docker container inspect "$NAME" >/dev/null 2>&1
         return
     fi
-    # Se il container Docker è attivo ed healthy, eccellente
     if have_docker && running && healthy; then
-        return 0
+        [ "${NUXIVA_VOICESTUDIO_CONTAINER:-0}" != "1" ] || [ "$(running_signature)" = "$(signature)" ]
+        return
     fi
-    # Altrimenti verifica che il motore vocale e gli strumenti di elaborazione nativi siano pronti
     command -v ffmpeg >/dev/null 2>&1 && [ -d /var/lib/nuxiva/voicestudio ]
 }
 
@@ -78,7 +86,6 @@ step_apply() {
     ensure_native_env
     ensure_key
 
-    # Se l'utente richiede espressamente il container esterno O se Docker è già pronto
     local try_container="${NUXIVA_VOICESTUDIO_CONTAINER:-0}"
     if [ "$try_container" = "1" ] && have_docker && [ "$(uname -m)" = "x86_64" ]; then
         progress 25 "Verifica immagine container Studio delle voci"
@@ -88,12 +95,16 @@ step_apply() {
             fi
             if ! docker container inspect "$NAME" >/dev/null 2>&1; then
                 progress 60 "Avvio dello Studio delle voci"
-                local flags
+                local flags cpus
                 flags=$(gpu_flags)
+                cpus=$(cpu_limit)
                 OMNIVOICE_API_KEY="$NUXIVA_VOICESTUDIO_KEY" docker run -d --name "$NAME" --restart unless-stopped $flags \
                     --label "nuxiva.signature=$(signature)" \
+                    --cpus "$cpus" \
                     -p "127.0.0.1:$PORT:$PORT" \
                     -e OMNIVOICE_API_KEY -e OMNIVOICE_ANALYTICS_DISABLED=1 \
+                    -e OMP_NUM_THREADS="$cpus" -e MKL_NUM_THREADS="$cpus" -e OPENBLAS_NUM_THREADS="$cpus" \
+                    -e OMP_WAIT_POLICY=PASSIVE -e KMP_BLOCKTIME=0 \
                     -v "$VOLUME:/app/omnivoice_data" \
                     "$IMAGE" >/dev/null 2>&1 || true
             elif ! running; then

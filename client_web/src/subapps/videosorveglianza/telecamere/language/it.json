@@ -24,6 +24,8 @@
     "field_name": "Nome Identificativo",
     "field_kind": "Tipologia Telecamera",
     "field_url": "Indirizzo Streaming (RTSP / HTTP)",
+    "field_preview_url": "Flusso secondario per la diretta (facoltativo)",
+    "field_preview_hint": "Indirizzo a bassa risoluzione della stessa telecamera: la diretta pesa molto meno. Se resta vuoto Nuxiva prova a ricavarlo da solo.",
     "field_device": "Dispositivo Locale (es. 0 o /dev/video0)",
     "field_retention": "Tempo di Conservazione",
     "minutes": "{n} minuti",

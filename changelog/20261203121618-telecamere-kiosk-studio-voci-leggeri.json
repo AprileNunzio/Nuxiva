@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "title": {
+    "it": "Dirette delle telecamere, display e Studio delle voci molto più leggeri",
+    "en": "Much lighter camera live views, display and voice studio",
+    "fr": "Directs des caméras, écran et studio des voix beaucoup plus légers",
+    "es": "Directos de cámaras, pantalla y estudio de voces mucho más ligeros"
+  },
+  "features": [
+    {
+      "it": "Nella scheda di una telecamera si può indicare un flusso secondario a bassa risoluzione per la diretta; per le marche più comuni Nuxiva lo ricava da solo e torna al flusso principale se non esiste.",
+      "en": "A camera can have a low-resolution secondary stream for live view; for the most common brands Nuxiva works it out by itself and falls back to the main stream if it does not exist.",
+      "fr": "Une caméra peut avoir un flux secondaire basse résolution pour le direct ; pour les marques courantes Nuxiva le déduit seul et revient au flux principal s'il n'existe pas.",
+      "es": "Una cámara puede tener un flujo secundario de baja resolución para el directo; para las marcas más comunes Nuxiva lo deduce solo y vuelve al flujo principal si no existe."
+    },
+    {
+      "it": "Il display sceglie da solo un disegno leggero sulle macchine senza vera accelerazione grafica (per esempio le macchine virtuali); si può forzare con l'impostazione Disegno del display.",
+      "en": "The display picks a light drawing mode by itself on machines without real graphics acceleration (for example virtual machines); it can be forced with the Display drawing setting.",
+      "fr": "L'écran choisit seul un rendu léger sur les machines sans vraie accélération graphique (par exemple les machines virtuelles) ; on peut le forcer avec le réglage Rendu de l'écran.",
+      "es": "La pantalla elige sola un dibujo ligero en máquinas sin aceleración gráfica real (por ejemplo máquinas virtuales); se puede forzar con el ajuste Dibujo de la pantalla."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "La larghezza scelta per le dirette delle telecamere viene rispettata (prima non scendeva mai sotto 1280 pixel) e le dirette si fermano quando il widget non è visibile.",
+      "en": "The width chosen for camera live views is respected (it never went below 1280 pixels before) and live views stop when the widget is not visible.",
+      "fr": "La largeur choisie pour les directs des caméras est respectée (elle ne descendait jamais sous 1280 pixels) et les directs s'arrêtent quand le widget n'est pas visible.",
+      "es": "Se respeta la anchura elegida para los directos de las cámaras (antes nunca bajaba de 1280 píxeles) y los directos se detienen cuando el widget no es visible."
+    },
+    {
+      "it": "Lo Studio delle voci usa al massimo metà dei core, non tiene i thread accesi a vuoto dopo una generazione e viene riavviato da solo se resta sotto carico senza richieste.",
+      "en": "The voice studio uses at most half of the cores, does not keep threads spinning after a generation and is restarted automatically if it stays under load with no requests.",
+      "fr": "Le studio des voix utilise au plus la moitié des cœurs, ne laisse pas tourner les threads à vide après une génération et redémarre seul s'il reste chargé sans requêtes.",
+      "es": "El estudio de voces usa como máximo la mitad de los núcleos, no deja hilos girando en vacío tras una generación y se reinicia solo si sigue con carga sin peticiones."
+    }
+  ]
+}

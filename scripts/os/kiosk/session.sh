@@ -44,6 +44,51 @@ if [ "$waited" -lt "$BOOT_WAIT_SECONDS" ]; then
     echo "[$(date -Is)] Server Nuxiva pronto dopo ${waited}s"
 fi
 
+ENV_FILE="${NUXIVA_ENV_FILE:-/etc/nuxiva/nuxiva.env}"
+SOFTWARE_DRIVERS=" bochs bochs-drm qxl cirrus cirrus-qemu simpledrm simplefb efifb vesafb vmwgfx virtio_gpu virtio-gpu hyperv_drm hyperv_fb vboxvideo mgag200 ast "
+
+env_value() {
+    local val="${!1:-}" file_val
+    if [ -r "$ENV_FILE" ]; then
+        file_val=$(sed -n "s/^$1=//p" "$ENV_FILE" 2>/dev/null | tail -n 1 | tr -d "\"'[:space:]")
+        [ -n "$file_val" ] && val="$file_val"
+    fi
+    printf '%s' "$val"
+}
+
+display_driver() {
+    local status card
+    for status in /sys/class/drm/card*-*/status; do
+        [ -f "$status" ] && grep -qi '^connected' "$status" 2>/dev/null || continue
+        card="${status%/*}"
+        card="${card%-*}"
+        basename "$(readlink -f "$card/device/driver" 2>/dev/null)" 2>/dev/null
+        return
+    done
+}
+
+render_mode() {
+    local wanted driver
+    wanted=$(env_value NUXIVA_KIOSK_RENDER)
+    case "${wanted,,}" in
+        gpu|light) printf '%s' "${wanted,,}"; return ;;
+    esac
+    driver=$(display_driver)
+    if [ -z "$driver" ] || [[ "$SOFTWARE_DRIVERS" == *" $driver "* ]] || ! compgen -G "/dev/dri/renderD*" >/dev/null; then
+        printf 'light'
+    else
+        printf 'gpu'
+    fi
+}
+
+RENDER_MODE=$(render_mode)
+if [ "$RENDER_MODE" = light ]; then
+    RENDER_FLAGS=(--disable-gpu --disable-gpu-compositing --disable-smooth-scrolling --force-prefers-reduced-motion)
+else
+    RENDER_FLAGS=(--enable-gpu-rasterization --ignore-gpu-blocklist)
+fi
+echo "[$(date -Is)] Modalità di disegno del display: $RENDER_MODE (driver: $(display_driver || true))"
+
 outputs() { xrandr --query 2>/dev/null | awk '/ connected/{print $1}'; }
 
 arrange() {
@@ -95,8 +140,7 @@ window() {
             --autoplay-policy=no-user-gesture-required \
             --use-fake-ui-for-media-stream \
             --enable-speech-dispatcher \
-            --enable-gpu-rasterization \
-            --ignore-gpu-blocklist \
+            "${RENDER_FLAGS[@]}" \
             --check-for-update-interval=31536000
         echo "[$(date -Is)] Chromium dello schermo $n terminato (codice $?), riavvio tra 2s"
         sleep 2

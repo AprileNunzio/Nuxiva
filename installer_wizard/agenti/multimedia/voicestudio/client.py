@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 import httpx
 
 from config import env_get
+from agenti.voicestudio import idle_guard
 
 LOCAL_URL = "http://127.0.0.1:3900"
 PROFILE_RE = re.compile(r"^[A-Za-z0-9_-]{1,40}$")
@@ -88,12 +89,15 @@ class Client:
 
     async def _call(self, method: str, path: str, base: str | None = None, key: str | None = None,
                     timeout: float = 30, **kw) -> httpx.Response:
+        idle_guard.begin()
         try:
             async with httpx.AsyncClient(timeout=timeout, follow_redirects=False, transport=self.transport) as client_http:
                 res = await client_http.request(method, (base or self.base()) + path, headers=self.headers(key), **kw)
         except httpx.HTTPError as exc:
             self.last_error = "non raggiungibile"
             raise StudioError(f"lo Studio delle voci non risponde ({type(exc).__name__})") from exc
+        finally:
+            idle_guard.end()
         if res.status_code in (401, 403):
             self.last_error = "chiave rifiutata"
             raise StudioError("la chiave dello Studio delle voci non è giusta")
