@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "title": {
+    "it": "Gestione intelligente dei widget a ogni nuova domanda",
+    "en": "Smart widget handling on every new question",
+    "fr": "Gestion intelligente des widgets à chaque nouvelle question",
+    "es": "Gestión inteligente de widgets en cada nueva pregunta"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Dopo il meteo a tutto schermo, una domanda diversa chiude il widget e mostra la risposta, una domanda dello stesso contesto lo affianca senza tutto schermo, e un aggiornamento automatico non lo rende più permanente.",
+      "en": "After the full-screen weather, a different question closes the widget and shows the answer, a question in the same context places it side by side without full screen, and an automatic refresh no longer makes it permanent.",
+      "fr": "Après la météo en plein écran, une question différente ferme le widget et affiche la réponse, une question du même contexte le place à côté sans plein écran, et une actualisation automatique ne le rend plus permanent.",
+      "es": "Tras el tiempo a pantalla completa, una pregunta distinta cierra el widget y muestra la respuesta, una del mismo contexto lo coloca al lado sin pantalla completa, y una actualización automática ya no lo vuelve permanente."
+    }
+  ]
+}

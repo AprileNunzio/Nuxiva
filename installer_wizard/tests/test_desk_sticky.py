@@ -99,3 +99,59 @@ class StickyTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ArbiterTests(unittest.TestCase):
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        widget(self.root, "zmeteo", intents=["zmeteo"])
+        widget(self.root, "zmeteo_domani", intents=["zmeteo_domani"])
+        widget(self.root, "znotizie", intents=["znotizie"])
+        widget(self.root, "lavagna", standalone=True, size="full")
+        widget(self.root, "partita", sticky=True, size="full")
+        from agenti.desktop import desk as desk_module
+        from unittest import mock
+        for patch in (mock.patch.object(desk_module, "SYSTEM_DIR", self.root), mock.patch.object(desk_module, "USER_DIR", self.root / "none"),
+                      mock.patch.object(desk_module, "STATE_FILE", self.root / "state.json"), mock.patch.object(desk_module, "NOVELTY_FILE", self.root / "nov.json")):
+            patch.start()
+            self.addCleanup(patch.stop)
+        self.desk = Desk()
+        self.desk.scan()
+        self.desk.show("zmeteo", {"title": "Napoli"}, intent=True, fullscreen=True)
+
+    def test_unrelated_plain_answer_closes_the_old_widget(self):
+        self.desk.on_intent("conversation", {})
+        self.assertNotIn("zmeteo", self.desk.instances)
+
+    def test_unrelated_widget_replaces_the_old_one_and_is_visible(self):
+        self.desk.on_intent("znotizie", {"title": "News"})
+        self.assertNotIn("zmeteo", self.desk.instances)
+        self.assertIn("znotizie", self.desk.instances)
+        self.assertFalse(any(i["fullscreen"] for i in self.desk.instances.values()))
+
+    def test_same_context_sits_side_by_side_without_fullscreen(self):
+        self.desk.on_intent("zmeteo_domani", {"title": "Domani"})
+        self.assertIn("zmeteo", self.desk.instances)
+        self.assertIn("zmeteo_domani", self.desk.instances)
+        self.assertFalse(any(i["fullscreen"] for i in self.desk.instances.values()))
+
+    def test_same_widget_follow_up_keeps_fullscreen(self):
+        self.desk.on_intent("zmeteo", {"title": "Roma"})
+        self.assertTrue(self.desk.instances["zmeteo"]["fullscreen"])
+        self.assertEqual(self.desk.instances["zmeteo"]["data"], {"title": "Roma"})
+
+    def test_standalone_and_sticky_are_never_touched(self):
+        self.desk.show("lavagna", {"board_id": "b"}, fullscreen=True)
+        self.desk.show("partita", {"x": 1})
+        self.desk.on_intent("conversation", {})
+        self.assertTrue(self.desk.instances["lavagna"]["fullscreen"])
+        self.assertIn("partita", self.desk.instances)
+
+    def test_a_refresh_does_not_downgrade_an_answer_widget(self):
+        self.desk.show("zmeteo", {"title": "Napoli 2"})
+        self.assertTrue(self.desk.instances["zmeteo"]["intent"])
+        self.desk.on_intent("conversation", {})
+        self.assertNotIn("zmeteo", self.desk.instances)
