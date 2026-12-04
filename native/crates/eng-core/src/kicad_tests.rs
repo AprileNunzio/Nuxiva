@@ -33,7 +33,7 @@ fn board() -> Value {
 fn run(value: &Value) -> Result<(String, Value), String> {
     build(&value.to_string())
         .map(|b| (b.file, serde_json::from_str(&b.report).unwrap()))
-        .map_err(|e| e.code())
+        .map_err(crate::error::EngError::code)
 }
 
 #[test]
