@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "I modi di creare e mostrare (ologramma, 3D a parti, 3D reale, video, widget) sono motori separati scelti in base al contesto",
+    "en": "The ways of creating and showing things (hologram, part-based 3D, real 3D, video, widget) are separate engines chosen by context",
+    "fr": "Les façons de créer et de montrer (hologramme, 3D par pièces, 3D réel, vidéo, widget) sont des moteurs séparés choisis selon le contexte",
+    "es": "Las formas de crear y mostrar (holograma, 3D por piezas, 3D real, vídeo, widget) son motores separados elegidos según el contexto"
+  },
+  "features": [
+    {
+      "it": "Ogni motore sta nella sua cartella con una scheda che ne dichiara qualità, tempi e requisiti. La scelta pesa fedeltà, velocità, scheda grafica, memoria e rete della macchina e impara dagli esiti; si può passare da un motore all'altro, per esempio da ologramma a 3D reale.",
+      "en": "Each engine lives in its own folder with a card declaring its quality, timing and requirements. The choice weighs fidelity, speed, graphics card, memory and network of the machine and learns from outcomes; you can switch from one engine to another, for example from hologram to real 3D.",
+      "fr": "Chaque moteur vit dans son dossier avec une fiche qui déclare qualité, délais et besoins. Le choix pèse fidélité, vitesse, carte graphique, mémoire et réseau de la machine et apprend des résultats ; on peut passer d'un moteur à l'autre, par exemple de l'hologramme au 3D réel.",
+      "es": "Cada motor vive en su carpeta con una ficha que declara calidad, tiempos y requisitos. La elección pondera fidelidad, velocidad, tarjeta gráfica, memoria y red de la máquina y aprende de los resultados; se puede pasar de un motor a otro, por ejemplo de holograma a 3D real."
+    }
+  ]
+}

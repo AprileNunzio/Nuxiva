@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "solid3d",
+  "title": {
+    "it": "3D a parti",
+    "en": "Part-based 3D",
+    "fr": "3D par pièces",
+    "es": "3D por piezas"
+  },
+  "summary": "Solid physically shaded 3D model built from named parts and sub-assemblies, editable and exportable for printing.",
+  "produces": [
+    "scene",
+    "mesh",
+    "view"
+  ],
+  "needs": {
+    "gpu_gb": 0,
+    "cores": 2,
+    "ram_gb": 2,
+    "network": false
+  },
+  "latency_ms": 6000,
+  "fidelity": 0.7,
+  "interactive": true,
+  "converts_to": [
+    "hologram",
+    "real3d"
+  ],
+  "entry": "agenti.models3d"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "widget",
+  "title": {
+    "it": "Widget",
+    "en": "Widget",
+    "fr": "Widget",
+    "es": "Widget"
+  },
+  "summary": "Ready-to-use display widget that shows live or structured information at a glance without building a model.",
+  "produces": [
+    "view"
+  ],
+  "needs": {
+    "gpu_gb": 0,
+    "cores": 1,
+    "ram_gb": 0.5,
+    "network": false
+  },
+  "latency_ms": 800,
+  "fidelity": 0.4,
+  "interactive": true,
+  "converts_to": [],
+  "entry": "agenti.desktop"
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "real3d",
+  "title": {
+    "it": "3D reale",
+    "en": "Real 3D",
+    "fr": "3D réel",
+    "es": "3D real"
+  },
+  "summary": "Detailed realistic 3D mesh from a ready-made model library or a generative GPU node, closest to the real object.",
+  "produces": [
+    "mesh",
+    "view"
+  ],
+  "needs": {
+    "gpu_gb": 8,
+    "cores": 4,
+    "ram_gb": 16,
+    "network": false
+  },
+  "latency_ms": 90000,
+  "fidelity": 0.95,
+  "interactive": true,
+  "converts_to": [
+    "hologram"
+  ],
+  "entry": "agenti.hands.holo.forge"
+}

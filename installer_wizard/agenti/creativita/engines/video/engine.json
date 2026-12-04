@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "video",
+  "title": {
+    "it": "Video",
+    "en": "Video",
+    "fr": "Vidéo",
+    "es": "Vídeo"
+  },
+  "summary": "Short rendered video of a scene or an explanation, for subjects better shown in motion than explored by hand.",
+  "produces": [
+    "video"
+  ],
+  "needs": {
+    "gpu_gb": 0,
+    "cores": 2,
+    "ram_gb": 2,
+    "network": false
+  },
+  "latency_ms": 45000,
+  "fidelity": 0.6,
+  "interactive": false,
+  "converts_to": [],
+  "entry": "agenti.agency.media_production"
+}

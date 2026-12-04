@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "hologram",
+  "title": {
+    "it": "Ologramma",
+    "en": "Hologram",
+    "fr": "Hologramme",
+    "es": "Holograma"
+  },
+  "summary": "Fast luminous wireframe view of a scene made of parts, with exploded view, labels and touch or hand control; works on any device.",
+  "produces": [
+    "scene",
+    "view"
+  ],
+  "needs": {
+    "gpu_gb": 0,
+    "cores": 1,
+    "ram_gb": 0.5,
+    "network": false
+  },
+  "latency_ms": 1500,
+  "fidelity": 0.55,
+  "interactive": true,
+  "converts_to": [
+    "solid3d",
+    "real3d"
+  ],
+  "entry": "agenti.hands.holo"
+}
