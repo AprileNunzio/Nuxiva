@@ -5,6 +5,7 @@ import json
 import logging
 import re
 import threading
+import time
 
 log = logging.getLogger("nuxiva.tasks.queue")
 
@@ -15,6 +16,8 @@ SPEC_KEYS = {"schema_version", "id", "parent", "kind", "class", "priority", "dep
 TERMINAL = ("done", "failed", "cancelled", "expired")
 _handlers: dict = {}
 _lock = threading.Lock()
+_incident_lock = threading.Lock()
+_incident = {"desk": None, "last": {}}
 _queue = {"obj": None}
 
 
@@ -39,18 +42,61 @@ def spec(task_id: str, kind: str, cls: str = "background", priority: int = 5, in
     }, separators=(",", ":"))
 
 
+def _desk():
+    if _incident["desk"] is None:
+        from agenti.agency import incidents
+        _incident["desk"] = incidents.new_desk()
+    return _incident["desk"]
+
+
+def report_failure(kind: str, exc: Exception, retryable: bool) -> None:
+    try:
+        from agenti.agency import incidents
+        text = f"{type(exc).__name__}: {exc}"
+        with _incident_lock:
+            desk = _desk()
+            seen = json.loads(desk.record(incidents.source_name(f"task:{kind}"), text, int(time.time() // 86400)))
+            action = desk.decide(seen["fingerprint"], retryable)
+            _incident["last"][kind] = seen["fingerprint"]
+        if seen["fresh"] or action == "person":
+            log.error("Incidente compito %s: occorrenze=%s decisione=%s forma=%s", kind, seen["count"], action, incidents.mask(text))
+    except (ValueError, OSError, ImportError) as inner:
+        log.error("Registro incidenti non disponibile: %s", type(inner).__name__)
+
+
+def report_success(kind: str) -> None:
+    with _incident_lock:
+        fingerprint = _incident["last"].pop(kind, None)
+        if fingerprint is None or _incident["desk"] is None:
+            return
+        try:
+            _incident["desk"].recovered(fingerprint)
+        except ValueError:
+            return
+
+
+def open_incidents() -> list:
+    with _incident_lock:
+        return json.loads(_desk().open())
+
+
 def dispatch(spec_json: str) -> str:
+    kind = "unknown"
     try:
         task = json.loads(spec_json)
-        fn = _handlers.get(task["kind"])
+        kind = str(task["kind"])
+        fn = _handlers.get(kind)
         if fn is None:
             return json.dumps({"error": {"code": "task.no_handler", "transient": False}})
         evidence = fn(task["input_ref"], task.get("scope", []))
+        report_success(kind)
         return json.dumps({"evidence": [str(x)[:128] for x in (evidence or [])][:64]})
     except TransientError as exc:
+        report_failure(kind, exc, True)
         return json.dumps({"error": {"code": str(exc)[:96] or "task.transient", "transient": True}})
     except (OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
         log.error("Compito fallito: %s", type(exc).__name__)
+        report_failure(kind, exc, False)
         return json.dumps({"error": {"code": "task.failed", "transient": False}})
 
 

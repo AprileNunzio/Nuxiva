@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Incidenti raggruppati nei lavori in background",
+    "en": "Grouped incidents in background jobs",
+    "fr": "Incidents regroupés dans les tâches en arrière-plan",
+    "es": "Incidentes agrupados en tareas en segundo plano"
+  },
+  "features": [
+    {
+      "it": "I lavori in background che falliscono più volte con lo stesso errore diventano un solo incidente, con un solo nuovo tentativo e chiusura al primo successo.",
+      "en": "Background jobs failing repeatedly with the same error become one incident, with a single retry and closure on the first success.",
+      "fr": "Les tâches en arrière-plan qui échouent avec la même erreur forment un seul incident, une seule nouvelle tentative et clôture au premier succès.",
+      "es": "Las tareas en segundo plano que fallan con el mismo error forman un solo incidente, un único reintento y cierre al primer éxito."
+    }
+  ]
+}
