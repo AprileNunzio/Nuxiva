@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Corretta la nota di rilascio dei calcoli meccanici",
+    "en": "Fixed the release note of the mechanical calculations",
+    "fr": "Note de version des calculs mécaniques corrigée",
+    "es": "Corregida la nota de versión de los cálculos mecánicos"
+  },
+  "fixes": [
+    {
+      "it": "La descrizione in francese dei calcoli meccanici superava il limite di lunghezza e bloccava i controlli: ora è più corta.",
+      "en": "The French description of the mechanical calculations exceeded the length limit and blocked the checks: it is now shorter.",
+      "fr": "La description en français des calculs mécaniques dépassait la limite de longueur et bloquait les contrôles : elle est maintenant plus courte.",
+      "es": "La descripción en francés de los cálculos mecánicos superaba el límite de longitud y bloqueaba las comprobaciones: ahora es más corta."
+    }
+  ]
+}

@@ -11,7 +11,7 @@
     {
       "it": "Un motore di calcolo controlla tensione, freccia e margine di sicurezza di travi e la tenuta di gruppi di bulloni, con unità esplicite, ipotesi dichiarate e risultato sempre marcato come calcolato. Per usi critici per la sicurezza non dice mai che va bene: rimanda a un professionista abilitato.",
       "en": "A calculation engine checks stress, deflection and safety margin of beams and the strength of bolt groups, with explicit units, stated assumptions and a result always marked as calculated. For safety-critical uses it never says it is fine: it refers to a qualified professional.",
-      "fr": "Un moteur de calcul vérifie contrainte, flèche et marge de sécurité des poutres et la tenue des groupes de boulons, avec des unités explicites, des hypothèses déclarées et un résultat toujours marqué comme calculé. Pour les usages critiques pour la sécurité il ne dit jamais que c'est bon : il renvoie à un professionnel qualifié.",
+      "fr": "Un moteur de calcul vérifie contrainte, flèche et marge de sécurité des poutres et la tenue des groupes de boulons, avec unités explicites, hypothèses déclarées et résultat toujours marqué comme calculé. Pour un usage critique pour la sécurité il renvoie à un professionnel qualifié.",
       "es": "Un motor de cálculo comprueba tensión, flecha y margen de seguridad de vigas y la resistencia de grupos de tornillos, con unidades explícitas, hipótesis declaradas y un resultado siempre marcado como calculado. Para usos críticos para la seguridad nunca dice que está bien: remite a un profesional cualificado."
     }
   ]
