@@ -55,9 +55,12 @@
     progress.setAttribute("role", "status");
     progress.setAttribute("aria-live", "polite");
     progress.hidden = true;
-    root.append(canvas, labels, bar, hint, privacy, credit);
+    const cursor = document.createElement("div");
+    cursor.className = "holo-cursor";
+    cursor.hidden = true;
+    root.append(canvas, labels, bar, hint, privacy, credit, cursor);
     document.body.append(root, progress);
-    st.els = { root, canvas, labels, cells, hint, credit, progress };
+    st.els = { root, canvas, labels, cells, hint, credit, progress, cursor };
     window.NuxivaHoloTouch.attach(canvas, {
       adjust: (delta) => { if (st.engine) st.engine.adjust(delta); },
       reset: () => { if (st.engine) st.engine.reset(); },
@@ -196,8 +199,21 @@
       st.gesture = out.gesture;
       if (st.visible) st.els.cells.gesture.textContent = T(`holo_gesture_${st.gesture}`);
     }
+    aimCursor(out);
     if (out.yaw || out.pitch || out.zoom !== 1 || out.px || out.py || out.explode !== null) target.adjust(out);
     if (out.toggle && st.visible) st.engine.toggleExplode();
+  }
+
+  function aimCursor(out) {
+    const { cursor, canvas } = st.els;
+    const show = Boolean(out.point) && st.visible;
+    cursor.hidden = !show;
+    if (!show) return;
+    const w = canvas.clientWidth || window.innerWidth;
+    const h = canvas.clientHeight || window.innerHeight;
+    cursor.style.transform = `translate(${out.point.x * w}px, ${out.point.y * h}px)`;
+    cursor.style.setProperty("--dwell", String(out.dwell));
+    if (out.select) st.engine.pick(out.select.x * w, out.select.y * h);
   }
 
   function init() {

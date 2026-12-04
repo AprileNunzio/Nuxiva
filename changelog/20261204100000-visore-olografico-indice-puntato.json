@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Con la webcam si seleziona un pezzo puntando l'indice",
+    "en": "With the webcam you select a part by pointing your index finger",
+    "fr": "Avec la webcam on sélectionne une pièce en pointant l'index",
+    "es": "Con la webcam se selecciona una pieza señalando con el índice"
+  },
+  "features": [
+    {
+      "it": "Puntando l'indice verso un pezzo compare un cursore con un anello che si riempie: dopo circa un secondo fermo il pezzo viene selezionato. Il movimento è stabilizzato contro il tremolio della mano.",
+      "en": "Pointing your index finger at a part shows a cursor with a ring that fills up: after about a second held still the part is selected. The movement is smoothed against hand tremor.",
+      "fr": "En pointant l'index vers une pièce, un curseur avec un anneau qui se remplit apparaît : après environ une seconde immobile la pièce est sélectionnée. Le mouvement est stabilisé contre le tremblement de la main.",
+      "es": "Al señalar una pieza con el índice aparece un cursor con un anillo que se llena: tras aproximadamente un segundo quieto la pieza queda seleccionada. El movimiento se suaviza contra el temblor de la mano."
+    }
+  ]
+}

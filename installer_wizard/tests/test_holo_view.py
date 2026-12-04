@@ -278,3 +278,9 @@ class HoloTouchTest(unittest.TestCase):
         result = subprocess.run(["node", str(check)], capture_output=True, text=True, timeout=60)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("ok", result.stdout)
+
+    def test_pointing_finger_aims_and_selects_after_dwell(self):
+        check = Path(__file__).resolve().parent / "js" / "holo_point_check.js"
+        result = subprocess.run(["node", str(check)], capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("ok", result.stdout)

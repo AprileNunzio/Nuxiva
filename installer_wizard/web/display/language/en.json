@@ -648,6 +648,7 @@
     "holo_gesture_zoom": "Two pinches · zoom",
     "holo_gesture_pan": "Two pinches · move",
     "holo_gesture_explode": "Two palms · separate parts",
+    "holo_gesture_point": "Index finger · select",
     "holo_gesture_toggle": "Fist · open or reassemble",
     "holo_style_solid": "Solid view",
     "holo_style_hologram": "Hologram",
