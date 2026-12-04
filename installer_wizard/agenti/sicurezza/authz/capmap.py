@@ -28,7 +28,7 @@ TOOL_CAPS: dict[str, str] = {
                      "create_site", "create_3d", "speak_to_file", "serverops_forge"), "files.document.write"),
     **dict.fromkeys(("delete",), "files.document.delete"),
     **dict.fromkeys(("firewall_status", "firewall_trusted", "firewall_incidents", "firewall_show_view", "firewall_hide_view", "vpn_status", "proxmox_status", "debian_status", "debian_logs",
-                     "debian_processes", "debian_network", "ssh_public_key", "system_file_read", "serverops_describe", "serverops_credentials", "serverops_hosts", "serverops_pending", "serverops_audit", "serverops_scan", "serverops_revoke", "serverops_verify", "serverops_probe", "serverops_runbook_status", "serverops_study", "serverops_playbooks", "serverops_ask_team"), "system.status.read"),
+                     "debian_processes", "debian_network", "ssh_public_key", "system_file_read", "serverops_describe", "serverops_credentials", "serverops_hosts", "serverops_pending", "serverops_audit", "serverops_scan", "serverops_revoke", "serverops_verify", "serverops_probe", "serverops_runbook_status", "serverops_dns", "serverops_cert", "serverops_study", "serverops_playbooks", "serverops_ask_team"), "system.status.read"),
     **dict.fromkeys(("firewall_block", "firewall_unblock", "firewall_trust", "firewall_untrust", "firewall_defend", "firewall_defense_revoke", "vpn_connect", "vpn_disconnect", "proxmox_power",
                      "debian_service", "apt_install", "apt_remove", "apt_maintain", "service_control", "power_control",
                      "ssh_exec", "debian_shell", "process_kill", "system_file_write", "packages", "run_command",

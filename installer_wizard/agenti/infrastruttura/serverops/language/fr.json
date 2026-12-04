@@ -10,7 +10,8 @@
     "Vérification finale avec preuves réelles : site joignable, TLS, expiration, en-têtes de sécurité",
     "S'il ne sait pas faire un travail, il l'étudie avec des sources vérifiées, le conserve et demande au PDG et aux agents",
     "Choisit seul le bon canal pour chaque appareil (SSH, WinRM, API ou interface web) à partir de signaux réels",
-    "Procédures en plusieurs étapes reprises après confirmation, arrêtées à la première erreur et terminées par une vérification réelle"
+    "Procédures en plusieurs étapes reprises après confirmation, arrêtées à la première erreur et terminées par une vérification réelle",
+    "Contrôles DNS sur plusieurs résolveurs et analyse du certificat TLS avec preuves réelles, plus un script d'émission vérifié avant usage"
   ],
   "description": "Identifiants expirants, empreintes d'hôte épinglées, actions journalisées et vérifications réelles pour administrer des serveurs distants",
   "dictionary": {
@@ -31,6 +32,8 @@
       "remote.auth_failed": "Authentification refusée",
       "remote.confirm_unknown": "Confirmation inconnue ou expirée",
       "remote.connect_failed": "Connexion échouée",
+      "remote.dns.malformed": "La réponse DNS n'est pas valide",
+      "remote.dns.type": "Type d'enregistrement DNS non pris en charge",
       "remote.exhausted": "Usages épuisés",
       "remote.expired": "Identifiant expiré",
       "remote.full": "Limite atteinte",

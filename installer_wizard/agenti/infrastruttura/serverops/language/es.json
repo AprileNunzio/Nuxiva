@@ -10,7 +10,8 @@
     "Verificación final con pruebas reales: sitio accesible, TLS, caducidad, cabeceras de seguridad",
     "Si no sabe hacer un trabajo, lo estudia con fuentes verificadas, lo conserva y pregunta al CEO y a los agentes",
     "Elige solo el canal adecuado para cada dispositivo (SSH, WinRM, API o interfaz web) según señales reales",
-    "Procedimientos de varios pasos que se reanudan tras la confirmación, se detienen en el primer error y terminan con verificación real"
+    "Procedimientos de varios pasos que se reanudan tras la confirmación, se detienen en el primer error y terminan con verificación real",
+    "Comprobaciones DNS en varios resolvedores y análisis del certificado TLS con pruebas reales, más un script de emisión verificado antes de usarlo"
   ],
   "description": "Credenciales con caducidad, huellas de host fijadas, acciones registradas y comprobaciones reales para administrar servidores remotos",
   "dictionary": {
@@ -31,6 +32,8 @@
       "remote.auth_failed": "Autenticación rechazada",
       "remote.confirm_unknown": "Confirmación desconocida o caducada",
       "remote.connect_failed": "Conexión fallida",
+      "remote.dns.malformed": "La respuesta DNS no es válida",
+      "remote.dns.type": "Tipo de registro DNS no admitido",
       "remote.exhausted": "Usos agotados",
       "remote.expired": "Credencial caducada",
       "remote.full": "Límite alcanzado",

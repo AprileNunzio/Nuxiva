@@ -10,7 +10,8 @@
     "Verifica finale con prove reali: sito raggiungibile, TLS, scadenza, header di sicurezza",
     "Se non sa fare un lavoro lo studia con fonti verificate, lo conserva e chiede al CEO e agli agenti",
     "Sceglie da solo il canale giusto per ogni dispositivo (SSH, WinRM, API o interfaccia web) leggendo segnali reali",
-    "Procedure in più passi con ripresa dopo la conferma, arresto al primo errore e verifica finale con prove"
+    "Procedure in più passi con ripresa dopo la conferma, arresto al primo errore e verifica finale con prove",
+    "Controlli DNS su più resolver e analisi del certificato TLS con prove reali, più lo script di emissione del certificato verificato prima dell'uso"
   ],
   "description": "Credenziali con scadenza, impronte host fissate, azioni registrate e verifiche reali per amministrare server remoti",
   "dictionary": {
@@ -31,6 +32,8 @@
       "remote.auth_failed": "Autenticazione rifiutata",
       "remote.confirm_unknown": "Conferma sconosciuta o scaduta",
       "remote.connect_failed": "Connessione non riuscita",
+      "remote.dns.malformed": "Il messaggio DNS ricevuto non è valido",
+      "remote.dns.type": "Tipo di record DNS non supportato",
       "remote.exhausted": "Utilizzi esauriti",
       "remote.expired": "Credenziale scaduta",
       "remote.full": "Limite raggiunto",

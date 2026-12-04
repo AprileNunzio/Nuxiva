@@ -5946,6 +5946,97 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "serverops_dns",
+   "version": 1,
+   "origin": "local",
+   "summary": "Check the DNS records of a domain across several resolvers with real proofs and report propagation.",
+   "inputs": [
+    {
+     "name": "domain",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "expect",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "resolvers",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "serverops_cert",
+   "version": 1,
+   "origin": "local",
+   "summary": "Inspect the TLS certificate of a service: chain trust, name, expiry, key, signature and protocol.",
+   "inputs": [
+    {
+     "name": "host",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "port",
+     "ty": "number",
+     "required": false
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "serverops_tls_script",
+   "version": 1,
+   "origin": "local",
+   "summary": "Write and verify in isolation the script that obtains a certificate for a domain with certbot.",
+   "inputs": [
+    {
+     "name": "domain",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "email",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "webroot",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

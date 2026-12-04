@@ -10,7 +10,8 @@
     "Final verification with real checks: site reachable, TLS, expiry, security headers",
     "When it cannot do a job it studies it with verified sources, keeps the result and asks the CEO and the agents",
     "Picks the right channel for each device (SSH, WinRM, API or web interface) from real signals",
-    "Multi-step procedures that resume after confirmation, stop at the first error and end with verification by real proofs"
+    "Multi-step procedures that resume after confirmation, stop at the first error and end with verification by real proofs",
+    "DNS checks across several resolvers and TLS certificate analysis with real proofs, plus a certificate issuance script verified before use"
   ],
   "description": "Expiring credentials, pinned host fingerprints, logged actions and real checks to administer remote servers",
   "dictionary": {
@@ -31,6 +32,8 @@
       "remote.auth_failed": "Authentication refused",
       "remote.confirm_unknown": "Unknown or expired confirmation",
       "remote.connect_failed": "Connection failed",
+      "remote.dns.malformed": "The DNS reply is not valid",
+      "remote.dns.type": "Unsupported DNS record type",
       "remote.exhausted": "No uses left",
       "remote.expired": "Credential expired",
       "remote.full": "Limit reached",

@@ -54,7 +54,10 @@
     "serverops_probe",
     "serverops_api",
     "serverops_runbook",
-    "serverops_runbook_status"
+    "serverops_runbook_status",
+    "serverops_dns",
+    "serverops_cert",
+    "serverops_tls_script"
   ],
   "version": "1.0.0",
   "widgets": []

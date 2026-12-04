@@ -1,7 +1,7 @@
 import json
 
 from agenti.agent.registry import tool
-from agenti.serverops import channels, executor, learn, runbook, scriptforge, service, ssh, verify, winrm_channel
+from agenti.serverops import certcheck, channels, dnscheck, executor, learn, runbook, scriptforge, service, ssh, verify, winrm_channel
 from agenti.serverops.keystore import audit
 from agenti.serverops.agent import agent
 
@@ -128,3 +128,24 @@ async def serverops_runbook(name: str, steps: str, dry_run: bool = False) -> dic
 @tool("serverops_runbook_status", "mostra lo stato di una procedura in più passi o elenca quelle recenti", {"run_id": "identificativo della procedura, vuoto per l'elenco"}, agent="serverops")
 async def serverops_runbook_status(run_id: str = "") -> dict:
     return runbook.get(run_id) if run_id else {"items": runbook.runs()}
+
+
+@tool("serverops_dns", "controlla con prove reali i record DNS di un dominio su più resolver e dice se la propagazione è completa; ciò che non risponde risulta non eseguito",
+      {"domain": "dominio da controllare", "expect": "JSON facoltativo con i valori attesi, per esempio {\"A\": [\"203.0.113.7\"]}", "resolvers": "indirizzi IP dei resolver, facoltativi"}, agent="serverops")
+async def serverops_dns(domain: str, expect: str = "", resolvers: str = "") -> dict:
+    wanted = json.loads(expect) if expect else None
+    chosen = [r.strip() for r in resolvers.split(",") if r.strip()] or None
+    return await dnscheck.check_dns(domain, wanted, chosen)
+
+
+@tool("serverops_cert", "esamina il certificato TLS di un servizio: fiducia della catena, nome, scadenza, chiave, firma e protocollo, con prove reali",
+      {"host": "nome del server", "port": "porta (443 se omessa)"}, agent="serverops")
+async def serverops_cert(host: str, port: int = 443) -> dict:
+    return await certcheck.check_certificate(host, port)
+
+
+@tool("serverops_tls_script", "scrive e verifica in isolamento lo script che ottiene il certificato per un dominio con certbot (modalità webroot); si carica poi con serverops_deliver",
+      {"domain": "dominio", "email": "email di contatto per il certificato", "webroot": "cartella pubblica del sito sul server, per esempio /var/www/html"}, agent="serverops", confirm=False)
+async def serverops_tls_script(domain: str, email: str, webroot: str) -> dict:
+    content = certcheck.issue_script(domain, email, webroot)
+    return await scriptforge.forge("tls", "bash", "issue_cert.sh", content)

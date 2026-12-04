@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from access import require_admin
-from agenti.serverops import executor, learn, runbook, scriptforge, service, ssh, verify, winrm_channel
+from agenti.serverops import certcheck, dnscheck, executor, learn, runbook, scriptforge, service, ssh, verify, winrm_channel
 from agenti.serverops.keystore import Unavailable, audit
 
 public_routes = APIRouter()
@@ -208,3 +208,24 @@ async def resume_runbook(run_id: str, _: str = Depends(require_admin)):
 @admin_routes.post("/api/serverops/runbooks/{run_id}/retry")
 async def retry_runbook(run_id: str, _: str = Depends(require_admin)):
     return await _guard_async(lambda: runbook.retry(run_id))
+
+
+class DnsIn(BaseModel):
+    domain: str = Field(min_length=3, max_length=253)
+    expect: dict[str, list[str]] = Field(default_factory=dict)
+    resolvers: list[str] = Field(default_factory=list, max_length=dnscheck.MAX_RESOLVERS)
+
+
+class CertIn(BaseModel):
+    host: str = Field(min_length=3, max_length=253)
+    port: int = Field(default=443, ge=1, le=65535)
+
+
+@admin_routes.post("/api/serverops/dns")
+async def check_dns(body: DnsIn, _: str = Depends(require_admin)):
+    return await _guard_async(lambda: dnscheck.check_dns(body.domain, body.expect, body.resolvers or None))
+
+
+@admin_routes.post("/api/serverops/cert")
+async def check_cert(body: CertIn, _: str = Depends(require_admin)):
+    return await _guard_async(lambda: certcheck.check_certificate(body.host, body.port))

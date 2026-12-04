@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {"it": "Server remoti: controlli DNS e certificati TLS", "en": "Remote servers: DNS and TLS certificate checks", "fr": "Serveurs distants : contrôles DNS et certificats TLS", "es": "Servidores remotos: controles DNS y certificados TLS"},
+  "features": [{"it": "Nuxiva controlla con prove reali i record DNS su più resolver e la propagazione, analizza il certificato TLS di un servizio e scrive lo script per ottenerlo, verificato prima dell'uso. Ciò che non risponde risulta non eseguito.", "en": "Nuxiva checks DNS records across several resolvers and propagation with real proofs, analyzes a service's TLS certificate and writes the script to obtain it, verified before use. Whatever does not answer is reported as not run.", "fr": "Nuxiva contrôle avec de vraies preuves les enregistrements DNS sur plusieurs résolveurs et la propagation, analyse le certificat TLS d'un service et écrit le script pour l'obtenir, vérifié avant usage. Ce qui ne répond pas est signalé non exécuté.", "es": "Nuxiva comprueba con pruebas reales los registros DNS en varios resolvedores y la propagación, analiza el certificado TLS de un servicio y escribe el script para obtenerlo, verificado antes de usarlo. Lo que no responde figura como no ejecutado."}]
+}
