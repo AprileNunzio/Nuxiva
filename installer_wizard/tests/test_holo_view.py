@@ -272,3 +272,9 @@ class HoloTouchTest(unittest.TestCase):
         result = subprocess.run(["node", str(check)], capture_output=True, text=True, timeout=60)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("ok", result.stdout)
+
+    def test_hud_styles_switch_between_solid_hologram_and_blueprint(self):
+        check = Path(__file__).resolve().parent / "js" / "holo_hud_check.js"
+        result = subprocess.run(["node", str(check)], capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("ok", result.stdout)

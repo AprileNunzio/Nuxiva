@@ -1,6 +1,7 @@
 (() => {
   const T = window.PageText ? PageText.scope("web/display") : (k) => k;
   const POLL_MS = 1500;
+  const STYLE_KEY = "nuxiva.holo.style";
   const STEP = Math.PI / 6;
   const ZOOM_STEP = 1.3;
   const COMMANDS = {
@@ -27,6 +28,17 @@
       cells[key].className = `holo-chip holo-chip-${key}`;
       bar.appendChild(cells[key]);
     }
+    const look = document.createElement("button");
+    look.type = "button";
+    look.className = "holo-chip holo-chip-look";
+    look.addEventListener("click", async () => {
+      const made = await engine();
+      const name = made.nextStyle();
+      try { localStorage.setItem(STYLE_KEY, name); } catch (err) { console.info("Stile non salvato:", err.message); }
+      look.textContent = T(`holo_style_${name}`);
+    });
+    bar.appendChild(look);
+    st.look = look;
     const hint = document.createElement("p");
     hint.className = "holo-hint";
     hint.textContent = T("holo_hint");
@@ -58,6 +70,9 @@
     if (st.engine) return st.engine;
     if (!st.creating) {
       st.creating = window.NuxivaHoloScene.create(st.els.canvas, st.els.labels).then((made) => {
+        let saved = "solid";
+        try { saved = localStorage.getItem(STYLE_KEY) || "solid"; } catch (err) { console.info("Stile non letto:", err.message); }
+        st.look.textContent = T(`holo_style_${made.setStyle(saved)}`);
         st.engine = made;
         return made;
       });

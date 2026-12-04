@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Il visore olografico ha tre stili: solido, ologramma e disegno tecnico",
+    "en": "The holographic viewer has three styles: solid, hologram and technical drawing",
+    "fr": "Le visualiseur holographique a trois styles : plein, hologramme et dessin technique",
+    "es": "El visor holográfico tiene tres estilos: sólido, holograma y dibujo técnico"
+  },
+  "features": [
+    {
+      "it": "Un pulsante nella barra cambia lo stile: vista solida, ologramma con bordi luminosi e anelli a terra, oppure disegno tecnico verde. La scelta resta salvata su questo dispositivo.",
+      "en": "A button in the bar switches the style: solid view, hologram with glowing edges and floor rings, or green technical drawing. The choice is remembered on this device.",
+      "fr": "Un bouton dans la barre change le style : vue pleine, hologramme avec arêtes lumineuses et anneaux au sol, ou dessin technique vert. Le choix est mémorisé sur cet appareil.",
+      "es": "Un botón en la barra cambia el estilo: vista sólida, holograma con bordes luminosos y anillos en el suelo, o dibujo técnico verde. La elección queda guardada en este dispositivo."
+    }
+  ]
+}

@@ -74,6 +74,7 @@
     lights(THREE, scene);
     const composer = await post(renderer, scene, camera);
     const picker = window.NuxivaHoloSelect.create(THREE, camera, labelLayer.parentNode, () => st.parts, T);
+    const hud = window.NuxivaHoloHud.create(THREE, scene, () => st.parts, (holder) => styleLayer(holder));
     const root = new THREE.Group();
     const pivot = new THREE.Group();
     pivot.add(root);
@@ -84,6 +85,7 @@
 
     function dispose() {
       picker.clear();
+      hud.drop();
       for (const holder of st.parts) {
         holder.userData.mesh.geometry.dispose();
         holder.userData.mesh.material.dispose();
@@ -164,6 +166,7 @@
         st.parts.push(holder);
       }
       st.parts.forEach(styleLayer);
+      hud.refresh();
       labelsFor();
       play();
     }
@@ -172,6 +175,7 @@
       st.anatomy = Boolean(on);
       st.explodeTarget = st.anatomy ? Math.max(st.explodeTarget, 0.55) : 0;
       st.parts.forEach(styleLayer);
+      hud.refresh();
       if (st.asset) window.NuxivaHoloAsset.style(st.asset, st.anatomy);
       labelsFor();
     }
@@ -239,6 +243,7 @@
       camera.position.set(0, 0.3, 4.4 / st.zoom);
       camera.lookAt(st.pan[0] * 0.2, st.pan[1] * 0.2, 0);
       animateParts(t);
+      hud.tick(dt);
       if (st.asset) {
         if (st.asset.mixer && st.animate) st.asset.mixer.update(dt);
         if (Math.abs(st.explode - (st.asset.spread || 0)) > 1e-3) {
@@ -266,6 +271,9 @@
       load, setAnatomy, adjust, reset, play, stop, dispose,
       pick: (x, y) => picker.tap(x, y, canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight),
       clearSelection: () => picker.clear(),
+      setStyle: (name) => hud.set(name),
+      nextStyle: () => hud.next(),
+      style: () => hud.style(),
       toggleExplode: () => { st.explodeTarget = st.explodeTarget > 0.25 ? 0 : 0.65; st.touched = performance.now(); },
       setExplode: (v) => { st.explodeTarget = Math.max(0, Math.min(1, v)); },
       setAnimate: (on) => { st.animate = Boolean(on); },
