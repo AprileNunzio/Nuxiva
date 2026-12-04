@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Test dell'apprendimento sui server solo con il modulo nativo",
+    "en": "Server learning tests run only with the native module",
+    "fr": "Tests d'apprentissage des serveurs avec le module natif seulement",
+    "es": "Pruebas de aprendizaje de servidores solo con el módulo nativo"
+  },
+  "features": [
+    {
+      "it": "Correzione interna: i test dell'apprendimento sui server richiedono il modulo nativo e vengono saltati dove manca, come gli altri test della funzione.",
+      "en": "Internal fix: server learning tests need the native module and are skipped where it is missing, like the other tests of the feature.",
+      "fr": "Correction interne : les tests d'apprentissage des serveurs exigent le module natif et sont ignorés quand il manque, comme les autres tests de la fonction.",
+      "es": "Corrección interna: las pruebas de aprendizaje de servidores requieren el módulo nativo y se omiten si falta, como las demás pruebas de la función."
+    }
+  ]
+}

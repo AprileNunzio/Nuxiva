@@ -13,6 +13,7 @@ async def fake_research(query, days=0, limit=5):
     return {"status": "ok", "sources": SOURCES, "errors": []}
 
 
+@unittest.skipUnless(ks.available(), "modulo nativo non compilato")
 class LearnCase(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
