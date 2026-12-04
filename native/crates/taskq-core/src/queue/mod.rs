@@ -164,6 +164,7 @@ impl Queue {
                 {
                     return Err(TaskqError::DepFailed);
                 }
+                Some(p) if !spec.within(&p.spec) => return Err(TaskqError::Widened),
                 Some(_) => {}
             }
         }

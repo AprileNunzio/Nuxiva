@@ -104,6 +104,18 @@ impl TaskState {
     }
 }
 
+impl TaskSpec {
+    #[must_use]
+    pub fn within(&self, parent: &Self) -> bool {
+        self.risk_max <= parent.risk_max
+            && self.budget.wall_ms <= parent.budget.wall_ms
+            && self.budget.tokens <= parent.budget.tokens
+            && self.budget.tool_calls <= parent.budget.tool_calls
+            && self.budget.cpu_ms <= parent.budget.cpu_ms
+            && self.scope.iter().all(|s| parent.scope.contains(s))
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ErrorPayload {

@@ -8,6 +8,7 @@ pub enum TaskqError {
     UnknownDep,
     DepFailed,
     UnknownParent,
+    Widened,
     Settings,
     Serialize,
     Journal,
@@ -18,7 +19,7 @@ pub enum TaskqError {
 }
 
 impl TaskqError {
-    const ALL: [Self; 15] = [
+    const ALL: [Self; 16] = [
         Self::Parse,
         Self::TooLarge,
         Self::Invalid,
@@ -27,6 +28,7 @@ impl TaskqError {
         Self::UnknownDep,
         Self::DepFailed,
         Self::UnknownParent,
+        Self::Widened,
         Self::Settings,
         Self::Serialize,
         Self::Journal,
@@ -47,6 +49,7 @@ impl TaskqError {
             Self::UnknownDep => "taskq.unknown_dep",
             Self::DepFailed => "taskq.dep_failed",
             Self::UnknownParent => "taskq.unknown_parent",
+            Self::Widened => "taskq.widened",
             Self::Settings => "taskq.settings.invalid",
             Self::Serialize => "taskq.serialize",
             Self::Journal => "taskq.journal",

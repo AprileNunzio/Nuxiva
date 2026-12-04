@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Un sotto-compito non può avere più permessi del compito che lo crea",
+    "en": "A subtask cannot have more permissions than the task that creates it",
+    "fr": "Une sous-tâche ne peut pas avoir plus de permissions que la tâche qui la crée",
+    "es": "Una subtarea no puede tener más permisos que la tarea que la crea"
+  },
+  "fixes": [
+    {
+      "it": "Nella coda dei compiti un sotto-compito deve restare dentro l'ambito, il rischio massimo e i budget del compito genitore; altrimenti viene rifiutato.",
+      "en": "In the task queue a subtask must stay within the scope, maximum risk and budgets of its parent task; otherwise it is refused.",
+      "fr": "Dans la file des tâches, une sous-tâche doit rester dans le périmètre, le risque maximal et les budgets de la tâche parente ; sinon elle est refusée.",
+      "es": "En la cola de tareas una subtarea debe quedarse dentro del ámbito, el riesgo máximo y los presupuestos de la tarea padre; de lo contrario se rechaza."
+    }
+  ]
+}

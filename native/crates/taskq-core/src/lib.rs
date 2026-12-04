@@ -44,3 +44,12 @@ mod tests;
     clippy::duration_suboptimal_units
 )]
 mod tests_engine;
+#[cfg(test)]
+#[allow(
+    clippy::expect_used,
+    clippy::arithmetic_side_effects,
+    clippy::panic,
+    clippy::indexing_slicing,
+    clippy::field_reassign_with_default
+)]
+mod tests_narrowing;
