@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Apprendimento controllato: chi propone non scrive, chi scrive controlla e può annullare",
+    "en": "Controlled learning: whoever proposes does not write, whoever writes checks and can undo",
+    "fr": "Apprentissage contrôlé : qui propose n'écrit pas, qui écrit vérifie et peut annuler",
+    "es": "Aprendizaje controlado: quien propone no escribe, quien escribe comprueba y puede deshacer"
+  },
+  "features": [
+    {
+      "it": "Base pronta, non ancora collegata alla chat: le cose imparate passano da un manifesto rigido, con controllo di segreti e caratteri nascosti, e si scrivono solo se la memoria è versionata; ogni scrittura ha una ricevuta e si annulla solo se nulla è cambiato dopo.",
+      "en": "Foundation ready, not yet connected to chat: what is learned goes through a strict manifest, with checks for secrets and hidden characters, and is written only if the memory is versioned; each write has a receipt and can be undone only if nothing changed afterwards.",
+      "fr": "Base prête, pas encore reliée au chat : ce qui est appris passe par un manifeste strict, avec contrôle des secrets et des caractères cachés, et n'est écrit que si la mémoire est versionnée ; chaque écriture a un reçu et ne s'annule que si rien n'a changé depuis.",
+      "es": "Base lista, aún no conectada al chat: lo aprendido pasa por un manifiesto estricto, con control de secretos y caracteres ocultos, y solo se escribe si la memoria está versionada; cada escritura tiene un recibo y se deshace solo si nada cambió después."
+    }
+  ]
+}

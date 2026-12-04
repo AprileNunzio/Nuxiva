@@ -2818,6 +2818,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-reason-learn"
+version = "5.8.27"
+dependencies = [
+ "blake3",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-reason-plan"
 version = "5.8.27"
 dependencies = [
