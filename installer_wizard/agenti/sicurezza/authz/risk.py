@@ -56,6 +56,7 @@ TOOLS: dict[str, Risk] = {
     "expert_list": Risk.INFO, "expert_ask": Risk.HOME, "expert_create": Risk.FILES,
     "debian_status": Risk.PERSONAL, "debian_logs": Risk.PERSONAL, "debian_service": Risk.PERSONAL,
     "debian_processes": Risk.PERSONAL, "debian_network": Risk.PERSONAL, "apt_search": Risk.INFO, "ssh_public_key": Risk.PERSONAL,
+    "serverops_describe": Risk.INFO, "serverops_credentials": Risk.PERSONAL, "serverops_hosts": Risk.PERSONAL, "serverops_pending": Risk.PERSONAL, "serverops_audit": Risk.PERSONAL, "serverops_scan": Risk.PERSONAL, "serverops_revoke": Risk.PERSONAL, "serverops_exec": Risk.CRITICAL, "serverops_transfer": Risk.CRITICAL,
     "system_file_read": Risk.PERSONAL, "system_file_write": Risk.CRITICAL, "apt_install": Risk.CRITICAL, "apt_remove": Risk.CRITICAL,
     "apt_maintain": Risk.CRITICAL, "service_control": Risk.CRITICAL, "power_control": Risk.CRITICAL, "ssh_exec": Risk.CRITICAL,
     "debian_shell": Risk.CRITICAL, "process_kill": Risk.CRITICAL, "collaudo_describe": Risk.INFO,

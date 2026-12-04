@@ -3,16 +3,26 @@
     "Deposito cifrato delle credenziali con scadenza, numero massimo di usi e revoca immediata",
     "Ogni credenziale vale solo per il server e l'utente indicati",
     "Impronte host fissate: la connessione è rifiutata se la chiave del server cambia",
-    "I segreti non compaiono mai in log, prompt o verbali delle riunioni"
+    "I segreti non compaiono mai in log, prompt o verbali delle riunioni",
+    "Comandi SSH e PowerShell (WinRM) e trasferimenti SFTP con prova (dry-run) e conferma configurabile, permissiva di default",
+    "Registro delle azioni a catena firmata, senza segreti"
   ],
   "description": "Credenziali con scadenza, impronte host fissate, azioni registrate e verifiche reali per amministrare server remoti",
   "dictionary": {
     "description": "Credenziali con scadenza, impronte host fissate, azioni registrate e verifiche reali per amministrare server remoti",
     "errors": {
+      "remote.auth_failed": "Autenticazione rifiutata",
+      "remote.confirm_unknown": "Conferma sconosciuta o scaduta",
+      "remote.connect_failed": "Connessione non riuscita",
       "remote.exhausted": "Utilizzi esauriti",
       "remote.expired": "Credenziale scaduta",
       "remote.full": "Limite raggiunto",
+      "remote.host_key_mismatch": "L'impronta del server è cambiata: connessione rifiutata",
+      "remote.host_key_unknown": "Impronta del server non fissata",
       "remote.host_mismatch": "Credenziale non valida per questo server o utente",
+      "remote.invalid.action": "Azione non valida",
+      "remote.invalid.channel": "Canale non valido",
+      "remote.invalid.command": "Comando non valido",
       "remote.invalid.fingerprint": "Impronta non valida",
       "remote.invalid.host": "Server non valido",
       "remote.invalid.id": "Identificativo non valido",
@@ -23,8 +33,11 @@
       "remote.invalid.user": "Utente non valido",
       "remote.invalid.uses": "Numero di usi non valido",
       "remote.native_missing": "Modulo nativo non disponibile",
+      "remote.path_denied": "Percorso non consentito",
       "remote.revoked": "Credenziale revocata",
       "remote.tampered": "Dati manomessi o chiave errata",
+      "remote.timeout": "Tempo scaduto",
+      "remote.transfer_failed": "Trasferimento non riuscito",
       "remote.unknown": "Credenziale o server sconosciuto"
     },
     "name": "Server remoti"

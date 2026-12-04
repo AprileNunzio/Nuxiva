@@ -3,16 +3,26 @@
     "Coffre chiffré d'identifiants avec expiration, nombre maximal d'usages et révocation immédiate",
     "Chaque identifiant ne vaut que pour le serveur et l'utilisateur déclarés",
     "Empreintes d'hôte épinglées : la connexion est refusée si la clé du serveur change",
-    "Les secrets n'apparaissent jamais dans les journaux, les prompts ou les comptes rendus"
+    "Les secrets n'apparaissent jamais dans les journaux, les prompts ou les comptes rendus",
+    "Commandes SSH et PowerShell (WinRM) et transferts SFTP avec simulation et confirmation configurable, permissive par défaut",
+    "Journal des actions à chaîne signée, sans secrets"
   ],
   "description": "Identifiants expirants, empreintes d'hôte épinglées, actions journalisées et vérifications réelles pour administrer des serveurs distants",
   "dictionary": {
     "description": "Identifiants expirants, empreintes d'hôte épinglées, actions journalisées et vérifications réelles pour administrer des serveurs distants",
     "errors": {
+      "remote.auth_failed": "Authentification refusée",
+      "remote.confirm_unknown": "Confirmation inconnue ou expirée",
+      "remote.connect_failed": "Connexion échouée",
       "remote.exhausted": "Usages épuisés",
       "remote.expired": "Identifiant expiré",
       "remote.full": "Limite atteinte",
+      "remote.host_key_mismatch": "L'empreinte du serveur a changé : connexion refusée",
+      "remote.host_key_unknown": "Empreinte du serveur non épinglée",
       "remote.host_mismatch": "Identifiant non valable pour ce serveur ou utilisateur",
+      "remote.invalid.action": "Action invalide",
+      "remote.invalid.channel": "Canal invalide",
+      "remote.invalid.command": "Commande invalide",
       "remote.invalid.fingerprint": "Empreinte invalide",
       "remote.invalid.host": "Serveur invalide",
       "remote.invalid.id": "Identifiant invalide",
@@ -23,8 +33,11 @@
       "remote.invalid.user": "Utilisateur invalide",
       "remote.invalid.uses": "Nombre d'usages invalide",
       "remote.native_missing": "Module natif indisponible",
+      "remote.path_denied": "Chemin non autorisé",
       "remote.revoked": "Identifiant révoqué",
       "remote.tampered": "Données altérées ou mauvaise clé",
+      "remote.timeout": "Délai dépassé",
+      "remote.transfer_failed": "Transfert échoué",
       "remote.unknown": "Identifiant ou serveur inconnu"
     },
     "name": "Serveurs distants"

@@ -19,13 +19,15 @@ class VaultCase(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         base = Path(tmp.name)
-        for name, value in (("ROOT", base / "serverops"), ("KEY", base / "serverops.key"), ("VAULT_FILE", base / "serverops" / "vault.sealed"), ("PINS_FILE", base / "serverops" / "pins.sealed")):
+        for name, value in (("ROOT", base / "serverops"), ("KEY", base / "serverops.key"), ("VAULT_FILE", base / "serverops" / "vault.sealed"), ("PINS_FILE", base / "serverops" / "pins.sealed"), ("LEDGER_KEY", base / "ledger.key"), ("LEDGER_FILE", base / "serverops" / "ledger.jsonl")):
             patcher = mock.patch.object(ks, name, value)
             patcher.start()
             self.addCleanup(patcher.stop)
         self.base = base
         ks.keystore._inner = None
+        ks.audit._inner = None
         self.addCleanup(setattr, ks.keystore, "_inner", None)
+        self.addCleanup(setattr, ks.audit, "_inner", None)
 
     def test_secret_roundtrip_and_encryption_at_rest(self):
         service.store_credential("web-1", "password", "example.org", "deploy", "hunter2-xyz")
@@ -80,6 +82,21 @@ class VaultCase(unittest.TestCase):
         self.assertEqual(bad.json()["detail"], "remote.invalid.host")
         self.assertEqual(client.post("/api/serverops/hosts", json={"host": "example.org", "port": 22, "fingerprint": FP}, headers=HEADERS).status_code, 200)
         self.assertEqual(client.get("/api/serverops/hosts", headers=HEADERS).json()["items"][0]["endpoint"], "example.org:22")
+
+    def test_api_exec_dry_run_and_pending(self):
+        app = FastAPI()
+        app.include_router(api.admin_routes)
+        app.dependency_overrides[require_admin] = lambda: "admin"
+        client = TestClient(app)
+        body = {"credential": "web-1", "host": "example.org", "user": "deploy", "command": "rm -rf /srv", "dry_run": True}
+        out = client.post("/api/serverops/exec", json=body, headers=HEADERS).json()
+        self.assertEqual(out["status"], "dry_run")
+        self.assertEqual(out["plan"]["effect"], "destructive")
+        self.assertEqual(client.get("/api/serverops/pending", headers=HEADERS).json()["mode"], "permissive")
+        bad = client.post("/api/serverops/exec", json={**body, "channel": "telnet"}, headers=HEADERS)
+        self.assertEqual(bad.status_code, 400)
+        self.assertEqual(client.post("/api/serverops/confirm/nope", headers=HEADERS).status_code, 400)
+        self.assertEqual(len(client.get("/api/serverops/audit", headers=HEADERS).json()["items"]), 1)
 
 
 if __name__ == "__main__":

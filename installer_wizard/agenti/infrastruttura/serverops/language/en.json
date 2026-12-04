@@ -3,16 +3,26 @@
     "Encrypted credential vault with expiry, maximum uses and instant revocation",
     "Each credential is valid only for the declared server and user",
     "Pinned host fingerprints: the connection is refused if the server key changes",
-    "Secrets never appear in logs, prompts or meeting minutes"
+    "Secrets never appear in logs, prompts or meeting minutes",
+    "SSH and PowerShell (WinRM) commands and SFTP transfers with dry-run and configurable confirmation, permissive by default",
+    "Signed hash-chained action log, free of secrets"
   ],
   "description": "Expiring credentials, pinned host fingerprints, logged actions and real checks to administer remote servers",
   "dictionary": {
     "description": "Expiring credentials, pinned host fingerprints, logged actions and real checks to administer remote servers",
     "errors": {
+      "remote.auth_failed": "Authentication refused",
+      "remote.confirm_unknown": "Unknown or expired confirmation",
+      "remote.connect_failed": "Connection failed",
       "remote.exhausted": "No uses left",
       "remote.expired": "Credential expired",
       "remote.full": "Limit reached",
+      "remote.host_key_mismatch": "Server fingerprint changed: connection refused",
+      "remote.host_key_unknown": "Server fingerprint not pinned",
       "remote.host_mismatch": "Credential not valid for this server or user",
+      "remote.invalid.action": "Invalid action",
+      "remote.invalid.channel": "Invalid channel",
+      "remote.invalid.command": "Invalid command",
       "remote.invalid.fingerprint": "Invalid fingerprint",
       "remote.invalid.host": "Invalid server",
       "remote.invalid.id": "Invalid identifier",
@@ -23,8 +33,11 @@
       "remote.invalid.user": "Invalid user",
       "remote.invalid.uses": "Invalid number of uses",
       "remote.native_missing": "Native module unavailable",
+      "remote.path_denied": "Path not allowed",
       "remote.revoked": "Credential revoked",
       "remote.tampered": "Tampered data or wrong key",
+      "remote.timeout": "Timed out",
+      "remote.transfer_failed": "Transfer failed",
       "remote.unknown": "Unknown credential or server"
     },
     "name": "Remote servers"

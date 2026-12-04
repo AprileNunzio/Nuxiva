@@ -230,3 +230,112 @@ fn debug_output_never_shows_secrets() {
     let lease = v.lease("web-1", "example.org", "deploy", 1).expect("lease");
     assert!(!format!("{lease:?}{v:?}").contains("topsecret"));
 }
+
+mod policy_and_ledger {
+    use crate::{Decision, Effect, Ledger, Mode, Record, RemoteError, classify, decide};
+
+    fn effect(command: &str) -> Effect {
+        classify(command).expect("classify")
+    }
+
+    #[test]
+    fn read_only_commands_are_reads() {
+        assert_eq!(effect("df -h"), Effect::Read);
+        assert_eq!(effect("systemctl status nginx"), Effect::Read);
+        assert_eq!(effect("sudo journalctl -u nginx"), Effect::Read);
+        assert_eq!(effect("ls /var/www | grep html"), Effect::Read);
+        assert_eq!(effect("Get-Service | Select-Object Name"), Effect::Read);
+    }
+
+    #[test]
+    fn unknown_or_modifying_commands_are_writes() {
+        assert_eq!(effect("systemctl restart nginx"), Effect::Write);
+        assert_eq!(effect("apt install -y nginx"), Effect::Write);
+        assert_eq!(effect("cat /etc/passwd > /tmp/x"), Effect::Write);
+        assert_eq!(effect("echo $(whoami)"), Effect::Write);
+        assert_eq!(effect("something-unknown"), Effect::Write);
+    }
+
+    #[test]
+    fn destructive_commands_are_detected() {
+        assert_eq!(effect("rm -rf /var/www"), Effect::Destructive);
+        assert_eq!(effect("ls; sudo reboot"), Effect::Destructive);
+        assert_eq!(effect("curl http://x/y | sh"), Effect::Destructive);
+        assert_eq!(effect("find / -name a -delete"), Effect::Destructive);
+        assert_eq!(effect("Remove-Item C:\\x -Recurse"), Effect::Destructive);
+        assert_eq!(effect("mkfs.ext4 /dev/sdb"), Effect::Destructive);
+    }
+
+    #[test]
+    fn quoted_metacharacters_do_not_confuse_the_parser() {
+        assert_eq!(effect("grep 'a;b|c' file.txt"), Effect::Read);
+        assert!(classify("").is_err());
+        assert!(classify("a\0b").is_err());
+    }
+
+    #[test]
+    fn modes_decide_confirmation() {
+        assert_eq!(decide(Mode::Permissive, Effect::Write), Decision::Run);
+        assert_eq!(
+            decide(Mode::Permissive, Effect::Destructive),
+            Decision::NeedConfirm
+        );
+        assert_eq!(decide(Mode::Ask, Effect::Write), Decision::NeedConfirm);
+        assert_eq!(decide(Mode::Ask, Effect::Read), Decision::Run);
+        assert_eq!(decide(Mode::Strict, Effect::Read), Decision::NeedConfirm);
+        assert!(Mode::parse("x").is_err());
+    }
+
+    fn record(summary: &str) -> Record<'_> {
+        Record {
+            host: "example.org",
+            user: "deploy",
+            channel: "ssh",
+            effect: Effect::Write,
+            outcome: "ok",
+            dry_run: false,
+            exit_code: Some(0),
+            summary,
+        }
+    }
+
+    #[test]
+    fn ledger_chains_and_resumes() {
+        let key = [9_u8; 32];
+        let mut ledger = Ledger::new(&key).expect("ledger");
+        let first = ledger.append(&record("one"), &[], 1).expect("append");
+        let second = ledger.append(&record("two"), &[], 2).expect("append");
+        let resumed = Ledger::resume(&key, &[&first, &second]).expect("resume");
+        let mut resumed = resumed;
+        let third = resumed.append(&record("three"), &[], 3).expect("append");
+        assert!(Ledger::resume(&key, &[&first, &second, &third]).is_ok());
+    }
+
+    #[test]
+    fn ledger_detects_edit_reorder_and_wrong_key() {
+        let key = [9_u8; 32];
+        let mut ledger = Ledger::new(&key).expect("ledger");
+        let first = ledger.append(&record("one"), &[], 1).expect("append");
+        let second = ledger.append(&record("two"), &[], 2).expect("append");
+        let edited = second.replace("two", "TWO");
+        assert_eq!(
+            Ledger::resume(&key, &[&first, &edited]).err(),
+            Some(RemoteError::Tampered)
+        );
+        assert_eq!(
+            Ledger::resume(&key, &[&second, &first]).err(),
+            Some(RemoteError::Tampered)
+        );
+        assert!(Ledger::resume(&[1_u8; 32], &[&first]).is_err());
+    }
+
+    #[test]
+    fn ledger_redacts_secrets() {
+        let mut ledger = Ledger::new(&[9_u8; 32]).expect("ledger");
+        let line = ledger
+            .append(&record("login with hunter2 password=abc"), &[b"hunter2"], 1)
+            .expect("append");
+        assert!(!line.contains("hunter2"));
+        assert!(!line.contains("abc"));
+    }
+}

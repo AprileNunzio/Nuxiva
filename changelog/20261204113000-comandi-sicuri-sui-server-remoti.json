@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Comandi, PowerShell e SFTP sui server remoti con prova e registro",
+    "en": "Commands, PowerShell and SFTP on remote servers with dry-run and log",
+    "fr": "Commandes, PowerShell et SFTP sur serveurs distants avec simulation et journal",
+    "es": "Comandos, PowerShell y SFTP en servidores remotos con simulación y registro"
+  },
+  "features": [
+    {
+      "it": "Nuxiva esegue comandi SSH, script PowerShell via WinRM e trasferimenti SFTP solo su server con impronta fissata, prima di inviare qualsiasi password. Ogni azione ha la prova (dry-run), la conferma configurabile, permissiva di default, e finisce in un registro a catena firmata senza segreti.",
+      "en": "Nuxiva runs SSH commands, PowerShell scripts over WinRM and SFTP transfers only on servers with a pinned fingerprint, before any password is sent. Every action has a dry-run, configurable confirmation, permissive by default, and lands in a signed hash-chained log with no secrets.",
+      "fr": "Nuxiva exécute des commandes SSH, des scripts PowerShell via WinRM et des transferts SFTP uniquement sur des serveurs à empreinte épinglée, avant tout envoi de mot de passe. Chaque action a une simulation, une confirmation configurable, permissive par défaut, et entre dans un journal à chaîne signée sans secrets.",
+      "es": "Nuxiva ejecuta comandos SSH, scripts PowerShell por WinRM y transferencias SFTP solo en servidores con huella fijada, antes de enviar contraseñas. Cada acción tiene simulación, confirmación configurable, permisiva por defecto, y queda en un registro en cadena firmada sin secretos."
+    }
+  ]
+}

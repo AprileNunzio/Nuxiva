@@ -2,8 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from access import require_admin
-from agenti.serverops import service
-from agenti.serverops.keystore import Unavailable
+from agenti.serverops import executor, service, ssh, winrm_channel
+from agenti.serverops.keystore import Unavailable, audit
 
 public_routes = APIRouter()
 admin_routes = APIRouter()
@@ -72,3 +72,66 @@ def pin_host(body: PinIn, _: str = Depends(require_admin)):
 def forget_host(host: str, port: int, _: str = Depends(require_admin)):
     _guard(lambda: service.forget_host(host, port))
     return {"ok": True}
+
+
+class ExecIn(BaseModel):
+    credential: str = Field(min_length=1, max_length=63)
+    host: str = Field(min_length=1, max_length=253)
+    user: str = Field(min_length=1, max_length=64)
+    command: str = Field(min_length=1, max_length=65536)
+    port: int = Field(default=22, ge=1, le=65535)
+    timeout: int = Field(default=executor.DEFAULT_TIMEOUT, ge=1, le=executor.MAX_TIMEOUT)
+    dry_run: bool = False
+    channel: str = Field(default="ssh", max_length=8)
+
+
+class TransferIn(BaseModel):
+    credential: str = Field(min_length=1, max_length=63)
+    host: str = Field(min_length=1, max_length=253)
+    user: str = Field(min_length=1, max_length=64)
+    action: str = Field(max_length=8)
+    first: str = Field(min_length=1, max_length=4096)
+    second: str = Field(default="", max_length=4096)
+    port: int = Field(default=22, ge=1, le=65535)
+
+
+async def _guard_async(action):
+    try:
+        return await action()
+    except Unavailable as exc:
+        raise HTTPException(503, str(exc)) from exc
+    except ssh.TransportError as exc:
+        raise HTTPException(502, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
+@admin_routes.post("/api/serverops/exec")
+async def run_command(body: ExecIn, _: str = Depends(require_admin)):
+    return await _guard_async(lambda: executor.execute(body.credential, body.host, body.user, body.command, body.port, body.timeout, body.dry_run, body.channel))
+
+
+@admin_routes.get("/api/serverops/pending")
+def pending(_: str = Depends(require_admin)):
+    return {"items": executor.pending(), "mode": executor.mode()}
+
+
+@admin_routes.post("/api/serverops/confirm/{token}")
+async def confirm(token: str, _: str = Depends(require_admin)):
+    return await _guard_async(lambda: executor.confirm(token))
+
+
+@admin_routes.post("/api/serverops/transfer")
+async def transfer(body: TransferIn, _: str = Depends(require_admin)):
+    return await _guard_async(lambda: executor.transfer(body.credential, body.host, body.user, body.action, body.first, body.second, body.port))
+
+
+@admin_routes.get("/api/serverops/scan")
+async def scan(host: str, port: int = 22, channel: str = "ssh", _: str = Depends(require_admin)):
+    scanner = winrm_channel.scan if channel == "winrm" else ssh.scan
+    return {"fingerprint": await _guard_async(lambda: scanner(host, port))}
+
+
+@admin_routes.get("/api/serverops/audit")
+def audit_log(limit: int = 100, _: str = Depends(require_admin)):
+    return {"items": _guard(lambda: audit.entries(limit))}

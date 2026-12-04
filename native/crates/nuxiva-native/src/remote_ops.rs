@@ -4,13 +4,14 @@ use pyo3::exceptions::{PyRuntimeError, PyValueError};
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 use remote_ops_core::{
-    Kind, PinBook, RemoteError, Request, Sealer, Vault, normalize, redact, ssh_fingerprint,
-    tls_fingerprint,
+    Decision, Effect, Kind, Ledger, Mode, PinBook, Record, RemoteError, Request, Sealer, Vault,
+    classify, decide, normalize, redact, ssh_fingerprint, tls_fingerprint,
 };
 
 const MAX_SNAPSHOT_BYTES: usize = 4 * 1024 * 1024;
 const MAX_TEXT_BYTES: usize = 1024 * 1024;
 const MAX_SECRETS: usize = 64;
+const MAX_LEDGER_LINES: usize = 200_000;
 
 fn fail(error: RemoteError) -> PyErr {
     PyValueError::new_err(error.code())
@@ -188,14 +189,97 @@ impl RustRemoteVault {
     }
 }
 
+#[pyclass(module = "nuxiva_native", frozen)]
+#[derive(Debug)]
+pub struct RustRemoteLedger {
+    inner: Mutex<Ledger>,
+}
+
+fn effect_of(raw: &str) -> PyResult<Effect> {
+    match raw {
+        "read" => Ok(Effect::Read),
+        "write" => Ok(Effect::Write),
+        "destructive" => Ok(Effect::Destructive),
+        _ => Err(fail(RemoteError::Invalid("remote.invalid.effect"))),
+    }
+}
+
+#[pymethods]
+impl RustRemoteLedger {
+    #[new]
+    #[allow(clippy::needless_pass_by_value)]
+    fn new(key: &[u8], lines: Vec<String>) -> PyResult<Self> {
+        if lines.len() > MAX_LEDGER_LINES {
+            return Err(fail(RemoteError::Invalid("remote.invalid.ledger")));
+        }
+        let refs: Vec<&str> = lines.iter().map(String::as_str).collect();
+        let ledger = Ledger::resume(key, &refs).map_err(fail)?;
+        Ok(Self {
+            inner: Mutex::new(ledger),
+        })
+    }
+
+    #[allow(clippy::too_many_arguments, clippy::needless_pass_by_value)]
+    fn append(
+        &self,
+        host: &str,
+        user: &str,
+        channel: &str,
+        effect: &str,
+        outcome: &str,
+        dry_run: bool,
+        exit_code: Option<i32>,
+        summary: &str,
+        secrets: Vec<Vec<u8>>,
+        now_ms: u64,
+    ) -> PyResult<String> {
+        if secrets.len() > MAX_SECRETS || summary.len() > MAX_TEXT_BYTES {
+            return Err(fail(RemoteError::Invalid("remote.invalid.text")));
+        }
+        let record = Record {
+            host,
+            user,
+            channel,
+            effect: effect_of(effect)?,
+            outcome,
+            dry_run,
+            exit_code,
+            summary,
+        };
+        let refs: Vec<&[u8]> = secrets.iter().map(Vec::as_slice).collect();
+        self.inner
+            .lock()
+            .map_err(|_| PyRuntimeError::new_err("remote.poisoned"))?
+            .append(&record, &refs, now_ms)
+            .map_err(fail)
+    }
+}
+
 #[pyfunction]
-fn remote_random_key<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyBytes>> {
+fn remote_classify(command: &str) -> PyResult<String> {
+    let effect = classify(command).map_err(fail)?;
+    Ok(encode(&effect)?.trim_matches('"').to_owned())
+}
+
+#[pyfunction]
+fn remote_decide(mode: &str, effect: &str) -> PyResult<String> {
+    let decision = decide(Mode::parse(mode).map_err(fail)?, effect_of(effect)?);
+    Ok(match decision {
+        Decision::Run => "run",
+        Decision::NeedConfirm => "need_confirm",
+    }
+    .to_owned())
+}
+
+#[pyfunction]
+fn remote_random_key(py: Python<'_>) -> PyResult<Bound<'_, PyBytes>> {
     let mut key = zeroize::Zeroizing::new([0_u8; remote_ops_core::KEY_LEN]);
     getrandom::fill(key.as_mut()).map_err(|_| PyRuntimeError::new_err("remote.random"))?;
     Ok(PyBytes::new(py, key.as_ref()))
 }
 
 #[pyfunction]
+#[allow(clippy::needless_pass_by_value)]
 fn remote_redact(text: &str, secrets: Vec<Vec<u8>>) -> PyResult<String> {
     if text.len() > MAX_TEXT_BYTES || secrets.len() > MAX_SECRETS {
         return Err(fail(RemoteError::Invalid("remote.invalid.text")));
@@ -221,6 +305,9 @@ fn remote_normalize_fingerprint(raw: &str) -> PyResult<String> {
 
 pub fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<RustRemoteVault>()?;
+    m.add_class::<RustRemoteLedger>()?;
+    m.add_function(wrap_pyfunction!(remote_classify, m)?)?;
+    m.add_function(wrap_pyfunction!(remote_decide, m)?)?;
     m.add_function(wrap_pyfunction!(remote_random_key, m)?)?;
     m.add_function(wrap_pyfunction!(remote_redact, m)?)?;
     m.add_function(wrap_pyfunction!(remote_ssh_fingerprint, m)?)?;
