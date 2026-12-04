@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {"it": "Distinta base con prezzi e fornitori", "en": "Bill of materials with prices and suppliers", "fr": "Nomenclature avec prix et fournisseurs", "es": "Lista de materiales con precios y proveedores"},
+  "features": [{"it": "Per ogni voce della distinta Nuxiva cerca online il componente migliore nel profilo economico o professionale e calcola il preventivo usando solo prezzi presenti nelle fonti. Le voci senza prezzo verificato restano fuori dal totale e vengono segnalate.", "en": "For each bill of materials line Nuxiva searches online for the best component in the economy or professional profile and computes the quote using only prices found in the sources. Lines without a verified price stay out of the total and are flagged.", "fr": "Pour chaque ligne de la nomenclature, Nuxiva cherche en ligne le meilleur composant dans le profil économique ou professionnel et calcule le devis avec les seuls prix présents dans les sources. Les lignes sans prix vérifié restent hors du total et sont signalées.", "es": "Para cada línea de la lista de materiales Nuxiva busca en línea el mejor componente en el perfil económico o profesional y calcula el presupuesto usando solo precios presentes en las fuentes. Las líneas sin precio verificado quedan fuera del total y se señalan."}]
+}

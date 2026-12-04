@@ -5247,6 +5247,38 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "bom_quote",
+   "version": 1,
+   "origin": "local",
+   "summary": "Quote a bill of materials: for each line search online for the best component in the chosen profile, use only prices found in the sources and compute the quote.",
+   "inputs": [
+    {
+     "name": "items",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "profile",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "budget",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

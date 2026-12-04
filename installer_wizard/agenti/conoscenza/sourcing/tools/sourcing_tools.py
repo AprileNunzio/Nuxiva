@@ -1,7 +1,7 @@
 import json
 
 from agenti.agent.registry import tool
-from agenti.sourcing import service
+from agenti.sourcing import quote, service
 
 
 async def _think(prompt: str) -> dict:
@@ -38,4 +38,17 @@ async def cost_check(request: str) -> str:
     try:
         return json.dumps(eng_service.check(request, KINDS_COST_CHECK), ensure_ascii=False)
     except (ValueError, RuntimeError) as exc:
+        return f"ERRORE {exc}"
+
+
+@tool("bom_quote",
+      "Quota una distinta base: per ogni voce cerca online il componente migliore nel profilo scelto, prende solo prezzi presenti nelle fonti e calcola preventivo, imprevisti, budget e tempi; le voci senza prezzo verificato restano escluse e segnalate",
+      {"items": "JSON: lista di {name, qty, need} (al massimo 12 voci)", "profile": "economico, professionale o entrambi (facoltativo)",
+       "budget": "budget massimo come numero (facoltativo)"},
+      agent="sourcing", effects=("read",))
+async def bom_quote(items: str, profile: str = "entrambi", budget: str = "") -> str:
+    try:
+        limit = float(budget) if str(budget).strip() else None
+        return json.dumps(await quote.quote(items, str(profile or "entrambi"), _think, limit), ensure_ascii=False)
+    except (service.SourcingError, ValueError, RuntimeError, TypeError) as exc:
         return f"ERRORE {exc}"

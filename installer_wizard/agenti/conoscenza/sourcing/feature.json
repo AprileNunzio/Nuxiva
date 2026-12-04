@@ -25,7 +25,8 @@
   "skills": [],
   "tools": [
     "part_sourcing",
-    "cost_check"
+    "cost_check",
+    "bom_quote"
   ],
   "version": "1.0.0",
   "widgets": []
