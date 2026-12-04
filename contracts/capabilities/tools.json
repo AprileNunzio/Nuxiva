@@ -5311,6 +5311,457 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "serverops_describe",
+   "version": 1,
+   "origin": "local",
+   "summary": "Describe the remote servers module.",
+   "inputs": [],
+   "output": "json",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "serverops_credentials",
+   "version": 1,
+   "origin": "local",
+   "summary": "List vault credentials with expiry, remaining uses and status, never the secrets.",
+   "inputs": [],
+   "output": "json",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "serverops_hosts",
+   "version": 1,
+   "origin": "local",
+   "summary": "List servers with a pinned fingerprint.",
+   "inputs": [],
+   "output": "json",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "serverops_revoke",
+   "version": 1,
+   "origin": "local",
+   "summary": "Revoke a vault credential immediately.",
+   "inputs": [
+    {
+     "name": "id",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "write"
+   ],
+   "reversible": false,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "serverops_exec",
+   "version": 1,
+   "origin": "local",
+   "summary": "Run a command on a remote server over SSH or WinRM with dry run and confirmation of destructive actions.",
+   "inputs": [
+    {
+     "name": "credential",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "host",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "user",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "command",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "port",
+     "ty": "number",
+     "required": false
+    },
+    {
+     "name": "dry_run",
+     "ty": "bool",
+     "required": false
+    },
+    {
+     "name": "channel",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "write",
+    "send_external"
+   ],
+   "reversible": false,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "serverops_transfer",
+   "version": 1,
+   "origin": "local",
+   "summary": "Upload, download or list files over SFTP in the working folder.",
+   "inputs": [
+    {
+     "name": "credential",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "host",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "user",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "action",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "first",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "second",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "port",
+     "ty": "number",
+     "required": false
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "write",
+    "send_external"
+   ],
+   "reversible": false,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "serverops_scan",
+   "version": 1,
+   "origin": "local",
+   "summary": "Read a server fingerprint without sending credentials.",
+   "inputs": [
+    {
+     "name": "host",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "port",
+     "ty": "number",
+     "required": false
+    },
+    {
+     "name": "channel",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "serverops_pending",
+   "version": 1,
+   "origin": "local",
+   "summary": "List actions waiting for the person to confirm.",
+   "inputs": [],
+   "output": "json",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "serverops_audit",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show the latest logged actions on servers.",
+   "inputs": [
+    {
+     "name": "limit",
+     "ty": "number",
+     "required": false
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "serverops_forge",
+   "version": 1,
+   "origin": "local",
+   "summary": "Write a Python, Bash or PowerShell script and verify it in isolation without network.",
+   "inputs": [
+    {
+     "name": "project",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "kind",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "filename",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "content",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "trial_run",
+     "ty": "bool",
+     "required": false
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ],
+   "verifiable": true
+  },
+  {
+   "id": "serverops_deliver",
+   "version": 1,
+   "origin": "local",
+   "summary": "Upload a verified script to a server and run it, refusing unverified scripts.",
+   "inputs": [
+    {
+     "name": "project",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "kind",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "filename",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "credential",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "host",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "user",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "remote_dir",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "port",
+     "ty": "number",
+     "required": false
+    },
+    {
+     "name": "channel",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "dry_run",
+     "ty": "bool",
+     "required": false
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "write",
+    "send_external"
+   ],
+   "reversible": false,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "serverops_verify",
+   "version": 1,
+   "origin": "local",
+   "summary": "Check a published site with real probes: reachability, TLS, expiry, redirect and security headers.",
+   "inputs": [
+    {
+     "name": "url",
+     "ty": "url",
+     "required": true
+    },
+    {
+     "name": "strict_tls",
+     "ty": "bool",
+     "required": false
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ],
+   "verifiable": true
+  },
+  {
+   "id": "serverops_study",
+   "version": 1,
+   "origin": "local",
+   "summary": "Study how to do a server job not yet known, with sources, and keep the verified plan.",
+   "inputs": [
+    {
+     "name": "topic",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "profile",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "read",
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "serverops_playbooks",
+   "version": 1,
+   "origin": "local",
+   "summary": "List the plans already learned for server jobs.",
+   "inputs": [],
+   "output": "json",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "serverops_ask_team",
+   "version": 1,
+   "origin": "local",
+   "summary": "Ask the CEO and the other agents for help on a missing skill.",
+   "inputs": [
+    {
+     "name": "question",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }
