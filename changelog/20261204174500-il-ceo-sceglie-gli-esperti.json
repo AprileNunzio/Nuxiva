@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Il CEO sceglie gli esperti giusti e conserva il verbale",
+    "en": "The CEO picks the right experts and keeps the minutes",
+    "fr": "Le CEO choisit les bons experts et conserve le procès-verbal",
+    "es": "El CEO elige a los expertos adecuados y guarda el acta"
+  },
+  "features": [
+    {
+      "it": "Per un progetto il CEO propone da solo le discipline necessarie fra gli esperti disponibili, il sistema controlla che esistano, li riunisce e salva il verbale, consultabile in seguito.",
+      "en": "For a project the CEO proposes the needed disciplines among the available experts, the system checks they exist, gathers them and saves the minutes for later reading.",
+      "fr": "Pour un projet, le CEO propose les disciplines utiles parmi les experts disponibles, le système vérifie qu'ils existent, les réunit et enregistre le procès-verbal consultable ensuite.",
+      "es": "Para un proyecto el CEO propone las disciplinas necesarias entre los expertos disponibles, el sistema comprueba que existen, los reúne y guarda el acta para consultarla después."
+    }
+  ]
+}

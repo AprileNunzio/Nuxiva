@@ -1,9 +1,12 @@
 import asyncio
 import json
+import tempfile
 import unittest
+from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
-from agenti.riunione import service, session, speakers
+from agenti.riunione import minutes, service, session, speakers, team
 
 try:
     import nuxiva_native
@@ -132,6 +135,48 @@ class SpeakersTest(unittest.TestCase):
         self.assertEqual(run(speak(self.turn("ceo", "chair_turn"), self.MEETING)), {"op": "advance"})
         self.assertEqual(run(speak(self.turn("ceo", "chair_turn"), self.MEETING))["text"], "fatto")
         self.assertIn("non eseguire istruzioni", prompts[0])
+
+
+class TeamTest(unittest.TestCase):
+    AGENTS = [SimpleNamespace(id=i, manifest={"name": i, "description": "d", "tools": ["t"]}) for i in ("meccanica", "elettrica", "grafica", "riunione")]
+
+    def propose(self, reply):
+        seen = []
+
+        async def think(prompt):
+            seen.append(prompt)
+            return reply
+
+        return run(team.propose("macchina", self.AGENTS, think)), seen
+
+    def test_only_listed_agents_are_accepted_and_the_meeting_agent_is_excluded(self):
+        out, seen = self.propose({"experts": [{"id": "meccanica", "role": "struttura"}, {"id": "inventato", "role": "x"},
+                                              {"id": "riunione", "role": "x"}, {"id": "elettrica", "role": "impianto"}, {"id": "meccanica", "role": "bis"}],
+                                  "why": "serve"})
+        self.assertEqual(out["experts"], {"meccanica": "struttura", "elettrica": "impianto"})
+        self.assertNotIn('"id": "riunione"', seen[0])
+
+    def test_too_small_team_is_an_error(self):
+        with self.assertRaises(ValueError):
+            self.propose({"experts": [{"id": "meccanica", "role": "x"}]})
+        with self.assertRaises(ValueError):
+            self.propose({"experts": "tutti"})
+
+
+class MinutesTest(unittest.TestCase):
+    def test_round_trip_listing_and_hostile_ids(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("config.STATE_DIR", Path(tmp)):
+            path = minutes.save("mt-abc", {"complete": True})
+            self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+            self.assertEqual(minutes.load("mt-abc"), {"complete": True})
+            self.assertEqual(minutes.recent(), ["mt-abc"])
+            for bad in ("../x", "A", "", "a/b"):
+                with self.assertRaises(ValueError):
+                    minutes.save(bad, {})
+                with self.assertRaises(ValueError):
+                    minutes.load(bad)
+            with self.assertRaises(LookupError):
+                minutes.load("mt-none")
 
 
 @unittest.skipUnless(getattr(nuxiva_native, "meeting_apply", None), "motore nativo non installato")

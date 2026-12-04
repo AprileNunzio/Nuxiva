@@ -2,7 +2,7 @@ import json
 import secrets
 
 from agenti.agent.registry import tool
-from agenti.riunione import runtime
+from agenti.riunione import minutes, runtime
 
 
 @tool("meeting_run",
@@ -17,5 +17,27 @@ async def meeting_run(topic: str, experts: str, rounds: str = "3") -> str:
             raise ValueError("meeting_bad_experts")
         report = await runtime.convene(f"mt-{secrets.token_hex(6)}", topic, {str(k): str(v) for k, v in people.items()}, int(rounds))
         return json.dumps(report, ensure_ascii=False)
-    except (ValueError, RuntimeError) as exc:
+    except (ValueError, RuntimeError, OSError) as exc:
+        return f"ERRORE {exc}"
+
+
+@tool("meeting_hold",
+      "il CEO sceglie da solo gli esperti necessari per il tema e li riunisce: ogni esperto ragiona, calcola con i propri strumenti, obietta e risponde; "
+      "il verbale resta consultabile. Usalo per progetti che coinvolgono più discipline",
+      {"topic": "tema o progetto da discutere", "rounds": "turni massimi, 1-8"},
+      agent="riunione", effects=("read",))
+async def meeting_hold(topic: str, rounds: str = "3") -> str:
+    try:
+        report = await runtime.hold(f"mt-{secrets.token_hex(6)}", topic, int(rounds))
+        return json.dumps(report, ensure_ascii=False)
+    except (ValueError, RuntimeError, OSError) as exc:
+        return f"ERRORE {exc}"
+
+
+@tool("meeting_minutes", "legge il verbale di una riunione già tenuta, oppure elenca le più recenti se l'id è vuoto",
+      {"meeting_id": "id restituito dalla riunione, vuoto per l'elenco"}, agent="riunione", effects=("read",))
+async def meeting_minutes(meeting_id: str = "") -> str:
+    try:
+        return json.dumps(minutes.load(meeting_id) if meeting_id else {"recent": minutes.recent()}, ensure_ascii=False)
+    except (ValueError, LookupError, OSError) as exc:
         return f"ERRORE {exc}"

@@ -3530,6 +3530,55 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "meeting_hold",
+   "version": 1,
+   "origin": "local",
+   "summary": "The CEO picks the experts a project needs and holds a meeting with them: reasoning, calculations, objections, answers and a decision with evidence.",
+   "inputs": [
+    {
+     "name": "topic",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "rounds",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "meeting_minutes",
+   "version": 1,
+   "origin": "local",
+   "summary": "Read the minutes of a past meeting or list the most recent ones.",
+   "inputs": [
+    {
+     "name": "meeting_id",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

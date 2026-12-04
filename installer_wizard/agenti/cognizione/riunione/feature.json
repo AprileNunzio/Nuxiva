@@ -24,7 +24,9 @@
   },
   "skills": [],
   "tools": [
-    "meeting_run"
+    "meeting_run",
+    "meeting_hold",
+    "meeting_minutes"
   ],
   "version": "1.0.0",
   "widgets": []
