@@ -21,15 +21,16 @@ global.THREE = {
 require("../../web/display/holo_view/select.js");
 
 const color = () => ({ v: 0, clone() { return { v: this.v }; }, set(x) { this.v = x; }, copy(o) { this.v = o.v; } });
-const holder = (name) => {
+const holder = (name, group = "") => {
   const material = { emissive: color(), emissiveIntensity: 1 };
   const mesh = { material };
-  return { visible: true, userData: { mesh, part: { name, label: name, info: `${name} info` } }, getWorldPosition() {} };
+  return { visible: true, userData: { mesh, part: { name, label: name, info: `${name} info`, group } }, getWorldPosition() {} };
 };
-const a = holder("a");
+const a = holder("a", "g1");
 const b = holder("b");
+const c = holder("c", "g1");
 const host = el();
-const picker = window.NuxivaHoloSelect.create(THREE, {}, host, () => [a, b], (k) => k);
+const picker = window.NuxivaHoloSelect.create(THREE, {}, host, () => [a, b, c], (k) => k);
 
 nextHit = a.userData.mesh;
 assert.strictEqual(picker.tap(100, 100, 800, 600), a);
@@ -41,11 +42,13 @@ assert.ok(host.children[0].style.transform.startsWith("translate("));
 
 picker.toggleIsolate();
 assert.strictEqual(b.visible, false);
+assert.strictEqual(c.visible, true);
 assert.strictEqual(picker.isolated(), true);
 nextHit = null;
 picker.tap(5, 5, 800, 600);
 assert.strictEqual(picker.selected(), null);
 assert.strictEqual(b.visible, true);
+assert.strictEqual(c.visible, true);
 assert.strictEqual(a.userData.mesh.material.emissive.v, 0);
 assert.strictEqual(host.children[0].hidden, true);
 

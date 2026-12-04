@@ -92,7 +92,7 @@ def _part(raw: dict, particles: bool, index: int) -> dict | None:
     metal = 0.9 if metal_raw is True else max(0.0, min(1.0, _num(metal_raw, 0.1))) if isinstance(metal_raw, (int, float)) and metal_raw is not False else 0.1
     rough_raw = raw.get("roughness")
     rough = max(0.02, min(1.0, _num(rough_raw))) if isinstance(rough_raw, (int, float)) and not isinstance(rough_raw, bool) else (0.22 if metal > 0.5 else 0.55)
-    return {"name": name, "label": label or name, "info": _text(raw.get("info"), INFO_MAX), "shape": shape,
+    return {"name": name, "label": label or name, "info": _text(raw.get("info"), INFO_MAX), "group": _text(raw.get("group"), NAME_MAX), "shape": shape,
             "half": [max(MIN_HALF, v) for v in half], "tube": tube, "at": _vec(raw.get("at" if particles else "position"), 0.0),
             "rot": [max(-360.0, min(360.0, v)) for v in _vec(raw.get("rot" if particles else "rotation"), 0.0)],
             "color": _color(raw.get("color"), index), "metal": metal, "rough": rough, "soft": soft, "motion": raw.get("motion") if raw.get("motion") in MOTIONS else "none",

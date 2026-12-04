@@ -5,13 +5,15 @@
     const caster = new THREE.Raycaster();
     const point = new THREE.Vector2();
     const world = new THREE.Vector3();
-    const st = { holder: null, glow: null, isolated: false, card: null, button: null, name: null, info: null };
+    const st = { holder: null, glow: null, isolated: false, card: null, button: null, name: null, info: null, group: null };
 
     function buildCard() {
       const card = document.createElement("div");
       card.className = "holo-callout";
       const name = document.createElement("b");
       const info = document.createElement("span");
+      const group = document.createElement("small");
+      group.className = "holo-callout-group";
       const button = document.createElement("button");
       button.type = "button";
       button.className = "holo-callout-action";
@@ -19,9 +21,9 @@
         event.stopPropagation();
         toggleIsolate();
       });
-      card.append(name, info, button);
+      card.append(group, name, info, button);
       host.appendChild(card);
-      Object.assign(st, { card, name, info, button });
+      Object.assign(st, { card, name, info, button, group });
     }
 
     function paint() {
@@ -30,6 +32,8 @@
       st.name.textContent = part.label || part.name || "";
       st.info.textContent = part.info || "";
       st.info.hidden = !part.info;
+      st.group.textContent = part.group || "";
+      st.group.hidden = !part.group;
       st.button.textContent = T(st.isolated ? "holo_restore" : "holo_isolate");
       st.card.hidden = false;
     }
@@ -70,8 +74,13 @@
       paint();
     }
 
+    function sameSet(target, holder) {
+      const group = target.userData.part.group;
+      return holder === target || (Boolean(group) && holder.userData.part.group === group);
+    }
+
     function isolate(target) {
-      for (const holder of holders()) holder.visible = holder === target;
+      for (const holder of holders()) holder.visible = sameSet(target, holder);
       st.isolated = true;
     }
 

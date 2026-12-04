@@ -85,6 +85,7 @@ fn part(map: &Map<String, Value>, source: Source, index: usize) -> Option<Part> 
         },
         name,
         info: text(map.get("info"), INFO_MAX),
+        group: text(map.get("group"), NAME_MAX),
         shape,
         half: half.map(|v| v.max(MIN_HALF)),
         tube,

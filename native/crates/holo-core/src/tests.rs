@@ -259,3 +259,13 @@ fn malformed_containers_are_rejected() {
     lying[12..16].copy_from_slice(&u32::MAX.to_le_bytes());
     assert_eq!(crate::glb::inspect(&lying), Err(HoloError::BadModel));
 }
+
+#[test]
+fn group_is_kept_sanitized_and_empty_when_missing() {
+    let scene = run(&json!({"parts": [
+        {"name": "a", "shape": "box", "size": [1, 1, 1], "group": "  Ginocchio <b>  "},
+        {"name": "b", "shape": "box", "size": [1, 1, 1], "position": [3, 0, 0]}
+    ]}));
+    assert_eq!(scene["parts"][0]["group"], "Ginocchio b");
+    assert_eq!(scene["parts"][1]["group"], "");
+}

@@ -23,6 +23,7 @@ pub struct Part {
     pub name: String,
     pub label: String,
     pub info: String,
+    pub group: String,
     pub shape: Shape,
     pub half: [f32; 3],
     pub tube: f32,

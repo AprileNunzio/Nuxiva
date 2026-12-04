@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Gli oggetti olografici sono organizzati in sotto-assiemi",
+    "en": "Holographic objects are organised in sub-assemblies",
+    "fr": "Les objets holographiques sont organisés en sous-ensembles",
+    "es": "Los objetos holográficos se organizan en subconjuntos"
+  },
+  "features": [
+    {
+      "it": "Ogni pezzo può appartenere a un gruppo con il suo nome (per esempio ginocchio o suola): la scheda lo mostra e il pulsante di isolamento tiene visibile tutto il gruppo, non il solo pezzo.",
+      "en": "Each part can belong to a named group (for example knee or sole): the card shows it and the isolate button keeps the whole group visible, not just the single part.",
+      "fr": "Chaque pièce peut appartenir à un groupe nommé (par exemple genou ou semelle) : la fiche l'affiche et le bouton d'isolement garde visible tout le groupe, pas seulement la pièce.",
+      "es": "Cada pieza puede pertenecer a un grupo con nombre (por ejemplo rodilla o suela): la ficha lo muestra y el botón de aislamiento mantiene visible todo el grupo, no solo la pieza."
+    }
+  ]
+}

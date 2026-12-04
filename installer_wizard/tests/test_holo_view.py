@@ -57,6 +57,13 @@ class PrepareTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             fallback.prepare({"parts": []})
 
+    def test_group_is_sanitized_and_empty_when_missing(self):
+        scene = fallback.prepare({"parts": [
+            {"name": "a", "shape": "box", "size": [1, 1, 1], "group": "  Ginocchio <b>  "},
+            {"name": "b", "shape": "box", "size": [1, 1, 1], "position": [3, 0, 0]}]})
+        self.assertEqual(scene["parts"][0]["group"], "Ginocchio b")
+        self.assertEqual(scene["parts"][1]["group"], "")
+
     def test_native_and_fallback_agree_when_native_is_built(self):
         try:
             import nuxiva_native
