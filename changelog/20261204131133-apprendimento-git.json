@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Le cose imparate si salvano in una cartella versionata e si possono annullare",
+    "en": "Learned items are saved in a versioned folder and can be undone",
+    "fr": "Les éléments appris sont enregistrés dans un dossier versionné et peuvent être annulés",
+    "es": "Lo aprendido se guarda en una carpeta versionada y se puede deshacer"
+  },
+  "features": [
+    {
+      "it": "L'amministrazione può attivare la cartella degli apprendimenti, applicare un manifesto controllato e annullare una scrittura con la sua ricevuta; ogni passo è un commit, i collegamenti simbolici sono rifiutati e senza la cartella versionata non si scrive nulla.",
+      "en": "The admin can enable the learning folder, apply a checked manifest and undo a write with its receipt; every step is a commit, symbolic links are refused and nothing is written without the versioned folder.",
+      "fr": "L'administration peut activer le dossier d'apprentissage, appliquer un manifeste contrôlé et annuler une écriture avec son reçu ; chaque étape est un commit, les liens symboliques sont refusés et rien n'est écrit sans le dossier versionné.",
+      "es": "La administración puede activar la carpeta de aprendizaje, aplicar un manifiesto controlado y deshacer una escritura con su recibo; cada paso es un commit, se rechazan los enlaces simbólicos y no se escribe nada sin la carpeta versionada."
+    }
+  ]
+}

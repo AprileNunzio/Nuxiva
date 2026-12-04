@@ -2609,6 +2609,7 @@ dependencies = [
  "nuxiva-reason-exec",
  "nuxiva-reason-incident",
  "nuxiva-reason-lab",
+ "nuxiva-reason-learn",
  "nuxiva-reason-plan",
  "nuxiva-reason-reward",
  "nuxiva-reflect-core",

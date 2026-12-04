@@ -49,7 +49,7 @@ pub fn root_of(path: &str) -> Option<&str> {
     path.split('/').next()
 }
 
-fn path_ok(path: &str) -> bool {
+pub(crate) fn path_ok(path: &str) -> bool {
     if path.len() > 200
         || !std::path::Path::new(path)
             .extension()

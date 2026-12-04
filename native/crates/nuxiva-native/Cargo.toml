@@ -41,6 +41,7 @@ nuxiva-reason-lab = { path = "../reason-lab" }
 nuxiva-reason-engine = { path = "../reason-engine" }
 nuxiva-reason-episode = { path = "../reason-episode" }
 nuxiva-reason-incident = { path = "../reason-incident" }
+nuxiva-reason-learn = { path = "../reason-learn" }
 nuxiva-reason-reward = { path = "../reason-reward" }
 nuxiva-home-resolve = { path = "../home-resolve" }
 nuxiva-cite-check = { path = "../cite-check" }

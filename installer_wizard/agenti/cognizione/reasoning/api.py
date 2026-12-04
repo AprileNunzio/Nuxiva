@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
+import native_core
 from access import NO_CACHE, require_admin
 from agenti.authz.access_control import require_permission
 from agenti.reasoning import episodes, sources, state, traces
@@ -142,3 +143,57 @@ async def learning(user: str = Depends(require_admin)):
     except state.Unavailable as exc:
         raise HTTPException(503, "native_unavailable") from exc
     return respond({"ready": ready})
+
+
+LEARNED = state.ROOT / "learned"
+MAX_DOC = 131_072
+
+
+class ManifestBody(BaseModel):
+    manifest: str = Field(min_length=2, max_length=MAX_DOC)
+
+
+class ReceiptBody(BaseModel):
+    receipt: str = Field(min_length=2, max_length=MAX_DOC)
+
+
+def _learn(name: str):
+    fn = native_core.symbol(name)
+    if fn is None:
+        raise HTTPException(503, "native_unavailable")
+    return fn
+
+
+def _refused(exc: ValueError) -> HTTPException:
+    return HTTPException(422, str(exc)[:96])
+
+
+@admin_routes.post("/learning/enable", openapi_extra={"x-nuxiva-capabilities": MANAGE})
+async def learning_enable(user: str = Depends(require_admin)):
+    allow(user, "reasoning.manage")
+    try:
+        _learn("learn_init")(str(LEARNED))
+    except ValueError as exc:
+        raise _refused(exc) from exc
+    return respond({"enabled": True})
+
+
+@admin_routes.post("/learning/apply", openapi_extra={"x-nuxiva-capabilities": MANAGE})
+async def learning_apply(body: ManifestBody, user: str = Depends(require_admin)):
+    allow(user, "reasoning.manage")
+    if not LEARNED.is_dir():
+        return respond({"mode": "dry_run", "paths": []})
+    try:
+        return respond(json.loads(_learn("learn_apply")(str(LEARNED), body.manifest)))
+    except ValueError as exc:
+        raise _refused(exc) from exc
+
+
+@admin_routes.post("/learning/undo", openapi_extra={"x-nuxiva-capabilities": MANAGE})
+async def learning_undo(body: ReceiptBody, user: str = Depends(require_admin)):
+    allow(user, "reasoning.manage")
+    try:
+        _learn("learn_undo")(str(LEARNED), body.receipt)
+    except ValueError as exc:
+        raise _refused(exc) from exc
+    return respond({"undone": True})

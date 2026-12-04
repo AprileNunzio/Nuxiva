@@ -56,6 +56,7 @@ mod initiative;
 mod jev;
 mod knowledge;
 mod language;
+mod learn;
 mod learner;
 mod llm;
 mod llm_http;
@@ -196,6 +197,7 @@ fn nuxiva_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     reason_lab::register(m)?;
     episode::register(m)?;
     incident::register(m)?;
+    learn::register(m)?;
     reason_engine::register(m)?;
     home_resolve::register(m)?;
     citations::register(m)?;
