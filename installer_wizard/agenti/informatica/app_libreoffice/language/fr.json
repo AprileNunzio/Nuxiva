@@ -1,0 +1,15 @@
+{
+  "capabilities": [
+    "Documenti, fogli e presentazioni: converte i file in PDF e altri formati senza interfaccia."
+  ],
+  "description": "Usa LibreOffice (MPL-2.0) come programma di lavoro: Documenti, fogli e presentazioni: converte i file in PDF e altri formati senza interfaccia.",
+  "dictionary": {
+    "description": "Usa LibreOffice (MPL-2.0) come programma di lavoro: Documenti, fogli e presentazioni: converte i file in PDF e altri formati senza interfaccia.",
+    "name": "LibreOffice"
+  },
+  "meta": {
+    "locale": "fr"
+  },
+  "name": "LibreOffice",
+  "scope": "features/app_libreoffice"
+}

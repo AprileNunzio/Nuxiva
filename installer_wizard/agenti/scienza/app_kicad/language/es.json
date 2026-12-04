@@ -1,0 +1,15 @@
+{
+  "capabilities": [
+    "Schede elettroniche: kicad-cli esporta schemi e circuiti in SVG, PDF, Gerber e controlla le regole; il file di ingresso è uno schema o un ci"
+  ],
+  "description": "Usa KiCad (GPL-3.0-or-later) come programma di lavoro: Schede elettroniche: kicad-cli esporta schemi e circuiti in SVG, PDF, Gerber e controlla le regole; il file di ingresso è uno schema o un circuito KiCad.",
+  "dictionary": {
+    "description": "Usa KiCad (GPL-3.0-or-later) come programma di lavoro: Schede elettroniche: kicad-cli esporta schemi e circuiti in SVG, PDF, Gerber e controlla le regole; il file di ingresso è uno schema o un circuito KiCad.",
+    "name": "KiCad"
+  },
+  "meta": {
+    "locale": "es"
+  },
+  "name": "KiCad",
+  "scope": "features/app_kicad"
+}

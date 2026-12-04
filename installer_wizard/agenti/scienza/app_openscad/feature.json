@@ -1,0 +1,29 @@
+{
+  "capabilities": [
+    "Modellazione solida parametrica da testo: scrivi un file .scad con forme e variabili e ottieni un STL; ogni quota può essere una variabile."
+  ],
+  "category": "scienza",
+  "description": "Usa OpenSCAD (GPL-2.0-or-later) come programma di lavoro: Modellazione solida parametrica da testo: scrivi un file .scad con forme e variabili e ottieni un STL; ogni quota può essere una variabile.",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "app_openscad",
+  "name": "OpenSCAD",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "programmaopenscad"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "openscad_run"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

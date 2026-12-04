@@ -157,3 +157,32 @@ class ToolsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AppAgentsTest(unittest.TestCase):
+    def test_every_catalog_program_has_its_own_agent_tool_with_the_right_app(self):
+        import importlib
+        from agenti.agent import registry
+        for app_id in catalog.load_all():
+            module = importlib.import_module(f"agenti.app_{app_id}.tools.app_{app_id}_tools")
+            spec = registry.TOOLS[f"{app_id}_run"]
+            self.assertEqual(spec["agent"], f"app_{app_id}")
+            self.assertEqual(spec["effects"], ("write",))
+            self.assertTrue(callable(getattr(module, f"{app_id}_run")))
+
+    def test_agent_tool_delegates_to_the_hub(self):
+        import importlib
+        module = importlib.import_module("agenti.app_graphviz.tools.app_graphviz_tools")
+        seen = {}
+
+        async def fake(app, content, caption=""):
+            seen["call"] = (app, content, caption)
+            return "ok"
+
+        with mock.patch.object(hub, "software_run", fake):
+            self.assertEqual(run(module.graphviz_run("digraph{}", "flusso")), "ok")
+        self.assertEqual(seen["call"], ("graphviz", "digraph{}", "flusso"))
+
+    def test_examples_are_plain_text_within_the_input_limit(self):
+        for app in catalog.load_all().values():
+            self.assertLess(len(app.get("example", "")), 2000)

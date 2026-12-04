@@ -23,5 +23,6 @@
     "output_ext": ".txt",
     "env": {}
   },
-  "usage": "Calcolo numerico e simulazione: esegue script compatibili con MATLAB e scrive i risultati sull'uscita standard o su file."
+  "usage": "Calcolo numerico e simulazione: esegue script compatibili con MATLAB e scrive i risultati sull'uscita standard o su file.",
+  "example": "x = linspace(0, 1, 5);\ndisp(sum(x .^ 2));\n"
 }

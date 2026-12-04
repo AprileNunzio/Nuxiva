@@ -22,7 +22,7 @@ def plan(app_id: str) -> dict:
         blockers.append("not_enough_ram")
     return {"id": app["id"], "name": app["name"], "license": app["license"], "open_source": open_source, "installed": installed,
             "resources": need, "method": app["install"]["method"], "package": app["install"]["package"],
-            "installable": not blockers, "blockers": blockers, "usage": app.get("usage", "")}
+            "installable": not blockers, "blockers": blockers, "usage": app.get("usage", ""), "example": app.get("example", "")}
 
 
 def _command(package: str) -> list[str]:

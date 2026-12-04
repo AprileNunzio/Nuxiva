@@ -26,5 +26,6 @@
     },
     "needs_display": true
   },
-  "usage": "Modellazione, rendering e animazione 3D: lo script Python usa bpy e salva nel percorso della variabile d'ambiente NUXIVA_OUT."
+  "usage": "Modellazione, rendering e animazione 3D: lo script Python usa bpy e salva nel percorso della variabile d'ambiente NUXIVA_OUT.",
+  "example": "import bpy, os\nbpy.ops.mesh.primitive_cube_add()\nscene = bpy.context.scene\nscene.render.filepath = os.environ['NUXIVA_OUT']\nbpy.ops.render.render(write_still=True)\n"
 }

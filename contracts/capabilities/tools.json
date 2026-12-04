@@ -4955,6 +4955,276 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "blender_run",
+   "version": 1,
+   "origin": "local",
+   "summary": "Run Blender on an input file in an isolated folder with limits and preview the image result.",
+   "inputs": [
+    {
+     "name": "content",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "caption",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "calculix_run",
+   "version": 1,
+   "origin": "local",
+   "summary": "Run CalculiX on an input file in an isolated folder with limits and preview the image result.",
+   "inputs": [
+    {
+     "name": "content",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "caption",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "ffmpeg_run",
+   "version": 1,
+   "origin": "local",
+   "summary": "Run FFmpeg on an input file in an isolated folder with limits and preview the image result.",
+   "inputs": [
+    {
+     "name": "content",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "caption",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "freecad_run",
+   "version": 1,
+   "origin": "local",
+   "summary": "Run FreeCAD on an input file in an isolated folder with limits and preview the image result.",
+   "inputs": [
+    {
+     "name": "content",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "caption",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "graphviz_run",
+   "version": 1,
+   "origin": "local",
+   "summary": "Run Graphviz on an input file in an isolated folder with limits and preview the image result.",
+   "inputs": [
+    {
+     "name": "content",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "caption",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "inkscape_run",
+   "version": 1,
+   "origin": "local",
+   "summary": "Run Inkscape on an input file in an isolated folder with limits and preview the image result.",
+   "inputs": [
+    {
+     "name": "content",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "caption",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "kicad_run",
+   "version": 1,
+   "origin": "local",
+   "summary": "Run KiCad on an input file in an isolated folder with limits and preview the image result.",
+   "inputs": [
+    {
+     "name": "content",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "caption",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "libreoffice_run",
+   "version": 1,
+   "origin": "local",
+   "summary": "Run LibreOffice on an input file in an isolated folder with limits and preview the image result.",
+   "inputs": [
+    {
+     "name": "content",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "caption",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "octave_run",
+   "version": 1,
+   "origin": "local",
+   "summary": "Run GNU Octave on an input file in an isolated folder with limits and preview the image result.",
+   "inputs": [
+    {
+     "name": "content",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "caption",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "openscad_run",
+   "version": 1,
+   "origin": "local",
+   "summary": "Run OpenSCAD on an input file in an isolated folder with limits and preview the image result.",
+   "inputs": [
+    {
+     "name": "content",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "caption",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

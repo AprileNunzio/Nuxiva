@@ -1,0 +1,15 @@
+{
+  "capabilities": [
+    "Analisi agli elementi finiti: il file .inp descrive mesh, materiali e carichi; i risultati sono scritti accanto al file di ingresso."
+  ],
+  "description": "Usa CalculiX (GPL-2.0-or-later) come programma di lavoro: Analisi agli elementi finiti: il file .inp descrive mesh, materiali e carichi; i risultati sono scritti accanto al file di ingresso.",
+  "dictionary": {
+    "description": "Usa CalculiX (GPL-2.0-or-later) come programma di lavoro: Analisi agli elementi finiti: il file .inp descrive mesh, materiali e carichi; i risultati sono scritti accanto al file di ingresso.",
+    "name": "CalculiX"
+  },
+  "meta": {
+    "locale": "fr"
+  },
+  "name": "CalculiX",
+  "scope": "features/app_calculix"
+}

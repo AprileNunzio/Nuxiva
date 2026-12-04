@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {"it": "Un agente per ogni programma open source", "en": "One agent for each open source program", "fr": "Un agent pour chaque logiciel libre", "es": "Un agente para cada programa de código abierto"},
+  "features": [{"it": "Ogni programma del catalogo (OpenSCAD, FreeCAD, KiCad, Blender, Inkscape, LibreOffice, FFmpeg, CalculiX, Octave, Graphviz) ha il suo agente, con istruzioni d'uso ed esempio, che lo esegue in una cartella isolata e mostra l'anteprima nel widget.", "en": "Every program in the catalog (OpenSCAD, FreeCAD, KiCad, Blender, Inkscape, LibreOffice, FFmpeg, CalculiX, Octave, Graphviz) has its own agent, with usage notes and an example, running it in an isolated folder and showing the preview in the widget.", "fr": "Chaque logiciel du catalogue (OpenSCAD, FreeCAD, KiCad, Blender, Inkscape, LibreOffice, FFmpeg, CalculiX, Octave, Graphviz) a son agent, avec notice d'usage et exemple, qui l'exécute dans un dossier isolé et affiche l'aperçu dans le widget.", "es": "Cada programa del catálogo (OpenSCAD, FreeCAD, KiCad, Blender, Inkscape, LibreOffice, FFmpeg, CalculiX, Octave, Graphviz) tiene su agente, con instrucciones de uso y ejemplo, que lo ejecuta en una carpeta aislada y muestra la vista previa en el widget."}]
+}

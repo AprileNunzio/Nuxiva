@@ -1,0 +1,15 @@
+{
+  "capabilities": [
+    "Calcolo numerico e simulazione: esegue script compatibili con MATLAB e scrive i risultati sull'uscita standard o su file."
+  ],
+  "description": "Usa GNU Octave (GPL-3.0-or-later) come programma di lavoro: Calcolo numerico e simulazione: esegue script compatibili con MATLAB e scrive i risultati sull'uscita standard o su file.",
+  "dictionary": {
+    "description": "Usa GNU Octave (GPL-3.0-or-later) come programma di lavoro: Calcolo numerico e simulazione: esegue script compatibili con MATLAB e scrive i risultati sull'uscita standard o su file.",
+    "name": "GNU Octave"
+  },
+  "meta": {
+    "locale": "es"
+  },
+  "name": "GNU Octave",
+  "scope": "features/app_octave"
+}

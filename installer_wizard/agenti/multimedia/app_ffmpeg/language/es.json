@@ -1,0 +1,15 @@
+{
+  "capabilities": [
+    "Video e audio: converte, taglia, monta e analizza file multimediali."
+  ],
+  "description": "Usa FFmpeg (LGPL-2.1-or-later) come programma di lavoro: Video e audio: converte, taglia, monta e analizza file multimediali.",
+  "dictionary": {
+    "description": "Usa FFmpeg (LGPL-2.1-or-later) come programma di lavoro: Video e audio: converte, taglia, monta e analizza file multimediali.",
+    "name": "FFmpeg"
+  },
+  "meta": {
+    "locale": "es"
+  },
+  "name": "FFmpeg",
+  "scope": "features/app_ffmpeg"
+}

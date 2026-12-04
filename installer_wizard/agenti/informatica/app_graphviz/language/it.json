@@ -1,0 +1,15 @@
+{
+  "capabilities": [
+    "Schemi di flusso e diagrammi a grafo: descrivi nodi e archi in un file .dot e ottieni un SVG."
+  ],
+  "description": "Usa Graphviz (EPL-1.0) come programma di lavoro: Schemi di flusso e diagrammi a grafo: descrivi nodi e archi in un file .dot e ottieni un SVG.",
+  "dictionary": {
+    "description": "Usa Graphviz (EPL-1.0) come programma di lavoro: Schemi di flusso e diagrammi a grafo: descrivi nodi e archi in un file .dot e ottieni un SVG.",
+    "name": "Graphviz"
+  },
+  "meta": {
+    "locale": "it"
+  },
+  "name": "Graphviz",
+  "scope": "features/app_graphviz"
+}

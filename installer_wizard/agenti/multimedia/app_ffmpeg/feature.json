@@ -1,0 +1,29 @@
+{
+  "capabilities": [
+    "Video e audio: converte, taglia, monta e analizza file multimediali."
+  ],
+  "category": "multimedia",
+  "description": "Usa FFmpeg (LGPL-2.1-or-later) come programma di lavoro: Video e audio: converte, taglia, monta e analizza file multimediali.",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "app_ffmpeg",
+  "name": "FFmpeg",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "programmaffmpeg"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "ffmpeg_run"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

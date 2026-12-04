@@ -1,0 +1,29 @@
+{
+  "capabilities": [
+    "Analisi agli elementi finiti: il file .inp descrive mesh, materiali e carichi; i risultati sono scritti accanto al file di ingresso."
+  ],
+  "category": "scienza",
+  "description": "Usa CalculiX (GPL-2.0-or-later) come programma di lavoro: Analisi agli elementi finiti: il file .inp descrive mesh, materiali e carichi; i risultati sono scritti accanto al file di ingresso.",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "app_calculix",
+  "name": "CalculiX",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "programmacalculix"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "calculix_run"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

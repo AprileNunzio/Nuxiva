@@ -1,0 +1,15 @@
+{
+  "capabilities": [
+    "Grafica vettoriale: converte e rende file SVG in PNG, PDF o EPS."
+  ],
+  "description": "Usa Inkscape (GPL-3.0-or-later) come programma di lavoro: Grafica vettoriale: converte e rende file SVG in PNG, PDF o EPS.",
+  "dictionary": {
+    "description": "Usa Inkscape (GPL-3.0-or-later) come programma di lavoro: Grafica vettoriale: converte e rende file SVG in PNG, PDF o EPS.",
+    "name": "Inkscape"
+  },
+  "meta": {
+    "locale": "en"
+  },
+  "name": "Inkscape",
+  "scope": "features/app_inkscape"
+}

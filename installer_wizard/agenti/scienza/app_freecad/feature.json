@@ -1,0 +1,29 @@
+{
+  "capabilities": [
+    "CAD parametrico scriptabile: lo script Python usa il modulo FreeCAD, crea le parti e le esporta nel percorso indicato dalla variabile d'ambi"
+  ],
+  "category": "scienza",
+  "description": "Usa FreeCAD (LGPL-2.1-or-later) come programma di lavoro: CAD parametrico scriptabile: lo script Python usa il modulo FreeCAD, crea le parti e le esporta nel percorso indicato dalla variabile d'ambiente NUXIVA_OUT (STEP, STL o IGES).",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "app_freecad",
+  "name": "FreeCAD",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "programmafreecad"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "freecad_run"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

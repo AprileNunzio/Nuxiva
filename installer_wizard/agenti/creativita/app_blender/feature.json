@@ -1,0 +1,29 @@
+{
+  "capabilities": [
+    "Modellazione, rendering e animazione 3D: lo script Python usa bpy e salva nel percorso della variabile d'ambiente NUXIVA_OUT."
+  ],
+  "category": "creativita",
+  "description": "Usa Blender (GPL-3.0-or-later) come programma di lavoro: Modellazione, rendering e animazione 3D: lo script Python usa bpy e salva nel percorso della variabile d'ambiente NUXIVA_OUT.",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "app_blender",
+  "name": "Blender",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "programmablender"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "blender_run"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}
