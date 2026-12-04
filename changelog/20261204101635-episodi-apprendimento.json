@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Nuxiva giudica gli esiti reali per capire dove sbaglia",
+    "en": "Nuxiva judges real outcomes to understand where it goes wrong",
+    "fr": "Nuxiva juge les résultats réels pour comprendre où il se trompe",
+    "es": "Nuxiva juzga los resultados reales para entender dónde se equivoca"
+  },
+  "features": [
+    {
+      "it": "Base pronta, non ancora collegata alla chat: ogni esito verificato e la reazione dell'utente (accettato, corretto, rifatto) vengono giudicati da segnali, senza elenchi di parole; solo errori distinti e ripetuti avviano un possibile apprendimento, con tetto giornaliero e pausa tra un tentativo e l'altro.",
+      "en": "Foundation ready, not yet connected to chat: each verified outcome and the user's reaction (accepted, corrected, redone) are judged from signals, without word lists; only distinct, repeated mistakes start possible learning, with a daily cap and a pause between attempts.",
+      "fr": "Base prête, pas encore reliée au chat : chaque résultat vérifié et la réaction de l'utilisateur (accepté, corrigé, refait) sont jugés à partir de signaux, sans listes de mots ; seules des erreurs distinctes et répétées déclenchent un apprentissage possible, avec un plafond quotidien et une pause entre les essais.",
+      "es": "Base lista, aún no conectada al chat: cada resultado verificado y la reacción del usuario (aceptado, corregido, rehecho) se juzgan a partir de señales, sin listas de palabras; solo los errores distintos y repetidos inician un posible aprendizaje, con tope diario y pausa entre intentos."
+    }
+  ]
+}

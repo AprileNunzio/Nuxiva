@@ -2765,6 +2765,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-reason-episode"
+version = "5.8.27"
+dependencies = [
+ "nuxiva-reason-reward",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-reason-eval"
 version = "5.8.27"
 dependencies = [
