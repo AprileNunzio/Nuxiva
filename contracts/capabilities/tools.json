@@ -3805,6 +3805,33 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "project_build",
+   "version": 1,
+   "origin": "local",
+   "summary": "The CEO breaks a complex project into subsystems, picks the experts for each, holds a meeting with calculations and a decision, then summarises decisions, interfaces, open issues and missing disciplines.",
+   "inputs": [
+    {
+     "name": "topic",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "rounds",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

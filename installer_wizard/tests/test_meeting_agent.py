@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from agenti.riunione import minutes, service, session, speakers, team
+from agenti.riunione import minutes, project, runtime, service, session, speakers, team
 
 try:
     import nuxiva_native
@@ -172,11 +172,59 @@ class TeamTest(unittest.TestCase):
         self.assertEqual(out["experts"], {"meccanica": "struttura", "elettrica": "impianto"})
         self.assertNotIn('"id": "riunione"', seen[0])
 
+    def test_missing_disciplines_are_reported_not_invented(self):
+        out, _ = self.propose({"experts": [{"id": "meccanica", "role": "a"}, {"id": "elettrica", "role": "b"}],
+                               "missing": [{"discipline": "saldatura", "why": "serve"}, {"why": "senza nome"}, "x"]})
+        self.assertEqual(out["missing"], [{"discipline": "saldatura", "why": "serve"}])
+
     def test_too_small_team_is_an_error(self):
         with self.assertRaises(ValueError):
             self.propose({"experts": [{"id": "meccanica", "role": "x"}]})
         with self.assertRaises(ValueError):
             self.propose({"experts": "tutti"})
+
+
+class ProjectTest(unittest.TestCase):
+    def test_plan_is_bounded_and_needs_at_least_two_parts(self):
+        async def think(prompt):
+            return {"parts": [{"name": f"parte {i}", "goal": "g" * 500} for i in range(20)] + [{"goal": "senza nome"}, "x"], "interfaces": ["bus " + "x" * 400] * 30}
+
+        out = run(project.plan("macchina", think))
+        self.assertEqual(len(out["parts"]), project.MAX_PARTS)
+        self.assertEqual(len(out["parts"][0]["goal"]), project.MAX_GOAL)
+        self.assertEqual(len(out["interfaces"]), 16)
+
+        async def poor(prompt):
+            return {"parts": [{"name": "una"}]}
+
+        with self.assertRaises(ValueError):
+            run(project.plan("macchina", poor))
+
+    def test_summary_collects_gaps_once_and_open_items(self):
+        report = {"decision": {"text": "ok"}, "complete": True, "meeting": {"overridden": []}, "team": {"missing": [{"discipline": "saldatura", "why": "a"}]}}
+        broken = {"decision": None, "complete": False, "meeting": {"overridden": [3]}, "team": {"missing": [{"discipline": "saldatura", "why": "b"}]}}
+        out = project.summary([{"name": "a", "report": report}, {"name": "b", "report": broken}])
+        self.assertEqual(out["missing_disciplines"], [{"discipline": "saldatura", "why": "a"}])
+        self.assertEqual(out["decided"], 1)
+        self.assertEqual([i["part"] for i in out["open_items"]], ["b", "b"])
+
+    def test_build_project_runs_one_meeting_per_part_and_saves_the_dossier(self):
+        calls = []
+
+        async def think(prompt):
+            return {"parts": [{"name": "casco", "goal": "proteggere"}, {"name": "braccio", "goal": "muovere"}], "interfaces": ["bus can"]}
+
+        async def hold(meeting_id, topic, rounds, lang="it"):
+            calls.append((meeting_id, topic))
+            return {"decision": {"text": "ok"}, "complete": True, "meeting": {"overridden": []}, "team": {"missing": []}}
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("config.STATE_DIR", Path(tmp)), mock.patch.object(runtime, "_think", think), \
+                mock.patch.object(runtime, "hold", hold):
+            out = run(runtime.build_project("pj-abc", "armatura", 2))
+            self.assertEqual(minutes.load("pj-abc")["project"], "armatura")
+        self.assertEqual([c[0] for c in calls], ["pj-abc-1", "pj-abc-2"])
+        self.assertIn("bus can", calls[0][1])
+        self.assertEqual(out["summary"]["decided"], 2)
 
 
 class MinutesTest(unittest.TestCase):

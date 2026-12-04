@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "I progetti complessi si scompongono in sottosistemi con un team per ognuno",
+    "en": "Complex projects are broken into subsystems with a team for each",
+    "fr": "Les projets complexes se décomposent en sous-systèmes avec une équipe pour chacun",
+    "es": "Los proyectos complejos se dividen en subsistemas con un equipo para cada uno"
+  },
+  "features": [
+    {
+      "it": "Il CEO scompone il progetto in sottosistemi con interfacce, riunisce gli esperti giusti per ognuno e consegna decisioni, questioni aperte e le competenze che mancano alla squadra, così si sa quali esperti aggiungere.",
+      "en": "The CEO breaks the project into subsystems with interfaces, gathers the right experts for each and delivers decisions, open issues and the skills the team lacks, so you know which experts to add.",
+      "fr": "Le CEO décompose le projet en sous-systèmes avec interfaces, réunit les bons experts pour chacun et livre décisions, points ouverts et compétences manquantes, pour savoir quels experts ajouter.",
+      "es": "El CEO divide el proyecto en subsistemas con interfaces, reúne a los expertos adecuados para cada uno y entrega decisiones, asuntos abiertos y las competencias que faltan, para saber qué expertos añadir."
+    }
+  ]
+}

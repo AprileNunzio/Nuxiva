@@ -26,7 +26,8 @@
   "tools": [
     "meeting_run",
     "meeting_hold",
-    "meeting_minutes"
+    "meeting_minutes",
+    "project_build"
   ],
   "version": "1.0.0",
   "widgets": []
