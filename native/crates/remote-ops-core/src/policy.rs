@@ -114,7 +114,19 @@ fn segments(command: &str) -> Option<Vec<String>> {
     let mut current = String::new();
     let mut quote: Option<char> = None;
     let mut chars = command.chars().peekable();
+    let mut prev = '\n';
     while let Some(c) = chars.next() {
+        if quote.is_none() && c == '#' && prev.is_whitespace() {
+            for skipped in chars.by_ref() {
+                if skipped == '\n' {
+                    out.push(std::mem::take(&mut current));
+                    break;
+                }
+            }
+            prev = '\n';
+            continue;
+        }
+        prev = c;
         match quote {
             Some(q) => {
                 if c == q {

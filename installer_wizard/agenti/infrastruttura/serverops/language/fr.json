@@ -5,7 +5,8 @@
     "Empreintes d'hôte épinglées : la connexion est refusée si la clé du serveur change",
     "Les secrets n'apparaissent jamais dans les journaux, les prompts ou les comptes rendus",
     "Commandes SSH et PowerShell (WinRM) et transferts SFTP avec simulation et confirmation configurable, permissive par défaut",
-    "Journal des actions à chaîne signée, sans secrets"
+    "Journal des actions à chaîne signée, sans secrets",
+    "Scripts Python, Bash et PowerShell écrits par Nuxiva, vérifiés en isolation sans réseau et envoyés au serveur seulement s'ils sont vérifiés"
   ],
   "description": "Identifiants expirants, empreintes d'hôte épinglées, actions journalisées et vérifications réelles pour administrer des serveurs distants",
   "dictionary": {
@@ -23,6 +24,7 @@
       "remote.invalid.action": "Action invalide",
       "remote.invalid.channel": "Canal invalide",
       "remote.invalid.command": "Commande invalide",
+      "remote.invalid.effect": "Effet invalide",
       "remote.invalid.fingerprint": "Empreinte invalide",
       "remote.invalid.host": "Serveur invalide",
       "remote.invalid.id": "Identifiant invalide",
@@ -35,10 +37,12 @@
       "remote.native_missing": "Module natif indisponible",
       "remote.path_denied": "Chemin non autorisé",
       "remote.revoked": "Identifiant révoqué",
+      "remote.script_missing": "Script introuvable",
       "remote.tampered": "Données altérées ou mauvaise clé",
       "remote.timeout": "Délai dépassé",
       "remote.transfer_failed": "Transfert échoué",
-      "remote.unknown": "Identifiant ou serveur inconnu"
+      "remote.unknown": "Identifiant ou serveur inconnu",
+      "remote.unverified": "Script non vérifié : je ne l'envoie pas au serveur"
     },
     "name": "Serveurs distants"
   },

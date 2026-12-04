@@ -1,5 +1,5 @@
 from agenti.agent.registry import tool
-from agenti.serverops import executor, service, ssh, winrm_channel
+from agenti.serverops import executor, scriptforge, service, ssh, winrm_channel
 from agenti.serverops.keystore import audit
 from agenti.serverops.agent import agent
 
@@ -56,3 +56,19 @@ async def serverops_pending() -> dict:
 @tool("serverops_audit", "mostra le ultime azioni registrate sui server", {"limit": "quante voci"}, agent="serverops")
 async def serverops_audit(limit: int = 20) -> dict:
     return {"items": audit.entries(limit)}
+
+
+@tool("serverops_forge", "scrive uno script (python, bash o powershell) e lo verifica in isolamento senza rete; dice con prove se è verificato, mai per ipotesi",
+      {"project": "nome del progetto", "kind": "python, bash o powershell", "filename": "nome del file con estensione .py, .sh o .ps1", "content": "contenuto completo dello script", "trial_run": "vero per provare anche l'esecuzione locale (solo python)"},
+      agent="serverops", confirm=False)
+async def serverops_forge(project: str, kind: str, filename: str, content: str, trial_run: bool = False) -> dict:
+    return await scriptforge.forge(project, kind, filename, content, trial_run)
+
+
+@tool("serverops_deliver", "carica uno script verificato su un server e lo esegue; rifiuta script non verificati; con dry_run mostra solo il piano; le azioni distruttive attendono la conferma della persona",
+      {"project": "nome del progetto", "kind": "python, bash o powershell", "filename": "nome del file", "credential": "identificativo della credenziale", "host": "indirizzo del server", "user": "utente", "remote_dir": "cartella remota (/tmp se omessa)", "port": "porta", "channel": "ssh o winrm", "dry_run": "vero per mostrare solo il piano"},
+      agent="serverops", confirm=False)
+async def serverops_deliver(project: str, kind: str, filename: str, credential: str, host: str, user: str, remote_dir: str = "/tmp", port: int = 22, channel: str = "ssh", dry_run: bool = False) -> dict:
+    outcome = await scriptforge.deliver(project, kind, filename, credential, host, user, remote_dir, port, channel, dry_run)
+    outcome.pop("token", None)
+    return outcome

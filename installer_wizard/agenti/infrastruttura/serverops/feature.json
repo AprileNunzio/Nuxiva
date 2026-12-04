@@ -5,7 +5,8 @@
     "Impronte host fissate: la connessione è rifiutata se la chiave del server cambia",
     "I segreti non compaiono mai in log, prompt o verbali delle riunioni",
     "Comandi SSH e PowerShell (WinRM) e trasferimenti SFTP con prova (dry-run) e conferma configurabile, permissiva di default",
-    "Registro delle azioni a catena firmata, senza segreti"
+    "Registro delle azioni a catena firmata, senza segreti",
+    "Script Python, Bash e PowerShell scritti da Nuxiva, verificati in isolamento senza rete e caricati sul server solo se verificati"
   ],
   "category": "infrastruttura",
   "description": "Credenziali con scadenza, impronte host fissate, azioni registrate e verifiche reali per amministrare server remoti",
@@ -40,7 +41,9 @@
     "serverops_transfer",
     "serverops_scan",
     "serverops_pending",
-    "serverops_audit"
+    "serverops_audit",
+    "serverops_forge",
+    "serverops_deliver"
   ],
   "version": "1.0.0",
   "widgets": []

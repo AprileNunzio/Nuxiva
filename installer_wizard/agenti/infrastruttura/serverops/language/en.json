@@ -5,7 +5,8 @@
     "Pinned host fingerprints: the connection is refused if the server key changes",
     "Secrets never appear in logs, prompts or meeting minutes",
     "SSH and PowerShell (WinRM) commands and SFTP transfers with dry-run and configurable confirmation, permissive by default",
-    "Signed hash-chained action log, free of secrets"
+    "Signed hash-chained action log, free of secrets",
+    "Python, Bash and PowerShell scripts written by Nuxiva, verified in isolation without network and uploaded to the server only when verified"
   ],
   "description": "Expiring credentials, pinned host fingerprints, logged actions and real checks to administer remote servers",
   "dictionary": {
@@ -23,6 +24,7 @@
       "remote.invalid.action": "Invalid action",
       "remote.invalid.channel": "Invalid channel",
       "remote.invalid.command": "Invalid command",
+      "remote.invalid.effect": "Invalid effect",
       "remote.invalid.fingerprint": "Invalid fingerprint",
       "remote.invalid.host": "Invalid server",
       "remote.invalid.id": "Invalid identifier",
@@ -35,10 +37,12 @@
       "remote.native_missing": "Native module unavailable",
       "remote.path_denied": "Path not allowed",
       "remote.revoked": "Credential revoked",
+      "remote.script_missing": "Script not found",
       "remote.tampered": "Tampered data or wrong key",
       "remote.timeout": "Timed out",
       "remote.transfer_failed": "Transfer failed",
-      "remote.unknown": "Unknown credential or server"
+      "remote.unknown": "Unknown credential or server",
+      "remote.unverified": "Unverified script: not sending it to the server"
     },
     "name": "Remote servers"
   },

@@ -5,7 +5,8 @@
     "Huellas de host fijadas: se rechaza la conexión si cambia la clave del servidor",
     "Los secretos nunca aparecen en registros, prompts ni actas de reuniones",
     "Comandos SSH y PowerShell (WinRM) y transferencias SFTP con simulación y confirmación configurable, permisiva por defecto",
-    "Registro de acciones en cadena firmada, sin secretos"
+    "Registro de acciones en cadena firmada, sin secretos",
+    "Scripts Python, Bash y PowerShell escritos por Nuxiva, verificados en aislamiento sin red y subidos al servidor solo si están verificados"
   ],
   "description": "Credenciales con caducidad, huellas de host fijadas, acciones registradas y comprobaciones reales para administrar servidores remotos",
   "dictionary": {
@@ -23,6 +24,7 @@
       "remote.invalid.action": "Acción no válida",
       "remote.invalid.channel": "Canal no válido",
       "remote.invalid.command": "Comando no válido",
+      "remote.invalid.effect": "Efecto no válido",
       "remote.invalid.fingerprint": "Huella no válida",
       "remote.invalid.host": "Servidor no válido",
       "remote.invalid.id": "Identificador no válido",
@@ -35,10 +37,12 @@
       "remote.native_missing": "Módulo nativo no disponible",
       "remote.path_denied": "Ruta no permitida",
       "remote.revoked": "Credencial revocada",
+      "remote.script_missing": "Script no encontrado",
       "remote.tampered": "Datos manipulados o clave incorrecta",
       "remote.timeout": "Tiempo agotado",
       "remote.transfer_failed": "Transferencia fallida",
-      "remote.unknown": "Credencial o servidor desconocido"
+      "remote.unknown": "Credencial o servidor desconocido",
+      "remote.unverified": "Script no verificado: no lo envío al servidor"
     },
     "name": "Servidores remotos"
   },

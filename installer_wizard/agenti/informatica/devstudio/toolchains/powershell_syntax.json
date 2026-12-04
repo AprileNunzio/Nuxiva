@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "-NoProfile",
+    "-NonInteractive",
+    "-Command",
+    "& { param($f) $e=$null; [void][System.Management.Automation.Language.Parser]::ParseFile($f,[ref]$null,[ref]$e); if ($e) { $e | Out-String; exit 1 } }",
+    "{entry}"
+  ],
+  "binary": "pwsh",
+  "entry": ".ps1",
+  "id": "powershell_syntax"
+}

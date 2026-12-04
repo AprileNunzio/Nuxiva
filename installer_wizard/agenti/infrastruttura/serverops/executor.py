@@ -24,11 +24,21 @@ def mode() -> str:
     return value if value in ("permissive", "ask", "strict") else "permissive"
 
 
-def _native(name: str):
+def native(name: str):
     found = native_core.symbol(name)
     if found is None:
         raise Unavailable("remote.native_missing")
     return found
+
+
+ORDER = ("read", "write", "destructive")
+
+
+def _effect(args: dict) -> str:
+    floor = args.get("min_effect", "read")
+    if args.get("upload"):
+        return floor
+    return max(str(native("remote_classify")(args["command"])), floor, key=ORDER.index)
 
 
 def _digest(args: dict) -> str:
@@ -62,19 +72,21 @@ def _take(token: str) -> dict:
 
 
 def _plan(args: dict, effect: str, decision: str) -> dict:
-    return {"effect": effect, "decision": decision, "host": args["host"], "port": args["port"], "user": args["user"], "command": audit_text(args["command"])}
+    return {"effect": effect, "decision": decision, "host": args["host"], "port": args["port"], "user": args["user"], "command": audit_text(args["command"]), "upload": args.get("upload", {}).get("remote", "")}
 
 
 def audit_text(text: str, secrets: list[bytes] | None = None) -> str:
     return keystore.redact(text, secrets)
 
 
-async def execute(credential: str, host: str, user: str, command: str, port: int = 22, timeout: int = DEFAULT_TIMEOUT, dry_run: bool = False, channel: str = "ssh") -> dict:
-    if channel not in ("ssh", "winrm"):
+async def execute(credential: str, host: str, user: str, command: str, port: int = 22, timeout: int = DEFAULT_TIMEOUT, dry_run: bool = False, channel: str = "ssh", min_effect: str = "read", upload: dict | None = None) -> dict:
+    if channel not in ("ssh", "winrm") or (upload and channel != "ssh"):
         raise ValueError("remote.invalid.channel")
-    args = {"channel": channel, "credential": credential, "host": host, "user": user, "command": command, "port": int(port), "timeout": max(1, min(MAX_TIMEOUT, int(timeout)))}
-    effect = str(_native("remote_classify")(command))
-    decision = str(_native("remote_decide")(mode(), effect))
+    if min_effect not in ORDER:
+        raise ValueError("remote.invalid.effect")
+    args = {"channel": channel, "credential": credential, "host": host, "user": user, "command": command, "port": int(port), "timeout": max(1, min(MAX_TIMEOUT, int(timeout))), "min_effect": min_effect, "upload": upload or {}}
+    effect = _effect(args)
+    decision = str(native("remote_decide")(mode(), effect))
     plan = _plan(args, effect, decision)
     if dry_run:
         audit.record(host, user, args["channel"], effect, "dry_run", plan["command"], dry_run=True)
@@ -88,8 +100,7 @@ async def execute(credential: str, host: str, user: str, command: str, port: int
 
 async def confirm(token: str) -> dict:
     args = _take(token)
-    effect = str(_native("remote_classify")(args["command"]))
-    return await _run(args, effect)
+    return await _run(args, _effect(args))
 
 
 async def _run(args: dict, effect: str) -> dict:
@@ -108,7 +119,12 @@ async def _run(args: dict, effect: str) -> dict:
         audit.record(host, user, args["channel"], effect, "denied", f"{command} -> {code}", secrets=[lease] if lease else None)
         return {"status": "error", "code": code, **({"fingerprint": exc.fingerprint} if isinstance(exc, ssh.HostKeyError) else {})}
     try:
+        if args.get("upload"):
+            await ssh.put(conn, args["upload"]["local"], args["upload"]["remote"])
         outcome = await ssh.run(conn, command, args["timeout"])
+    except ssh.TransportError as exc:
+        audit.record(host, user, args["channel"], effect, "failed", f"{command} -> {exc}", secrets=[secret])
+        return {"status": "error", "code": str(exc)}
     finally:
         conn.close()
         await conn.wait_closed()

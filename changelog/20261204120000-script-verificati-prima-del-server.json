@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Script Python, Bash e PowerShell verificati prima di arrivare sul server",
+    "en": "Python, Bash and PowerShell scripts verified before reaching the server",
+    "fr": "Scripts Python, Bash et PowerShell vérifiés avant d'arriver sur le serveur",
+    "es": "Scripts Python, Bash y PowerShell verificados antes de llegar al servidor"
+  },
+  "features": [
+    {
+      "it": "Nuxiva scrive gli script che servono per amministrare un server e li controlla in isolamento senza rete. Se il controllo non è possibile lo script risulta non verificato e non parte. Quelli distruttivi attendono la tua conferma prima ancora del caricamento.",
+      "en": "Nuxiva writes the scripts needed to administer a server and checks them in isolation without network. If a check cannot run, the script counts as unverified and does not leave. Destructive ones wait for your confirmation even before upload.",
+      "fr": "Nuxiva écrit les scripts nécessaires pour administrer un serveur et les contrôle en isolation sans réseau. Si le contrôle est impossible, le script reste non vérifié et ne part pas. Les scripts destructifs attendent votre confirmation avant même l'envoi.",
+      "es": "Nuxiva escribe los scripts necesarios para administrar un servidor y los comprueba en aislamiento sin red. Si no se puede comprobar, el script queda sin verificar y no sale. Los destructivos esperan tu confirmación antes incluso de subirse."
+    }
+  ]
+}

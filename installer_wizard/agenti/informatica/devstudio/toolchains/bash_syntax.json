@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "-n",
+    "{entry}"
+  ],
+  "binary": "bash",
+  "entry": ".sh",
+  "id": "bash_syntax"
+}

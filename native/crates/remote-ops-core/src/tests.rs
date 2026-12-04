@@ -274,6 +274,17 @@ mod policy_and_ledger {
     }
 
     #[test]
+    fn comments_and_shebang_are_ignored() {
+        assert_eq!(
+            effect("#!/bin/bash\nset -e\nls /srv # rm -rf /\n"),
+            Effect::Write
+        );
+        assert_eq!(effect("# only a comment\ndf -h"), Effect::Read);
+        assert_eq!(effect("echo a#b"), Effect::Read);
+        assert_eq!(effect("#!/bin/bash\nrm -rf /tmp/x"), Effect::Destructive);
+    }
+
+    #[test]
     fn modes_decide_confirmation() {
         assert_eq!(decide(Mode::Permissive, Effect::Write), Decision::Run);
         assert_eq!(

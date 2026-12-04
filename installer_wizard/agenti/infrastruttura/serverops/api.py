@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from access import require_admin
-from agenti.serverops import executor, service, ssh, winrm_channel
+from agenti.serverops import executor, scriptforge, service, ssh, winrm_channel
 from agenti.serverops.keystore import Unavailable, audit
 
 public_routes = APIRouter()
@@ -135,3 +135,16 @@ async def scan(host: str, port: int = 22, channel: str = "ssh", _: str = Depends
 @admin_routes.get("/api/serverops/audit")
 def audit_log(limit: int = 100, _: str = Depends(require_admin)):
     return {"items": _guard(lambda: audit.entries(limit))}
+
+
+class ForgeIn(BaseModel):
+    project: str = Field(min_length=1, max_length=40)
+    kind: str = Field(max_length=12)
+    filename: str = Field(min_length=1, max_length=64)
+    content: str = Field(min_length=1, max_length=512 * 1024)
+    trial_run: bool = False
+
+
+@admin_routes.post("/api/serverops/forge")
+async def forge(body: ForgeIn, _: str = Depends(require_admin)):
+    return await _guard_async(lambda: scriptforge.forge(body.project, body.kind, body.filename, body.content, body.trial_run))
