@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {"it": "Gli esperti cercano online componenti e prezzi", "en": "Experts search online for parts and prices", "fr": "Les experts cherchent en ligne composants et prix", "es": "Los expertos buscan en línea componentes y precios"},
+  "features": [{"it": "Per ogni pezzo gli esperti cercano in rete la soluzione migliore con prezzo, fornitore, collegamento e alternative, in profilo economico o professionale. Ogni dato cita la fonte e ciò che non è confermato resta vuoto.", "en": "For each part the experts search the web for the best solution with price, supplier, wiring and alternatives, in an economy or professional profile. Every fact cites its source and anything unconfirmed stays empty.", "fr": "Pour chaque pièce, les experts cherchent en ligne la meilleure solution avec prix, fournisseur, raccordement et alternatives, en profil économique ou professionnel. Chaque donnée cite sa source et ce qui n'est pas confirmé reste vide.", "es": "Para cada pieza los expertos buscan en la red la mejor solución con precio, proveedor, conexión y alternativas, en perfil económico o profesional. Cada dato cita su fuente y lo no confirmado queda vacío."}]
+}

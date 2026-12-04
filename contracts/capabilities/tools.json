@@ -3908,6 +3908,38 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "part_sourcing",
+   "version": 1,
+   "origin": "local",
+   "summary": "Search online for the best component or material for a part: economy and professional candidates with price, supplier, wiring and alternatives, every fact cited to a source.",
+   "inputs": [
+    {
+     "name": "part",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "need",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "profile",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

@@ -1,0 +1,30 @@
+{
+  "capabilities": [
+    "Candidati economici e professionali con prezzo e fonte",
+    "Alternative migliori e modo di collegare il componente"
+  ],
+  "category": "conoscenza",
+  "description": "Cerca online il componente o il materiale migliore per un pezzo, con prezzi, fornitori, collegamenti e alternative citando ogni fonte",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "sourcing",
+  "name": "Approvvigionamento e componenti",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "approvvigionamento"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "part_sourcing"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

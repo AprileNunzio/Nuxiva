@@ -1,0 +1,16 @@
+{
+  "capabilities": [
+    "Candidati economici e professionali con prezzo e fonte",
+    "Alternative migliori e modo di collegare il componente"
+  ],
+  "description": "Cerca online il componente o il materiale migliore per un pezzo, con prezzi, fornitori, collegamenti e alternative citando ogni fonte",
+  "dictionary": {
+    "description": "Cerca online il componente o il materiale migliore per un pezzo, con prezzi, fornitori, collegamenti e alternative citando ogni fonte",
+    "name": "Approvvigionamento e componenti"
+  },
+  "meta": {
+    "locale": "es"
+  },
+  "name": "Approvvigionamento e componenti",
+  "scope": "features/sourcing"
+}

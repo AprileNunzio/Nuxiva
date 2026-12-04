@@ -5,6 +5,7 @@ from agenti.riunione import minutes, project, session, speakers, team
 CHAIR = "ceo"
 MAX_ROUNDS = 8
 BUDGET_COMPONENT = "meeting"
+SHARED_TOOLS = frozenset({"part_sourcing"})
 
 
 async def _think(prompt: str) -> dict:
@@ -25,7 +26,8 @@ async def _calc(who: str, name: str, args: dict) -> str:
 def _specs(who: str) -> dict[str, dict]:
     from agenti.agent import registry
     registry.available("completo")
-    return {name: spec for name, spec in registry.TOOLS.items() if spec.get("agent") == who and tuple(spec.get("effects", ())) == ("read",)}
+    return {name: spec for name, spec in registry.TOOLS.items()
+            if (spec.get("agent") == who or name in SHARED_TOOLS) and tuple(spec.get("effects", ())) == ("read",)}
 
 
 def _tools_of(who: str) -> set[str]:
