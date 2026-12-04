@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Sanificazione HTML aggiornata",
+    "en": "HTML sanitization updated",
+    "fr": "Assainissement HTML mis à jour",
+    "es": "Saneamiento HTML actualizado"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Corrette due vulnerabilità, una di gravità alta, nella sanificazione dell'HTML dell'interfaccia web.",
+      "en": "Fixed two vulnerabilities, one high severity, in HTML sanitization of the web interface.",
+      "fr": "Correction de deux vulnérabilités, dont une de gravité élevée, dans l'assainissement HTML de l'interface web.",
+      "es": "Corregidas dos vulnerabilidades, una de gravedad alta, en el saneamiento HTML de la interfaz web."
+    }
+  ]
+}
