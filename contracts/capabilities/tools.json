@@ -3651,6 +3651,116 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "elec_power_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Check the power budget of a circuit with real calculations: average and peak draw, battery runtime, suggested fuse.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "thermal_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Check the temperature a dissipating part reaches from its thermal resistances and the ambient temperature.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "wire_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Check a wire with real calculations: derated ampacity, voltage drop, power loss and the suggested gauge.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "fluid_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Check a hydraulic circuit with real calculations: cylinder force and speed, line velocity and pressure drop, pump power.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "mcu_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Check the pin assignment of an ESP32 against real rules: missing or reserved pins, input-only pins, boot pins, radio conflicts, currents.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

@@ -66,6 +66,7 @@ nuxiva-surface-core = { path = "../surface-core" }
 nuxiva-molecule-core = { path = "../molecule-core" }
 nuxiva-holo-core = { path = "../holo-core" }
 nuxiva-mech-core = { path = "../mech-core" }
+nuxiva-eng-core = { path = "../eng-core" }
 nuxiva-meeting-core = { path = "../meeting-core" }
 nuxiva-guard-core = { path = "../guard-core" }
 nuxiva-seal-core = { path = "../seal-core" }

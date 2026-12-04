@@ -1,0 +1,16 @@
+{
+  "capabilities": [
+    "Sezione AWG, portata e caduta di tensione dei fili",
+    "Fascio di cavi con riduzione per temperatura e numero di conduttori"
+  ],
+  "description": "Sezione dei fili, caduta di tensione e portata per ogni collegamento di un impianto",
+  "dictionary": {
+    "description": "Sezione dei fili, caduta di tensione e portata per ogni collegamento di un impianto",
+    "name": "Cablaggio e collegamenti"
+  },
+  "meta": {
+    "locale": "fr"
+  },
+  "name": "Cablaggio e collegamenti",
+  "scope": "features/cablaggio"
+}

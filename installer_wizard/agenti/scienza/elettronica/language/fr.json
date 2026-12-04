@@ -1,0 +1,16 @@
+{
+  "capabilities": [
+    "Bilancio di potenza con autonomia e fusibile",
+    "Dissipazione e temperatura dei componenti"
+  ],
+  "description": "Bilancio di potenza, batterie, fusibili e dissipazione termica dei circuiti",
+  "dictionary": {
+    "description": "Bilancio di potenza, batterie, fusibili e dissipazione termica dei circuiti",
+    "name": "Elettronica e alimentazione"
+  },
+  "meta": {
+    "locale": "fr"
+  },
+  "name": "Elettronica e alimentazione",
+  "scope": "features/elettronica"
+}

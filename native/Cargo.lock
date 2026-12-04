@@ -2233,6 +2233,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-eng-core"
+version = "5.8.27"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-expr-core"
 version = "5.8.27"
 
@@ -2562,6 +2570,7 @@ dependencies = [
  "nuxiva-dossier-core",
  "nuxiva-duplex-core",
  "nuxiva-ear-core",
+ "nuxiva-eng-core",
  "nuxiva-expr-core",
  "nuxiva-face-core",
  "nuxiva-forma-core",

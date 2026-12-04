@@ -1,0 +1,30 @@
+{
+  "capabilities": [
+    "Sezione AWG, portata e caduta di tensione dei fili",
+    "Fascio di cavi con riduzione per temperatura e numero di conduttori"
+  ],
+  "category": "scienza",
+  "description": "Sezione dei fili, caduta di tensione e portata per ogni collegamento di un impianto",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "cablaggio",
+  "name": "Cablaggio e collegamenti",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "cablaggio"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "wire_check"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

@@ -1,0 +1,31 @@
+{
+  "capabilities": [
+    "Bilancio di potenza con autonomia e fusibile",
+    "Dissipazione e temperatura dei componenti"
+  ],
+  "category": "scienza",
+  "description": "Bilancio di potenza, batterie, fusibili e dissipazione termica dei circuiti",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "elettronica",
+  "name": "Elettronica e alimentazione",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "elettronica"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "elec_power_check",
+    "thermal_check"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

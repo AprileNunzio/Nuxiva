@@ -36,6 +36,7 @@ mod ear;
 mod ear_array;
 mod ear_music;
 mod embodied;
+mod eng;
 mod errors;
 mod expr;
 mod face;
@@ -122,6 +123,7 @@ use embodied::{
     RustCorticalCortex, RustEmbodiedCortex, RustEpistemicDoubtEngine, RustFieldbusController,
     RustHumanoidKinematics34, RustOntologicalCreativeEngine,
 };
+use eng::eng_evaluate;
 use gesture::{RustGestureEngine, gesture_catalog, gesture_validate_profile};
 use governors::{RustMeshTaskGovernor, RustNetworkGovernor, RustResourceGovernor};
 use holo::{holo_bom, holo_dna, holo_export_3mf, holo_inspect_glb, holo_molecule, holo_prepare};
@@ -176,6 +178,7 @@ fn nuxiva_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(holo_inspect_glb, m)?)?;
     m.add_function(wrap_pyfunction!(holo_molecule, m)?)?;
     m.add_function(wrap_pyfunction!(mech_evaluate, m)?)?;
+    m.add_function(wrap_pyfunction!(eng_evaluate, m)?)?;
     m.add_function(wrap_pyfunction!(meeting_apply, m)?)?;
     m.add_function(wrap_pyfunction!(meeting_next_turns, m)?)?;
     m.add_function(wrap_pyfunction!(surface_layout, m)?)?;

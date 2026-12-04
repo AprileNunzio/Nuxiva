@@ -1,0 +1,41 @@
+#![forbid(unsafe_code)]
+#![allow(
+    clippy::cast_possible_truncation,
+    clippy::cast_sign_loss,
+    clippy::cast_precision_loss
+)]
+pub mod error;
+pub mod hydraulic;
+pub mod input;
+pub mod mcu;
+pub mod power;
+pub mod report;
+pub mod thermal;
+pub mod wire;
+
+use serde_json::Value;
+
+pub use error::{EngError, EngResult};
+
+pub const MAX_INPUT: usize = 65_536;
+
+pub fn evaluate(input: &str) -> EngResult<String> {
+    if input.len() > MAX_INPUT {
+        return Err(EngError::TooLarge);
+    }
+    let raw: Value = serde_json::from_str(input).map_err(|_| EngError::BadJson)?;
+    let report = match raw.get("kind").and_then(Value::as_str) {
+        Some("wire") => wire::evaluate(&raw)?,
+        Some("power_budget") => power::evaluate(&raw)?,
+        Some("hydraulic_cylinder") => hydraulic::cylinder(&raw)?,
+        Some("hydraulic_line") => hydraulic::line(&raw)?,
+        Some("hydraulic_pump") => hydraulic::pump(&raw)?,
+        Some("thermal") => thermal::evaluate(&raw)?,
+        Some("mcu_gpio") => mcu::evaluate(&raw)?,
+        _ => return Err(EngError::BadKind),
+    };
+    serde_json::to_string(&report).map_err(|_| EngError::BadJson)
+}
+
+#[cfg(test)]
+mod tests;

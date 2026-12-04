@@ -1,0 +1,16 @@
+{
+  "capabilities": [
+    "Forza e velocita di cilindri idraulici",
+    "Perdite di carico e potenza della pompa"
+  ],
+  "description": "Cilindri, tubazioni e pompe: forze, velocita, perdite di carico e potenza",
+  "dictionary": {
+    "description": "Cilindri, tubazioni e pompe: forze, velocita, perdite di carico e potenza",
+    "name": "Idraulica e oleodinamica"
+  },
+  "meta": {
+    "locale": "it"
+  },
+  "name": "Idraulica e oleodinamica",
+  "scope": "features/idraulica"
+}

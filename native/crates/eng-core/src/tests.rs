@@ -1,0 +1,178 @@
+#![allow(
+    clippy::indexing_slicing,
+    clippy::arithmetic_side_effects,
+    clippy::unwrap_used
+)]
+
+use serde_json::{Value, json};
+
+use crate::{EngError, evaluate};
+
+fn run(input: &Value) -> Value {
+    serde_json::from_str(&evaluate(&input.to_string()).unwrap()).unwrap()
+}
+
+fn close(value: &Value, expected: f64, tolerance: f64) {
+    let got = value.as_f64().unwrap();
+    assert!((got - expected).abs() <= tolerance, "{got} vs {expected}");
+}
+
+#[test]
+fn awg_area_matches_the_standard_table() {
+    close(&json!(crate::wire::area_mm2(10)), 5.26, 0.02);
+    close(&json!(crate::wire::area_mm2(18)), 0.823, 0.01);
+}
+
+#[test]
+fn wire_drop_and_ampacity_are_calculated() {
+    let out =
+        run(&json!({"kind": "wire", "awg": 18, "current_a": 5, "length_m": 2, "voltage_v": 12}));
+    assert_eq!(out["provenance"], "calculated");
+    close(&out["values"]["round_trip_resistance_ohm"], 0.0969, 0.001);
+    close(&out["values"]["voltage_drop_v"], 0.4845, 0.01);
+    assert_eq!(out["verdict"], "fail");
+    close(&out["values"]["suggested_awg"], 16.0, 0.01);
+    let relaxed = run(
+        &json!({"kind": "wire", "awg": 18, "current_a": 5, "length_m": 2, "voltage_v": 12, "max_drop_pct": 4.2}),
+    );
+    assert_eq!(relaxed["verdict"], "marginal");
+}
+
+#[test]
+fn undersized_or_bundled_wire_fails() {
+    let thin =
+        run(&json!({"kind": "wire", "awg": 22, "current_a": 10, "length_m": 1, "voltage_v": 12}));
+    assert_eq!(thin["verdict"], "fail");
+    assert!(thin["values"]["suggested_awg"].as_f64().unwrap() < 22.0);
+    let bundle = run(
+        &json!({"kind": "wire", "awg": 14, "current_a": 12, "length_m": 1, "voltage_v": 24, "bundle": 12}),
+    );
+    close(&bundle["values"]["ampacity_a"], 10.0, 0.01);
+    assert_eq!(bundle["verdict"], "fail");
+}
+
+#[test]
+fn power_budget_gives_runtime_and_standard_fuse() {
+    let out = run(&json!({
+        "battery": {"voltage_v": 24, "capacity_ah": 10, "usable_pct": 80, "max_discharge_c": 5},
+        "efficiency": 1.0,
+        "loads": [{"voltage_v": 12, "current_a": 2, "duty": 0.5}, {"voltage_v": 24, "current_a": 1, "peak_current_a": 3}],
+        "min_runtime_h": 1,
+        "kind": "power_budget"
+    }));
+    close(&out["values"]["average_current_a"], 1.5, 0.01);
+    close(&out["values"]["runtime_h"], 5.33, 0.05);
+    close(&out["values"]["peak_current_a"], 4.0, 0.05);
+    close(&out["values"]["suggested_fuse_a"], 5.0, 0.001);
+    assert_eq!(out["verdict"], "pass");
+}
+
+#[test]
+fn hydraulic_cylinder_matches_hand_calculation() {
+    let out = run(
+        &json!({"kind": "hydraulic_cylinder", "bore_mm": 40, "rod_mm": 20, "pressure_bar": 100, "flow_lpm": 6, "load_n": 6000}),
+    );
+    close(&out["values"]["extend_force_n"], 12_566.0, 5.0);
+    close(&out["values"]["retract_force_n"], 9_425.0, 5.0);
+    close(&out["values"]["extend_speed_mm_s"], 79.6, 0.2);
+    assert_eq!(out["verdict"], "pass");
+    let weak = run(
+        &json!({"kind": "hydraulic_cylinder", "bore_mm": 20, "rod_mm": 10, "pressure_bar": 50, "flow_lpm": 2, "load_n": 5000}),
+    );
+    assert_eq!(weak["verdict"], "fail");
+}
+
+#[test]
+fn hydraulic_line_flags_velocity_and_drop() {
+    let thin = run(&json!({"kind": "hydraulic_line", "flow_lpm": 10, "id_mm": 4, "length_m": 2}));
+    assert_eq!(thin["verdict"], "fail");
+    let good = run(&json!({"kind": "hydraulic_line", "flow_lpm": 10, "id_mm": 10, "length_m": 2}));
+    close(&good["values"]["velocity_m_s"], 2.12, 0.01);
+    assert_eq!(good["verdict"], "pass");
+}
+
+#[test]
+fn pump_power_and_supply_current() {
+    let out = run(
+        &json!({"kind": "hydraulic_pump", "flow_lpm": 6, "pressure_bar": 100, "supply_voltage_v": 24, "max_supply_current_a": 100}),
+    );
+    close(&out["values"]["hydraulic_power_w"], 1000.0, 0.5);
+    close(&out["values"]["electrical_power_w"], 1000.0 / 0.68, 1.0);
+    assert_eq!(out["verdict"], "pass");
+}
+
+#[test]
+fn thermal_rise_is_checked() {
+    let hot = run(&json!({"kind": "thermal", "power_w": 20, "ambient_c": 40, "rth_ja_c_w": 6}));
+    close(&hot["values"]["junction_temp_c"], 160.0, 0.01);
+    assert_eq!(hot["verdict"], "fail");
+    let ok = run(
+        &json!({"kind": "thermal", "power_w": 5, "ambient_c": 25, "rth_jc_c_w": 1, "rth_cs_c_w": 0.5, "rth_sa_c_w": 4}),
+    );
+    assert_eq!(ok["verdict"], "pass");
+}
+
+#[test]
+fn mcu_pin_rules_catch_classic_mistakes() {
+    let bad = run(&json!({"kind": "mcu_gpio", "wifi": true, "pins": [
+        {"gpio": 34, "use": "output"}, {"gpio": 9, "use": "input"}, {"gpio": 4, "use": "adc"}, {"gpio": 4, "use": "input"}]}));
+    assert_eq!(bad["verdict"], "fail");
+    let warn = run(
+        &json!({"kind": "mcu_gpio", "pins": [{"gpio": 12, "use": "input"}, {"gpio": 21, "use": "i2c"}, {"gpio": 22, "use": "i2c"}]}),
+    );
+    assert_eq!(warn["verdict"], "marginal");
+    let fine = run(
+        &json!({"kind": "mcu_gpio", "pins": [{"gpio": 21, "use": "i2c"}, {"gpio": 22, "use": "i2c"}, {"gpio": 18, "use": "pwm", "current_ma": 8}]}),
+    );
+    assert_eq!(fine["verdict"], "pass");
+    let heavy = run(
+        &json!({"kind": "mcu_gpio", "pins": [{"gpio": 18, "use": "output", "current_ma": 30}]}),
+    );
+    assert_eq!(heavy["verdict"], "fail");
+}
+
+#[test]
+fn safety_critical_always_refers_to_a_professional() {
+    let out = run(
+        &json!({"kind": "wire", "awg": 10, "current_a": 1, "length_m": 1, "voltage_v": 12, "application": "safety_critical"}),
+    );
+    assert_eq!(out["verdict"], "refer_to_professional");
+    assert_eq!(out["review_required"], true);
+}
+
+#[test]
+fn hostile_input_is_rejected_with_codes() {
+    let code = |value: &Value| evaluate(&value.to_string()).unwrap_err();
+    assert_eq!(code(&json!({"kind": "nope"})), EngError::BadKind);
+    assert_eq!(
+        code(&json!({"kind": "wire", "awg": 17, "current_a": 1, "length_m": 1, "voltage_v": 12})),
+        EngError::UnknownItem("gauge")
+    );
+    assert_eq!(
+        code(&json!({"kind": "wire", "awg": 18, "current_a": -1, "length_m": 1, "voltage_v": 12})),
+        EngError::BadField("current_a")
+    );
+    assert_eq!(
+        code(
+            &json!({"kind": "hydraulic_cylinder", "bore_mm": 20, "rod_mm": 20, "pressure_bar": 5, "flow_lpm": 1})
+        ),
+        EngError::BadField("rod_mm")
+    );
+    assert_eq!(
+        code(
+            &json!({"kind": "hydraulic_line", "flow_lpm": 1, "id_mm": 5, "length_m": 1, "fluid": "lava"})
+        ),
+        EngError::UnknownItem("fluid")
+    );
+    assert_eq!(evaluate("{").unwrap_err(), EngError::BadJson);
+    assert_eq!(
+        evaluate(&"x".repeat(crate::MAX_INPUT + 1)).unwrap_err(),
+        EngError::TooLarge
+    );
+    assert_eq!(
+        code(
+            &json!({"kind": "power_budget", "battery": {"voltage_v": 12, "capacity_ah": 1}, "loads": []})
+        ),
+        EngError::BadField("loads")
+    );
+}

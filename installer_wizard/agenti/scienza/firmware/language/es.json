@@ -1,0 +1,16 @@
+{
+  "capabilities": [
+    "Regole sui pin GPIO dell'ESP32",
+    "Limiti di corrente e conflitti con la radio"
+  ],
+  "description": "Verifica dell'assegnazione dei pin e dei limiti elettrici di un microcontrollore ESP32",
+  "dictionary": {
+    "description": "Verifica dell'assegnazione dei pin e dei limiti elettrici di un microcontrollore ESP32",
+    "name": "Firmware e microcontrollori"
+  },
+  "meta": {
+    "locale": "es"
+  },
+  "name": "Firmware e microcontrollori",
+  "scope": "features/firmware"
+}

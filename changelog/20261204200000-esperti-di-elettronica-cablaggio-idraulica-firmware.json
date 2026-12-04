@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Nuovi esperti con calcoli veri: elettronica, cablaggio, idraulica, firmware",
+    "en": "New experts with real calculations: electronics, wiring, hydraulics, firmware",
+    "fr": "Nouveaux experts avec calculs réels : électronique, câblage, hydraulique, firmware",
+    "es": "Nuevos expertos con cálculos reales: electrónica, cableado, hidráulica, firmware"
+  },
+  "features": [
+    {
+      "it": "Bilancio di potenza con autonomia e fusibile, sezione dei fili con caduta di tensione, forza e velocità dei cilindri, perdite delle tubazioni, potenza delle pompe, temperatura dei componenti e controllo dei pin ESP32. Ogni esito dichiara ipotesi e limiti.",
+      "en": "Power budget with runtime and fuse, wire gauge with voltage drop, cylinder force and speed, line losses, pump power, component temperature and ESP32 pin checks. Every result states assumptions and limits.",
+      "fr": "Bilan de puissance avec autonomie et fusible, section des fils et chute de tension, force et vitesse des vérins, pertes des conduites, puissance des pompes, température des composants et contrôle des broches ESP32. Chaque résultat indique hypothèses et limites.",
+      "es": "Balance de potencia con autonomía y fusible, sección de cables con caída de tensión, fuerza y velocidad de cilindros, pérdidas de tuberías, potencia de bombas, temperatura de componentes y control de pines ESP32. Cada resultado declara supuestos y límites."
+    }
+  ]
+}
