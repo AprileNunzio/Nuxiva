@@ -307,15 +307,26 @@ class HoloBenchTest(unittest.TestCase):
              "size": [1, 1, 1], "radius": 1, "height": 2, "position": [i % 4, i // 4, 0]} for i in range(24)]})
         poor = fallback.prepare({"parts": [{"name": "a", "shape": "box", "size": [1, 1, 1]}]})
         self.assertGreater(score.score(score.measure(rich)), score.score(score.measure(poor)) + 40)
-        self.assertEqual(len(runner.subjects()), 50)
-        self.assertEqual(len(set(runner.subjects())), 50)
+
+        async def inventor(*args, **kwargs):
+            return {"subjects": ["treno", "Treno", "  nebulosa  ", "", "x" * 200]}
+
+        invented = asyncio.run(runner.invent(5, "it", inventor))
+        self.assertEqual(invented[:2], ["treno", "nebulosa"])
+        self.assertLessEqual(max(len(item) for item in invented), 80)
+
+        async def broken(*args, **kwargs):
+            return "no"
+
+        with self.assertRaises(ValueError):
+            asyncio.run(runner.invent(5, "it", broken))
 
         async def design(subject, lang):
             if subject == "treno":
                 raise ValueError("bad")
             return rich
 
-        report = asyncio.run(runner.run("it", 3, design))
+        report = asyncio.run(runner.run(["treno", "nebulosa", "ponte"], "it", design))
         self.assertEqual(report["summary"]["failed"], 1)
         self.assertEqual(report["summary"]["succeeded"], 2)
         self.assertGreater(report["summary"]["mean_score"], 60)

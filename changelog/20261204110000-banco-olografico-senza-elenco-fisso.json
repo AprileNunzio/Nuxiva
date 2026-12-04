@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Il banco di prova dei modelli 3D inventa da solo le richieste invece di usare un elenco fisso",
+    "en": "The 3D model test bench invents its own requests instead of using a fixed list",
+    "fr": "Le banc d'essai des modèles 3D invente ses propres demandes au lieu d'une liste fixe",
+    "es": "El banco de pruebas de modelos 3D inventa sus propias peticiones en lugar de usar una lista fija"
+  },
+  "fixes": [
+    {
+      "it": "L'elenco fisso di 50 oggetti è stato tolto: il banco chiede al modello richieste molto varie e diverse a ogni prova, oppure legge un file indicato da chi lo lancia.",
+      "en": "The fixed list of 50 objects was removed: the bench asks the model for very varied requests that differ at every run, or reads a file given by whoever launches it.",
+      "fr": "La liste fixe de 50 objets a été retirée : le banc demande au modèle des demandes très variées et différentes à chaque essai, ou lit un fichier indiqué par celui qui le lance.",
+      "es": "Se quitó la lista fija de 50 objetos: el banco pide al modelo peticiones muy variadas y distintas en cada prueba, o lee un archivo indicado por quien lo lanza."
+    }
+  ]
+}
