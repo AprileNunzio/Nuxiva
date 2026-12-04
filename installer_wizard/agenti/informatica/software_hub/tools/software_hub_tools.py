@@ -3,7 +3,7 @@ import json
 from config import env_get
 
 from agenti.agent.registry import tool
-from agenti.software_hub import catalog, installer, preview, runner
+from agenti.software_hub import catalog, discover, installer, preview, runner
 
 
 def confirm_mode() -> str:
@@ -63,4 +63,23 @@ async def software_run(app: str, content: str, caption: str = "") -> str:
             item.pop("path", None)
         return json.dumps(result, ensure_ascii=False)
     except (catalog.CatalogError, OSError, ValueError) as exc:
+        return f"ERRORE {exc}"
+
+
+async def _think(prompt: str) -> dict:
+    from agenti.brain.llm import generate
+    reply = await generate(prompt, as_json=True, max_tokens=900, kind="deep", component="sourcing")
+    if not isinstance(reply, dict):
+        raise ValueError("discover_bad_reply")
+    return reply
+
+
+@tool("software_discover", "Cerca online un programma open source che non è in catalogo e, solo se la licenza aperta è scritta nelle fonti e il pacchetto esiste nella distribuzione, ne aggiunge la scheda al catalogo dell'utente; poi si installa e si usa come gli altri",
+      {"name": "nome del programma da cercare"}, agent="software_hub", effects=("write",))
+async def software_discover(name: str) -> str:
+    if not enabled():
+        return "ERRORE software_hub_disabled"
+    try:
+        return json.dumps(await discover.find(str(name), _think), ensure_ascii=False)
+    except (ValueError, OSError, TimeoutError) as exc:
         return f"ERRORE {exc}"

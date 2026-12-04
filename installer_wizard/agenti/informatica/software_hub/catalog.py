@@ -3,6 +3,8 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+from config import STATE_DIR
+
 APPS = Path(__file__).with_name("apps")
 IDENT = re.compile(r"[a-z][a-z0-9_]{1,31}")
 PACKAGE = re.compile(r"[a-z0-9][a-z0-9+.-]{1,60}")
@@ -29,15 +31,36 @@ def _valid(app: dict) -> dict:
     return app
 
 
-@lru_cache(maxsize=1)
-def load_all() -> dict[str, dict]:
+def user_dir() -> Path:
+    return Path(STATE_DIR) / "software" / "apps"
+
+
+def _read(folder: Path, strict: bool) -> dict[str, dict]:
     found = {}
-    for path in sorted(APPS.glob("*.json")):
-        app = _valid(json.loads(path.read_text(encoding="utf-8")))
-        if app.get("id") != path.stem or not IDENT.fullmatch(path.stem):
-            raise CatalogError("app_invalid")
+    for path in sorted(folder.glob("*.json")) if folder.is_dir() else []:
+        try:
+            app = _valid(json.loads(path.read_text(encoding="utf-8")))
+            if app.get("id") != path.stem or not IDENT.fullmatch(path.stem):
+                raise CatalogError("app_invalid")
+        except (OSError, ValueError, CatalogError):
+            if strict:
+                raise
+            continue
         found[path.stem] = app
     return found
+
+
+@lru_cache(maxsize=1)
+def _builtin() -> dict[str, dict]:
+    return _read(APPS, True)
+
+
+def load_all() -> dict[str, dict]:
+    return {**_read(user_dir(), False), **_builtin()}
+
+
+def validate(app: dict) -> dict:
+    return _valid(app)
 
 
 def get(app_id: str) -> dict:

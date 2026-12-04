@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {"it": "Nuxiva scopre programmi open source nuovi", "en": "Nuxiva discovers new open source programs", "fr": "Nuxiva découvre de nouveaux logiciels libres", "es": "Nuxiva descubre programas de código abierto nuevos"},
+  "features": [{"it": "Se un programma non è in catalogo, Nuxiva lo cerca online e lo aggiunge solo se la licenza aperta è scritta nelle fonti e il pacchetto esiste nella distribuzione. Prima di usarlo controlla che l'eseguibile appartenga davvero a quel pacchetto.", "en": "If a program is not in the catalog, Nuxiva searches for it online and adds it only when the open license is stated in the sources and the package exists in the distribution. Before using it, it checks that the executable really belongs to that package.", "fr": "Si un logiciel n'est pas au catalogue, Nuxiva le cherche en ligne et ne l'ajoute que si la licence ouverte est indiquée dans les sources et que le paquet existe dans la distribution. Avant de l'utiliser, il vérifie que l'exécutable appartient bien à ce paquet.", "es": "Si un programa no está en el catálogo, Nuxiva lo busca en línea y solo lo añade si la licencia abierta consta en las fuentes y el paquete existe en la distribución. Antes de usarlo comprueba que el ejecutable pertenece realmente a ese paquete."}]
+}

@@ -82,7 +82,8 @@
     "software_list",
     "software_plan",
     "software_install",
-    "software_run"
+    "software_run",
+    "software_discover"
   ],
   "version": "1.0.0",
   "widgets": []

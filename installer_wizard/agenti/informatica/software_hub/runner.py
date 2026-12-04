@@ -67,6 +67,8 @@ async def run(app_id: str, content: str) -> dict:
     binary = shutil.which(app["binary"])
     if binary is None:
         return {"status": "not_installed", "app": app["id"]}
+    if app.get("source") == "discovered" and not policy.provided_by(binary, app["install"]["package"]):
+        return {"status": "blocked", "reason": "binary_not_from_package"}
     data = str(content).encode("utf-8")
     if not data or len(data) > MAX_INPUT:
         raise ValueError("input_size")

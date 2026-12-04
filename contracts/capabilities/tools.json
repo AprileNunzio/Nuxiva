@@ -5225,6 +5225,28 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "software_discover",
+   "version": 1,
+   "origin": "local",
+   "summary": "Search online for an open source program not in the catalog and add its card only when the open license is stated in the sources and the package exists in the distribution.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

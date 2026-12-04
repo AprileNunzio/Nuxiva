@@ -53,3 +53,17 @@ def resources(requires: dict, where: Path | str = "/") -> dict:
     need_ram = int(requires.get("ram_mb", 0))
     return {"disk_free_mb": disk_free, "disk_needed_mb": need_disk, "ram_total_mb": ram, "ram_needed_mb": need_ram,
             "enough_disk": disk_free >= need_disk * 2, "enough_ram": ram >= need_ram}
+
+
+def provided_by(binary_path: str, package: str) -> bool:
+    import subprocess
+    tool = shutil.which("dpkg-query")
+    if tool is None:
+        return False
+    try:
+        done = subprocess.run([tool, "-L", package], capture_output=True, text=True, timeout=20, env={"PATH": "/usr/bin:/bin", "LANG": "C"}, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    real = os.path.realpath(binary_path)
+    listed = {os.path.realpath(line.strip()) for line in done.stdout.splitlines() if line.startswith("/")}
+    return done.returncode == 0 and real in listed
