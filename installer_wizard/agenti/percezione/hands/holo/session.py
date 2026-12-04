@@ -59,6 +59,13 @@ class Session:
             self.data.update(status="draft_only" if self.data["scene"] else "failed", reason=str(reason)[:80])
             self.data["updated_at"] = round(self.clock(), 3)
 
+    def rename(self, session_id: str, subject: str) -> None:
+        with self.lock:
+            if session_id != self.data["id"]:
+                return
+            self.data["subject"] = str(subject or "").strip()[:SUBJECT_MAX]
+            self._touch()
+
     def active(self) -> bool:
         with self.lock:
             return bool(self.data["id"]) and self.data["until"] > self.clock()

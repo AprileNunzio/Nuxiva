@@ -655,6 +655,7 @@
     "holo_style_blueprint": "Technical drawing",
     "holo_isolate": "Isolate the part",
     "holo_restore": "Show all",
+    "holo_hypothesis": "Hypothesis: inferred part, not seen",
     "holo_hint": "Drag to rotate · tap a part to select it · two fingers or wheel to zoom · double tap to separate the parts · or use your hands in front of the webcam",
     "holo_camera_local": "Webcam processed on this device only",
     "holo_parts": "{{n}} parts · {{l}} layers",

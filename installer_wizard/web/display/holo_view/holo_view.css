@@ -261,3 +261,18 @@ body.holo-solid .particles-professor-card {
 .holo-cursor[hidden] {
   display: none;
 }
+
+.holo-callout-tag {
+  display: inline-block;
+  margin: 2px 0;
+  padding: 1px 8px;
+  border: 1px solid #ffd166;
+  border-radius: 999px;
+  color: #ffd166;
+  font-size: 0.72rem;
+  font-style: normal;
+}
+
+.holo-callout-tag[hidden] {
+  display: none;
+}

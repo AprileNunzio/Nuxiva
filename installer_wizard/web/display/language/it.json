@@ -655,6 +655,7 @@
     "holo_style_blueprint": "Disegno tecnico",
     "holo_isolate": "Isola il pezzo",
     "holo_restore": "Mostra tutto",
+    "holo_hypothesis": "Ipotesi: parte dedotta, non vista",
     "holo_hint": "Trascina per ruotare · tocca un pezzo per selezionarlo · due dita o rotella per ingrandire · doppio tocco per separare le parti · oppure usa le mani davanti alla webcam",
     "holo_camera_local": "Webcam elaborata solo su questo dispositivo",
     "holo_parts": "{{n}} parti · {{l}} strati",

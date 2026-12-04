@@ -57,3 +57,26 @@ fn bad_input_is_rejected() {
     let huge = "x".repeat(crate::MAX_INPUT + 1);
     assert_eq!(bom::build(&huge, 10.0).unwrap_err(), HoloError::TooLarge);
 }
+
+#[test]
+fn hypothesis_parts_are_flagged_and_never_merged_with_certain_ones() {
+    let raw = json!({"parts": [
+        {"name": "scocca", "shape": "box", "size": [4, 2, 2], "position": [0, 0, 0]},
+        {"name": "motore", "shape": "box", "size": [4, 2, 2], "position": [0, 0, 0], "hypothesis": true}
+    ]});
+    let out: Value =
+        serde_json::from_str(&bom::build(&prepare(&raw.to_string()).unwrap(), 100.0).unwrap())
+            .unwrap();
+    let items = out["groups"][0]["items"].as_array().unwrap();
+    assert_eq!(items.len(), 2);
+    assert!(
+        items
+            .iter()
+            .any(|i| i["hypothesis"] == true && i["provenance"] == "hypothesis")
+    );
+    assert!(
+        items
+            .iter()
+            .any(|i| i["hypothesis"] == false && i["provenance"] == "estimated")
+    );
+}

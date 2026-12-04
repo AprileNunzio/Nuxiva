@@ -104,6 +104,10 @@ fn part(map: &Map<String, Value>, source: Source, index: usize) -> Option<Part> 
                 clamp(narrow(v), 0.02, 1.0)
             }),
         soft,
+        hypothesis: map
+            .get("hypothesis")
+            .and_then(Value::as_bool)
+            .unwrap_or(false),
         motion: motion(map.get("motion")),
         layer: layer.unwrap_or(0),
         layer_given: layer.is_some(),

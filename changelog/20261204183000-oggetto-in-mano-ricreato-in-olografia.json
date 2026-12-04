@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Mostra un oggetto alla webcam e Nuxiva lo riconosce e lo ricrea",
+    "en": "Show an object to the webcam and Nuxiva recognises and recreates it",
+    "fr": "Montrez un objet à la webcam et Nuxiva le reconnaît et le recrée",
+    "es": "Muestra un objeto a la webcam y Nuxiva lo reconoce y lo recrea"
+  },
+  "features": [
+    {
+      "it": "Nuxiva guarda cosa tieni in mano, dice cos'è e quanto è sicuro, poi può ricrearlo come prototipo olografico: l'esterno segue ciò che ha visto, gli interni sono ipotesi segnalate. L'immagine non viene salvata.",
+      "en": "Nuxiva looks at what you hold, says what it is and how sure it is, then can recreate it as a holographic prototype: the exterior follows what it saw, interiors are flagged hypotheses. The image is not stored.",
+      "fr": "Nuxiva regarde ce que vous tenez, dit ce que c'est et son degré de certitude, puis peut le recréer en prototype holographique : l'extérieur suit ce qu'il a vu, les intérieurs sont des hypothèses signalées. L'image n'est pas conservée.",
+      "es": "Nuxiva mira lo que sostienes, dice qué es y cuán seguro está, y puede recrearlo como prototipo holográfico: el exterior sigue lo que vio, los interiores son hipótesis señaladas. La imagen no se guarda."
+    }
+  ]
+}

@@ -23,16 +23,16 @@ def _fallback(scene: dict, extent_mm: float) -> dict:
     for part in parts:
         half = [float(h) for h in part.get("half", [0, 0, 0])[:3]]
         key = (str(part.get("group", "")), str(part.get("shape", "")), tuple(round(h / GRID) for h in half),
-               str(part.get("color", "")), _material(part))
+               str(part.get("color", "")), _material(part), part.get("hypothesis") is True)
         bucket = buckets.setdefault(key, {"names": [], "info": str(part.get("info", "")), "half": half})
         bucket["names"].append(str(part.get("name", "")))
     groups: dict[str, list] = {}
     for index, (key, bucket) in enumerate(sorted(buckets.items()), start=1):
-        group, shape, _, color, material = key
+        group, shape, _, color, material, hypothesis = key
         groups.setdefault(group, []).append({
             "id": f"P{index:03d}", "shape": shape, "qty": len(bucket["names"]), "names": bucket["names"], "info": bucket["info"],
             "color": color, "material_hint": material, "bbox_mm": [round(h * 2.0 * scale, 1) for h in bucket["half"]],
-            "provenance": "estimated"})
+            "hypothesis": hypothesis, "provenance": "hypothesis" if hypothesis else "estimated"})
     return {"title": str(scene.get("title", "")), "total_parts": len(parts), "extent_mm": extent_mm,
             "groups": [{"group": name, "items": items} for name, items in sorted(groups.items())], "notes": [NOTE]}
 

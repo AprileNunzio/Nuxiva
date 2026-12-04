@@ -37,6 +37,7 @@ pub struct Part {
     pub metal: f32,
     pub rough: f32,
     pub soft: bool,
+    pub hypothesis: bool,
     pub motion: &'static str,
     pub layer: u8,
     pub explode: [f32; 3],

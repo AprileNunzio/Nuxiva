@@ -131,7 +131,7 @@ def _part(raw: dict, particles: bool, index: int) -> dict | None:
     return {"name": name, "label": label or name, "info": _text(raw.get("info"), INFO_MAX), "group": _text(raw.get("group"), NAME_MAX), "shape": shape,
             "half": [max(MIN_HALF, v) for v in half], "tube": tube, "profile": profile, "at": _vec(raw.get("at" if particles else "position"), 0.0),
             "rot": [max(-360.0, min(360.0, v)) for v in _vec(raw.get("rot" if particles else "rotation"), 0.0)],
-            "color": _color(raw.get("color"), index), "metal": metal, "rough": rough, "soft": soft, "motion": raw.get("motion") if raw.get("motion") in MOTIONS else "none",
+            "color": _color(raw.get("color"), index), "metal": metal, "rough": rough, "soft": soft, "hypothesis": raw.get("hypothesis") is True, "motion": raw.get("motion") if raw.get("motion") in MOTIONS else "none",
             "layer": int(max(0, min(MAX_LAYER, round(layer)))) if given else 0, "explode": [0.0, 0.0, 0.0], "_given": given}
 
 

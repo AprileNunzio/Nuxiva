@@ -58,4 +58,17 @@ nextHit = a.userData.mesh;
 picker.tap(2, 2, 800, 600);
 assert.strictEqual(b.userData.mesh.material.emissive.v, 0);
 assert.strictEqual(a.userData.mesh.material.emissive.v, 0x5ef2ff);
+const guess = holder("g");
+guess.userData.part.hypothesis = true;
+const gh = el();
+const gp = window.NuxivaHoloSelect.create(THREE, {}, gh, () => [guess], (k) => k);
+nextHit = guess.userData.mesh;
+gp.tap(1, 1, 800, 600);
+const card = gh.children[0];
+const tag = card.children.find((n) => n.className === "holo-callout-tag");
+assert.strictEqual(tag.hidden, false);
+assert.strictEqual(tag.textContent, "holo_hypothesis");
+nextHit = a.userData.mesh;
+assert.strictEqual(a.userData.part.hypothesis, undefined);
+
 console.log("ok");

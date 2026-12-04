@@ -655,6 +655,7 @@
     "holo_style_blueprint": "Dessin technique",
     "holo_isolate": "Isoler la pièce",
     "holo_restore": "Tout afficher",
+    "holo_hypothesis": "Hypothèse : pièce déduite, non vue",
     "holo_hint": "Glisse pour tourner · touche une pièce pour la sélectionner · deux doigts ou molette pour zoomer · double toucher pour séparer les pièces · ou utilise tes mains devant la webcam",
     "holo_camera_local": "Webcam traitée uniquement sur cet appareil",
     "holo_parts": "{{n}} pièces · {{l}} couches",

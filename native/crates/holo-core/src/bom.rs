@@ -7,7 +7,7 @@ use crate::error::{HoloError, HoloResult};
 const MAX_EXTENT_MM: f64 = 1_000_000.0;
 const GRID: f64 = 0.01;
 
-type Key = (String, String, [i64; 3], String, String);
+type Key = (String, String, [i64; 3], String, String, bool);
 type Bucket = (Vec<String>, String, [f64; 3]);
 
 fn at<'a>(value: &'a Value, key: &str) -> &'a Value {
@@ -79,6 +79,7 @@ pub fn build(scene_json: &str, extent_mm: f64) -> HoloResult<String> {
             [quantized(half[0]), quantized(half[1]), quantized(half[2])],
             text(part, "color"),
             material(part).to_owned(),
+            at(part, "hypothesis").as_bool().unwrap_or(false),
         );
         let entry = buckets
             .entry(key)
@@ -87,7 +88,7 @@ pub fn build(scene_json: &str, extent_mm: f64) -> HoloResult<String> {
     }
     let mut groups: BTreeMap<String, Vec<Value>> = BTreeMap::new();
     let mut total = 0usize;
-    for (index, ((group, shape, _, color, material), (names, info, half))) in
+    for (index, ((group, shape, _, color, material, hypothesis), (names, info, half))) in
         buckets.into_iter().enumerate()
     {
         total = total.saturating_add(names.len());
@@ -101,7 +102,8 @@ pub fn build(scene_json: &str, extent_mm: f64) -> HoloResult<String> {
             "color": color,
             "material_hint": material,
             "bbox_mm": dims,
-            "provenance": "estimated",
+            "hypothesis": hypothesis,
+            "provenance": if hypothesis { "hypothesis" } else { "estimated" },
         }));
     }
     let report = json!({

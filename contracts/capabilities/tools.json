@@ -3579,6 +3579,51 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "holo_look",
+   "version": 1,
+   "origin": "local",
+   "summary": "Look through the webcam at the object the person holds and say what it is with a confidence level and what is unclear; the image is never stored.",
+   "inputs": [
+    {
+     "name": "lang",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read",
+    "send_external"
+   ],
+   "reversible": false,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "holo_recreate",
+   "version": 1,
+   "origin": "local",
+   "summary": "Recreate as a holographic prototype the last object recognised by holo_look: exterior faithful to what was seen, interiors as declared hypotheses.",
+   "inputs": [
+    {
+     "name": "lang",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }
