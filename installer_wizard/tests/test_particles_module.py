@@ -1,3 +1,4 @@
+import asyncio
 from pathlib import Path
 import tempfile
 import unittest
@@ -83,21 +84,21 @@ class DedicatedParticlesDirectoryTest(unittest.TestCase):
             show.clear()
 
     def test_multi_engine_visual_router_and_generators(self):
-        default_route = select_visual_engine("Come è fatta una medusa?")
+        default_route = select_visual_engine()
         self.assertEqual(default_route["selected_engine"], "particles")
         self.assertEqual(default_route["memory_budget_mb"], 4)
 
-        radiance_route = select_visual_engine("Creami una medusa 3d realistico con luci e ombre")
+        radiance_route = select_visual_engine("neural_radiance")
         self.assertEqual(radiance_route["selected_engine"], "neural_radiance")
 
-        splat_route = select_visual_engine("Mostrami un gaussian splat di un cuore")
+        splat_route = select_visual_engine("gaussian_splat")
         self.assertEqual(splat_route["selected_engine"], "gaussian_splat")
 
-        depth_route = select_visual_engine("Trasforma questa immagine in rilievo 3d con parallasse")
+        depth_route = select_visual_engine("depth_parallax")
         self.assertEqual(depth_route["selected_engine"], "depth_parallax")
 
         custom_priority = select_visual_engine(
-            "Come è fatto un atomo?",
+            None,
             priority_csv="gaussian_splat,particles",
         )
         self.assertEqual(custom_priority["selected_engine"], "gaussian_splat")
@@ -195,7 +196,11 @@ class DedicatedParticlesDirectoryTest(unittest.TestCase):
         dp_art = depth_parallax_agent.run("medusa", persist=False)
         self.assertEqual(dp_art["agent_id"], "agent.depth_parallax.v1")
 
-        dispatched = dispatch_visual_agent("Mostrami un diorama di Castel dell'Ovo", persist=False)
+        async def pick(_query):
+            return "diorama"
+
+        with mock.patch("agenti.visual_router.ceo.choose", pick):
+            dispatched = asyncio.run(dispatch_visual_agent("scena", persist=False))
         self.assertEqual(dispatched["route"]["selected_engine"], "diorama")
         self.assertEqual(dispatched["artifact"]["agent_id"], "agent.diorama.v1")
 

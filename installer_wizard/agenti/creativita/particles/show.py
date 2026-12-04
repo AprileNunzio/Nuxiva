@@ -64,13 +64,13 @@ def _realistic_payload(engine_name: str, concept: str) -> dict | None:
     return None
 
 
-def present(entry: dict, ttl: float = FALLBACK_SECONDS, query: str = "") -> dict:
+def present(entry: dict, ttl: float = FALLBACK_SECONDS, query: str = "", engine: str | None = None) -> dict:
     from agenti.visual_catalog import catalog, night_dreamer
     from agenti.visual_router import select_visual_engine
     concept = str(entry.get("concept") or "")
     spec = entry.get("spec") or morphogenesis.synthesize_spec(concept)
     hotspots = morphogenesis.extract_hotspots(concept, spec)
-    route_decision = select_visual_engine(query or concept)
+    route_decision = select_visual_engine(engine)
     engine_name = route_decision.get("selected_engine", "particles")
     catalog_entry = catalog.record(
         concept=concept,
@@ -257,7 +257,7 @@ def exact_shape(concept: str) -> bool:
     return exact.kind_of(concept) is not None
 
 
-def ensure_visual(question: str) -> dict | None:
+def ensure_visual(question: str, engine: str | None = None) -> dict | None:
     if not enabled() or PRIVATE.search(question or ""):
         return None
     direct_concept = morphogenesis.extract_visual_concept(question or "")
@@ -266,7 +266,7 @@ def ensure_visual(question: str) -> dict | None:
     try:
         entry = materialize_instant(direct_concept)
         state["last"] = time.time()
-        shown = present(entry, query=question or "")
+        shown = present(entry, query=question or "", engine=engine)
         if entry.get("instant") and not exact_shape(direct_concept):
             refine_later(direct_concept, question or "")
         return shown
@@ -285,11 +285,18 @@ async def explain(concept: str, lang: str) -> str:
     return text.strip() if isinstance(text, str) else ""
 
 
+async def ensure_visual_routed(question: str) -> dict | None:
+    if not enabled() or PRIVATE.search(question or "") or not morphogenesis.extract_visual_concept(question or ""):
+        return None
+    from agenti.visual_router import ceo
+    return ensure_visual(question, await ceo.choose(question))
+
+
 async def answer_visual(question: str, lang: str = "it") -> dict | None:
     if not enabled() or PRIVATE.search(question or ""):
         return None
     concept = morphogenesis.extract_visual_concept(question or "")
-    shown = ensure_visual(question) if concept else None
+    shown = await ensure_visual_routed(question) if concept else None
     if shown is None:
         return None
     started = time.monotonic()

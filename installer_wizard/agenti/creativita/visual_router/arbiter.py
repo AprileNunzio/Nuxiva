@@ -35,21 +35,6 @@ ALIASES = {
 }
 
 
-def _detect_explicit(query: str) -> str | None:
-    lower = str(query or "").lower()
-    if any(k in lower for k in ("gaussian", "splatting", "splat", "nuvola gaussiana", "3dgs")):
-        return "gaussian_splat"
-    if any(k in lower for k in ("nerf", "raymarching", "radiance", "sdf", "fotorealistico", "3d realistico", "luci e ombre", "effetto wow")):
-        return "neural_radiance"
-    if any(k in lower for k in ("immagine 3d", "foto 3d", "png 3d", "rilievo 3d", "parallasse", "depth map", "da immagine")):
-        return "depth_parallax"
-    if any(k in lower for k in ("diorama", "plastico 3d", "scena tilt-shift")):
-        return "diorama"
-    if any(k in lower for k in ("con le particelle", "con delle particelle", "in particelle")):
-        return "particles"
-    return None
-
-
 def configured_priority_csv() -> str:
     default_engine = str(env_get("NUXIVA_VISUAL_DEFAULT_ENGINE", "particles") or "particles").strip().lower()
     raw_order = str(env_get("NUXIVA_VISUAL_PRIORITY", DEFAULT_PRIORITY) or DEFAULT_PRIORITY).strip().lower()
@@ -60,7 +45,7 @@ def configured_priority_csv() -> str:
 
 
 def select_visual_engine(
-    query: str,
+    chosen: str | None = None,
     priority_csv: str | None = None,
     available_memory_mb: int = 512,
 ) -> dict:
@@ -69,7 +54,7 @@ def select_visual_engine(
 
     if native.lib is not None and hasattr(native.lib, "visual_route_select"):
         try:
-            raw = native.lib.visual_route_select(str(query or ""), str(csv_order), mem_mb)
+            raw = native.lib.visual_route_select(str(chosen or ""), str(csv_order), mem_mb)
             return json.loads(raw)
         except Exception:
             pass
@@ -78,11 +63,11 @@ def select_visual_engine(
     if not priority:
         priority = ["particles", "depth_parallax", "gaussian_splat", "neural_radiance", "diorama"]
 
-    explicit = _detect_explicit(query)
-    if explicit:
+    explicit = ALIASES.get(str(chosen or "").strip().lower())
+    if explicit and MEMORY_MB[explicit] <= mem_mb:
         return {
             "selected_engine": explicit,
-            "reason": f"Richiesta esplicita dell'utente per il motore {explicit}",
+            "reason": f"Motore scelto dal CEO: {explicit}",
             "explicit_override": True,
             "memory_budget_mb": MEMORY_MB[explicit],
             "fallback_order": priority,
@@ -107,8 +92,9 @@ def select_visual_engine(
     }
 
 
-def dispatch_visual_agent(query: str, persist: bool = True) -> dict:
-    route = select_visual_engine(query)
+async def dispatch_visual_agent(query: str, persist: bool = True) -> dict:
+    from agenti.visual_router import ceo
+    route = select_visual_engine(await ceo.choose(query))
     engine = route.get("selected_engine", "particles")
     if engine == "diorama":
         from agenti.diorama.agent import diorama_agent

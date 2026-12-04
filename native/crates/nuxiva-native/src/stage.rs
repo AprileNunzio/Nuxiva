@@ -54,12 +54,12 @@ pub fn particles_synthesize_spec(concept: &str) -> PyResult<String> {
 
 #[pyfunction]
 pub fn visual_route_select(
-    query: &str,
+    chosen: &str,
     brain_priority_csv: &str,
     available_memory_mb: u32,
 ) -> PyResult<String> {
     let decision =
-        nuxiva_stage_core::select_visual_engine(query, brain_priority_csv, available_memory_mb);
+        nuxiva_stage_core::select_visual_engine(chosen, brain_priority_csv, available_memory_mb);
     serde_json::to_string(&decision).map_err(|e| PyRuntimeError::new_err(e.to_string()))
 }
 

@@ -1,0 +1,7 @@
+{
+  "particles": "Fast luminous particle sculpture of any subject; lightest, works everywhere; default when nothing else is clearly better.",
+  "depth_parallax": "Turns a flat image or photo into a relief with depth and parallax.",
+  "diorama": "Miniature tilt-shift scene of a place or setting, like a physical scale model.",
+  "gaussian_splat": "Soft volumetric cloud of gaussian splats, good for organic or cloud-like subjects.",
+  "neural_radiance": "Photorealistic ray-marched rendering with lights and shadows; heaviest."
+}

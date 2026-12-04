@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Il CEO sceglie il motore visivo",
+    "en": "The CEO picks the visual engine",
+    "fr": "Le CEO choisit le moteur visuel",
+    "es": "El CEO elige el motor visual"
+  },
+  "features": [
+    {
+      "it": "Il motore visivo non dipende più da parole chiave: il CEO sceglie in base alla richiesta e al budget di memoria, con ricaduta sulla priorità del Cervello.",
+      "en": "The visual engine no longer depends on keywords: the CEO chooses from the request and the memory budget, falling back to the Brain priority.",
+      "fr": "Le moteur visuel ne dépend plus de mots-clés : le CEO choisit selon la demande et le budget mémoire, avec repli sur la priorité du Cerveau.",
+      "es": "El motor visual ya no depende de palabras clave: el CEO elige según la petición y el presupuesto de memoria, con respaldo en la prioridad del Cerebro."
+    }
+  ]
+}

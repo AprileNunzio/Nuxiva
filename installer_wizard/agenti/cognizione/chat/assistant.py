@@ -173,7 +173,7 @@ async def _translated(result: dict, text: str, lang: str, *, by_model: bool) -> 
         result["reply"] = await pivot.from_pivot(result["reply"], lang, force=not by_model)
     if result.get("reply"):
         from agenti.particles import show as particles_show
-        if particles_show.ensure_visual(text) is not None and isinstance(result.get("ui"), dict):
+        if await particles_show.ensure_visual_routed(text) is not None and isinstance(result.get("ui"), dict):
             current_particles = particles_show.current()
             if current_particles:
                 result["ui"].setdefault("particles", current_particles)
