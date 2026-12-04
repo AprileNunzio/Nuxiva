@@ -1,0 +1,15 @@
+{
+  "capabilities": [
+    "Scatole per strato, strati e peso del carico su bancale"
+  ],
+  "description": "Calcola quante scatole entrano su un bancale per spazio e per peso",
+  "dictionary": {
+    "description": "Calcola quante scatole entrano su un bancale per spazio e per peso",
+    "name": "Packaging e logistica"
+  },
+  "meta": {
+    "locale": "es"
+  },
+  "name": "Packaging e logistica",
+  "scope": "features/logistica"
+}

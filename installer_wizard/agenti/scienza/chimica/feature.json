@@ -1,0 +1,29 @@
+{
+  "capabilities": [
+    "Volume di soluzione madre e solvente per una diluizione"
+  ],
+  "category": "scienza",
+  "description": "Calcola diluizioni e dosaggi di soluzioni con controllo del limite di concentrazione",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "chimica",
+  "name": "Chimica e formulazione",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "diluizione"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "chem_check"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

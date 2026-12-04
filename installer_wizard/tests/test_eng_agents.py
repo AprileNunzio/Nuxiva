@@ -9,7 +9,12 @@ from agenti.elettronica.tools import elettronica_tools
 from agenti.firmware.tools import firmware_tools
 from agenti.ergonomia.tools import ergonomia_tools
 from agenti.idraulica.tools import idraulica_tools
+from agenti.chimica.tools import chimica_tools
 from agenti.controllo.tools import controllo_tools
+from agenti.iot.tools import iot_tools
+from agenti.logistica.tools import logistica_tools
+from agenti.pcb.tools import pcb_tools
+from agenti.strutture.tools import strutture_tools
 from agenti.energia.tools import energia_tools
 from agenti.pianificazione.tools import pianificazione_tools
 from agenti.sourcing.tools import sourcing_tools
@@ -56,6 +61,10 @@ class ToolsTest(unittest.TestCase):
                  (controllo_tools.control_check, "sensor_chain", "wire"), (saldature_tools.weld_check, "weld_fillet", "beam"),
                  (pianificazione_tools.schedule_check, "critical_path", "beam"), (energia_tools.energy_check, "pv_system", "wire"),
                  (termotecnica_tools.hvac_check, "heat_load", "pv_system"), (sourcing_tools.cost_check, "cost_rollup", "beam"),
+                 (strutture_tools.civil_check, "column_buckling", "beam"), (strutture_tools.civil_check, "footing", "wire"),
+                 (logistica_tools.pack_check, "pallet_load", "beam"), (chimica_tools.chem_check, "dilution", "beam"),
+                 (pcb_tools.pcb_check, "trace_width", "wire"), (pcb_tools.pcb_check, "microstrip", "wire"),
+                 (iot_tools.link_check, "link_budget", "wire"), (elettronica_tools.circuit_check, "divider", "wire"),
                  (materiali_tools.structure_check, "bolt_joint", "thermal"), (ergonomia_tools.body_check, "body_load", "joint_drive")]
         with mock.patch("native_module.feature", return_value=engine):
             for tool, good, bad in cases:

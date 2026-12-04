@@ -1,0 +1,30 @@
+{
+  "capabilities": [
+    "Larghezza minima di una pista da corrente e salto termico",
+    "Impedenza di una linea microstrip"
+  ],
+  "category": "scienza",
+  "description": "Dimensiona la larghezza delle piste per la corrente e l'impedenza delle linee microstrip",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "pcb",
+  "name": "Progetto di circuiti stampati",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "pcb"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "pcb_check"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

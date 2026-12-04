@@ -1,0 +1,29 @@
+{
+  "capabilities": [
+    "Scatole per strato, strati e peso del carico su bancale"
+  ],
+  "category": "scienza",
+  "description": "Calcola quante scatole entrano su un bancale per spazio e per peso",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "logistica",
+  "name": "Packaging e logistica",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "bancale"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "pack_check"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

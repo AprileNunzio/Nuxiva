@@ -1,0 +1,15 @@
+{
+  "capabilities": [
+    "Volume di soluzione madre e solvente per una diluizione"
+  ],
+  "description": "Calcola diluizioni e dosaggi di soluzioni con controllo del limite di concentrazione",
+  "dictionary": {
+    "description": "Calcola diluizioni e dosaggi di soluzioni con controllo del limite di concentrazione",
+    "name": "Chimica e formulazione"
+  },
+  "meta": {
+    "locale": "es"
+  },
+  "name": "Chimica e formulazione",
+  "scope": "features/chimica"
+}

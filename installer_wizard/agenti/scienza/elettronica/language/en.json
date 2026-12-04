@@ -1,7 +1,8 @@
 {
   "capabilities": [
     "Bilancio di potenza con autonomia e fusibile",
-    "Dissipazione e temperatura dei componenti"
+    "Dissipazione e temperatura dei componenti",
+    "RC filters, LED resistors and voltage dividers"
   ],
   "description": "Bilancio di potenza, batterie, fusibili e dissipazione termica dei circuiti",
   "dictionary": {

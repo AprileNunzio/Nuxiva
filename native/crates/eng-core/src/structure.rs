@@ -9,13 +9,14 @@ use crate::report::{Report, check_max, check_min, finish, put};
 const MEGA: f64 = 1.0e6;
 const GIGA: f64 = 1.0e9;
 
-struct Section {
-    inertia: f64,
-    extreme: f64,
-    area: f64,
+#[derive(Debug)]
+pub struct Section {
+    pub inertia: f64,
+    pub extreme: f64,
+    pub area: f64,
 }
 
-fn section(raw: &Value) -> EngResult<Section> {
+pub fn section(raw: &Value) -> EngResult<Section> {
     match text(raw, "section")? {
         "rect" => {
             let width = number(raw, "width_m", (0.0005, 5.0))?;

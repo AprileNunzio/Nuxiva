@@ -1,0 +1,30 @@
+{
+  "capabilities": [
+    "Carico critico di Eulero e snellezza di un pilastro",
+    "Pressione sul terreno e scorrimento di una fondazione"
+  ],
+  "category": "scienza",
+  "description": "Verifica pilastri all'instabilità e fondazioni a pressione e scorrimento con i dati del terreno da una relazione geotecnica",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "strutture",
+  "name": "Strutture e geotecnica",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "geotecnica"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "civil_check"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

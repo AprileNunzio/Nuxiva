@@ -1,0 +1,29 @@
+{
+  "capabilities": [
+    "Perdita di percorso, potenza ricevuta e margine di un collegamento radio"
+  ],
+  "category": "scienza",
+  "description": "Calcola il bilancio di un collegamento radio con perdita nello spazio libero e margine",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "iot",
+  "name": "IoT e connettività",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "radiocollegamento"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "link_check"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

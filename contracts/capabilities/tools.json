@@ -4116,6 +4116,138 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "civil_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Check a column (Euler load, slenderness, safety factor) or a footing (soil pressure and sliding); the allowable soil pressure must come from a geotechnical report.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "pack_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Compute a pallet load: boxes per layer in the best orientation, layers, limits by space and weight, total weight and floor fill.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "chem_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Compute a dilution: stock and solvent volumes, dilution factor and a concentration limit check; compatibility and hazards are not checked.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "pcb_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Check a printed circuit board: minimum trace width for current and temperature rise (IPC-2221) or microstrip impedance.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "link_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Compute a radio link budget: free space loss, received power and margin against receiver sensitivity.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "circuit_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Check a small circuit with real calculations: RC filter corner, LED resistor or voltage divider.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

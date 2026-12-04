@@ -27,3 +27,17 @@ async def thermal_check(request: str) -> str:
         return json.dumps(eng_service.check(request, KINDS_THERMAL_CHECK), ensure_ascii=False)
     except (ValueError, RuntimeError) as exc:
         return f"ERRORE {exc}"
+
+
+KINDS_CIRCUIT_CHECK = frozenset(['rc_filter', 'led_resistor', 'divider'])
+
+
+@tool("circuit_check",
+      "Verifica con calcoli veri un piccolo circuito: filtro RC (frequenza di taglio), resistenza per LED (valore e potenza) oppure partitore di tensione anche con carico; il risultato dice sempre cosa è calcolato, con unità e ipotesi",
+      {"request": "JSON con kind rc_filter (r_ohm, c_f, target_hz), led_resistor (supply_v, led_v, led_ma, led_max_ma) oppure divider (vin_v, r1_ohm, r2_ohm, load_ohm, target_v)"},
+      agent="elettronica", effects=("read",))
+async def circuit_check(request: str) -> str:
+    try:
+        return json.dumps(eng_service.check(request, KINDS_CIRCUIT_CHECK), ensure_ascii=False)
+    except (ValueError, RuntimeError) as exc:
+        return f"ERRORE {exc}"

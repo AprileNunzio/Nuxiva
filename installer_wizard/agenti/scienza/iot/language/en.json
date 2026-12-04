@@ -1,0 +1,15 @@
+{
+  "capabilities": [
+    "Perdita di percorso, potenza ricevuta e margine di un collegamento radio"
+  ],
+  "description": "Calcola il bilancio di un collegamento radio con perdita nello spazio libero e margine",
+  "dictionary": {
+    "description": "Calcola il bilancio di un collegamento radio con perdita nello spazio libero e margine",
+    "name": "IoT e connettività"
+  },
+  "meta": {
+    "locale": "en"
+  },
+  "name": "IoT e connettività",
+  "scope": "features/iot"
+}
