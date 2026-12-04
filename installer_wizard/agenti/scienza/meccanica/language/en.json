@@ -1,7 +1,8 @@
 {
   "capabilities": [
     "Tensione, freccia e margine di sicurezza di travi",
-    "Tenuta di gruppi di bulloni"
+    "Tenuta di gruppi di bulloni",
+    "Parametric dimensions: changing one parameter resizes every linked part"
   ],
   "description": "Verifica con calcoli veri travi e bulloni di un assieme meccanico",
   "dictionary": {

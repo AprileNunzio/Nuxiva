@@ -23,6 +23,8 @@ pub fn scene(raw: &Value) -> HoloResult<Scene> {
 }
 
 pub fn scene_limited(raw: &Value, limit: usize) -> HoloResult<Scene> {
+    let resolved = crate::params::resolve(raw)?;
+    let raw: &Value = &resolved;
     let root = raw.as_object().ok_or(HoloError::BadJson)?;
     let source = match root.get("source").and_then(Value::as_str) {
         Some("particles") => Source::Particles,

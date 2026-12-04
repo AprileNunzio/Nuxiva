@@ -6,6 +6,7 @@ pub enum HoloError {
     BadJson,
     NoParts,
     BadModel,
+    BadParam,
 }
 
 pub type HoloResult<T> = Result<T, HoloError>;
@@ -18,6 +19,7 @@ impl HoloError {
             Self::BadJson => "holo_bad_json",
             Self::NoParts => "holo_no_parts",
             Self::BadModel => "holo_bad_model",
+            Self::BadParam => "holo_bad_param",
         }
     }
 }

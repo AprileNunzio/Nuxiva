@@ -1,7 +1,8 @@
 {
   "capabilities": [
     "Tensione, freccia e margine di sicurezza di travi",
-    "Tenuta di gruppi di bulloni"
+    "Tenuta di gruppi di bulloni",
+    "Quote parametriche: un parametro cambiato ridimensiona tutti i pezzi collegati"
   ],
   "category": "scienza",
   "description": "Verifica con calcoli veri travi e bulloni di un assieme meccanico",

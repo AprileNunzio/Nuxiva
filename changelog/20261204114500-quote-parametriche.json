@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {"it": "Quote parametriche nei prototipi 3D", "en": "Parametric dimensions in 3D prototypes", "fr": "Cotes paramétriques dans les prototypes 3D", "es": "Cotas paramétricas en los prototipos 3D"},
+  "features": [{"it": "I prototipi 3D possono avere parametri e formule: cambiando una misura si ridimensionano tutti i pezzi collegati, sia nella vista olografica sia nell'esportazione 3MF.", "en": "3D prototypes can have parameters and formulas: changing one dimension resizes every linked part, in the holographic view and in the 3MF export.", "fr": "Les prototypes 3D peuvent avoir des paramètres et des formules : changer une cote redimensionne toutes les pièces liées, dans la vue holographique et dans l'export 3MF.", "es": "Los prototipos 3D pueden tener parámetros y fórmulas: cambiar una medida redimensiona todas las piezas vinculadas, en la vista holográfica y en la exportación 3MF."}]
+}

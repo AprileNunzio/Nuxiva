@@ -6,6 +6,7 @@ pub mod glb;
 pub mod layout;
 pub mod model;
 pub mod molecule;
+pub mod params;
 pub mod parse;
 pub mod print;
 
@@ -27,6 +28,8 @@ pub fn prepare(input: &str) -> HoloResult<String> {
 mod bom_tests;
 #[cfg(test)]
 mod molecule_tests;
+#[cfg(test)]
+mod params_tests;
 #[cfg(test)]
 mod print_tests;
 #[cfg(test)]
