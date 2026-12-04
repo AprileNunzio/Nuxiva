@@ -59,8 +59,7 @@ from agenti.desktop import surfaces_api as display_surfaces_api, xr_api as displ
 from agenti.desktop.desk import desk
 from agenti.desktop.secretary import secretary
 from agenti.documents import api as documents_api
-from agenti.devices import api as devices_api
-from agenti.devices import audio
+from agenti.devices import api as devices_api, audio
 from agenti.google import api as google_api
 from agenti.google.gservices import google
 from agenti.home_assistant import api as home_api
@@ -86,6 +85,7 @@ from agenti.governor.service import governor
 from agenti.scheduler import api as scheduler_api
 from agenti.selftest import api as selftest_api
 from agenti.shares import api as shares_api
+from agenti.serverops import api as serverops_api
 from agenti.vault import api as vault_api
 from agenti.vault.service import vault
 from agenti.selftest.service import selftest
@@ -238,7 +238,7 @@ FEATURE_APIS = (
     selftest_api,
     habits_api,
     vault_api,
-    shares_api,
+    shares_api, serverops_api,
     scheduler_api,
     governor_api,
     capabilities_api,

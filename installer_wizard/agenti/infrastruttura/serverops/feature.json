@@ -1,0 +1,40 @@
+{
+  "capabilities": [
+    "Deposito cifrato delle credenziali con scadenza, numero massimo di usi e revoca immediata",
+    "Ogni credenziale vale solo per il server e l'utente indicati",
+    "Impronte host fissate: la connessione è rifiutata se la chiave del server cambia",
+    "I segreti non compaiono mai in log, prompt o verbali delle riunioni"
+  ],
+  "category": "infrastruttura",
+  "description": "Credenziali con scadenza, impronte host fissate, azioni registrate e verifiche reali per amministrare server remoti",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "serverops",
+  "name": "Server remoti",
+  "order": 45,
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "server remoto",
+      "ssh",
+      "sftp",
+      "winrm",
+      "deploy"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "serverops_describe",
+    "serverops_credentials",
+    "serverops_hosts",
+    "serverops_revoke"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

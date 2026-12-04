@@ -1,0 +1,37 @@
+{
+  "capabilities": [
+    "Encrypted credential vault with expiry, maximum uses and instant revocation",
+    "Each credential is valid only for the declared server and user",
+    "Pinned host fingerprints: the connection is refused if the server key changes",
+    "Secrets never appear in logs, prompts or meeting minutes"
+  ],
+  "description": "Expiring credentials, pinned host fingerprints, logged actions and real checks to administer remote servers",
+  "dictionary": {
+    "description": "Expiring credentials, pinned host fingerprints, logged actions and real checks to administer remote servers",
+    "errors": {
+      "remote.exhausted": "No uses left",
+      "remote.expired": "Credential expired",
+      "remote.full": "Limit reached",
+      "remote.host_mismatch": "Credential not valid for this server or user",
+      "remote.invalid.fingerprint": "Invalid fingerprint",
+      "remote.invalid.host": "Invalid server",
+      "remote.invalid.id": "Invalid identifier",
+      "remote.invalid.kind": "Invalid type",
+      "remote.invalid.port": "Invalid port",
+      "remote.invalid.secret": "Invalid secret",
+      "remote.invalid.ttl": "Invalid expiry",
+      "remote.invalid.user": "Invalid user",
+      "remote.invalid.uses": "Invalid number of uses",
+      "remote.native_missing": "Native module unavailable",
+      "remote.revoked": "Credential revoked",
+      "remote.tampered": "Tampered data or wrong key",
+      "remote.unknown": "Unknown credential or server"
+    },
+    "name": "Remote servers"
+  },
+  "meta": {
+    "locale": "en"
+  },
+  "name": "Remote servers",
+  "scope": "features/serverops"
+}

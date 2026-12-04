@@ -1,0 +1,37 @@
+{
+  "capabilities": [
+    "Deposito cifrato delle credenziali con scadenza, numero massimo di usi e revoca immediata",
+    "Ogni credenziale vale solo per il server e l'utente indicati",
+    "Impronte host fissate: la connessione è rifiutata se la chiave del server cambia",
+    "I segreti non compaiono mai in log, prompt o verbali delle riunioni"
+  ],
+  "description": "Credenziali con scadenza, impronte host fissate, azioni registrate e verifiche reali per amministrare server remoti",
+  "dictionary": {
+    "description": "Credenziali con scadenza, impronte host fissate, azioni registrate e verifiche reali per amministrare server remoti",
+    "errors": {
+      "remote.exhausted": "Utilizzi esauriti",
+      "remote.expired": "Credenziale scaduta",
+      "remote.full": "Limite raggiunto",
+      "remote.host_mismatch": "Credenziale non valida per questo server o utente",
+      "remote.invalid.fingerprint": "Impronta non valida",
+      "remote.invalid.host": "Server non valido",
+      "remote.invalid.id": "Identificativo non valido",
+      "remote.invalid.kind": "Tipo non valido",
+      "remote.invalid.port": "Porta non valida",
+      "remote.invalid.secret": "Segreto non valido",
+      "remote.invalid.ttl": "Scadenza non valida",
+      "remote.invalid.user": "Utente non valido",
+      "remote.invalid.uses": "Numero di usi non valido",
+      "remote.native_missing": "Modulo nativo non disponibile",
+      "remote.revoked": "Credenziale revocata",
+      "remote.tampered": "Dati manomessi o chiave errata",
+      "remote.unknown": "Credenziale o server sconosciuto"
+    },
+    "name": "Server remoti"
+  },
+  "meta": {
+    "locale": "it"
+  },
+  "name": "Server remoti",
+  "scope": "features/serverops"
+}

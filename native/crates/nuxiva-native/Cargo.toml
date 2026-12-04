@@ -44,6 +44,7 @@ nuxiva-cite-check = { path = "../cite-check" }
 nuxiva-multitask-core = { path = "../multitask-core" }
 nuxiva-deck-core = { path = "../deck-core" }
 nuxiva-consent-core = { path = "../consent-core" }
+nuxiva-remote-ops-core = { path = "../remote-ops-core" }
 nuxiva-checkin-core = { path = "../checkin-core" }
 nuxiva-reason-exec = { path = "../reason-exec" }
 nuxiva-reason-plan = { path = "../reason-plan" }
@@ -108,6 +109,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 blake3 = { version = "1", default-features = false, features = ["std", "pure"] }
 zeroize = "1"
+getrandom = "0.3"
 ed25519-dalek = "2"
 ureq = { version = "3", default-features = false, features = ["rustls", "json"] }
 

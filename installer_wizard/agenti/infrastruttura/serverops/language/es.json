@@ -1,0 +1,37 @@
+{
+  "capabilities": [
+    "Depósito cifrado de credenciales con caducidad, usos máximos y revocación inmediata",
+    "Cada credencial solo vale para el servidor y el usuario declarados",
+    "Huellas de host fijadas: se rechaza la conexión si cambia la clave del servidor",
+    "Los secretos nunca aparecen en registros, prompts ni actas de reuniones"
+  ],
+  "description": "Credenciales con caducidad, huellas de host fijadas, acciones registradas y comprobaciones reales para administrar servidores remotos",
+  "dictionary": {
+    "description": "Credenciales con caducidad, huellas de host fijadas, acciones registradas y comprobaciones reales para administrar servidores remotos",
+    "errors": {
+      "remote.exhausted": "Usos agotados",
+      "remote.expired": "Credencial caducada",
+      "remote.full": "Límite alcanzado",
+      "remote.host_mismatch": "Credencial no válida para este servidor o usuario",
+      "remote.invalid.fingerprint": "Huella no válida",
+      "remote.invalid.host": "Servidor no válido",
+      "remote.invalid.id": "Identificador no válido",
+      "remote.invalid.kind": "Tipo no válido",
+      "remote.invalid.port": "Puerto no válido",
+      "remote.invalid.secret": "Secreto no válido",
+      "remote.invalid.ttl": "Caducidad no válida",
+      "remote.invalid.user": "Usuario no válido",
+      "remote.invalid.uses": "Número de usos no válido",
+      "remote.native_missing": "Módulo nativo no disponible",
+      "remote.revoked": "Credencial revocada",
+      "remote.tampered": "Datos manipulados o clave incorrecta",
+      "remote.unknown": "Credencial o servidor desconocido"
+    },
+    "name": "Servidores remotos"
+  },
+  "meta": {
+    "locale": "es"
+  },
+  "name": "Servidores remotos",
+  "scope": "features/serverops"
+}

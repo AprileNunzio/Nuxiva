@@ -80,6 +80,7 @@ mod reason_engine;
 mod reason_lab;
 mod reflect;
 mod reflex;
+mod remote_ops;
 mod rescue;
 mod rescue_ear;
 mod resources;
@@ -198,6 +199,7 @@ fn nuxiva_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     deck::register(m)?;
     checkin::register(m)?;
     seal::register(m)?;
+    remote_ops::register(m)?;
     brain::register(m)?;
     mcp::register(m)?;
     config::register(m)?;

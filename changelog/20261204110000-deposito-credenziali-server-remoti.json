@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Deposito cifrato di credenziali e impronte host per i server remoti",
+    "en": "Encrypted credential vault and host fingerprints for remote servers",
+    "fr": "Coffre chiffré d'identifiants et empreintes d'hôte pour les serveurs distants",
+    "es": "Depósito cifrado de credenciales y huellas de host para servidores remotos"
+  },
+  "features": [
+    {
+      "it": "Nuxiva custodia le credenziali dei server in un deposito cifrato con scadenza, numero massimo di usi e revoca immediata. Ogni credenziale vale solo per il server e l'utente indicati e le impronte host fissate rifiutano chiavi cambiate. I segreti non finiscono mai in log o prompt.",
+      "en": "Nuxiva keeps server credentials in an encrypted vault with expiry, maximum uses and instant revocation. Each credential is valid only for the declared server and user, and pinned host fingerprints reject changed keys. Secrets never reach logs or prompts.",
+      "fr": "Nuxiva garde les identifiants des serveurs dans un coffre chiffré avec expiration, usages limités et révocation immédiate. Chaque identifiant ne vaut que pour le serveur et l'utilisateur déclarés ; les empreintes épinglées rejettent les clés modifiées. Aucun secret dans les journaux ou les prompts.",
+      "es": "Nuxiva guarda las credenciales de los servidores en un depósito cifrado con caducidad, usos máximos y revocación inmediata. Cada credencial solo vale para el servidor y el usuario declarados y las huellas fijadas rechazan claves cambiadas. Los secretos nunca llegan a registros ni prompts."
+    }
+  ]
+}
