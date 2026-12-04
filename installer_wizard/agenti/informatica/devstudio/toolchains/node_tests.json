@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "--test"
+  ],
+  "binary": "node",
+  "env": {
+    "NODE_ENV": "test"
+  },
+  "id": "node_tests"
+}

@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "test",
+    "--offline",
+    "--locked"
+  ],
+  "binary": "cargo",
+  "env": {
+    "CARGO_TARGET_DIR": "target",
+    "CARGO_TERM_COLOR": "never"
+  },
+  "env_host": [
+    "RUSTUP_HOME",
+    "CARGO_HOME"
+  ],
+  "id": "rust_tests",
+  "needs_file": "Cargo.toml"
+}

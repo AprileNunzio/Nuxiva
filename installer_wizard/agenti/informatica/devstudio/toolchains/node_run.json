@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "{entry}"
+  ],
+  "binary": "node",
+  "entry": ".js",
+  "id": "node_run"
+}

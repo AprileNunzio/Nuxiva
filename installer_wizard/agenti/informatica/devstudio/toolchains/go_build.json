@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "build",
+    "-trimpath",
+    "./..."
+  ],
+  "binary": "go",
+  "env": {
+    "GOCACHE": "cache/go",
+    "GOFLAGS": "-mod=readonly",
+    "GOPROXY": "off",
+    "GOTOOLCHAIN": "local"
+  },
+  "id": "go_build",
+  "needs_file": "go.mod",
+  "prepare": [
+    "cache"
+  ]
+}

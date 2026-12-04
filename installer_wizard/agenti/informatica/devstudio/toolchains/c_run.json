@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "-std=c17",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O2",
+    "-fstack-protector-strong",
+    "-D_FORTIFY_SOURCE=2",
+    "-o",
+    "build/app",
+    "{entry}"
+  ],
+  "binary": "cc",
+  "entry": ".c",
+  "id": "c_run",
+  "prepare": [
+    "build"
+  ],
+  "then": [
+    "build/app"
+  ]
+}

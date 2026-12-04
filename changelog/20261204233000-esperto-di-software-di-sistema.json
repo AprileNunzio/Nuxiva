@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Programmi C, Rust e Go compilati in isolamento",
+    "en": "C, Rust and Go programs built in isolation",
+    "fr": "Programmes C, Rust et Go compilés en isolation",
+    "es": "Programas C, Rust y Go compilados en aislamiento"
+  },
+  "features": [
+    {
+      "it": "L'esperto di software di sistema compila e prova progetti C, Rust e Go senza rete e con limiti di tempo e risorse. I controlli sono schede in una cartella.",
+      "en": "The systems software expert builds and tests C, Rust and Go projects with no network and time and resource limits. Checks are definition files in a folder.",
+      "fr": "L'expert en logiciels système compile et teste des projets C, Rust et Go sans réseau et avec des limites de temps et de ressources. Les contrôles sont des fiches dans un dossier.",
+      "es": "El experto en software de sistema compila y prueba proyectos C, Rust y Go sin red y con límites de tiempo y recursos. Los controles son fichas en una carpeta."
+    }
+  ]
+}

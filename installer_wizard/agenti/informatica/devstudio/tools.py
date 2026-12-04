@@ -12,8 +12,8 @@ def _failed(exc: Exception) -> str:
 
 
 @dev_tool("dev_new", "crea un nuovo progetto software con una struttura di partenza funzionante (sito statico, sito PHP modulare, app Python da riga di comando, "
-          "servizio FastAPI, app Node, app React con Vite) nella cartella condivisa del codice",
-          {"name": "nome del progetto (lettere minuscole, numeri, trattini)", "kind": "static_site, php_site, python_cli, fastapi_service, node_cli o react_vite"})
+          "servizio FastAPI, app Node, app React con Vite, programma C, Rust o Go) nella cartella condivisa del codice",
+          {"name": "nome del progetto (lettere minuscole, numeri, trattini)", "kind": "static_site, php_site, python_cli, fastapi_service, node_cli, react_vite, c_cli, rust_cli o go_cli"})
 async def dev_new(name: str, kind: str = "static_site") -> str:
     kind = str(kind or "static_site").strip().lower()
     if kind not in starters.KINDS:
@@ -60,8 +60,8 @@ async def dev_write(project: str, path: str, content: str) -> str:
 
 
 @dev_tool("dev_run", "esegue in isolamento, senza rete e con limiti di tempo e risorse, un controllo del progetto: python_tests, python_compile, node_tests, "
-          "python_run o node_run (con il file da avviare); restituisce uscita e output reali",
-          {"project": "nome del progetto", "check": "python_tests, python_compile, node_tests, python_run o node_run", "entry": "file da avviare (solo per *_run)"},
+          "python_run, node_run, c_build, c_run (con il file da avviare), rust_check, rust_tests, go_build o go_tests; restituisce uscita e output reali",
+          {"project": "nome del progetto", "check": "python_tests, python_compile, node_tests, python_run, node_run, c_build, c_run, rust_check, rust_tests, go_build o go_tests", "entry": "file da avviare (per *_run e c_build)"},
           confirm=True)
 async def dev_run(project: str, check: str, entry: str = "") -> str:
     try:

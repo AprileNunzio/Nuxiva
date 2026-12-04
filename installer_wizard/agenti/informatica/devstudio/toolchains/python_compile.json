@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "-I",
+    "-m",
+    "compileall",
+    "-q",
+    "."
+  ],
+  "binary": "python3",
+  "id": "python_compile"
+}

@@ -4,6 +4,7 @@ import shutil
 import sys
 from pathlib import Path
 
+from agenti.devstudio import toolchains
 from agenti.devstudio.workspace import DevError, safe_path
 
 try:
@@ -13,19 +14,12 @@ except ImportError:
 
 TIMEOUT = 60
 OUTPUT_LIMIT = 20000
-CHECKS = {
-    "python_tests": ("python3", "-I", "-m", "unittest", "discover", "-s", ".", "-p", "test_*.py"),
-    "python_compile": ("python3", "-I", "-m", "compileall", "-q", "."),
-    "node_tests": ("node", "--test"),
-}
-ENTRY = {"python_run": ("python3", "-I"), "node_run": ("node",)}
-EXTENSIONS = {"python_run": ".py", "node_run": ".js"}
 LIMITS = ((resource.RLIMIT_CPU, 60), (resource.RLIMIT_FSIZE, 20 * 1024 * 1024), (resource.RLIMIT_NOFILE, 256), (resource.RLIMIT_NPROC, 128)) if resource else ()
 ISOLATION_MISSING = "isolamento di rete non disponibile (manca unshare): non eseguo codice scritto da un agente"
 
 
 def names() -> list[str]:
-    return [*CHECKS, *ENTRY]
+    return list(toolchains.load())
 
 
 def _limit() -> None:
@@ -36,33 +30,49 @@ def _limit() -> None:
         resource.setrlimit(kind, (value, value))
 
 
-def command(check: str, folder: Path, entry: str) -> list[str]:
-    if check in CHECKS:
-        base = list(CHECKS[check])
-    elif check in ENTRY:
+def _steps(spec: dict, folder: Path, entry: str) -> list[list[str]]:
+    argv = list(spec["argv"])
+    if spec["entry"]:
         target = safe_path(folder, entry)
-        if target.suffix != EXTENSIONS[check] or not target.is_file():
-            raise DevError(f"serve un file {EXTENSIONS[check]} esistente nel progetto")
-        base = [*ENTRY[check], target.relative_to(folder).as_posix()]
-    else:
-        raise DevError(f"controllo sconosciuto: {', '.join(names())}")
-    program = shutil.which(base[0])
+        if target.suffix != spec["entry"] or not target.is_file():
+            raise DevError(f"serve un file {spec['entry']} esistente nel progetto")
+        argv = [target.relative_to(folder).as_posix() if a == "{entry}" else a for a in argv]
+    if spec["needs_file"] and not (folder / spec["needs_file"]).is_file():
+        raise DevError(f"manca {spec['needs_file']} nel progetto")
+    program = shutil.which(spec["binary"])
     if not program:
-        raise DevError(f"{base[0]} non è installato sul server")
-    return [program, *base[1:]]
+        raise DevError(f"{spec['binary']} non è installato sul server")
+    steps = [[program, *argv]]
+    steps.extend([str(folder / item)] for item in spec["then"])
+    return steps
 
 
-def environment(folder: Path) -> dict:
-    return {"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": str(folder), "LANG": "C.UTF-8", "PYTHONDONTWRITEBYTECODE": "1",
-            "PYTHONIOENCODING": "utf-8", "NODE_ENV": "test"}
+def command(check: str, folder: Path, entry: str) -> list[str]:
+    spec = toolchains.load().get(check)
+    if spec is None:
+        raise DevError(f"controllo sconosciuto: {', '.join(names())}")
+    return _steps(spec, folder, entry)[0]
 
 
-async def run(check: str, folder: Path, entry: str = "") -> tuple[int, str]:
-    argv = command(check, folder, entry)
-    if resource is None or sys.platform != "linux" or not shutil.which("unshare"):
-        raise DevError(ISOLATION_MISSING)
+def environment(folder: Path, spec: dict | None = None) -> dict:
+    env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": str(folder), "LANG": "C.UTF-8", "PYTHONDONTWRITEBYTECODE": "1",
+           "PYTHONIOENCODING": "utf-8"}
+    if spec is None:
+        return env
+    program = shutil.which(spec["binary"])
+    if program and str(Path(program).parent) not in env["PATH"].split(":"):
+        env["PATH"] = f"{Path(program).parent}:{env['PATH']}"
+    for key in spec["env_host"]:
+        if os.environ.get(key):
+            env[key] = os.environ[key]
+    for key, value in spec["env"].items():
+        env[key] = str(folder / value) if value.startswith(("target", "cache")) else value
+    return env
+
+
+async def _execute(argv: list[str], folder: Path, env: dict) -> tuple[int, str]:
     process = await asyncio.create_subprocess_exec(
-        shutil.which("unshare"), "--net", "--", *argv, cwd=folder, env=environment(folder), stdin=asyncio.subprocess.DEVNULL,
+        shutil.which("unshare"), "--net", "--", *argv, cwd=folder, env=env, stdin=asyncio.subprocess.DEVNULL,
         stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT, preexec_fn=_limit)
     try:
         data, _ = await asyncio.wait_for(process.communicate(), TIMEOUT)
@@ -70,5 +80,24 @@ async def run(check: str, folder: Path, entry: str = "") -> tuple[int, str]:
         process.kill()
         await process.wait()
         return 124, f"interrotto dopo {TIMEOUT} secondi"
-    text = data.decode("utf-8", errors="replace")
-    return process.returncode or 0, text[-OUTPUT_LIMIT:]
+    return process.returncode or 0, data.decode("utf-8", errors="replace")
+
+
+async def run(check: str, folder: Path, entry: str = "") -> tuple[int, str]:
+    spec = toolchains.load().get(check)
+    if spec is None:
+        raise DevError(f"controllo sconosciuto: {', '.join(names())}")
+    if resource is None or sys.platform != "linux" or not shutil.which("unshare"):
+        raise DevError(ISOLATION_MISSING)
+    steps = _steps(spec, folder, entry)
+    for item in spec["prepare"]:
+        (folder / item).mkdir(parents=True, exist_ok=True)
+    env = environment(folder, spec)
+    output = ""
+    code = 0
+    for argv in steps:
+        code, text = await _execute(argv, folder, env)
+        output += text
+        if code != 0:
+            break
+    return code, output[-OUTPUT_LIMIT:]

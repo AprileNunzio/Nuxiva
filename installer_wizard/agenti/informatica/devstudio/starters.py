@@ -3,7 +3,7 @@ from textwrap import dedent
 
 from agenti.devstudio.starter_php import php_site
 
-KINDS = ("static_site", "php_site", "python_cli", "fastapi_service", "node_cli", "react_vite")
+KINDS = ("static_site", "php_site", "python_cli", "fastapi_service", "node_cli", "react_vite", "c_cli", "rust_cli", "go_cli")
 
 
 def _clean(text: str) -> str:
@@ -223,8 +223,74 @@ def _react(name: str) -> dict:
     }
 
 
+def _c_cli(name: str) -> dict:
+    return {
+        "main.c": _clean("""
+            #include <stdio.h>
+            #include <stdlib.h>
+
+            int main(void)
+            {
+                if (puts("ok") == EOF) {
+                    return EXIT_FAILURE;
+                }
+                return EXIT_SUCCESS;
+            }
+        """),
+    }
+
+
+def _rust_cli(name: str) -> dict:
+    return {
+        "Cargo.toml": _clean(f"""
+            [package]
+            name = "{name}"
+            version = "0.1.0"
+            edition = "2024"
+
+            [lints.rust]
+            unsafe_code = "forbid"
+        """),
+        "Cargo.lock": _clean(f"""
+            version = 4
+
+            [[package]]
+            name = "{name}"
+            version = "0.1.0"
+        """),
+        "src/main.rs": _clean("""
+            fn main() {
+                println!("ok");
+            }
+
+            #[cfg(test)]
+            mod tests {
+                #[test]
+                fn runs() {
+                    assert_eq!(1 + 1, 2);
+                }
+            }
+        """),
+    }
+
+
+def _go_cli(name: str) -> dict:
+    return {
+        "go.mod": f"module {name}\n\ngo 1.22\n",
+        "main.go": _clean("""
+            package main
+
+            import "fmt"
+
+            func main() {
+                fmt.Println("ok")
+            }
+        """),
+    }
+
+
 BUILDERS = {"static_site": _static, "php_site": php_site, "python_cli": _python_cli, "fastapi_service": _fastapi, "node_cli": _node_cli,
-            "react_vite": _react}
+            "react_vite": _react, "c_cli": _c_cli, "rust_cli": _rust_cli, "go_cli": _go_cli}
 
 
 def scaffold(kind: str, name: str) -> dict:

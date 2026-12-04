@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "test",
+    "./..."
+  ],
+  "binary": "go",
+  "env": {
+    "GOCACHE": "cache/go",
+    "GOFLAGS": "-mod=readonly",
+    "GOPROXY": "off",
+    "GOTOOLCHAIN": "local"
+  },
+  "id": "go_tests",
+  "needs_file": "go.mod",
+  "prepare": [
+    "cache"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "-I",
+    "{entry}"
+  ],
+  "binary": "python3",
+  "entry": ".py",
+  "id": "python_run"
+}

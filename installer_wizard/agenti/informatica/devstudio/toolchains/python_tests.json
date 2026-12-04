@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "-I",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    ".",
+    "-p",
+    "test_*.py"
+  ],
+  "binary": "python3",
+  "id": "python_tests"
+}
