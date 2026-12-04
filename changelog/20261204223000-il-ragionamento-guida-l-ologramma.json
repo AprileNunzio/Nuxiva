@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Il motore di ragionamento può guidare l'ologramma con la voce",
+    "en": "The reasoning engine can drive the hologram by voice",
+    "fr": "Le moteur de raisonnement peut piloter l'hologramme à la voix",
+    "es": "El motor de razonamiento puede manejar el holograma con la voz"
+  },
+  "features": [
+    {
+      "it": "Mostrare un oggetto, ingrandirlo, ruotarlo, separarne le parti o passare ad anatomia diventano strumenti scelti dal ragionamento, con qualunque formulazione e lingua, senza dipendere da frasi fisse.",
+      "en": "Showing an object, zooming, rotating, separating its parts or switching to anatomy become tools chosen by reasoning, with any wording and language, without relying on fixed phrases.",
+      "fr": "Afficher un objet, zoomer, tourner, séparer ses pièces ou passer en anatomie deviennent des outils choisis par le raisonnement, avec n'importe quelle formulation et langue, sans phrases fixes.",
+      "es": "Mostrar un objeto, ampliarlo, girarlo, separar sus piezas o pasar a anatomía son herramientas elegidas por el razonamiento, con cualquier formulación e idioma, sin frases fijas."
+    }
+  ]
+}

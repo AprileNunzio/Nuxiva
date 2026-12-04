@@ -3832,6 +3832,82 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "holo_show",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show the requested object or concept on the display as an interactive 3D hologram, choosing between a ready model, an exact scene or a fresh design.",
+   "inputs": [
+    {
+     "name": "subject",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "mode",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "lang",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "holo_view",
+   "version": 1,
+   "origin": "local",
+   "summary": "Move the view of the shown hologram: zoom, rotate, explode, collapse, animate, freeze or reset.",
+   "inputs": [
+    {
+     "name": "command",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "holo_mode",
+   "version": 1,
+   "origin": "local",
+   "summary": "Change the mode of the shown hologram: particles, realistic or anatomy with inner layers.",
+   "inputs": [
+    {
+     "name": "mode",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }
