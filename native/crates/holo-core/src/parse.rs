@@ -1,7 +1,7 @@
 use serde_json::{Map, Value};
 
 use crate::error::{HoloError, HoloResult};
-use crate::model::{MAX_LAYER, MAX_PARTS, MOTIONS, Part, Scene, Shape};
+use crate::model::{MAX_LAYER, MAX_PARTS, MAX_PROFILE, MOTIONS, Part, Scene, Shape};
 
 const LIMIT: f32 = 10_000.0;
 const MIN_HALF: f32 = 0.000_5;
@@ -55,8 +55,11 @@ pub fn scene_limited(raw: &Value, limit: usize) -> HoloResult<Scene> {
 
 fn part(map: &Map<String, Value>, source: Source, index: usize) -> Option<Part> {
     let kind = map.get("shape").and_then(Value::as_str)?;
-    let (shape, half, tube, soft) = match source {
-        Source::Particles => particle_shape(kind, vec3(map.get("size"), 1.0)),
+    let (shape, half, tube, soft, profile) = match source {
+        Source::Particles => {
+            let (shape, half, tube, soft) = particle_shape(kind, vec3(map.get("size"), 1.0));
+            (shape, half, tube, soft, Vec::new())
+        }
         Source::Model => model_shape(kind, map)?,
     };
     let at_key = if source == Source::Particles {
@@ -89,6 +92,7 @@ fn part(map: &Map<String, Value>, source: Source, index: usize) -> Option<Part> 
         shape,
         half: half.map(|v| v.max(MIN_HALF)),
         tube,
+        profile,
         at: vec3(map.get(at_key), 0.0),
         rot: vec3(map.get(rot_key), 0.0).map(|v| clamp(v, -360.0, 360.0)),
         color: color(map.get("color"), index),
@@ -125,7 +129,17 @@ fn particle_shape(kind: &str, s: [f32; 3]) -> (Shape, [f32; 3], f32, bool) {
     }
 }
 
-fn model_shape(kind: &str, map: &Map<String, Value>) -> Option<(Shape, [f32; 3], f32, bool)> {
+type ModelShape = (Shape, [f32; 3], f32, bool, Vec<[f32; 2]>);
+
+fn model_shape(kind: &str, map: &Map<String, Value>) -> Option<ModelShape> {
+    if let Some(found) = profiled(kind, map) {
+        return Some(found);
+    }
+    let (shape, half, tube, soft) = plain_shape(kind, map)?;
+    Some((shape, half, tube, soft, Vec::new()))
+}
+
+fn plain_shape(kind: &str, map: &Map<String, Value>) -> Option<(Shape, [f32; 3], f32, bool)> {
     let r = ["radius", "radius_top", "radius_bottom"]
         .iter()
         .filter_map(|key| map.get(*key).and_then(Value::as_f64))
@@ -239,4 +253,70 @@ fn motion(value: Option<&Value>) -> &'static str {
         .copied()
         .find(|m| *m == wanted)
         .unwrap_or("none")
+}
+
+fn points(map: &Map<String, Value>) -> Vec<[f32; 2]> {
+    map.get("profile")
+        .and_then(Value::as_array)
+        .map(|items| {
+            items
+                .iter()
+                .take(MAX_PROFILE)
+                .filter_map(|item| {
+                    let pair = item.as_array()?;
+                    let a = pair.first()?.as_f64()?;
+                    let b = pair.get(1)?.as_f64()?;
+                    Some([narrow(a), narrow(b)])
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+fn span(values: impl Iterator<Item = f32>) -> (f32, f32) {
+    values.fold((f32::MAX, f32::MIN), |(lo, hi), v| (lo.min(v), hi.max(v)))
+}
+
+fn profiled(kind: &str, map: &Map<String, Value>) -> Option<ModelShape> {
+    let raw = points(map);
+    match kind {
+        "lathe" if raw.len() >= 2 => {
+            let radii: Vec<f32> = raw.iter().map(|p| p[0].abs()).collect();
+            let rmax = radii.iter().copied().fold(0.0_f32, f32::max).max(MIN_HALF);
+            let (lo, hi) = span(raw.iter().map(|p| p[1]));
+            let half_y = ((hi - lo) * 0.5).max(MIN_HALF);
+            let mid = f32::midpoint(lo, hi);
+            let profile = raw
+                .iter()
+                .map(|p| [p[0].abs() / rmax, (p[1] - mid) / half_y])
+                .collect();
+            Some((Shape::Lathe, [rmax, half_y, rmax], 0.0, false, profile))
+        }
+        "extrude" if raw.len() >= 3 => {
+            let (x_lo, x_hi) = span(raw.iter().map(|p| p[0]));
+            let (z_lo, z_hi) = span(raw.iter().map(|p| p[1]));
+            let half_x = ((x_hi - x_lo) * 0.5).max(MIN_HALF);
+            let half_z = ((z_hi - z_lo) * 0.5).max(MIN_HALF);
+            let (mid_x, mid_z) = (f32::midpoint(x_lo, x_hi), f32::midpoint(z_lo, z_hi));
+            let height = map
+                .get("height")
+                .and_then(Value::as_f64)
+                .map_or(half_x.max(half_z) * 2.0, |v| {
+                    clamp(narrow(v).abs(), 0.0, LIMIT)
+                })
+                * 0.5;
+            let profile = raw
+                .iter()
+                .map(|p| [(p[0] - mid_x) / half_x, (p[1] - mid_z) / half_z])
+                .collect();
+            Some((
+                Shape::Extrude,
+                [half_x, height.max(MIN_HALF), half_z],
+                0.0,
+                false,
+                profile,
+            ))
+        }
+        _ => None,
+    }
 }

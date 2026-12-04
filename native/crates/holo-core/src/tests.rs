@@ -269,3 +269,49 @@ fn group_is_kept_sanitized_and_empty_when_missing() {
     assert_eq!(scene["parts"][0]["group"], "Ginocchio b");
     assert_eq!(scene["parts"][1]["group"], "");
 }
+
+#[test]
+fn lathe_profile_is_normalized_and_bounded() {
+    let scene = run(&json!({"parts": [
+        {"name": "vaso", "shape": "lathe", "profile": [[2, 0], [5, 4], [3, 10], [1e30, 12]]}
+    ]}));
+    let part = &scene["parts"][0];
+    assert_eq!(part["shape"], "lathe");
+    let profile = part["profile"].as_array().cloned().unwrap_or_default();
+    assert_eq!(profile.len(), 4);
+    for point in &profile {
+        assert!(
+            num(&point[0]) >= 0.0 && num(&point[0]) <= 1.0 + 1e-6,
+            "{point}"
+        );
+        assert!(num(&point[1]).abs() <= 1.0 + 1e-6, "{point}");
+    }
+}
+
+#[test]
+fn extrude_needs_a_polygon_and_lathe_needs_two_points() {
+    let ok = run(&json!({"parts": [
+        {"name": "piastra", "shape": "extrude", "height": 2, "profile": [[0, 0], [4, 0], [4, 2], [0, 2]]}
+    ]}));
+    assert_eq!(ok["parts"][0]["shape"], "extrude");
+    assert_eq!(ok["parts"][0]["profile"].as_array().map(Vec::len), Some(4));
+    let bad = prepare(
+        &json!({"parts": [
+            {"shape": "extrude", "profile": [[0, 0], [1, 1]]},
+            {"shape": "lathe", "profile": [[1, 1]]},
+            {"shape": "lathe", "profile": "x"}
+        ]})
+        .to_string(),
+    );
+    assert!(matches!(bad, Err(HoloError::NoParts)), "{bad:?}");
+}
+
+#[test]
+fn profile_points_are_capped() {
+    let many: Vec<Value> = (0..100).map(|i| json!([1 + i % 3, i])).collect();
+    let scene = run(&json!({"parts": [{"shape": "lathe", "profile": many}]}));
+    assert_eq!(
+        scene["parts"][0]["profile"].as_array().map(Vec::len),
+        Some(32)
+    );
+}

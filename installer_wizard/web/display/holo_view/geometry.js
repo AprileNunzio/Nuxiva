@@ -40,6 +40,20 @@
     return g;
   }
 
+  function lathe(THREE, profile) {
+    const points = profile.map(([r, y]) => new THREE.Vector2(Math.max(0, r), y));
+    return new THREE.LatheGeometry(points, SEG);
+  }
+
+  function extrude(THREE, profile) {
+    const shape = new THREE.Shape();
+    profile.forEach(([x, z], index) => (index ? shape.lineTo(x, -z) : shape.moveTo(x, -z)));
+    const g = new THREE.ExtrudeGeometry(shape, { depth: 2, bevelEnabled: false });
+    g.translate(0, 0, -1);
+    g.rotateX(-Math.PI / 2);
+    return g;
+  }
+
   function geometry(THREE, part) {
     const [hx, hy, hz] = part.half;
     const tube = Math.max(0.02, Math.min(0.9, part.tube || 0.25));
@@ -54,6 +68,8 @@
         g.rotateX(Math.PI / 2);
         return { g, s: [hx, hy / tube, hz] };
       }
+      case "lathe": return { g: lathe(THREE, part.profile || []), s: [hx, hy, hz] };
+      case "extrude": return { g: extrude(THREE, part.profile || []), s: [hx, hy, hz] };
       case "helix": return { g: new THREE.TubeGeometry(curve(THREE, "helix"), 360, tube, 12, false), s: [hx, hy, hz] };
       case "spiral": return { g: new THREE.TubeGeometry(curve(THREE, "spiral"), 240, tube, 10, false), s: [hx, hy / Math.max(tube, 0.01), hz] };
       default: return { g: new THREE.SphereGeometry(1, SEG, SEG / 2), s: [hx, hy, hz] };

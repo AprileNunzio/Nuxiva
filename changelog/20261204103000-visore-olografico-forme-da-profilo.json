@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Gli oggetti olografici possono avere forme tornite e sagome estruse, e c'è un banco di prova",
+    "en": "Holographic objects can have turned shapes and extruded outlines, and there is a test bench",
+    "fr": "Les objets holographiques peuvent avoir des formes tournées et des contours extrudés, et il y a un banc d'essai",
+    "es": "Los objetos holográficos pueden tener formas torneadas y siluetas extruidas, y hay un banco de pruebas"
+  },
+  "features": [
+    {
+      "it": "Oltre a scatole, cilindri e sfere, il progetto 3D usa forme per rivoluzione (bottiglie, vasi, ruote, cupole) e sagome piatte estruse (piastre, supporti, suole), con profili controllati e limitati.",
+      "en": "Besides boxes, cylinders and spheres, the 3D design uses revolved shapes (bottles, vases, wheels, domes) and extruded flat outlines (plates, brackets, soles), with validated and bounded profiles.",
+      "fr": "En plus des boîtes, cylindres et sphères, le projet 3D utilise des formes de révolution (bouteilles, vases, roues, dômes) et des contours plats extrudés (plaques, supports, semelles), avec des profils contrôlés et bornés.",
+      "es": "Además de cajas, cilindros y esferas, el proyecto 3D usa formas de revolución (botellas, jarrones, ruedas, cúpulas) y siluetas planas extruidas (placas, soportes, suelas), con perfiles controlados y acotados."
+    },
+    {
+      "it": "Un banco di prova ripetibile con 50 oggetti diversi misura etichette, descrizioni, gruppi, livelli e tempi e dà un punteggio, così la qualità si confronta invece di valutarla a sensazione.",
+      "en": "A repeatable test bench with 50 different objects measures labels, descriptions, groups, layers and timing and gives a score, so quality is compared instead of judged by feel.",
+      "fr": "Un banc d'essai reproductible avec 50 objets différents mesure étiquettes, descriptions, groupes, couches et temps et donne un score, pour comparer la qualité au lieu de la juger au ressenti.",
+      "es": "Un banco de pruebas repetible con 50 objetos distintos mide etiquetas, descripciones, grupos, capas y tiempos y da una puntuación, para comparar la calidad en lugar de juzgarla a ojo."
+    }
+  ]
+}

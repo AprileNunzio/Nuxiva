@@ -57,6 +57,18 @@ class PrepareTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             fallback.prepare({"parts": []})
 
+    def test_lathe_and_extrude_profiles_are_normalized_and_validated(self):
+        scene = fallback.prepare({"parts": [
+            {"name": "vaso", "shape": "lathe", "profile": [[2, 0], [5, 4], [3, 10], [1e30, 12]]},
+            {"name": "piastra", "shape": "extrude", "height": 2, "profile": [[0, 0], [4, 0], [4, 2], [0, 2]]},
+            {"shape": "lathe", "profile": [[1, 1]]}, {"shape": "extrude", "profile": "x"}]})
+        self.assertEqual([p["shape"] for p in scene["parts"]], ["lathe", "extrude"])
+        for point in scene["parts"][0]["profile"]:
+            self.assertTrue(0.0 <= point[0] <= 1.0 + 1e-6 and abs(point[1]) <= 1.0 + 1e-6)
+        self.assertEqual(len(scene["parts"][1]["profile"]), 4)
+        capped = fallback.prepare({"parts": [{"shape": "lathe", "profile": [[1 + i % 3, i] for i in range(100)]}]})
+        self.assertEqual(len(capped["parts"][0]["profile"]), 32)
+
     def test_group_is_sanitized_and_empty_when_missing(self):
         scene = fallback.prepare({"parts": [
             {"name": "a", "shape": "box", "size": [1, 1, 1], "group": "  Ginocchio <b>  "},
@@ -284,3 +296,26 @@ class HoloTouchTest(unittest.TestCase):
         result = subprocess.run(["node", str(check)], capture_output=True, text=True, timeout=60)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("ok", result.stdout)
+
+
+class HoloBenchTest(unittest.TestCase):
+    def test_score_rewards_rich_organized_scenes_and_runner_reports_failures(self):
+        from agenti.hands.holo.bench import runner, score
+
+        rich = fallback.prepare({"parts": [
+            {"name": f"p{i}", "label": f"Pezzo {i}", "info": "funzione", "group": f"G{i % 3}", "shape": ["box", "sphere", "cylinder", "cone", "torus"][i % 5],
+             "size": [1, 1, 1], "radius": 1, "height": 2, "position": [i % 4, i // 4, 0]} for i in range(24)]})
+        poor = fallback.prepare({"parts": [{"name": "a", "shape": "box", "size": [1, 1, 1]}]})
+        self.assertGreater(score.score(score.measure(rich)), score.score(score.measure(poor)) + 40)
+        self.assertEqual(len(runner.subjects()), 50)
+        self.assertEqual(len(set(runner.subjects())), 50)
+
+        async def design(subject, lang):
+            if subject == "treno":
+                raise ValueError("bad")
+            return rich
+
+        report = asyncio.run(runner.run("it", 3, design))
+        self.assertEqual(report["summary"]["failed"], 1)
+        self.assertEqual(report["summary"]["succeeded"], 2)
+        self.assertGreater(report["summary"]["mean_score"], 60)

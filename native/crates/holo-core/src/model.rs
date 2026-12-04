@@ -2,6 +2,7 @@ use serde::Serialize;
 
 pub const MAX_PARTS: usize = 96;
 pub const MAX_LAYER: u8 = 7;
+pub const MAX_PROFILE: usize = 32;
 pub const MOTIONS: [&str; 5] = ["none", "spin", "pulse", "orbit", "sway"];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -16,6 +17,8 @@ pub enum Shape {
     Torus,
     Helix,
     Spiral,
+    Lathe,
+    Extrude,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -27,6 +30,7 @@ pub struct Part {
     pub shape: Shape,
     pub half: [f32; 3],
     pub tube: f32,
+    pub profile: Vec<[f32; 2]>,
     pub at: [f32; 3],
     pub rot: [f32; 3],
     pub color: String,

@@ -23,6 +23,8 @@ PARTICLE = {
 FLOOR_Y = {"spiral": 0.01, "plane": 0.005, "disc": 0.01, "ring": 0.01, "orbit": 0.005}
 MOTIONS = ("none", "spin", "pulse", "orbit", "sway")
 MODEL = {"box", "wedge", "sphere", "cylinder", "cone", "capsule", "torus", "helix"}
+PROFILED = {"lathe": 2, "extrude": 3}
+MAX_PROFILE = 32
 
 
 def _num(value, default: float = 0.0) -> float:
@@ -57,6 +59,34 @@ def _particle(kind: str, size: list[float]) -> tuple[str, list[float], float, bo
     return shape, half, tube, soft
 
 
+def _points(part: dict) -> list[list[float]]:
+    raw = part.get("profile")
+    if not isinstance(raw, list):
+        return []
+    out = []
+    for item in raw[:MAX_PROFILE]:
+        if isinstance(item, (list, tuple)) and len(item) >= 2 and all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in item[:2]):
+            out.append([_num(item[0]), _num(item[1])])
+    return out
+
+
+def _profiled(kind: str, part: dict):
+    raw = _points(part)
+    if kind not in PROFILED or len(raw) < PROFILED[kind]:
+        return None
+    if kind == "lathe":
+        rmax = max([MIN_HALF, *[abs(p[0]) for p in raw]])
+        lo, hi = min(p[1] for p in raw), max(p[1] for p in raw)
+        half_y, mid = max((hi - lo) * 0.5, MIN_HALF), (lo + hi) * 0.5
+        return kind, [rmax, half_y, rmax], 0.0, False, [[abs(p[0]) / rmax, (p[1] - mid) / half_y] for p in raw]
+    x_lo, x_hi = min(p[0] for p in raw), max(p[0] for p in raw)
+    z_lo, z_hi = min(p[1] for p in raw), max(p[1] for p in raw)
+    half_x, half_z = max((x_hi - x_lo) * 0.5, MIN_HALF), max((z_hi - z_lo) * 0.5, MIN_HALF)
+    mid_x, mid_z = (x_lo + x_hi) * 0.5, (z_lo + z_hi) * 0.5
+    height = (abs(_num(part.get("height"), 0.0)) if "height" in part else max(half_x, half_z) * 2.0) * 0.5
+    return kind, [half_x, max(height, MIN_HALF), half_z], 0.0, False, [[(p[0] - mid_x) / half_x, (p[1] - mid_z) / half_z] for p in raw]
+
+
 def _model(kind: str, part: dict) -> tuple[str, list[float], float, bool] | None:
     if kind not in MODEL:
         return None
@@ -81,7 +111,13 @@ def _part(raw: dict, particles: bool, index: int) -> dict | None:
     kind = raw.get("shape")
     if not isinstance(kind, str):
         return None
-    found = _particle(kind, _vec(raw.get("size"), 1.0)) if particles else _model(kind, raw)
+    profile: list = []
+    if particles:
+        found = _particle(kind, _vec(raw.get("size"), 1.0))
+    else:
+        wide = _profiled(kind, raw)
+        found = wide[:4] if wide else _model(kind, raw)
+        profile = wide[4] if wide else []
     if found is None:
         return None
     shape, half, tube, soft = found
@@ -93,7 +129,7 @@ def _part(raw: dict, particles: bool, index: int) -> dict | None:
     rough_raw = raw.get("roughness")
     rough = max(0.02, min(1.0, _num(rough_raw))) if isinstance(rough_raw, (int, float)) and not isinstance(rough_raw, bool) else (0.22 if metal > 0.5 else 0.55)
     return {"name": name, "label": label or name, "info": _text(raw.get("info"), INFO_MAX), "group": _text(raw.get("group"), NAME_MAX), "shape": shape,
-            "half": [max(MIN_HALF, v) for v in half], "tube": tube, "at": _vec(raw.get("at" if particles else "position"), 0.0),
+            "half": [max(MIN_HALF, v) for v in half], "tube": tube, "profile": profile, "at": _vec(raw.get("at" if particles else "position"), 0.0),
             "rot": [max(-360.0, min(360.0, v)) for v in _vec(raw.get("rot" if particles else "rotation"), 0.0)],
             "color": _color(raw.get("color"), index), "metal": metal, "rough": rough, "soft": soft, "motion": raw.get("motion") if raw.get("motion") in MOTIONS else "none",
             "layer": int(max(0, min(MAX_LAYER, round(layer)))) if given else 0, "explode": [0.0, 0.0, 0.0], "_given": given}
