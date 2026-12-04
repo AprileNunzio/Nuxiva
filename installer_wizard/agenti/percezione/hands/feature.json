@@ -152,6 +152,30 @@
       "type": "text",
       "default": "5",
       "placeholder": "5"
+    },
+    {
+      "key": "NUXIVA_HOLO_STYLE",
+      "label": "Aspetto predefinito degli oggetti olografici",
+      "type": "select",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Automatico (ologramma, pieno se la scheda video è software)"
+        },
+        {
+          "value": "hologram",
+          "label": "Ologramma a linee"
+        },
+        {
+          "value": "blueprint",
+          "label": "Disegno tecnico"
+        },
+        {
+          "value": "solid",
+          "label": "Pieno realistico"
+        }
+      ]
     }
   ],
   "icon3d": "./icon.png",

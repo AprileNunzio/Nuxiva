@@ -69,13 +69,23 @@
     });
   }
 
+  const STYLES = ["solid", "hologram", "blueprint"];
+
+  function preferredStyle() {
+    let saved = "";
+    try { saved = localStorage.getItem(STYLE_KEY) || ""; } catch (err) { console.info("Stile non letto:", err.message); }
+    if (STYLES.includes(saved)) return saved;
+    const configured = String((window.NUXIVA_FACE || {}).holo_style || "auto");
+    if (STYLES.includes(configured)) return configured;
+    const gpu = (window.nuxivaPerf && window.nuxivaPerf.gpu) || "";
+    return /swiftshader|llvmpipe|software|nessuna/i.test(gpu) ? "solid" : "hologram";
+  }
+
   async function engine() {
     if (st.engine) return st.engine;
     if (!st.creating) {
       st.creating = window.NuxivaHoloScene.create(st.els.canvas, st.els.labels).then((made) => {
-        let saved = "solid";
-        try { saved = localStorage.getItem(STYLE_KEY) || "solid"; } catch (err) { console.info("Stile non letto:", err.message); }
-        st.look.textContent = T(`holo_style_${made.setStyle(saved)}`);
+        st.look.textContent = T(`holo_style_${made.setStyle(preferredStyle())}`);
         st.engine = made;
         return made;
       });

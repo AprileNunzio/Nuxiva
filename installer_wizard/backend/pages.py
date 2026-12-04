@@ -87,7 +87,8 @@ def face_options() -> dict:
             "hands": "0" if env.get("NUXIVA_VISION", "1") == "0" else hands,
             "hands_fps": int(choice("NUXIVA_HANDS_FPS", ("10", "20", "30"), "20")),
             "hands_count": int(choice("NUXIVA_HANDS_COUNT", ("1", "2"), "2")),
-            "hands_max_ms": int(choice("NUXIVA_HANDS_MAX_MS", ("30", "50", "90"), "50"))}
+            "hands_max_ms": int(choice("NUXIVA_HANDS_MAX_MS", ("30", "50", "90"), "50")),
+            "holo_style": choice("NUXIVA_HOLO_STYLE", ("auto", "solid", "hologram", "blueprint"), "auto")}
 
 
 def _assets(folder: Path, ext: str) -> list[str]:

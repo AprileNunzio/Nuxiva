@@ -19,6 +19,7 @@
     "NUXIVA_HOLO_GPU_URL": "Indirizzo del nodo GPU con Hunyuan3D-2 (rete locale, es. http://192.168.1.50:8081)",
     "NUXIVA_HOLO_GPU_TOKEN": "Token del nodo GPU (facoltativo, se protetto da un proxy)",
     "NUXIVA_MESHY_TOKEN": "Chiave API di Meshy per la generazione 3D in cloud (consuma crediti)",
-    "NUXIVA_HOLO_CLOUD_DAILY": "Massimo di modelli generati in cloud al giorno (0-50)"
+    "NUXIVA_HOLO_CLOUD_DAILY": "Massimo di modelli generati in cloud al giorno (0-50)",
+    "NUXIVA_HOLO_STYLE": "Aspetto predefinito degli oggetti olografici"
   }
 }

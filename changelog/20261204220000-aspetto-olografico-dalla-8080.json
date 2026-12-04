@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "L'aspetto degli oggetti olografici si sceglie dalla pagina 8080",
+    "en": "The look of holographic objects is chosen from page 8080",
+    "fr": "L'aspect des objets holographiques se choisit depuis la page 8080",
+    "es": "El aspecto de los objetos holográficos se elige desde la página 8080"
+  },
+  "features": [
+    {
+      "it": "Nelle funzionalità dei comandi con le mani si sceglie ologramma a linee, disegno tecnico o pieno realistico. In automatico si usa l'ologramma, e il pieno se la scheda video è software. La scelta fatta toccando il pulsante sul display ha la precedenza.",
+      "en": "In the hand commands features you choose line hologram, technical drawing or solid realistic. Automatic uses the hologram, and solid when the graphics card is software. The choice made by tapping the button on the display takes precedence.",
+      "fr": "Dans les fonctions des commandes à la main on choisit hologramme en lignes, dessin technique ou plein réaliste. En automatique on utilise l'hologramme, et le plein si la carte graphique est logicielle. Le choix fait en touchant le bouton sur l'écran a la priorité.",
+      "es": "En las funciones de los comandos con las manos se elige holograma de líneas, dibujo técnico o sólido realista. En automático se usa el holograma, y el sólido si la tarjeta gráfica es por software. La elección hecha tocando el botón en la pantalla tiene prioridad."
+    }
+  ]
+}

@@ -55,6 +55,13 @@ class FaceOptionsTest(unittest.TestCase):
             self.assertEqual(opts["hands"], "1")
             self.assertEqual(opts["hands_fps"], 30)
 
+    def test_holographic_style_setting_accepts_only_known_values(self):
+        with mock.patch.object(store, "active_model_url", return_value=None):
+            with mock.patch.dict(os.environ, {"NUXIVA_HOLO_STYLE": "blueprint"}, clear=False):
+                self.assertEqual(face_options()["holo_style"], "blueprint")
+            with mock.patch.dict(os.environ, {"NUXIVA_HOLO_STYLE": "rovina"}, clear=False):
+                self.assertEqual(face_options()["holo_style"], "auto")
+
 
 if __name__ == "__main__":
     unittest.main()
