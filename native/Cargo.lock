@@ -2454,6 +2454,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-meeting-core"
+version = "5.8.27"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-memory-core"
 version = "5.8.27"
 dependencies = [

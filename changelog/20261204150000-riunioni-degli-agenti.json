@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Gli esperti possono riunirsi con il CEO e confrontarsi fra loro",
+    "en": "Experts can meet with the CEO and discuss with each other",
+    "fr": "Les experts peuvent se réunir avec le CEO et échanger entre eux",
+    "es": "Los expertos pueden reunirse con el CEO y debatir entre ellos"
+  },
+  "features": [
+    {
+      "it": "Base delle riunioni: ogni esperto espone posizione, ragionamento e prove di calcolo, vede quelle degli altri, può obiettare o chiedere e chi è chiamato deve rispondere. Solo il CEO decide e chiude, con limiti di turni e spesa.",
+      "en": "Meeting foundation: each expert states position, reasoning and calculation evidence, sees the others', and can object or ask, and whoever is called must answer. Only the CEO decides and closes, within turn and spending limits.",
+      "fr": "Base des réunions : chaque expert expose position, raisonnement et preuves de calcul, voit celles des autres, peut objecter ou demander, et l'interpellé doit répondre. Seul le CEO décide et clôt, dans des limites de tours et de dépenses.",
+      "es": "Base de las reuniones: cada experto expone postura, razonamiento y pruebas de cálculo, ve las de los demás, puede objetar o preguntar y quien es interpelado debe responder. Solo el CEO decide y cierra, con límites de turnos y gasto."
+    }
+  ]
+}
