@@ -1,0 +1,32 @@
+{
+  "capabilities": [
+    "flussi utente",
+    "gerarchia visiva",
+    "accessibilità",
+    "componenti"
+  ],
+  "category": "informatica",
+  "description": "Progetta flussi utente, interfacce accessibili, design system e componenti web e mobile",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "interfacce",
+  "name": "Interfacce, UI e UX",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "interfaccia"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "interfacce_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

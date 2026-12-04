@@ -1,0 +1,31 @@
+{
+  "capabilities": [
+    "struttura narrativa",
+    "voce e tono",
+    "revisione"
+  ],
+  "category": "creativita",
+  "description": "Scrive sceneggiature, libri, articoli, manuali narrativi, discorsi e testi con voce coerente",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "scrittura",
+  "name": "Scrittura e storytelling",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "narrativa"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "scrittura_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

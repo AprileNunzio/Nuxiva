@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "sequenza di lavorazione",
+    "scelta di materiali e attrezzi",
+    "parametri di processo"
+  ],
+  "description": "Pianifica lavori di falegnameria fine, ceramica, oreficeria, pelle e vetro con parametri di processo citati",
+  "dictionary": {
+    "description": "Pianifica lavori di falegnameria fine, ceramica, oreficeria, pelle e vetro con parametri di processo citati",
+    "name": "Artigianato e lavorazioni speciali"
+  },
+  "meta": {
+    "locale": "fr"
+  },
+  "name": "Artigianato e lavorazioni speciali",
+  "scope": "features/artigianato"
+}

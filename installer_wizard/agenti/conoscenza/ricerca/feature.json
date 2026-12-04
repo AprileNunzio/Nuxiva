@@ -1,0 +1,31 @@
+{
+  "capabilities": [
+    "stato dell'arte",
+    "confronto di metodi",
+    "disegno sperimentale"
+  ],
+  "category": "conoscenza",
+  "description": "Sintetizza articoli, mappa lo stato dell'arte e progetta esperimenti citando le fonti",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "ricerca",
+  "name": "Ricerca scientifica e bibliografia",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "scientifico"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "ricerca_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

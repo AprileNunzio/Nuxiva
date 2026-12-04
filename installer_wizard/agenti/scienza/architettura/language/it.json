@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "distribuzione funzionale e volumi",
+    "computo metrico preliminare",
+    "struttura del modello BIM e livelli di dettaglio"
+  ],
+  "description": "Imposta spazi, distribuzione funzionale, volumi e computo metrico di un edificio con riferimenti normativi citati",
+  "dictionary": {
+    "description": "Imposta spazi, distribuzione funzionale, volumi e computo metrico di un edificio con riferimenti normativi citati",
+    "name": "Architettura e BIM"
+  },
+  "meta": {
+    "locale": "it"
+  },
+  "name": "Architettura e BIM",
+  "scope": "features/architettura"
+}

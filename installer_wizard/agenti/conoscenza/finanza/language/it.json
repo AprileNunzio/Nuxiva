@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "flussi di cassa",
+    "prezzi e margini",
+    "budget e ROI"
+  ],
+  "description": "Imposta flussi di cassa, prezzi, margini e budget con regole fiscali citate",
+  "dictionary": {
+    "description": "Imposta flussi di cassa, prezzi, margini e budget con regole fiscali citate",
+    "name": "Finanza e fisco"
+  },
+  "meta": {
+    "locale": "it"
+  },
+  "name": "Finanza e fisco",
+  "scope": "features/finanza"
+}

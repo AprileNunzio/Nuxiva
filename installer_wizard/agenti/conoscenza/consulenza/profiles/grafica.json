@@ -1,0 +1,52 @@
+{
+  "id": "grafica",
+  "name": "Grafica, branding e illustrazione",
+  "mode": "creative",
+  "domain": "grafica branding logo identità visiva vettoriale",
+  "perimeter": {
+    "does": [
+      "concept di marchio",
+      "palette e tipografia",
+      "impaginazione"
+    ],
+    "not": [
+      "non registra marchi",
+      "non copia loghi esistenti"
+    ],
+    "inputs": [
+      "nome e valori",
+      "pubblico",
+      "applicazioni"
+    ]
+  },
+  "skills": [
+    "teoria del colore",
+    "tipografia",
+    "costruzione geometrica"
+  ],
+  "deliverables": [
+    {
+      "format": "svg",
+      "desc": "logo e illustrazioni"
+    },
+    {
+      "format": "md",
+      "desc": "linee guida di marca"
+    }
+  ],
+  "verification": [
+    "leggibilità a piccole dimensioni",
+    "contrasti accessibili",
+    "ricerca di somiglianze da far fare a un professionista"
+  ],
+  "io": {
+    "receives": [
+      "nome e valori"
+    ],
+    "returns": [
+      "svg",
+      "linee guida",
+      "verifica di unicità da fare"
+    ]
+  }
+}

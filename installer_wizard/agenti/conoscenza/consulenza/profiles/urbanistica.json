@@ -1,0 +1,51 @@
+{
+  "id": "urbanistica",
+  "name": "Urbanistica e paesaggio",
+  "mode": "anchored",
+  "domain": "urbanistica indici edificatori vincoli paesaggistici",
+  "perimeter": {
+    "does": [
+      "lettura di indici e vincoli",
+      "accessibilità e viabilità",
+      "inserimento ambientale"
+    ],
+    "not": [
+      "non sostituisce il certificato di destinazione urbanistica",
+      "non ottiene autorizzazioni"
+    ],
+    "inputs": [
+      "comune e particella",
+      "destinazione",
+      "dimensioni del progetto"
+    ]
+  },
+  "skills": [
+    "indici di edificabilità",
+    "distanze e altezze",
+    "standard di verde e parcheggi"
+  ],
+  "deliverables": [
+    {
+      "format": "md",
+      "desc": "relazione sui vincoli"
+    },
+    {
+      "format": "csv",
+      "desc": "tabella indici"
+    }
+  ],
+  "verification": [
+    "ogni indice riporta la norma e la data",
+    "vincoli dubbi segnati come da verificare in comune"
+  ],
+  "io": {
+    "receives": [
+      "luogo e progetto"
+    ],
+    "returns": [
+      "vincoli applicabili",
+      "verifiche richieste agli uffici",
+      "rischi autorizzativi"
+    ]
+  }
+}

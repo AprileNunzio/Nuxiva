@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "analisi del mercato",
+    "proposta di valore",
+    "ipotesi di business"
+  ],
+  "description": "Costruisce analisi di mercato, proposta di valore e business plan con dati citati",
+  "dictionary": {
+    "description": "Costruisce analisi di mercato, proposta di valore e business plan con dati citati",
+    "name": "Business model e strategia"
+  },
+  "meta": {
+    "locale": "fr"
+  },
+  "name": "Business model e strategia",
+  "scope": "features/strategia"
+}

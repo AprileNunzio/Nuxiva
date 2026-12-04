@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "storyboard",
+    "ritmo di montaggio",
+    "piano di rendering"
+  ],
+  "description": "Prepara storyboard, montaggio, animazione 3D, motion graphics ed effetti",
+  "dictionary": {
+    "description": "Prepara storyboard, montaggio, animazione 3D, motion graphics ed effetti",
+    "name": "Video, animazione e motion graphics"
+  },
+  "meta": {
+    "locale": "fr"
+  },
+  "name": "Video, animazione e motion graphics",
+  "scope": "features/video"
+}

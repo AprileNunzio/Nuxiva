@@ -1,0 +1,32 @@
+{
+  "capabilities": [
+    "modelli e metodi numerici",
+    "pulizia e analisi dei dati",
+    "ottimizzazione",
+    "grafici corretti"
+  ],
+  "category": "informatica",
+  "description": "Costruisce modelli matematici, script di calcolo, analisi dei dati e visualizzazioni",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "dati",
+  "name": "Dati e simulazione numerica",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "analisidati"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "dati_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

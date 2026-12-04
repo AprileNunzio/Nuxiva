@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "lettura di indici e vincoli",
+    "accessibilità e viabilità",
+    "inserimento ambientale"
+  ],
+  "description": "Analizza indici edificatori, vincoli, viabilità e aree verdi di un'area citando le norme locali trovate",
+  "dictionary": {
+    "description": "Analizza indici edificatori, vincoli, viabilità e aree verdi di un'area citando le norme locali trovate",
+    "name": "Urbanistica e paesaggio"
+  },
+  "meta": {
+    "locale": "es"
+  },
+  "name": "Urbanistica e paesaggio",
+  "scope": "features/urbanistica"
+}

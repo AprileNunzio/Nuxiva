@@ -1,0 +1,51 @@
+{
+  "id": "artigianato",
+  "name": "Artigianato e lavorazioni speciali",
+  "mode": "anchored",
+  "domain": "falegnameria ceramica oreficeria pelletteria vetro lavorazione",
+  "perimeter": {
+    "does": [
+      "sequenza di lavorazione",
+      "scelta di materiali e attrezzi",
+      "parametri di processo"
+    ],
+    "not": [
+      "non sostituisce la pratica",
+      "non indica lavorazioni pericolose senza protezioni"
+    ],
+    "inputs": [
+      "oggetto",
+      "materiale",
+      "attrezzatura"
+    ]
+  },
+  "skills": [
+    "tecniche tradizionali",
+    "cotture e trattamenti",
+    "sicurezza di laboratorio"
+  ],
+  "deliverables": [
+    {
+      "format": "md",
+      "desc": "scheda di lavorazione"
+    },
+    {
+      "format": "csv",
+      "desc": "distinta e tempi"
+    }
+  ],
+  "verification": [
+    "temperature e tempi con fonte",
+    "dispositivi di protezione indicati"
+  ],
+  "io": {
+    "receives": [
+      "oggetto e materiale"
+    ],
+    "returns": [
+      "scheda",
+      "distinta",
+      "prove su campione"
+    ]
+  }
+}

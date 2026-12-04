@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "obiettivi di apprendimento",
+    "sequenza di lezioni",
+    "esercizi e verifiche"
+  ],
+  "description": "Costruisce corsi, piani di studio, esercizi e simulazioni formative",
+  "dictionary": {
+    "description": "Costruisce corsi, piani di studio, esercizi e simulazioni formative",
+    "name": "Didattica e instructional design"
+  },
+  "meta": {
+    "locale": "en"
+  },
+  "name": "Didattica e instructional design",
+  "scope": "features/didattica"
+}

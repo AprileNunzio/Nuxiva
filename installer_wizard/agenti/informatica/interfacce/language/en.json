@@ -1,0 +1,18 @@
+{
+  "capabilities": [
+    "flussi utente",
+    "gerarchia visiva",
+    "accessibilità",
+    "componenti"
+  ],
+  "description": "Progetta flussi utente, interfacce accessibili, design system e componenti web e mobile",
+  "dictionary": {
+    "description": "Progetta flussi utente, interfacce accessibili, design system e componenti web e mobile",
+    "name": "Interfacce, UI e UX"
+  },
+  "meta": {
+    "locale": "en"
+  },
+  "name": "Interfacce, UI e UX",
+  "scope": "features/interfacce"
+}

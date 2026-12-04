@@ -1,0 +1,31 @@
+{
+  "capabilities": [
+    "scelta di colture e cicli",
+    "bilancio idrico e nutrienti",
+    "clima della serra"
+  ],
+  "category": "scienza",
+  "description": "Progetta colture, serre, idroponica e irrigazione di precisione citando dati agronomici",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "agronomia",
+  "name": "Biotecnologia e agronomia",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "agronomico"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "agronomia_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

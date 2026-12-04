@@ -1,0 +1,16 @@
+{
+  "capabilities": [
+    "Consegne concrete con affermazioni legate alle fonti",
+    "Profilo a sei blocchi per ogni disciplina"
+  ],
+  "description": "Motore comune degli esperti senza calcolatore: profilo a sei blocchi, ricerca online, affermazioni con fonte e consegna concreta con dati mancanti e limiti",
+  "dictionary": {
+    "description": "Motore comune degli esperti senza calcolatore: profilo a sei blocchi, ricerca online, affermazioni con fonte e consegna concreta con dati mancanti e limiti",
+    "name": "Consulenza specialistica"
+  },
+  "meta": {
+    "locale": "en"
+  },
+  "name": "Consulenza specialistica",
+  "scope": "features/consulenza"
+}

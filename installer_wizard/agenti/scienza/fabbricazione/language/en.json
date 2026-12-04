@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "strategie e parametri di lavorazione",
+    "orientamento e supporti di stampa",
+    "preparazione file di taglio"
+  ],
+  "description": "Trasforma modelli in strategie di lavorazione, parametri di stampa 3D, taglio laser o fresatura",
+  "dictionary": {
+    "description": "Trasforma modelli in strategie di lavorazione, parametri di stampa 3D, taglio laser o fresatura",
+    "name": "CAM e fabbricazione digitale"
+  },
+  "meta": {
+    "locale": "en"
+  },
+  "name": "CAM e fabbricazione digitale",
+  "scope": "features/fabbricazione"
+}

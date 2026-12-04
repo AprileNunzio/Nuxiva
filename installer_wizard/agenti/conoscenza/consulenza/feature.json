@@ -1,0 +1,30 @@
+{
+  "capabilities": [
+    "Consegne concrete con affermazioni legate alle fonti",
+    "Profilo a sei blocchi per ogni disciplina"
+  ],
+  "category": "conoscenza",
+  "description": "Motore comune degli esperti senza calcolatore: profilo a sei blocchi, ricerca online, affermazioni con fonte e consegna concreta con dati mancanti e limiti",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "consulenza",
+  "name": "Consulenza specialistica",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "consulenza"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "consulenza_profili"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

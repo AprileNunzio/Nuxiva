@@ -1,0 +1,57 @@
+{
+  "id": "architettura_software",
+  "name": "Architettura software",
+  "mode": "anchored",
+  "domain": "architettura software database API sicurezza scalabilità",
+  "perimeter": {
+    "does": [
+      "scomposizione in moduli",
+      "modello dei dati",
+      "contratti API",
+      "modello di minaccia"
+    ],
+    "not": [
+      "non scrive tutto il codice",
+      "non misura carichi senza prove"
+    ],
+    "inputs": [
+      "requisiti",
+      "carico atteso",
+      "vincoli di sicurezza"
+    ]
+  },
+  "skills": [
+    "architettura pulita",
+    "modellazione dei dati",
+    "sicurezza applicativa"
+  ],
+  "deliverables": [
+    {
+      "format": "md",
+      "desc": "documento di architettura"
+    },
+    {
+      "format": "yaml",
+      "desc": "contratto API"
+    },
+    {
+      "format": "sql",
+      "desc": "schema dei dati"
+    }
+  ],
+  "verification": [
+    "ogni requisito ha un modulo responsabile",
+    "ogni endpoint ha controlli di accesso",
+    "prove di carico richieste"
+  ],
+  "io": {
+    "receives": [
+      "requisiti"
+    ],
+    "returns": [
+      "architettura",
+      "API",
+      "rischi aperti"
+    ]
+  }
+}

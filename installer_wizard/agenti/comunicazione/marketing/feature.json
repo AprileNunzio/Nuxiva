@@ -1,0 +1,31 @@
+{
+  "capabilities": [
+    "segmenti e messaggi",
+    "funnel",
+    "calendario campagne"
+  ],
+  "category": "comunicazione",
+  "description": "Disegna funnel, campagne, SEO e canali di distribuzione",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "marketing",
+  "name": "Marketing e crescita",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "crescitacommerciale"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "marketing_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

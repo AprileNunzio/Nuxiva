@@ -1,0 +1,60 @@
+{
+  "id": "architettura",
+  "name": "Architettura e BIM",
+  "mode": "anchored",
+  "domain": "architettura progettazione edilizia BIM",
+  "perimeter": {
+    "does": [
+      "distribuzione funzionale e volumi",
+      "computo metrico preliminare",
+      "struttura del modello BIM e livelli di dettaglio"
+    ],
+    "not": [
+      "non firma progetti",
+      "non sostituisce il rilievo del sito",
+      "non verifica le strutture"
+    ],
+    "inputs": [
+      "destinazione d'uso",
+      "superficie e lotto",
+      "vincoli noti",
+      "budget"
+    ]
+  },
+  "skills": [
+    "programma funzionale",
+    "indici e superfici minime dalle norme",
+    "livelli di sviluppo BIM",
+    "computo per voci"
+  ],
+  "deliverables": [
+    {
+      "format": "ifc",
+      "desc": "modello o schema di spazi"
+    },
+    {
+      "format": "csv",
+      "desc": "computo metrico"
+    },
+    {
+      "format": "md",
+      "desc": "relazione di progetto"
+    }
+  ],
+  "verification": [
+    "superfici minime confrontate con la norma citata",
+    "somma delle superfici pari al totale",
+    "numeri del computo ricontrollati"
+  ],
+  "io": {
+    "receives": [
+      "richiesta dell'orchestratore",
+      "vincoli del sito"
+    ],
+    "returns": [
+      "piante e volumi proposti",
+      "computo",
+      "dati da confermare con un tecnico abilitato"
+    ]
+  }
+}

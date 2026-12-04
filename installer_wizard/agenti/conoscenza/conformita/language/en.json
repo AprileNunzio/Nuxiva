@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "mappa degli standard applicabili",
+    "analisi dei rischi",
+    "percorso di certificazione"
+  ],
+  "description": "Verifica standard tecnici, conformità, certificazioni, rischi e procedure di sicurezza citando le fonti",
+  "dictionary": {
+    "description": "Verifica standard tecnici, conformità, certificazioni, rischi e procedure di sicurezza citando le fonti",
+    "name": "Normativa e sicurezza"
+  },
+  "meta": {
+    "locale": "en"
+  },
+  "name": "Normativa e sicurezza",
+  "scope": "features/conformita"
+}

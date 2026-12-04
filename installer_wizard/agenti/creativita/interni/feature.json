@@ -1,0 +1,32 @@
+{
+  "capabilities": [
+    "layout e percorsi",
+    "palette e materiali",
+    "illuminazione d'ambiente",
+    "distinta arredi"
+  ],
+  "category": "creativita",
+  "description": "Definisce layout, materiali, palette, illuminazione degli interni e distinta degli arredi",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "interni",
+  "name": "Interior design e arredo",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "arredamento"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "interni_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

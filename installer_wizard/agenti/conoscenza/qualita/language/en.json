@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "incongruenze tra documenti",
+    "piani di prova",
+    "manuali e specifiche"
+  ],
+  "description": "Controlla le incongruenze tra gli esperti e scrive piani di collaudo, manuali d'uso e specifiche tecniche",
+  "dictionary": {
+    "description": "Controlla le incongruenze tra gli esperti e scrive piani di collaudo, manuali d'uso e specifiche tecniche",
+    "name": "Qualità, collaudo e documentazione"
+  },
+  "meta": {
+    "locale": "en"
+  },
+  "name": "Qualità, collaudo e documentazione",
+  "scope": "features/qualita"
+}

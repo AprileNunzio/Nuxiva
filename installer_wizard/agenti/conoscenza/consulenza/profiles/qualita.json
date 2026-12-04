@@ -1,0 +1,49 @@
+{
+  "id": "qualita",
+  "name": "Qualità, collaudo e documentazione",
+  "mode": "anchored",
+  "domain": "piano di collaudo qualità manuale d'uso specifiche tecniche",
+  "perimeter": {
+    "does": [
+      "incongruenze tra documenti",
+      "piani di prova",
+      "manuali e specifiche"
+    ],
+    "not": [
+      "non sostituisce le prove fisiche"
+    ],
+    "inputs": [
+      "documenti degli esperti",
+      "requisiti"
+    ]
+  },
+  "skills": [
+    "tracciabilità dei requisiti",
+    "piani di prova",
+    "scrittura tecnica"
+  ],
+  "deliverables": [
+    {
+      "format": "md",
+      "desc": "manuale o specifica"
+    },
+    {
+      "format": "csv",
+      "desc": "matrice requisiti-prove"
+    }
+  ],
+  "verification": [
+    "ogni requisito ha una prova",
+    "valori coerenti tra i documenti"
+  ],
+  "io": {
+    "receives": [
+      "output degli esperti"
+    ],
+    "returns": [
+      "piano di collaudo",
+      "manuale",
+      "incongruenze trovate"
+    ]
+  }
+}

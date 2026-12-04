@@ -1,0 +1,18 @@
+{
+  "capabilities": [
+    "scomposizione in moduli",
+    "modello dei dati",
+    "contratti API",
+    "modello di minaccia"
+  ],
+  "description": "Definisce struttura del sistema, dati, API, sicurezza e stack tecnologico con confronti citati",
+  "dictionary": {
+    "description": "Definisce struttura del sistema, dati, API, sicurezza e stack tecnologico con confronti citati",
+    "name": "Architettura software"
+  },
+  "meta": {
+    "locale": "fr"
+  },
+  "name": "Architettura software",
+  "scope": "features/architettura_software"
+}

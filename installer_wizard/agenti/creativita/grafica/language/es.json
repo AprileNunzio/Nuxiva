@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "concept di marchio",
+    "palette e tipografia",
+    "impaginazione"
+  ],
+  "description": "Crea loghi, identità visiva, impaginazione e illustrazioni vettoriali",
+  "dictionary": {
+    "description": "Crea loghi, identità visiva, impaginazione e illustrazioni vettoriali",
+    "name": "Grafica, branding e illustrazione"
+  },
+  "meta": {
+    "locale": "es"
+  },
+  "name": "Grafica, branding e illustrazione",
+  "scope": "features/grafica"
+}

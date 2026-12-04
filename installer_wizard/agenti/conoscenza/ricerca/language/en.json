@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "stato dell'arte",
+    "confronto di metodi",
+    "disegno sperimentale"
+  ],
+  "description": "Sintetizza articoli, mappa lo stato dell'arte e progetta esperimenti citando le fonti",
+  "dictionary": {
+    "description": "Sintetizza articoli, mappa lo stato dell'arte e progetta esperimenti citando le fonti",
+    "name": "Ricerca scientifica e bibliografia"
+  },
+  "meta": {
+    "locale": "en"
+  },
+  "name": "Ricerca scientifica e bibliografia",
+  "scope": "features/ricerca"
+}

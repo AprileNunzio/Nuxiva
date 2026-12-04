@@ -1,0 +1,31 @@
+{
+  "capabilities": [
+    "storyboard",
+    "ritmo di montaggio",
+    "piano di rendering"
+  ],
+  "category": "multimedia",
+  "description": "Prepara storyboard, montaggio, animazione 3D, motion graphics ed effetti",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "video",
+  "name": "Video, animazione e motion graphics",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "audiovisivo"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "video_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

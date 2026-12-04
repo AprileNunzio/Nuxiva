@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "struttura musicale",
+    "arrangiamento",
+    "sintesi e montaggio audio"
+  ],
+  "description": "Compone, arrangia, progetta suoni, podcast ed effetti audio",
+  "dictionary": {
+    "description": "Compone, arrangia, progetta suoni, podcast ed effetti audio",
+    "name": "Audio, musica e sound design"
+  },
+  "meta": {
+    "locale": "it"
+  },
+  "name": "Audio, musica e sound design",
+  "scope": "features/suono"
+}

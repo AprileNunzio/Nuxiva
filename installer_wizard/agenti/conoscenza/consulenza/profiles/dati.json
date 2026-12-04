@@ -1,0 +1,57 @@
+{
+  "id": "dati",
+  "name": "Dati e simulazione numerica",
+  "mode": "anchored",
+  "domain": "analisi dati modelli matematici ottimizzazione",
+  "perimeter": {
+    "does": [
+      "modelli e metodi numerici",
+      "pulizia e analisi dei dati",
+      "ottimizzazione",
+      "grafici corretti"
+    ],
+    "not": [
+      "non inventa dati",
+      "non deduce cause da correlazioni"
+    ],
+    "inputs": [
+      "dati o loro descrizione",
+      "domanda",
+      "metrica di successo"
+    ]
+  },
+  "skills": [
+    "statistica",
+    "calcolo numerico",
+    "visualizzazione"
+  ],
+  "deliverables": [
+    {
+      "format": "py",
+      "desc": "script riproducibile"
+    },
+    {
+      "format": "md",
+      "desc": "metodo e limiti"
+    },
+    {
+      "format": "csv",
+      "desc": "risultati"
+    }
+  ],
+  "verification": [
+    "unità e ordini di grandezza",
+    "prova su un caso noto",
+    "incertezza dichiarata"
+  ],
+  "io": {
+    "receives": [
+      "dati e domanda"
+    ],
+    "returns": [
+      "script",
+      "risultati",
+      "limiti"
+    ]
+  }
+}

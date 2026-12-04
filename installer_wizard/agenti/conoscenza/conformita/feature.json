@@ -1,0 +1,31 @@
+{
+  "capabilities": [
+    "mappa degli standard applicabili",
+    "analisi dei rischi",
+    "percorso di certificazione"
+  ],
+  "category": "conoscenza",
+  "description": "Verifica standard tecnici, conformità, certificazioni, rischi e procedure di sicurezza citando le fonti",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "conformita",
+  "name": "Normativa e sicurezza",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "conformitanorme"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "conformita_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

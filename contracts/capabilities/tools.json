@@ -4248,6 +4248,616 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "consulenza_profili",
+   "version": 1,
+   "origin": "local",
+   "summary": "List the specialist disciplines with their six block profile.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "architettura_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'architettura' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "urbanistica_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'urbanistica' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "interni_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'interni' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "simulazione_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'simulazione' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "fabbricazione_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'fabbricazione' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "design_industriale_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'design_industriale' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "plc_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'plc' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "architettura_software_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'architettura_software' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "interfacce_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'interfacce' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "servizi_cloud_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'servizi_cloud' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "dati_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'dati' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "agronomia_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'agronomia' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "conformita_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'conformita' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "qualita_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'qualita' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "legale_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'legale' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "strategia_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'strategia' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "finanza_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'finanza' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "marketing_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'marketing' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "scrittura_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'scrittura' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "grafica_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'grafica' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "suono_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'suono' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "video_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'video' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "moda_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'moda' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "artigianato_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'artigianato' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "didattica_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'didattica' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "ricerca_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'ricerca' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "processi_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'processi' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

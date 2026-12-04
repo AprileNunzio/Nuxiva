@@ -1,0 +1,51 @@
+{
+  "id": "strategia",
+  "name": "Business model e strategia",
+  "mode": "anchored",
+  "domain": "business model analisi di mercato posizionamento business plan",
+  "perimeter": {
+    "does": [
+      "analisi del mercato",
+      "proposta di valore",
+      "ipotesi di business"
+    ],
+    "not": [
+      "non garantisce risultati",
+      "non inventa dimensioni di mercato"
+    ],
+    "inputs": [
+      "idea",
+      "mercato",
+      "risorse"
+    ]
+  },
+  "skills": [
+    "segmentazione",
+    "modelli di ricavo",
+    "analisi dei concorrenti"
+  ],
+  "deliverables": [
+    {
+      "format": "md",
+      "desc": "business plan"
+    },
+    {
+      "format": "csv",
+      "desc": "ipotesi con fonte"
+    }
+  ],
+  "verification": [
+    "ogni cifra di mercato ha fonte e anno",
+    "ipotesi separate dai dati"
+  ],
+  "io": {
+    "receives": [
+      "idea e mercato"
+    ],
+    "returns": [
+      "piano",
+      "ipotesi da validare",
+      "rischi"
+    ]
+  }
+}

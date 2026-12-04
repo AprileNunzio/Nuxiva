@@ -1,0 +1,55 @@
+{
+  "id": "suono",
+  "name": "Audio, musica e sound design",
+  "mode": "creative",
+  "domain": "musica composizione sound design podcast audio",
+  "perimeter": {
+    "does": [
+      "struttura musicale",
+      "arrangiamento",
+      "sintesi e montaggio audio"
+    ],
+    "not": [
+      "non riproduce brani esistenti",
+      "non gestisce diritti"
+    ],
+    "inputs": [
+      "genere",
+      "durata",
+      "strumenti disponibili"
+    ]
+  },
+  "skills": [
+    "armonia e ritmo",
+    "sintesi",
+    "mixaggio"
+  ],
+  "deliverables": [
+    {
+      "format": "md",
+      "desc": "partitura in testo e istruzioni di mix"
+    },
+    {
+      "format": "py",
+      "desc": "script di sintesi"
+    },
+    {
+      "format": "json",
+      "desc": "parametri di mix"
+    }
+  ],
+  "verification": [
+    "tonalità e tempo coerenti",
+    "livelli senza clipping"
+  ],
+  "io": {
+    "receives": [
+      "genere e durata"
+    ],
+    "returns": [
+      "struttura e parametri",
+      "script",
+      "verifica d'ascolto"
+    ]
+  }
+}

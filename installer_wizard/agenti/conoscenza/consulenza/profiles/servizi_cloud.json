@@ -1,0 +1,57 @@
+{
+  "id": "servizi_cloud",
+  "name": "Backend e DevOps",
+  "mode": "anchored",
+  "domain": "backend DevOps container CI/CD cloud",
+  "perimeter": {
+    "does": [
+      "servizi e code",
+      "pipeline di rilascio",
+      "infrastruttura come codice",
+      "osservabilità"
+    ],
+    "not": [
+      "non distribuisce in produzione",
+      "non gestisce segreti in chiaro"
+    ],
+    "inputs": [
+      "servizi richiesti",
+      "ambiente",
+      "vincoli di costo"
+    ]
+  },
+  "skills": [
+    "container",
+    "integrazione continua",
+    "sicurezza della catena di fornitura"
+  ],
+  "deliverables": [
+    {
+      "format": "yaml",
+      "desc": "pipeline e manifest"
+    },
+    {
+      "format": "md",
+      "desc": "runbook"
+    },
+    {
+      "format": "py",
+      "desc": "servizi di esempio"
+    }
+  ],
+  "verification": [
+    "nessun segreto nei file",
+    "immagini fissate per versione",
+    "piano di ripristino provato"
+  ],
+  "io": {
+    "receives": [
+      "architettura"
+    ],
+    "returns": [
+      "servizi",
+      "pipeline",
+      "costi stimati"
+    ]
+  }
+}

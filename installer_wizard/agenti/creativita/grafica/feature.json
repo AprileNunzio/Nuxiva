@@ -1,0 +1,31 @@
+{
+  "capabilities": [
+    "concept di marchio",
+    "palette e tipografia",
+    "impaginazione"
+  ],
+  "category": "creativita",
+  "description": "Crea loghi, identità visiva, impaginazione e illustrazioni vettoriali",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "grafica",
+  "name": "Grafica, branding e illustrazione",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "identitavisiva"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "grafica_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

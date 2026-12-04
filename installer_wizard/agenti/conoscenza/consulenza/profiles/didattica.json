@@ -1,0 +1,50 @@
+{
+  "id": "didattica",
+  "name": "Didattica e instructional design",
+  "mode": "creative",
+  "domain": "didattica instructional design corsi piani di studio",
+  "perimeter": {
+    "does": [
+      "obiettivi di apprendimento",
+      "sequenza di lezioni",
+      "esercizi e verifiche"
+    ],
+    "not": [
+      "non certifica competenze"
+    ],
+    "inputs": [
+      "pubblico",
+      "livello di partenza",
+      "durata"
+    ]
+  },
+  "skills": [
+    "tassonomie degli obiettivi",
+    "progressione",
+    "valutazione"
+  ],
+  "deliverables": [
+    {
+      "format": "md",
+      "desc": "piano del corso"
+    },
+    {
+      "format": "csv",
+      "desc": "esercizi e rubriche"
+    }
+  ],
+  "verification": [
+    "ogni obiettivo ha una verifica",
+    "carico orario coerente con la durata"
+  ],
+  "io": {
+    "receives": [
+      "pubblico e obiettivi"
+    ],
+    "returns": [
+      "corso",
+      "verifiche",
+      "pilota da provare"
+    ]
+  }
+}

@@ -34,6 +34,7 @@ COMPONENTS: tuple[Component, ...] = (
     Component("agency_foresight_report", "Analista delle previsioni", "Agenzia di progetti", "deep", "Spiega i risultati delle simulazioni con i numeri reali e l'incertezza."),
     Component("meeting", "Riunioni di progetto", "Agenzia di progetti", "deep", "Il CEO sceglie gli esperti e li fa discutere, calcolare e decidere in riunione."),
     Component("holo", "Progettista olografico", "Servizi", "deep", "Disegna gli oggetti olografici dalla richiesta o da ciò che si vede con la webcam."),
+    Component("consulenza", "Consulenza specialistica", "Servizi", "deep", "Scrive le consegne degli esperti senza calcolatore: progetti, piani, testi e specifiche legati alle fonti trovate."),
     Component("sourcing", "Approvvigionamento e componenti", "Servizi", "deep", "Estrae dalle fonti trovate online componenti, materiali, prezzi e collegamenti, scartando ciò che le fonti non dicono."),
     Component("firewall", "Analista di sicurezza di rete", "Servizi", "deep", "Valuta gli allarmi del firewall e propone contromisure."),
     Component("skills", "Abilità", "Servizi", "studio", "Generazione di nuove abilità."),

@@ -1,0 +1,31 @@
+{
+  "capabilities": [
+    "sequenza di lavorazione",
+    "scelta di materiali e attrezzi",
+    "parametri di processo"
+  ],
+  "category": "creativita",
+  "description": "Pianifica lavori di falegnameria fine, ceramica, oreficeria, pelle e vetro con parametri di processo citati",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "artigianato",
+  "name": "Artigianato e lavorazioni speciali",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "artigiano"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "artigianato_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

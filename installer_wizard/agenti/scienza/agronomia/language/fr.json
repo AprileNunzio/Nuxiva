@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "scelta di colture e cicli",
+    "bilancio idrico e nutrienti",
+    "clima della serra"
+  ],
+  "description": "Progetta colture, serre, idroponica e irrigazione di precisione citando dati agronomici",
+  "dictionary": {
+    "description": "Progetta colture, serre, idroponica e irrigazione di precisione citando dati agronomici",
+    "name": "Biotecnologia e agronomia"
+  },
+  "meta": {
+    "locale": "fr"
+  },
+  "name": "Biotecnologia e agronomia",
+  "scope": "features/agronomia"
+}

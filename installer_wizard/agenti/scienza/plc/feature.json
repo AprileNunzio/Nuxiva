@@ -1,0 +1,31 @@
+{
+  "capabilities": [
+    "logica di controllo",
+    "scelta di sensori e attuatori",
+    "funzioni di sicurezza"
+  ],
+  "category": "scienza",
+  "description": "Progetta logica PLC, quadri, sensori, attuatori e sicurezza macchine citando le norme applicabili",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "plc",
+  "name": "Automazione industriale e PLC",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "automazplc"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "plc_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

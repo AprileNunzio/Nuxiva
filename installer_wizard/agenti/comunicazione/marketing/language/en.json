@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "segmenti e messaggi",
+    "funnel",
+    "calendario campagne"
+  ],
+  "description": "Disegna funnel, campagne, SEO e canali di distribuzione",
+  "dictionary": {
+    "description": "Disegna funnel, campagne, SEO e canali di distribuzione",
+    "name": "Marketing e crescita"
+  },
+  "meta": {
+    "locale": "en"
+  },
+  "name": "Marketing e crescita",
+  "scope": "features/marketing"
+}

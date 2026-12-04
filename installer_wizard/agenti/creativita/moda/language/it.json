@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "costruzione di cartamodelli",
+    "scelta dei tessuti",
+    "fasi di confezione"
+  ],
+  "description": "Prepara cartamodelli, tagli, scelta di filati e tessuti e fasi di confezione",
+  "dictionary": {
+    "description": "Prepara cartamodelli, tagli, scelta di filati e tessuti e fasi di confezione",
+    "name": "Moda e modellistica tessile"
+  },
+  "meta": {
+    "locale": "it"
+  },
+  "name": "Moda e modellistica tessile",
+  "scope": "features/moda"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "finanza",
+  "name": "Finanza e fisco",
+  "mode": "anchored",
+  "domain": "finanza flussi di cassa pricing margini fiscalità",
+  "perimeter": {
+    "does": [
+      "flussi di cassa",
+      "prezzi e margini",
+      "budget e ROI"
+    ],
+    "not": [
+      "non è consulenza fiscale",
+      "non fa dichiarazioni"
+    ],
+    "inputs": [
+      "ricavi e costi",
+      "paese",
+      "orizzonte"
+    ]
+  },
+  "skills": [
+    "valore attuale netto",
+    "punto di pareggio",
+    "struttura dei costi"
+  ],
+  "deliverables": [
+    {
+      "format": "csv",
+      "desc": "flussi mensili"
+    },
+    {
+      "format": "md",
+      "desc": "ipotesi e sensibilità"
+    }
+  ],
+  "verification": [
+    "i totali tornano",
+    "prova di sensibilità sulle ipotesi principali"
+  ],
+  "io": {
+    "receives": [
+      "ricavi e costi"
+    ],
+    "returns": [
+      "flussi",
+      "indicatori",
+      "punti da far vedere a un commercialista"
+    ]
+  }
+}

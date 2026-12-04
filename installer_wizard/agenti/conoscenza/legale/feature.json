@@ -1,0 +1,31 @@
+{
+  "capabilities": [
+    "bozze di clausole",
+    "mappa dei diritti",
+    "adempimenti privacy"
+  ],
+  "category": "conoscenza",
+  "description": "Prepara bozze di contratti, termini, privacy e analisi di proprietà intellettuale con fonti citate",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "legale",
+  "name": "Legale e contrattualistica",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "giuridico"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "legale_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

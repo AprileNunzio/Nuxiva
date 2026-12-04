@@ -1,0 +1,32 @@
+{
+  "capabilities": [
+    "servizi e code",
+    "pipeline di rilascio",
+    "infrastruttura come codice",
+    "osservabilità"
+  ],
+  "category": "informatica",
+  "description": "Progetta servizi, automazioni, container, pipeline CI/CD e infrastruttura cloud sicura",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "servizi_cloud",
+  "name": "Backend e DevOps",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "backenddev"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "servizi_cloud_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

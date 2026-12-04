@@ -1,0 +1,18 @@
+{
+  "capabilities": [
+    "layout e percorsi",
+    "palette e materiali",
+    "illuminazione d'ambiente",
+    "distinta arredi"
+  ],
+  "description": "Definisce layout, materiali, palette, illuminazione degli interni e distinta degli arredi",
+  "dictionary": {
+    "description": "Definisce layout, materiali, palette, illuminazione degli interni e distinta degli arredi",
+    "name": "Interior design e arredo"
+  },
+  "meta": {
+    "locale": "fr"
+  },
+  "name": "Interior design e arredo",
+  "scope": "features/interni"
+}

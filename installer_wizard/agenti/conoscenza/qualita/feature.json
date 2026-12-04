@@ -1,0 +1,31 @@
+{
+  "capabilities": [
+    "incongruenze tra documenti",
+    "piani di prova",
+    "manuali e specifiche"
+  ],
+  "category": "conoscenza",
+  "description": "Controlla le incongruenze tra gli esperti e scrive piani di collaudo, manuali d'uso e specifiche tecniche",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "qualita",
+  "name": "Qualità, collaudo e documentazione",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "collaudodoc"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "qualita_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

@@ -1,0 +1,31 @@
+{
+  "capabilities": [
+    "costruzione di cartamodelli",
+    "scelta dei tessuti",
+    "fasi di confezione"
+  ],
+  "category": "creativita",
+  "description": "Prepara cartamodelli, tagli, scelta di filati e tessuti e fasi di confezione",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "moda",
+  "name": "Moda e modellistica tessile",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "modellistica"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "moda_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

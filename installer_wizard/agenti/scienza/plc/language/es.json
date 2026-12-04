@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "logica di controllo",
+    "scelta di sensori e attuatori",
+    "funzioni di sicurezza"
+  ],
+  "description": "Progetta logica PLC, quadri, sensori, attuatori e sicurezza macchine citando le norme applicabili",
+  "dictionary": {
+    "description": "Progetta logica PLC, quadri, sensori, attuatori e sicurezza macchine citando le norme applicabili",
+    "name": "Automazione industriale e PLC"
+  },
+  "meta": {
+    "locale": "es"
+  },
+  "name": "Automazione industriale e PLC",
+  "scope": "features/plc"
+}

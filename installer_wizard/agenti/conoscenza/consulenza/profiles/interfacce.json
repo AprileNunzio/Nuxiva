@@ -1,0 +1,55 @@
+{
+  "id": "interfacce",
+  "name": "Interfacce, UI e UX",
+  "mode": "creative",
+  "domain": "interfacce UI UX accessibilità design system",
+  "perimeter": {
+    "does": [
+      "flussi utente",
+      "gerarchia visiva",
+      "accessibilità",
+      "componenti"
+    ],
+    "not": [
+      "non sostituisce i test con utenti"
+    ],
+    "inputs": [
+      "utenti",
+      "compiti principali",
+      "piattaforme"
+    ]
+  },
+  "skills": [
+    "linee guida di accessibilità",
+    "design system",
+    "responsive"
+  ],
+  "deliverables": [
+    {
+      "format": "md",
+      "desc": "flussi e specifiche"
+    },
+    {
+      "format": "html",
+      "desc": "prototipo statico"
+    },
+    {
+      "format": "json",
+      "desc": "token di design"
+    }
+  ],
+  "verification": [
+    "contrasti e dimensioni dei bersagli controllati",
+    "ogni testo con chiave di traduzione"
+  ],
+  "io": {
+    "receives": [
+      "utenti e compiti"
+    ],
+    "returns": [
+      "flussi",
+      "componenti",
+      "test di usabilità da fare"
+    ]
+  }
+}

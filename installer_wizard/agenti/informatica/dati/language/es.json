@@ -1,0 +1,18 @@
+{
+  "capabilities": [
+    "modelli e metodi numerici",
+    "pulizia e analisi dei dati",
+    "ottimizzazione",
+    "grafici corretti"
+  ],
+  "description": "Costruisce modelli matematici, script di calcolo, analisi dei dati e visualizzazioni",
+  "dictionary": {
+    "description": "Costruisce modelli matematici, script di calcolo, analisi dei dati e visualizzazioni",
+    "name": "Dati e simulazione numerica"
+  },
+  "meta": {
+    "locale": "es"
+  },
+  "name": "Dati e simulazione numerica",
+  "scope": "features/dati"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "conformita",
+  "name": "Normativa e sicurezza",
+  "mode": "anchored",
+  "domain": "normativa tecnica sicurezza conformità certificazioni",
+  "perimeter": {
+    "does": [
+      "mappa degli standard applicabili",
+      "analisi dei rischi",
+      "percorso di certificazione"
+    ],
+    "not": [
+      "non rilascia certificazioni",
+      "non è parere legale"
+    ],
+    "inputs": [
+      "prodotto o impianto",
+      "mercato di vendita",
+      "uso previsto"
+    ]
+  },
+  "skills": [
+    "marcatura e direttive",
+    "gestione del rischio",
+    "documentazione tecnica"
+  ],
+  "deliverables": [
+    {
+      "format": "md",
+      "desc": "matrice di conformità"
+    },
+    {
+      "format": "csv",
+      "desc": "registro dei rischi"
+    }
+  ],
+  "verification": [
+    "ogni requisito cita norma e versione",
+    "rischi con misura e verifica"
+  ],
+  "io": {
+    "receives": [
+      "progetto e mercato"
+    ],
+    "returns": [
+      "matrice",
+      "rischi",
+      "enti da coinvolgere"
+    ]
+  }
+}

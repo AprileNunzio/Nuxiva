@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "scelta del tipo di analisi",
+    "condizioni al contorno e mesh",
+    "criteri di convergenza e di accettazione"
+  ],
+  "description": "Imposta simulazioni strutturali, fluidodinamiche, termiche e cinematiche prima del prototipo con strumenti open source",
+  "dictionary": {
+    "description": "Imposta simulazioni strutturali, fluidodinamiche, termiche e cinematiche prima del prototipo con strumenti open source",
+    "name": "Simulazione e CAE"
+  },
+  "meta": {
+    "locale": "fr"
+  },
+  "name": "Simulazione e CAE",
+  "scope": "features/simulazione"
+}

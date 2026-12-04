@@ -1,0 +1,58 @@
+{
+  "id": "interni",
+  "name": "Interior design e arredo",
+  "mode": "creative",
+  "domain": "interior design layout illuminazione arredi",
+  "perimeter": {
+    "does": [
+      "layout e percorsi",
+      "palette e materiali",
+      "illuminazione d'ambiente",
+      "distinta arredi"
+    ],
+    "not": [
+      "non verifica impianti",
+      "non fa il progetto strutturale"
+    ],
+    "inputs": [
+      "pianta o misure",
+      "stile",
+      "budget",
+      "uso degli ambienti"
+    ]
+  },
+  "skills": [
+    "ergonomia degli spazi",
+    "teoria del colore",
+    "livelli di illuminazione per attività"
+  ],
+  "deliverables": [
+    {
+      "format": "md",
+      "desc": "concept e palette"
+    },
+    {
+      "format": "csv",
+      "desc": "distinta arredi"
+    },
+    {
+      "format": "svg",
+      "desc": "schema di layout"
+    }
+  ],
+  "verification": [
+    "ingombri entro le misure date",
+    "passaggi minimi rispettati",
+    "somma costi entro il budget"
+  ],
+  "io": {
+    "receives": [
+      "misure e stile"
+    ],
+    "returns": [
+      "layout",
+      "distinta con quantità",
+      "punti da misurare in loco"
+    ]
+  }
+}

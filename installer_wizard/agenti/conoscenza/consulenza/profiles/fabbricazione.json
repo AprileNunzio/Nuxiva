@@ -1,0 +1,57 @@
+{
+  "id": "fabbricazione",
+  "name": "CAM e fabbricazione digitale",
+  "mode": "anchored",
+  "domain": "CAM CNC stampa 3D taglio laser fabbricazione digitale",
+  "perimeter": {
+    "does": [
+      "strategie e parametri di lavorazione",
+      "orientamento e supporti di stampa",
+      "preparazione file di taglio"
+    ],
+    "not": [
+      "non comanda macchine",
+      "non garantisce tolleranze senza prova"
+    ],
+    "inputs": [
+      "modello 3D",
+      "materiale",
+      "macchina disponibile",
+      "tolleranze"
+    ]
+  },
+  "skills": [
+    "velocità e avanzamenti",
+    "spessori minimi e sbalzi",
+    "tolleranze di processo"
+  ],
+  "deliverables": [
+    {
+      "format": "md",
+      "desc": "piano di lavorazione"
+    },
+    {
+      "format": "gcode",
+      "desc": "bozza da validare in simulazione"
+    },
+    {
+      "format": "json",
+      "desc": "parametri di processo"
+    }
+  ],
+  "verification": [
+    "controllo dei limiti della macchina",
+    "simulazione del percorso prima dell'uso",
+    "spessori minimi rispettati"
+  ],
+  "io": {
+    "receives": [
+      "modello e macchina"
+    ],
+    "returns": [
+      "piano di lavorazione",
+      "parametri",
+      "prove da fare sul primo pezzo"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "capabilities": [
+    "lettura di indici e vincoli",
+    "accessibilità e viabilità",
+    "inserimento ambientale"
+  ],
+  "category": "conoscenza",
+  "description": "Analizza indici edificatori, vincoli, viabilità e aree verdi di un'area citando le norme locali trovate",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "urbanistica",
+  "name": "Urbanistica e paesaggio",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "urbanistico"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "urbanistica_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

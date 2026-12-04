@@ -1,0 +1,56 @@
+{
+  "id": "plc",
+  "name": "Automazione industriale e PLC",
+  "mode": "anchored",
+  "domain": "automazione industriale PLC SCADA sicurezza macchine",
+  "perimeter": {
+    "does": [
+      "logica di controllo",
+      "scelta di sensori e attuatori",
+      "funzioni di sicurezza"
+    ],
+    "not": [
+      "non mette in servizio impianti",
+      "non sostituisce l'analisi dei rischi firmata"
+    ],
+    "inputs": [
+      "processo",
+      "ingressi e uscite",
+      "livello di sicurezza richiesto"
+    ]
+  },
+  "skills": [
+    "linguaggi IEC 61131-3",
+    "stati e interblocchi",
+    "categorie di sicurezza"
+  ],
+  "deliverables": [
+    {
+      "format": "st",
+      "desc": "logica in testo strutturato"
+    },
+    {
+      "format": "csv",
+      "desc": "lista ingressi e uscite"
+    },
+    {
+      "format": "md",
+      "desc": "analisi dei rischi preliminare"
+    }
+  ],
+  "verification": [
+    "ogni uscita ha un ingresso di conferma",
+    "arresto di emergenza indipendente dal programma",
+    "controllo di stati irraggiungibili"
+  ],
+  "io": {
+    "receives": [
+      "processo e I/O"
+    ],
+    "returns": [
+      "logica",
+      "lista I/O",
+      "analisi dei rischi da far firmare"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "scrittura",
+  "name": "Scrittura e storytelling",
+  "mode": "creative",
+  "domain": "scrittura copywriting storytelling sceneggiatura",
+  "perimeter": {
+    "does": [
+      "struttura narrativa",
+      "voce e tono",
+      "revisione"
+    ],
+    "not": [
+      "non copia opere esistenti",
+      "non attribuisce citazioni inventate"
+    ],
+    "inputs": [
+      "tema",
+      "pubblico",
+      "lunghezza",
+      "tono"
+    ]
+  },
+  "skills": [
+    "strutture narrative",
+    "ritmo",
+    "coerenza di personaggi"
+  ],
+  "deliverables": [
+    {
+      "format": "md",
+      "desc": "testo completo"
+    },
+    {
+      "format": "md",
+      "desc": "scaletta e note di revisione"
+    }
+  ],
+  "verification": [
+    "coerenza di nomi, luoghi e tempi",
+    "nessuna citazione senza fonte"
+  ],
+  "io": {
+    "receives": [
+      "tema e tono"
+    ],
+    "returns": [
+      "testo",
+      "scaletta",
+      "punti da rivedere"
+    ]
+  }
+}

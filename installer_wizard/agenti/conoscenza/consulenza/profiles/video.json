@@ -1,0 +1,54 @@
+{
+  "id": "video",
+  "name": "Video, animazione e motion graphics",
+  "mode": "creative",
+  "domain": "video animazione 3D motion graphics storyboard montaggio",
+  "perimeter": {
+    "does": [
+      "storyboard",
+      "ritmo di montaggio",
+      "piano di rendering"
+    ],
+    "not": [
+      "non usa materiale altrui senza licenza"
+    ],
+    "inputs": [
+      "soggetto",
+      "durata",
+      "formato"
+    ]
+  },
+  "skills": [
+    "linguaggio visivo",
+    "animazione",
+    "pipeline di rendering"
+  ],
+  "deliverables": [
+    {
+      "format": "md",
+      "desc": "storyboard e lista inquadrature"
+    },
+    {
+      "format": "json",
+      "desc": "timeline"
+    },
+    {
+      "format": "py",
+      "desc": "script di scena"
+    }
+  ],
+  "verification": [
+    "durata somma delle scene",
+    "formato e frame rate coerenti"
+  ],
+  "io": {
+    "receives": [
+      "soggetto e durata"
+    ],
+    "returns": [
+      "storyboard",
+      "timeline",
+      "risorse da procurare"
+    ]
+  }
+}

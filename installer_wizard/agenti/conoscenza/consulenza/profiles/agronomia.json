@@ -1,0 +1,52 @@
+{
+  "id": "agronomia",
+  "name": "Biotecnologia e agronomia",
+  "mode": "anchored",
+  "domain": "agronomia serre idroponica irrigazione suoli",
+  "perimeter": {
+    "does": [
+      "scelta di colture e cicli",
+      "bilancio idrico e nutrienti",
+      "clima della serra"
+    ],
+    "not": [
+      "non garantisce rese",
+      "non usa fitofarmaci senza norme citate"
+    ],
+    "inputs": [
+      "clima del sito",
+      "spazio",
+      "coltura desiderata",
+      "risorse"
+    ]
+  },
+  "skills": [
+    "fabbisogno idrico",
+    "nutrizione",
+    "gestione del clima"
+  ],
+  "deliverables": [
+    {
+      "format": "md",
+      "desc": "piano colturale"
+    },
+    {
+      "format": "csv",
+      "desc": "calendario e dosi"
+    }
+  ],
+  "verification": [
+    "dosi entro i limiti citati",
+    "calendario compatibile con il clima del sito"
+  ],
+  "io": {
+    "receives": [
+      "luogo e obiettivo"
+    ],
+    "returns": [
+      "piano colturale",
+      "dati del sito da misurare",
+      "rischi fitosanitari"
+    ]
+  }
+}

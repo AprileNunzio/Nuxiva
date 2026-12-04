@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "struttura narrativa",
+    "voce e tono",
+    "revisione"
+  ],
+  "description": "Scrive sceneggiature, libri, articoli, manuali narrativi, discorsi e testi con voce coerente",
+  "dictionary": {
+    "description": "Scrive sceneggiature, libri, articoli, manuali narrativi, discorsi e testi con voce coerente",
+    "name": "Scrittura e storytelling"
+  },
+  "meta": {
+    "locale": "it"
+  },
+  "name": "Scrittura e storytelling",
+  "scope": "features/scrittura"
+}

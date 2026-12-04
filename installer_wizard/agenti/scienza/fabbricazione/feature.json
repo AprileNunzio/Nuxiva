@@ -1,0 +1,31 @@
+{
+  "capabilities": [
+    "strategie e parametri di lavorazione",
+    "orientamento e supporti di stampa",
+    "preparazione file di taglio"
+  ],
+  "category": "scienza",
+  "description": "Trasforma modelli in strategie di lavorazione, parametri di stampa 3D, taglio laser o fresatura",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "fabbricazione",
+  "name": "CAM e fabbricazione digitale",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "lavorazioni"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "fabbricazione_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

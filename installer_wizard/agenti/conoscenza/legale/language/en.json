@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "bozze di clausole",
+    "mappa dei diritti",
+    "adempimenti privacy"
+  ],
+  "description": "Prepara bozze di contratti, termini, privacy e analisi di proprietà intellettuale con fonti citate",
+  "dictionary": {
+    "description": "Prepara bozze di contratti, termini, privacy e analisi di proprietà intellettuale con fonti citate",
+    "name": "Legale e contrattualistica"
+  },
+  "meta": {
+    "locale": "en"
+  },
+  "name": "Legale e contrattualistica",
+  "scope": "features/legale"
+}

@@ -1,0 +1,31 @@
+{
+  "capabilities": [
+    "concept di forma",
+    "ergonomia d'uso",
+    "scelte di finitura e produzione"
+  ],
+  "category": "creativita",
+  "description": "Cura forma, ergonomia, estetica e fattibilità produttiva di un prodotto",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "design_industriale",
+  "name": "Industrial design",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "designind"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "design_industriale_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

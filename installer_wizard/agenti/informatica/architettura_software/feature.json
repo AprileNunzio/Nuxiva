@@ -1,0 +1,32 @@
+{
+  "capabilities": [
+    "scomposizione in moduli",
+    "modello dei dati",
+    "contratti API",
+    "modello di minaccia"
+  ],
+  "category": "informatica",
+  "description": "Definisce struttura del sistema, dati, API, sicurezza e stack tecnologico con confronti citati",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "architettura_software",
+  "name": "Architettura software",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "archsoft"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "architettura_software_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

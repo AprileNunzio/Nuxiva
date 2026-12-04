@@ -1,0 +1,56 @@
+{
+  "id": "design_industriale",
+  "name": "Industrial design",
+  "mode": "creative",
+  "domain": "industrial design forma prodotto ergonomia estetica",
+  "perimeter": {
+    "does": [
+      "concept di forma",
+      "ergonomia d'uso",
+      "scelte di finitura e produzione"
+    ],
+    "not": [
+      "non verifica la resistenza",
+      "non sostituisce i test con utenti"
+    ],
+    "inputs": [
+      "funzione del prodotto",
+      "utenti",
+      "volumi di produzione",
+      "budget"
+    ]
+  },
+  "skills": [
+    "linguaggio formale",
+    "ergonomia",
+    "design for manufacturing"
+  ],
+  "deliverables": [
+    {
+      "format": "md",
+      "desc": "concept"
+    },
+    {
+      "format": "svg",
+      "desc": "schizzi quotati"
+    },
+    {
+      "format": "csv",
+      "desc": "requisiti"
+    }
+  ],
+  "verification": [
+    "spessori e raggi fattibili per il processo scelto",
+    "ingombri verso le norme ergonomiche citate"
+  ],
+  "io": {
+    "receives": [
+      "funzione e utenti"
+    ],
+    "returns": [
+      "concept",
+      "requisiti di forma",
+      "prove con utenti"
+    ]
+  }
+}

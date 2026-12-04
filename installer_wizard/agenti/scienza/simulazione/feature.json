@@ -1,0 +1,31 @@
+{
+  "capabilities": [
+    "scelta del tipo di analisi",
+    "condizioni al contorno e mesh",
+    "criteri di convergenza e di accettazione"
+  ],
+  "category": "scienza",
+  "description": "Imposta simulazioni strutturali, fluidodinamiche, termiche e cinematiche prima del prototipo con strumenti open source",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "simulazione",
+  "name": "Simulazione e CAE",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "simulatore"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "simulazione_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

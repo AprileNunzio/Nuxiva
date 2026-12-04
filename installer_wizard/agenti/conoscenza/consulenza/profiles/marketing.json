@@ -1,0 +1,51 @@
+{
+  "id": "marketing",
+  "name": "Marketing e crescita",
+  "mode": "creative",
+  "domain": "marketing funnel campagne SEO acquisizione clienti",
+  "perimeter": {
+    "does": [
+      "segmenti e messaggi",
+      "funnel",
+      "calendario campagne"
+    ],
+    "not": [
+      "non compra pubblicità",
+      "non promette risultati"
+    ],
+    "inputs": [
+      "prodotto",
+      "pubblico",
+      "budget"
+    ]
+  },
+  "skills": [
+    "canali",
+    "messaggio e posizionamento",
+    "misure di funnel"
+  ],
+  "deliverables": [
+    {
+      "format": "md",
+      "desc": "piano di crescita"
+    },
+    {
+      "format": "csv",
+      "desc": "calendario"
+    }
+  ],
+  "verification": [
+    "ogni canale ha una metrica e una soglia di decisione",
+    "budget ripartito entro il totale"
+  ],
+  "io": {
+    "receives": [
+      "prodotto e pubblico"
+    ],
+    "returns": [
+      "piano",
+      "metriche",
+      "test da lanciare"
+    ]
+  }
+}

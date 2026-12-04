@@ -1,0 +1,18 @@
+{
+  "capabilities": [
+    "servizi e code",
+    "pipeline di rilascio",
+    "infrastruttura come codice",
+    "osservabilità"
+  ],
+  "description": "Progetta servizi, automazioni, container, pipeline CI/CD e infrastruttura cloud sicura",
+  "dictionary": {
+    "description": "Progetta servizi, automazioni, container, pipeline CI/CD e infrastruttura cloud sicura",
+    "name": "Backend e DevOps"
+  },
+  "meta": {
+    "locale": "es"
+  },
+  "name": "Backend e DevOps",
+  "scope": "features/servizi_cloud"
+}

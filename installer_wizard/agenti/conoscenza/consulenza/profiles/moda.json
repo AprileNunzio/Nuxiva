@@ -1,0 +1,55 @@
+{
+  "id": "moda",
+  "name": "Moda e modellistica tessile",
+  "mode": "creative",
+  "domain": "moda modellistica cartamodelli tessuti confezione",
+  "perimeter": {
+    "does": [
+      "costruzione di cartamodelli",
+      "scelta dei tessuti",
+      "fasi di confezione"
+    ],
+    "not": [
+      "non sostituisce la prova su manichino",
+      "non garantisce la vestibilità"
+    ],
+    "inputs": [
+      "capo",
+      "taglie",
+      "tessuto"
+    ]
+  },
+  "skills": [
+    "tabelle di taglie",
+    "consumo di tessuto",
+    "cuciture"
+  ],
+  "deliverables": [
+    {
+      "format": "svg",
+      "desc": "cartamodello quotato"
+    },
+    {
+      "format": "md",
+      "desc": "scheda tecnica"
+    },
+    {
+      "format": "csv",
+      "desc": "consumi e distinta"
+    }
+  ],
+  "verification": [
+    "margini di cucitura aggiunti",
+    "consumo calcolato sul tessuto scelto"
+  ],
+  "io": {
+    "receives": [
+      "capo e taglie"
+    ],
+    "returns": [
+      "cartamodello",
+      "scheda tecnica",
+      "prove da fare"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "processi",
+  "name": "Ottimizzazione di processi e operazioni",
+  "mode": "anchored",
+  "domain": "ottimizzazione processi SOP supply chain operations",
+  "perimeter": {
+    "does": [
+      "mappa dei processi",
+      "colli di bottiglia",
+      "procedure operative"
+    ],
+    "not": [
+      "non cambia processi reali senza approvazione"
+    ],
+    "inputs": [
+      "processo attuale",
+      "volumi",
+      "vincoli"
+    ]
+  },
+  "skills": [
+    "lean",
+    "teoria delle code",
+    "controllo di processo"
+  ],
+  "deliverables": [
+    {
+      "format": "md",
+      "desc": "procedura operativa"
+    },
+    {
+      "format": "csv",
+      "desc": "tempi e capacità"
+    }
+  ],
+  "verification": [
+    "capacità di ogni fase confrontata con il volume",
+    "ogni passo ha un responsabile"
+  ],
+  "io": {
+    "receives": [
+      "processo e volumi"
+    ],
+    "returns": [
+      "procedura",
+      "colli di bottiglia",
+      "misure da raccogliere"
+    ]
+  }
+}

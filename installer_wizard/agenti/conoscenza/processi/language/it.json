@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "mappa dei processi",
+    "colli di bottiglia",
+    "procedure operative"
+  ],
+  "description": "Disegna flussi di lavoro, procedure operative e catene di fornitura",
+  "dictionary": {
+    "description": "Disegna flussi di lavoro, procedure operative e catene di fornitura",
+    "name": "Ottimizzazione di processi e operazioni"
+  },
+  "meta": {
+    "locale": "it"
+  },
+  "name": "Ottimizzazione di processi e operazioni",
+  "scope": "features/processi"
+}

@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "concept di forma",
+    "ergonomia d'uso",
+    "scelte di finitura e produzione"
+  ],
+  "description": "Cura forma, ergonomia, estetica e fattibilità produttiva di un prodotto",
+  "dictionary": {
+    "description": "Cura forma, ergonomia, estetica e fattibilità produttiva di un prodotto",
+    "name": "Industrial design"
+  },
+  "meta": {
+    "locale": "it"
+  },
+  "name": "Industrial design",
+  "scope": "features/design_industriale"
+}

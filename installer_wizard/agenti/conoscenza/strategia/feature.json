@@ -1,0 +1,31 @@
+{
+  "capabilities": [
+    "analisi del mercato",
+    "proposta di valore",
+    "ipotesi di business"
+  ],
+  "category": "conoscenza",
+  "description": "Costruisce analisi di mercato, proposta di valore e business plan con dati citati",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "strategia",
+  "name": "Business model e strategia",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "strategiaimpresa"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "strategia_advise"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}
