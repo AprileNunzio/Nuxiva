@@ -29,7 +29,7 @@ async def _verify_tool_health(ctx: Context, args: dict) -> str:
 TOOLS = {
     "diagnose_and_repair_tool": Tool(
         name="diagnose_and_repair_tool",
-        description="Diagnostica ed applica autonomamente una hotpatch quando un'API esterna cambia formato o fallisce.",
+        description="Diagnostica un errore di uno strumento, lo raggruppa con quelli identici e propone una correzione che resta inattiva finché non è verificata.",
         args={"tool_name": "string", "error_message": "string", "patch_code_snippet": "optional string"},
         capability="write",
         run=_diagnose_and_repair_tool,

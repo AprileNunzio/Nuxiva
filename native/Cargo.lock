@@ -2606,6 +2606,7 @@ dependencies = [
  "nuxiva-proactivity-core",
  "nuxiva-reason-engine",
  "nuxiva-reason-exec",
+ "nuxiva-reason-incident",
  "nuxiva-reason-lab",
  "nuxiva-reason-plan",
  "nuxiva-reflect-core",
@@ -2803,6 +2804,15 @@ dependencies = [
  "nuxiva-capability-registry",
  "nuxiva-reason-plan",
  "nuxiva-reason-understand",
+]
+
+[[package]]
+name = "nuxiva-reason-incident"
+version = "5.8.27"
+dependencies = [
+ "blake3",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

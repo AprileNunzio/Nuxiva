@@ -39,6 +39,7 @@ nuxiva-bus-core = { path = "../bus-core" }
 nuxiva-langid = { path = "../langid" }
 nuxiva-reason-lab = { path = "../reason-lab" }
 nuxiva-reason-engine = { path = "../reason-engine" }
+nuxiva-reason-incident = { path = "../reason-incident" }
 nuxiva-home-resolve = { path = "../home-resolve" }
 nuxiva-cite-check = { path = "../cite-check" }
 nuxiva-multitask-core = { path = "../multitask-core" }

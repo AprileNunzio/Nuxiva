@@ -50,6 +50,7 @@ mod guard;
 mod holo;
 mod home_resolve;
 mod home_rules;
+mod incident;
 mod initiative;
 mod jev;
 mod knowledge;
@@ -192,6 +193,7 @@ fn nuxiva_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     compute_lease::register(m)?;
     jev::register(m)?;
     reason_lab::register(m)?;
+    incident::register(m)?;
     reason_engine::register(m)?;
     home_resolve::register(m)?;
     citations::register(m)?;

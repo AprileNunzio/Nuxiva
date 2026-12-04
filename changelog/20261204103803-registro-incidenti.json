@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Gli errori degli strumenti vengono raggruppati e non si finge più di averli riparati",
+    "en": "Tool errors are now grouped and repairs are no longer claimed without proof",
+    "fr": "Les erreurs d'outils sont regroupées et on ne prétend plus les avoir réparées sans preuve",
+    "es": "Los errores de herramientas se agrupan y ya no se afirma haberlos reparado sin pruebas"
+  },
+  "features": [
+    {
+      "it": "Errori identici (numeri, percorsi e identificatori mascherati) finiscono nello stesso gruppo con conteggio; si ritenta una sola volta e se l'errore ritorna o è una tempesta si avvisa l'utente, senza elenchi di parole.",
+      "en": "Identical errors (numbers, paths and identifiers masked) land in the same group with a count; a retry happens only once and if the error returns or turns into a storm the user is told, without word lists.",
+      "fr": "Les erreurs identiques (nombres, chemins et identifiants masqués) vont dans le même groupe avec un compteur ; on ne réessaie qu'une fois et, si l'erreur revient ou devient une tempête, l'utilisateur est prévenu, sans listes de mots.",
+      "es": "Los errores idénticos (números, rutas e identificadores enmascarados) van al mismo grupo con un contador; se reintenta una sola vez y si el error vuelve o se vuelve una tormenta se avisa al usuario, sin listas de palabras."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "La riparazione automatica degli strumenti ora propone la correzione e la attiva solo dopo una verifica reale; prima dichiarava «controlli superati» senza eseguirne nessuno.",
+      "en": "Automatic tool repair now proposes the fix and activates it only after a real check; before, it claimed «checks passed» without running any.",
+      "fr": "La réparation automatique des outils propose maintenant la correction et ne l'active qu'après une vraie vérification ; avant, elle déclarait « contrôles réussis » sans en exécuter aucun.",
+      "es": "La reparación automática de herramientas ahora propone la corrección y la activa solo tras una comprobación real; antes declaraba «controles superados» sin ejecutar ninguno."
+    }
+  ]
+}

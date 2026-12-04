@@ -12,17 +12,20 @@ class ContinuousLearningEngine:
         self.is_learning: bool = False
         self.max_repair_attempts: int = 3
 
-    def classify_failure(self, failure_reason: str) -> str:
-        lower = failure_reason.lower()
-        if "404" in lower or "endpoint" in lower:
-            return "endpoint_relocated"
-        if "schema" in lower or "keyerror" in lower or "json" in lower:
-            return "schema_drift"
-        if "401" in lower or "403" in lower or "auth" in lower:
-            return "auth_expired"
-        if "forbidden" in lower or "guard" in lower:
-            return "sandbox_guard_violation"
-        return "missing_capability"
+    def failure_shape(self, failure_reason: str) -> str:
+        native = getattr(self._native(), "incident_mask", None)
+        text = str(failure_reason)[:16384]
+        if native is not None:
+            return native(text)
+        return " ".join("#" if any(c.isdigit() for c in w) else w.lower() for w in text.split()[:40])[:240]
+
+    @staticmethod
+    def _native():
+        try:
+            import nuxiva_native
+        except ImportError:
+            return None
+        return nuxiva_native
 
     async def handle_failure(
         self,
@@ -34,8 +37,8 @@ class ContinuousLearningEngine:
         device_id: str = "local_node",
     ) -> AgentTaskResponse:
         self.is_learning = True
-        cause = self.classify_failure(failure_reason)
-        enriched_goal = f"{task_query} [recovery_cause={cause}]"
+        shape = self.failure_shape(failure_reason)
+        enriched_goal = f"{task_query} [failure_shape={shape}]"
         response = await acquire_missing_skill(
             task_id=task_id,
             intent=intent,

@@ -61,13 +61,23 @@ class TestAgencyCinematicApex(unittest.IsolatedAsyncioTestCase):
         })
         heal_res = json.loads(raw_heal)
         self.assertEqual(heal_res["status"], "self_healing_completed")
-        self.assertEqual(heal_res["diagnosis"]["root_cause"], "api_endpoint_relocated")
-        self.assertEqual(heal_res["repair"]["status"], "repaired")
+        self.assertEqual(heal_res["diagnosis"]["occurrences"], 1)
+        self.assertEqual(heal_res["diagnosis"]["decision"], "retry")
+        self.assertNotIn("404", heal_res["diagnosis"]["root_cause"])
+        self.assertEqual(heal_res["repair"]["status"], "proposed")
+        self.assertFalse(heal_res["repair"]["hotpatch_active"])
 
         raw_health = await healing._verify_tool_health(ctx, {"tool_name": "whatsapp_send"})
         health = json.loads(raw_health)
-        self.assertEqual(health["status"], "healthy_self_healed")
-        self.assertIsNotNone(health["active_patch"])
+        self.assertEqual(health["status"], "degraded_open_incident")
+        self.assertIsNone(health["active_patch"])
+
+        again = healing.healing_governor.diagnose_failure("whatsapp_send", "HTTP 404 Endpoint Not Found: API schema changed from /v1/send to /v2/messages")
+        self.assertEqual(again["occurrences"], 2)
+        self.assertEqual(again["decision"], "person")
+        repaired = healing.healing_governor.synthesize_and_apply_patch(again["incident_id"], "def patched(): return 1", verified=True)
+        self.assertEqual(repaired["status"], "repaired")
+        self.assertEqual(json.loads(await healing._verify_tool_health(ctx, {"tool_name": "whatsapp_send"}))["status"], "healthy_self_healed")
 
     async def test_causal_episodic_memory_graph_and_preference_forecast(self):
         ctx = Context(project_id="test_p", folder=".")
