@@ -1,0 +1,30 @@
+{
+  "capabilities": [
+    "Tensione, freccia e coefficiente di sicurezza di una trave",
+    "Verifica di giunti bullonati a trazione e taglio"
+  ],
+  "category": "scienza",
+  "description": "Verifica travi, telai e bulloni sotto carico con le proprietà del materiale trovate in fonti citate",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "materiali",
+  "name": "Materiali e resistenza",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "resistenza"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "structure_check"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

@@ -208,3 +208,56 @@ fn body_load_uses_segment_fractions() {
     let bad = evaluate(&json!({"kind": "body_load", "body_mass_kg": 70, "suit_mass_kg": 1, "worn": [{"segment": "tail", "mass_kg": 1}]}).to_string());
     assert_eq!(bad.unwrap_err(), EngError::UnknownItem("segment"));
 }
+
+#[test]
+fn cantilever_beam_matches_hand_calculation() {
+    let report = run(
+        &json!({"kind": "beam", "section": "rect", "width_m": 0.02, "height_m": 0.04,
+        "length_m": 0.5, "force_n": 400.0, "support": "cantilever", "load": "point",
+        "yield_mpa": 250.0, "modulus_gpa": 200.0, "density_kg_m3": 7850.0}),
+    );
+    close(&report["values"]["max_moment_nm"], 200.0, 1e-6);
+    close(&report["values"]["max_stress_mpa"], 37.5, 0.01);
+    close(&report["values"]["deflection_mm"], 0.7813, 0.001);
+    close(&report["values"]["mass_kg"], 3.14, 0.01);
+    assert_eq!(report["verdict"], "pass");
+    assert_eq!(report["provenance"], "calculated");
+}
+
+#[test]
+fn overloaded_beam_fails_and_bad_support_is_rejected() {
+    let report = run(
+        &json!({"kind": "beam", "section": "round", "diameter_m": 0.01,
+        "length_m": 1.0, "force_n": 2000.0, "support": "simply_supported", "load": "uniform",
+        "yield_mpa": 250.0, "modulus_gpa": 70.0}),
+    );
+    assert_eq!(report["verdict"], "fail");
+    let bad = json!({"kind": "beam", "section": "round", "diameter_m": 0.01, "length_m": 1.0,
+        "force_n": 1.0, "support": "floating", "load": "point", "yield_mpa": 250.0, "modulus_gpa": 70.0});
+    assert!(matches!(
+        evaluate(&bad.to_string()),
+        Err(EngError::BadField("support"))
+    ));
+    let hollow = json!({"kind": "beam", "section": "tube", "diameter_m": 0.01, "wall_m": 0.006,
+        "length_m": 1.0, "force_n": 1.0, "support": "cantilever", "load": "point", "yield_mpa": 250.0, "modulus_gpa": 70.0});
+    assert!(matches!(
+        evaluate(&hollow.to_string()),
+        Err(EngError::BadField("wall_m"))
+    ));
+}
+
+#[test]
+fn bolt_joint_uses_the_thread_stress_area() {
+    let report = run(
+        &json!({"kind": "bolt_joint", "diameter_mm": 8.0, "pitch_mm": 1.25,
+        "bolts": 4, "tension_n": 8000.0, "shear_n": 0.0, "yield_mpa": 640.0}),
+    );
+    close(&report["values"]["stress_area_mm2"], 36.6, 0.2);
+    close(&report["values"]["axial_stress_mpa"], 54.6, 0.3);
+    assert_eq!(report["verdict"], "pass");
+    let weak = run(
+        &json!({"kind": "bolt_joint", "diameter_mm": 3.0, "pitch_mm": 0.5,
+        "bolts": 1, "tension_n": 3000.0, "shear_n": 1000.0, "yield_mpa": 240.0}),
+    );
+    assert_eq!(weak["verdict"], "fail");
+}

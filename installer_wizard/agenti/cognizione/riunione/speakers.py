@@ -25,7 +25,7 @@ def _view(meeting: dict) -> str:
 def _expert_prompt(who: str, role: str, turn: dict, meeting: dict, tools: set[str], lang: str, help_lines: list[str]) -> str:
     task = (f"Devi rispondere al messaggio {turn['reply_to']} con kind answer." if turn["reason"] == "owes_answer"
             else f"Esponi la tua posizione del turno {meeting['round']} oppure obietta (reply_to) o chiedi (to) a un collega.")
-    calc = ("Strumenti di calcolo che puoi usare, con calc {tool, args}:\n" + "\n".join(help_lines)) if tools else "Non hai strumenti di calcolo."
+    calc = ("Strumenti di calcolo che puoi usare, con calc {tool, args}; proprietà dei materiali, prezzi e componenti non si ricordano a memoria: cercali con part_sourcing se è nell'elenco e citane la fonte:\n" + "\n".join(help_lines)) if tools else "Non hai strumenti di calcolo."
     schema = (f'{{"kind":"{KINDS}|answer","text":"...","reasoning":"come sei arrivato qui",'
               '"reply_to":null,"to":null,"calc":{"tool":"...","args":{}}|null}')
     return f"{RULES}\nLingua: {lang}. Tu sei {who} ({role}). {task}\n{calc}\nFormato: {schema}\nDATI:\n{_view(meeting)}"

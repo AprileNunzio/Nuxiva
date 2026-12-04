@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {"it": "Esperto di materiali: travi e bulloni", "en": "Materials expert: beams and bolts", "fr": "Expert matériaux : poutres et boulons", "es": "Experto en materiales: vigas y pernos"},
+  "features": [{"it": "Nuovo esperto che verifica travi e giunti bullonati con calcoli veri: tensione, freccia, coefficiente di sicurezza e massa. Le proprietà del materiale arrivano da fonti citate e il risultato richiede sempre la revisione di un professionista.", "en": "New expert that checks beams and bolted joints with real calculations: stress, deflection, safety factor and mass. Material properties come from cited sources and the result always needs professional review.", "fr": "Nouvel expert qui vérifie poutres et assemblages boulonnés par de vrais calculs : contrainte, flèche, coefficient de sécurité et masse. Les propriétés viennent de sources citées et le résultat demande toujours la revue d'un professionnel.", "es": "Nuevo experto que verifica vigas y uniones atornilladas con cálculos reales: tensión, flecha, coeficiente de seguridad y masa. Las propiedades vienen de fuentes citadas y el resultado exige siempre la revisión de un profesional."}]
+}

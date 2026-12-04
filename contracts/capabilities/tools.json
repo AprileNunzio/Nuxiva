@@ -3940,6 +3940,28 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "structure_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Check a beam (stress, deflection, safety factor, mass) or a bolted joint with real calculations; material properties must come from a cited source.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

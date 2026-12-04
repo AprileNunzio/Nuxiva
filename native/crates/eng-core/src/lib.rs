@@ -12,6 +12,7 @@ pub mod input;
 pub mod mcu;
 pub mod power;
 pub mod report;
+pub mod structure;
 pub mod thermal;
 pub mod wire;
 
@@ -35,6 +36,8 @@ pub fn evaluate(input: &str) -> EngResult<String> {
         Some("hydraulic_line") => hydraulic::line(&raw)?,
         Some("hydraulic_pump") => hydraulic::pump(&raw)?,
         Some("thermal") => thermal::evaluate(&raw)?,
+        Some("beam") => structure::beam(&raw)?,
+        Some("bolt_joint") => structure::bolt_joint(&raw)?,
         Some("mcu_gpio") => mcu::evaluate(&raw)?,
         _ => return Err(EngError::BadKind),
     };

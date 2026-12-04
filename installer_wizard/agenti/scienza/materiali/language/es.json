@@ -1,0 +1,16 @@
+{
+  "capabilities": [
+    "Tensione, freccia e coefficiente di sicurezza di una trave",
+    "Verifica di giunti bullonati a trazione e taglio"
+  ],
+  "description": "Verifica travi, telai e bulloni sotto carico con le proprietà del materiale trovate in fonti citate",
+  "dictionary": {
+    "description": "Verifica travi, telai e bulloni sotto carico con le proprietà del materiale trovate in fonti citate",
+    "name": "Materiali e resistenza"
+  },
+  "meta": {
+    "locale": "es"
+  },
+  "name": "Materiali e resistenza",
+  "scope": "features/materiali"
+}
