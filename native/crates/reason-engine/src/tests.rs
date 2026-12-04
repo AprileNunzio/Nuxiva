@@ -4,7 +4,7 @@ use serde_json::json;
 
 use crate::{Config, DAY_MS, Engine, Ledger, Mode, Prepared, Sample, SealedJournal, Verdict, line};
 
-const USER: &str = "cerca il meteo di Roma";
+pub(crate) const USER: &str = "cerca il meteo di Roma";
 
 fn document() -> String {
     let weather = json!({"id":"weather.forecast","version":1,"origin":"local","summary":"Previsioni meteo per una città","inputs":[{"name":"city","ty":"text","required":true}],"output":"text","effects":["read"],"reversible":true,"min_role":"guest","nodes":["server"]});
@@ -13,11 +13,11 @@ fn document() -> String {
     json!({"schema":1,"capabilities":[weather, mail, lamp]}).to_string()
 }
 
-fn raw_goal() -> String {
+pub(crate) fn raw_goal() -> String {
     json!({"intent":"get_weather_forecast","language":"it","effects":["read"],"entities":[{"role":"city","ty":"text","value":"Roma","source":"user"}],"confidence_bps":9300}).to_string()
 }
 
-fn engine() -> Engine {
+pub(crate) fn engine() -> Engine {
     let mut engine = Engine::new(Config::default());
     assert_eq!(
         engine

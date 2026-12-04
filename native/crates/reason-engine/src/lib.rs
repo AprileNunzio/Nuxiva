@@ -9,6 +9,7 @@ mod journal;
 mod ledger;
 mod mode;
 mod prompt;
+mod replan;
 
 pub use cache::{PlanCache, shape_key};
 pub use catalog::{MAX_QUERY_BYTES, line, query, render, retrieve};
@@ -19,6 +20,7 @@ pub use journal::{MAX_JOURNAL_BYTES, SealedJournal};
 pub use ledger::{Bucket, GateStatus, KEEP_DAYS, Ledger, MAX_LEDGER_BYTES, Sample};
 pub use mode::{Mode, Switch};
 pub use prompt::{PLAN_SCHEMA, PLAN_SYSTEM, PlanRequest, build, goal_shape};
+pub use replan::{Replan, decide as replan_decide, kind_key};
 
 #[cfg(test)]
 #[allow(
@@ -28,3 +30,11 @@ pub use prompt::{PLAN_SCHEMA, PLAN_SYSTEM, PlanRequest, build, goal_shape};
     clippy::arithmetic_side_effects
 )]
 mod tests;
+#[cfg(test)]
+#[allow(
+    clippy::expect_used,
+    clippy::panic,
+    clippy::indexing_slicing,
+    clippy::arithmetic_side_effects
+)]
+mod tests_replan;

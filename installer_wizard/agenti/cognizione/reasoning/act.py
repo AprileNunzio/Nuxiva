@@ -53,6 +53,39 @@ def _answer(report: dict, invoker: Invoker, row: dict, started: float) -> dict |
             "agent": f"reasoning · {invoker.agent or 'plan'}", "elapsed_ms": int((time.time() - started) * 1000), "plan": row["public"]}
 
 
+MAX_ROUNDS = 2
+
+
+async def _replan(thought, text: str, role: str, lang: str, row: dict, report: dict, invoker: Invoker):
+    tracker = None
+    shape = episodes.shape_of(thought.goal)
+    for _ in range(MAX_ROUNDS):
+        statuses = [[s["step"], s["status"]] for s in report["steps"]]
+        verdict = json.loads(state.engine().replan(json.dumps(row["plan"]), json.dumps(statuses), tracker))
+        tracker = verdict["tracker"]
+        if verdict["decision"] != "again":
+            if verdict["decision"] != "nothing":
+                traces.add("replan_stop", row["public"], decision=verdict["decision"], reason=verdict["reason"])
+            break
+        episodes.retried(report, row["plan"], shape)
+        state.engine().forget(row["goal"], text)
+        try:
+            thought = await pipeline.think(text, role, exclude=verdict["exclude"])
+        except (models.ModelFailed, state.Unavailable) as exc:
+            store.event("WARN", f"Ripianificazione non riuscita: {exc}", "reasoning")
+            break
+        if not thought.executable or CHAT in thought.capabilities:
+            break
+        row = {"goal": thought.raw_goal, "text": text, "role": role, "lang": lang, "plan": thought.checked["plan"], "public": thought.public()}
+        try:
+            report, invoker = await _run(row)
+        except (ValueError, OSError) as exc:
+            store.event("ERROR", f"Esecuzione del piano ripianificato non riuscita: {exc}", "reasoning")
+            break
+        traces.add("replan", thought.public(), complete=report["complete"], exclude=verdict["exclude"])
+    return row, report, invoker
+
+
 async def attempt(text: str, role: str, lang: str) -> dict | None:
     started = time.time()
     try:
@@ -72,6 +105,7 @@ async def attempt(text: str, role: str, lang: str) -> dict | None:
         store.event("ERROR", f"Esecuzione del piano non riuscita, uso il percorso precedente: {exc}", "reasoning")
         traces.add("error", thought.public(), error=str(exc)[:200])
         return None
+    row, report, invoker = await _replan(thought, text, role, lang, row, report, invoker)
     executed = any(s["status"] in DONE for s in report["steps"])
     episodes.begin(report, row["plan"], shape)
     traces.add("active", thought.public(), complete=report["complete"], executed=executed, errors=invoker.errors[:4],

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Se un passo di lettura fallisce Nuxiva prova un'altra strada",
+    "en": "When a read step fails Nuxiva tries another way",
+    "fr": "Quand une étape de lecture échoue, Nuxiva essaie une autre voie",
+    "es": "Cuando falla un paso de lectura, Nuxiva prueba otro camino"
+  },
+  "features": [
+    {
+      "it": "Nel motore attivo un piano di sola lettura fallito viene ripianificato al massimo due volte, escludendo gli strumenti che hanno fallito nello stesso modo; se un'azione verso l'esterno è già partita o l'esito è incerto non si ripianifica mai.",
+      "en": "In the active engine a failed read-only plan is replanned at most twice, excluding tools that failed the same way; if an outside action already ran or the outcome is uncertain, it is never replanned.",
+      "fr": "Dans le moteur actif, un plan de lecture échoué est replanifié deux fois au maximum, en excluant les outils qui ont échoué de la même façon ; si une action externe a déjà eu lieu ou si le résultat est incertain, on ne replanifie jamais.",
+      "es": "En el motor activo un plan de solo lectura fallido se replanifica como máximo dos veces, excluyendo las herramientas que fallaron del mismo modo; si ya se ejecutó una acción externa o el resultado es incierto, nunca se replanifica."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Un piano fallito non resta più nella memoria dei piani: la richiesta successiva della stessa forma viene pianificata di nuovo.",
+      "en": "A failed plan no longer stays in the plan cache: the next request of the same shape is planned again.",
+      "fr": "Un plan échoué ne reste plus dans le cache des plans : la demande suivante de même forme est replanifiée.",
+      "es": "Un plan fallido ya no se queda en la caché de planes: la siguiente petición de la misma forma se planifica de nuevo."
+    }
+  ]
+}

@@ -120,6 +120,16 @@ impl Engine {
     }
 
     fn contracts(&self, goal: &Goal, user_text: &str, role: Role) -> Vec<&Contract> {
+        self.contracts_excluding(goal, user_text, role, &[])
+    }
+
+    fn contracts_excluding(
+        &self,
+        goal: &Goal,
+        user_text: &str,
+        role: Role,
+        exclude: &[String],
+    ) -> Vec<&Contract> {
         retrieve(
             &self.registry,
             goal,
@@ -127,6 +137,32 @@ impl Engine {
             role,
             usize::from(self.config.retrieve_limit),
         )
+        .into_iter()
+        .filter(|c| !exclude.contains(&c.id))
+        .collect()
+    }
+
+    pub fn forget(&mut self, goal: &Goal) {
+        let key = shape_key(goal, self.registry.generation());
+        self.cache.forget(&key);
+    }
+
+    pub fn prepare_excluding(
+        &mut self,
+        goal: &Goal,
+        user_text: &str,
+        role: Role,
+        now: u64,
+        exclude: &[String],
+    ) -> Prepared {
+        if exclude.is_empty() {
+            return self.prepare(goal, user_text, role, now);
+        }
+        Prepared::Ask(build(
+            goal,
+            &self.contracts_excluding(goal, user_text, role, exclude),
+            None,
+        ))
     }
 
     pub fn prepare(&mut self, goal: &Goal, user_text: &str, role: Role, now: u64) -> Prepared {
@@ -179,10 +215,29 @@ impl Engine {
         listed: &[String],
         attempt: u8,
     ) -> Verdict {
+        self.accept_excluding(goal, user_text, role, raw, listed, attempt, &[])
+    }
+
+    #[must_use]
+    #[allow(clippy::too_many_arguments)]
+    pub fn accept_excluding(
+        &self,
+        goal: &Goal,
+        user_text: &str,
+        role: Role,
+        raw: &str,
+        listed: &[String],
+        attempt: u8,
+        exclude: &[String],
+    ) -> Verdict {
         match self.check(goal, role, raw, Some(listed)) {
             Ok(checked) => Verdict::Accepted(Box::new(checked)),
             Err(code) if attempt < self.config.max_corrections => Verdict::Retry {
-                request: build(goal, &self.contracts(goal, user_text, role), Some(&code)),
+                request: build(
+                    goal,
+                    &self.contracts_excluding(goal, user_text, role, exclude),
+                    Some(&code),
+                ),
                 code,
             },
             Err(code) => Verdict::Rejected(code),

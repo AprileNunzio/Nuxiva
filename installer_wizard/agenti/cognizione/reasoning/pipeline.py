@@ -50,7 +50,7 @@ def _threshold(engine) -> int:
     return int(json.loads(engine.config())["understand_threshold_bps"])
 
 
-async def think(text: str, role: str, external: str | None = None, privacy: str = "") -> Thought:
+async def think(text: str, role: str, external: str | None = None, privacy: str = "", exclude: list[str] | None = None) -> Thought:
     engine = state.engine()
     sources.sync()
     thought = Thought()
@@ -66,7 +66,8 @@ async def think(text: str, role: str, external: str | None = None, privacy: str 
         thought.code = "reason.goal.low_confidence"
         return thought
     thought.stage = "plan"
-    prepared = json.loads(engine.prepare(thought.raw_goal, text, role, state.now_ms()))
+    avoid = json.dumps(exclude) if exclude else None
+    prepared = json.loads(engine.prepare(thought.raw_goal, text, role, state.now_ms(), avoid))
     if prepared["kind"] == "cached":
         thought.checked = prepared["checked"]
         return thought
@@ -75,7 +76,7 @@ async def think(text: str, role: str, external: str | None = None, privacy: str 
         raw_plan, spent = await models.plan(plan_request, privacy)
         thought.tokens += spent
         verdict = json.loads(engine.accept(thought.raw_goal, text, role, raw_plan, json.dumps(plan_request["capabilities"]),
-                                           thought.corrections, state.now_ms()))
+                                           thought.corrections, state.now_ms(), avoid))
         if verdict["kind"] == "accepted":
             thought.checked = verdict["checked"]
             return thought

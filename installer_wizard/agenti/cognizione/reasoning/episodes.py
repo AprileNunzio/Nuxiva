@@ -9,10 +9,9 @@ import native_core
 from agenti.reasoning import state
 
 log = logging.getLogger("nuxiva.reasoning.episodes")
-EPISODES = state.ROOT / "episodes.json"
 WINDOW_S = 600
 _lock = threading.Lock()
-_book = None
+_books: dict = {}
 _pending: dict | None = None
 
 
@@ -20,15 +19,19 @@ def _day() -> int:
     return int(time.time() // 86400)
 
 
+def path():
+    return state.ROOT / "episodes.json"
+
+
 def book():
-    global _book
+    target = path()
     with _lock:
-        if _book is None:
+        if target not in _books:
             factory = native_core.symbol("RustEpisodeBook")
             if factory is None:
                 raise state.Unavailable("native_unavailable")
-            _book = factory(state._read(EPISODES))
-        return _book
+            _books[target] = factory(state._read(target))
+        return _books[target]
 
 
 def shape_of(goal: dict) -> str:
@@ -54,7 +57,7 @@ def _record(steps: list[dict], follow_up: str, shape: str) -> None:
             current.record(step["capability"], step["status"], follow_up, step["verified"], shape, _day())
         except ValueError as exc:
             log.warning("Episodio scartato: %s", exc)
-    state._write(EPISODES, current.snapshot())
+    state._write(path(), current.snapshot())
 
 
 def resolve(next_shape: str | None) -> None:
@@ -87,3 +90,13 @@ def begin(report: dict, plan: dict, shape: str) -> None:
 
 def learning() -> list[dict]:
     return json.loads(book().ready(_day()))
+
+
+def retried(report: dict, plan: dict, shape: str) -> None:
+    steps = steps_of(report, plan)
+    if not steps:
+        return
+    try:
+        _record(steps, "redone", shape)
+    except (state.Unavailable, OSError, ValueError) as exc:
+        log.warning("Episodi non salvati: %s", exc)

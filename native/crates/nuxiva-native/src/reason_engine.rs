@@ -32,6 +32,19 @@ fn role(text: &str) -> PyResult<Role> {
         .map_err(|_| PyValueError::new_err("reason.role.unknown"))
 }
 
+fn excluded(raw: Option<&str>) -> PyResult<Vec<String>> {
+    match raw {
+        Some(text) if !text.is_empty() => {
+            let list: Vec<String> = serde_json::from_str(bounded(text)?).map_err(invalid)?;
+            if list.len() > 64 {
+                return Err(PyValueError::new_err("reason.exclude.too_many"));
+            }
+            Ok(list)
+        }
+        _ => Ok(Vec::new()),
+    }
+}
+
 fn checked_json(checked: &Checked) -> Value {
     json!({
         "plan": checked.plan,
@@ -198,16 +211,22 @@ impl RustReasonEngine {
         Ok(json!(goal).to_string())
     }
 
+    #[pyo3(signature = (raw_goal, user, role_name, now_ms, exclude_json=None))]
     fn prepare(
         &self,
         raw_goal: &str,
         user: &str,
         role_name: &str,
         now_ms: u64,
+        exclude_json: Option<&str>,
     ) -> PyResult<String> {
         let goal = Engine::goal(bounded(raw_goal)?, user).map_err(invalid)?;
         let role = role(role_name)?;
-        Ok(match self.engine()?.prepare(&goal, user, role, now_ms) {
+        let exclude = excluded(exclude_json)?;
+        Ok(match self
+            .engine()?
+            .prepare_excluding(&goal, user, role, now_ms, &exclude)
+        {
             Prepared::Cached(checked) => {
                 json!({ "kind": "cached", "checked": checked_json(&checked) })
             }
@@ -217,6 +236,7 @@ impl RustReasonEngine {
     }
 
     #[allow(clippy::too_many_arguments)]
+    #[pyo3(signature = (raw_goal, user, role_name, raw_plan, listed_json, attempt, now_ms, exclude_json=None))]
     fn accept(
         &self,
         raw_goal: &str,
@@ -226,24 +246,66 @@ impl RustReasonEngine {
         listed_json: &str,
         attempt: u8,
         now_ms: u64,
+        exclude_json: Option<&str>,
     ) -> PyResult<String> {
         let goal = Engine::goal(bounded(raw_goal)?, user).map_err(invalid)?;
         let role = role(role_name)?;
         let listed: Vec<String> = serde_json::from_str(bounded(listed_json)?).map_err(invalid)?;
+        let exclude = excluded(exclude_json)?;
         let mut engine = self.engine()?;
-        Ok(
-            match engine.accept(&goal, user, role, bounded(raw_plan)?, &listed, attempt) {
-                Verdict::Accepted(checked) => {
+        Ok(match engine.accept_excluding(
+            &goal,
+            user,
+            role,
+            bounded(raw_plan)?,
+            &listed,
+            attempt,
+            &exclude,
+        ) {
+            Verdict::Accepted(checked) => {
+                if exclude.is_empty() {
                     engine.remember(&goal, &checked, now_ms);
-                    json!({ "kind": "accepted", "checked": checked_json(&checked) })
                 }
-                Verdict::Retry { code, request } => {
-                    json!({ "kind": "retry", "code": code, "request": request })
-                }
-                Verdict::Rejected(code) => json!({ "kind": "rejected", "code": code }),
+                json!({ "kind": "accepted", "checked": checked_json(&checked) })
             }
-            .to_string(),
-        )
+            Verdict::Retry { code, request } => {
+                json!({ "kind": "retry", "code": code, "request": request })
+            }
+            Verdict::Rejected(code) => json!({ "kind": "rejected", "code": code }),
+        }
+        .to_string())
+    }
+
+    fn forget(&self, raw_goal: &str, user: &str) -> PyResult<()> {
+        let goal = Engine::goal(bounded(raw_goal)?, user).map_err(invalid)?;
+        self.engine()?.forget(&goal);
+        Ok(())
+    }
+
+    fn replan(
+        &self,
+        plan_json: &str,
+        statuses_json: &str,
+        tracker_json: Option<&str>,
+    ) -> PyResult<String> {
+        let plan = reason_plan::parse(bounded(plan_json)?).map_err(invalid)?;
+        let statuses: Vec<(String, String)> =
+            serde_json::from_str(bounded(statuses_json)?).map_err(invalid)?;
+        let mut tracker = match tracker_json {
+            Some(text) if !text.is_empty() => {
+                reason_replan::Tracker::from_json(bounded(text)?).map_err(invalid)?
+            }
+            _ => reason_replan::Tracker::new(),
+        };
+        let guard = self.engine()?;
+        let verdict = reason_engine::replan_decide(&guard, &plan, &statuses, &mut tracker);
+        let (kind, exclude, reason) = match verdict {
+            reason_engine::Replan::Nothing => ("nothing", Vec::new(), ""),
+            reason_engine::Replan::Again { exclude } => ("again", exclude, ""),
+            reason_engine::Replan::Human => ("human", Vec::new(), ""),
+            reason_engine::Replan::Stop(reason) => ("stop", Vec::new(), reason),
+        };
+        Ok(json!({ "decision": kind, "exclude": exclude, "reason": reason, "tracker": tracker.to_json().map_err(invalid)? }).to_string())
     }
 
     #[staticmethod]
