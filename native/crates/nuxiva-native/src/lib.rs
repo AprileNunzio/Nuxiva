@@ -60,6 +60,7 @@ mod lyrics;
 mod mastery;
 mod matter;
 mod mcp;
+mod mech;
 mod memory;
 mod mesh;
 mod molecule;
@@ -125,6 +126,7 @@ use governors::{RustMeshTaskGovernor, RustNetworkGovernor, RustResourceGovernor}
 use holo::{holo_dna, holo_inspect_glb, holo_molecule, holo_prepare};
 use language::{detect_language, supported_languages};
 use learner::RustLearner;
+use mech::mech_evaluate;
 use memory::{RustFastMemory, RustLiveCoPilot};
 use mesh::{RustCrdtMesh, RustGossipMesh, RustP2PStreamManager};
 use molecule::molecule_build;
@@ -169,6 +171,7 @@ fn nuxiva_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(holo_dna, m)?)?;
     m.add_function(wrap_pyfunction!(holo_inspect_glb, m)?)?;
     m.add_function(wrap_pyfunction!(holo_molecule, m)?)?;
+    m.add_function(wrap_pyfunction!(mech_evaluate, m)?)?;
     m.add_function(wrap_pyfunction!(surface_layout, m)?)?;
     m.add_function(wrap_pyfunction!(surface_audience, m)?)?;
     m.add_class::<RustAccessMatrix>()?;

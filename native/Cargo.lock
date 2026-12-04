@@ -2446,6 +2446,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-mech-core"
+version = "5.8.27"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-memory-core"
 version = "5.8.27"
 dependencies = [
@@ -2566,6 +2574,7 @@ dependencies = [
  "nuxiva-matter-core",
  "nuxiva-mcp-core",
  "nuxiva-mcp-servers",
+ "nuxiva-mech-core",
  "nuxiva-memory-core",
  "nuxiva-molecule-core",
  "nuxiva-multitask-core",
