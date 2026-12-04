@@ -1,6 +1,6 @@
 import json
 
-from agenti.riunione import audit, minutes, project, session, speakers, team
+from agenti.riunione import audit, factory, minutes, project, session, speakers, team
 
 CHAIR = "ceo"
 MAX_ROUNDS = 8
@@ -61,6 +61,11 @@ async def hold(meeting_id: str, topic: str, rounds: int, *, lang: str = "it") ->
     return await convene(meeting_id, topic, chosen["experts"], rounds, lang=lang, why=chosen["why"], missing=chosen["missing"])
 
 
+async def _proposals(missing: list[dict], lang: str) -> list[dict]:
+    from agenti import _genesis, _layout
+    return await factory.proposals(missing, _think, lambda spec: _genesis.decide(spec), list(_layout.categories()), lang)
+
+
 async def build_project(project_id: str, topic: str, rounds: int, *, lang: str = "it") -> dict:
     layout = await project.plan(topic, _think, lang)
     parts = []
@@ -69,5 +74,6 @@ async def build_project(project_id: str, topic: str, rounds: int, *, lang: str =
         parts.append({**part, "meeting": f"{project_id}-{index}", "report": report})
     result = {"project": topic, "layout": layout, "parts": parts, "summary": project.summary(parts),
               "audit": await audit.run(parts, layout["interfaces"], _think, lang)}
+    result["proposals"] = await _proposals(result["summary"]["missing_disciplines"], lang)
     minutes.save(project_id, result)
     return result

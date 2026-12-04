@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {"it": "Proposte di nuovi esperti per le competenze mancanti", "en": "Proposals for new experts to fill missing skills", "fr": "Propositions de nouveaux experts pour les compétences manquantes", "es": "Propuestas de nuevos expertos para las competencias que faltan"},
+  "features": [{"it": "Quando a un progetto manca una competenza, il CEO prepara la scheda del nuovo esperto e controlla se ne esiste già uno da potenziare. La creazione richiede sempre la tua conferma e l'agente resta descrittivo finché non ha strumenti verificati.", "en": "When a project lacks a skill, the CEO prepares a card for the new expert and checks whether an existing one should be improved instead. Creation always needs your confirmation and the agent stays descriptive until it has verified tools.", "fr": "Quand une compétence manque à un projet, le CEO prépare la fiche du nouvel expert et vérifie s'il en existe déjà un à renforcer. La création demande toujours votre confirmation et l'agent reste descriptif tant qu'il n'a pas d'outils vérifiés.", "es": "Cuando a un proyecto le falta una competencia, el CEO prepara la ficha del nuevo experto y comprueba si ya existe uno que mejorar. La creación exige siempre tu confirmación y el agente sigue siendo descriptivo hasta tener herramientas verificadas."}]
+}

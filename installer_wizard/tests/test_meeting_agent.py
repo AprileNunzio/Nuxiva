@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from agenti.riunione import audit, minutes, project, runtime, service, session, speakers, team
+from agenti.riunione import audit, factory, minutes, project, runtime, service, session, speakers, team
 
 try:
     import nuxiva_native
@@ -265,6 +265,46 @@ class AuditTest(unittest.TestCase):
             return "non json"
 
         self.assertEqual(run(audit.run(self.PARTS, [], broken))["conflicts"], [])
+
+
+class FactoryTest(unittest.TestCase):
+    CATEGORIES = ["scienza", "informatica"]
+
+    def test_proposal_is_checked_against_existing_agents_and_needs_confirmation(self):
+        async def think(prompt):
+            return {"id": "verniciatura", "category": "scienza", "name": "Verniciatura", "description": "finiture",
+                    "capabilities": ["spessore film"], "nouns": ["vernice"], "motive": "nessuno copre le finiture"}
+
+        def decide(spec):
+            self.assertNotIn("motive", spec)
+            return {"action": "crea", "target": "", "creatable": True, "reason": "no_match"}
+
+        out = run(factory.proposals([{"discipline": "finiture", "why": "serve"}], think, decide, self.CATEGORIES))
+        self.assertEqual(out[0]["action"], "crea")
+        self.assertTrue(out[0]["needs_confirmation"])
+        self.assertEqual(out[0]["tool"], "agent_nuovo")
+        self.assertIn("strumenti", out[0]["note"])
+
+    def test_invalid_specs_are_not_proposed_and_gaps_are_capped(self):
+        async def think(prompt):
+            return {"id": "../x", "category": "scienza", "name": "x"}
+
+        def decide(spec):
+            raise AssertionError("non deve valutare")
+
+        gaps = [{"discipline": str(i), "why": ""} for i in range(10)]
+        out = run(factory.proposals(gaps, think, decide, self.CATEGORIES))
+        self.assertEqual(len(out), factory.MAX_GAPS)
+        self.assertTrue(all(o["action"] == "unspecified" for o in out))
+
+    def test_existing_agent_is_improved_not_duplicated(self):
+        async def think(prompt):
+            return {"id": "saldature2", "category": "scienza", "name": "Saldature bis", "description": "x"}
+
+        out = run(factory.proposals([{"discipline": "saldatura"}], think,
+                                    lambda spec: {"action": "potenzia", "target": "saldature", "creatable": False, "reason": "strong_match"}, self.CATEGORIES))
+        self.assertEqual(out[0]["improve"], "saldature")
+        self.assertFalse(out[0]["creatable"])
 
 
 class MinutesTest(unittest.TestCase):
