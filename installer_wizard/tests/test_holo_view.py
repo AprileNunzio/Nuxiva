@@ -1,9 +1,12 @@
 import asyncio
 import json
+import shutil
+import subprocess
 import unittest
 from unittest import mock
 
 import math
+from pathlib import Path
 
 from agenti.hands.holo import commands, exact, fallback, hd
 from agenti.hands.holo.session import Session, session
@@ -247,3 +250,12 @@ class PrivilegesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(shutil.which("node"), "node non disponibile")
+class HoloTouchTest(unittest.TestCase):
+    def test_touch_mouse_wheel_and_keyboard_drive_the_view(self):
+        check = Path(__file__).resolve().parent / "js" / "holo_touch_check.js"
+        result = subprocess.run(["node", str(check)], capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("ok", result.stdout)

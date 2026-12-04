@@ -649,7 +649,7 @@
     "holo_gesture_pan": "Two pinches · move",
     "holo_gesture_explode": "Two palms · separate parts",
     "holo_gesture_toggle": "Fist · open or reassemble",
-    "holo_hint": "Pinch and move to rotate · two pinches to zoom · two open palms to separate the parts · fist to open or reassemble",
+    "holo_hint": "Drag to rotate · two fingers or wheel to zoom · double tap to separate the parts · or use your hands in front of the webcam",
     "holo_camera_local": "Webcam processed on this device only",
     "holo_parts": "{{n}} parts · {{l}} layers",
     "holo_progress_searching": "Looking for a professional 3D model on {{source}}",

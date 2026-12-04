@@ -46,6 +46,12 @@
     root.append(canvas, labels, bar, hint, privacy, credit);
     document.body.append(root, progress);
     st.els = { root, canvas, labels, cells, hint, credit, progress };
+    window.NuxivaHoloTouch.attach(canvas, {
+      adjust: (delta) => { if (st.engine) st.engine.adjust(delta); },
+      reset: () => { if (st.engine) st.engine.reset(); },
+      tap: (point) => document.dispatchEvent(new CustomEvent("holo:tap", { detail: point })),
+      doubleTap: () => { if (st.engine) st.engine.toggleExplode(); },
+    });
   }
 
   async function engine() {

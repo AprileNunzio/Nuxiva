@@ -649,7 +649,7 @@
     "holo_gesture_pan": "Due pizzichi · spostamento",
     "holo_gesture_explode": "Due palmi · separazione parti",
     "holo_gesture_toggle": "Pugno · apri o ricomponi",
-    "holo_hint": "Pizzica e muovi per ruotare · due pizzichi per ingrandire · due palmi aperti per separare le parti · pugno per aprire o ricomporre",
+    "holo_hint": "Trascina per ruotare · due dita o rotella per ingrandire · doppio tocco per separare le parti · oppure usa le mani davanti alla webcam",
     "holo_camera_local": "Webcam elaborata solo su questo dispositivo",
     "holo_parts": "{{n}} parti · {{l}} strati",
     "holo_progress_searching": "Cerco un modello 3D professionale su {{source}}",

@@ -649,7 +649,7 @@
     "holo_gesture_pan": "Deux pincements · déplacement",
     "holo_gesture_explode": "Deux paumes · séparer les pièces",
     "holo_gesture_toggle": "Poing · ouvrir ou rassembler",
-    "holo_hint": "Pince et bouge pour tourner · deux pincements pour zoomer · deux paumes ouvertes pour séparer les pièces · poing pour ouvrir ou rassembler",
+    "holo_hint": "Glisse pour tourner · deux doigts ou molette pour zoomer · double toucher pour séparer les pièces · ou utilise tes mains devant la webcam",
     "holo_camera_local": "Webcam traitée uniquement sur cet appareil",
     "holo_parts": "{{n}} pièces · {{l}} couches",
     "holo_progress_searching": "Je cherche un modèle 3D professionnel sur {{source}}",

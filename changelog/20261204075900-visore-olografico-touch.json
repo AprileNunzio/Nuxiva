@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Il visore olografico si controlla anche con tocco, mouse e tastiera",
+    "en": "The holographic viewer can also be controlled by touch, mouse and keyboard",
+    "fr": "Le visualiseur holographique se commande aussi au toucher, à la souris et au clavier",
+    "es": "El visor holográfico también se controla con el tacto, el ratón y el teclado"
+  },
+  "features": [
+    {
+      "it": "Un dito o il mouse ruotano l'oggetto, due dita o la rotella ingrandiscono e spostano, il doppio tocco separa o ricompone le parti e le frecce della tastiera funzionano per l'accessibilità. I gesti con la webcam restano attivi.",
+      "en": "One finger or the mouse rotates the object, two fingers or the wheel zoom and move it, a double tap separates or reassembles the parts and the keyboard arrows work for accessibility. Webcam gestures stay active.",
+      "fr": "Un doigt ou la souris fait tourner l'objet, deux doigts ou la molette zooment et déplacent, un double toucher sépare ou rassemble les pièces et les flèches du clavier fonctionnent pour l'accessibilité. Les gestes webcam restent actifs.",
+      "es": "Un dedo o el ratón giran el objeto, dos dedos o la rueda amplían y mueven, un doble toque separa o une las piezas y las flechas del teclado funcionan por accesibilidad. Los gestos con la webcam siguen activos."
+    }
+  ]
+}

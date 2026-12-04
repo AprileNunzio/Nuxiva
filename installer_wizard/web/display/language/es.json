@@ -649,7 +649,7 @@
     "holo_gesture_pan": "Dos pellizcos · mover",
     "holo_gesture_explode": "Dos palmas · separar piezas",
     "holo_gesture_toggle": "Puño · abrir o unir",
-    "holo_hint": "Pellizca y mueve para girar · dos pellizcos para ampliar · dos palmas abiertas para separar las piezas · puño para abrir o unir",
+    "holo_hint": "Arrastra para girar · dos dedos o rueda para ampliar · doble toque para separar las piezas · o usa las manos frente a la webcam",
     "holo_camera_local": "Webcam procesada solo en este dispositivo",
     "holo_parts": "{{n}} piezas · {{l}} capas",
     "holo_progress_searching": "Busco un modelo 3D profesional en {{source}}",
