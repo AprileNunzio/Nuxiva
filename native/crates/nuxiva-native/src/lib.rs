@@ -37,6 +37,7 @@ mod ear_array;
 mod ear_music;
 mod embodied;
 mod eng;
+mod episode;
 mod errors;
 mod expr;
 mod face;
@@ -193,6 +194,7 @@ fn nuxiva_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     compute_lease::register(m)?;
     jev::register(m)?;
     reason_lab::register(m)?;
+    episode::register(m)?;
     incident::register(m)?;
     reason_engine::register(m)?;
     home_resolve::register(m)?;

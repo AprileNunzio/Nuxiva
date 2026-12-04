@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 
 from access import NO_CACHE, require_admin
 from agenti.authz.access_control import require_permission
-from agenti.reasoning import sources, state, traces
+from agenti.reasoning import episodes, sources, state, traces
 
 admin_routes = APIRouter(prefix="/api/v5/reasoning", tags=["Reasoning"], dependencies=[Depends(require_admin)])
 READ, MANAGE = ["reasoning.read"], ["reasoning.manage"]
@@ -132,3 +132,13 @@ async def feedback(body: FeedbackBody, user: str = Depends(require_admin)):
         engine().record(json.dumps({"valid": True, "wrong_action": True}), state.now_ms())
         state.save()
     return respond(snapshot())
+
+
+@admin_routes.get("/learning", openapi_extra={"x-nuxiva-capabilities": READ})
+async def learning(user: str = Depends(require_admin)):
+    allow(user, "reasoning.read")
+    try:
+        ready = episodes.learning()
+    except state.Unavailable as exc:
+        raise HTTPException(503, "native_unavailable") from exc
+    return respond({"ready": ready})

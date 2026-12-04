@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Il motore di ragionamento ricorda come sono andate le sue azioni",
+    "en": "The reasoning engine remembers how its actions went",
+    "fr": "Le moteur de raisonnement se souvient du déroulement de ses actions",
+    "es": "El motor de razonamiento recuerda cómo salieron sus acciones"
+  },
+  "features": [
+    {
+      "it": "In modalità attiva ogni azione eseguita diventa un episodio: se la richiesta successiva ha la stessa forma entro dieci minuti conta come rifatta, altrimenti come accettata. Nessun testo personale viene conservato e l'elenco degli apprendimenti pronti è nel pannello di amministrazione.",
+      "en": "In active mode every executed action becomes an episode: if the next request has the same shape within ten minutes it counts as redone, otherwise as accepted. No personal text is kept and the list of ready learnings is in the admin panel.",
+      "fr": "En mode actif, chaque action exécutée devient un épisode : si la demande suivante a la même forme dans les dix minutes, elle compte comme refaite, sinon comme acceptée. Aucun texte personnel n'est conservé et la liste des apprentissages prêts est dans le panneau d'administration.",
+      "es": "En modo activo cada acción ejecutada se convierte en un episodio: si la siguiente petición tiene la misma forma en diez minutos cuenta como rehecha, si no como aceptada. No se guarda texto personal y la lista de aprendizajes listos está en el panel de administración."
+    }
+  ]
+}

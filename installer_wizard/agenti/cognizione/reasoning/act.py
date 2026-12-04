@@ -4,7 +4,7 @@ import time
 
 from state import store
 
-from agenti.reasoning import consent, models, pipeline, state, traces
+from agenti.reasoning import consent, episodes, models, pipeline, state, traces
 from agenti.reasoning.contracts import CHAT
 from agenti.reasoning.invoker import Invoker
 
@@ -60,6 +60,8 @@ async def attempt(text: str, role: str, lang: str) -> dict | None:
     except (models.ModelFailed, state.Unavailable) as exc:
         store.event("WARN", f"Motore attivo non disponibile, uso il percorso precedente: {exc}", "reasoning")
         return None
+    shape = episodes.shape_of(thought.goal)
+    episodes.resolve(shape)
     if not thought.executable or CHAT in thought.capabilities:
         traces.add("fallback", thought.public())
         return None
@@ -71,6 +73,7 @@ async def attempt(text: str, role: str, lang: str) -> dict | None:
         traces.add("error", thought.public(), error=str(exc)[:200])
         return None
     executed = any(s["status"] in DONE for s in report["steps"])
+    episodes.begin(report, row["plan"], shape)
     traces.add("active", thought.public(), complete=report["complete"], executed=executed, errors=invoker.errors[:4],
                awaiting=len(report.get("awaiting", [])))
     return _answer(report, invoker, row, started)
