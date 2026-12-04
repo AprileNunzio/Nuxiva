@@ -1,0 +1,46 @@
+{
+  "id": "strutture",
+  "name": "Strutture e geotecnica",
+  "mode": "calculator",
+  "domain": "strutture pilastri fondazioni",
+  "tool": "civil_check",
+  "perimeter": {
+    "does": [
+      "pilastro",
+      "fondazione"
+    ],
+    "not": [
+      "non sostituisce lo strutturista",
+      "non fa indagini sul terreno"
+    ],
+    "inputs": [
+      "sezione",
+      "carico",
+      "pressione ammissibile"
+    ]
+  },
+  "skills": [
+    "Eulero",
+    "pressione sul terreno",
+    "scorrimento"
+  ],
+  "deliverables": [
+    {
+      "format": "json",
+      "desc": "rapporto di calcolo"
+    }
+  ],
+  "verification": [
+    "sicurezza all'instabilità",
+    "pressione sotto l'ammissibile"
+  ],
+  "io": {
+    "receives": [
+      "carichi dell'edificio"
+    ],
+    "returns": [
+      "carico critico",
+      "pressioni"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "termotecnica",
+  "name": "Termotecnica e climatizzazione",
+  "mode": "calculator",
+  "domain": "termotecnica fabbisogno termico ventilazione",
+  "tool": "hvac_check",
+  "perimeter": {
+    "does": [
+      "perdite per superficie e ventilazione"
+    ],
+    "not": [
+      "non calcola carichi estivi",
+      "non verifica umidità"
+    ],
+    "inputs": [
+      "superfici e valori U",
+      "volume",
+      "salto termico"
+    ]
+  },
+  "skills": [
+    "regime stazionario"
+  ],
+  "deliverables": [
+    {
+      "format": "json",
+      "desc": "rapporto di calcolo"
+    }
+  ],
+  "verification": [
+    "potenza installata sufficiente"
+  ],
+  "io": {
+    "receives": [
+      "geometria dell'edificio"
+    ],
+    "returns": [
+      "potenza richiesta"
+    ]
+  }
+}

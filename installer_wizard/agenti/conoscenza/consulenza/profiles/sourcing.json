@@ -1,0 +1,46 @@
+{
+  "id": "sourcing",
+  "name": "Approvvigionamento e componenti",
+  "mode": "calculator",
+  "domain": "approvvigionamento componenti prezzi fornitori",
+  "tool": "part_sourcing",
+  "perimeter": {
+    "does": [
+      "ricerca di componenti",
+      "preventivo da distinta"
+    ],
+    "not": [
+      "non acquista",
+      "non garantisce disponibilità"
+    ],
+    "inputs": [
+      "pezzo",
+      "requisiti",
+      "profilo economico o professionale"
+    ]
+  },
+  "skills": [
+    "confronto di fonti",
+    "prezzo con data"
+  ],
+  "deliverables": [
+    {
+      "format": "json",
+      "desc": "candidati e preventivo"
+    }
+  ],
+  "verification": [
+    "prezzo presente nella fonte",
+    "licenza e fonte citate"
+  ],
+  "io": {
+    "receives": [
+      "richieste degli esperti"
+    ],
+    "returns": [
+      "candidati",
+      "preventivo",
+      "tempi"
+    ]
+  }
+}

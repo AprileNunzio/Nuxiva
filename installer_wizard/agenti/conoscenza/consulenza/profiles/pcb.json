@@ -1,0 +1,45 @@
+{
+  "id": "pcb",
+  "name": "Progetto di circuiti stampati",
+  "mode": "calculator",
+  "domain": "pcb piste impedenza rame",
+  "tool": "pcb_check",
+  "perimeter": {
+    "does": [
+      "larghezza piste",
+      "impedenza microstrip"
+    ],
+    "not": [
+      "non fa il posizionamento",
+      "non produce Gerber"
+    ],
+    "inputs": [
+      "corrente",
+      "rame",
+      "stack-up"
+    ]
+  },
+  "skills": [
+    "IPC-2221",
+    "microstrip"
+  ],
+  "deliverables": [
+    {
+      "format": "json",
+      "desc": "rapporto di calcolo"
+    }
+  ],
+  "verification": [
+    "larghezza disponibile sufficiente",
+    "impedenza entro il 10%"
+  ],
+  "io": {
+    "receives": [
+      "schema elettrico"
+    ],
+    "returns": [
+      "larghezze",
+      "impedenze"
+    ]
+  }
+}

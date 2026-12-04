@@ -1,0 +1,47 @@
+{
+  "id": "idraulica",
+  "name": "Idraulica",
+  "mode": "calculator",
+  "domain": "idraulica cilindri tubazioni pompe",
+  "tool": "fluid_check",
+  "perimeter": {
+    "does": [
+      "cilindro, linea e pompa"
+    ],
+    "not": [
+      "non sceglie valvole e accumulatori",
+      "non verifica la pressione di scoppio"
+    ],
+    "inputs": [
+      "pressione",
+      "portata",
+      "lunghezze",
+      "diametri"
+    ]
+  },
+  "skills": [
+    "perdite di carico",
+    "forza e velocità del cilindro",
+    "potenza della pompa"
+  ],
+  "deliverables": [
+    {
+      "format": "json",
+      "desc": "rapporto di calcolo"
+    }
+  ],
+  "verification": [
+    "velocità del fluido entro i limiti",
+    "potenza con rendimento"
+  ],
+  "io": {
+    "receives": [
+      "requisiti di forza"
+    ],
+    "returns": [
+      "pressioni",
+      "portate",
+      "potenza"
+    ]
+  }
+}

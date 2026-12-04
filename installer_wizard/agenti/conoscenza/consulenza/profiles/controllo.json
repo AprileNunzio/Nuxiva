@@ -1,0 +1,46 @@
+{
+  "id": "controllo",
+  "name": "Sensori e controllo",
+  "mode": "calculator",
+  "domain": "controllo PID sensori campionamento",
+  "tool": "control_check",
+  "perimeter": {
+    "does": [
+      "simulazione PID",
+      "catena del sensore"
+    ],
+    "not": [
+      "non modella attuatori reali",
+      "non sostituisce l'arresto di emergenza"
+    ],
+    "inputs": [
+      "guadagno e costante di tempo",
+      "guadagni",
+      "bit e rumore"
+    ]
+  },
+  "skills": [
+    "sovraelongazione e assestamento",
+    "Nyquist"
+  ],
+  "deliverables": [
+    {
+      "format": "json",
+      "desc": "rapporto di simulazione"
+    }
+  ],
+  "verification": [
+    "nessuna divergenza",
+    "errore a regime sotto il 2%",
+    "campionamento almeno doppio"
+  ],
+  "io": {
+    "receives": [
+      "requisiti dinamici"
+    ],
+    "returns": [
+      "guadagni validati",
+      "risoluzione effettiva"
+    ]
+  }
+}

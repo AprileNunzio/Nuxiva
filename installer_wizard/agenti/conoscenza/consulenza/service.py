@@ -9,7 +9,7 @@ from agenti.research import service as research
 
 Think = Callable[[str], Awaitable[dict]]
 PROFILES = Path(__file__).with_name("profiles")
-MODES = ("anchored", "creative")
+MODES = ("anchored", "creative", "calculator")
 BLOCKS = ("perimeter", "skills", "deliverables", "verification", "io")
 MAX_BRIEF = 1200
 MAX_TEXT = 6000
@@ -108,6 +108,8 @@ def _files(raw: object) -> list[dict]:
 
 async def advise(profile_id: str, brief: str, think: Think, lang: str = "it") -> dict:
     profile = load(profile_id)
+    if profile["mode"] == "calculator":
+        raise AdviceError("profile_is_calculator")
     brief = clean(brief, MAX_BRIEF)
     if not brief:
         raise AdviceError("brief_missing")

@@ -1,0 +1,43 @@
+{
+  "id": "iot",
+  "name": "IoT e connettività",
+  "mode": "calculator",
+  "domain": "iot radio collegamento LoRa Wi-Fi",
+  "tool": "link_check",
+  "perimeter": {
+    "does": [
+      "bilancio di collegamento"
+    ],
+    "not": [
+      "non pianifica la rete",
+      "non gestisce licenze radio"
+    ],
+    "inputs": [
+      "potenze",
+      "frequenza",
+      "distanza",
+      "sensibilità"
+    ]
+  },
+  "skills": [
+    "perdita nello spazio libero",
+    "margine di fading"
+  ],
+  "deliverables": [
+    {
+      "format": "json",
+      "desc": "rapporto di calcolo"
+    }
+  ],
+  "verification": [
+    "margine almeno quello richiesto"
+  ],
+  "io": {
+    "receives": [
+      "requisiti di portata"
+    ],
+    "returns": [
+      "margine in dB"
+    ]
+  }
+}

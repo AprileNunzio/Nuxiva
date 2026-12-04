@@ -1,0 +1,46 @@
+{
+  "id": "robotica",
+  "name": "Robotica e articolazioni",
+  "mode": "calculator",
+  "domain": "robotica articolazioni motori coppia",
+  "tool": "joint_check",
+  "perimeter": {
+    "does": [
+      "coppia e corrente di un giunto"
+    ],
+    "not": [
+      "non calcola cinematica inversa",
+      "non progetta il controllo"
+    ],
+    "inputs": [
+      "massa",
+      "braccio",
+      "motore",
+      "riduttore"
+    ]
+  },
+  "skills": [
+    "coppia statica e dinamica",
+    "corrente del motore"
+  ],
+  "deliverables": [
+    {
+      "format": "json",
+      "desc": "rapporto di calcolo"
+    }
+  ],
+  "verification": [
+    "corrente entro il nominale",
+    "giri entro l'80% del vuoto"
+  ],
+  "io": {
+    "receives": [
+      "carichi del progetto"
+    ],
+    "returns": [
+      "coppie",
+      "correnti",
+      "potenze"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "chimica",
+  "name": "Chimica e formulazione",
+  "mode": "calculator",
+  "domain": "chimica diluizione dosaggio concentrazione",
+  "tool": "chem_check",
+  "perimeter": {
+    "does": [
+      "diluizioni"
+    ],
+    "not": [
+      "non verifica compatibilità",
+      "non gestisce sostanze pericolose da sola"
+    ],
+    "inputs": [
+      "concentrazioni",
+      "volume finale"
+    ]
+  },
+  "skills": [
+    "bilancio di massa"
+  ],
+  "deliverables": [
+    {
+      "format": "json",
+      "desc": "rapporto di calcolo"
+    }
+  ],
+  "verification": [
+    "concentrazione sotto il limite"
+  ],
+  "io": {
+    "receives": [
+      "formulazione"
+    ],
+    "returns": [
+      "volumi di stock e solvente"
+    ]
+  }
+}

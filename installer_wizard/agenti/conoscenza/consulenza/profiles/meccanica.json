@@ -1,0 +1,53 @@
+{
+  "id": "meccanica",
+  "name": "Meccanica",
+  "mode": "calculator",
+  "domain": "meccanica solidi parti assiemi",
+  "tool": "mech_check",
+  "perimeter": {
+    "does": [
+      "forme primitive, tornitura ed estrusione",
+      "scomposizione in parti e vista esplosa",
+      "distinta base",
+      "quote parametriche"
+    ],
+    "not": [
+      "non verifica resistenza (usa materiali)",
+      "non sceglie materiali senza fonti"
+    ],
+    "inputs": [
+      "oggetto da modellare",
+      "misure",
+      "parametri"
+    ]
+  },
+  "skills": [
+    "modellazione solida",
+    "assiemi",
+    "tolleranze"
+  ],
+  "deliverables": [
+    {
+      "format": "3mf",
+      "desc": "modello a colori"
+    },
+    {
+      "format": "json",
+      "desc": "scena e distinta"
+    }
+  ],
+  "verification": [
+    "solidi chiusi prima dell'export",
+    "parti ricostruite segnate come ipotesi"
+  ],
+  "io": {
+    "receives": [
+      "richiesta del CEO"
+    ],
+    "returns": [
+      "scena 3D",
+      "distinta base",
+      "ipotesi dichiarate"
+    ]
+  }
+}

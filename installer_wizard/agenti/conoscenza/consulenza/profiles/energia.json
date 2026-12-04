@@ -1,0 +1,43 @@
+{
+  "id": "energia",
+  "name": "Energia e sistemi rinnovabili",
+  "mode": "calculator",
+  "domain": "energia fotovoltaico batterie inverter",
+  "tool": "energy_check",
+  "perimeter": {
+    "does": [
+      "campo, batteria, inverter"
+    ],
+    "not": [
+      "non usa irradiazione a memoria",
+      "non progetta il collegamento alla rete"
+    ],
+    "inputs": [
+      "consumo",
+      "ore di sole",
+      "pannello"
+    ]
+  },
+  "skills": [
+    "bilancio energetico",
+    "autonomia"
+  ],
+  "deliverables": [
+    {
+      "format": "json",
+      "desc": "rapporto di calcolo"
+    }
+  ],
+  "verification": [
+    "numero di pannelli entro lo spazio"
+  ],
+  "io": {
+    "receives": [
+      "profilo di carico"
+    ],
+    "returns": [
+      "potenza di campo",
+      "capacità batteria"
+    ]
+  }
+}

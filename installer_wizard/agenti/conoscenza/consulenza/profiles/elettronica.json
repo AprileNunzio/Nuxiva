@@ -1,0 +1,49 @@
+{
+  "id": "elettronica",
+  "name": "Elettronica",
+  "mode": "calculator",
+  "domain": "elettronica alimentazione batterie circuiti",
+  "tool": "elec_power_check",
+  "perimeter": {
+    "does": [
+      "bilancio di potenza",
+      "verifica termica",
+      "filtri RC, LED, partitori"
+    ],
+    "not": [
+      "non disegna schemi completi",
+      "non sceglie componenti senza ricerca"
+    ],
+    "inputs": [
+      "tensioni e correnti",
+      "batteria",
+      "ambiente"
+    ]
+  },
+  "skills": [
+    "legge di Ohm",
+    "potenza e dissipazione",
+    "capacità e C-rate"
+  ],
+  "deliverables": [
+    {
+      "format": "json",
+      "desc": "rapporto di calcolo"
+    }
+  ],
+  "verification": [
+    "verdetto con margini",
+    "ipotesi dichiarate",
+    "revisione professionale richiesta"
+  ],
+  "io": {
+    "receives": [
+      "requisiti elettrici"
+    ],
+    "returns": [
+      "autonomia",
+      "fusibile",
+      "temperature"
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "cablaggio",
+  "name": "Cablaggio e collegamenti",
+  "mode": "calculator",
+  "domain": "cablaggio fili collegamenti",
+  "tool": "wire_check",
+  "perimeter": {
+    "does": [
+      "sezione e caduta di tensione",
+      "tabella pin a pin con conflitti"
+    ],
+    "not": [
+      "non instrada i fili nel modello 3D",
+      "non sceglie connettori"
+    ],
+    "inputs": [
+      "correnti",
+      "lunghezze",
+      "tensioni",
+      "reti"
+    ]
+  },
+  "skills": [
+    "portata dei conduttori",
+    "declassamento per fascio e temperatura"
+  ],
+  "deliverables": [
+    {
+      "format": "json",
+      "desc": "tabella collegamenti"
+    }
+  ],
+  "verification": [
+    "pin usato una sola volta per rete",
+    "reti con almeno due capi",
+    "nessun filo senza sezione"
+  ],
+  "io": {
+    "receives": [
+      "schema elettrico"
+    ],
+    "returns": [
+      "tabella",
+      "sezioni AWG",
+      "conflitti"
+    ]
+  }
+}

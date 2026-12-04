@@ -1,0 +1,44 @@
+{
+  "id": "logistica",
+  "name": "Packaging e logistica",
+  "mode": "calculator",
+  "domain": "logistica bancale scatole imballaggio",
+  "tool": "pack_check",
+  "perimeter": {
+    "does": [
+      "carico del bancale"
+    ],
+    "not": [
+      "non verifica impilamento",
+      "non prova cadute"
+    ],
+    "inputs": [
+      "scatole",
+      "bancale",
+      "altezza",
+      "peso"
+    ]
+  },
+  "skills": [
+    "orientamento in strato",
+    "limite di peso"
+  ],
+  "deliverables": [
+    {
+      "format": "json",
+      "desc": "rapporto di calcolo"
+    }
+  ],
+  "verification": [
+    "peso entro il limite del bancale"
+  ],
+  "io": {
+    "receives": [
+      "dimensioni dei prodotti"
+    ],
+    "returns": [
+      "scatole per bancale",
+      "peso totale"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "firmware",
+  "name": "Firmware e microcontrollori",
+  "mode": "calculator",
+  "domain": "firmware ESP32 pin GPIO",
+  "tool": "mcu_check",
+  "perimeter": {
+    "does": [
+      "regole dei pin ESP32"
+    ],
+    "not": [
+      "non genera codice compilabile",
+      "non gestisce aggiornamenti sicuri"
+    ],
+    "inputs": [
+      "modello di scheda",
+      "uso dei pin"
+    ]
+  },
+  "skills": [
+    "pin solo ingresso",
+    "pin di avvio",
+    "conflitti"
+  ],
+  "deliverables": [
+    {
+      "format": "json",
+      "desc": "assegnazione pin"
+    }
+  ],
+  "verification": [
+    "nessun pin in conflitto di funzione"
+  ],
+  "io": {
+    "receives": [
+      "tabella collegamenti"
+    ],
+    "returns": [
+      "assegnazione pin valida",
+      "avvisi"
+    ]
+  }
+}

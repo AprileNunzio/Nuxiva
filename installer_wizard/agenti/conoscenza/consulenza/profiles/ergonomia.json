@@ -1,0 +1,42 @@
+{
+  "id": "ergonomia",
+  "name": "Ergonomia e carico sul corpo",
+  "mode": "calculator",
+  "domain": "ergonomia carico corpo armatura peso",
+  "tool": "body_check",
+  "perimeter": {
+    "does": [
+      "carico su segmenti del corpo"
+    ],
+    "not": [
+      "non misura comfort termico",
+      "non sostituisce prove con persone"
+    ],
+    "inputs": [
+      "massa",
+      "distribuzione",
+      "utente"
+    ]
+  },
+  "skills": [
+    "frazioni di segmento di Dempster"
+  ],
+  "deliverables": [
+    {
+      "format": "json",
+      "desc": "rapporto di calcolo"
+    }
+  ],
+  "verification": [
+    "carico per segmento entro i limiti citati"
+  ],
+  "io": {
+    "receives": [
+      "masse dei moduli"
+    ],
+    "returns": [
+      "carico sul corpo",
+      "avvisi"
+    ]
+  }
+}

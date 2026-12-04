@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {"it": "Profilo a sei blocchi anche per gli esperti di calcolo", "en": "Six block profile for the calculation experts too", "fr": "Profil en six blocs aussi pour les experts de calcul", "es": "Perfil de seis bloques también para los expertos de cálculo"},
+  "features": [{"it": "Anche gli esperti che fanno calcoli (cablaggio, idraulica, materiali, controllo e gli altri) hanno ora il profilo con perimetro, competenze, consegne, verifiche e interfacce, consultabile dall'elenco delle discipline.", "en": "The experts that run calculations (wiring, hydraulics, materials, control and the rest) now also have a profile with scope, skills, deliverables, checks and interfaces, available from the list of disciplines.", "fr": "Les experts de calcul (câblage, hydraulique, matériaux, contrôle et les autres) ont aussi un profil avec périmètre, compétences, livrables, contrôles et interfaces, consultable dans la liste des disciplines.", "es": "Los expertos que hacen cálculos (cableado, hidráulica, materiales, control y el resto) tienen ahora un perfil con perímetro, competencias, entregables, controles e interfaces, consultable en la lista de disciplinas."}]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "saldature",
+  "name": "Saldature e giunzioni",
+  "mode": "calculator",
+  "domain": "saldature cordone angolo",
+  "tool": "weld_check",
+  "perimeter": {
+    "does": [
+      "saldatura d'angolo"
+    ],
+    "not": [
+      "non verifica fatica",
+      "non sostituisce il saldatore qualificato"
+    ],
+    "inputs": [
+      "gamba",
+      "lunghezza",
+      "forza",
+      "resistenza del filo"
+    ]
+  },
+  "skills": [
+    "gola del cordone",
+    "taglio ammissibile"
+  ],
+  "deliverables": [
+    {
+      "format": "json",
+      "desc": "rapporto di calcolo"
+    }
+  ],
+  "verification": [
+    "lunghezza minima del cordone",
+    "sicurezza richiesta"
+  ],
+  "io": {
+    "receives": [
+      "carichi sul giunto"
+    ],
+    "returns": [
+      "tensione",
+      "capacità"
+    ]
+  }
+}

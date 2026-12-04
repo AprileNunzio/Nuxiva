@@ -1,0 +1,43 @@
+{
+  "id": "pianificazione",
+  "name": "Pianificazione di progetto",
+  "mode": "calculator",
+  "domain": "pianificazione cronoprogramma percorso critico",
+  "tool": "schedule_check",
+  "perimeter": {
+    "does": [
+      "percorso critico"
+    ],
+    "not": [
+      "non assegna risorse",
+      "non stima le durate"
+    ],
+    "inputs": [
+      "attività",
+      "durate",
+      "dipendenze"
+    ]
+  },
+  "skills": [
+    "CPM"
+  ],
+  "deliverables": [
+    {
+      "format": "json",
+      "desc": "cronoprogramma"
+    }
+  ],
+  "verification": [
+    "nessun ciclo",
+    "scadenza rispettata"
+  ],
+  "io": {
+    "receives": [
+      "piani degli esperti"
+    ],
+    "returns": [
+      "durata totale",
+      "attività critiche"
+    ]
+  }
+}

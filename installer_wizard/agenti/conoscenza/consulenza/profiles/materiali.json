@@ -1,0 +1,48 @@
+{
+  "id": "materiali",
+  "name": "Materiali e resistenza",
+  "mode": "calculator",
+  "domain": "materiali travi bulloni resistenza",
+  "tool": "structure_check",
+  "perimeter": {
+    "does": [
+      "trave: tensione, freccia, sicurezza",
+      "giunto bullonato"
+    ],
+    "not": [
+      "non conosce le proprietà a memoria",
+      "non verifica fatica"
+    ],
+    "inputs": [
+      "sezione",
+      "carico",
+      "snervamento",
+      "modulo"
+    ]
+  },
+  "skills": [
+    "flessione",
+    "filettature",
+    "von Mises"
+  ],
+  "deliverables": [
+    {
+      "format": "json",
+      "desc": "rapporto di calcolo"
+    }
+  ],
+  "verification": [
+    "coefficiente di sicurezza richiesto",
+    "proprietà da fonte citata"
+  ],
+  "io": {
+    "receives": [
+      "carichi e materiali"
+    ],
+    "returns": [
+      "tensioni",
+      "frecce",
+      "massa"
+    ]
+  }
+}

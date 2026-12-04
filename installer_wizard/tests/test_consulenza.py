@@ -21,7 +21,7 @@ async def fake_research(query, days=0, limit=5):
 class ProfilesTest(unittest.TestCase):
     def test_every_profile_has_the_six_blocks_and_a_registered_agent_tool(self):
         files = sorted(service.PROFILES.glob("*.json"))
-        self.assertGreaterEqual(len(files), 27)
+        self.assertGreaterEqual(len(files), 46)
         for path in files:
             profile = service.load(path.stem)
             self.assertEqual(profile["id"], path.stem)
@@ -83,13 +83,33 @@ class AdviceTest(unittest.TestCase):
         with self.assertRaises(service.AdviceError):
             run(service.advise("scrittura", "x", empty))
 
+    def test_calculator_profiles_name_a_real_registered_tool_and_cannot_be_advised(self):
+        from agenti.agent import registry
+        import importlib
+        calculators = [p for p in service.PROFILES.glob("*.json") if service.load(p.stem)["mode"] == "calculator"]
+        self.assertGreaterEqual(len(calculators), 19)
+        modules = ["agenti.cablaggio.tools.cablaggio_tools", "agenti.elettronica.tools.elettronica_tools", "agenti.idraulica.tools.idraulica_tools",
+                   "agenti.firmware.tools.firmware_tools", "agenti.robotica.tools.robotica_tools", "agenti.ergonomia.tools.ergonomia_tools",
+                   "agenti.materiali.tools.materiali_tools", "agenti.saldature.tools.saldature_tools", "agenti.controllo.tools.controllo_tools",
+                   "agenti.strutture.tools.strutture_tools", "agenti.logistica.tools.logistica_tools", "agenti.chimica.tools.chimica_tools",
+                   "agenti.pcb.tools.pcb_tools", "agenti.iot.tools.iot_tools", "agenti.energia.tools.energia_tools",
+                   "agenti.termotecnica.tools.termotecnica_tools", "agenti.pianificazione.tools.pianificazione_tools", "agenti.sourcing.tools.sourcing_tools"]
+        for name in modules:
+            importlib.import_module(name)
+        for path in calculators:
+            profile = service.load(path.stem)
+            if profile["id"] != "meccanica":
+                self.assertIn(profile["tool"], registry.TOOLS, path.stem)
+        with self.assertRaises(service.AdviceError):
+            run(service.advise("cablaggio", "x", self.reply([])))
+
     def test_runner_turns_errors_into_text(self):
         self.assertTrue(run(runner.run("inesistente", "x")).startswith("ERRORE"))
 
     def test_profile_list_tool_lists_all_profiles(self):
         rows = json.loads(run(consulenza_tools.consulenza_profili()))
         self.assertIn("architettura", {r["id"] for r in rows})
-        self.assertGreaterEqual(len(rows), 27)
+        self.assertGreaterEqual(len(rows), 46)
 
 
 if __name__ == "__main__":
