@@ -6,7 +6,7 @@
 
 use serde_json::{Value, json};
 
-use crate::print::export;
+use crate::print::{export, export_step};
 use crate::{HoloError, prepare};
 
 fn scene(parts: &Value) -> String {
@@ -133,4 +133,72 @@ fn names_are_escaped_in_the_model() {
     let out = export(&s, 20.0, true).unwrap();
     let text = String::from_utf8_lossy(&out.bytes);
     assert!(!text.contains("a&b\"c"));
+}
+
+fn step_text(parts: &Value, hypothesis: bool) -> String {
+    String::from_utf8(export_step(&scene(parts), 150.0, hypothesis).unwrap().bytes).unwrap()
+}
+
+#[test]
+fn step_has_valid_structure_and_resolved_references() {
+    let text = step_text(&shapes(), true);
+    assert!(text.starts_with("ISO-10303-21;"));
+    assert!(text.trim_end().ends_with("END-ISO-10303-21;"));
+    let data = text.split("DATA;\n").nth(1).unwrap();
+    let ids: Vec<usize> = data
+        .lines()
+        .filter_map(|l| l.strip_prefix('#')?.split('=').next()?.parse().ok())
+        .collect();
+    assert!(!ids.is_empty());
+    for (i, id) in ids.iter().enumerate() {
+        assert_eq!(*id, i + 1);
+    }
+    for line in data.lines().filter(|l| l.starts_with('#')) {
+        let body = line.split_once('=').unwrap().1;
+        for reference in body.split('#').skip(1) {
+            let n: usize = reference
+                .chars()
+                .take_while(char::is_ascii_digit)
+                .collect::<String>()
+                .parse()
+                .unwrap();
+            assert!(n >= 1 && n <= ids.len(), "{line}");
+        }
+    }
+    assert_eq!(text.matches("MANIFOLD_SOLID_BREP(").count(), 11);
+    assert_eq!(text.matches("CLOSED_SHELL(").count(), 11);
+    assert!(text.contains("COLOUR_RGB('',1.000000,0.000000,0.000000)"));
+}
+
+#[test]
+fn step_skips_hypothesis_parts_unless_requested() {
+    let parts = json!([
+        {"name": "vero", "shape": "box", "size": [4, 4, 4], "position": [0, 0, 0]},
+        {"name": "ipotesi", "shape": "box", "size": [2, 2, 2], "position": [6, 0, 0], "hypothesis": true}
+    ]);
+    assert_eq!(
+        step_text(&parts, false)
+            .matches("MANIFOLD_SOLID_BREP(")
+            .count(),
+        1
+    );
+    assert_eq!(
+        step_text(&parts, true)
+            .matches("MANIFOLD_SOLID_BREP(")
+            .count(),
+        2
+    );
+}
+
+#[test]
+fn step_escapes_quotes_in_names() {
+    let parts = json!([{"name": "it's", "shape": "box", "size": [4, 4, 4], "position": [0, 0, 0]}]);
+    assert!(step_text(&parts, true).contains("MANIFOLD_SOLID_BREP('it''s'"));
+}
+
+#[test]
+fn step_dump_for_external_validation() {
+    if let Ok(path) = std::env::var("NUXIVA_STEP_DUMP") {
+        std::fs::write(path, step_text(&shapes(), true)).unwrap();
+    }
 }

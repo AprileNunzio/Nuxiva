@@ -49,3 +49,17 @@ pub fn holo_export_3mf<'py>(
         .map_err(|err| PyValueError::new_err(err.code()))?;
     Ok((pyo3::types::PyBytes::new(py, &out.bytes), out.report))
 }
+
+#[pyfunction]
+pub fn holo_export_step<'py>(
+    py: Python<'py>,
+    scene: &str,
+    extent_mm: f64,
+    include_hypothesis: bool,
+) -> PyResult<(Bound<'py, pyo3::types::PyBytes>, String)> {
+    let scene = scene.to_owned();
+    let out = py
+        .detach(move || nuxiva_holo_core::print::export_step(&scene, extent_mm, include_hypothesis))
+        .map_err(|err| PyValueError::new_err(err.code()))?;
+    Ok((pyo3::types::PyBytes::new(py, &out.bytes), out.report))
+}

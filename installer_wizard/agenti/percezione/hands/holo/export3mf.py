@@ -19,27 +19,32 @@ def _folder() -> Path:
     return folder
 
 
-def _name(title: str) -> str:
+FEATURES = {"3mf": "holo_export_3mf", "step": "holo_export_step"}
+
+
+def _name(title: str, kind: str = "3mf") -> str:
     from agenti.shares import archive
-    return archive.dated(f"{archive.clean(title, 'prototipo')}.3mf", "prototipo")
+    return archive.dated(f"{archive.clean(title, 'prototipo')}.{kind}", "prototipo")
 
 
-def build(scene: dict, extent_mm: float, include_hypothesis: bool = False) -> tuple[bytes, dict]:
+def build(scene: dict, extent_mm: float, include_hypothesis: bool = False, kind: str = "3mf") -> tuple[bytes, dict]:
     if not isinstance(scene, dict):
         raise ValueError("holo_bad_json")
     if not 0 < extent_mm <= MAX_EXTENT_MM:
         raise ValueError("holo_bad_model")
-    engine = native_module.feature("holo_export_3mf")
+    if kind not in FEATURES:
+        raise ValueError("holo_bad_format")
+    engine = native_module.feature(FEATURES[kind])
     if engine is None:
         raise RuntimeError("holo_native_missing")
     data, report = engine(json.dumps(scene, ensure_ascii=False, separators=(",", ":")), extent_mm, include_hypothesis)
     return bytes(data), json.loads(report)
 
 
-def save(data: bytes, title: str = "") -> Path:
+def save(data: bytes, title: str = "", kind: str = "3mf") -> Path:
     from agenti.shares import archive
     folder = _folder()
-    target = archive.unique(folder, _name(title))
+    target = archive.unique(folder, _name(title, kind))
     handle, temp = tempfile.mkstemp(dir=folder, prefix=".tmp-")
     try:
         with os.fdopen(handle, "wb") as out:

@@ -12,6 +12,7 @@
 mod earclip;
 pub mod mesh;
 mod shapes;
+mod step;
 mod zip;
 
 use std::collections::BTreeMap;
@@ -23,6 +24,7 @@ use crate::error::{HoloError, HoloResult};
 use mesh::{Mesh, V3};
 
 const MAX_TRIANGLES: usize = 2_000_000;
+const MAX_STEP_TRIANGLES: usize = 150_000;
 const MAX_EXTENT_MM: f64 = 1_000.0;
 const DEFAULT_COLOR: &str = "#808080";
 
@@ -210,7 +212,21 @@ fn model(title: &str, pieces: &[Piece]) -> String {
 const TYPES: &str = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"model\" ContentType=\"application/vnd.ms-package.3dmanufacturing-3dmodel+xml\"/></Types>";
 const RELS: &str = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Target=\"/3D/3dmodel.model\" Id=\"rel0\" Type=\"http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel\"/></Relationships>";
 
-pub fn export(scene_json: &str, extent_mm: f64, include_hypothesis: bool) -> HoloResult<Export> {
+struct Prepared {
+    pieces: Vec<Piece>,
+    size: V3,
+    title: String,
+    parts_total: usize,
+    skipped: usize,
+    failed: Vec<Value>,
+    triangles: usize,
+}
+
+fn prepare_pieces(
+    scene_json: &str,
+    extent_mm: f64,
+    include_hypothesis: bool,
+) -> HoloResult<Prepared> {
     if scene_json.len() > crate::MAX_INPUT {
         return Err(HoloError::TooLarge);
     }
@@ -243,32 +259,88 @@ pub fn export(scene_json: &str, extent_mm: f64, include_hypothesis: bool) -> Hol
         return Err(HoloError::TooLarge);
     }
     let size = bed(&mut pieces, extent_mm / (2.0 * radius)).ok_or(HoloError::NoParts)?;
-    let volume_cm3: f64 = pieces.iter().map(|p| p.mesh.volume()).sum::<f64>() / 1000.0;
-    let title = text(&scene, "title");
-    let xml = model(&title, &pieces);
+    Ok(Prepared {
+        pieces,
+        size,
+        title: text(&scene, "title"),
+        parts_total: parts.len(),
+        skipped,
+        failed,
+        triangles,
+    })
+}
+
+fn report_of(prep: &Prepared, bytes: usize, notes: &[&str]) -> HoloResult<String> {
+    let volume_cm3: f64 = prep.pieces.iter().map(|p| p.mesh.volume()).sum::<f64>() / 1000.0;
+    let report = json!({
+        "title": prep.title,
+        "parts_total": prep.parts_total,
+        "parts_exported": prep.pieces.len(),
+        "skipped_hypothesis": prep.skipped,
+        "failed": prep.failed,
+        "triangles": prep.triangles,
+        "size_mm": prep.size.map(|v| (v * 10.0).round() / 10.0),
+        "volume_cm3_upper_bound": (volume_cm3 * 10.0).round() / 10.0,
+        "colors": prep.pieces.iter().map(|p| p.color.as_str()).collect::<std::collections::BTreeSet<_>>().len(),
+        "printable": prep.failed.is_empty(),
+        "bytes": bytes,
+        "notes": notes,
+    });
+    serde_json::to_string(&report).map_err(|_| HoloError::BadJson)
+}
+
+pub fn export(scene_json: &str, extent_mm: f64, include_hypothesis: bool) -> HoloResult<Export> {
+    let prep = prepare_pieces(scene_json, extent_mm, include_hypothesis)?;
+    let xml = model(&prep.title, &prep.pieces);
     let bytes = zip::store(&[
         ("[Content_Types].xml", TYPES.as_bytes()),
         ("_rels/.rels", RELS.as_bytes()),
         ("3D/3dmodel.model", xml.as_bytes()),
     ]);
-    let report = json!({
-        "title": title,
-        "parts_total": parts.len(),
-        "parts_exported": pieces.len(),
-        "skipped_hypothesis": skipped,
-        "failed": failed,
-        "triangles": triangles,
-        "size_mm": size.map(|v| (v * 10.0).round() / 10.0),
-        "volume_cm3_upper_bound": (volume_cm3 * 10.0).round() / 10.0,
-        "colors": pieces.iter().map(|p| p.color.as_str()).collect::<std::collections::BTreeSet<_>>().len(),
-        "printable": failed.is_empty(),
-        "bytes": bytes.len(),
-        "notes": ["overlapping parts are merged by the slicer", "volume counts overlaps twice", "shape is a visual model, not an engineering design"],
-    });
-    Ok(Export {
-        bytes,
-        report: serde_json::to_string(&report).map_err(|_| HoloError::BadJson)?,
-    })
+    let report = report_of(
+        &prep,
+        bytes.len(),
+        &[
+            "overlapping parts are merged by the slicer",
+            "volume counts overlaps twice",
+            "shape is a visual model, not an engineering design",
+        ],
+    )?;
+    Ok(Export { bytes, report })
+}
+
+pub fn export_step(
+    scene_json: &str,
+    extent_mm: f64,
+    include_hypothesis: bool,
+) -> HoloResult<Export> {
+    let prep = prepare_pieces(scene_json, extent_mm, include_hypothesis)?;
+    if prep.triangles > MAX_STEP_TRIANGLES {
+        return Err(HoloError::TooLarge);
+    }
+    let bytes = step::write(&prep.title, &prep.pieces_view()).into_bytes();
+    let report = report_of(
+        &prep,
+        bytes.len(),
+        &[
+            "solids are exact planar-face shells made from the triangulated shape, not parametric geometry",
+            "shape is a visual model, not an engineering design",
+        ],
+    )?;
+    Ok(Export { bytes, report })
+}
+
+impl Prepared {
+    fn pieces_view(&self) -> Vec<step::Solid<'_>> {
+        self.pieces
+            .iter()
+            .map(|p| step::Solid {
+                name: &p.name,
+                color: &p.color,
+                mesh: &p.mesh,
+            })
+            .collect()
+    }
 }
 
 #[cfg(test)]

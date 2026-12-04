@@ -37,6 +37,26 @@ class BuildTest(unittest.TestCase):
                 export3mf.build([], 10)
 
 
+class StepFormatTest(unittest.TestCase):
+    def test_step_uses_its_own_engine_and_extension(self):
+        engine = mock.Mock(side_effect=fake_engine)
+        with mock.patch("native_module.feature", return_value=engine) as feature:
+            export3mf.build(fallback.prepare(SPEC), 100.0, False, "step")
+        feature.assert_called_once_with("holo_export_step")
+
+    def test_unknown_format_is_refused(self):
+        with mock.patch("native_module.feature", return_value=mock.Mock()):
+            with self.assertRaises(ValueError):
+                export3mf.build(fallback.prepare(SPEC), 100.0, False, "obj")
+
+    def test_step_file_is_saved_with_its_extension(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            from agenti.shares import archive
+            with mock.patch.object(archive, "ROOT", Path(tmp)), mock.patch.dict("os.environ", {"NUXIVA_SHARES": "1"}):
+                saved = export3mf.save(b"ISO-10303-21;", "Casco", "step")
+            self.assertTrue(saved.name.endswith("Casco.step"))
+
+
 class StoreTest(unittest.TestCase):
     def test_file_goes_to_the_share_folder_with_a_dated_unique_name(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -72,6 +92,17 @@ class ToolTest(unittest.TestCase):
         self.assertEqual(out["print"], "needs_human_confirmation")
         self.assertTrue(out["file"].endswith(".3mf"))
         self.assertEqual(out["folder"], "03 Modelli 3D")
+
+    def test_step_tool_saves_a_step_file_without_print_flag(self):
+        fake = Session()
+        fake.begin("blocco")
+        fake.scene_ready(fake.data["id"], fallback.prepare(SPEC), "designed")
+        from agenti.shares import archive
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(archive, "ROOT", Path(tmp)), mock.patch.dict("os.environ", {"NUXIVA_SHARES": "1"}), \
+                mock.patch.object(export_tool, "session", fake), mock.patch("native_module.feature", return_value=fake_engine):
+            out = json.loads(asyncio.run(export_tool.holo_export_step("100")))
+        self.assertTrue(out["file"].endswith(".step"))
+        self.assertNotIn("print", out)
 
     def test_tool_reports_problems_as_text(self):
         scene = fallback.prepare(SPEC)

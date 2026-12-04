@@ -3653,6 +3653,33 @@
    ]
   },
   {
+   "id": "holo_export_step",
+   "version": 1,
+   "origin": "local",
+   "summary": "Export the shown holographic object as a STEP file of closed solids in millimetres for CAD programs; hypothesis-only parts are left out unless asked.",
+   "inputs": [
+    {
+     "name": "extent_mm",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "include_hypothesis",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
    "id": "elec_power_check",
    "version": 1,
    "origin": "local",

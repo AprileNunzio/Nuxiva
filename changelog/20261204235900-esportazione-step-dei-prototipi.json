@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Esportazione STEP dei prototipi",
+    "en": "STEP export of prototypes",
+    "fr": "Export STEP des prototypes",
+    "es": "Exportación STEP de prototipos"
+  },
+  "features": [
+    {
+      "it": "L'oggetto olografico si esporta anche in STEP, con un solido chiuso e colorato per ogni parte, apribile nei programmi CAD. Il file va nella cartella condivisa Modelli 3D.",
+      "en": "The holographic object can also be exported to STEP, with one closed, coloured solid per part, openable in CAD programs. The file goes to the shared 3D Models folder.",
+      "fr": "L'objet holographique s'exporte aussi en STEP, avec un solide fermé et coloré par pièce, ouvrable dans les logiciels de CAO. Le fichier va dans le dossier partagé Modèles 3D.",
+      "es": "El objeto holográfico también se exporta a STEP, con un sólido cerrado y coloreado por pieza, abrible en programas CAD. El archivo va a la carpeta compartida Modelos 3D."
+    }
+  ]
+}
