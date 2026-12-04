@@ -5279,6 +5279,38 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "software_connect_mcp",
+   "version": 1,
+   "origin": "local",
+   "summary": "Connect the MCP or API server an installed program exposes only on this computer so its tools become usable, still subject to confirmation until approved.",
+   "inputs": [
+    {
+     "name": "app",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "url",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "token",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

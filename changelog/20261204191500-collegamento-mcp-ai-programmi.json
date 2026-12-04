@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {"it": "Collegamento dei programmi installati tramite MCP", "en": "Connecting installed programs through MCP", "fr": "Connexion des logiciels installés via MCP", "es": "Conexión de los programas instalados mediante MCP"},
+  "features": [{"it": "Nuxiva può collegare il server MCP o API che un programma installato espone sul computer stesso, così ne usa gli strumenti. Sono accettati solo indirizzi locali e gli strumenti chiedono conferma finché non li approvi.", "en": "Nuxiva can connect the MCP or API server an installed program exposes on the computer itself, so it can use its tools. Only local addresses are accepted and the tools ask for confirmation until you approve them.", "fr": "Nuxiva peut connecter le serveur MCP ou API qu'un logiciel installé expose sur l'ordinateur lui-même pour en utiliser les outils. Seules les adresses locales sont acceptées et les outils demandent confirmation tant que vous ne les approuvez pas.", "es": "Nuxiva puede conectar el servidor MCP o API que un programa instalado expone en el propio equipo para usar sus herramientas. Solo se aceptan direcciones locales y las herramientas piden confirmación hasta que las apruebes."}]
+}

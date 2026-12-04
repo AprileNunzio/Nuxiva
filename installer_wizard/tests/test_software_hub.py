@@ -260,3 +260,28 @@ class DiscoverTest(unittest.TestCase):
             self.assertFalse(policy.provided_by("/usr/bin/bash", "coreutils"))
         with mock.patch("shutil.which", return_value=None):
             self.assertFalse(policy.provided_by("/usr/bin/cp", "coreutils"))
+
+
+class BridgeTest(unittest.TestCase):
+    def test_only_loopback_addresses_are_accepted(self):
+        from agenti.software_hub import bridge
+        for good in ("http://127.0.0.1:8765/mcp", "http://localhost:9000/x", "https://[::1]:1/m"):
+            self.assertEqual(bridge.loopback_url(good), good)
+        for bad in ("http://192.168.1.5/mcp", "http://example.com/mcp", "ftp://127.0.0.1/", "http://user:pw@127.0.0.1/", "http://127.0.0.1.evil.com/", "javascript:1", ""):
+            with self.assertRaises(ValueError):
+                bridge.loopback_url(bad)
+
+    def test_connect_registers_an_untrusted_server_once(self):
+        from agenti.software_hub import bridge
+        added = []
+        with mock.patch.object(bridge.store, "load", return_value={}), mock.patch.object(bridge.store, "add", side_effect=lambda *a, **k: added.append((a, k)) or "s1"):
+            out = bridge.connect("freecad", "http://127.0.0.1:8765/mcp", "tok")
+        self.assertEqual(out["status"], "connected")
+        self.assertFalse(added[0][1]["trusted"])
+        self.assertFalse(added[0][1]["lan"])
+        with mock.patch.object(bridge.store, "load", return_value={"s1": {"url": "http://127.0.0.1:8765/mcp"}}):
+            self.assertEqual(bridge.connect("freecad", "http://127.0.0.1:8765/mcp")["status"], "already_connected")
+
+    def test_tool_reports_errors_as_text(self):
+        self.assertTrue(run(hub.software_connect_mcp("freecad", "http://example.com/mcp")).startswith("ERRORE"))
+        self.assertTrue(run(hub.software_connect_mcp("inesistente", "http://127.0.0.1/")).startswith("ERRORE"))

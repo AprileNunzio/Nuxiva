@@ -3,7 +3,7 @@ import json
 from config import env_get
 
 from agenti.agent.registry import tool
-from agenti.software_hub import catalog, discover, installer, preview, runner
+from agenti.software_hub import bridge, catalog, discover, installer, preview, runner
 
 
 def confirm_mode() -> str:
@@ -87,4 +87,16 @@ async def software_discover(name: str) -> str:
     try:
         return json.dumps(await discover.find(str(name), _think), ensure_ascii=False)
     except (ValueError, OSError, TimeoutError) as exc:
+        return f"ERRORE {exc}"
+
+
+@tool("software_connect_mcp", "Collega a Nuxiva il server MCP o API che un programma installato espone solo sul computer stesso (indirizzo locale), così i suoi strumenti diventano utilizzabili; restano soggetti a conferma finché l'utente non li approva",
+      {"app": "id del programma", "url": "indirizzo http locale del server MCP, per esempio http://127.0.0.1:8765/mcp", "token": "token del server (facoltativo)"},
+      agent="software_hub", effects=("write",))
+async def software_connect_mcp(app: str, url: str, token: str = "") -> str:
+    if not enabled():
+        return "ERRORE software_hub_disabled"
+    try:
+        return json.dumps(bridge.connect(str(app), str(url), str(token)), ensure_ascii=False)
+    except (catalog.CatalogError, ValueError, OSError) as exc:
         return f"ERRORE {exc}"

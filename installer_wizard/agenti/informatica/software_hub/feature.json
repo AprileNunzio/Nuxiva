@@ -83,7 +83,8 @@
     "software_plan",
     "software_install",
     "software_run",
-    "software_discover"
+    "software_discover",
+    "software_connect_mcp"
   ],
   "version": "1.0.0",
   "widgets": []
