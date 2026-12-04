@@ -2837,6 +2837,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-reason-replan"
+version = "5.8.27"
+dependencies = [
+ "blake3",
+ "nuxiva-reason-exec",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-reason-reward"
 version = "5.8.27"
 dependencies = [

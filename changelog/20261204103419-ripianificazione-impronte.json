@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Se un passo fallisce Nuxiva cambia strada, non ripete la stessa idea",
+    "en": "When a step fails Nuxiva changes approach instead of repeating the same idea",
+    "fr": "Quand une étape échoue, Nuxiva change d'approche au lieu de répéter la même idée",
+    "es": "Cuando un paso falla, Nuxiva cambia de enfoque en lugar de repetir la misma idea"
+  },
+  "features": [
+    {
+      "it": "Base pronta, non ancora collegata alla chat: i fallimenti hanno un'impronta (strumento, tipo di errore, forma dei parametri) che riconosce la stessa idea riscritta; al massimo due ripianificazioni, poi si chiede all'utente. Esiti incerti non si ritentano mai.",
+      "en": "Foundation ready, not yet connected to chat: failures get a fingerprint (tool, error type, parameter shape) that recognizes the same idea reworded; at most two replans, then the user is asked. Uncertain outcomes are never retried.",
+      "fr": "Base prête, pas encore reliée au chat : les échecs ont une empreinte (outil, type d'erreur, forme des paramètres) qui reconnaît la même idée reformulée ; deux replanifications au maximum, puis on demande à l'utilisateur. Les résultats incertains ne sont jamais retentés.",
+      "es": "Base lista, aún no conectada al chat: los fallos tienen una huella (herramienta, tipo de error, forma de los parámetros) que reconoce la misma idea reformulada; como máximo dos replanificaciones y luego se pregunta al usuario. Los resultados inciertos nunca se reintentan."
+    }
+  ]
+}
