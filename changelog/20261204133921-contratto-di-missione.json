@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Contratto di missione",
+    "en": "Mission contract",
+    "fr": "Contrat de mission",
+    "es": "Contrato de misión"
+  },
+  "features": [
+    {
+      "it": "Nuovo contratto di missione: limiti di passi, tempo, effetti e percorsi consentiti, con criteri di riuscita che richiedono prove verificate.",
+      "en": "New mission contract: limits on steps, time, effects and allowed paths, with success criteria that require verified proof.",
+      "fr": "Nouveau contrat de mission : limites d'étapes, de temps, d'effets et de chemins autorisés, avec critères de réussite exigeant des preuves vérifiées.",
+      "es": "Nuevo contrato de misión: límites de pasos, tiempo, efectos y rutas permitidas, con criterios de éxito que exigen pruebas verificadas."
+    }
+  ]
+}

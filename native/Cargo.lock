@@ -2842,6 +2842,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-reason-mission"
+version = "5.8.27"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-reason-plan"
 version = "5.8.27"
 dependencies = [
