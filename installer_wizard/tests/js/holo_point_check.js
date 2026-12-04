@@ -38,4 +38,24 @@ assert.strictEqual(out.select, null);
 
 out = g.feed([], 1400);
 assert.strictEqual(out.point, null);
+const pinching = (x, y) => {
+  const h = flat();
+  h[0] = { x, y: y + 0.4 };
+  h[9] = { x, y: y + 0.1 };
+  h[4] = { x, y };
+  h[8] = { x: x + 0.01, y };
+  return h;
+};
+const grab = window.NuxivaHoloGestures.create();
+out = grab.feed([pinching(0.5, 0.5)], 0);
+assert.strictEqual(out.gesture, "rotate");
+assert.strictEqual(out.move, null);
+out = grab.feed([pinching(0.4, 0.5)], 40);
+assert.ok(out.move && out.move.x > 0, "hand moving to lower x moves the part right on the mirrored screen");
+out = grab.feed([pinching(0.4, 0.6)], 80);
+assert.ok(out.move.y > 0, "hand moving down moves the part down");
+grab.feed([], 120);
+out = grab.feed([pinching(0.5, 0.5)], 160);
+assert.strictEqual(out.move, null, "no stale movement after the hand left");
+
 console.log("ok");

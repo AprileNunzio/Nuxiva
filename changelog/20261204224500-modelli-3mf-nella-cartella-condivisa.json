@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "I file 3MF dei prototipi finiscono nella cartella condivisa Modelli 3D",
+    "en": "Prototype 3MF files land in the shared 3D Models folder",
+    "fr": "Les fichiers 3MF des prototypes arrivent dans le dossier partagé Modèles 3D",
+    "es": "Los archivos 3MF de los prototipos van a la carpeta compartida Modelos 3D"
+  },
+  "features": [
+    {
+      "it": "L'esportazione salva il file con la data nel nome nella cartella condivisa in rete, pronto per lo slicer di qualunque stampante. Se le condivisioni sono spente il file resta privato sul server.",
+      "en": "Export saves the file with the date in its name in the network shared folder, ready for any printer's slicer. If shares are off the file stays private on the server.",
+      "fr": "L'exportation enregistre le fichier avec la date dans le nom dans le dossier partagé en réseau, prêt pour le trancheur de n'importe quelle imprimante. Si les partages sont éteints, le fichier reste privé sur le serveur.",
+      "es": "La exportación guarda el archivo con la fecha en el nombre en la carpeta compartida en red, listo para el laminador de cualquier impresora. Si los recursos compartidos están apagados, el archivo queda privado en el servidor."
+    }
+  ]
+}

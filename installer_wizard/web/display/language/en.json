@@ -650,6 +650,7 @@
     "holo_gesture_explode": "Two palms · separate parts",
     "holo_gesture_point": "Index finger · select",
     "holo_gesture_toggle": "Fist · open or reassemble",
+    "holo_gesture_grab": "Pinch on a part · move",
     "holo_style_solid": "Solid view",
     "holo_style_hologram": "Hologram",
     "holo_style_blueprint": "Technical drawing",

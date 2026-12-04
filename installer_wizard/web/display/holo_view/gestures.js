@@ -29,7 +29,7 @@
 
   function create() {
     const filter = window.NuxivaHoloSmooth.point();
-    const st = { dwell: null, prev: null, pinched: [false, false], fistSince: 0, fistFired: false, span: 0, palms: 0, smooth: { yaw: 0, pitch: 0, zoom: 1, px: 0, py: 0 } };
+    const st = { dwell: null, prev: null, pinched: [false, false], fistSince: 0, fistFired: false, span: 0, palms: 0, smooth: { yaw: 0, pitch: 0, zoom: 1, px: 0, py: 0, mx: 0, my: 0 } };
 
     function blend(key, value) {
       st.smooth[key] = st.smooth[key] * SMOOTH + value * (1 - SMOOTH);
@@ -63,7 +63,7 @@
 
     function feed(hands, now) {
       const list = Array.isArray(hands) ? hands.filter((h) => Array.isArray(h) && h.length >= 21) : [];
-      const out = { gesture: "idle", yaw: 0, pitch: 0, zoom: 1, px: 0, py: 0, explode: null, toggle: false, point: null, dwell: 0, select: null };
+      const out = { gesture: "idle", yaw: 0, pitch: 0, zoom: 1, px: 0, py: 0, explode: null, toggle: false, point: null, dwell: 0, select: null, move: null };
       if (!list.length) { reset(); return out; }
       const poses = list.slice(0, 2).map((lm, i) => pose(lm, st.pinched[i]));
       st.pinched = poses.map((p) => p.kind === "pinch");
@@ -100,6 +100,7 @@
         if (st.prev && st.prev.kind === "pinch") {
           out.yaw = blend("yaw", (st.prev.at.x - first.at.x) * ROTATE);
           out.pitch = blend("pitch", (first.at.y - st.prev.at.y) * ROTATE);
+          out.move = { x: blend("mx", st.prev.at.x - first.at.x), y: blend("my", first.at.y - st.prev.at.y) };
         }
         out.gesture = "rotate";
         st.prev = { kind: "pinch", at: first.at };

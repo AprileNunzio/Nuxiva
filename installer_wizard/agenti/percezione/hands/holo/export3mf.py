@@ -1,22 +1,27 @@
 import json
 import os
-import re
-import secrets
 import tempfile
 from pathlib import Path
 
 import native_module
 
 MAX_EXTENT_MM = 1000.0
-ID = re.compile(r"[a-z0-9]{8,32}")
 
 
 def _folder() -> Path:
+    if os.environ.get("NUXIVA_SHARES", "1") != "0":
+        from agenti.shares import archive
+        return archive.folder("modelli3d")
     from config import STATE_DIR
     folder = Path(STATE_DIR) / "prototipi"
     folder.mkdir(parents=True, exist_ok=True)
     os.chmod(folder, 0o700)
     return folder
+
+
+def _name(title: str) -> str:
+    from agenti.shares import archive
+    return archive.dated(f"{archive.clean(title, 'prototipo')}.3mf", "prototipo")
 
 
 def build(scene: dict, extent_mm: float, include_hypothesis: bool = False) -> tuple[bytes, dict]:
@@ -31,28 +36,19 @@ def build(scene: dict, extent_mm: float, include_hypothesis: bool = False) -> tu
     return bytes(data), json.loads(report)
 
 
-def save(data: bytes) -> tuple[str, Path]:
-    ident = secrets.token_hex(8)
+def save(data: bytes, title: str = "") -> Path:
+    from agenti.shares import archive
     folder = _folder()
+    target = archive.unique(folder, _name(title))
     handle, temp = tempfile.mkstemp(dir=folder, prefix=".tmp-")
     try:
         with os.fdopen(handle, "wb") as out:
             out.write(data)
             out.flush()
             os.fsync(out.fileno())
-        os.chmod(temp, 0o600)
-        target = folder / f"{ident}.3mf"
+        os.chmod(temp, 0o644)
         os.replace(temp, target)
     except OSError:
         Path(temp).unlink(missing_ok=True)
         raise
-    return ident, target
-
-
-def path_of(ident: str) -> Path:
-    if not ID.fullmatch(ident):
-        raise ValueError("holo_bad_id")
-    target = _folder() / f"{ident}.3mf"
-    if not target.is_file() or target.is_symlink():
-        raise LookupError(ident)
     return target

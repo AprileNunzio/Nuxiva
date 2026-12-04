@@ -189,6 +189,25 @@
       st.touched = performance.now();
     }
 
+    function movePart(sx, sy) {
+      const holder = picker.selected();
+      if (!holder) return false;
+      const distance = 4.4 / st.zoom;
+      const height = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * distance;
+      const delta = new THREE.Vector3(sx * height * camera.aspect, -sy * height, 0).applyQuaternion(camera.quaternion);
+      delta.applyQuaternion(root.getWorldQuaternion(new THREE.Quaternion()).invert());
+      const group = holder.userData.part.group;
+      for (const h of st.parts) {
+        if (h !== holder && !(group && h.userData.part.group === group)) continue;
+        const base = h.userData.base;
+        base[0] += delta.x;
+        base[1] += delta.y;
+        base[2] += delta.z;
+      }
+      st.touched = performance.now();
+      return true;
+    }
+
     function reset() {
       Object.assign(st, { yaw: 0.5, pitch: 0.22, zoom: 1, pan: [0, 0], touched: 0 });
     }
@@ -271,6 +290,8 @@
       load, setAnatomy, adjust, reset, play, stop, dispose,
       pick: (x, y) => picker.tap(x, y, canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight),
       clearSelection: () => picker.clear(),
+      movePart,
+      hasSelection: () => Boolean(picker.selected()),
       setStyle: (name) => hud.set(name),
       nextStyle: () => hud.next(),
       style: () => hud.style(),

@@ -38,16 +38,22 @@ class BuildTest(unittest.TestCase):
 
 
 class StoreTest(unittest.TestCase):
-    def test_files_are_private_and_ids_are_validated(self):
-        with tempfile.TemporaryDirectory() as tmp, mock.patch("config.STATE_DIR", Path(tmp)):
-            ident, path = export3mf.save(b"PK")
-            self.assertEqual(path.stat().st_mode & 0o777, 0o600)
-            self.assertEqual(export3mf.path_of(ident), path)
-            for bad in ("../x", "A" * 8, "", "abc"):
-                with self.assertRaises(ValueError):
-                    export3mf.path_of(bad)
-            with self.assertRaises(LookupError):
-                export3mf.path_of("deadbeef12345678")
+    def test_file_goes_to_the_share_folder_with_a_dated_unique_name(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            from agenti.shares import archive
+            with mock.patch.object(archive, "ROOT", Path(tmp)), mock.patch.dict("os.environ", {"NUXIVA_SHARES": "1"}):
+                first = export3mf.save(b"PK", "Casco / v1")
+                second = export3mf.save(b"PK", "Casco / v1")
+            self.assertEqual(first.parent.name, "03 Modelli 3D")
+            self.assertTrue(first.name.endswith("Casco-v1.3mf"))
+            self.assertNotEqual(first, second)
+            self.assertEqual(first.read_bytes(), b"PK")
+
+    def test_without_shares_it_stays_private_on_the_server(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("config.STATE_DIR", Path(tmp)), mock.patch.dict("os.environ", {"NUXIVA_SHARES": "0"}):
+            path = export3mf.save(b"PK", "x")
+            self.assertEqual(path.parent.name, "prototipi")
+            self.assertEqual(path.parent.stat().st_mode & 0o777, 0o700)
 
 
 class ToolTest(unittest.TestCase):
@@ -56,14 +62,16 @@ class ToolTest(unittest.TestCase):
         if scene:
             fake.begin("blocco")
             fake.scene_ready(fake.data["id"], scene, "designed")
-        with tempfile.TemporaryDirectory() as tmp, mock.patch("config.STATE_DIR", Path(tmp)), mock.patch.object(export_tool, "session", fake), \
-                mock.patch("native_module.feature", return_value=fake_engine):
+        from agenti.shares import archive
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(archive, "ROOT", Path(tmp)), mock.patch.dict("os.environ", {"NUXIVA_SHARES": "1"}), \
+                mock.patch.object(export_tool, "session", fake), mock.patch("native_module.feature", return_value=fake_engine):
             return asyncio.run(export_tool.holo_export_3mf(*args))
 
     def test_tool_saves_the_file_and_demands_human_confirmation_for_printing(self):
         out = json.loads(self.run_tool(fallback.prepare(SPEC), "100"))
         self.assertEqual(out["print"], "needs_human_confirmation")
-        self.assertTrue(out["file_id"])
+        self.assertTrue(out["file"].endswith(".3mf"))
+        self.assertEqual(out["folder"], "03 Modelli 3D")
 
     def test_tool_reports_problems_as_text(self):
         scene = fallback.prepare(SPEC)

@@ -210,6 +210,14 @@
       if (st.visible) st.els.cells.gesture.textContent = T(`holo_gesture_${st.gesture}`);
     }
     aimCursor(out);
+    if (st.visible && out.gesture === "rotate" && out.move && st.engine.hasSelection()) {
+      st.engine.movePart(out.move.x, out.move.y);
+      out.yaw = 0;
+      out.pitch = 0;
+      out.gesture = "grab";
+      st.gesture = "grab";
+      st.els.cells.gesture.textContent = T("holo_gesture_grab");
+    }
     if (out.yaw || out.pitch || out.zoom !== 1 || out.px || out.py || out.explode !== null) target.adjust(out);
     if (out.toggle && st.visible) st.engine.toggleExplode();
   }
