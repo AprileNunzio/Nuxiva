@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {"it": "Correzione di una prova automatica", "en": "Fix to an automated test", "fr": "Correction d'un test automatique", "es": "Corrección de una prueba automática"},
+  "fixes": [{"it": "Rimosso un import inutilizzato nella prova del riconoscimento da webcam, così i controlli di qualità tornano verdi.", "en": "Removed an unused import in the webcam recognition test so the quality checks pass again.", "fr": "Import inutilisé retiré du test de reconnaissance par webcam : les contrôles qualité repassent au vert.", "es": "Se quitó una importación sin usar en la prueba del reconocimiento por webcam para que los controles de calidad vuelvan a pasar."}]
+}
