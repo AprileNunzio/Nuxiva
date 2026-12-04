@@ -239,6 +239,54 @@ mod policy_and_ledger {
     }
 
     #[test]
+    fn redirections_and_substitutions_never_hide_destructive_verbs() {
+        assert_eq!(effect("rm -rf /srv/old > /dev/null"), Effect::Destructive);
+        assert_eq!(effect("echo $(id) ; rm -rf /srv"), Effect::Destructive);
+        assert_eq!(effect("cat /etc/hosts > /tmp/h"), Effect::Write);
+        assert_eq!(
+            effect("tar -czf /tmp/a.tgz /var/www > /tmp/log"),
+            Effect::Write
+        );
+        assert_eq!(
+            effect("find /srv -name x -delete 2> /dev/null"),
+            Effect::Destructive
+        );
+    }
+
+    #[test]
+    fn shebang_and_comment_lines_do_not_taint_unparsed_scripts() {
+        assert_eq!(
+            effect("#!/usr/bin/env bash\nSTAMP=$(date -u)\ntar -czf /tmp/a.tgz var > /tmp/log"),
+            Effect::Write
+        );
+        assert_eq!(
+            effect("#!/usr/bin/env bash\nSTAMP=$(date -u)\nrm -f /tmp/a > /tmp/log"),
+            Effect::Destructive
+        );
+    }
+
+    #[test]
+    fn shell_keywords_groups_and_wrapper_options_never_hide_destructive_verbs() {
+        assert_eq!(
+            effect("for f in a b; do rm -f $f; done"),
+            Effect::Destructive
+        );
+        assert_eq!(
+            effect("ls | while read f; do rm -f \"$f\"; done"),
+            Effect::Destructive
+        );
+        assert_eq!(effect("(rm -rf /srv)"), Effect::Destructive);
+        assert_eq!(effect("{ rm -rf /srv; }"), Effect::Destructive);
+        assert_eq!(effect("sudo -n rm -rf /srv"), Effect::Destructive);
+        assert_eq!(effect("sudo -u root rm -rf /srv"), Effect::Destructive);
+        assert_eq!(effect("env FOO=1 rm -rf /srv"), Effect::Destructive);
+        assert_eq!(effect("xargs -0 rm -f"), Effect::Destructive);
+        assert_eq!(effect("timeout 5 rm -rf /srv"), Effect::Destructive);
+        assert_eq!(effect("xargs -0 -r sha256sum"), Effect::Write);
+        assert_eq!(effect("env"), Effect::Read);
+    }
+
+    #[test]
     fn read_only_commands_are_reads() {
         assert_eq!(effect("df -h"), Effect::Read);
         assert_eq!(effect("systemctl status nginx"), Effect::Read);

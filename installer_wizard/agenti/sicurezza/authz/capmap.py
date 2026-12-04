@@ -32,7 +32,7 @@ TOOL_CAPS: dict[str, str] = {
     **dict.fromkeys(("firewall_block", "firewall_unblock", "firewall_trust", "firewall_untrust", "firewall_defend", "firewall_defense_revoke", "vpn_connect", "vpn_disconnect", "proxmox_power",
                      "debian_service", "apt_install", "apt_remove", "apt_maintain", "service_control", "power_control",
                      "ssh_exec", "debian_shell", "process_kill", "system_file_write", "packages", "run_command",
-                     "serverops_exec", "serverops_transfer", "serverops_deliver", "serverops_api", "serverops_runbook", "rpa_run", "http_get", "schedule_task", "cancel_task", "run_task_now", "agent_set", "dev_run"),
+                     "serverops_exec", "serverops_transfer", "serverops_deliver", "serverops_api", "serverops_runbook", "serverops_backup", "rpa_run", "http_get", "schedule_task", "cancel_task", "run_task_now", "agent_set", "dev_run"),
                     "system.admin.manage"),
     **dict.fromkeys(("brain_assign_agent_model", "brain_assign_device_model"), "brain.model.manage"),
     **dict.fromkeys(("create_tool", "delete_tool", "create_feature", "delete_feature", "create_widget",

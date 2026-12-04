@@ -11,7 +11,8 @@
     "Si no sabe hacer un trabajo, lo estudia con fuentes verificadas, lo conserva y pregunta al CEO y a los agentes",
     "Elige solo el canal adecuado para cada dispositivo (SSH, WinRM, API o interfaz web) según señales reales",
     "Procedimientos de varios pasos que se reanudan tras la confirmación, se detienen en el primer error y terminan con verificación real",
-    "Comprobaciones DNS en varios resolvedores y análisis del certificado TLS con pruebas reales, más un script de emisión verificado antes de usarlo"
+    "Comprobaciones DNS en varios resolvedores y análisis del certificado TLS con pruebas reales, más un script de emisión verificado antes de usarlo",
+    "Copia de carpetas en el servidor con lista de huellas y prueba de restauración: correcta solo si cada archivo extraído coincide con el original"
   ],
   "description": "Credenciales con caducidad, huellas de host fijadas, acciones registradas y comprobaciones reales para administrar servidores remotos",
   "dictionary": {

@@ -11,7 +11,8 @@
     "S'il ne sait pas faire un travail, il l'étudie avec des sources vérifiées, le conserve et demande au PDG et aux agents",
     "Choisit seul le bon canal pour chaque appareil (SSH, WinRM, API ou interface web) à partir de signaux réels",
     "Procédures en plusieurs étapes reprises après confirmation, arrêtées à la première erreur et terminées par une vérification réelle",
-    "Contrôles DNS sur plusieurs résolveurs et analyse du certificat TLS avec preuves réelles, plus un script d'émission vérifié avant usage"
+    "Contrôles DNS sur plusieurs résolveurs et analyse du certificat TLS avec preuves réelles, plus un script d'émission vérifié avant usage",
+    "Sauvegarde de dossiers sur le serveur avec liste d'empreintes et preuve de restauration : réussie seulement si chaque fichier extrait correspond à l'original"
   ],
   "description": "Identifiants expirants, empreintes d'hôte épinglées, actions journalisées et vérifications réelles pour administrer des serveurs distants",
   "dictionary": {

@@ -1,7 +1,7 @@
 import json
 
 from agenti.agent.registry import tool
-from agenti.serverops import certcheck, channels, dnscheck, executor, learn, runbook, scriptforge, service, ssh, verify, winrm_channel
+from agenti.serverops import backup, certcheck, channels, dnscheck, executor, learn, runbook, scriptforge, service, ssh, verify, winrm_channel
 from agenti.serverops.keystore import audit
 from agenti.serverops.agent import agent
 
@@ -149,3 +149,14 @@ async def serverops_cert(host: str, port: int = 443) -> dict:
 async def serverops_tls_script(domain: str, email: str, webroot: str) -> dict:
     content = certcheck.issue_script(domain, email, webroot)
     return await scriptforge.forge("tls", "bash", "issue_cert.sh", content)
+
+
+@tool("serverops_backup", "crea sul server la copia di cartelle indicate con elenco delle impronte e poi dimostra il ripristino confrontando ogni file estratto con l'originale; riuscito solo se la prova passa; con keep elimina le copie più vecchie e attende la conferma",
+      {"credential": "identificativo della credenziale", "host": "indirizzo del server", "user": "utente", "paths": "elenco JSON di cartelle assolute da copiare", "dest": "cartella delle copie sul server (/var/backups/nuxiva se omessa)", "keep": "quante copie tenere, 0 per non eliminare nulla", "port": "porta", "dry_run": "vero per mostrare solo il piano"},
+      agent="serverops", confirm=False)
+async def serverops_backup(credential: str, host: str, user: str, paths: str, dest: str = "/var/backups/nuxiva", keep: int = 0, port: int = 22, dry_run: bool = False) -> dict:
+    try:
+        listed = json.loads(paths) if isinstance(paths, str) else paths
+    except ValueError as exc:
+        raise ValueError("remote.invalid.command") from exc
+    return await backup.run(credential, host, user, listed, dest, int(keep), int(port), dry_run)

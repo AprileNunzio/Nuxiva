@@ -11,7 +11,8 @@
     "When it cannot do a job it studies it with verified sources, keeps the result and asks the CEO and the agents",
     "Picks the right channel for each device (SSH, WinRM, API or web interface) from real signals",
     "Multi-step procedures that resume after confirmation, stop at the first error and end with verification by real proofs",
-    "DNS checks across several resolvers and TLS certificate analysis with real proofs, plus a certificate issuance script verified before use"
+    "DNS checks across several resolvers and TLS certificate analysis with real proofs, plus a certificate issuance script verified before use",
+    "Server folder backups with a checksum manifest and a restore proof: successful only if every extracted file matches the original"
   ],
   "description": "Expiring credentials, pinned host fingerprints, logged actions and real checks to administer remote servers",
   "dictionary": {

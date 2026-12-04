@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {"it": "Server remoti: backup con prova di ripristino", "en": "Remote servers: backups with restore proof", "fr": "Serveurs distants : sauvegardes avec preuve de restauration", "es": "Servidores remotos: copias con prueba de restauración"},
+  "features": [{"it": "Nuxiva copia le cartelle indicate con l'elenco delle impronte e dimostra il ripristino confrontando ogni file estratto con l'originale. Corretto anche il riconoscimento dei comandi distruttivi con redirezioni, cicli e opzioni di sudo.", "en": "Nuxiva backs up the folders you name with a checksum list and proves the restore by comparing every extracted file with the original. Detection of destructive commands with redirections, loops and sudo options is also fixed.", "fr": "Nuxiva sauvegarde les dossiers indiqués avec une liste d'empreintes et prouve la restauration en comparant chaque fichier extrait à l'original. La détection des commandes destructrices avec redirections, boucles et options sudo est aussi corrigée.", "es": "Nuxiva copia las carpetas indicadas con una lista de huellas y demuestra la restauración comparando cada archivo extraído con el original. También se corrige la detección de comandos destructivos con redirecciones, bucles y opciones de sudo."}]
+}

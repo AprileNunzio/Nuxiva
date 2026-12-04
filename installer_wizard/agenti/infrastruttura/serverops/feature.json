@@ -57,7 +57,8 @@
     "serverops_runbook_status",
     "serverops_dns",
     "serverops_cert",
-    "serverops_tls_script"
+    "serverops_tls_script",
+    "serverops_backup"
   ],
   "version": "1.0.0",
   "widgets": []

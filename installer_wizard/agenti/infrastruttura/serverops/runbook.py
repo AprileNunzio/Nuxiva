@@ -7,7 +7,7 @@ from pathlib import Path
 from config import STATE_DIR
 from sealed import write_private
 
-from agenti.serverops import executor, verify
+from agenti.serverops import executor, scriptforge, verify
 from agenti.serverops.executor import audit_text
 from agenti.serverops.keystore import audit
 
@@ -17,7 +17,7 @@ MAX_RUNS = 100
 OUT_LIMIT = 2000
 STEP_ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,31}$")
 RUN_ID = re.compile(r"^[A-Za-z0-9_-]{16,40}$")
-KINDS = ("exec", "verify")
+KINDS = ("exec", "verify", "deliver")
 FINAL = ("completed", "failed")
 
 
@@ -44,9 +44,18 @@ def _validate(steps: list) -> list[dict]:
         if kind == "verify":
             clean.append({"id": step_id, "kind": kind, "url": str(raw.get("url", "")), "strict_tls": bool(raw.get("strict_tls", True))})
             continue
-        for key in ("credential", "host", "user", "command"):
+        required = ("credential", "host", "user", "project", "script_kind", "filename") if kind == "deliver" else ("credential", "host", "user", "command")
+        for key in required:
             if not str(raw.get(key, "")).strip():
                 raise ValueError("remote.runbook.invalid")
+        if kind == "deliver":
+            clean.append({
+                "id": step_id, "kind": kind, "credential": str(raw["credential"]), "host": str(raw["host"]), "user": str(raw["user"]), "project": str(raw["project"]),
+                "script_kind": str(raw["script_kind"]), "filename": str(raw["filename"]), "remote_dir": str(raw.get("remote_dir", "/tmp")), "port": int(raw.get("port", 22)),
+                "channel": str(raw.get("channel", "ssh")), "command": f"deliver {raw['filename']}",
+                "expect": {"exit": int(expect.get("exit", 0)), **{k: str(expect[k]) for k in ("contains", "not_contains") if k in expect}},
+            })
+            continue
         for key in ("command", "body"):
             text = str(raw.get(key, ""))
             if audit_text(text) != text:
@@ -107,6 +116,12 @@ def _exec_args(step: dict) -> dict:
     return {"credential": step["credential"], "host": step["host"], "user": step["user"], "command": step["command"], "port": step["port"], "timeout": step["timeout"], "channel": step["channel"], "min_effect": step["min_effect"], "body": step["body"]}
 
 
+async def _launch(step: dict, dry_run: bool = False) -> dict:
+    if step["kind"] == "deliver":
+        return await scriptforge.deliver(step["project"], step["script_kind"], step["filename"], step["credential"], step["host"], step["user"], step["remote_dir"], step["port"], step["channel"], dry_run)
+    return await executor.execute(**_exec_args(step), dry_run=dry_run)
+
+
 async def _run_step(run: dict, step: dict) -> bool:
     if step["kind"] == "verify":
         try:
@@ -117,8 +132,8 @@ async def _run_step(run: dict, step: dict) -> bool:
         _record(run, step, passed, outcome)
         return passed
     try:
-        outcome = await executor.execute(**_exec_args(step))
-    except ValueError as exc:
+        outcome = await _launch(step)
+    except (ValueError, scriptforge.DevError) as exc:
         outcome = {"status": "error", "code": str(exc)}
     if outcome.get("status") == "need_confirm":
         run["status"] = "awaiting_confirmation"
@@ -173,10 +188,14 @@ async def start(name: str, steps: list, dry_run: bool = False) -> dict:
             if step["kind"] == "verify":
                 plans.append({"step": step["id"], "kind": "verify", "url": step["url"]})
                 continue
-            plan = await executor.execute(**_exec_args(step), dry_run=True)
-            plans.append({"step": step["id"], "kind": "exec", "plan": plan["plan"]})
-        needs = [p["step"] for p in plans if p["kind"] == "exec" and p["plan"]["decision"] == "need_confirm"]
-        return {"status": "dry_run", "name": label, "steps": plans, "confirmations": needs}
+            plan = await _launch(step, True)
+            if plan.get("status") != "dry_run":
+                plans.append({"step": step["id"], "kind": step["kind"], "blocked": plan.get("code", plan.get("status", ""))})
+                continue
+            plans.append({"step": step["id"], "kind": step["kind"], "plan": plan["plan"]})
+        needs = [p["step"] for p in plans if "plan" in p and p["plan"]["decision"] == "need_confirm"]
+        blocked = [p["step"] for p in plans if "blocked" in p]
+        return {"status": "dry_run", "name": label, "steps": plans, "confirmations": needs, "blocked": blocked}
     _prune()
     run = {"id": secrets.token_urlsafe(18), "name": label, "steps": clean, "cursor": 0, "results": [], "status": "running", "token": "", "plan": {}}
     return public(await _advance(run))

@@ -6037,6 +6037,64 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "serverops_backup",
+   "version": 1,
+   "origin": "local",
+   "summary": "Back up folders on a server with a checksum manifest and prove the restore by comparing every extracted file with the original.",
+   "inputs": [
+    {
+     "name": "credential",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "host",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "user",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "paths",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "dest",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "keep",
+     "ty": "number",
+     "required": false
+    },
+    {
+     "name": "port",
+     "ty": "number",
+     "required": false
+    },
+    {
+     "name": "dry_run",
+     "ty": "bool",
+     "required": false
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "write",
+    "send_external"
+   ],
+   "reversible": false,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

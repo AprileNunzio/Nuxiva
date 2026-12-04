@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from access import require_admin
-from agenti.serverops import certcheck, dnscheck, executor, learn, runbook, scriptforge, service, ssh, verify, winrm_channel
+from agenti.serverops import backup, certcheck, dnscheck, executor, learn, runbook, scriptforge, service, ssh, verify, winrm_channel
 from agenti.serverops.keystore import Unavailable, audit
 
 public_routes = APIRouter()
@@ -229,3 +229,19 @@ async def check_dns(body: DnsIn, _: str = Depends(require_admin)):
 @admin_routes.post("/api/serverops/cert")
 async def check_cert(body: CertIn, _: str = Depends(require_admin)):
     return await _guard_async(lambda: certcheck.check_certificate(body.host, body.port))
+
+
+class BackupIn(BaseModel):
+    credential: str = Field(min_length=1, max_length=63)
+    host: str = Field(min_length=1, max_length=253)
+    user: str = Field(min_length=1, max_length=64)
+    paths: list[str] = Field(min_length=1, max_length=backup.MAX_PATHS)
+    dest: str = Field(default="/var/backups/nuxiva", max_length=200)
+    keep: int = Field(default=0, ge=0, le=backup.MAX_KEEP)
+    port: int = Field(default=22, ge=1, le=65535)
+    dry_run: bool = False
+
+
+@admin_routes.post("/api/serverops/backup")
+async def run_backup(body: BackupIn, _: str = Depends(require_admin)):
+    return await _guard_async(lambda: backup.run(body.credential, body.host, body.user, body.paths, body.dest, body.keep, body.port, body.dry_run))

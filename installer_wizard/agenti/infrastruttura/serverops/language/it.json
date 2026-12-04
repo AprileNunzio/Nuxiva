@@ -11,7 +11,8 @@
     "Se non sa fare un lavoro lo studia con fonti verificate, lo conserva e chiede al CEO e agli agenti",
     "Sceglie da solo il canale giusto per ogni dispositivo (SSH, WinRM, API o interfaccia web) leggendo segnali reali",
     "Procedure in più passi con ripresa dopo la conferma, arresto al primo errore e verifica finale con prove",
-    "Controlli DNS su più resolver e analisi del certificato TLS con prove reali, più lo script di emissione del certificato verificato prima dell'uso"
+    "Controlli DNS su più resolver e analisi del certificato TLS con prove reali, più lo script di emissione del certificato verificato prima dell'uso",
+    "Backup di cartelle sul server con elenco delle impronte e prova di ripristino: riuscito solo se ogni file estratto coincide con l'originale"
   ],
   "description": "Credenziali con scadenza, impronte host fissate, azioni registrate e verifiche reali per amministrare server remoti",
   "dictionary": {

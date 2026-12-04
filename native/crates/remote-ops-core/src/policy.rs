@@ -107,7 +107,43 @@ const PS_READ: [&str; 6] = [
     "where-",
     "write-output",
 ];
-const WRAPPERS: [&str; 5] = ["sudo", "doas", "nohup", "time", "command"];
+const WRAPPERS: [&str; 15] = [
+    "sudo", "doas", "nohup", "time", "command", "env", "xargs", "nice", "timeout", "exec",
+    "ionice", "stdbuf", "watch", "setsid", "chroot",
+];
+const KEYWORDS: [&str; 8] = ["do", "then", "else", "elif", "if", "while", "until", "!"];
+const SHELLS: [&str; 6] = ["sh", "bash", "zsh", "iex", "invoke-expression", "eval"];
+
+fn name_of(token: &str) -> String {
+    token
+        .trim_matches(|c| matches!(c, '"' | '\'' | '(' | ')' | '{' | '}'))
+        .rsplit('/')
+        .next()
+        .unwrap_or_default()
+        .to_ascii_lowercase()
+}
+
+fn is_destructive_name(base: &str) -> bool {
+    DESTRUCTIVE.contains(&base)
+        || base.starts_with("mkfs")
+        || PS_DESTRUCTIVE.iter().any(|p| base.starts_with(p))
+        || SHELLS.contains(&base)
+}
+
+fn unparsed_effect(command: &str) -> Effect {
+    let crude = command
+        .split([';', '|', '&', '\n', '`', '(', ')'])
+        .filter(|part| !part.trim().is_empty() && !part.trim_start().starts_with('#'));
+    let mut found = false;
+    for part in crude {
+        found |= segment_effect(part) == Effect::Destructive;
+    }
+    if found {
+        Effect::Destructive
+    } else {
+        Effect::Write
+    }
+}
 
 fn segments(command: &str) -> Option<Vec<String>> {
     let mut out = Vec::new();
@@ -155,35 +191,49 @@ fn segments(command: &str) -> Option<Vec<String>> {
     Some(out)
 }
 
-fn verb(segment: &str) -> (String, Vec<String>) {
+fn verb(segment: &str) -> (String, Vec<String>, bool) {
     let tokens: Vec<String> = segment
         .split_whitespace()
-        .map(|t| t.trim_matches(|c| c == '"' || c == '\'').to_owned())
+        .map(|t| {
+            t.trim_matches(|c| matches!(c, '"' | '\'' | '(' | ')' | '{' | '}'))
+                .to_owned()
+        })
+        .filter(|t| !t.is_empty())
         .collect();
-    let mut iter = tokens
-        .into_iter()
-        .skip_while(|t| WRAPPERS.contains(&t.as_str()) || (t.contains('=') && !t.starts_with('-')));
+    let mut iter = tokens.into_iter().peekable();
+    let mut wrapped = false;
+    let mut last_wrapper = String::new();
+    while let Some(token) = iter.peek() {
+        let lowered = name_of(token);
+        if KEYWORDS.contains(&lowered.as_str()) || (token.contains('=') && !token.starts_with('-'))
+        {
+            iter.next();
+        } else if WRAPPERS.contains(&lowered.as_str()) {
+            wrapped = true;
+            last_wrapper = lowered;
+            iter.next();
+        } else if wrapped && token.starts_with('-') {
+            iter.next();
+        } else {
+            break;
+        }
+    }
     let first = iter.next().unwrap_or_default();
-    let base = first
-        .rsplit('/')
-        .next()
-        .unwrap_or_default()
-        .to_ascii_lowercase();
-    (base, iter.collect())
+    let base = if first.is_empty() {
+        last_wrapper
+    } else {
+        name_of(&first)
+    };
+    (base, iter.collect(), wrapped)
 }
 
 fn segment_effect(segment: &str) -> Effect {
-    let (base, args) = verb(segment);
+    let (base, args, wrapped) = verb(segment);
     if base.is_empty() {
         return Effect::Write;
     }
-    if DESTRUCTIVE.contains(&base.as_str())
-        || base.starts_with("mkfs")
-        || PS_DESTRUCTIVE.iter().any(|p| base.starts_with(p))
-        || matches!(
-            base.as_str(),
-            "sh" | "bash" | "zsh" | "iex" | "invoke-expression"
-        )
+    if is_destructive_name(&base)
+        || (wrapped && args.iter().any(|a| is_destructive_name(&name_of(a))))
     {
         return Effect::Destructive;
     }
@@ -223,7 +273,7 @@ pub fn classify(command: &str) -> RemoteResult<Effect> {
         return Err(RemoteError::Invalid("remote.invalid.command"));
     }
     let Some(parts) = segments(command) else {
-        return Ok(Effect::Write);
+        return Ok(unparsed_effect(command));
     };
     let mut worst = Effect::Read;
     let mut count = 0_usize;
@@ -234,7 +284,7 @@ pub fn classify(command: &str) -> RemoteResult<Effect> {
     let piped_to_shell = parts.iter().skip(1).any(|p| {
         matches!(
             verb(p).0.as_str(),
-            "sh" | "bash" | "zsh" | "python" | "python3" | "perl" | "iex"
+            "sh" | "bash" | "zsh" | "python" | "python3" | "perl" | "iex" | "eval"
         )
     });
     if piped_to_shell {
