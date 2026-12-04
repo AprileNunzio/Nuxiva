@@ -1,0 +1,16 @@
+{
+  "capabilities": [
+    "Percorso critico e margine di ogni attività",
+    "Controllo di cicli e dipendenze mancanti"
+  ],
+  "description": "Calcola fasi, dipendenze, percorso critico e margini di un progetto a partire dalle durate stimate dagli esperti",
+  "dictionary": {
+    "description": "Calcola fasi, dipendenze, percorso critico e margini di un progetto a partire dalle durate stimate dagli esperti",
+    "name": "Pianificazione di progetto"
+  },
+  "meta": {
+    "locale": "en"
+  },
+  "name": "Pianificazione di progetto",
+  "scope": "features/pianificazione"
+}

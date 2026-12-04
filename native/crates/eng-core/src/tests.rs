@@ -344,3 +344,94 @@ fn harness_finds_pin_conflicts_and_sizes_each_wire() {
         Err(EngError::BadField("to"))
     ));
 }
+
+#[test]
+fn critical_path_finds_the_longest_chain_and_rejects_cycles() {
+    let report = run(
+        &json!({"kind": "critical_path", "deadline_days": 20.0, "tasks": [
+        {"id": "a", "days": 3}, {"id": "b", "days": 5, "after": ["a"]},
+        {"id": "c", "days": 2, "after": ["a"]}, {"id": "d", "days": 4, "after": ["b", "c"]}]}),
+    );
+    close(&report["values"]["total_days"], 12.0, 1e-9);
+    assert_eq!(report["values"]["critical_path"], json!(["a", "b", "d"]));
+    let slack = report["values"]["schedule"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|t| t["id"] == "c")
+        .unwrap();
+    close(&slack["slack"], 3.0, 1e-9);
+    assert_eq!(report["verdict"], "pass");
+    let late = run(
+        &json!({"kind": "critical_path", "deadline_days": 10.0, "tasks": [
+        {"id": "a", "days": 12}]}),
+    );
+    assert_eq!(late["verdict"], "fail");
+    let cycle = json!({"kind": "critical_path", "tasks": [
+        {"id": "a", "days": 1, "after": ["b"]}, {"id": "b", "days": 1, "after": ["a"]}]});
+    assert!(matches!(
+        evaluate(&cycle.to_string()),
+        Err(EngError::BadField("after"))
+    ));
+    let unknown =
+        json!({"kind": "critical_path", "tasks": [{"id": "a", "days": 1, "after": ["z"]}]});
+    assert!(matches!(
+        evaluate(&unknown.to_string()),
+        Err(EngError::BadField("after"))
+    ));
+    let twice =
+        json!({"kind": "critical_path", "tasks": [{"id": "a", "days": 1}, {"id": "a", "days": 2}]});
+    assert!(matches!(
+        evaluate(&twice.to_string()),
+        Err(EngError::BadField("id"))
+    ));
+}
+
+#[test]
+fn cost_rollup_adds_contingency_and_checks_the_budget() {
+    let report = run(
+        &json!({"kind": "cost_rollup", "budget": 100.0, "contingency_pct": 10.0, "items": [
+        {"name": "sensore", "qty": 4, "unit_price": 5.5, "lead_days": 7},
+        {"name": "scheda", "qty": 1, "unit_price": 30.0, "lead_days": 14}]}),
+    );
+    close(&report["values"]["subtotal"], 52.0, 1e-9);
+    close(&report["values"]["total_with_contingency"], 57.2, 1e-9);
+    close(&report["values"]["max_lead_days"], 14.0, 1e-9);
+    assert_eq!(report["verdict"], "pass");
+    let over = run(&json!({"kind": "cost_rollup", "budget": 50.0, "items": [
+        {"name": "x", "qty": 1, "unit_price": 60.0}]}));
+    assert_eq!(over["verdict"], "fail");
+}
+
+#[test]
+fn pv_system_sizes_array_battery_and_inverter() {
+    let report = run(
+        &json!({"kind": "pv_system", "daily_kwh": 6.0, "peak_sun_hours": 4.0,
+        "system_losses": 0.25, "panel_wp": 400.0, "autonomy_days": 1.0, "depth_of_discharge": 0.8,
+        "battery_voltage_v": 48.0, "peak_load_w": 3000.0, "max_panels": 3}),
+    );
+    close(&report["values"]["array_kwp"], 2.0, 1e-9);
+    close(&report["values"]["panels"], 5.0, 1e-9);
+    close(&report["values"]["battery_kwh_nominal"], 7.5, 1e-9);
+    close(&report["values"]["battery_ah"], 156.25, 1e-6);
+    close(&report["values"]["inverter_w"], 3750.0, 1e-9);
+    assert_eq!(report["verdict"], "fail");
+}
+
+#[test]
+fn heat_load_adds_fabric_and_ventilation_losses() {
+    let report = run(
+        &json!({"kind": "heat_load", "delta_t_k": 20.0, "volume_m3": 100.0,
+        "air_changes_per_h": 0.5, "safety_margin": 1.0, "installed_power_w": 3000.0,
+        "surfaces": [{"area_m2": 50.0, "u_w_m2k": 0.5}, {"area_m2": 10.0, "u_w_m2k": 2.0}]}),
+    );
+    close(&report["values"]["fabric_loss_w"], 900.0, 1e-6);
+    close(&report["values"]["ventilation_loss_w"], 340.0, 1e-6);
+    close(&report["values"]["required_power_w"], 1240.0, 1e-6);
+    assert_eq!(report["verdict"], "pass");
+    let weak = run(
+        &json!({"kind": "heat_load", "delta_t_k": 20.0, "volume_m3": 100.0,
+        "installed_power_w": 500.0, "surfaces": [{"area_m2": 50.0, "u_w_m2k": 0.5}]}),
+    );
+    assert_eq!(weak["verdict"], "fail");
+}

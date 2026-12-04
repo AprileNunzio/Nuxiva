@@ -7,11 +7,13 @@
 pub mod body;
 pub mod control;
 pub mod drive;
+pub mod energy;
 pub mod error;
 pub mod harness;
 pub mod hydraulic;
 pub mod input;
 pub mod mcu;
+pub mod planning;
 pub mod power;
 pub mod report;
 pub mod structure;
@@ -39,6 +41,10 @@ pub fn evaluate(input: &str) -> EngResult<String> {
         Some("hydraulic_pump") => hydraulic::pump(&raw)?,
         Some("thermal") => thermal::evaluate(&raw)?,
         Some("beam") => structure::beam(&raw)?,
+        Some("critical_path") => planning::critical_path(&raw)?,
+        Some("cost_rollup") => planning::cost_rollup(&raw)?,
+        Some("pv_system") => energy::pv_system(&raw)?,
+        Some("heat_load") => energy::heat_load(&raw)?,
         Some("harness") => harness::evaluate(&raw)?,
         Some("weld_fillet") => structure::weld_fillet(&raw)?,
         Some("pid_loop") => control::pid_loop(&raw)?,

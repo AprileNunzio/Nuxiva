@@ -10,6 +10,10 @@ from agenti.firmware.tools import firmware_tools
 from agenti.ergonomia.tools import ergonomia_tools
 from agenti.idraulica.tools import idraulica_tools
 from agenti.controllo.tools import controllo_tools
+from agenti.energia.tools import energia_tools
+from agenti.pianificazione.tools import pianificazione_tools
+from agenti.sourcing.tools import sourcing_tools
+from agenti.termotecnica.tools import termotecnica_tools
 from agenti.materiali.tools import materiali_tools
 from agenti.saldature.tools import saldature_tools
 from agenti.robotica.tools import robotica_tools
@@ -50,6 +54,8 @@ class ToolsTest(unittest.TestCase):
                  (firmware_tools.mcu_check, "mcu_gpio", "hydraulic_pump"),
                  (robotica_tools.joint_check, "joint_drive", "wire"), (materiali_tools.structure_check, "beam", "wire"), (controllo_tools.control_check, "pid_loop", "beam"),
                  (controllo_tools.control_check, "sensor_chain", "wire"), (saldature_tools.weld_check, "weld_fillet", "beam"),
+                 (pianificazione_tools.schedule_check, "critical_path", "beam"), (energia_tools.energy_check, "pv_system", "wire"),
+                 (termotecnica_tools.hvac_check, "heat_load", "pv_system"), (sourcing_tools.cost_check, "cost_rollup", "beam"),
                  (materiali_tools.structure_check, "bolt_joint", "thermal"), (ergonomia_tools.body_check, "body_load", "joint_drive")]
         with mock.patch("native_module.feature", return_value=engine):
             for tool, good, bad in cases:

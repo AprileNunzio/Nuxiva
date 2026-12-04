@@ -1,0 +1,16 @@
+{
+  "capabilities": [
+    "Perdite attraverso le superfici e per ventilazione",
+    "Confronto con la potenza installata"
+  ],
+  "description": "Calcola il fabbisogno termico di un ambiente dalle superfici, dai valori U e dal ricambio d'aria",
+  "dictionary": {
+    "description": "Calcola il fabbisogno termico di un ambiente dalle superfici, dai valori U e dal ricambio d'aria",
+    "name": "Termotecnica e climatizzazione"
+  },
+  "meta": {
+    "locale": "it"
+  },
+  "name": "Termotecnica e climatizzazione",
+  "scope": "features/termotecnica"
+}

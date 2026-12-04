@@ -4028,6 +4028,94 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "schedule_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Compute the critical path of a project: start, end and slack of every task, total duration and deadline check; cycles and unknown dependencies are rejected.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "energy_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Size a photovoltaic system with storage: array power, panel count, battery capacity and inverter power; sun hours must be cited for the real site.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "hvac_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Compute the steady state heat load of a room: surface and ventilation losses, required power with margin and comparison with installed power.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "cost_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Roll a bill of materials up into a quote: line totals, shares, contingency, budget check and longest lead time.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

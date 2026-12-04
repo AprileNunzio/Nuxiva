@@ -1,7 +1,8 @@
 {
   "capabilities": [
     "Candidati economici e professionali con prezzo e fonte",
-    "Alternative migliori e modo di collegare il componente"
+    "Alternative migliori e modo di collegare il componente",
+    "Preventivo da distinta con imprevisti, budget e tempi di consegna"
   ],
   "description": "Cerca online il componente o il materiale migliore per un pezzo, con prezzi, fornitori, collegamenti e alternative citando ogni fonte",
   "dictionary": {

@@ -1,0 +1,30 @@
+{
+  "capabilities": [
+    "Campo fotovoltaico, batteria e inverter da consumo e ore di sole",
+    "Numero di pannelli e confronto con lo spazio disponibile"
+  ],
+  "category": "scienza",
+  "description": "Dimensiona impianti fotovoltaici con accumulo e inverter dal consumo giornaliero e dalle ore di sole citate da una fonte",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "energia",
+  "name": "Energia e sistemi rinnovabili",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "fotovoltaico"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "energy_check"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

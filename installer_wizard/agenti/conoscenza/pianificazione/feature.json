@@ -1,0 +1,30 @@
+{
+  "capabilities": [
+    "Percorso critico e margine di ogni attività",
+    "Controllo di cicli e dipendenze mancanti"
+  ],
+  "category": "conoscenza",
+  "description": "Calcola fasi, dipendenze, percorso critico e margini di un progetto a partire dalle durate stimate dagli esperti",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "pianificazione",
+  "name": "Pianificazione di progetto",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "cronoprogramma"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "schedule_check"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}
