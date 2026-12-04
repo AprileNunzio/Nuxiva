@@ -1,0 +1,32 @@
+{
+  "id": "ffmpeg",
+  "name": "FFmpeg",
+  "license": "LGPL-2.1-or-later",
+  "homepage": "https://ffmpeg.org",
+  "requires": {
+    "disk_mb": 300,
+    "ram_mb": 512
+  },
+  "install": {
+    "method": "apt",
+    "package": "ffmpeg"
+  },
+  "binary": "ffmpeg",
+  "drive": {
+    "kind": "cli",
+    "input_ext": ".mp4",
+    "args": [
+      "-hide_banner",
+      "-y",
+      "-i",
+      "{in}",
+      "-frames:v",
+      "1",
+      "{out}"
+    ],
+    "output_ext": ".png",
+    "env": {},
+    "needs_display": false
+  },
+  "usage": "Video e audio: converte, taglia, monta e analizza file multimediali."
+}

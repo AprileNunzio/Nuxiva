@@ -1,0 +1,28 @@
+{
+  "id": "graphviz",
+  "name": "Graphviz",
+  "license": "EPL-1.0",
+  "homepage": "https://graphviz.org",
+  "requires": {
+    "disk_mb": 100,
+    "ram_mb": 256
+  },
+  "install": {
+    "method": "apt",
+    "package": "graphviz"
+  },
+  "binary": "dot",
+  "drive": {
+    "kind": "cli",
+    "input_ext": ".dot",
+    "args": [
+      "-Tpng",
+      "-o",
+      "{out}",
+      "{in}"
+    ],
+    "output_ext": ".png",
+    "env": {}
+  },
+  "usage": "Schemi di flusso e diagrammi a grafo: descrivi nodi e archi in un file .dot e ottieni un SVG."
+}

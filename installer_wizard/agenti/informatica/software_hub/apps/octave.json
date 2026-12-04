@@ -1,0 +1,27 @@
+{
+  "id": "octave",
+  "name": "GNU Octave",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://octave.org",
+  "requires": {
+    "disk_mb": 700,
+    "ram_mb": 1024
+  },
+  "install": {
+    "method": "apt",
+    "package": "octave"
+  },
+  "binary": "octave-cli",
+  "drive": {
+    "kind": "cli",
+    "input_ext": ".m",
+    "args": [
+      "--no-gui",
+      "--norc",
+      "{in}"
+    ],
+    "output_ext": ".txt",
+    "env": {}
+  },
+  "usage": "Calcolo numerico e simulazione: esegue script compatibili con MATLAB e scrive i risultati sull'uscita standard o su file."
+}

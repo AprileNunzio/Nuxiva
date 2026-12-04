@@ -1,0 +1,23 @@
+{
+  "capabilities": [
+    "Controllo di licenza aperta e di spazio e memoria prima di installare",
+    "Installazione da pacchetti firmati della distribuzione",
+    "Uso del programma da riga di comando in una cartella isolata con limiti",
+    "Anteprima del risultato nel widget"
+  ],
+  "description": "Trova, installa e usa software open source (CAD, schede elettroniche, schemi di flusso, grafica, video, calcolo) controllando licenza e spazio, e mostra il lavoro nel widget",
+  "dictionary": {
+    "description": "Trova, installa e usa software open source (CAD, schede elettroniche, schemi di flusso, grafica, video, calcolo) controllando licenza e spazio, e mostra il lavoro nel widget",
+    "name": "Hub dei software open source"
+  },
+  "meta": {
+    "locale": "en"
+  },
+  "name": "Hub dei software open source",
+  "scope": "features/software_hub",
+  "settings": {
+    "NUXIVA_SOFTWARE_CONFIRM": "Confirm before installing",
+    "NUXIVA_SOFTWARE_HUB": "Install and use open source software",
+    "NUXIVA_SOFTWARE_MAX_JOB_S": "Maximum job time in seconds"
+  }
+}

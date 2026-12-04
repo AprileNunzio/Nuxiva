@@ -1,0 +1,30 @@
+{
+  "id": "kicad",
+  "name": "KiCad",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://www.kicad.org",
+  "requires": {
+    "disk_mb": 2500,
+    "ram_mb": 2048
+  },
+  "install": {
+    "method": "apt",
+    "package": "kicad"
+  },
+  "binary": "kicad-cli",
+  "drive": {
+    "kind": "cli",
+    "input_ext": ".kicad_sch",
+    "args": [
+      "sch",
+      "export",
+      "svg",
+      "--output",
+      "{outdir}",
+      "{in}"
+    ],
+    "output_ext": ".svg",
+    "env": {}
+  },
+  "usage": "Schede elettroniche: kicad-cli esporta schemi e circuiti in SVG, PDF, Gerber e controlla le regole; il file di ingresso è uno schema o un circuito KiCad."
+}

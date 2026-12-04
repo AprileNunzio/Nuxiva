@@ -1,0 +1,30 @@
+{
+  "id": "libreoffice",
+  "name": "LibreOffice",
+  "license": "MPL-2.0",
+  "homepage": "https://www.libreoffice.org",
+  "requires": {
+    "disk_mb": 1800,
+    "ram_mb": 1024
+  },
+  "install": {
+    "method": "apt",
+    "package": "libreoffice"
+  },
+  "binary": "soffice",
+  "drive": {
+    "kind": "cli",
+    "input_ext": ".odt",
+    "args": [
+      "--headless",
+      "--convert-to",
+      "pdf",
+      "--outdir",
+      "{outdir}",
+      "{in}"
+    ],
+    "output_ext": ".pdf",
+    "env": {}
+  },
+  "usage": "Documenti, fogli e presentazioni: converte i file in PDF e altri formati senza interfaccia."
+}

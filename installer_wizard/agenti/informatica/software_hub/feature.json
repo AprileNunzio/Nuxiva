@@ -1,0 +1,89 @@
+{
+  "capabilities": [
+    "Controllo di licenza aperta e di spazio e memoria prima di installare",
+    "Installazione da pacchetti firmati della distribuzione",
+    "Uso del programma da riga di comando in una cartella isolata con limiti",
+    "Anteprima del risultato nel widget"
+  ],
+  "category": "informatica",
+  "description": "Trova, installa e usa software open source (CAD, schede elettroniche, schemi di flusso, grafica, video, calcolo) controllando licenza e spazio, e mostra il lavoro nel widget",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "software_hub",
+  "name": "Hub dei software open source",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "softwarehub"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "settings": [
+    {
+      "default": "1",
+      "key": "NUXIVA_SOFTWARE_HUB",
+      "label": "Installare e usare software open source",
+      "options": [
+        {
+          "label": "Attivo",
+          "value": "1"
+        },
+        {
+          "label": "Disattivato",
+          "value": "0"
+        }
+      ],
+      "type": "select"
+    },
+    {
+      "default": "auto",
+      "key": "NUXIVA_SOFTWARE_CONFIRM",
+      "label": "Conferma prima di installare",
+      "options": [
+        {
+          "label": "Automatica (permissiva)",
+          "value": "auto"
+        },
+        {
+          "label": "Chiedi ogni volta",
+          "value": "ask"
+        }
+      ],
+      "type": "select"
+    },
+    {
+      "default": "300",
+      "key": "NUXIVA_SOFTWARE_MAX_JOB_S",
+      "label": "Tempo massimo di un lavoro in secondi",
+      "options": [
+        {
+          "label": "120",
+          "value": "120"
+        },
+        {
+          "label": "300",
+          "value": "300"
+        },
+        {
+          "label": "900",
+          "value": "900"
+        }
+      ],
+      "type": "select"
+    }
+  ],
+  "skills": [],
+  "tools": [
+    "software_list",
+    "software_plan",
+    "software_install",
+    "software_run"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

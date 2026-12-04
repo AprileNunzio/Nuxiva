@@ -4858,6 +4858,103 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "software_list",
+   "version": 1,
+   "origin": "local",
+   "summary": "List the open source programs Nuxiva can use with license and install state.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "software_plan",
+   "version": 1,
+   "origin": "local",
+   "summary": "Check whether an open source program can be installed: open license, disk and memory, package and usage.",
+   "inputs": [
+    {
+     "name": "app",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "software_install",
+   "version": 1,
+   "origin": "local",
+   "summary": "Install an open source program from signed distribution packages when the license is open and space allows.",
+   "inputs": [
+    {
+     "name": "app",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "approved",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "software_run",
+   "version": 1,
+   "origin": "local",
+   "summary": "Run an installed open source program on an input file in an isolated folder with time and size limits and preview the result.",
+   "inputs": [
+    {
+     "name": "app",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "content",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "caption",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

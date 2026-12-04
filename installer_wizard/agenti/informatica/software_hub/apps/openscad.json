@@ -1,0 +1,28 @@
+{
+  "id": "openscad",
+  "name": "OpenSCAD",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://openscad.org",
+  "requires": {
+    "disk_mb": 500,
+    "ram_mb": 512
+  },
+  "install": {
+    "method": "apt",
+    "package": "openscad"
+  },
+  "binary": "openscad",
+  "drive": {
+    "kind": "cli",
+    "input_ext": ".scad",
+    "args": [
+      "-o",
+      "{out}",
+      "{in}"
+    ],
+    "output_ext": ".stl",
+    "env": {},
+    "needs_display": true
+  },
+  "usage": "Modellazione solida parametrica da testo: scrivi un file .scad con forme e variabili e ottieni un STL; ogni quota può essere una variabile."
+}

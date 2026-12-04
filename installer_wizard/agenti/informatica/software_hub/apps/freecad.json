@@ -1,0 +1,28 @@
+{
+  "id": "freecad",
+  "name": "FreeCAD",
+  "license": "LGPL-2.1-or-later",
+  "homepage": "https://www.freecad.org",
+  "requires": {
+    "disk_mb": 1500,
+    "ram_mb": 2048
+  },
+  "install": {
+    "method": "apt",
+    "package": "freecad"
+  },
+  "binary": "freecadcmd",
+  "drive": {
+    "kind": "cli",
+    "input_ext": ".py",
+    "args": [
+      "{in}"
+    ],
+    "output_ext": ".step",
+    "env": {
+      "NUXIVA_OUT": "{out}"
+    },
+    "needs_display": false
+  },
+  "usage": "CAD parametrico scriptabile: lo script Python usa il modulo FreeCAD, crea le parti e le esporta nel percorso indicato dalla variabile d'ambiente NUXIVA_OUT (STEP, STL o IGES)."
+}

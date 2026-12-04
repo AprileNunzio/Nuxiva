@@ -1,0 +1,27 @@
+{
+  "id": "inkscape",
+  "name": "Inkscape",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://inkscape.org",
+  "requires": {
+    "disk_mb": 900,
+    "ram_mb": 1024
+  },
+  "install": {
+    "method": "apt",
+    "package": "inkscape"
+  },
+  "binary": "inkscape",
+  "drive": {
+    "kind": "cli",
+    "input_ext": ".svg",
+    "args": [
+      "{in}",
+      "--export-type=png",
+      "--export-filename={out}"
+    ],
+    "output_ext": ".png",
+    "env": {}
+  },
+  "usage": "Grafica vettoriale: converte e rende file SVG in PNG, PDF o EPS."
+}

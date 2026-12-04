@@ -1,0 +1,26 @@
+{
+  "id": "calculix",
+  "name": "CalculiX",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://www.calculix.de",
+  "requires": {
+    "disk_mb": 200,
+    "ram_mb": 1024
+  },
+  "install": {
+    "method": "apt",
+    "package": "calculix-ccx"
+  },
+  "binary": "ccx",
+  "drive": {
+    "kind": "cli",
+    "input_ext": ".inp",
+    "args": [
+      "-i",
+      "{inbase}"
+    ],
+    "output_ext": ".frd",
+    "env": {}
+  },
+  "usage": "Analisi agli elementi finiti: il file .inp descrive mesh, materiali e carichi; i risultati sono scritti accanto al file di ingresso."
+}

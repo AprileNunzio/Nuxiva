@@ -1,0 +1,30 @@
+{
+  "id": "blender",
+  "name": "Blender",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://www.blender.org",
+  "requires": {
+    "disk_mb": 1200,
+    "ram_mb": 4096
+  },
+  "install": {
+    "method": "apt",
+    "package": "blender"
+  },
+  "binary": "blender",
+  "drive": {
+    "kind": "cli",
+    "input_ext": ".py",
+    "args": [
+      "-b",
+      "-P",
+      "{in}"
+    ],
+    "output_ext": ".png",
+    "env": {
+      "NUXIVA_OUT": "{out}"
+    },
+    "needs_display": true
+  },
+  "usage": "Modellazione, rendering e animazione 3D: lo script Python usa bpy e salva nel percorso della variabile d'ambiente NUXIVA_OUT."
+}
