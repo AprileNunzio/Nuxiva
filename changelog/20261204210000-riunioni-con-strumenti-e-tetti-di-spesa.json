@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Nelle riunioni gli esperti usano solo i propri strumenti di calcolo",
+    "en": "In meetings experts use only their own calculation tools",
+    "fr": "En réunion, les experts n'utilisent que leurs propres outils de calcul",
+    "es": "En las reuniones los expertos usan solo sus propias herramientas de cálculo"
+  },
+  "features": [
+    {
+      "it": "Ogni esperto vede come si usano i suoi strumenti e può lanciare solo quelli di sola lettura. Le riunioni e il progettista olografico compaiono nella sezione Cervello della pagina 8080, dove si scelgono modelli e limiti di spesa.",
+      "en": "Each expert sees how its tools are used and can run only read-only ones. Meetings and the holographic designer appear in the Brain section of page 8080, where models and spending limits are chosen.",
+      "fr": "Chaque expert voit comment utiliser ses outils et ne peut lancer que ceux en lecture seule. Les réunions et le concepteur holographique apparaissent dans la section Cerveau de la page 8080, où l'on choisit modèles et limites de dépenses.",
+      "es": "Cada experto ve cómo se usan sus herramientas y solo puede lanzar las de solo lectura. Las reuniones y el diseñador holográfico aparecen en la sección Cerebro de la página 8080, donde se eligen modelos y límites de gasto."
+    }
+  ]
+}

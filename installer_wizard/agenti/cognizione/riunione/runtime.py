@@ -1,8 +1,10 @@
+import json
+
 from agenti.riunione import minutes, session, speakers, team
 
 CHAIR = "ceo"
 MAX_ROUNDS = 8
-BUDGET_COMPONENT = "riunione"
+BUDGET_COMPONENT = "meeting"
 
 
 async def _think(prompt: str) -> dict:
@@ -20,10 +22,21 @@ async def _calc(who: str, name: str, args: dict) -> str:
     return await runner.execute(name, args, f"riunione:{who}")
 
 
+def _specs(who: str) -> dict[str, dict]:
+    from agenti.agent import registry
+    registry.available("completo")
+    return {name: spec for name, spec in registry.TOOLS.items() if spec.get("agent") == who and tuple(spec.get("effects", ())) == ("read",)}
+
+
 def _tools_of(who: str) -> set[str]:
-    from agenti._registry import registry
-    found = registry.get(who)
-    return set(found.manifest.get("tools", [])) if found else set()
+    return set(_specs(who))
+
+
+def _tool_help(who: str, name: str) -> str:
+    spec = _specs(who).get(name)
+    if spec is None:
+        return ""
+    return f"{name}: {spec['description']} Argomenti: {json.dumps(spec['args'], ensure_ascii=False)}"
 
 
 def _notify(who: str, line: str) -> None:
@@ -33,7 +46,7 @@ def _notify(who: str, line: str) -> None:
 
 async def convene(meeting_id: str, topic: str, experts: dict[str, str], rounds: int, *, lang: str = "it", why: str = "") -> dict:
     rounds = max(1, min(rounds, MAX_ROUNDS))
-    speak = speakers.build(experts, CHAIR, _think, _calc, _tools_of, lang)
+    speak = speakers.build(experts, CHAIR, _think, _calc, _tools_of, lang, _tool_help)
     report = await session.run(meeting_id, topic, CHAIR, experts, speak, rounds_max=rounds, notify=_notify)
     report = {**report, "team": {"experts": experts, "why": why}}
     minutes.save(meeting_id, report)

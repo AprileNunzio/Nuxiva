@@ -118,6 +118,22 @@ class SpeakersTest(unittest.TestCase):
         self.assertEqual(event["evidence"], {"tool": "mech_check", "key": "meccanica-1", "verdict": "pass"})
         self.assertIn("mech_check", prompts[0])
 
+    def test_tool_help_reaches_the_prompt_and_object_arguments_become_text(self):
+        seen = {}
+
+        async def think(prompt):
+            seen["prompt"] = prompt
+            return {"text": "x", "calc": {"tool": "mech_check", "args": {"request": {"kind": "beam", "length_mm": 500}}}}
+
+        async def calc(who, name, args):
+            seen["args"] = args
+            return json.dumps({"verdict": "pass"})
+
+        speak = speakers.build({"meccanica": ""}, "ceo", think, calc, lambda who: {"mech_check"}, "it", lambda who, name: f"{name}: verifica una trave")
+        run(speak({"speaker": "meccanica", "reason": "round_turn", "reply_to": None}, self.MEETING))
+        self.assertIn("mech_check: verifica una trave", seen["prompt"])
+        self.assertEqual(seen["args"], {"request": '{"kind":"beam","length_mm":500}'})
+
     def test_foreign_tool_and_bad_result_never_become_evidence(self):
         speak, _ = self.build([{"text": "x", "calc": {"tool": "shell", "args": {}}}])
         self.assertEqual(run(speak(self.turn(), self.MEETING))["kind"], "position")
