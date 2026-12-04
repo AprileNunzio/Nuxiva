@@ -127,7 +127,7 @@ use embodied::{
     RustCorticalCortex, RustEmbodiedCortex, RustEpistemicDoubtEngine, RustFieldbusController,
     RustHumanoidKinematics34, RustOntologicalCreativeEngine,
 };
-use eng::eng_evaluate;
+use eng::{eng_evaluate, eng_export_kicad};
 use gesture::{RustGestureEngine, gesture_catalog, gesture_validate_profile};
 use governors::{RustMeshTaskGovernor, RustNetworkGovernor, RustResourceGovernor};
 use holo::{
@@ -187,6 +187,7 @@ fn nuxiva_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(holo_molecule, m)?)?;
     m.add_function(wrap_pyfunction!(mech_evaluate, m)?)?;
     m.add_function(wrap_pyfunction!(eng_evaluate, m)?)?;
+    m.add_function(wrap_pyfunction!(eng_export_kicad, m)?)?;
     m.add_function(wrap_pyfunction!(meeting_apply, m)?)?;
     m.add_function(wrap_pyfunction!(meeting_next_turns, m)?)?;
     m.add_function(wrap_pyfunction!(surface_layout, m)?)?;

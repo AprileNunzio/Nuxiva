@@ -4233,6 +4233,28 @@
    ]
   },
   {
+   "id": "pcb_export",
+   "version": 1,
+   "origin": "local",
+   "summary": "Write a printed circuit board as a .kicad_pcb file that opens in KiCad, with outline, parts and pads, pin connections and optional tracks; saved to the shared Projects folder.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
    "id": "link_check",
    "version": 1,
    "origin": "local",

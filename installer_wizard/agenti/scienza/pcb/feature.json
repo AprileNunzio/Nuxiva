@@ -1,7 +1,8 @@
 {
   "capabilities": [
     "Larghezza minima di una pista da corrente e salto termico",
-    "Impedenza di una linea microstrip"
+    "Impedenza di una linea microstrip",
+    "Scrittura di un file .kicad_pcb apribile in KiCad"
   ],
   "category": "scienza",
   "description": "Dimensiona la larghezza delle piste per la corrente e l'impedenza delle linee microstrip",
@@ -23,7 +24,8 @@
   },
   "skills": [],
   "tools": [
-    "pcb_check"
+    "pcb_check",
+    "pcb_export"
   ],
   "version": "1.0.0",
   "widgets": []

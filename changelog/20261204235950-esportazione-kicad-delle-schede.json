@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Schede elettroniche in formato KiCad",
+    "en": "Electronic boards in KiCad format",
+    "fr": "Cartes électroniques au format KiCad",
+    "es": "Placas electrónicas en formato KiCad"
+  },
+  "features": [
+    {
+      "it": "L'esperto di circuiti stampati scrive la scheda come file .kicad_pcb con contorno, componenti, collegamenti e piste, apribile in KiCad. Il file va nella cartella condivisa Progetti.",
+      "en": "The printed circuit expert writes the board as a .kicad_pcb file with outline, parts, connections and tracks, openable in KiCad. The file goes to the shared Projects folder.",
+      "fr": "L'expert en circuits imprimés écrit la carte en fichier .kicad_pcb avec contour, composants, liaisons et pistes, ouvrable dans KiCad. Le fichier va dans le dossier partagé Projets.",
+      "es": "El experto en circuitos impresos escribe la placa como archivo .kicad_pcb con contorno, componentes, conexiones y pistas, abrible en KiCad. El archivo va a la carpeta compartida Proyectos."
+    }
+  ]
+}

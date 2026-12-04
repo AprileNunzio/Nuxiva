@@ -16,6 +16,7 @@ pub mod error;
 pub mod harness;
 pub mod hydraulic;
 pub mod input;
+pub mod kicad;
 pub mod logistics;
 pub mod mcu;
 pub mod planning;
@@ -72,6 +73,8 @@ pub fn evaluate(input: &str) -> EngResult<String> {
     serde_json::to_string(&report).map_err(|_| EngError::BadJson)
 }
 
+#[cfg(test)]
+mod kicad_tests;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]
