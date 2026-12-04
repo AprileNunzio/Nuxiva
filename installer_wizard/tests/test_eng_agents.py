@@ -7,7 +7,9 @@ import eng_service
 from agenti.cablaggio.tools import cablaggio_tools
 from agenti.elettronica.tools import elettronica_tools
 from agenti.firmware.tools import firmware_tools
+from agenti.ergonomia.tools import ergonomia_tools
 from agenti.idraulica.tools import idraulica_tools
+from agenti.robotica.tools import robotica_tools
 
 REPORT = {"kind": "wire", "verdict": "pass", "provenance": "calculated", "checks": [], "assumptions": [], "review_required": True}
 
@@ -42,7 +44,8 @@ class ToolsTest(unittest.TestCase):
         engine = mock.Mock(return_value=json.dumps(REPORT))
         cases = [(cablaggio_tools.wire_check, "wire", "thermal"), (elettronica_tools.elec_power_check, "power_budget", "wire"),
                  (elettronica_tools.thermal_check, "thermal", "power_budget"), (idraulica_tools.fluid_check, "hydraulic_pump", "wire"),
-                 (firmware_tools.mcu_check, "mcu_gpio", "hydraulic_pump")]
+                 (firmware_tools.mcu_check, "mcu_gpio", "hydraulic_pump"),
+                 (robotica_tools.joint_check, "joint_drive", "wire"), (ergonomia_tools.body_check, "body_load", "joint_drive")]
         with mock.patch("native_module.feature", return_value=engine):
             for tool, good, bad in cases:
                 self.assertEqual(json.loads(run(tool(json.dumps({"kind": good})))), REPORT)

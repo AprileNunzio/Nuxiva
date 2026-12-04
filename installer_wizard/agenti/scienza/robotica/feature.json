@@ -1,0 +1,31 @@
+{
+  "capabilities": [
+    "Coppia e corrente di un giunto motorizzato",
+    "Velocita del motore e potenza elettrica"
+  ],
+  "category": "scienza",
+  "description": "Dimensionamento di giunti, motori e riduttori: coppia, corrente, giri e potenza",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "robotica",
+  "name": "Robotica e attuatori",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "esoscheletro",
+      "servomotore"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "joint_check"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

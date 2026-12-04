@@ -1,0 +1,30 @@
+{
+  "capabilities": [
+    "Massa dei segmenti corporei da tabelle classiche",
+    "Rapporto fra massa indossata e massa del corpo"
+  ],
+  "category": "scienza",
+  "description": "Massa dei segmenti del corpo e carico di un dispositivo indossato",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "ergonomia",
+  "name": "Ergonomia e carico sul corpo",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "ergonomia"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "body_check"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Nuovi esperti di robotica ed ergonomia con calcoli veri",
+    "en": "New robotics and ergonomics experts with real calculations",
+    "fr": "Nouveaux experts en robotique et ergonomie avec calculs réels",
+    "es": "Nuevos expertos en robótica y ergonomía con cálculos reales"
+  },
+  "features": [
+    {
+      "it": "La robotica calcola coppia, corrente, giri e potenza di un giunto motorizzato con riduttore. L'ergonomia confronta il peso indossato con la massa del corpo e dei suoi segmenti. Ogni esito dichiara ipotesi e limiti.",
+      "en": "Robotics computes torque, current, speed and power of a geared motorised joint. Ergonomics compares worn weight with body mass and its segments. Every result states assumptions and limits.",
+      "fr": "La robotique calcule couple, courant, vitesse et puissance d'une articulation motorisée avec réducteur. L'ergonomie compare le poids porté à la masse du corps et de ses segments. Chaque résultat indique hypothèses et limites.",
+      "es": "La robótica calcula par, corriente, velocidad y potencia de una articulación motorizada con reductor. La ergonomía compara el peso llevado con la masa del cuerpo y sus segmentos. Cada resultado declara supuestos y límites."
+    }
+  ]
+}

@@ -4,6 +4,8 @@
     clippy::cast_sign_loss,
     clippy::cast_precision_loss
 )]
+pub mod body;
+pub mod drive;
 pub mod error;
 pub mod hydraulic;
 pub mod input;
@@ -25,6 +27,8 @@ pub fn evaluate(input: &str) -> EngResult<String> {
     }
     let raw: Value = serde_json::from_str(input).map_err(|_| EngError::BadJson)?;
     let report = match raw.get("kind").and_then(Value::as_str) {
+        Some("joint_drive") => drive::evaluate(&raw)?,
+        Some("body_load") => body::evaluate(&raw)?,
         Some("wire") => wire::evaluate(&raw)?,
         Some("power_budget") => power::evaluate(&raw)?,
         Some("hydraulic_cylinder") => hydraulic::cylinder(&raw)?,

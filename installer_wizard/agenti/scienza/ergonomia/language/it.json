@@ -1,0 +1,16 @@
+{
+  "capabilities": [
+    "Massa dei segmenti corporei da tabelle classiche",
+    "Rapporto fra massa indossata e massa del corpo"
+  ],
+  "description": "Massa dei segmenti del corpo e carico di un dispositivo indossato",
+  "dictionary": {
+    "description": "Massa dei segmenti del corpo e carico di un dispositivo indossato",
+    "name": "Ergonomia e carico sul corpo"
+  },
+  "meta": {
+    "locale": "it"
+  },
+  "name": "Ergonomia e carico sul corpo",
+  "scope": "features/ergonomia"
+}

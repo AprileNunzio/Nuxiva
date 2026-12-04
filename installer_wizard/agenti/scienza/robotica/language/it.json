@@ -1,0 +1,16 @@
+{
+  "capabilities": [
+    "Coppia e corrente di un giunto motorizzato",
+    "Velocita del motore e potenza elettrica"
+  ],
+  "description": "Dimensionamento di giunti, motori e riduttori: coppia, corrente, giri e potenza",
+  "dictionary": {
+    "description": "Dimensionamento di giunti, motori e riduttori: coppia, corrente, giri e potenza",
+    "name": "Robotica e attuatori"
+  },
+  "meta": {
+    "locale": "it"
+  },
+  "name": "Robotica e attuatori",
+  "scope": "features/robotica"
+}

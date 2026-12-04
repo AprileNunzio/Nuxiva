@@ -176,3 +176,35 @@ fn hostile_input_is_rejected_with_codes() {
         EngError::BadField("loads")
     );
 }
+
+#[test]
+fn joint_drive_matches_hand_calculation() {
+    let out = run(
+        &json!({"kind": "joint_drive", "mass_kg": 5, "lever_m": 0.4, "accel_rad_s2": 0, "gear_ratio": 50, "gear_efficiency": 0.8,
+        "kt_nm_per_a": 0.05, "rated_current_a": 10, "joint_speed_deg_s": 60, "no_load_rpm": 6000}),
+    );
+    close(&out["values"]["joint_torque_nm"], 19.613, 0.01);
+    close(&out["values"]["motor_torque_nm"], 0.4903, 0.001);
+    close(&out["values"]["motor_current_a"], 9.806, 0.01);
+    close(&out["values"]["motor_rpm"], 500.0, 0.01);
+    assert_eq!(out["verdict"], "marginal");
+    let weak = run(
+        &json!({"kind": "joint_drive", "mass_kg": 20, "lever_m": 0.5, "gear_ratio": 10, "kt_nm_per_a": 0.03, "rated_current_a": 5}),
+    );
+    assert_eq!(weak["verdict"], "fail");
+}
+
+#[test]
+fn body_load_uses_segment_fractions() {
+    let out = run(
+        &json!({"kind": "body_load", "body_mass_kg": 80, "suit_mass_kg": 20,
+        "worn": [{"segment": "forearm", "mass_kg": 0.5}, {"segment": "trunk", "mass_kg": 8}]}),
+    );
+    close(&out["values"]["segment_mass_forearm_kg"], 1.28, 0.001);
+    close(&out["values"]["suit_to_body_mass_ratio"], 0.25, 0.0001);
+    assert_eq!(out["verdict"], "pass");
+    let heavy = run(&json!({"kind": "body_load", "body_mass_kg": 70, "suit_mass_kg": 40}));
+    assert_eq!(heavy["verdict"], "fail");
+    let bad = evaluate(&json!({"kind": "body_load", "body_mass_kg": 70, "suit_mass_kg": 1, "worn": [{"segment": "tail", "mass_kg": 1}]}).to_string());
+    assert_eq!(bad.unwrap_err(), EngError::UnknownItem("segment"));
+}
