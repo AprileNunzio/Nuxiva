@@ -9,7 +9,8 @@
     "Python, Bash and PowerShell scripts written by Nuxiva, verified in isolation without network and uploaded to the server only when verified",
     "Final verification with real checks: site reachable, TLS, expiry, security headers",
     "When it cannot do a job it studies it with verified sources, keeps the result and asks the CEO and the agents",
-    "Picks the right channel for each device (SSH, WinRM, API or web interface) from real signals"
+    "Picks the right channel for each device (SSH, WinRM, API or web interface) from real signals",
+    "Multi-step procedures that resume after confirmation, stop at the first error and end with verification by real proofs"
   ],
   "description": "Expiring credentials, pinned host fingerprints, logged actions and real checks to administer remote servers",
   "dictionary": {
@@ -54,6 +55,10 @@
       "remote.native_missing": "Native module unavailable",
       "remote.path_denied": "Path not allowed",
       "remote.revoked": "Credential revoked",
+      "remote.runbook.invalid": "The procedure is not valid",
+      "remote.runbook.secret": "Procedure commands must not contain secrets: use a vault credential",
+      "remote.runbook.state": "The procedure is not in a state that allows this, or does not exist",
+      "remote.runbook.unknown": "The procedure is not in a state that allows this, or does not exist",
       "remote.script_missing": "Script not found",
       "remote.tampered": "Tampered data or wrong key",
       "remote.timeout": "Timed out",

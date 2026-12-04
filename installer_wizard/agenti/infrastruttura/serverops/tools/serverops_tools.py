@@ -1,5 +1,7 @@
+import json
+
 from agenti.agent.registry import tool
-from agenti.serverops import channels, executor, learn, scriptforge, service, ssh, verify, winrm_channel
+from agenti.serverops import channels, executor, learn, runbook, scriptforge, service, ssh, verify, winrm_channel
 from agenti.serverops.keystore import audit
 from agenti.serverops.agent import agent
 
@@ -110,3 +112,19 @@ async def serverops_api(credential: str, host: str, user: str, method: str, path
     outcome = await executor.execute(credential, host, user, f"{method.upper()} {path}", port, dry_run=dry_run, channel="api", body=body)
     outcome.pop("token", None)
     return outcome
+
+
+@tool("serverops_runbook", "esegue una procedura in più passi su un server (comandi e controlli finali) fermandosi al primo passo fallito o in attesa di conferma; con dry_run mostra solo il piano; dà esito verificato solo se ogni passo e ogni controllo sono riusciti",
+      {"name": "nome della procedura", "steps": "elenco JSON di passi: {id, kind exec o verify, credential, host, user, command, port, channel, expect {exit, contains, not_contains}} oppure {id, kind verify, url}", "dry_run": "vero per mostrare solo il piano"},
+      agent="serverops", confirm=False)
+async def serverops_runbook(name: str, steps: str, dry_run: bool = False) -> dict:
+    try:
+        parsed = json.loads(steps) if isinstance(steps, str) else steps
+    except ValueError as exc:
+        raise ValueError("remote.runbook.invalid") from exc
+    return await runbook.start(name, parsed, dry_run)
+
+
+@tool("serverops_runbook_status", "mostra lo stato di una procedura in più passi o elenca quelle recenti", {"run_id": "identificativo della procedura, vuoto per l'elenco"}, agent="serverops")
+async def serverops_runbook_status(run_id: str = "") -> dict:
+    return runbook.get(run_id) if run_id else {"items": runbook.runs()}

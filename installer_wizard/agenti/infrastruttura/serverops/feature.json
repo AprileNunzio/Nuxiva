@@ -52,7 +52,9 @@
     "serverops_playbooks",
     "serverops_ask_team",
     "serverops_probe",
-    "serverops_api"
+    "serverops_api",
+    "serverops_runbook",
+    "serverops_runbook_status"
   ],
   "version": "1.0.0",
   "widgets": []

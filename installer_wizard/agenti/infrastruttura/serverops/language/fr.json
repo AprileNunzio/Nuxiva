@@ -9,7 +9,8 @@
     "Scripts Python, Bash et PowerShell écrits par Nuxiva, vérifiés en isolation sans réseau et envoyés au serveur seulement s'ils sont vérifiés",
     "Vérification finale avec preuves réelles : site joignable, TLS, expiration, en-têtes de sécurité",
     "S'il ne sait pas faire un travail, il l'étudie avec des sources vérifiées, le conserve et demande au PDG et aux agents",
-    "Choisit seul le bon canal pour chaque appareil (SSH, WinRM, API ou interface web) à partir de signaux réels"
+    "Choisit seul le bon canal pour chaque appareil (SSH, WinRM, API ou interface web) à partir de signaux réels",
+    "Procédures en plusieurs étapes reprises après confirmation, arrêtées à la première erreur et terminées par une vérification réelle"
   ],
   "description": "Identifiants expirants, empreintes d'hôte épinglées, actions journalisées et vérifications réelles pour administrer des serveurs distants",
   "dictionary": {
@@ -54,6 +55,10 @@
       "remote.native_missing": "Module natif indisponible",
       "remote.path_denied": "Chemin non autorisé",
       "remote.revoked": "Identifiant révoqué",
+      "remote.runbook.invalid": "La procédure n'est pas valide",
+      "remote.runbook.secret": "Les commandes de la procédure ne doivent pas contenir de secrets : utilisez un identifiant du coffre",
+      "remote.runbook.state": "La procédure n'est pas dans un état qui le permet ou n'existe pas",
+      "remote.runbook.unknown": "La procédure n'est pas dans un état qui le permet ou n'existe pas",
       "remote.script_missing": "Script introuvable",
       "remote.tampered": "Données altérées ou mauvaise clé",
       "remote.timeout": "Délai dépassé",

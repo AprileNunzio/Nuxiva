@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {"it": "Server remoti: procedure in più passi con ripresa", "en": "Remote servers: multi-step procedures with resume", "fr": "Serveurs distants : procédures en plusieurs étapes avec reprise", "es": "Servidores remotos: procedimientos de varios pasos con reanudación"},
+  "features": [{"it": "Nuxiva esegue procedure con più comandi e controlli finali: si ferma al primo errore, attende la tua conferma sui passi distruttivi e riprende da dove era. L'esito è verificato solo se ogni passo e controllo è riuscito.", "en": "Nuxiva runs procedures with several commands and final checks: it stops at the first error, waits for your confirmation on destructive steps and resumes where it left off. The outcome is verified only if every step and check succeeded.", "fr": "Nuxiva exécute des procédures à plusieurs commandes et contrôles finaux : elle s'arrête à la première erreur, attend votre confirmation sur les étapes destructrices et reprend où elle s'était arrêtée. Résultat vérifié seulement si tout a réussi.", "es": "Nuxiva ejecuta procedimientos con varios comandos y controles finales: se detiene en el primer error, espera tu confirmación en pasos destructivos y reanuda donde quedó. El resultado se verifica solo si todo tuvo éxito."}]
+}

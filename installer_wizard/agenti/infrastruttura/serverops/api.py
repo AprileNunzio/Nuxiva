@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from access import require_admin
-from agenti.serverops import executor, learn, scriptforge, service, ssh, verify, winrm_channel
+from agenti.serverops import executor, learn, runbook, scriptforge, service, ssh, verify, winrm_channel
 from agenti.serverops.keystore import Unavailable, audit
 
 public_routes = APIRouter()
@@ -177,3 +177,34 @@ async def study(body: StudyIn, _: str = Depends(require_admin)):
 @admin_routes.get("/api/serverops/playbooks")
 def playbooks(_: str = Depends(require_admin)):
     return {"items": learn.playbooks()}
+
+
+class RunbookIn(BaseModel):
+    name: str = Field(min_length=1, max_length=60)
+    steps: list[dict] = Field(min_length=1, max_length=runbook.MAX_STEPS)
+    dry_run: bool = False
+
+
+@admin_routes.post("/api/serverops/runbooks")
+async def start_runbook(body: RunbookIn, _: str = Depends(require_admin)):
+    return await _guard_async(lambda: runbook.start(body.name, body.steps, body.dry_run))
+
+
+@admin_routes.get("/api/serverops/runbooks")
+def list_runbooks(_: str = Depends(require_admin)):
+    return {"items": runbook.runs()}
+
+
+@admin_routes.get("/api/serverops/runbooks/{run_id}")
+def get_runbook(run_id: str, _: str = Depends(require_admin)):
+    return _guard(lambda: runbook.get(run_id))
+
+
+@admin_routes.post("/api/serverops/runbooks/{run_id}/resume")
+async def resume_runbook(run_id: str, _: str = Depends(require_admin)):
+    return await _guard_async(lambda: runbook.resume(run_id))
+
+
+@admin_routes.post("/api/serverops/runbooks/{run_id}/retry")
+async def retry_runbook(run_id: str, _: str = Depends(require_admin)):
+    return await _guard_async(lambda: runbook.retry(run_id))
