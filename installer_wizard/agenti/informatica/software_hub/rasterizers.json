@@ -1,0 +1,4 @@
+{
+  ".pdf": {"binary": "pdftoppm", "argv": ["-png", "-singlefile", "-r", "110", "-f", "1", "-l", "1", "{in}", "{out}"], "out_ext": ".png"},
+  ".svg": {"binary": "rsvg-convert", "argv": ["--format", "png", "--width", "1400", "--keep-aspect-ratio", "--output", "{out}.png", "{in}"], "out_ext": ".png"}
+}

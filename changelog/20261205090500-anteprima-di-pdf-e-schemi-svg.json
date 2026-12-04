@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Anteprima di PDF e disegni SVG nel widget",
+    "en": "PDF and SVG previews in the widget",
+    "fr": "Aperçu des PDF et dessins SVG dans le widget",
+    "es": "Vista previa de PDF y dibujos SVG en el widget"
+  },
+  "features": [
+    {
+      "it": "Il lavoro dei programmi installati si vede nel widget anche quando il risultato è un PDF o un disegno SVG, convertiti in isolamento senza rete e con limiti di tempo.",
+      "en": "The work of installed programs shows in the widget even when the result is a PDF or an SVG drawing, converted in isolation with no network and time limits.",
+      "fr": "Le travail des programmes installés s'affiche dans le widget même quand le résultat est un PDF ou un dessin SVG, convertis en isolation sans réseau et avec des limites de temps.",
+      "es": "El trabajo de los programas instalados se ve en el widget también cuando el resultado es un PDF o un dibujo SVG, convertidos en aislamiento sin red y con límites de tiempo."
+    }
+  ]
+}
