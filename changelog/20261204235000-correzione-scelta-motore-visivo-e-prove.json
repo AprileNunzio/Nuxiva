@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Scelta del motore visivo più robusta",
+    "en": "More robust visual engine choice",
+    "fr": "Choix du moteur visuel plus robuste",
+    "es": "Elección del motor visual más robusta"
+  },
+  "fixes": [
+    {
+      "it": "Se la rete cade durante la scelta del motore visivo, la risposta continua con il motore predefinito invece di fermarsi.",
+      "en": "If the network drops while choosing the visual engine, the answer continues with the default engine instead of stopping.",
+      "fr": "Si le réseau tombe pendant le choix du moteur visuel, la réponse continue avec le moteur par défaut au lieu de s'arrêter.",
+      "es": "Si la red cae durante la elección del motor visual, la respuesta continúa con el motor predeterminado en lugar de detenerse."
+    }
+  ]
+}

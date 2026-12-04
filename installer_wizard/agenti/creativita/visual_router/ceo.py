@@ -1,6 +1,9 @@
+import asyncio
 import json
 import logging
 from pathlib import Path
+
+import httpx
 
 log = logging.getLogger("nuxiva.visual_router")
 DESCRIPTORS = json.loads((Path(__file__).resolve().parent / "engines.json").read_text(encoding="utf-8"))
@@ -31,7 +34,7 @@ async def choose(query: str) -> str | None:
             PROMPT.format(engines=json.dumps(DESCRIPTORS), request=text.replace("</request>", "")),
             as_json=True, max_tokens=60, temperature=0.0, kind="chat", component="visual_router", timeout=20,
         )
-    except (RuntimeError, ValueError, OSError, TimeoutError) as exc:
+    except (RuntimeError, ValueError, TypeError, OSError, httpx.HTTPError, asyncio.TimeoutError) as exc:
         log.info("scelta del motore visivo non disponibile (%s)", type(exc).__name__)
         return None
     return parse(reply)

@@ -1,5 +1,6 @@
 import asyncio
 import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -15,8 +16,15 @@ def _project(kind: str) -> Path:
     return folder
 
 
+def _isolation() -> bool:
+    program = shutil.which("unshare")
+    if not program:
+        return False
+    return subprocess.run([program, "--net", "--", "true"], capture_output=True, check=False).returncode == 0
+
+
 def _needs(binary: str):
-    return unittest.skipUnless(shutil.which(binary) and shutil.which("unshare"), f"{binary} assente")
+    return unittest.skipUnless(shutil.which(binary) and _isolation(), f"{binary} o isolamento di rete assenti")
 
 
 class CatalogTest(unittest.TestCase):
