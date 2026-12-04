@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {"it": "Nuovi esperti: controllo e saldature", "en": "New experts: control and welding", "fr": "Nouveaux experts : contrôle et soudure", "es": "Nuevos expertos: control y soldadura"},
+  "features": [{"it": "Due nuovi esperti: uno simula anelli di controllo PID e verifica la catena di un sensore, l'altro verifica saldature d'angolo sotto carico. Ogni risultato dichiara ipotesi e limiti e richiede revisione professionale.", "en": "Two new experts: one simulates PID control loops and checks a sensor chain, the other checks fillet welds under load. Every result states its assumptions and limits and needs professional review.", "fr": "Deux nouveaux experts : l'un simule des boucles PID et vérifie une chaîne de capteur, l'autre vérifie des soudures d'angle sous charge. Chaque résultat indique hypothèses et limites et demande une revue professionnelle.", "es": "Dos nuevos expertos: uno simula lazos de control PID y verifica una cadena de sensor, el otro verifica soldaduras de ángulo bajo carga. Cada resultado indica supuestos y límites y exige revisión profesional."}]
+}

@@ -155,3 +155,45 @@ pub fn bolt_joint(raw: &Value) -> EngResult<Report> {
         application(raw)?,
     ))
 }
+
+pub fn weld_fillet(raw: &Value) -> EngResult<Report> {
+    let leg = number(raw, "leg_mm", (1.0, 50.0))?;
+    let length = number(raw, "length_mm", (3.0, 5000.0))?;
+    let force = number(raw, "force_n", (0.0, 1.0e8))?;
+    let strength = number(raw, "filler_uts_mpa", (100.0, 2000.0))?;
+    let required = optional(raw, "safety_factor_required", (1.0, 20.0), 3.0)?;
+    let throat = leg * std::f64::consts::FRAC_1_SQRT_2;
+    let stress = force / (throat * length);
+    let allowable = 0.3 * strength;
+    let factor = if stress > 0.0 {
+        allowable / stress * required
+    } else {
+        1.0e6
+    };
+    let checks = vec![
+        check_max("weld_shear_mpa", stress, "MPa", allowable / required),
+        check_min("min_length_mm", length, "mm", 4.0 * leg),
+    ];
+    let mut values = Map::new();
+    put(&mut values, "throat_mm", throat);
+    put(&mut values, "shear_stress_mpa", stress);
+    put(&mut values, "allowable_mpa", allowable);
+    put(
+        &mut values,
+        "capacity_n",
+        allowable / required * throat * length,
+    );
+    put(&mut values, "margin_ratio", factor / required);
+    Ok(finish(
+        "weld_fillet",
+        checks,
+        values,
+        vec![
+            "single straight fillet weld loaded in shear along its throat, load spread evenly along the length",
+            "allowable shear taken as 30 percent of the filler tensile strength, divided by the safety factor",
+            "no fatigue, no eccentric load, no heat affected zone weakening of the base metal",
+            "filler strength must come from a cited datasheet and the weld must be made and inspected by a qualified welder",
+        ],
+        application(raw)?,
+    ))
+}

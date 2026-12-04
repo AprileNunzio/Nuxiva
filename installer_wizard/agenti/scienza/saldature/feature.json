@@ -1,0 +1,29 @@
+{
+  "capabilities": [
+    "Gola, tensione di taglio e capacità di una saldatura d'angolo"
+  ],
+  "category": "scienza",
+  "description": "Verifica la tenuta di saldature d'angolo sotto carico con la resistenza del metallo d'apporto da fonti citate",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "saldature",
+  "name": "Saldature e giunzioni",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "saldatura"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "weld_check"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

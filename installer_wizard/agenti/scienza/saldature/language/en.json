@@ -1,0 +1,15 @@
+{
+  "capabilities": [
+    "Gola, tensione di taglio e capacità di una saldatura d'angolo"
+  ],
+  "description": "Verifica la tenuta di saldature d'angolo sotto carico con la resistenza del metallo d'apporto da fonti citate",
+  "dictionary": {
+    "description": "Verifica la tenuta di saldature d'angolo sotto carico con la resistenza del metallo d'apporto da fonti citate",
+    "name": "Saldature e giunzioni"
+  },
+  "meta": {
+    "locale": "en"
+  },
+  "name": "Saldature e giunzioni",
+  "scope": "features/saldature"
+}

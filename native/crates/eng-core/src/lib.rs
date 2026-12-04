@@ -5,6 +5,7 @@
     clippy::cast_precision_loss
 )]
 pub mod body;
+pub mod control;
 pub mod drive;
 pub mod error;
 pub mod hydraulic;
@@ -37,6 +38,9 @@ pub fn evaluate(input: &str) -> EngResult<String> {
         Some("hydraulic_pump") => hydraulic::pump(&raw)?,
         Some("thermal") => thermal::evaluate(&raw)?,
         Some("beam") => structure::beam(&raw)?,
+        Some("weld_fillet") => structure::weld_fillet(&raw)?,
+        Some("pid_loop") => control::pid_loop(&raw)?,
+        Some("sensor_chain") => control::sensor_chain(&raw)?,
         Some("bolt_joint") => structure::bolt_joint(&raw)?,
         Some("mcu_gpio") => mcu::evaluate(&raw)?,
         _ => return Err(EngError::BadKind),

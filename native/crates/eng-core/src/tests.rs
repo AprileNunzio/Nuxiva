@@ -261,3 +261,57 @@ fn bolt_joint_uses_the_thread_stress_area() {
     );
     assert_eq!(weak["verdict"], "fail");
 }
+
+#[test]
+fn fillet_weld_capacity_follows_the_throat() {
+    let report = run(
+        &json!({"kind": "weld_fillet", "leg_mm": 6.0, "length_mm": 100.0,
+        "force_n": 20000.0, "filler_uts_mpa": 480.0}),
+    );
+    close(&report["values"]["throat_mm"], 4.2426, 0.001);
+    close(&report["values"]["shear_stress_mpa"], 47.14, 0.02);
+    close(&report["values"]["capacity_n"], 20365.0, 20.0);
+    assert_eq!(report["verdict"], "marginal");
+    let weak = run(
+        &json!({"kind": "weld_fillet", "leg_mm": 3.0, "length_mm": 20.0,
+        "force_n": 20000.0, "filler_uts_mpa": 480.0}),
+    );
+    assert_eq!(weak["verdict"], "fail");
+}
+
+#[test]
+fn pid_loop_is_simulated_not_guessed() {
+    let calm = run(
+        &json!({"kind": "pid_loop", "plant_gain": 1.0, "plant_tau_s": 1.0,
+        "kp": 4.0, "ki": 2.0, "kd": 0.0, "horizon_s": 20.0, "max_settling_s": 15.0}),
+    );
+    assert_eq!(calm["verdict"], "pass");
+    close(&calm["values"]["diverged"], 0.0, 0.0);
+    let wild = run(
+        &json!({"kind": "pid_loop", "plant_gain": 1.0, "plant_tau_s": 0.2,
+        "delay_s": 0.5, "kp": 40.0, "ki": 0.0, "horizon_s": 10.0}),
+    );
+    assert_eq!(wild["verdict"], "fail");
+    let too_long = json!({"kind": "pid_loop", "plant_gain": 1.0, "plant_tau_s": 1.0,
+        "kp": 1.0, "dt_s": 0.00001, "horizon_s": 1000.0});
+    assert!(matches!(
+        evaluate(&too_long.to_string()),
+        Err(EngError::BadField("horizon_s"))
+    ));
+}
+
+#[test]
+fn sensor_chain_loses_bits_to_noise_and_checks_nyquist() {
+    let report = run(
+        &json!({"kind": "sensor_chain", "span": 3300.0, "resolution_needed": 10.0,
+        "adc_bits": 12, "sample_rate_hz": 1000.0, "signal_bandwidth_hz": 100.0, "noise_rms": 3.3}),
+    );
+    close(&report["values"]["lsb"], 0.8057, 0.001);
+    close(&report["values"]["effective_bits"], 10.0, 0.05);
+    assert_eq!(report["verdict"], "pass");
+    let aliased = run(
+        &json!({"kind": "sensor_chain", "span": 3300.0, "resolution_needed": 10.0,
+        "adc_bits": 12, "sample_rate_hz": 150.0, "signal_bandwidth_hz": 100.0}),
+    );
+    assert_eq!(aliased["verdict"], "fail");
+}

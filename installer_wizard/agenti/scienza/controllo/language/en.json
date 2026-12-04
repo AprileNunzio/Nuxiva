@@ -1,0 +1,16 @@
+{
+  "capabilities": [
+    "Simulazione di un anello PID con sovraelongazione, assestamento e divergenza",
+    "Risoluzione effettiva e campionamento di un sensore"
+  ],
+  "description": "Simula anelli di controllo PID e verifica la catena di un sensore: risoluzione, rumore e frequenza di campionamento",
+  "dictionary": {
+    "description": "Simula anelli di controllo PID e verifica la catena di un sensore: risoluzione, rumore e frequenza di campionamento",
+    "name": "Sensori e controllo"
+  },
+  "meta": {
+    "locale": "en"
+  },
+  "name": "Sensori e controllo",
+  "scope": "features/controllo"
+}
