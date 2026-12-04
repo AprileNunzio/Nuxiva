@@ -60,7 +60,29 @@ def _collect(outdir: Path, job: Path) -> list[dict]:
     return files
 
 
-async def run(app_id: str, content: str) -> dict:
+TICK = 2.0
+
+
+async def _watch(process, outdir: Path, job: Path, on_progress) -> bytes:
+    task = asyncio.ensure_future(process.communicate())
+    seen: set[tuple] = set()
+    try:
+        while True:
+            done, _ = await asyncio.wait({task}, timeout=TICK)
+            if on_progress is not None:
+                files = _collect(outdir, job)
+                stamp = {(f["name"], f["bytes"]) for f in files}
+                if stamp and stamp != seen:
+                    seen = stamp
+                    await on_progress(files)
+            if done:
+                return task.result()[0]
+    finally:
+        if not task.done():
+            task.cancel()
+
+
+async def run(app_id: str, content: str, on_progress=None) -> dict:
     app = catalog.get(app_id)
     if not policy.open_license(app["license"]):
         return {"status": "blocked", "reason": "license_not_open"}
@@ -85,7 +107,7 @@ async def run(app_id: str, content: str) -> dict:
     process = await asyncio.create_subprocess_exec(*command, cwd=job, env=_environment(app, job, outdir), stdin=asyncio.subprocess.DEVNULL,
                                                    stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT, preexec_fn=_limits, start_new_session=True)
     try:
-        out, _ = await asyncio.wait_for(process.communicate(), timeout())
+        out = await asyncio.wait_for(_watch(process, outdir, job, on_progress), timeout())
     except TimeoutError:
         try:
             os.killpg(process.pid, 9)

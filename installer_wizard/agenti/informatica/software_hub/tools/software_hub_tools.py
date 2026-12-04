@@ -56,9 +56,14 @@ async def software_run(app: str, content: str, caption: str = "") -> str:
     if not enabled():
         return "ERRORE software_hub_disabled"
     try:
-        result = await runner.run(str(app), str(content))
+        title = str(caption or app)
+
+        async def progress(files: list[dict]) -> None:
+            await preview.show(files, title)
+
+        result = await runner.run(str(app), str(content), progress)
         if result.get("status") == "ok":
-            result["preview"] = await preview.show(result.get("files", []), str(caption or app))
+            result["preview"] = await preview.show(result.get("files", []), title)
         for item in result.get("files", []):
             item.pop("path", None)
         return json.dumps(result, ensure_ascii=False)

@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {"it": "Anteprima del lavoro mentre il programma gira", "en": "Work preview while the program runs", "fr": "Aperçu du travail pendant l'exécution", "es": "Vista previa del trabajo mientras el programa se ejecuta"},
+  "features": [{"it": "Quando Nuxiva usa un programma open source, il widget mostra le immagini prodotte man mano che compaiono, non solo alla fine del lavoro.", "en": "When Nuxiva uses an open source program, the widget shows the images produced as they appear, not only at the end of the job.", "fr": "Quand Nuxiva utilise un logiciel libre, le widget affiche les images produites au fur et à mesure, pas seulement à la fin du travail.", "es": "Cuando Nuxiva usa un programa de código abierto, el widget muestra las imágenes producidas a medida que aparecen, no solo al final del trabajo."}]
+}

@@ -100,6 +100,20 @@ class RunnerTest(unittest.TestCase):
             self.assertEqual(job.stat().st_mode & 0o777, 0o700)
             self.assertEqual((job / "out" / "result.txt").read_text(), "ciao")
 
+    def test_progress_callback_sees_files_while_the_job_runs(self):
+        slow = {**COPY, "binary": "sh", "drive": {**COPY["drive"], "input_ext": ".sh", "args": ["{in}"]}}
+        script = "sleep 3\necho dato > $PWD/out/pezzo.txt\nsleep 2\n"
+        seen = []
+
+        async def progress(files):
+            seen.append([f["name"] for f in files])
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(runner, "STATE_DIR", Path(tmp)), mock.patch.object(catalog, "get", return_value=slow), \
+                mock.patch.object(runner, "TICK", 0.5):
+            out = run(runner.run("copia", script, progress))
+        self.assertEqual(out["status"], "ok")
+        self.assertIn(["pezzo.txt"], seen)
+
     def test_empty_oversized_closed_and_missing_inputs(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(runner, "STATE_DIR", Path(tmp)), mock.patch.object(catalog, "get", return_value=COPY):
             for bad in ("", "x" * (runner.MAX_INPUT + 1)):
