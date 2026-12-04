@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "L'oggetto olografico si esporta in 3MF a colori per la stampa 3D",
+    "en": "The holographic object exports to coloured 3MF for 3D printing",
+    "fr": "L'objet holographique s'exporte en 3MF couleur pour l'impression 3D",
+    "es": "El objeto holográfico se exporta a 3MF en color para la impresión 3D"
+  },
+  "features": [
+    {
+      "it": "Ogni pezzo diventa un solido chiuso in millimetri con il suo colore, pronto per lo slicer. Gli interni solo ipotizzati restano fuori salvo richiesta. Nuxiva non stampa mai da sola: serve la conferma della persona.",
+      "en": "Each part becomes a closed solid in millimetres with its colour, ready for the slicer. Hypothesis-only interiors are left out unless requested. Nuxiva never prints on its own: the person must confirm.",
+      "fr": "Chaque pièce devient un solide fermé en millimètres avec sa couleur, prêt pour le trancheur. Les intérieurs hypothétiques sont exclus sauf demande. Nuxiva n'imprime jamais seule : la personne doit confirmer.",
+      "es": "Cada pieza es un sólido cerrado en milímetros con su color, listo para el laminador. Los interiores solo supuestos quedan fuera salvo petición. Nuxiva nunca imprime sola: la persona debe confirmar."
+    }
+  ]
+}

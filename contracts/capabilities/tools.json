@@ -3624,6 +3624,33 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "holo_export_3mf",
+   "version": 1,
+   "origin": "local",
+   "summary": "Export the shown holographic object as a coloured 3MF file in millimetres for a slicer; hypothesis-only parts are left out unless asked; it never prints.",
+   "inputs": [
+    {
+     "name": "extent_mm",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "include_hypothesis",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

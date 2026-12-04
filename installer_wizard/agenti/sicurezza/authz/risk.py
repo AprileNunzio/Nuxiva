@@ -14,7 +14,7 @@ class Risk(IntEnum):
 NAMES = {r.name.lower(): r for r in Risk}
 
 TOOLS: dict[str, Risk] = {
-    "now": Risk.INFO, "mech_check": Risk.INFO, "meeting_run": Risk.INFO, "meeting_hold": Risk.INFO, "meeting_minutes": Risk.INFO, "holo_bom": Risk.INFO, "holo_look": Risk.PERSONAL, "holo_recreate": Risk.HOME, "list_widgets": Risk.INFO, "avatar_catalog": Risk.INFO, "list_models": Risk.INFO, "cloud_catalog": Risk.INFO,
+    "now": Risk.INFO, "mech_check": Risk.INFO, "meeting_run": Risk.INFO, "meeting_hold": Risk.INFO, "meeting_minutes": Risk.INFO, "holo_bom": Risk.INFO, "holo_export_3mf": Risk.HOME, "holo_look": Risk.PERSONAL, "holo_recreate": Risk.HOME, "list_widgets": Risk.INFO, "avatar_catalog": Risk.INFO, "list_models": Risk.INFO, "cloud_catalog": Risk.INFO,
     "team_roster": Risk.INFO, "agent_info": Risk.INFO, "agent_inbox": Risk.INFO, "agent_valuta": Risk.INFO, "ceo_overview": Risk.INFO, "list_automations": Risk.INFO,
     "list_tasks": Risk.INFO, "list_custom_tools": Risk.INFO, "music_now": Risk.INFO, "music_search": Risk.INFO,
     "music_outputs": Risk.INFO, "list_timers": Risk.INFO, "set_timer": Risk.HOME, "cancel_timer": Risk.HOME,

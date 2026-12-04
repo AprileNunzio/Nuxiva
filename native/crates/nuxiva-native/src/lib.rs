@@ -124,7 +124,7 @@ use embodied::{
 };
 use gesture::{RustGestureEngine, gesture_catalog, gesture_validate_profile};
 use governors::{RustMeshTaskGovernor, RustNetworkGovernor, RustResourceGovernor};
-use holo::{holo_bom, holo_dna, holo_inspect_glb, holo_molecule, holo_prepare};
+use holo::{holo_bom, holo_dna, holo_export_3mf, holo_inspect_glb, holo_molecule, holo_prepare};
 use language::{detect_language, supported_languages};
 use learner::RustLearner;
 use mech::mech_evaluate;
@@ -171,6 +171,7 @@ fn nuxiva_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(molecule_build, m)?)?;
     m.add_function(wrap_pyfunction!(holo_prepare, m)?)?;
     m.add_function(wrap_pyfunction!(holo_bom, m)?)?;
+    m.add_function(wrap_pyfunction!(holo_export_3mf, m)?)?;
     m.add_function(wrap_pyfunction!(holo_dna, m)?)?;
     m.add_function(wrap_pyfunction!(holo_inspect_glb, m)?)?;
     m.add_function(wrap_pyfunction!(holo_molecule, m)?)?;

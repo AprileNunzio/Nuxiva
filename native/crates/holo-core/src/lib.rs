@@ -7,6 +7,7 @@ pub mod layout;
 pub mod model;
 pub mod molecule;
 pub mod parse;
+pub mod print;
 
 pub use error::{HoloError, HoloResult};
 pub use model::{Part, Scene, Shape};
@@ -26,5 +27,7 @@ pub fn prepare(input: &str) -> HoloResult<String> {
 mod bom_tests;
 #[cfg(test)]
 mod molecule_tests;
+#[cfg(test)]
+mod print_tests;
 #[cfg(test)]
 mod tests;

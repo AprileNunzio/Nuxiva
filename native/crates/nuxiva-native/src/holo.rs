@@ -35,3 +35,17 @@ pub fn holo_bom(py: Python<'_>, scene: &str, extent_mm: f64) -> PyResult<String>
     py.detach(move || nuxiva_holo_core::bom::build(&scene, extent_mm))
         .map_err(|err| PyValueError::new_err(err.code()))
 }
+
+#[pyfunction]
+pub fn holo_export_3mf<'py>(
+    py: Python<'py>,
+    scene: &str,
+    extent_mm: f64,
+    include_hypothesis: bool,
+) -> PyResult<(Bound<'py, pyo3::types::PyBytes>, String)> {
+    let scene = scene.to_owned();
+    let out = py
+        .detach(move || nuxiva_holo_core::print::export(&scene, extent_mm, include_hypothesis))
+        .map_err(|err| PyValueError::new_err(err.code()))?;
+    Ok((pyo3::types::PyBytes::new(py, &out.bytes), out.report))
+}
