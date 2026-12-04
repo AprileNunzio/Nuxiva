@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Distinta base dei pezzi dell'oggetto olografico",
+    "en": "Bill of materials for the holographic object",
+    "fr": "Nomenclature des pièces de l'objet holographique",
+    "es": "Lista de piezas del objeto holográfico"
+  },
+  "features": [
+    {
+      "it": "Dall'oggetto mostrato si ottiene l'elenco dei pezzi per gruppo con forma, quantità e ingombro stimato in millimetri. I valori sono stime visive e sono indicati come tali.",
+      "en": "From the shown object you get the parts list by group with shape, quantity and estimated size in millimetres. Values are visual estimates and are labelled as such.",
+      "fr": "À partir de l'objet affiché, on obtient la liste des pièces par groupe avec forme, quantité et taille estimée en millimètres. Les valeurs sont des estimations visuelles et signalées comme telles.",
+      "es": "Del objeto mostrado se obtiene la lista de piezas por grupo con forma, cantidad y tamaño estimado en milímetros. Los valores son estimaciones visuales y se indican como tales."
+    }
+  ]
+}

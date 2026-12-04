@@ -1,4 +1,5 @@
 #![forbid(unsafe_code)]
+pub mod bom;
 pub mod dna;
 pub mod error;
 pub mod glb;
@@ -21,6 +22,8 @@ pub fn prepare(input: &str) -> HoloResult<String> {
     serde_json::to_string(&scene).map_err(|_| HoloError::BadJson)
 }
 
+#[cfg(test)]
+mod bom_tests;
 #[cfg(test)]
 mod molecule_tests;
 #[cfg(test)]

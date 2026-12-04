@@ -28,3 +28,10 @@ pub fn holo_molecule(py: Python<'_>, kind: &str, text: &str, title: &str) -> PyR
     py.detach(move || nuxiva_holo_core::molecule::generate(&kind, &text, &title))
         .map_err(|err| PyValueError::new_err(err.code()))
 }
+
+#[pyfunction]
+pub fn holo_bom(py: Python<'_>, scene: &str, extent_mm: f64) -> PyResult<String> {
+    let scene = scene.to_owned();
+    py.detach(move || nuxiva_holo_core::bom::build(&scene, extent_mm))
+        .map_err(|err| PyValueError::new_err(err.code()))
+}

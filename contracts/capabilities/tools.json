@@ -3508,6 +3508,28 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "holo_bom",
+   "version": 1,
+   "origin": "local",
+   "summary": "List the parts of the shown holographic object as a bill of materials: group, shape, quantity and estimated size in millimetres, never engineering data.",
+   "inputs": [
+    {
+     "name": "extent_mm",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }
