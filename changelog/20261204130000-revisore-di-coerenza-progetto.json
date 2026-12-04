@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {"it": "Revisione di coerenza dei progetti complessi", "en": "Consistency review of complex projects", "fr": "Revue de cohérence des projets complexes", "es": "Revisión de coherencia de proyectos complejos"},
+  "features": [{"it": "Alla fine di un progetto complesso un revisore indipendente cerca incompatibilità tra i sottosistemi (misure, elettricità, idraulica, tempi, costi) e segnala le prove fallite o al limite. Ogni conflitto resta un'ipotesi da verificare.", "en": "At the end of a complex project an independent reviewer looks for incompatibilities between subsystems (dimensions, electrics, hydraulics, schedule, cost) and flags failed or marginal checks. Every conflict stays a hypothesis to verify.", "fr": "À la fin d'un projet complexe, un réviseur indépendant cherche les incompatibilités entre sous-systèmes (cotes, électricité, hydraulique, délais, coûts) et signale les vérifications échouées ou limites. Chaque conflit reste une hypothèse à vérifier.", "es": "Al final de un proyecto complejo un revisor independiente busca incompatibilidades entre subsistemas (medidas, electricidad, hidráulica, plazos, costes) y señala las pruebas fallidas o al límite. Cada conflicto sigue siendo una hipótesis por verificar."}]
+}

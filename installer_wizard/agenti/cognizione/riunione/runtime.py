@@ -1,6 +1,6 @@
 import json
 
-from agenti.riunione import minutes, project, session, speakers, team
+from agenti.riunione import audit, minutes, project, session, speakers, team
 
 CHAIR = "ceo"
 MAX_ROUNDS = 8
@@ -67,6 +67,7 @@ async def build_project(project_id: str, topic: str, rounds: int, *, lang: str =
     for index, part in enumerate(layout["parts"], start=1):
         report = await hold(f"{project_id}-{index}", project.topic_for(topic, part, layout["interfaces"]), rounds, lang=lang)
         parts.append({**part, "meeting": f"{project_id}-{index}", "report": report})
-    result = {"project": topic, "layout": layout, "parts": parts, "summary": project.summary(parts)}
+    result = {"project": topic, "layout": layout, "parts": parts, "summary": project.summary(parts),
+              "audit": await audit.run(parts, layout["interfaces"], _think, lang)}
     minutes.save(project_id, result)
     return result

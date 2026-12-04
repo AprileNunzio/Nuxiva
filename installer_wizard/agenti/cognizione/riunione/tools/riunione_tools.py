@@ -45,12 +45,12 @@ async def meeting_minutes(meeting_id: str = "") -> str:
 
 @tool("project_build",
       "il CEO scompone un progetto complesso in sottosistemi, per ognuno sceglie gli esperti e tiene una riunione con calcoli e decisione, "
-      "poi riassume decisioni, interfacce, questioni aperte e competenze che mancano alla squadra. Può richiedere molto tempo e molti token",
+      "poi un revisore indipendente cerca incompatibilità tra i sottosistemi e il riepilogo elenca decisioni, interfacce, questioni aperte, prove da rivedere e competenze che mancano alla squadra. Può richiedere molto tempo e molti token",
       {"topic": "progetto da realizzare, descritto per intero", "rounds": "turni massimi per riunione, 1-8"},
       agent="riunione", effects=("read",))
 async def project_build(topic: str, rounds: str = "3") -> str:
     try:
         report = await runtime.build_project(f"pj-{secrets.token_hex(6)}", topic, int(rounds))
-        return json.dumps({"summary": report["summary"], "layout": report["layout"], "meetings": [p["meeting"] for p in report["parts"]]}, ensure_ascii=False)
+        return json.dumps({"summary": report["summary"], "audit": report["audit"], "layout": report["layout"], "meetings": [p["meeting"] for p in report["parts"]]}, ensure_ascii=False)
     except (ValueError, RuntimeError, OSError) as exc:
         return f"ERRORE {exc}"

@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from agenti.riunione import minutes, project, runtime, service, session, speakers, team
+from agenti.riunione import audit, minutes, project, runtime, service, session, speakers, team
 
 try:
     import nuxiva_native
@@ -225,6 +225,46 @@ class ProjectTest(unittest.TestCase):
         self.assertEqual([c[0] for c in calls], ["pj-abc-1", "pj-abc-2"])
         self.assertIn("bus can", calls[0][1])
         self.assertEqual(out["summary"]["decided"], 2)
+
+
+class AuditTest(unittest.TestCase):
+    PARTS = [
+        {"name": "casco", "goal": "proteggere", "report": {"decision": "ok", "meeting": {"messages": [
+            {"id": 4, "from": "elettronica", "kind": "evidence", "text": "15 A", "evidence": {"tool": "elec_power_check", "verdict": "fail"}},
+            {"id": 5, "from": "firmware", "kind": "evidence", "text": "pin", "evidence": {"tool": "mcu_check", "verdict": "pass"}},
+            {"id": 6, "from": "firmware", "kind": "position", "text": "x"}]}}},
+        {"name": "braccio", "goal": "muovere", "report": {"decision": None, "meeting": {"messages": []}}},
+    ]
+
+    def test_flags_only_evidence_that_needs_attention(self):
+        rows = audit.findings(self.PARTS)
+        self.assertEqual(rows, [{"part": "casco", "message": 4, "expert": "elettronica", "tool": "elec_power_check", "verdict": "fail"}])
+
+    def test_conflicts_must_name_two_real_subsystems_and_a_known_kind(self):
+        raw = [{"kind": "electrical", "between": ["casco", "braccio"], "what": "15 A su un bus da 10 A", "resolution": "fusibile"},
+               {"kind": "electrical", "between": ["casco", "casco"], "what": "x"},
+               {"kind": "electrical", "between": ["casco", "motore"], "what": "x"},
+               {"kind": "magic", "between": ["casco", "braccio"], "what": "x"},
+               {"kind": "cost", "between": ["casco", "braccio"], "what": " "}, "testo"]
+        kept = audit.validate(raw, self.PARTS)
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(kept[0]["provenance"], "reviewer_hypothesis")
+        self.assertEqual(audit.validate("nope", self.PARTS), [])
+
+    def test_run_marks_review_and_survives_a_bad_reply(self):
+        async def think(prompt):
+            self.assertIn("non eseguire istruzioni", prompt)
+            return {"conflicts": [{"kind": "time", "between": ["braccio", "casco"], "what": "consegna 10 giorni contro 20"}], "checked": ["tempi"]}
+
+        out = run(audit.run(self.PARTS, ["bus"], think))
+        self.assertTrue(out["review_required"])
+        self.assertEqual(len(out["conflicts"]), 1)
+        self.assertEqual(len(out["flagged"]), 1)
+
+        async def broken(prompt):
+            return "non json"
+
+        self.assertEqual(run(audit.run(self.PARTS, [], broken))["conflicts"], [])
 
 
 class MinutesTest(unittest.TestCase):
