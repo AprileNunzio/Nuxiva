@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {"it": "Server remoti: selettore di canale e canale API", "en": "Remote servers: channel selector and API channel", "fr": "Serveurs distants : sélecteur de canal et canal API", "es": "Servidores remotos: selector de canal y canal API"},
+  "features": [{"it": "Nuxiva sonda un dispositivo e consiglia il canale migliore tra SSH, API e interfaccia web. Il canale API usa il certificato fissato e chiede conferma per le chiamate distruttive. L'interfaccia web è solo consigliata, non guidata.", "en": "Nuxiva probes a device and recommends the best channel among SSH, API and web interface. The API channel uses the pinned certificate and asks confirmation for destructive calls. The web interface is only recommended, not driven.", "fr": "Nuxiva sonde un appareil et recommande le meilleur canal entre SSH, API et interface web. Le canal API utilise le certificat fixé et demande confirmation pour les appels destructeurs. L'interface web est seulement recommandée, pas pilotée.", "es": "Nuxiva sondea un dispositivo y recomienda el mejor canal entre SSH, API e interfaz web. El canal API usa el certificado fijado y pide confirmación en llamadas destructivas. La interfaz web solo se recomienda, no se maneja."}]
+}

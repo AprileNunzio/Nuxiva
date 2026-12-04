@@ -53,7 +53,7 @@ async def scan(host: str, port: int = 5986) -> str:
     return str(native_core.symbol("remote_tls_fingerprint")(der))
 
 
-def _pinned(host: str, port: int) -> str:
+def pinned_fingerprint(host: str, port: int) -> str:
     for row in service.pinned_hosts():
         if row["endpoint"] == f"{host}:{port}":
             found = [f for f in row["fingerprints"] if f.startswith("sha256:")]
@@ -75,7 +75,7 @@ def _run(host: str, port: int, user: str, password: str, script: str, timeout: i
 
 
 async def run_powershell(host: str, port: int, user: str, password: bytes, script: str, timeout: int) -> dict:
-    fingerprint = _pinned(host, port)
+    fingerprint = pinned_fingerprint(host, port)
     observed = await scan(host, port)
     if observed != fingerprint:
         raise HostKeyError("remote.host_key_mismatch", observed)

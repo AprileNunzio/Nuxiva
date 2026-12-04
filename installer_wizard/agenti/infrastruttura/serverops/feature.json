@@ -8,7 +8,8 @@
     "Registro delle azioni a catena firmata, senza segreti",
     "Script Python, Bash e PowerShell scritti da Nuxiva, verificati in isolamento senza rete e caricati sul server solo se verificati",
     "Verifica finale con prove reali: sito raggiungibile, TLS, scadenza, header di sicurezza",
-    "Se non sa fare un lavoro lo studia con fonti verificate, lo conserva e chiede al CEO e agli agenti"
+    "Se non sa fare un lavoro lo studia con fonti verificate, lo conserva e chiede al CEO e agli agenti",
+    "Sceglie da solo il canale giusto per ogni dispositivo (SSH, WinRM, API o interfaccia web) leggendo segnali reali"
   ],
   "category": "infrastruttura",
   "description": "Credenziali con scadenza, impronte host fissate, azioni registrate e verifiche reali per amministrare server remoti",
@@ -49,7 +50,9 @@
     "serverops_verify",
     "serverops_study",
     "serverops_playbooks",
-    "serverops_ask_team"
+    "serverops_ask_team",
+    "serverops_probe",
+    "serverops_api"
   ],
   "version": "1.0.0",
   "widgets": []

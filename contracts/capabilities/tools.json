@@ -5762,6 +5762,86 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "serverops_probe",
+   "version": 1,
+   "origin": "local",
+   "summary": "Probe a device and recommend the best channel (ssh, winrm, api or web) from real signals.",
+   "inputs": [
+    {
+     "name": "host",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "serverops_api",
+   "version": 1,
+   "origin": "local",
+   "summary": "Call the HTTPS API of a device with a vault credential and a pinned certificate, with dry run and confirmation of DELETE.",
+   "inputs": [
+    {
+     "name": "credential",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "host",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "user",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "method",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "path",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "body",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "port",
+     "ty": "number",
+     "required": false
+    },
+    {
+     "name": "dry_run",
+     "ty": "bool",
+     "required": false
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "write",
+    "send_external"
+   ],
+   "reversible": false,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

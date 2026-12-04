@@ -8,7 +8,8 @@
     "Signed hash-chained action log, free of secrets",
     "Python, Bash and PowerShell scripts written by Nuxiva, verified in isolation without network and uploaded to the server only when verified",
     "Final verification with real checks: site reachable, TLS, expiry, security headers",
-    "When it cannot do a job it studies it with verified sources, keeps the result and asks the CEO and the agents"
+    "When it cannot do a job it studies it with verified sources, keeps the result and asks the CEO and the agents",
+    "Picks the right channel for each device (SSH, WinRM, API or web interface) from real signals"
   ],
   "description": "Expiring credentials, pinned host fingerprints, logged actions and real checks to administer remote servers",
   "dictionary": {

@@ -8,7 +8,8 @@
     "Registro de acciones en cadena firmada, sin secretos",
     "Scripts Python, Bash y PowerShell escritos por Nuxiva, verificados en aislamiento sin red y subidos al servidor solo si están verificados",
     "Verificación final con pruebas reales: sitio accesible, TLS, caducidad, cabeceras de seguridad",
-    "Si no sabe hacer un trabajo, lo estudia con fuentes verificadas, lo conserva y pregunta al CEO y a los agentes"
+    "Si no sabe hacer un trabajo, lo estudia con fuentes verificadas, lo conserva y pregunta al CEO y a los agentes",
+    "Elige solo el canal adecuado para cada dispositivo (SSH, WinRM, API o interfaz web) según señales reales"
   ],
   "description": "Credenciales con caducidad, huellas de host fijadas, acciones registradas y comprobaciones reales para administrar servidores remotos",
   "dictionary": {

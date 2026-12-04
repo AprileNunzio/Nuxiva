@@ -1,5 +1,5 @@
 from agenti.agent.registry import tool
-from agenti.serverops import executor, learn, scriptforge, service, ssh, verify, winrm_channel
+from agenti.serverops import channels, executor, learn, scriptforge, service, ssh, verify, winrm_channel
 from agenti.serverops.keystore import audit
 from agenti.serverops.agent import agent
 
@@ -95,3 +95,18 @@ async def serverops_playbooks() -> dict:
 @tool("serverops_ask_team", "chiede aiuto al CEO e agli altri agenti quando manca una competenza", {"question": "la domanda, senza credenziali"}, agent="serverops")
 async def serverops_ask_team(question: str) -> dict:
     return learn.ask_team(question)
+
+
+@tool("serverops_probe", "esamina un dispositivo o server indicato dalla persona e propone il canale migliore (ssh, winrm, api o interfaccia web) da segnali reali, senza inviare credenziali",
+      {"host": "indirizzo del dispositivo"}, agent="serverops")
+async def serverops_probe(host: str) -> dict:
+    return await channels.probe(host)
+
+
+@tool("serverops_api", "chiama l'interfaccia API HTTPS di un dispositivo (router, server) con una credenziale del deposito e il certificato fissato; con dry_run mostra solo il piano; DELETE attende la conferma",
+      {"credential": "identificativo della credenziale (token o password)", "host": "indirizzo", "user": "utente", "method": "GET, POST, PUT, PATCH o DELETE", "path": "percorso che inizia con /", "body": "corpo JSON facoltativo", "port": "porta (443 se omessa)", "dry_run": "vero per mostrare solo il piano"},
+      agent="serverops", confirm=False)
+async def serverops_api(credential: str, host: str, user: str, method: str, path: str, body: str = "", port: int = 443, dry_run: bool = False) -> dict:
+    outcome = await executor.execute(credential, host, user, f"{method.upper()} {path}", port, dry_run=dry_run, channel="api", body=body)
+    outcome.pop("token", None)
+    return outcome

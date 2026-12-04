@@ -8,7 +8,7 @@ import time
 import native_core
 from config import env_get
 
-from agenti.serverops import service, ssh, winrm_channel
+from agenti.serverops import rest, service, ssh, winrm_channel
 from agenti.serverops.keystore import Unavailable, audit, keystore
 
 CONFIRM_TTL_S = 120
@@ -38,6 +38,8 @@ def _effect(args: dict) -> str:
     floor = args.get("min_effect", "read")
     if args.get("upload"):
         return floor
+    if args["channel"] == "api":
+        return max(rest.METHODS[rest.split(args["command"])[0]], floor, key=ORDER.index)
     return max(str(native("remote_classify")(args["command"])), floor, key=ORDER.index)
 
 
@@ -79,12 +81,14 @@ def audit_text(text: str, secrets: list[bytes] | None = None) -> str:
     return keystore.redact(text, secrets)
 
 
-async def execute(credential: str, host: str, user: str, command: str, port: int = 22, timeout: int = DEFAULT_TIMEOUT, dry_run: bool = False, channel: str = "ssh", min_effect: str = "read", upload: dict | None = None) -> dict:
-    if channel not in ("ssh", "winrm") or (upload and channel != "ssh"):
+async def execute(credential: str, host: str, user: str, command: str, port: int = 22, timeout: int = DEFAULT_TIMEOUT, dry_run: bool = False, channel: str = "ssh", min_effect: str = "read", upload: dict | None = None, body: str = "") -> dict:
+    if channel not in ("ssh", "winrm", "api") or (upload and channel != "ssh"):
         raise ValueError("remote.invalid.channel")
+    if channel == "api":
+        rest.split(command)
     if min_effect not in ORDER:
         raise ValueError("remote.invalid.effect")
-    args = {"channel": channel, "credential": credential, "host": host, "user": user, "command": command, "port": int(port), "timeout": max(1, min(MAX_TIMEOUT, int(timeout))), "min_effect": min_effect, "upload": upload or {}}
+    args = {"channel": channel, "credential": credential, "host": host, "user": user, "command": command, "port": int(port), "timeout": max(1, min(MAX_TIMEOUT, int(timeout))), "min_effect": min_effect, "upload": upload or {}, "body": body}
     effect = _effect(args)
     decision = str(native("remote_decide")(mode(), effect))
     plan = _plan(args, effect, decision)
@@ -112,6 +116,9 @@ async def _run(args: dict, effect: str) -> dict:
         lease = secret
         if args["channel"] == "winrm":
             outcome = await winrm_channel.run_powershell(host, args["port"], user, secret, command, args["timeout"])
+            return _finish(args, effect, outcome, secret)
+        if args["channel"] == "api":
+            outcome = await rest.call(host, args["port"], command, kind, user, secret, args["body"], args["timeout"])
             return _finish(args, effect, outcome, secret)
         conn = await ssh.open_connection(host, args["port"], user, kind, secret)
     except (ValueError, ssh.TransportError, ssh.HostKeyError) as exc:

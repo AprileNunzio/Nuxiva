@@ -34,7 +34,7 @@ fn contract(id: &str, origin: Origin) -> Contract {
 #[test]
 fn every_shipped_tool_has_a_valid_contract() {
     let registry = shipped();
-    assert_eq!(registry.len(), 236);
+    assert_eq!(registry.len(), 238);
     for id in registry.ids() {
         registry.get(id).expect("get").validate().expect(id);
     }
