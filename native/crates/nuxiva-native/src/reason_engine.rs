@@ -282,6 +282,32 @@ impl RustReasonEngine {
         Ok(())
     }
 
+    fn mission_admit(&self, contract_json: &str, plan_json: &str) -> PyResult<String> {
+        let contract = reason_mission::Contract::parse(bounded(contract_json)?).map_err(invalid)?;
+        let plan = reason_plan::parse(bounded(plan_json)?).map_err(invalid)?;
+        let guard = self.engine()?;
+        let breach = reason_engine::mission_admit(&guard, &contract, &plan);
+        Ok(json!({
+            "ok": breach.is_none(),
+            "breach": breach.as_ref().map(reason_mission::Breach::code),
+            "step": breach.as_ref().and_then(reason_mission::Breach::index),
+        })
+        .to_string())
+    }
+
+    #[staticmethod]
+    fn mission_judge(contract_json: &str, plan_json: &str, steps_json: &str) -> PyResult<String> {
+        let contract = reason_mission::Contract::parse(bounded(contract_json)?).map_err(invalid)?;
+        let plan = reason_plan::parse(bounded(plan_json)?).map_err(invalid)?;
+        let steps: Vec<(String, String, String)> =
+            serde_json::from_str(bounded(steps_json)?).map_err(invalid)?;
+        let unmet = match reason_engine::mission_judge(&contract, &plan, &steps) {
+            reason_mission::Verdict::Met => Vec::new(),
+            reason_mission::Verdict::Unmet(list) => list,
+        };
+        Ok(json!({ "met": unmet.is_empty(), "unmet": unmet }).to_string())
+    }
+
     fn replan(
         &self,
         plan_json: &str,

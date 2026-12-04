@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Contratto di missione nel motore",
+    "en": "Mission contract in the engine",
+    "fr": "Contrat de mission dans le moteur",
+    "es": "Contrato de misión en el motor"
+  },
+  "features": [
+    {
+      "it": "Il motore di ragionamento rifiuta i piani fuori dal contratto di missione impostato dall'amministrazione e segna incompleta l'esecuzione che non soddisfa i criteri.",
+      "en": "The reasoning engine refuses plans outside the mission contract set by the admin and marks a run as incomplete when its criteria are not met.",
+      "fr": "Le moteur de raisonnement refuse les plans hors du contrat de mission fixé par l'administration et marque l'exécution incomplète si les critères ne sont pas remplis.",
+      "es": "El motor de razonamiento rechaza los planes fuera del contrato de misión fijado por la administración y marca como incompleta la ejecución que no cumple los criterios."
+    }
+  ]
+}

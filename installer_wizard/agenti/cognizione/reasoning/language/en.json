@@ -13,6 +13,7 @@
     "contradicted": "The check says an action did not succeed: I am not counting it as done.",
     "confirm": "Before going ahead I need your confirmation for: {actions}. Do you confirm?",
     "cancelled": "All right, I will not do anything.",
-    "consent_refused": "I cannot accept this confirmation: it must come from the same person and the same device, within a minute."
+    "consent_refused": "I cannot accept this confirmation: it must come from the same person and the same device, within a minute.",
+    "mission_breach": "This request goes beyond the mission limits set for me, so I did not run it."
   }
 }

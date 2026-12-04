@@ -10,7 +10,7 @@ fn contract() -> Contract {
 fn step(cap: &str, effect: &str, paths: &[&str]) -> Planned {
     Planned {
         capability: cap.into(),
-        effect: effect.into(),
+        effects: vec![effect.into()],
         paths: paths.iter().map(|p| (*p).to_owned()).collect(),
     }
 }

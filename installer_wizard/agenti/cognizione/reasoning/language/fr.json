@@ -13,6 +13,7 @@
     "contradicted": "La vérification indique qu'une action n'a pas réussi : je ne la considère pas comme faite.",
     "confirm": "Avant de continuer j'ai besoin de votre confirmation pour : {actions}. Confirmez-vous ?",
     "cancelled": "D'accord, je ne fais rien.",
-    "consent_refused": "Je ne peux pas accepter cette confirmation : elle doit venir de la même personne et du même appareil, dans la minute."
+    "consent_refused": "Je ne peux pas accepter cette confirmation : elle doit venir de la même personne et du même appareil, dans la minute.",
+    "mission_breach": "Cette demande dépasse les limites de mission qui m'ont été fixées, je ne l'ai donc pas exécutée."
   }
 }

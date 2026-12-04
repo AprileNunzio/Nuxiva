@@ -41,7 +41,7 @@ pub struct Contract {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Planned {
     pub capability: String,
-    pub effect: String,
+    pub effects: Vec<String>,
     pub paths: Vec<String>,
 }
 
@@ -143,7 +143,7 @@ impl Contract {
             return Some(Breach::TooManySteps);
         }
         for (i, step) in plan.iter().enumerate() {
-            if !self.effects.iter().any(|e| e == &step.effect) {
+            if !step.effects.iter().all(|e| self.effects.contains(e)) {
                 return Some(Breach::Effect(i));
             }
             if !step

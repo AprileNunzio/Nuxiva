@@ -41,6 +41,14 @@ def _read(path: Path) -> str | None:
     return path.read_text(encoding="utf-8")
 
 
+def read_file(path: Path) -> str | None:
+    return _read(path)
+
+
+def write_file(path: Path, text: str) -> None:
+    _write(path, text)
+
+
 def _write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     descriptor, temp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.")

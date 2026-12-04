@@ -13,6 +13,7 @@
     "contradicted": "Il controllo dice che un'azione non è riuscita: non la considero fatta.",
     "confirm": "Prima di procedere mi serve la tua conferma per: {actions}. Confermi?",
     "cancelled": "Va bene, non faccio nulla.",
-    "consent_refused": "Non posso accettare questa conferma: deve arrivare dalla stessa persona e dallo stesso dispositivo, entro un minuto."
+    "consent_refused": "Non posso accettare questa conferma: deve arrivare dalla stessa persona e dallo stesso dispositivo, entro un minuto.",
+    "mission_breach": "Questa richiesta supera i limiti di missione che mi sono stati impostati, quindi non l'ho eseguita."
   }
 }

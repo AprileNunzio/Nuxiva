@@ -13,6 +13,7 @@
     "contradicted": "La comprobación dice que una acción no ha salido bien: no la doy por hecha.",
     "confirm": "Antes de seguir necesito tu confirmación para: {actions}. ¿Confirmas?",
     "cancelled": "De acuerdo, no hago nada.",
-    "consent_refused": "No puedo aceptar esta confirmación: debe llegar de la misma persona y del mismo dispositivo, en menos de un minuto."
+    "consent_refused": "No puedo aceptar esta confirmación: debe llegar de la misma persona y del mismo dispositivo, en menos de un minuto.",
+    "mission_breach": "Esta petición supera los límites de misión que se me han fijado, así que no la he ejecutado."
   }
 }

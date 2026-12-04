@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 import native_core
 from access import NO_CACHE, require_admin
 from agenti.authz.access_control import require_permission
-from agenti.reasoning import episodes, sources, state, traces
+from agenti.reasoning import episodes, mission, sources, state, traces
 
 admin_routes = APIRouter(prefix="/api/v5/reasoning", tags=["Reasoning"], dependencies=[Depends(require_admin)])
 READ, MANAGE = ["reasoning.read"], ["reasoning.manage"]
@@ -197,3 +197,36 @@ async def learning_undo(body: ReceiptBody, user: str = Depends(require_admin)):
     except ValueError as exc:
         raise _refused(exc) from exc
     return respond({"undone": True})
+
+
+class MissionBody(BaseModel):
+    contract: str = Field(min_length=2, max_length=16_384)
+
+
+@admin_routes.get("/mission", openapi_extra={"x-nuxiva-capabilities": READ})
+async def mission_get(user: str = Depends(require_admin)):
+    allow(user, "reasoning.read")
+    try:
+        raw = mission.load()
+    except ValueError as exc:
+        raise _refused(exc) from exc
+    return respond({"contract": json.loads(raw) if raw else None})
+
+
+@admin_routes.put("/mission", openapi_extra={"x-nuxiva-capabilities": MANAGE})
+async def mission_set(body: MissionBody, user: str = Depends(require_admin)):
+    allow(user, "reasoning.manage")
+    try:
+        mission.save(body.contract)
+    except state.Unavailable as exc:
+        raise HTTPException(503, "native_unavailable") from exc
+    except ValueError as exc:
+        raise _refused(exc) from exc
+    return respond({"contract": json.loads(body.contract)})
+
+
+@admin_routes.delete("/mission", openapi_extra={"x-nuxiva-capabilities": MANAGE})
+async def mission_clear(user: str = Depends(require_admin)):
+    allow(user, "reasoning.manage")
+    mission.clear()
+    return respond({"contract": None})

@@ -4,7 +4,7 @@ import time
 
 from state import store
 
-from agenti.reasoning import consent, episodes, models, pipeline, state, traces
+from agenti.reasoning import consent, episodes, mission, models, pipeline, state, traces
 from agenti.reasoning.contracts import CHAT
 from agenti.reasoning.invoker import Invoker
 
@@ -39,6 +39,12 @@ async def _run(row: dict) -> tuple[dict, Invoker]:
     report = json.loads(await asyncio.to_thread(state.engine().execute, row["goal"], row["text"], row["role"], json.dumps(row["plan"]),
                                                 state.journal_dir(), state.key(), invoker, consent.who(), state.now_ms()))
     return report, invoker
+
+
+def _refusal(row: dict, breach: dict, started: float) -> dict:
+    traces.add("mission_breach", row["public"], breach=breach["breach"], step=breach["step"])
+    return {"reply": traces.message("mission_breach", row["lang"]), "ui": {"mode": "face"}, "intent": "reasoning",
+            "agent": "reasoning · missione", "elapsed_ms": int((time.time() - started) * 1000), "plan": row["public"]}
 
 
 def _answer(report: dict, invoker: Invoker, row: dict, started: float) -> dict | None:
@@ -77,6 +83,9 @@ async def _replan(thought, text: str, role: str, lang: str, row: dict, report: d
         if not thought.executable or CHAT in thought.capabilities:
             break
         row = {"goal": thought.raw_goal, "text": text, "role": role, "lang": lang, "plan": thought.checked["plan"], "public": thought.public()}
+        if mission.admit(row["plan"]) is not None:
+            traces.add("replan_stop", row["public"], decision="stop", reason="mission_breach")
+            break
         try:
             report, invoker = await _run(row)
         except (ValueError, OSError) as exc:
@@ -99,6 +108,9 @@ async def attempt(text: str, role: str, lang: str) -> dict | None:
         traces.add("fallback", thought.public())
         return None
     row = {"goal": thought.raw_goal, "text": text, "role": role, "lang": lang, "plan": thought.checked["plan"], "public": thought.public()}
+    breach = mission.admit(row["plan"])
+    if breach is not None:
+        return _refusal(row, breach, started)
     try:
         report, invoker = await _run(row)
     except (ValueError, OSError) as exc:
@@ -107,6 +119,10 @@ async def attempt(text: str, role: str, lang: str) -> dict | None:
         return None
     row, report, invoker = await _replan(thought, text, role, lang, row, report, invoker)
     executed = any(s["status"] in DONE for s in report["steps"])
+    unmet = mission.judge(row["plan"], report)
+    if unmet is not None:
+        traces.add("mission_unmet", row["public"], unmet=unmet["unmet"])
+        report = {**report, "complete": False, "mission_unmet": True}
     episodes.begin(report, row["plan"], shape)
     traces.add("active", thought.public(), complete=report["complete"], executed=executed, errors=invoker.errors[:4],
                awaiting=len(report.get("awaiting", [])))
