@@ -6,7 +6,9 @@
     "I segreti non compaiono mai in log, prompt o verbali delle riunioni",
     "Comandi SSH e PowerShell (WinRM) e trasferimenti SFTP con prova (dry-run) e conferma configurabile, permissiva di default",
     "Registro delle azioni a catena firmata, senza segreti",
-    "Script Python, Bash e PowerShell scritti da Nuxiva, verificati in isolamento senza rete e caricati sul server solo se verificati"
+    "Script Python, Bash e PowerShell scritti da Nuxiva, verificati in isolamento senza rete e caricati sul server solo se verificati",
+    "Verifica finale con prove reali: sito raggiungibile, TLS, scadenza, header di sicurezza",
+    "Se non sa fare un lavoro lo studia con fonti verificate, lo conserva e chiede al CEO e agli agenti"
   ],
   "category": "infrastruttura",
   "description": "Credenziali con scadenza, impronte host fissate, azioni registrate e verifiche reali per amministrare server remoti",
@@ -43,7 +45,11 @@
     "serverops_pending",
     "serverops_audit",
     "serverops_forge",
-    "serverops_deliver"
+    "serverops_deliver",
+    "serverops_verify",
+    "serverops_study",
+    "serverops_playbooks",
+    "serverops_ask_team"
   ],
   "version": "1.0.0",
   "widgets": []

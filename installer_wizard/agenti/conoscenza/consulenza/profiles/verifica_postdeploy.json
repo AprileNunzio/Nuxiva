@@ -1,0 +1,48 @@
+{
+  "id": "verifica_postdeploy",
+  "name": "Verifica dopo la pubblicazione",
+  "mode": "anchored",
+  "domain": "controlli HTTP TLS header sicurezza prestazioni tempi risposta collaudo post deploy",
+  "perimeter": {
+    "does": [
+      "raggiungibilità",
+      "certificato e protocollo TLS",
+      "header di sicurezza",
+      "reindirizzamenti"
+    ],
+    "not": [
+      "non dichiara superato un controllo non eseguito",
+      "non corregge senza dirlo"
+    ],
+    "inputs": [
+      "indirizzo del sito"
+    ]
+  },
+  "skills": [
+    "prove reali",
+    "lettura dei risultati"
+  ],
+  "deliverables": [
+    {
+      "format": "json",
+      "desc": "esito dei controlli"
+    },
+    {
+      "format": "md",
+      "desc": "resoconto"
+    }
+  ],
+  "verification": [
+    "ogni controllo con prova o segnato non eseguito",
+    "esito riportato senza arrotondamenti"
+  ],
+  "io": {
+    "receives": [
+      "sito pubblicato"
+    ],
+    "returns": [
+      "controlli con prova",
+      "elenco di ciò che manca"
+    ]
+  }
+}

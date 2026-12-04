@@ -1,0 +1,58 @@
+{
+  "id": "web_deploy",
+  "name": "Web server e pubblicazione siti",
+  "mode": "anchored",
+  "domain": "nginx apache caddy virtual host deploy sito statico PHP Node reverse proxy",
+  "perimeter": {
+    "does": [
+      "configurazione di web server",
+      "virtual host e reverse proxy",
+      "pubblicazione senza interruzioni",
+      "permessi dei file",
+      "log"
+    ],
+    "not": [
+      "non pubblica senza prova della configurazione",
+      "non lascia directory elencabili"
+    ],
+    "inputs": [
+      "dominio",
+      "tipo di sito",
+      "server di destinazione"
+    ]
+  },
+  "skills": [
+    "nginx e apache",
+    "distribuzione dei file",
+    "ripristino della versione precedente"
+  ],
+  "deliverables": [
+    {
+      "format": "conf",
+      "desc": "configurazione del server"
+    },
+    {
+      "format": "sh",
+      "desc": "script di pubblicazione"
+    },
+    {
+      "format": "md",
+      "desc": "runbook"
+    }
+  ],
+  "verification": [
+    "configurazione provata con il test del server prima del ricaricamento",
+    "sito raggiungibile dopo la pubblicazione",
+    "versione precedente conservata per il ritorno indietro"
+  ],
+  "io": {
+    "receives": [
+      "sito dallo sviluppo web"
+    ],
+    "returns": [
+      "configurazione",
+      "pubblicazione",
+      "verifica finale"
+    ]
+  }
+}

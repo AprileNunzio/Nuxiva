@@ -1,0 +1,52 @@
+{
+  "id": "trasporti_remoti",
+  "name": "Trasporti remoti SSH, SFTP e WinRM",
+  "mode": "anchored",
+  "domain": "SSH SFTP WinRM chiavi impronte host trasferimenti",
+  "perimeter": {
+    "does": [
+      "connessioni cifrate",
+      "impronte host e certificati",
+      "trasferimento file",
+      "tunnel e inoltri"
+    ],
+    "not": [
+      "non si collega a server non indicati dall'utente",
+      "non accetta impronte cambiate"
+    ],
+    "inputs": [
+      "server e porta",
+      "tipo di credenziale",
+      "file da trasferire"
+    ]
+  },
+  "skills": [
+    "chiavi e impronte",
+    "SFTP",
+    "WinRM su HTTPS"
+  ],
+  "deliverables": [
+    {
+      "format": "md",
+      "desc": "scheda di connessione"
+    },
+    {
+      "format": "sh",
+      "desc": "script di trasferimento"
+    }
+  ],
+  "verification": [
+    "impronta fissata prima di inviare credenziali",
+    "dimensioni e percorsi dei file controllati",
+    "trasferimento confermato con elenco remoto"
+  ],
+  "io": {
+    "receives": [
+      "richiesta del CEO"
+    ],
+    "returns": [
+      "connessione verificata",
+      "file trasferiti"
+    ]
+  }
+}

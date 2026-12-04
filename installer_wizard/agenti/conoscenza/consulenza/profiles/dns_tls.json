@@ -1,0 +1,53 @@
+{
+  "id": "dns_tls",
+  "name": "DNS e certificati TLS",
+  "mode": "anchored",
+  "domain": "DNS record A AAAA CNAME MX TXT TLS ACME certificati rinnovo",
+  "perimeter": {
+    "does": [
+      "record DNS",
+      "emissione e rinnovo dei certificati",
+      "catena e scadenze",
+      "HSTS"
+    ],
+    "not": [
+      "non modifica DNS di domini non indicati",
+      "non conserva chiavi private in chiaro nei file condivisi"
+    ],
+    "inputs": [
+      "dominio",
+      "fornitore DNS",
+      "server di destinazione"
+    ]
+  },
+  "skills": [
+    "DNS",
+    "ACME",
+    "rinnovo automatico"
+  ],
+  "deliverables": [
+    {
+      "format": "md",
+      "desc": "tabella dei record"
+    },
+    {
+      "format": "sh",
+      "desc": "script di emissione"
+    }
+  ],
+  "verification": [
+    "record propagati interrogando il DNS",
+    "certificato valido e non vicino alla scadenza",
+    "rinnovo automatico provato"
+  ],
+  "io": {
+    "receives": [
+      "richiesta del CEO"
+    ],
+    "returns": [
+      "record",
+      "certificato",
+      "verifica"
+    ]
+  }
+}

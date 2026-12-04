@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Nove esperti per i server remoti, verifica finale con prove e apprendimento autonomo",
+    "en": "Nine remote server experts, final verification with proof and autonomous learning",
+    "fr": "Neuf experts pour les serveurs distants, vérification finale avec preuves et apprentissage autonome",
+    "es": "Nueve expertos para servidores remotos, verificación final con pruebas y aprendizaje autónomo"
+  },
+  "features": [
+    {
+      "it": "Nuxiva ha esperti per server Linux e Windows, trasporti remoti, pubblicazione di siti, DNS e certificati, database, sicurezza e copie, router e VPN, e verifica dopo la pubblicazione. A fine lavoro controlla sito, TLS, scadenza e header di sicurezza con prove reali. Se non sa fare un lavoro lo studia con fonti verificate, lo conserva e chiede al CEO e agli altri agenti.",
+      "en": "Nuxiva has experts for Linux and Windows servers, remote transports, site publishing, DNS and certificates, databases, security and backups, routers and VPN, and post-deployment verification. At the end it checks the site, TLS, expiry and security headers with real proof. If it cannot do a job it studies it with verified sources, keeps it and asks the CEO and the other agents.",
+      "fr": "Nuxiva a des experts pour serveurs Linux et Windows, transports distants, publication de sites, DNS et certificats, bases de données, sécurité et sauvegardes, routeurs et VPN, et vérification après publication. À la fin il contrôle site, TLS, expiration et en-têtes de sécurité avec des preuves réelles. S'il ne sait pas faire un travail, il l'étudie avec des sources vérifiées, le conserve et demande au PDG et aux autres agents.",
+      "es": "Nuxiva tiene expertos para servidores Linux y Windows, transportes remotos, publicación de sitios, DNS y certificados, bases de datos, seguridad y copias, routers y VPN, y verificación tras la publicación. Al final comprueba sitio, TLS, caducidad y cabeceras de seguridad con pruebas reales. Si no sabe hacer un trabajo, lo estudia con fuentes verificadas, lo conserva y pregunta al CEO y a los demás agentes."
+    }
+  ]
+}

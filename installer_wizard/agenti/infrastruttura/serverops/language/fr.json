@@ -6,10 +6,24 @@
     "Les secrets n'apparaissent jamais dans les journaux, les prompts ou les comptes rendus",
     "Commandes SSH et PowerShell (WinRM) et transferts SFTP avec simulation et confirmation configurable, permissive par défaut",
     "Journal des actions à chaîne signée, sans secrets",
-    "Scripts Python, Bash et PowerShell écrits par Nuxiva, vérifiés en isolation sans réseau et envoyés au serveur seulement s'ils sont vérifiés"
+    "Scripts Python, Bash et PowerShell écrits par Nuxiva, vérifiés en isolation sans réseau et envoyés au serveur seulement s'ils sont vérifiés",
+    "Vérification finale avec preuves réelles : site joignable, TLS, expiration, en-têtes de sécurité",
+    "S'il ne sait pas faire un travail, il l'étudie avec des sources vérifiées, le conserve et demande au PDG et aux agents"
   ],
   "description": "Identifiants expirants, empreintes d'hôte épinglées, actions journalisées et vérifications réelles pour administrer des serveurs distants",
   "dictionary": {
+    "checks": {
+      "header.content-security-policy": "Content Security Policy",
+      "header.frame_protection": "Protection contre les cadres",
+      "header.referrer-policy": "Referrer Policy",
+      "header.strict-transport-security": "En-tête HSTS",
+      "header.x-content-type-options": "En-tête nosniff",
+      "reachable": "Site joignable",
+      "redirect.https": "Redirection vers https",
+      "tls.expiry": "Expiration du certificat",
+      "tls.protocol": "Protocole TLS",
+      "tls.trusted": "Certificat de confiance"
+    },
     "description": "Identifiants expirants, empreintes d'hôte épinglées, actions journalisées et vérifications réelles pour administrer des serveurs distants",
     "errors": {
       "remote.auth_failed": "Authentification refusée",
@@ -30,7 +44,9 @@
       "remote.invalid.id": "Identifiant invalide",
       "remote.invalid.kind": "Type invalide",
       "remote.invalid.port": "Port invalide",
+      "remote.invalid.profile": "Discipline invalide",
       "remote.invalid.secret": "Secret invalide",
+      "remote.invalid.topic": "Sujet invalide",
       "remote.invalid.ttl": "Expiration invalide",
       "remote.invalid.user": "Utilisateur invalide",
       "remote.invalid.uses": "Nombre d'usages invalide",

@@ -1,0 +1,53 @@
+{
+  "id": "sicurezza_backup",
+  "name": "Sicurezza e copie di sicurezza dei server",
+  "mode": "anchored",
+  "domain": "hardening SSH firewall fail2ban aggiornamenti automatici backup cifrati rsync restic",
+  "perimeter": {
+    "does": [
+      "accesso SSH sicuro",
+      "firewall",
+      "aggiornamenti automatici",
+      "copie cifrate e ripristino"
+    ],
+    "not": [
+      "non chiude l'unico accesso all'utente",
+      "non dichiara sicuro ciò che non ha verificato"
+    ],
+    "inputs": [
+      "server",
+      "dati da proteggere",
+      "destinazione delle copie"
+    ]
+  },
+  "skills": [
+    "hardening",
+    "copie di sicurezza",
+    "ripristino"
+  ],
+  "deliverables": [
+    {
+      "format": "sh",
+      "desc": "script di messa in sicurezza"
+    },
+    {
+      "format": "md",
+      "desc": "piano di ripristino"
+    }
+  ],
+  "verification": [
+    "secondo accesso verificato prima di chiudere il primo",
+    "copia ripristinata di prova",
+    "porte esposte elencate dopo le modifiche"
+  ],
+  "io": {
+    "receives": [
+      "richiesta del CEO"
+    ],
+    "returns": [
+      "messa in sicurezza",
+      "copie programmate",
+      "prova di ripristino"
+    ]
+  }
+}

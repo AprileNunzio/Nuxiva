@@ -6,10 +6,24 @@
     "Los secretos nunca aparecen en registros, prompts ni actas de reuniones",
     "Comandos SSH y PowerShell (WinRM) y transferencias SFTP con simulación y confirmación configurable, permisiva por defecto",
     "Registro de acciones en cadena firmada, sin secretos",
-    "Scripts Python, Bash y PowerShell escritos por Nuxiva, verificados en aislamiento sin red y subidos al servidor solo si están verificados"
+    "Scripts Python, Bash y PowerShell escritos por Nuxiva, verificados en aislamiento sin red y subidos al servidor solo si están verificados",
+    "Verificación final con pruebas reales: sitio accesible, TLS, caducidad, cabeceras de seguridad",
+    "Si no sabe hacer un trabajo, lo estudia con fuentes verificadas, lo conserva y pregunta al CEO y a los agentes"
   ],
   "description": "Credenciales con caducidad, huellas de host fijadas, acciones registradas y comprobaciones reales para administrar servidores remotos",
   "dictionary": {
+    "checks": {
+      "header.content-security-policy": "Content Security Policy",
+      "header.frame_protection": "Protección contra marcos",
+      "header.referrer-policy": "Referrer Policy",
+      "header.strict-transport-security": "Cabecera HSTS",
+      "header.x-content-type-options": "Cabecera nosniff",
+      "reachable": "Sitio accesible",
+      "redirect.https": "Redirección a https",
+      "tls.expiry": "Caducidad del certificado",
+      "tls.protocol": "Protocolo TLS",
+      "tls.trusted": "Certificado de confianza"
+    },
     "description": "Credenciales con caducidad, huellas de host fijadas, acciones registradas y comprobaciones reales para administrar servidores remotos",
     "errors": {
       "remote.auth_failed": "Autenticación rechazada",
@@ -30,7 +44,9 @@
       "remote.invalid.id": "Identificador no válido",
       "remote.invalid.kind": "Tipo no válido",
       "remote.invalid.port": "Puerto no válido",
+      "remote.invalid.profile": "Disciplina no válida",
       "remote.invalid.secret": "Secreto no válido",
+      "remote.invalid.topic": "Tema no válido",
       "remote.invalid.ttl": "Caducidad no válida",
       "remote.invalid.user": "Usuario no válido",
       "remote.invalid.uses": "Número de usos no válido",

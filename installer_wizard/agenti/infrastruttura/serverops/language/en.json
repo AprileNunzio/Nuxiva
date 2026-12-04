@@ -6,10 +6,24 @@
     "Secrets never appear in logs, prompts or meeting minutes",
     "SSH and PowerShell (WinRM) commands and SFTP transfers with dry-run and configurable confirmation, permissive by default",
     "Signed hash-chained action log, free of secrets",
-    "Python, Bash and PowerShell scripts written by Nuxiva, verified in isolation without network and uploaded to the server only when verified"
+    "Python, Bash and PowerShell scripts written by Nuxiva, verified in isolation without network and uploaded to the server only when verified",
+    "Final verification with real checks: site reachable, TLS, expiry, security headers",
+    "When it cannot do a job it studies it with verified sources, keeps the result and asks the CEO and the agents"
   ],
   "description": "Expiring credentials, pinned host fingerprints, logged actions and real checks to administer remote servers",
   "dictionary": {
+    "checks": {
+      "header.content-security-policy": "Content Security Policy",
+      "header.frame_protection": "Frame protection",
+      "header.referrer-policy": "Referrer Policy",
+      "header.strict-transport-security": "HSTS header",
+      "header.x-content-type-options": "nosniff header",
+      "reachable": "Site reachable",
+      "redirect.https": "Redirect to https",
+      "tls.expiry": "Certificate expiry",
+      "tls.protocol": "TLS protocol",
+      "tls.trusted": "Trusted certificate"
+    },
     "description": "Expiring credentials, pinned host fingerprints, logged actions and real checks to administer remote servers",
     "errors": {
       "remote.auth_failed": "Authentication refused",
@@ -30,7 +44,9 @@
       "remote.invalid.id": "Invalid identifier",
       "remote.invalid.kind": "Invalid type",
       "remote.invalid.port": "Invalid port",
+      "remote.invalid.profile": "Invalid discipline",
       "remote.invalid.secret": "Invalid secret",
+      "remote.invalid.topic": "Invalid topic",
       "remote.invalid.ttl": "Invalid expiry",
       "remote.invalid.user": "Invalid user",
       "remote.invalid.uses": "Invalid number of uses",

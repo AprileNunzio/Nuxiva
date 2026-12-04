@@ -1,5 +1,5 @@
 from agenti.agent.registry import tool
-from agenti.serverops import executor, scriptforge, service, ssh, winrm_channel
+from agenti.serverops import executor, learn, scriptforge, service, ssh, verify, winrm_channel
 from agenti.serverops.keystore import audit
 from agenti.serverops.agent import agent
 
@@ -72,3 +72,26 @@ async def serverops_deliver(project: str, kind: str, filename: str, credential: 
     outcome = await scriptforge.deliver(project, kind, filename, credential, host, user, remote_dir, port, channel, dry_run)
     outcome.pop("token", None)
     return outcome
+
+
+@tool("serverops_verify", "controlla con prove reali un sito dopo la pubblicazione: raggiungibilità, certificato TLS, scadenza, protocollo, reindirizzamento a https e header di sicurezza; ciò che non è eseguito risulta non eseguito",
+      {"url": "indirizzo del sito, per esempio https://esempio.it", "strict_tls": "vero per rifiutare certificati non fidati (predefinito)"}, agent="serverops")
+async def serverops_verify(url: str, strict_tls: bool = True) -> dict:
+    return await verify.verify_site(url, strict_tls)
+
+
+@tool("serverops_study", "studia come svolgere un lavoro sul server che Nuxiva non sa ancora fare: cerca fonti, scrive un piano verificato sulle citazioni e lo conserva per le volte successive",
+      {"topic": "il lavoro da imparare, senza credenziali", "profile": "disciplina: server_linux, server_windows, trasporti_remoti, web_deploy, dns_tls, database, sicurezza_backup, rete_router, verifica_postdeploy"},
+      agent="serverops")
+async def serverops_study(topic: str, profile: str = "server_linux") -> dict:
+    return await learn.study(topic, profile)
+
+
+@tool("serverops_playbooks", "elenca i piani già imparati", {}, agent="serverops")
+async def serverops_playbooks() -> dict:
+    return {"items": learn.playbooks()}
+
+
+@tool("serverops_ask_team", "chiede aiuto al CEO e agli altri agenti quando manca una competenza", {"question": "la domanda, senza credenziali"}, agent="serverops")
+async def serverops_ask_team(question: str) -> dict:
+    return learn.ask_team(question)

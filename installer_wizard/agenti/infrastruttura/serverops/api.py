@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from access import require_admin
-from agenti.serverops import executor, scriptforge, service, ssh, winrm_channel
+from agenti.serverops import executor, learn, scriptforge, service, ssh, verify, winrm_channel
 from agenti.serverops.keystore import Unavailable, audit
 
 public_routes = APIRouter()
@@ -148,3 +148,32 @@ class ForgeIn(BaseModel):
 @admin_routes.post("/api/serverops/forge")
 async def forge(body: ForgeIn, _: str = Depends(require_admin)):
     return await _guard_async(lambda: scriptforge.forge(body.project, body.kind, body.filename, body.content, body.trial_run))
+
+
+class VerifyIn(BaseModel):
+    url: str = Field(min_length=8, max_length=2048)
+    strict_tls: bool = True
+
+
+class StudyIn(BaseModel):
+    topic: str = Field(min_length=4, max_length=400)
+    profile: str = Field(default="server_linux", max_length=24)
+    force: bool = False
+
+
+@admin_routes.post("/api/serverops/verify")
+async def verify_site(body: VerifyIn, _: str = Depends(require_admin)):
+    try:
+        return await verify.verify_site(body.url, body.strict_tls)
+    except verify.VerifyError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
+@admin_routes.post("/api/serverops/study")
+async def study(body: StudyIn, _: str = Depends(require_admin)):
+    return await _guard_async(lambda: learn.study(body.topic, body.profile, force=body.force))
+
+
+@admin_routes.get("/api/serverops/playbooks")
+def playbooks(_: str = Depends(require_admin)):
+    return {"items": learn.playbooks()}
