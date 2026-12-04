@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Libreria cookie aggiornata",
+    "en": "Cookie library updated",
+    "fr": "Bibliothèque cookie mise à jour",
+    "es": "Biblioteca de cookies actualizada"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Corretta una vulnerabilità di gravità media nella gestione dei cookie del motore nativo.",
+      "en": "Fixed a medium severity vulnerability in cookie handling of the native engine.",
+      "fr": "Correction d'une vulnérabilité de gravité moyenne dans la gestion des cookies du moteur natif.",
+      "es": "Corregida una vulnerabilidad de gravedad media en la gestión de cookies del motor nativo."
+    }
+  ]
+}
