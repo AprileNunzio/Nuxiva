@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {"it": "Tabella dei collegamenti del cablaggio", "en": "Wiring harness connection table", "fr": "Table des connexions du câblage", "es": "Tabla de conexiones del cableado"},
+  "features": [{"it": "L'esperto di cablaggio verifica un intero impianto: tabella dei collegamenti da pin a pin, conflitti tra reti, reti con un solo capo e sezione del filo consigliata per ogni collegamento.", "en": "The wiring expert checks a whole installation: pin to pin connection table, conflicts between nets, nets with a single end and a suggested wire size for every connection.", "fr": "L'expert câblage vérifie toute l'installation : table des connexions broche à broche, conflits entre réseaux, réseaux à une seule extrémité et section de fil conseillée pour chaque liaison.", "es": "El experto en cableado verifica toda la instalación: tabla de conexiones pin a pin, conflictos entre redes, redes con un solo extremo y sección de cable sugerida para cada conexión."}]
+}

@@ -1,7 +1,8 @@
 {
   "capabilities": [
     "Sezione AWG, portata e caduta di tensione dei fili",
-    "Fascio di cavi con riduzione per temperatura e numero di conduttori"
+    "Fascio di cavi con riduzione per temperatura e numero di conduttori",
+    "Pin to pin connection table with conflict checks"
   ],
   "description": "Sezione dei fili, caduta di tensione e portata per ogni collegamento di un impianto",
   "dictionary": {

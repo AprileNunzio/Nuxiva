@@ -1,7 +1,8 @@
 {
   "capabilities": [
     "Sezione AWG, portata e caduta di tensione dei fili",
-    "Fascio di cavi con riduzione per temperatura e numero di conduttori"
+    "Fascio di cavi con riduzione per temperatura e numero di conduttori",
+    "Tabella dei collegamenti da pin a pin con controllo dei conflitti"
   ],
   "category": "scienza",
   "description": "Sezione dei fili, caduta di tensione e portata per ogni collegamento di un impianto",
@@ -23,7 +24,8 @@
   },
   "skills": [],
   "tools": [
-    "wire_check"
+    "wire_check",
+    "harness_check"
   ],
   "version": "1.0.0",
   "widgets": []

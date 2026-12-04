@@ -45,7 +45,7 @@ class ServiceTest(unittest.TestCase):
 class ToolsTest(unittest.TestCase):
     def test_each_agent_tool_only_accepts_its_own_kinds(self):
         engine = mock.Mock(return_value=json.dumps(REPORT))
-        cases = [(cablaggio_tools.wire_check, "wire", "thermal"), (elettronica_tools.elec_power_check, "power_budget", "wire"),
+        cases = [(cablaggio_tools.wire_check, "wire", "thermal"), (cablaggio_tools.harness_check, "harness", "wire"), (elettronica_tools.elec_power_check, "power_budget", "wire"),
                  (elettronica_tools.thermal_check, "thermal", "power_budget"), (idraulica_tools.fluid_check, "hydraulic_pump", "wire"),
                  (firmware_tools.mcu_check, "mcu_gpio", "hydraulic_pump"),
                  (robotica_tools.joint_check, "joint_drive", "wire"), (materiali_tools.structure_check, "beam", "wire"), (controllo_tools.control_check, "pid_loop", "beam"),

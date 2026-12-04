@@ -315,3 +315,32 @@ fn sensor_chain_loses_bits_to_noise_and_checks_nyquist() {
     );
     assert_eq!(aliased["verdict"], "fail");
 }
+
+#[test]
+fn harness_finds_pin_conflicts_and_sizes_each_wire() {
+    let ok = run(&json!({"kind": "harness", "connections": [
+        {"net": "vcc", "from": "bat.plus", "to": "esp.vin", "current_a": 1.0, "length_m": 0.3, "voltage_v": 5.0},
+        {"net": "gnd", "from": "bat.minus", "to": "esp.gnd", "current_a": 1.0, "length_m": 0.3, "voltage_v": 5.0},
+        {"net": "servo1", "from": "esp.gpio18", "to": "servo.sig", "current_a": 0.05, "length_m": 0.2, "voltage_v": 3.3}]}));
+    close(&ok["values"]["connections"], 3.0, 0.0);
+    close(&ok["values"]["nets"], 3.0, 0.0);
+    assert_eq!(ok["verdict"], "pass");
+    assert!(ok["values"]["table"][0]["suggested_awg"].is_number());
+    let clash = run(&json!({"kind": "harness", "connections": [
+        {"net": "a", "from": "esp.gpio4", "to": "led.in", "current_a": 0.02, "length_m": 0.1, "voltage_v": 3.3},
+        {"net": "b", "from": "esp.gpio4", "to": "buzzer.in", "current_a": 0.02, "length_m": 0.1, "voltage_v": 3.3}]}));
+    assert_eq!(clash["verdict"], "fail");
+    close(&clash["values"]["table"][0]["current_a"], 0.02, 1e-9);
+    let bad = json!({"kind": "harness", "connections": [{"net": "x y", "from": "a.b", "to": "c.d",
+        "current_a": 1.0, "length_m": 1.0, "voltage_v": 5.0}]});
+    assert!(matches!(
+        evaluate(&bad.to_string()),
+        Err(EngError::BadField("net"))
+    ));
+    let looped = json!({"kind": "harness", "connections": [{"net": "x", "from": "a.b", "to": "a.b",
+        "current_a": 1.0, "length_m": 1.0, "voltage_v": 5.0}]});
+    assert!(matches!(
+        evaluate(&looped.to_string()),
+        Err(EngError::BadField("to"))
+    ));
+}
