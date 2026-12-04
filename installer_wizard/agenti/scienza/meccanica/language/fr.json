@@ -1,0 +1,16 @@
+{
+  "capabilities": [
+    "Tensione, freccia e margine di sicurezza di travi",
+    "Tenuta di gruppi di bulloni"
+  ],
+  "description": "Verifica con calcoli veri travi e bulloni di un assieme meccanico",
+  "dictionary": {
+    "description": "Verifica con calcoli veri travi e bulloni di un assieme meccanico",
+    "name": "Ingegneria meccanica"
+  },
+  "meta": {
+    "locale": "fr"
+  },
+  "name": "Ingegneria meccanica",
+  "scope": "features/meccanica"
+}

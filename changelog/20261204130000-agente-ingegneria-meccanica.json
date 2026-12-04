@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Nuovo agente di ingegneria meccanica che verifica travi e bulloni con calcoli veri",
+    "en": "New mechanical engineering agent that checks beams and bolts with real calculations",
+    "fr": "Nouvel agent d'ingénierie mécanique qui vérifie poutres et boulons par de vrais calculs",
+    "es": "Nuevo agente de ingeniería mecánica que verifica vigas y tornillos con cálculos reales"
+  },
+  "features": [
+    {
+      "it": "L'agente di ingegneria meccanica mette a disposizione di Nuxiva e degli altri agenti un controllo di travi e gruppi di bulloni: restituisce tensione, freccia e margini con unità e ipotesi dichiarate, senza alcun effetto sulla casa o sui file.",
+      "en": "The mechanical engineering agent gives Nuxiva and the other agents a check for beams and bolt groups: it returns stress, deflection and margins with stated units and assumptions, with no effect on the home or on files.",
+      "fr": "L'agent d'ingénierie mécanique met à disposition de Nuxiva et des autres agents un contrôle de poutres et de groupes de boulons : il renvoie contrainte, flèche et marges avec unités et hypothèses déclarées, sans aucun effet sur la maison ou les fichiers.",
+      "es": "El agente de ingeniería mecánica ofrece a Nuxiva y a los demás agentes una comprobación de vigas y grupos de tornillos: devuelve tensión, flecha y márgenes con unidades e hipótesis declaradas, sin ningún efecto en la casa ni en los archivos."
+    }
+  ]
+}

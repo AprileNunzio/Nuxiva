@@ -1,0 +1,34 @@
+{
+  "capabilities": [
+    "Tensione, freccia e margine di sicurezza di travi",
+    "Tenuta di gruppi di bulloni"
+  ],
+  "category": "scienza",
+  "description": "Verifica con calcoli veri travi e bulloni di un assieme meccanico",
+  "icon": "◆",
+  "icon3d": "./icon.png",
+  "id": "meccanica",
+  "name": "Ingegneria meccanica",
+  "order": 40,
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "trave",
+      "bullone",
+      "assieme",
+      "telaio"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "mech_check"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}
