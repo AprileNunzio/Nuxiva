@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Nel visore olografico si tocca un pezzo per vederne nome e funzione",
+    "en": "In the holographic viewer you tap a part to see its name and function",
+    "fr": "Dans le visualiseur holographique on touche une pièce pour voir son nom et sa fonction",
+    "es": "En el visor holográfico se toca una pieza para ver su nombre y su función"
+  },
+  "features": [
+    {
+      "it": "Toccando o cliccando un pezzo si illumina e compare una scheda con nome e funzione; il pulsante «Isola il pezzo» nasconde le altre parti e «Mostra tutto» le riporta. Toccando lo sfondo la selezione si toglie.",
+      "en": "Tapping or clicking a part highlights it and shows a card with its name and function; the «Isolate the part» button hides the other parts and «Show all» brings them back. Tapping the background clears the selection.",
+      "fr": "Toucher ou cliquer une pièce l'illumine et affiche une fiche avec son nom et sa fonction ; le bouton «Isoler la pièce» masque les autres et «Tout afficher» les ramène. Toucher le fond annule la sélection.",
+      "es": "Al tocar o hacer clic en una pieza se ilumina y aparece una ficha con su nombre y su función; el botón «Aislar la pieza» oculta las demás y «Mostrar todo» las devuelve. Tocar el fondo quita la selección."
+    }
+  ]
+}

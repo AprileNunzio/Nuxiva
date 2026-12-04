@@ -173,3 +173,49 @@ body.holo-solid .particles-professor-card {
 @media (prefers-reduced-motion: reduce) {
   .holo-progress { animation: none; }
 }
+
+.holo-callout {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  gap: 0.25rem;
+  max-width: min(280px, 70vw);
+  margin: -0.6rem 0 0 0.9rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid rgba(94, 242, 255, 0.55);
+  border-radius: 12px;
+  background: rgba(4, 16, 28, 0.86);
+  color: #e6f9ff;
+  font-size: clamp(0.7rem, 1.2vw, 0.86rem);
+  line-height: 1.35;
+  pointer-events: auto;
+  backdrop-filter: blur(8px);
+}
+
+.holo-callout[hidden] {
+  display: none !important;
+}
+
+.holo-callout b {
+  color: #5ef2ff;
+  font-weight: 600;
+}
+
+.holo-callout-action {
+  justify-self: start;
+  min-height: 2.25rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid rgba(94, 242, 255, 0.5);
+  border-radius: 999px;
+  background: rgba(94, 242, 255, 0.12);
+  color: #dff8ff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.holo-callout-action:focus-visible {
+  outline: 2px solid #5ef2ff;
+  outline-offset: 2px;
+}

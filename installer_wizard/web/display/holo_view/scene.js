@@ -57,6 +57,7 @@
 
   async function create(canvas, labelLayer) {
     await ensure();
+    const T = window.PageText ? PageText.scope("web/display") : (k) => k;
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.outputEncoding = THREE.sRGBEncoding;
@@ -72,6 +73,7 @@
     const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 60);
     lights(THREE, scene);
     const composer = await post(renderer, scene, camera);
+    const picker = window.NuxivaHoloSelect.create(THREE, camera, labelLayer.parentNode, () => st.parts, T);
     const root = new THREE.Group();
     const pivot = new THREE.Group();
     pivot.add(root);
@@ -81,6 +83,7 @@
                  zoom: 1, pan: [0, 0], touched: 0, raf: 0, last: 0, labels: [], asset: null, ticket: 0 };
 
     function dispose() {
+      picker.clear();
       for (const holder of st.parts) {
         holder.userData.mesh.geometry.dispose();
         holder.userData.mesh.material.dispose();
@@ -246,6 +249,7 @@
       if (composer) composer.render();
       else renderer.render(scene, camera);
       placeLabels(w, h);
+      picker.place(w, h);
       play();
     }
 
@@ -260,6 +264,8 @@
 
     return {
       load, setAnatomy, adjust, reset, play, stop, dispose,
+      pick: (x, y) => picker.tap(x, y, canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight),
+      clearSelection: () => picker.clear(),
       toggleExplode: () => { st.explodeTarget = st.explodeTarget > 0.25 ? 0 : 0.65; st.touched = performance.now(); },
       setExplode: (v) => { st.explodeTarget = Math.max(0, Math.min(1, v)); },
       setAnimate: (on) => { st.animate = Boolean(on); },

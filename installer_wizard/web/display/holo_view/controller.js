@@ -49,7 +49,7 @@
     window.NuxivaHoloTouch.attach(canvas, {
       adjust: (delta) => { if (st.engine) st.engine.adjust(delta); },
       reset: () => { if (st.engine) st.engine.reset(); },
-      tap: (point) => document.dispatchEvent(new CustomEvent("holo:tap", { detail: point })),
+      tap: (point) => { if (st.engine) st.engine.pick(point.x, point.y); },
       doubleTap: () => { if (st.engine) st.engine.toggleExplode(); },
     });
   }
