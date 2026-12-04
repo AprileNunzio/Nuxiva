@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "title": {
+    "it": "Gli esperti tengono davvero le riunioni con il CEO",
+    "en": "Experts now really hold meetings with the CEO",
+    "fr": "Les experts tiennent désormais de vraies réunions avec le CEO",
+    "es": "Los expertos ya celebran reuniones reales con el CEO"
+  },
+  "features": [
+    {
+      "it": "Nuovo strumento di riunione: ogni esperto parla a turno, può calcolare con i propri strumenti, obiettare e rispondere. Il verbale è sulla bacheca e il CEO decide citando le prove. I limiti di spesa seguono le impostazioni del cervello.",
+      "en": "New meeting tool: each expert speaks in turn, can calculate with their own tools, object and answer. The minutes appear on the board and the CEO decides citing the evidence. Spending limits follow the brain settings.",
+      "fr": "Nouvel outil de réunion : chaque expert parle à son tour, peut calculer avec ses outils, objecter et répondre. Le procès-verbal est sur le tableau et le CEO décide en citant les preuves. Les limites suivent les réglages du cerveau.",
+      "es": "Nueva herramienta de reunión: cada experto habla por turno, puede calcular con sus herramientas, objetar y responder. El acta está en el tablero y el CEO decide citando las pruebas. Los límites siguen los ajustes del cerebro."
+    }
+  ]
+}

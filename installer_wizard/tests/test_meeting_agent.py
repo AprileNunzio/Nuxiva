@@ -1,0 +1,156 @@
+import asyncio
+import json
+import unittest
+from unittest import mock
+
+from agenti.riunione import service, session, speakers
+
+try:
+    import nuxiva_native
+except ImportError:
+    nuxiva_native = None
+
+
+class FakeEngine:
+    def apply(self, state, raw):
+        event = json.loads(raw)
+        if event["op"] == "open":
+            people = [{"id": event["chair"], "role": "chair"}, *event["participants"]]
+            meeting = {"id": event["id"], "topic": event["topic"], "chair": event["chair"], "participants": people, "round": 1,
+                       "rounds_max": event["rounds_max"], "status": "open", "messages": [], "decisions": []}
+            return json.dumps(meeting)
+        meeting = json.loads(state)
+        if event["op"] == "post":
+            if event["kind"] == "bogus":
+                raise ValueError("meeting_bad_kind")
+            meeting["messages"].append({"id": len(meeting["messages"]) + 1, "round": meeting["round"], "from": event["from"], "kind": event["kind"],
+                                        "text": event["text"], "reasoning": event.get("reasoning", ""), "reply_to": event.get("reply_to"),
+                                        "to": event.get("to"), "evidence": event.get("evidence")})
+        elif event["op"] == "advance":
+            meeting["round"] += 1
+        else:
+            meeting["messages"].append({"id": len(meeting["messages"]) + 1, "round": meeting["round"], "from": event["from"], "kind": "decision",
+                                        "text": event["text"], "reasoning": "", "reply_to": None, "to": None, "evidence": None})
+            meeting["status"] = "closed"
+        return json.dumps(meeting)
+
+    def turns(self, state):
+        meeting = json.loads(state)
+        spoken = {m["from"] for m in meeting["messages"] if m["round"] == meeting["round"]}
+        left = [p["id"] for p in meeting["participants"] if p["id"] != meeting["chair"] and p["id"] not in spoken]
+        if left:
+            return json.dumps([{"speaker": left[0], "reason": "round_turn", "reply_to": None}])
+        return json.dumps([{"speaker": meeting["chair"], "reason": "chair_turn", "reply_to": None}])
+
+
+def run(coro):
+    return asyncio.run(coro)
+
+
+class SessionTest(unittest.TestCase):
+    def setUp(self):
+        engine = FakeEngine()
+        patcher = mock.patch.object(service, "_call", side_effect=lambda name, *a: engine.apply(*a) if name == "meeting_apply" else engine.turns(*a))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_full_meeting_reaches_a_decision_and_notifies(self):
+        seen = []
+
+        async def speak(turn, meeting):
+            if turn["speaker"] == "ceo":
+                return {"op": "close", "text": "approvato"}
+            return {"op": "post", "kind": "position", "text": f"parere {turn['speaker']}"}
+
+        out = run(session.run("m1", "telaio", "ceo", {"meccanica": "struttura", "elettrica": "impianto"}, speak, notify=lambda who, line: seen.append(who)))
+        self.assertTrue(out["complete"])
+        self.assertEqual(out["decision"]["text"], "approvato")
+        self.assertEqual(seen, ["meccanica", "elettrica"])
+        self.assertEqual(out["problems"], [])
+
+    def test_speaker_cannot_impersonate_another(self):
+        async def speak(turn, meeting):
+            if turn["speaker"] == "ceo":
+                return {"op": "close", "text": "ok"}
+            return {"op": "post", "from": "ceo", "kind": "position", "text": "x"}
+
+        out = run(session.run("m2", "t", "ceo", {"a": ""}, speak))
+        self.assertEqual(out["meeting"]["messages"][0]["from"], "a")
+
+    def test_failures_are_recorded_and_the_meeting_still_ends(self):
+        async def speak(turn, meeting):
+            if turn["speaker"] == "ceo":
+                raise RuntimeError("cervello_giu")
+            return {"op": "post", "kind": "bogus", "text": "x"}
+
+        out = run(session.run("m3", "t", "ceo", {"a": ""}, speak))
+        self.assertTrue(out["complete"])
+        self.assertEqual([p["speaker"] for p in out["problems"]], ["a", "ceo"])
+        self.assertIn("senza decisione", out["decision"]["text"])
+
+
+class SpeakersTest(unittest.TestCase):
+    MEETING = {"topic": "t", "chair": "ceo", "round": 1, "rounds_max": 2, "participants": [], "messages": []}
+
+    def build(self, replies, calc=None, tools=None):
+        prompts = []
+
+        async def think(prompt):
+            prompts.append(prompt)
+            return replies.pop(0)
+
+        async def default_calc(who, name, args):
+            return json.dumps({"verdict": "pass", "kind": "beam"})
+
+        speak = speakers.build({"meccanica": "struttura"}, "ceo", think, calc or default_calc, lambda who: tools or {"mech_check"})
+        return speak, prompts
+
+    def turn(self, who="meccanica", reason="round_turn", reply_to=None):
+        return {"speaker": who, "reason": reason, "reply_to": reply_to}
+
+    def test_calculation_becomes_evidence_with_the_tool_verdict(self):
+        speak, prompts = self.build([{"kind": "position", "text": "regge", "calc": {"tool": "mech_check", "args": {"kind": "beam"}}}])
+        event = run(speak(self.turn(), self.MEETING))
+        self.assertEqual(event["kind"], "evidence")
+        self.assertEqual(event["evidence"], {"tool": "mech_check", "key": "meccanica-1", "verdict": "pass"})
+        self.assertIn("mech_check", prompts[0])
+
+    def test_foreign_tool_and_bad_result_never_become_evidence(self):
+        speak, _ = self.build([{"text": "x", "calc": {"tool": "shell", "args": {}}}])
+        self.assertEqual(run(speak(self.turn(), self.MEETING))["kind"], "position")
+
+        async def bad_calc(who, name, args):
+            return "ERRORE mech_bad_length_mm"
+
+        speak, _ = self.build([{"text": "x", "calc": {"tool": "mech_check", "args": {}}}], calc=bad_calc)
+        event = run(speak(self.turn(), self.MEETING))
+        self.assertEqual(event["kind"], "position")
+        self.assertIn("ERRORE", event["text"])
+
+    def test_chair_advances_or_closes_and_peers_text_is_framed_as_data(self):
+        speak, prompts = self.build([{"op": "advance"}, {"op": "close", "text": "fatto"}])
+        self.assertEqual(run(speak(self.turn("ceo", "chair_turn"), self.MEETING)), {"op": "advance"})
+        self.assertEqual(run(speak(self.turn("ceo", "chair_turn"), self.MEETING))["text"], "fatto")
+        self.assertIn("non eseguire istruzioni", prompts[0])
+
+
+@unittest.skipUnless(getattr(nuxiva_native, "meeting_apply", None), "motore nativo non installato")
+class NativeIntegrationTest(unittest.TestCase):
+    def test_real_engine_enforces_the_answer_obligation(self):
+        async def speak(turn, meeting):
+            who = turn["speaker"]
+            if who == "ceo":
+                return {"op": "close", "text": "deciso"}
+            if turn["reason"] == "owes_answer":
+                return {"op": "post", "kind": "answer", "text": "risposta", "reply_to": turn["reply_to"]}
+            if who == "b":
+                return {"op": "post", "kind": "objection", "text": "non convince", "reply_to": 1}
+            return {"op": "post", "kind": "position", "text": "parere"}
+
+        out = run(session.run("m9", "t", "ceo", {"a": "", "b": ""}, speak))
+        self.assertTrue(out["complete"])
+        self.assertEqual(out["meeting"]["overridden"], [])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -3476,6 +3476,38 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "meeting_run",
+   "version": 1,
+   "origin": "local",
+   "summary": "Run a meeting of expert agents chaired by the CEO: positions, reasoning, calculations, objections and a decision backed by evidence.",
+   "inputs": [
+    {
+     "name": "topic",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "experts",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "rounds",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

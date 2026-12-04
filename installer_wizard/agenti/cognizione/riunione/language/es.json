@@ -1,0 +1,17 @@
+{
+  "capabilities": [
+    "Riunione fra esperti presieduta dal CEO",
+    "Obiezioni con obbligo di risposta",
+    "Decisioni con prove e limiti di turni e spesa"
+  ],
+  "description": "Riunioni fra gli esperti con il CEO: posizioni, obiezioni, prove di calcolo e decisione",
+  "dictionary": {
+    "description": "Riunioni fra gli esperti con il CEO: posizioni, obiezioni, prove di calcolo e decisione",
+    "name": "Riunioni di progetto"
+  },
+  "meta": {
+    "locale": "es"
+  },
+  "name": "Riunioni di progetto",
+  "scope": "features/riunione"
+}

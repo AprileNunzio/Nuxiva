@@ -1,0 +1,31 @@
+{
+  "capabilities": [
+    "Riunione fra esperti presieduta dal CEO",
+    "Obiezioni con obbligo di risposta",
+    "Decisioni con prove e limiti di turni e spesa"
+  ],
+  "category": "cognizione",
+  "description": "Riunioni fra gli esperti con il CEO: posizioni, obiezioni, prove di calcolo e decisione",
+  "icon": "◈",
+  "icon3d": "./icon.png",
+  "id": "riunione",
+  "name": "Riunioni di progetto",
+  "profile": {
+    "heavy": false,
+    "ram_mb": 64,
+    "vram_mb": 0
+  },
+  "routing": {
+    "nouns": [
+      "riunione"
+    ],
+    "phrases": [],
+    "verbs": []
+  },
+  "skills": [],
+  "tools": [
+    "meeting_run"
+  ],
+  "version": "1.0.0",
+  "widgets": []
+}

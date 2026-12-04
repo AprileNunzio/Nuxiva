@@ -2583,6 +2583,7 @@ dependencies = [
  "nuxiva-mcp-core",
  "nuxiva-mcp-servers",
  "nuxiva-mech-core",
+ "nuxiva-meeting-core",
  "nuxiva-memory-core",
  "nuxiva-molecule-core",
  "nuxiva-multitask-core",
