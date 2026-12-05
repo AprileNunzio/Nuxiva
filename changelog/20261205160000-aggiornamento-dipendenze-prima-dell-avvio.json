@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Aggiornamento senza crash per librerie mancanti",
+    "en": "Update without crashes from missing libraries",
+    "fr": "Mise à jour sans plantage dû à des bibliothèques manquantes",
+    "es": "Actualización sin fallos por bibliotecas que faltan"
+  },
+  "fixes": [
+    {
+      "it": "Dopo un aggiornamento le nuove librerie vengono installate prima dell'avvio, così Nuxiva non finisce più in modalità sicura con un modulo mancante.",
+      "en": "After an update the new libraries are installed before startup, so Nuxiva no longer ends up in safe mode with a missing module.",
+      "fr": "Après une mise à jour, les nouvelles bibliothèques sont installées avant le démarrage : Nuxiva ne passe plus en mode sécurisé à cause d'un module manquant.",
+      "es": "Tras una actualización las nuevas bibliotecas se instalan antes del arranque, así Nuxiva ya no acaba en modo seguro por un módulo que falta."
+    }
+  ]
+}

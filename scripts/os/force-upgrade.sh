@@ -10,7 +10,7 @@ HEALTH_URL="${NUXIVA_HEALTH_URL:-http://127.0.0.1:8080/healthz}"
 HEALTH_WAIT="${NUXIVA_HEALTH_WAIT:-180}"
 UNITS=(nuxiva-supervisor nuxiva-core nuxiva-voice nuxiva-vision nuxiva-ear)
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 source "$SCRIPT_DIR/i18n.sh"
 load_os_language
 

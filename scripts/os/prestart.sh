@@ -35,8 +35,8 @@ if [ -z "$have" ] || ! "$VENV/bin/python" -c "import fastapi, uvicorn, httpx, ps
     echo "Installazione delle librerie Python di Nuxiva, può richiedere alcuni minuti..."
     install_requirements --progress-bar off 9>"$VENV/.requirements.lock"
 elif [ "$have" != "$want" ]; then
-    echo "Aggiornamento librerie in background..."
-    ( install_requirements -q 9>"$VENV/.requirements.lock" || true ) &
+    echo "Aggiornamento delle librerie Python di Nuxiva prima dell'avvio..."
+    install_requirements -q 9>"$VENV/.requirements.lock" || echo "Aggiornamento librerie non riuscito: l'avvio prosegue e la riparazione riproverà"
 fi
 
 pkill -f 'backend/wizard_server.py' >/dev/null 2>&1 || true
