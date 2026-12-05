@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "\"Cerca online\" cerca davvero anche quando il cervello è lento",
+    "en": "\"Search online\" really searches even when the brain is slow",
+    "fr": "« Cherche en ligne » cherche vraiment même quand le cerveau est lent",
+    "es": "\"Busca en internet\" busca de verdad aunque el cerebro sea lento"
+  },
+  "fixes": [
+    {
+      "it": "Le richieste esplicite di cercare online o di avere le ultime notizie usano sempre la ricerca sul web, anche quando il modello è occupato e non decide in tempo, invece di ricevere una risposta inventata.",
+      "en": "Explicit requests to search online or get the latest news always use web research, even when the model is busy and cannot decide in time, instead of getting a made-up answer.",
+      "fr": "Les demandes explicites de recherche en ligne ou de dernières nouvelles utilisent toujours la recherche web, même quand le modèle est occupé, au lieu d'une réponse inventée.",
+      "es": "Las peticiones explícitas de buscar en internet o de últimas noticias usan siempre la búsqueda web, aunque el modelo esté ocupado, en lugar de una respuesta inventada."
+    }
+  ]
+}
