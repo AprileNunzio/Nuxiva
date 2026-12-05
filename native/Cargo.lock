@@ -45,7 +45,7 @@ dependencies = [
 
 [[package]]
 name = "agency-action"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "agency-domain",
  "serde",
@@ -54,7 +54,7 @@ dependencies = [
 
 [[package]]
 name = "agency-codeindex"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "getrandom 0.3.4",
  "serde",
@@ -64,7 +64,7 @@ dependencies = [
 
 [[package]]
 name = "agency-domain"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -73,7 +73,7 @@ dependencies = [
 
 [[package]]
 name = "agency-foresight"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -82,7 +82,7 @@ dependencies = [
 
 [[package]]
 name = "agency-forge"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -91,7 +91,7 @@ dependencies = [
 
 [[package]]
 name = "agency-ledger"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "getrandom 0.3.4",
  "hmac",
@@ -105,7 +105,7 @@ dependencies = [
 
 [[package]]
 name = "agency-planner"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "agency-domain",
  "serde",
@@ -114,7 +114,7 @@ dependencies = [
 
 [[package]]
 name = "agency-scheduler"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "thiserror 2.0.21",
@@ -122,7 +122,7 @@ dependencies = [
 
 [[package]]
 name = "agency-thought"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "agency-domain",
  "agency-planner",
@@ -1875,7 +1875,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-access-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -1883,7 +1883,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-admin-os"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -1891,7 +1891,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-agency"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "agency-action",
  "agency-codeindex",
@@ -1914,7 +1914,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-agent-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "regex",
  "serde",
@@ -1923,7 +1923,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-ask-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-memory-core",
  "serde",
@@ -1932,7 +1932,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-audio-dsp"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -1940,14 +1940,14 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-authz-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde_json",
 ]
 
 [[package]]
 name = "nuxiva-bench-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "blake3",
  "nuxiva-collaudo-core",
@@ -1957,18 +1957,18 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-bus-core"
-version = "5.8.27"
+version = "5.8.28"
 
 [[package]]
 name = "nuxiva-capability-forge"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-capability-registry",
 ]
 
 [[package]]
 name = "nuxiva-capability-registry"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -1976,7 +1976,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-chat-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "regex",
  "serde",
@@ -1985,7 +1985,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-checkin-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -1993,14 +1993,14 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-cite-check"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "nuxiva-collaudo-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "blake3",
  "getrandom 0.3.4",
@@ -2011,14 +2011,14 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-config-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-guard-core",
 ]
 
 [[package]]
 name = "nuxiva-consent-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "blake3",
  "getrandom 0.3.4",
@@ -2028,7 +2028,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-context-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "chacha20poly1305",
  "getrandom 0.3.4",
@@ -2039,7 +2039,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-core-brain"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "futures-util",
  "hex",
@@ -2060,7 +2060,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-cortex-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "aes-gcm",
  "ed25519-dalek",
@@ -2075,7 +2075,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-crdt-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -2083,7 +2083,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-creations-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "rusqlite",
  "serde",
@@ -2092,7 +2092,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-deck-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -2100,7 +2100,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-defense-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -2108,7 +2108,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-devid-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -2116,14 +2116,14 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-dialog-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "regex",
 ]
 
 [[package]]
 name = "nuxiva-display"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-display-scheduler",
  "nuxiva-display-stream",
@@ -2136,14 +2136,14 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-display-domain"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "nuxiva-display-learner"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "aes-gcm",
  "getrandom 0.3.4",
@@ -2157,7 +2157,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-display-planner"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-display-domain",
  "serde",
@@ -2166,14 +2166,14 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-display-scheduler"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "nuxiva-display-stream"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-display-domain",
  "serde",
@@ -2182,7 +2182,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-display-wasm"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-gesture-core",
  "serde",
@@ -2192,7 +2192,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-dossier-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "agency-ledger",
  "getrandom 0.3.4",
@@ -2206,7 +2206,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-duplex-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-taskq-core",
  "serde",
@@ -2215,7 +2215,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-ear-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-seal-core",
  "realfft",
@@ -2224,7 +2224,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-egress"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "landlock",
  "serde",
@@ -2234,7 +2234,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-eng-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -2242,11 +2242,11 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-expr-core"
-version = "5.8.27"
+version = "5.8.28"
 
 [[package]]
 name = "nuxiva-face-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -2254,7 +2254,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-forma-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -2262,7 +2262,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-gait-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-memory-core",
  "serde",
@@ -2271,7 +2271,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-gesture-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -2279,7 +2279,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-graph-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "chacha20poly1305",
  "getrandom 0.3.4",
@@ -2290,7 +2290,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-guard-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "base64 0.23.1",
  "hmac",
@@ -2302,7 +2302,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-holo-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -2310,7 +2310,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-home-resolve"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -2318,7 +2318,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-initiative-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-taskq-core",
  "serde",
@@ -2327,7 +2327,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-inventory-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "blake3",
  "serde",
@@ -2336,14 +2336,14 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-jev-adapter"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-model-router",
 ]
 
 [[package]]
 name = "nuxiva-knowledge-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "chacha20poly1305",
  "getrandom 0.3.4",
@@ -2358,14 +2358,14 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-langid"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "whatlang",
 ]
 
 [[package]]
 name = "nuxiva-llm-client"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "reqwest",
  "serde_json",
@@ -2374,14 +2374,14 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-llm-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "regex",
 ]
 
 [[package]]
 name = "nuxiva-local-studio"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "base64 0.23.1",
  "nuxiva-model-fit",
@@ -2395,7 +2395,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-loop-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -2404,11 +2404,11 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-lyrics-core"
-version = "5.8.27"
+version = "5.8.28"
 
 [[package]]
 name = "nuxiva-mastery-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -2416,7 +2416,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-matter-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -2424,7 +2424,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-mcp-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "base64 0.23.1",
  "ed25519-dalek",
@@ -2440,7 +2440,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-mcp-servers"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "libc",
  "nuxiva-graph-core",
@@ -2455,7 +2455,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-mech-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -2463,7 +2463,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-meeting-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -2471,7 +2471,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-memory-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "blake3",
  "chacha20poly1305",
@@ -2485,7 +2485,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-mobile-ffi"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "base64 0.23.1",
  "getrandom 0.3.4",
@@ -2499,7 +2499,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-model-fit"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-model-router",
  "serde",
@@ -2508,21 +2508,21 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-model-router"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "blake3",
 ]
 
 [[package]]
 name = "nuxiva-molecule-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "nuxiva-multitask-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "blake3",
  "serde",
@@ -2532,7 +2532,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-native"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "agency-action",
  "agency-codeindex",
@@ -2645,7 +2645,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-netguard"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -2654,7 +2654,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-node-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "ed25519-dalek",
  "getrandom 0.3.4",
@@ -2666,7 +2666,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-nvr-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "hmac",
  "nuxiva-ear-core",
@@ -2677,7 +2677,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-peer-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "ed25519-dalek",
  "getrandom 0.3.4",
@@ -2690,7 +2690,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-peer-ledger"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "ed25519-dalek",
  "nuxiva-node-core",
@@ -2702,7 +2702,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-peer-net"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-peer-core",
  "serde_json",
@@ -2711,7 +2711,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-percept-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-context-core",
  "nuxiva-swarm-core",
@@ -2721,7 +2721,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-policy-engine"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-capability-registry",
  "serde",
@@ -2730,7 +2730,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-presence-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-display-domain",
  "serde",
@@ -2739,7 +2739,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-proactivity-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-taskq-core",
  "serde",
@@ -2748,7 +2748,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-project-dossier"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "blake3",
  "nuxiva-capability-registry",
@@ -2756,7 +2756,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-reason-engine"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "blake3",
  "chacha20poly1305",
@@ -2774,7 +2774,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-reason-episode"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-reason-reward",
  "serde",
@@ -2783,7 +2783,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-reason-eval"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "blake3",
  "nuxiva-bench-core",
@@ -2793,7 +2793,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-reason-eval-run"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-llm-client",
  "nuxiva-reason-eval",
@@ -2805,7 +2805,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-reason-exec"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "blake3",
  "nuxiva-capability-registry",
@@ -2815,7 +2815,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-reason-incident"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "blake3",
  "serde",
@@ -2824,7 +2824,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-reason-lab"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-capability-registry",
  "nuxiva-reason-eval",
@@ -2836,7 +2836,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-reason-learn"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "blake3",
  "serde",
@@ -2845,7 +2845,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-reason-mission"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -2853,7 +2853,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-reason-plan"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-capability-registry",
  "nuxiva-reason-understand",
@@ -2863,7 +2863,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-reason-replan"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "blake3",
  "nuxiva-reason-exec",
@@ -2873,7 +2873,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-reason-reward"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-model-router",
  "nuxiva-reason-eval",
@@ -2884,7 +2884,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-reason-understand"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-capability-registry",
  "nuxiva-reason-eval",
@@ -2894,7 +2894,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-reflect-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -2902,7 +2902,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-reflex-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-langid",
  "serde",
@@ -2910,7 +2910,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-remote-ops-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "base64 0.23.1",
  "chacha20poly1305",
@@ -2925,7 +2925,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-rescue-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -2933,7 +2933,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-resource-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -2941,7 +2941,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-satellite"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "aes-gcm",
  "getrandom 0.3.4",
@@ -2958,7 +2958,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-screenshot"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "getrandom 0.3.4",
  "png",
@@ -2969,7 +2969,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-seal-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "aes",
  "base64 0.23.1",
@@ -2983,7 +2983,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-sentinel-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "blake3",
  "chacha20poly1305",
@@ -2998,7 +2998,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-spatial-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -3006,7 +3006,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-stage-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -3014,14 +3014,14 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-supervisor-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "nuxiva-surface-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -3029,7 +3029,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-swarm-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "nuxiva-agent-core",
  "serde",
@@ -3040,7 +3040,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-taskq-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -3050,7 +3050,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-telemetry-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "rustix",
  "serde",
@@ -3058,7 +3058,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-ternary-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "thiserror 2.0.21",
@@ -3066,7 +3066,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-token-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "base64 0.23.1",
  "hmac",
@@ -3078,7 +3078,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-update-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
@@ -3088,7 +3088,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-vault-media"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "blake3",
  "chacha20poly1305",
@@ -3101,21 +3101,21 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-vision-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "zeroize",
 ]
 
 [[package]]
 name = "nuxiva-vitals-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "realfft",
 ]
 
 [[package]]
 name = "nuxiva-wakeword-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "realfft",
  "sha2",
@@ -3123,7 +3123,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-wakeword-jni"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "jni",
  "nuxiva-wakeword-core",
@@ -3131,7 +3131,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-weather-core"
-version = "5.8.27"
+version = "5.8.28"
 dependencies = [
  "serde",
  "serde_json",
