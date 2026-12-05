@@ -1,8 +1,10 @@
 import asyncio
+import hashlib
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
 
+import auth
 from access import session_user
 from agenti.desktop.display_scope import is_host_display
 
@@ -14,7 +16,13 @@ def request_owner(request) -> tuple[str, str] | None:
     if is_host_display(request):
         return ("host", "")
     user = session_user(request) if request.url.scheme == "https" else None
-    return ("user", user) if user else None
+    if user:
+        return ("user", user)
+    token = request.cookies.get(auth.DISPLAY_COOKIE)
+    if token and auth.verify(token):
+        peer = request.client.host if request.client else ""
+        return ("display", hashlib.sha256(f"{peer}|{token}".encode("utf-8")).hexdigest()[:24])
+    return None
 
 
 @dataclass

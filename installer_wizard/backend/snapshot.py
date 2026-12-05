@@ -15,6 +15,7 @@ from access import NO_CACHE
 from config import ADMIN_PORT, NODE, OLLAMA_URL, PUBLIC_PORT, STATE_DIR, VERSION, read_env
 from agenti.agency.presence import intent as agency_intent
 from agenti.desktop.display_scope import RemoteScope, remote_display_scope, remote_state
+from agenti.desktop import ownership
 from agenti.brain.brains import brains
 from agenti.home_assistant import home
 from agenti.music import music
@@ -218,22 +219,31 @@ def shared_snapshot(admin: bool, remote: RemoteScope = False) -> tuple[dict, str
     return entry[2], entry[3]
 
 
-def shared_build(admin: bool, remote: RemoteScope = False) -> stream_delta.Build:
+def viewer_entry(admin: bool, remote: RemoteScope = False, request: Request | None = None) -> tuple[dict, str, int]:
     entry = _shared_entry(admin, remote)
-    return stream_delta.Build(entry[4], entry[3])
+    viewer = ownership.of_request(request) if request is not None else None
+    snap = ownership.lens(entry[2], viewer)
+    if snap is entry[2]:
+        return snap, entry[3], entry[4]
+    return snap, json.dumps(snap, ensure_ascii=False, default=str), ownership.build_number(entry[4], viewer)
+
+
+def shared_build(admin: bool, remote: RemoteScope = False, request: Request | None = None) -> stream_delta.Build:
+    _, text, number = viewer_entry(admin, remote, request)
+    return stream_delta.Build(number, text)
 
 
 def delta_frame(admin: bool, before: stream_delta.Build | None, cursor: int,
-                remote: RemoteScope = False) -> tuple[str | None, stream_delta.Build, int]:
-    after = shared_build(admin, remote)
+                remote: RemoteScope = False, request: Request | None = None) -> tuple[str | None, stream_delta.Build, int]:
+    after = shared_build(admin, remote, request)
     pending = [] if remote else display_events.events.since(cursor)
     events = [{"k": e.kind, "p": e.payload} for e in pending]
     text = stream_delta.frame(_deltas[_scope_key(admin, remote)], before, after, events)
     return text, after, pending[-1].seq if pending else cursor
 
 
-def frame(admin: bool, cursor: int, remote: RemoteScope = False) -> tuple[str, int]:
-    snap, text = shared_snapshot(admin, remote)
+def frame(admin: bool, cursor: int, remote: RemoteScope = False, request: Request | None = None) -> tuple[str, int]:
+    snap, text, _ = viewer_entry(admin, remote, request)
     if remote:
         return text, cursor
     pending = display_events.events.since(cursor)
@@ -255,7 +265,7 @@ def sse(admin: bool):
             if remote != previous_scope or store.version != last_version or time.time() - last_sent > 10:
                 previous_scope = remote
                 last_version, last_sent = store.version, time.time()
-                text, cursor = frame(admin, cursor, remote)
+                text, cursor = frame(admin, cursor, remote, request)
                 yield f"data: {text}\n\n"
             await asyncio.sleep(0.5)
 
@@ -281,7 +291,7 @@ def sse_delta(admin: bool):
             now = time.time()
             if store.version != last_version or before is None or now - last_built > KEEPALIVE:
                 last_version, last_built = store.version, now
-                text, before, cursor = delta_frame(admin, before, cursor, remote)
+                text, before, cursor = delta_frame(admin, before, cursor, remote, request)
                 if text is not None:
                     last_sent = now
                     yield f"data: {text}\n\n"

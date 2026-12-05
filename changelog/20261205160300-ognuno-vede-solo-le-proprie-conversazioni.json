@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Ognuno vede solo le proprie conversazioni e i propri widget",
+    "en": "Everyone sees only their own conversations and widgets",
+    "fr": "Chacun ne voit que ses conversations et ses widgets",
+    "es": "Cada uno ve solo sus conversaciones y widgets"
+  },
+  "fixes": [
+    {
+      "it": "I messaggi e i widget aperti durante una conversazione appartengono a chi l'ha fatta: gli altri schermi di casa e il pannello di amministrazione non li ricevono più. Restano visibili a tutti solo i contenuti comuni come orologio e avvisi.",
+      "en": "Messages and widgets opened during a conversation belong to whoever started it: other screens in the home and the admin panel no longer receive them. Only shared content such as the clock and alerts stays visible to everyone.",
+      "fr": "Les messages et widgets ouverts pendant une conversation appartiennent à qui l'a lancée : les autres écrans de la maison et le panneau d'administration ne les reçoivent plus. Seuls les contenus communs comme l'horloge et les alertes restent visibles pour tous.",
+      "es": "Los mensajes y widgets abiertos durante una conversación pertenecen a quien la inició: las demás pantallas de casa y el panel de administración ya no los reciben. Solo el contenido común, como el reloj y los avisos, sigue visible para todos."
+    }
+  ]
+}

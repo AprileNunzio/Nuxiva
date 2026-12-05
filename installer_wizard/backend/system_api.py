@@ -16,8 +16,8 @@ from pages import page
 from agenti.locale.api import page_language
 from settings import apply_config
 import display_events
-from snapshot import full_snapshot, shared_snapshot, sse, sse_delta
-from agenti.desktop import csp as display_csp
+from snapshot import full_snapshot, sse, sse_delta, viewer_entry
+from agenti.desktop import csp as display_csp, ownership
 from agenti.desktop.display_scope import remote_display_scope
 from state import INSTALL_LOG, store
 from steps import STEP_BY_ID
@@ -124,7 +124,7 @@ async def healthz():
 
 @public_routes.get("/api/state")
 async def public_state(request: Request):
-    snap, _ = shared_snapshot(admin=False, remote=remote_display_scope(request))
+    snap, _, _ = viewer_entry(admin=False, remote=remote_display_scope(request), request=request)
     return JSONResponse(snap, headers=NO_CACHE)
 
 
@@ -213,8 +213,8 @@ async def me(request: Request):
 
 
 @admin_routes.get("/api/state")
-async def admin_state(_: str = Depends(require_admin)):
-    return JSONResponse(full_snapshot(admin=True), headers=NO_CACHE)
+async def admin_state(request: Request, _: str = Depends(require_admin)):
+    return JSONResponse(ownership.lens(full_snapshot(admin=True), ownership.of_request(request)), headers=NO_CACHE)
 
 
 @admin_routes.get("/api/stream")

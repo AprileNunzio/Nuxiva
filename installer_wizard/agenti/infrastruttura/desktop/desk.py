@@ -9,7 +9,7 @@ from pathlib import Path
 
 from config import STATE_DIR, WIDGETS_DIR
 from agenti._widgets import manifests as widget_manifests, system_dirs as widget_system_dirs
-from agenti.desktop import manifest, presence_bridge
+from agenti.desktop import manifest, ownership, presence_bridge
 from agenti.desktop.manifest import clamp_refresh, level_look, level_of
 from agenti.desktop.widget_catalog import install_catalog, item_fields, report_conformance
 from agenti.desktop.novelty import AUTO_CAP, Novelty
@@ -161,7 +161,7 @@ class Desk:
 
     def show(self, wid: str, data: dict | None = None, key: str | None = None, ttl: float | None = None,
              priority: int | None = None, intent: bool = False, fullscreen: bool | None = None,
-             client_id: str | None = None) -> None:
+             client_id: str | None = None, owner: str | None = None) -> None:
         m = self.widgets.get(wid)
         if not m:
             return
@@ -182,6 +182,7 @@ class Desk:
             "sticky": bool(m.get("sticky")),
             "expires_at": time.time() + float(ttl) if ttl else None,
             "client_id": client_id or (old.get("client_id") if old else None),
+            "owner": owner or ownership.current() or (old.get("owner") if old else None),
             "level": level,
         }
         self.publish()
