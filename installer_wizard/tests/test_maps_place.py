@@ -57,6 +57,13 @@ class PlaceMapTest(unittest.TestCase):
         self.assertEqual(ui["mode"], "focus")
         self.assertIsNone(registry.presented())
 
+    def test_feature_tools_belong_to_their_feature_for_tool_selection(self):
+        from agenti.team import roster
+        with mock.patch.dict(registry.TOOLS["show_map"], {"feature": "maps"}),                 mock.patch.object(roster.control, "tool_owner", return_value=None):
+            self.assertEqual(roster.owner("show_map"), "maps")
+        with mock.patch.dict(registry.TOOLS["show_map"], {"feature": "maps", "agent": "esploratore"}),                 mock.patch.object(roster.control, "tool_owner", return_value=None):
+            self.assertEqual(roster.owner("show_map"), "esploratore")
+
     def test_presenting_outside_an_agent_turn_is_ignored(self):
         self.assertFalse(registry.present({"mode": "focus"}))
 

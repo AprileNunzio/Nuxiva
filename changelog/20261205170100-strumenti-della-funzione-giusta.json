@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "L'assistente trova gli strumenti di ogni funzione",
+    "en": "The assistant finds every feature's tools",
+    "fr": "L'assistant trouve les outils de chaque fonction",
+    "es": "El asistente encuentra las herramientas de cada función"
+  },
+  "fixes": [
+    {
+      "it": "Gli strumenti di una funzione (per esempio timer, promemoria e mappe) vengono offerti all'assistente quando la richiesta riguarda quella funzione: prima finivano in un gruppo generico quasi mai selezionato e il timer veniva chiesto a Home Assistant.",
+      "en": "A feature's tools (for example timers, reminders and maps) are offered to the assistant when the request is about that feature: before, they landed in a generic group that was almost never selected and timers were sent to Home Assistant.",
+      "fr": "Les outils d'une fonction (par exemple minuteurs, rappels et cartes) sont proposés à l'assistant quand la demande concerne cette fonction : avant, ils tombaient dans un groupe générique presque jamais choisi et les minuteurs étaient demandés à Home Assistant.",
+      "es": "Las herramientas de una función (por ejemplo temporizadores, recordatorios y mapas) se ofrecen al asistente cuando la petición trata de esa función: antes acababan en un grupo genérico casi nunca elegido y los temporizadores se pedían a Home Assistant."
+    }
+  ]
+}

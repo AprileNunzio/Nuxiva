@@ -18,7 +18,8 @@ def default_owner(tool_name: str) -> str:
     row = tools.TOOLS.get(tool_name)
     if not row:
         return "agent"
-    return row.get("agent") or priority.MODULE_OWNER.get(getattr(row["fn"], "__module__", ""), "agent")
+    module = getattr(row["fn"], "__module__", "")
+    return row.get("agent") or priority.MODULE_OWNER.get(module) or row.get("feature") or "agent"
 
 
 def owner(tool_name: str) -> str:
