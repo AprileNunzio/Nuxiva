@@ -82,7 +82,12 @@ ensure_user() {
 build_engine() {
     apt_install build-essential cmake git || return 1
     install -d -m 0750 -o "$ENGINE_USER" -g "$ENGINE_USER" "$HOME_DIR" "$MODELS"
-    (cd "$HOME_DIR" && runuser -u "$ENGINE_USER" -- env HOME="$HOME_DIR" OPENSET_LLM_HOME="$HOME_DIR" bash "$SRC/install.sh")
+    local -a extra=("HOME=$HOME_DIR" "OPENSET_LLM_HOME=$HOME_DIR")
+    local var
+    for var in HF_ENDPOINT HF_TOKEN OPENSET_LLM_BIN_URL OPENSET_LLM_RELEASE_URL; do
+        [ -n "${!var:-}" ] && extra+=("$var=${!var}")
+    done
+    (cd "$HOME_DIR" && as_user "$ENGINE_USER" "${extra[@]}" -- bash "$SRC/install.sh")
 }
 
 write_marker() {

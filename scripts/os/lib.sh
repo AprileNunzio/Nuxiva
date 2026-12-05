@@ -131,6 +131,25 @@ retry() {
     return 1
 }
 
+# Run a command as an unprivileged account with a clean environment. The installer runs as root
+# with Nuxiva's own PYTHONPATH, PIP_*, VIRTUAL_ENV and the like: inherited by a service account they
+# point its tools at directories it cannot read (/opt/Nuxiva is not world-readable, so pip dies on
+# it) and let root's settings steer them. Only the basics and the network proxies cross over;
+# extra variables go as NAME=value arguments before "--".
+as_user() {
+    local user=$1 home var
+    shift
+    home=$(getent passwd "$user" | cut -d: -f6)
+    local -a keep=("PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" "HOME=${home:-/}" "USER=$user"
+                   "LOGNAME=$user" "LANG=C.UTF-8")
+    for var in http_proxy https_proxy no_proxy HTTP_PROXY HTTPS_PROXY NO_PROXY; do
+        [ -n "${!var:-}" ] && keep+=("$var=${!var}")
+    done
+    while [ $# -gt 0 ] && [ "$1" != "--" ]; do keep+=("$1"); shift; done
+    [ "${1:-}" = "--" ] && shift
+    runuser -u "$user" -- env -i "${keep[@]}" "$@"
+}
+
 wait_for() {
     local timeout=$1 t=0
     shift

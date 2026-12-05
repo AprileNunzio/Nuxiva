@@ -86,7 +86,7 @@ bt_recover() {
 kiosk_pactl() {
     local uid
     uid=$(id -u "$NUXIVA_KIOSK_USER" 2>/dev/null) || return 1
-    runuser -u "$NUXIVA_KIOSK_USER" -- env "XDG_RUNTIME_DIR=/run/user/$uid" pactl "$@"
+    as_user "$NUXIVA_KIOSK_USER" "XDG_RUNTIME_DIR=/run/user/$uid" -- pactl "$@"
 }
 
 pulse_ready() {
