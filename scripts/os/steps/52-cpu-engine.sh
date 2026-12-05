@@ -135,10 +135,19 @@ write_env() {
 measure() {
     [ -f "$BENCH_TOOL" ] || return 0
     command -v python3 >/dev/null 2>&1 || return 0
-    # Bounded: on a slow processor both engines can take many minutes, and a measurement that
-    # overruns must not make the whole step fail (the step itself has a 30 minute limit).
-    timeout 900 python3 -I "$BENCH_TOOL" --engine "http://127.0.0.1:$PORT" --ollama "$(get_ollama_url)" --model "${NUXIVA_LLM_MODEL:-}" --out "$BENCH" \
-        || warn "Misura del motore CPU non riuscita: la scelta resta sul criterio del processore"
+    local -a bench=(timeout 900 python3 -I "$BENCH_TOOL" --engine "http://127.0.0.1:$PORT" --ollama "$(get_ollama_url)"
+                    --model "${NUXIVA_LLM_MODEL:-}" --out "$BENCH")
+    # The engine works already: the comparison with Ollama only refines the choice later, and on a
+    # slow processor it takes many minutes. It runs on its own, at the lowest priority, so the
+    # installation ends now and a conversation is not slowed down; the policy reads bench.json
+    # whenever it appears. One measurement at a time: a running one is left alone.
+    if command -v systemd-run >/dev/null 2>&1; then
+        systemctl is-active --quiet nuxiva-cpu-bench && return 0
+        systemd-run --quiet --collect --unit nuxiva-cpu-bench -p Nice=19 -p IOSchedulingClass=idle "${bench[@]}" \
+            || warn "Misura del motore CPU non avviata: la scelta resta sul criterio del processore"
+        return 0
+    fi
+    "${bench[@]}" || warn "Misura del motore CPU non riuscita: la scelta resta sul criterio del processore"
 }
 
 get_ollama_url() { echo "${NUXIVA_OLLAMA_URL:-http://127.0.0.1:11434}"; }
@@ -183,7 +192,7 @@ step_apply() {
         fail "Il motore CPU non risponde (vedi le righe [cpu-engine] qui sopra)"
     fi
     rm -f "$START_FAILURES"
-    progress 95 "Misura contro Ollama"
+    progress 95 "Misura contro Ollama avviata in secondo piano"
     measure
     progress 100 "Motore CPU attivo"
 }

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Il Motore CPU non resta più fermo al 95%",
+    "en": "The CPU engine no longer sits at 95%",
+    "fr": "Le moteur CPU ne reste plus bloqué à 95 %",
+    "es": "El motor CPU ya no se queda parado en el 95 %"
+  },
+  "fixes": [
+    {
+      "it": "L'installazione del Motore CPU restava al 95% per molti minuti mentre confrontava la sua velocità con Ollama. Ora il motore risulta installato appena risponde, e il confronto prosegue da solo in secondo piano alla priorità più bassa, senza rallentare le conversazioni.",
+      "en": "The CPU engine installation stayed at 95% for many minutes while comparing its speed with Ollama. The engine is now installed as soon as it answers, and the comparison carries on by itself in the background at the lowest priority, without slowing conversations.",
+      "fr": "L'installation du moteur CPU restait à 95 % pendant de longues minutes en comparant sa vitesse avec Ollama. Le moteur est désormais installé dès qu'il répond, et la comparaison se poursuit seule en arrière-plan à la priorité la plus basse, sans ralentir les conversations.",
+      "es": "La instalación del motor CPU se quedaba en el 95 % durante muchos minutos mientras comparaba su velocidad con Ollama. Ahora el motor queda instalado en cuanto responde, y la comparación continúa sola en segundo plano con la prioridad más baja, sin ralentizar las conversaciones."
+    }
+  ]
+}
