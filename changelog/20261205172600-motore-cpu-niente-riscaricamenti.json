@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Motore CPU: un avvio non riuscito non fa più riscaricare 6 GB",
+    "en": "CPU engine: a failed start no longer means downloading 6 GB again",
+    "fr": "Moteur CPU : un démarrage raté ne fait plus retélécharger 6 Go",
+    "es": "Motor CPU: un arranque fallido ya no obliga a volver a descargar 6 GB"
+  },
+  "fixes": [
+    {
+      "it": "Se il servizio del Motore CPU non rispondeva, Nuxiva cancellava il segno di installazione completata e al tentativo successivo riscaricava da capo il modello da 6 GB, anche se era già pronto sul disco. Ora il modello già pronto viene riusato e il motore viene ricompilato solo dopo tre avvii falliti di fila.",
+      "en": "When the CPU engine service did not answer, Nuxiva deleted its \"installation complete\" mark and on the next attempt downloaded the 6 GB model all over again, even though it was already on disk. The ready model is now reused, and the engine is rebuilt only after three failed starts in a row.",
+      "fr": "Quand le service du moteur CPU ne répondait pas, Nuxiva effaçait sa marque d'installation terminée et, à l'essai suivant, retéléchargeait entièrement le modèle de 6 Go, même s'il était déjà sur le disque. Le modèle prêt est désormais réutilisé, et le moteur n'est recompilé qu'après trois démarrages ratés d'affilée.",
+      "es": "Cuando el servicio del motor CPU no respondía, Nuxiva borraba su marca de instalación completada y en el siguiente intento volvía a descargar desde cero el modelo de 6 GB, aunque ya estuviera en el disco. Ahora el modelo listo se reutiliza y el motor solo se recompila tras tres arranques fallidos seguidos."
+    }
+  ]
+}

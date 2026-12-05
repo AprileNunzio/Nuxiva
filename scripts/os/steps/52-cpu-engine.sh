@@ -12,6 +12,9 @@ UNIT=/etc/systemd/system/nuxiva-cpu-engine.service
 ENV_FILE=/etc/nuxiva/cpu-engine.env
 STATE="$NUXIVA_STATE/cpu-engine"
 MARKER="$STATE/installed.json"
+START_FAILURES="$STATE/start-failures"
+# Start failures in a row before the build itself is suspected and redone.
+MAX_START_FAILURES=3
 BENCH="$STATE/bench.json"
 BENCH_TOOL="$NUXIVA_DIR/scripts/bench/cpu_engine_bench.py"
 PORT=18081
@@ -103,6 +106,27 @@ marker_current() {
         && [ -x "$HOME_DIR/bin/llama-server" ] && [ -f "$MODELS/model.gguf" ]
 }
 
+# The engine's install.sh grafts base.gguf and the sidecar into model.gguf, then deletes both.
+# A model.gguf made from other pinned weights is dropped, so it is fetched again; the current one
+# is kept, so a rebuild never downloads 6 GB again for nothing.
+models_needed() {
+    if [ -f "$MARKER" ] && ! grep -q "\"base_sha256\":\"$BASE_SHA256\"" "$MARKER"; then
+        rm -f "$MODELS/model.gguf" "$MODELS/no-mtp"
+    fi
+    [ ! -f "$MODELS/model.gguf" ]
+}
+
+# A service that does not answer is not a broken build: the build is redone only after
+# $MAX_START_FAILURES failed starts in a row.
+start_failed() {
+    local count
+    count=$(( $(cat "$START_FAILURES" 2>/dev/null || echo 0) + 1 ))
+    mkdir -p "$STATE"
+    echo "$count" > "$START_FAILURES"
+    [ "$count" -ge "$MAX_START_FAILURES" ] && rm -f "$MARKER" "$START_FAILURES"
+    return 0
+}
+
 write_env() {
     printf 'NUXIVA_CPU_ENGINE_THREADS=%s\n' "$(threads)" | write_if_changed "$ENV_FILE" 0640
 }
@@ -135,10 +159,12 @@ step_apply() {
         fetch_source || fail "Sorgenti del motore CPU non verificabili"
         ensure_user
         mkdir -p "$MODELS"
-        fetch_verified "$BASE_REPO" "$BASE_REVISION" "$BASE_FILE" "$BASE_SHA256" "$BASE_BYTES" "$MODELS/base.gguf" "Modello di base" 10 35 \
-            || fail "Download o verifica del modello di base fallita"
-        fetch_verified "$DRAFT_REPO" "$DRAFT_REVISION" "$DRAFT_FILE" "$DRAFT_SHA256" "$DRAFT_BYTES" "$MODELS/mtp-sidecar.gguf" "Modello di bozza" 45 10 \
-            || fail "Download o verifica del modello di bozza fallita"
+        if models_needed; then
+            fetch_verified "$BASE_REPO" "$BASE_REVISION" "$BASE_FILE" "$BASE_SHA256" "$BASE_BYTES" "$MODELS/base.gguf" "Modello di base" 10 35 \
+                || fail "Download o verifica del modello di base fallita"
+            fetch_verified "$DRAFT_REPO" "$DRAFT_REVISION" "$DRAFT_FILE" "$DRAFT_SHA256" "$DRAFT_BYTES" "$MODELS/mtp-sidecar.gguf" "Modello di bozza" 45 10 \
+                || fail "Download o verifica del modello di bozza fallita"
+        fi
         progress 60 "Compilazione del motore CPU"
         build_engine || fail "Compilazione del motore CPU fallita"
     fi
@@ -150,9 +176,10 @@ step_apply() {
     systemctl restart nuxiva-cpu-engine
     if ! wait_for 240 engine_ok; then
         journalctl -u nuxiva-cpu-engine -n 25 --no-pager -o cat 2>/dev/null | sed 's/^/[cpu-engine] /' || true
-        rm -f "$MARKER"
+        start_failed
         fail "Il motore CPU non risponde (vedi le righe [cpu-engine] qui sopra)"
     fi
+    rm -f "$START_FAILURES"
     progress 95 "Misura contro Ollama"
     measure
     progress 100 "Motore CPU attivo"
