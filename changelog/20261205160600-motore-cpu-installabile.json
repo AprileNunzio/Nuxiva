@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Il motore CPU si installa anche su un server appena preparato",
+    "en": "The CPU engine installs even on a freshly prepared server",
+    "fr": "Le moteur CPU s'installe même sur un serveur fraîchement préparé",
+    "es": "El motor de CPU se instala incluso en un servidor recién preparado"
+  },
+  "fixes": [
+    {
+      "it": "L'installazione del motore CPU aggiunge da sola gli strumenti di compilazione che mancano e compila dalla propria cartella: prima falliva a ogni tentativo per cmake assente e per una cartella non leggibile.",
+      "en": "The CPU engine setup now adds the missing build tools on its own and builds from its own folder: before, it failed on every attempt because cmake was missing and a folder was not readable.",
+      "fr": "L'installation du moteur CPU ajoute seule les outils de compilation manquants et compile depuis son propre dossier : avant, elle échouait à chaque tentative faute de cmake et à cause d'un dossier illisible.",
+      "es": "La instalación del motor de CPU añade por sí sola las herramientas de compilación que faltan y compila desde su propia carpeta: antes fallaba en cada intento por falta de cmake y por una carpeta no legible."
+    }
+  ]
+}

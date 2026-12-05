@@ -80,8 +80,9 @@ ensure_user() {
 }
 
 build_engine() {
+    apt_install build-essential cmake git || return 1
     install -d -m 0750 -o "$ENGINE_USER" -g "$ENGINE_USER" "$HOME_DIR" "$MODELS"
-    runuser -u "$ENGINE_USER" -- env HOME="$HOME_DIR" OPENSET_LLM_HOME="$HOME_DIR" bash "$SRC/install.sh"
+    (cd "$HOME_DIR" && runuser -u "$ENGINE_USER" -- env HOME="$HOME_DIR" OPENSET_LLM_HOME="$HOME_DIR" bash "$SRC/install.sh")
 }
 
 write_marker() {
