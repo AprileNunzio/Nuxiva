@@ -24,7 +24,7 @@ from agenti.brain.trace import trace
 from agenti.capabilities import manifest as capabilities
 from agenti.chat import duplex_feed
 from agenti.chat.shaping import context as shaping_context, decide as shaping_decide
-from agenti.chat import addressee, brain_chain, context as request_context, intents, interrupt, multitask, personal_memory, speaker, streaming, turns, voice_id, wake
+from agenti.chat import addressee, brain_chain, context as request_context, intents, interrupt, multitask, personal_memory, speaker, streaming, threads, turns, voice_id, wake
 from agenti.chat.dialogue import dialogue
 from agenti.chat.interactions import trail
 from agenti.chat.journey_flow import ChatJourney
@@ -66,7 +66,7 @@ async def _core_call(query: str, device: str, speech_lang: dict) -> dict:
     if capabilities.enabled():
         context["capabilities"] = capabilities.summary()
     context["speaker"] = speaker.instruction()
-    recent = dialogue.context(device, query)
+    recent = await threads.dialogue(device, query, dialogue.context(device, query))
     if recent:
         context["dialogue"] = recent
     knowledge, personal, route = await asyncio.gather(study.engine.recall(query),

@@ -125,7 +125,12 @@ class HistoryStore:
         try:
             with self.lock, self._session() as conn:
                 cursor = conn.execute("DELETE FROM turns WHERE device = ?", (device,)) if device else conn.execute("DELETE FROM turns")
-                return cursor.rowcount
+                removed = cursor.rowcount
+            if not device:
+                # Forgetting every conversation also forgets the threads built from them.
+                from agenti.chat import threads
+                threads.forget_all()
+            return removed
         except (sqlite3.Error, OSError, ValueError) as exc:
             log.warning("Storia della conversazione non cancellata: %s", exc)
             return 0

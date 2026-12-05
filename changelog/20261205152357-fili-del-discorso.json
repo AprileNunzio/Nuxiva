@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Fili del discorso: Nuxiva riprende ogni argomento e ogni progetto da dove l'avevate lasciato",
+    "en": "Conversation threads: Nuxiva resumes every topic and project where you left it",
+    "fr": "Fils de discussion : Nuxiva reprend chaque sujet et chaque projet là où vous l'aviez laissé",
+    "es": "Hilos de conversación: Nuxiva retoma cada tema y cada proyecto donde lo dejaste"
+  },
+  "features": [
+    {
+      "it": "Ogni richiesta viene assegnata a un filo della persona che parla: un progetto nominato, il seguito di quanto appena detto, un argomento già trattato o un argomento nuovo. Il modello riceve gli scambi di quel filo e non solo le ultime frasi dette sul dispositivo, quindi le domande fuori tema non confondono il progetto.",
+      "en": "Every request is assigned to a thread of the person speaking: a named project, a follow-up to what was just said, a topic already discussed or a new one. The model receives that thread's exchanges, not just the last words said on the device, so off-topic questions do not muddle the project.",
+      "fr": "Chaque demande est attribuée à un fil de la personne qui parle : un projet nommé, la suite de ce qui vient d'être dit, un sujet déjà abordé ou un nouveau sujet. Le modèle reçoit les échanges de ce fil et pas seulement les dernières phrases dites sur l'appareil, donc les questions hors sujet ne brouillent pas le projet.",
+      "es": "Cada petición se asigna a un hilo de la persona que habla: un proyecto nombrado, la continuación de lo que se acaba de decir, un tema ya tratado o uno nuevo. El modelo recibe los intercambios de ese hilo y no solo las últimas frases dichas en el dispositivo, así las preguntas fuera de tema no confunden el proyecto."
+    },
+    {
+      "it": "Ogni filo ha un diario riassunto (decisioni, cose fatte, cose in sospeso) che Nuxiva aggiorna in sottofondo quando non state parlando, e lo usa per riprendere il discorso anche dopo mesi. I fili sono cifrati e si cancellano insieme alla cronologia delle conversazioni.",
+      "en": "Each thread has a summarised diary (decisions, things done, open items) that Nuxiva updates in the background while you are not talking and uses to resume the discussion even months later. Threads are encrypted and are erased together with the conversation history.",
+      "fr": "Chaque fil a un journal résumé (décisions, choses faites, points en suspens) que Nuxiva met à jour en arrière-plan quand vous ne parlez pas, et qu'il utilise pour reprendre la discussion même des mois plus tard. Les fils sont chiffrés et s'effacent avec l'historique des conversations.",
+      "es": "Cada hilo tiene un diario resumido (decisiones, cosas hechas, pendientes) que Nuxiva actualiza en segundo plano cuando no estáis hablando y usa para retomar la conversación incluso meses después. Los hilos están cifrados y se borran junto con el historial de conversaciones."
+    },
+    {
+      "it": "Domande come \"che colori avevamo deciso?\" ricevono la risposta dal filo invece di avviare strumenti o la corsia rapida, e anche l'agente con strumenti riceve il filo della richiesta.",
+      "en": "Questions such as \"which colours had we decided?\" are answered from the thread instead of starting tools or the fast lane, and the tool agent also receives the request's thread.",
+      "fr": "Les questions comme « quelles couleurs avions-nous décidées ? » sont répondues à partir du fil au lieu de lancer des outils ou la voie rapide, et l'agent à outils reçoit aussi le fil de la demande.",
+      "es": "Preguntas como «¿qué colores habíamos decidido?» se responden desde el hilo en lugar de iniciar herramientas o el carril rápido, y el agente con herramientas también recibe el hilo de la petición."
+    }
+  ]
+}

@@ -11,7 +11,7 @@ from agenti.authz import gate
 from agenti.authz.principal import acting
 from agenti.brain import stages
 from agenti.brain.llm import BrainUnavailable, generate
-from agenti.chat import code, strict_reply, streaming
+from agenti.chat import code, strict_reply, streaming, threads
 from agenti.chat import context as request_context
 from agenti.chat.claims import ConnectorClaims
 from agenti.chat.compose import compose_generic
@@ -419,7 +419,9 @@ async def _forged(text: str):
 
 async def _converse(text: str, core_call, unrouted: bool = False) -> tuple[str, str, dict]:
     from agenti.agent import commands as agent_cmd
-    tools = not unrouted and agent_cmd.enabled() and not code.wanted(text)
+    # A question about what was already said is answered from the thread, not with tools.
+    recall = threads.recalls(text)
+    tools = not unrouted and agent_cmd.enabled() and not code.wanted(text) and not recall
     weak = tools and (agent_cmd.weak(text) or bool(request_context.specialist.get()))
     lookup = asyncio.create_task(grounding.needs_lookup(text)) if tools and not weak else None
     try:
@@ -447,7 +449,7 @@ async def _converse(text: str, core_call, unrouted: bool = False) -> tuple[str, 
     blank = not reply.strip(" .…")
     refused = not data.get("withheld") and (blank or ((bool(actions.REFUSAL.search(reply)) or actions.promised(reply))
                                                      and len(reply.strip()) <= REFUSAL_MAX))
-    if refused and not unrouted and agent_cmd.enabled():
+    if refused and not unrouted and agent_cmd.enabled() and not recall:
         async with stages.stage("agent", "Agente con strumenti", "Il modello ha rifiutato: provo con gli strumenti"):
             speech, ui = await agent_cmd.answer(text)
         return "agente · strumenti", speech, ui

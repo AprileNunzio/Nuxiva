@@ -194,6 +194,8 @@ class Dialogue:
         if self._load(device):
             self.book.remember(device, turn)
         history.add(device, turn.text, turn.reply, turn.intent, turn.at, turn.who)
+        from agenti.chat import threads
+        threads.record(device, turn.text, turn.reply)
 
     def forget(self, device: str | None = None) -> None:
         self.book.forget(device)

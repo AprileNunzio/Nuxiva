@@ -74,6 +74,10 @@ def eligible(text: str, claims) -> bool:
         return False
     if gate.follows_dialogue(text, _earlier()):
         return False
+    # The fast lane answers without the conversation: not for a request that continues a thread.
+    from agenti.chat import context, threads
+    if threads.continues(context.device.get(), text):
+        return False
     if detect_intent(text) != "conversation":
         return False
     return not claims.claiming(text)
