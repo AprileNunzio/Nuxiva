@@ -9,10 +9,16 @@
   },
   "fixes": [
     {
-      "it": "L'installazione del Motore CPU falliva sempre con \"Non riuscito, riproverò\". L'installatore passava all'account del motore le proprie impostazioni Python, che puntano alla cartella di Nuxiva; quella cartella è protetta, quindi pip si fermava, numpy non veniva installato e il passaggio finale del modello falliva. Ora i comandi eseguiti con un account di servizio ricevono solo un ambiente minimo e sicuro (percorsi di sistema, casa, lingua e proxy).",
-      "en": "The CPU engine installation always failed with \"Failed, will retry\". The installer handed the engine account its own Python settings, which point at the Nuxiva folder; that folder is protected, so pip stopped, numpy was not installed and the model's final step failed. Commands run under a service account now get only a minimal, safe environment (system paths, home, language and proxies).",
-      "fr": "L'installation du moteur CPU échouait toujours avec « Échec, nouvel essai ». L'installateur transmettait au compte du moteur ses propres réglages Python, qui pointent vers le dossier de Nuxiva ; ce dossier est protégé, donc pip s'arrêtait, numpy n'était pas installé et l'étape finale du modèle échouait. Les commandes lancées avec un compte de service reçoivent désormais seulement un environnement minimal et sûr (chemins système, dossier personnel, langue et proxys).",
-      "es": "La instalación del motor CPU fallaba siempre con «No se pudo, lo reintentaré». El instalador pasaba a la cuenta del motor sus propios ajustes de Python, que apuntan a la carpeta de Nuxiva; esa carpeta está protegida, así que pip se detenía, numpy no se instalaba y el paso final del modelo fallaba. Ahora los comandos ejecutados con una cuenta de servicio reciben solo un entorno mínimo y seguro (rutas del sistema, carpeta personal, idioma y proxies)."
+      "it": "L'installazione del Motore CPU falliva sempre con \"Non riuscito, riproverò\": l'installatore passava all'account del motore le proprie impostazioni Python, che puntano alla cartella protetta di Nuxiva, quindi pip si fermava e il modello non veniva preparato.",
+      "en": "The CPU engine installation always failed with \"Failed, will retry\": the installer handed the engine account its own Python settings, which point at Nuxiva's protected folder, so pip stopped and the model was never prepared.",
+      "fr": "L'installation du moteur CPU échouait toujours avec « Échec, nouvel essai » : l'installateur transmettait au compte du moteur ses propres réglages Python, qui pointent vers le dossier protégé de Nuxiva, donc pip s'arrêtait et le modèle n'était pas préparé.",
+      "es": "La instalación del motor CPU fallaba siempre con «No se pudo, lo reintentaré»: el instalador pasaba a la cuenta del motor sus propios ajustes de Python, que apuntan a la carpeta protegida de Nuxiva, así que pip se detenía y el modelo no se preparaba."
+    },
+    {
+      "it": "Ora i comandi eseguiti con un account di servizio ricevono solo un ambiente minimo e sicuro: percorsi di sistema, cartella personale, lingua e proxy.",
+      "en": "Commands run under a service account now get only a minimal, safe environment: system paths, home folder, language and proxies.",
+      "fr": "Les commandes lancées avec un compte de service reçoivent désormais seulement un environnement minimal et sûr : chemins système, dossier personnel, langue et proxys.",
+      "es": "Ahora los comandos ejecutados con una cuenta de servicio reciben solo un entorno mínimo y seguro: rutas del sistema, carpeta personal, idioma y proxies."
     }
   ]
 }

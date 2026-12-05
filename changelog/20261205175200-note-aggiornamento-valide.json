@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Le novità della pressione e del Motore CPU compaiono nella cronologia degli aggiornamenti",
+    "en": "The pressure and CPU engine changes show up in the update history",
+    "fr": "Les nouveautés sur la pression et le moteur CPU apparaissent dans l'historique des mises à jour",
+    "es": "Las novedades de la presión y del motor CPU aparecen en el historial de actualizaciones"
+  },
+  "fixes": [
+    {
+      "it": "Due note di aggiornamento erano più lunghe del limite e non superavano la verifica: ora sono divise in punti brevi e Nuxiva Update può mostrarle.",
+      "en": "Two update notes were longer than the limit and failed validation: they are now split into short points and Nuxiva Update can show them.",
+      "fr": "Deux notes de mise à jour dépassaient la limite et échouaient à la vérification : elles sont désormais découpées en points courts et Nuxiva Update peut les afficher.",
+      "es": "Dos notas de actualización superaban el límite y no pasaban la verificación: ahora están divididas en puntos breves y Nuxiva Update puede mostrarlas."
+    }
+  ]
+}
