@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Display: contesto in primo piano, widget più curati dallo smartphone all'8K e sfondo eliminabile",
+    "en": "Display: foreground context, more refined widgets from smartphone to 8K and removable background",
+    "fr": "Écran : contexte au premier plan, widgets plus soignés du smartphone à la 8K et arrière-plan supprimable",
+    "es": "Pantalla: contexto en primer plano, widgets más cuidados del smartphone al 8K y fondo eliminable"
+  },
+  "features": [
+    {
+      "it": "Il display mette in primo piano un contesto alla volta (lavoro, casa o salute) in base a orario e giorno, o quello scelto nel pannello Audio. Il resto resta sullo sfondo ma leggibile; avvisi urgenti e allarmi non vengono mai attenuati.",
+      "en": "The display brings one context at a time to the foreground (work, home or health) by time and day, or the one chosen in the Audio panel. The rest stays in the background but readable; urgent alerts and alarms are never dimmed.",
+      "fr": "L'écran met un contexte à la fois au premier plan (travail, maison ou santé) selon l'heure et le jour, ou celui choisi dans le panneau Audio. Le reste reste en arrière-plan mais lisible ; alertes urgentes et alarmes ne sont jamais atténuées.",
+      "es": "La pantalla pone un contexto a la vez en primer plano (trabajo, casa o salud) según hora y día, o el elegido en el panel de Audio. El resto queda al fondo pero legible; los avisos urgentes y las alarmas nunca se atenúan."
+    },
+    {
+      "it": "Nel pannello Audio puoi eliminare lo sfondo del display: nero puro per ologrammi e proiettori, o sfondo trasparente. Il nucleo resta identico; spariscono griglia, particelle e aloni. Si imposta anche con ?projection=black o ?projection=transparent.",
+      "en": "In the Audio panel you can remove the display background: pure black for holograms and projectors, or transparent. The core stays identical; grid, particles and halos disappear. Also settable with ?projection=black or ?projection=transparent.",
+      "fr": "Dans le panneau Audio tu peux supprimer l'arrière-plan : noir pur pour hologrammes et projecteurs, ou transparent. Le noyau reste identique ; grille, particules et halos disparaissent. Réglable aussi avec ?projection=black ou ?projection=transparent.",
+      "es": "En el panel de Audio puedes eliminar el fondo: negro puro para hologramas y proyectores, o transparente. El núcleo queda idéntico; desaparecen cuadrícula, partículas y halos. También con ?projection=black o ?projection=transparent."
+    },
+    {
+      "it": "Widget più curati e futuristici: numeri leggeri con alone, barre a tacche con punto luminoso, anelli arrotondati, titoli con filetto. Si adattano dallo smartphone (pulsanti da 44 px) agli schermi 4K e 8K, dove testi e icone crescono in proporzione.",
+      "en": "More refined, futuristic widgets: light numbers with a glow, notched bars with a bright dot, rounded rings, titles with a hairline. They adapt from smartphones (44 px buttons) to 4K and 8K screens, where text and icons scale up in proportion.",
+      "fr": "Widgets plus soignés et futuristes : chiffres légers avec halo, barres crantées avec point lumineux, anneaux arrondis, titres avec filet. Ils s'adaptent du smartphone (boutons de 44 px) aux écrans 4K et 8K, où textes et icônes grandissent.",
+      "es": "Widgets más cuidados y futuristas: números ligeros con halo, barras con muescas y punto luminoso, anillos redondeados, títulos con filete. Se adaptan del smartphone (botones de 44 px) a pantallas 4K y 8K, donde textos e iconos crecen."
+    }
+  ]
+}

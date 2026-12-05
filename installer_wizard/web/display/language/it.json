@@ -694,6 +694,19 @@
     "holo_stage_texture": "materiali",
     "holo_license_forge_local": "generato sul nodo GPU",
     "holo_license_forge_cloud": "generato in cloud (Meshy)",
-    "deck_answer_label": "Risposta alla tua domanda"
+    "deck_answer_label": "Risposta alla tua domanda",
+    "projection_title": "Proiezione e contesto",
+    "projection_label": "Sfondo del display",
+    "projection_off": "Sfondo normale",
+    "projection_black": "Ologramma o proiettore: nero puro, nessuno sfondo",
+    "projection_transparent": "Sfondo trasparente (finestra trasparente)",
+    "projection_hint": "Nero puro e nessun alone: su ologrammi e proiettori resta acceso solo ciò che è disegnato.",
+    "focus_label": "Contesto in primo piano",
+    "focus_auto": "Automatico (orario e giorno)",
+    "focus_lavoro": "Lavoro",
+    "focus_casa": "Casa",
+    "focus_salute": "Salute",
+    "focus_off": "Nessun contesto: tutto uguale",
+    "focus_hint": "Il contesto scelto resta in primo piano, il resto passa sullo sfondo. Avvisi urgenti e allarmi restano sempre in evidenza."
   }
 }

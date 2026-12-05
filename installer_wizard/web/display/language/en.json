@@ -694,6 +694,19 @@
     "holo_stage_texture": "materials",
     "holo_license_forge_local": "generated on the GPU node",
     "holo_license_forge_cloud": "generated in the cloud (Meshy)",
-    "deck_answer_label": "Answer to your question"
+    "deck_answer_label": "Answer to your question",
+    "projection_title": "Projection and context",
+    "projection_label": "Display background",
+    "projection_off": "Normal background",
+    "projection_black": "Hologram or projector: pure black, no background",
+    "projection_transparent": "Transparent background (transparent window)",
+    "projection_hint": "Pure black and no halos: on holograms and projectors only what is drawn stays lit.",
+    "focus_label": "Context in the foreground",
+    "focus_auto": "Automatic (time and day)",
+    "focus_lavoro": "Work",
+    "focus_casa": "Home",
+    "focus_salute": "Health",
+    "focus_off": "No context: everything equal",
+    "focus_hint": "The chosen context stays in the foreground and the rest moves to the background. Urgent alerts and alarms always stand out."
   }
 }

@@ -22,6 +22,9 @@
 <link rel="stylesheet" href="/static/display/desk_meta.css">
 <link rel="stylesheet" href="/static/display/desk_density.css">
 <link rel="stylesheet" href="/static/display/widgets_flat.css">
+<link rel="stylesheet" href="/static/display/widgets_glass.css">
+<link rel="stylesheet" href="/static/display/context_focus.css">
+<link rel="stylesheet" href="/static/display/projection.css">
 <link rel="stylesheet" href="/static/display/widgets/live_brain_badge/badge.css">
 <link rel="stylesheet" href="/static/display/widgets/token_usage/usage.css">
 <link rel="stylesheet" href="/static/display/desk_touch.css">
@@ -147,6 +150,19 @@
         <option value="light" data-i18n="look_light"></option>
       </select><div class="why" id="avatar-why"></div></div>
     <div class="vol-row"><label class="sw"><input type="checkbox" role="switch" id="voice-replies" checked><span><b data-i18n="voice_replies"></b><small data-i18n="voice_replies_hint"></small></span></label></div>
+    <div class="panel-title" style="margin-top:18px" data-i18n="projection_title"></div>
+    <div class="vol-row"><select id="projection-pref" data-i18n-attr="aria-label:projection_label">
+        <option value="off" data-i18n="projection_off"></option>
+        <option value="black" data-i18n="projection_black"></option>
+        <option value="transparent" data-i18n="projection_transparent"></option>
+      </select><div class="why" data-i18n="projection_hint"></div></div>
+    <div class="vol-row"><select id="focus-pref" data-i18n-attr="aria-label:focus_label">
+        <option value="auto" data-i18n="focus_auto"></option>
+        <option value="lavoro" data-i18n="focus_lavoro"></option>
+        <option value="casa" data-i18n="focus_casa"></option>
+        <option value="salute" data-i18n="focus_salute"></option>
+        <option value="off" data-i18n="focus_off"></option>
+      </select><div class="why" data-i18n="focus_hint"></div></div>
     <div class="faint sw-error" id="surf-error" role="status" aria-live="polite"></div>
   </div>
 </div>
@@ -194,6 +210,8 @@
 <script src="/static/display/desk_simple.js"></script>
 <script src="/static/display/desk_meta.js"></script>
 <script src="/static/display/desk_density.js"></script>
+<script src="/static/display/projection.js"></script>
+<script src="/static/display/context_focus.js"></script>
 <script src="/static/display/kernel/surface/descriptor.js"></script>
 <script src="/static/display/desk_grid.js"></script>
 <script src="/static/display/gl_shared.js"></script>

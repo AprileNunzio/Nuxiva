@@ -694,6 +694,19 @@
     "holo_stage_texture": "materiales",
     "holo_license_forge_local": "generado en el nodo GPU",
     "holo_license_forge_cloud": "generado en la nube (Meshy)",
-    "deck_answer_label": "Respuesta a tu pregunta"
+    "deck_answer_label": "Respuesta a tu pregunta",
+    "projection_title": "Proyección y contexto",
+    "projection_label": "Fondo de la pantalla",
+    "projection_off": "Fondo normal",
+    "projection_black": "Holograma o proyector: negro puro, sin fondo",
+    "projection_transparent": "Fondo transparente (ventana transparente)",
+    "projection_hint": "Negro puro y sin halos: en hologramas y proyectores solo queda encendido lo dibujado.",
+    "focus_label": "Contexto en primer plano",
+    "focus_auto": "Automático (hora y día)",
+    "focus_lavoro": "Trabajo",
+    "focus_casa": "Casa",
+    "focus_salute": "Salud",
+    "focus_off": "Sin contexto: todo igual",
+    "focus_hint": "El contexto elegido queda en primer plano y el resto pasa al fondo. Los avisos urgentes y las alarmas siempre destacan."
   }
 }

@@ -1,0 +1,12 @@
+html[data-projection], body[data-projection] { background: #000; }
+html[data-projection="transparent"], body[data-projection="transparent"] { background: transparent; }
+body[data-projection] { --bg: #000; --bg-2: #000; --panel: rgba(0, 0, 0, 0.55); }
+body[data-projection] .holo-grid::before, body[data-projection] #particles, body[data-projection] .edge-glow { display: none; }
+body[data-projection] .desk > .widget::before, body[data-projection] .desk > .widget::after { display: none; }
+body[data-projection] .widget:not(.fullscreen):not(.takeover) { text-shadow: none; }
+body[data-projection] .widget .wk-head .wk-n { text-shadow: none; }
+body[data-projection] .panel, body[data-projection] .dock-bar, body[data-projection] .caption { backdrop-filter: none; -webkit-backdrop-filter: none; }
+body[data-projection] .desk > .widget.fullscreen { background: #000; }
+body[data-projection="transparent"] .desk > .widget.fullscreen { background: transparent; }
+body[data-projection] .widget .wk-bar { background: rgba(var(--tone), 0.18); }
+body[data-projection] .ctx-tag { display: none; }
