@@ -78,6 +78,9 @@
     const root = el("aside", "bgq");
     root.setAttribute("data-i18n-scope", "web/shared");
     root.setAttribute("aria-live", "polite");
+    root.dataset.dock = "bottom-right";
+    root.dataset.dockOrder = "10";
+    root.dataset.dockMeasure = ".bgq-pill";
     PageText.attr(root, { "aria-label": "bgq_title" });
 
     const panel = el("section", "bgq-panel");

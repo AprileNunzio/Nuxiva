@@ -238,6 +238,8 @@
   }
   const { hits, clearSpot, PIN_GAP } = window.NuxivaDeskGrid;
   const VOICE_ONLY = 0.2;
+  const CAPTION_ROOM = 84;
+  const CAPTION_DROP = 58;
   const measure = (card, w) => measureAll([card], w).get(card);
   function measureAll(list, w) {
     const width = Math.round(w);
@@ -306,6 +308,13 @@
     return true;
   }
 
+  function clipAbove(z, rects, gap) {
+    let bottom = z.y + z.h;
+    for (const r of rects) {
+      if (r.x < z.x + z.w && r.x + r.w > z.x && r.y > z.y + 40 && r.y < bottom + CAPTION_DROP) bottom = Math.min(bottom, r.y - gap - CAPTION_DROP);
+    }
+    return { ...z, h: Math.max(0, bottom - z.y) };
+  }
   const steady = (c) => c.inst.urgent || c.inst.essential || (c.inst.priority || 0) >= 80;
   function layout() {
     const current = lastList.map((i) => cards.get(i.key)).filter(Boolean);
@@ -319,7 +328,7 @@
     const pinned = ordered.filter((c) => c.inst.pos && !c.inst.takeover);
     const normal = ordered.filter((c) => !c.inst.takeover && !c.inst.pos);
     const portrait = W < H || W < 760;
-    let zone = null;
+    let zone = null, band = null;
     ordered.forEach((c) => c.el.classList.remove("pinned"));
 
     const fixed = reserved();
@@ -351,8 +360,8 @@
         zone = { x: M, y: TOP, w: left - M - GAP, h: BOTTOM - TOP - 60 };
       }
     } else if (normal.length && portrait) {
-      const avatarH = Math.round(H * 0.36);
-      const portTop = TOP + avatarH + GAP;
+      const avatarH = Math.round(H * 0.36) - CAPTION_ROOM;
+      const portTop = TOP + avatarH + GAP + CAPTION_ROOM;
       const lowReserve = fixed.filter((r) => r.y > H / 2).reduce((y, r) => Math.min(y, r.y - GAP), BOTTOM);
       const portBottom = Math.min(BOTTOM, lowReserve);
       const cols = Math.max(1, W >= 560 ? 2 : 1), colW = Math.floor((W - 2 * M - GAP * (cols - 1)) / cols);
@@ -376,20 +385,27 @@
       normal.forEach((c) => c.el.classList.add("hidden"));
       const packed = window.NuxivaDeskGrid.pack({ order, W, M, GAP, top: TOP, bottom: BOTTOM, obstacles: blocked.concat(fixed), measureAll });
       for (const s of packed.spots) { place(s.card, s.x, s.y, s.w); blocked.push({ x: s.x, y: s.y, w: s.w, h: s.h }); }
-      const leftBlocked = blocked.filter((b) => b.x < W / 2);
-      const rightBlocked = blocked.filter((b) => b.x >= W / 2);
+      const sides = blocked.concat(fixed.filter((r) => r.y < BOTTOM && r.y + r.h > TOP));
+      const leftBlocked = sides.filter((b) => b.x + b.w / 2 < W / 2);
+      const rightBlocked = sides.filter((b) => b.x + b.w / 2 >= W / 2);
       const leftEdge = leftBlocked.length ? Math.max(...leftBlocked.map((b) => b.x + b.w)) : M;
       const rightEdge = rightBlocked.length ? Math.min(...rightBlocked.map((b) => b.x)) : W - M;
       const freeW = rightEdge - leftEdge - 2 * GAP;
+      band = { cx: leftEdge + GAP + Math.max(0, freeW) / 2, w: Math.max(140, freeW) };
       if (freeW < availW * 0.58 || covers(normal.concat(pinned), W, H)) {
-        zone = { x: leftEdge + GAP, y: TOP - 20, w: Math.max(160, freeW), h: BOTTOM - TOP + 20 };
+        const narrow = freeW < Math.min(W, H) * VOICE_ONLY;
+        zone = { x: leftEdge + GAP, y: TOP - 20, w: narrow ? Math.max(0, freeW) : Math.max(160, freeW), h: BOTTOM - TOP + 20, voice: narrow };
       } else {
         zone = null;
       }
     }
 
     if (!portrait && !takeover && zone && !covers(normal.concat(pinned), W, H)) zone = null;
+    if (zone) zone = clipAbove(zone, fixed, GAP);
     if (zone && Math.min(zone.w, zone.h) < Math.min(W, H) * VOICE_ONLY) zone = { ...zone, voice: true };
+    const rootStyle = document.documentElement.style;
+    if (band) { rootStyle.setProperty("--cap-x", `${Math.round(band.cx)}px`); rootStyle.setProperty("--cap-w", `${Math.round(band.w)}px`); }
+    else { rootStyle.removeProperty("--cap-x"); rootStyle.removeProperty("--cap-w"); }
     document.body.classList.toggle("desk-has", normal.length > 0 || !!takeover);
     document.body.classList.toggle("desk-alert", !!takeover);
     const stage = zone ? { ...zone, cx: zone.x + zone.w / 2, cy: zone.y + zone.h / 2 } : null;

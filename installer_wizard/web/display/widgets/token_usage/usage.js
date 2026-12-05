@@ -17,6 +17,9 @@
   let timer = 0;
 
   root.className = "token-usage-host";
+  root.dataset.dock = "bottom-right";
+  root.dataset.dockOrder = "20";
+  root.dataset.dockOptional = "1";
   root.dataset.surface = SURFACE;
   root.setAttribute("aria-live", "polite");
   title.className = "token-usage-title";

@@ -245,7 +245,7 @@ body.desk-full .desk { z-index: 10; }
 .widget.takeover > .w-body { height: 100%; }
 @keyframes w-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
 @keyframes w-out { to { opacity: 0; transform: scale(0.96); } }
-.caption { left: var(--av-x, 50%); bottom: var(--av-bottom, 128px); width: min(920px, var(--av-w, 90vw));
+.caption { left: var(--av-x, var(--cap-x, 50%)); bottom: var(--av-bottom, 128px); width: min(920px, var(--av-w, 90vw), var(--cap-w, 100vw));
            transition: left 0.7s cubic-bezier(.2,.8,.2,1), bottom 0.7s cubic-bezier(.2,.8,.2,1), width 0.7s, opacity 0.5s; }
 @media (max-width: 700px) {
   header .chips { display: none; }

@@ -23,6 +23,8 @@
   let timer = 0;
 
   root.className = "brain-route-host";
+  root.dataset.dockFloor = "1";
+  root.setAttribute("data-desk-reserve", "");
   root.dataset.surface = "brain_badge";
   root.hidden = true;
   button.className = "brain-route-button";

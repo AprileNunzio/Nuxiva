@@ -124,7 +124,7 @@
     if (D.setVoiceOnly) D.setVoiceOnly(!!(stageZone && stageZone.voice));
     if (stageZone) {
       root.setProperty("--av-x", `${stageZone.cx}px`);
-      root.setProperty("--av-w", `${Math.max(260, stageZone.w)}px`);
+      root.setProperty("--av-w", `${Math.max(140, stageZone.w)}px`);
       root.setProperty("--av-bottom", `${Math.max(96, window.innerHeight - (stageZone.y + stageZone.h) - 58)}px`);
     } else { ["--av-x", "--av-w", "--av-bottom"].forEach((k) => root.removeProperty(k)); }
   };
