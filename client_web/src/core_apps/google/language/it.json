@@ -40,6 +40,12 @@
     "pending": "{n} collegamenti in attesa",
     "group_events": "Eventi",
     "group_mail": "Email",
-    "group_tasks": "Attività"
+    "group_tasks": "Attività",
+    "credentials_ready_title": "Credenziali OAuth",
+    "credentials_ready_help": "Le credenziali dell'app Google sono salvate. Se Google risponde «redirect_uri_mismatch», ricrea l'ID client come «App desktop» e sostituiscile qui.",
+    "credentials_add": "Inserisci le credenziali",
+    "credentials_edit": "Modifica le credenziali",
+    "credentials_clear": "Cancella le credenziali",
+    "credentials_clear_confirm": "Cancellare Client ID e Client Secret di Google? Gli account collegati smetteranno di sincronizzarsi finché non inserisci le nuove credenziali."
   }
 }

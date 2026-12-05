@@ -40,6 +40,12 @@
     "pending": "{n} links waiting",
     "group_events": "Events",
     "group_mail": "Mail",
-    "group_tasks": "Tasks"
+    "group_tasks": "Tasks",
+    "credentials_ready_title": "OAuth credentials",
+    "credentials_ready_help": "The Google app credentials are saved. If Google answers «redirect_uri_mismatch», recreate the client ID as «Desktop app» and replace them here.",
+    "credentials_add": "Enter credentials",
+    "credentials_edit": "Edit credentials",
+    "credentials_clear": "Delete credentials",
+    "credentials_clear_confirm": "Delete the Google Client ID and Client Secret? Linked accounts will stop syncing until you enter new credentials."
   }
 }

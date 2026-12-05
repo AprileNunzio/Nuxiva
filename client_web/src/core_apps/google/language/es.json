@@ -40,6 +40,12 @@
     "pending": "{n} vinculaciones en espera",
     "group_events": "Eventos",
     "group_mail": "Correo",
-    "group_tasks": "Tareas"
+    "group_tasks": "Tareas",
+    "credentials_ready_title": "Credenciales OAuth",
+    "credentials_ready_help": "Las credenciales de la app de Google están guardadas. Si Google responde «redirect_uri_mismatch», vuelve a crear el ID de cliente como «App de escritorio» y sustitúyelas aquí.",
+    "credentials_add": "Introducir credenciales",
+    "credentials_edit": "Modificar credenciales",
+    "credentials_clear": "Borrar credenciales",
+    "credentials_clear_confirm": "¿Borrar el Client ID y el Client Secret de Google? Las cuentas vinculadas dejarán de sincronizarse hasta que introduzcas nuevas credenciales."
   }
 }

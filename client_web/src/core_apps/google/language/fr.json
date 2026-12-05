@@ -40,6 +40,12 @@
     "pending": "{n} liaisons en attente",
     "group_events": "Événements",
     "group_mail": "E-mails",
-    "group_tasks": "Tâches"
+    "group_tasks": "Tâches",
+    "credentials_ready_title": "Identifiants OAuth",
+    "credentials_ready_help": "Les identifiants de l'application Google sont enregistrés. Si Google répond «redirect_uri_mismatch», recréez l'ID client comme «Application de bureau» et remplacez-les ici.",
+    "credentials_add": "Saisir les identifiants",
+    "credentials_edit": "Modifier les identifiants",
+    "credentials_clear": "Supprimer les identifiants",
+    "credentials_clear_confirm": "Supprimer le Client ID et le Client Secret Google ? Les comptes liés cesseront de se synchroniser jusqu'à la saisie de nouveaux identifiants."
   }
 }

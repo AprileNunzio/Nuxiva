@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Credenziali Google modificabili e cancellabili dal pannello",
+    "en": "Google credentials editable and removable from the panel",
+    "fr": "Identifiants Google modifiables et supprimables depuis le panneau",
+    "es": "Credenciales de Google editables y borrables desde el panel"
+  },
+  "fixes": [
+    {
+      "it": "Nella pagina Google del pannello 8080 compaiono sempre le credenziali OAuth con i pulsanti per modificarle o cancellarle, e la spiegazione di cosa fare se Google risponde «redirect_uri_mismatch». Prima si potevano inserire solo la prima volta.",
+      "en": "The Google page of the 8080 panel always shows the OAuth credentials with buttons to edit or delete them, and explains what to do when Google answers «redirect_uri_mismatch». Before, they could only be entered the first time.",
+      "fr": "La page Google du panneau 8080 affiche toujours les identifiants OAuth avec des boutons pour les modifier ou les supprimer, et explique quoi faire quand Google répond «redirect_uri_mismatch». Avant, on ne pouvait les saisir que la première fois.",
+      "es": "La página de Google del panel 8080 muestra siempre las credenciales OAuth con botones para modificarlas o borrarlas, y explica qué hacer cuando Google responde «redirect_uri_mismatch». Antes solo se podían introducir la primera vez."
+    }
+  ]
+}
