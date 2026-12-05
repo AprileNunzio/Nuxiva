@@ -96,7 +96,7 @@
   const detail = (obj) => (obj && typeof obj === "object" ? ` data-detail="${esc(JSON.stringify(obj).slice(0, 8000))}"` : "");
   const empty = (text) => `<div class="wk-empty">${esc(text)}</div>`;
   const resting = (el) => document.hidden || Boolean(el && el.closest(".widget.hidden, .widget.far"));
-  const ctx = { esc, mmss, resting, icon, head, bar, ring, pct, detail, plain, lines, pair, empty, str, num, arr, pick, stamp, fmt, when, ago, copy, locale, lang, speak: (t) => hooks.speak(t), now: () => Date.now() / 1000 };
+  const ctx = { esc, mmss, resting, icon, head, bar, ring, pct, detail, plain, lines, pair, empty, str, num, arr, pick, stamp, fmt, when, ago, copy, locale, lang, speak: (t) => hooks.speak(t), now: () => (window.NuxivaClock ? window.NuxivaClock.now() : Date.now() / 1000) };
   const i18n = () => window.NuxivaScopedI18n;
   const scopeOf = (id) => `widgets/${id}`;
   const COMMON = scopeOf("common");

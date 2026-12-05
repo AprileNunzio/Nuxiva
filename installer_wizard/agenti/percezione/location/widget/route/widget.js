@@ -45,7 +45,7 @@
       const map = sketch(d.path, d.a, d.b);
       if (!d.to && !d.duration && minutes === null) { el.innerHTML = `${ctx.head({ icon, label: mode || ctx.t("trip") })}${ctx.empty(ctx.tc("waiting"))}`; el.onclick = null; return; }
       const paint = () => {
-        const left = leave === null ? null : leave - Date.now() / 1000;
+        const left = leave === null ? null : leave - ctx.now();
         const urgency = left === null ? "" : left < 0 ? "bad" : left <= 600 ? "warn" : "";
         const chip = late ? ctx.t("delay", { n: Math.round(delay) }) : d.traffic ? ctx.t("clear") : "";
         el.innerHTML = `${ctx.head({ icon, label: mode || ctx.t("trip"), title: ctx.str(d.title, 80), chip, state: late ? "warn" : d.traffic ? "ok" : "", live: !!d.traffic })}

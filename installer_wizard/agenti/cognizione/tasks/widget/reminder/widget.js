@@ -30,7 +30,7 @@
       const more = ctx.arr(d.items ?? d.reminders, 12).map((o) => item(o, ctx)).filter((r) => r.text);
       if (!main.text && more.length) Object.assign(main, more.shift());
       const paint = () => {
-        const now = Date.now() / 1000;
+        const now = ctx.now();
         const left = main.at === null ? null : main.at - now;
         const late = left !== null && left < 0;
         const soon = left !== null && !late && left <= 900;

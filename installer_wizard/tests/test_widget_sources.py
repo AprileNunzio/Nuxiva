@@ -52,6 +52,32 @@ class TimersTest(unittest.TestCase):
         self.assertEqual(t.tick(2)[0], [])
 
 
+class TimerOwnerTest(unittest.TestCase):
+    def test_each_person_sees_and_stops_only_their_own_timers(self):
+        t = Timers()
+        t.add(60, "pasta", now=0, owner="user:nunzio")
+        t.add(60, "lavatrice", now=0, owner="display:abc")
+        t.add(60, "forno", now=0)
+        self.assertEqual(t.cancel("", now=1, owner="display:abc"), 2)
+        left = {i["label"] for i in t.tick(2)[0]}
+        self.assertEqual(left, {"pasta"})
+
+    def test_widget_is_published_once_per_owner(self):
+        import importlib
+        from unittest import mock
+        source = importlib.import_module("agenti.tasks.widget.timers.source")
+        shown, hidden = [], []
+        fake = mock.Mock(instances={"timers:display:old": {"id": "timers", "data": {}}})
+        fake.show.side_effect = lambda wid, data, key, ttl, owner: shown.append((key, owner, len(data["timers"])))
+        fake.hide.side_effect = lambda key: hidden.append(key)
+        items = [{"id": "a", "label": "pasta", "start": 0, "end": 60, "done": False, "owner": "user:nunzio"},
+                 {"id": "b", "label": "forno", "start": 0, "end": 60, "done": False, "owner": None}]
+        with mock.patch("agenti.desktop.desk.desk", fake):
+            source.publish(items)
+        self.assertEqual(sorted(shown), [("timers:casa", None, 1), ("timers:user:nunzio", "user:nunzio", 1)])
+        self.assertEqual(hidden, ["timers:display:old"])
+
+
 class SourcesTest(unittest.TestCase):
     def _widget(self, root: Path, wid: str, code: str | None, system: bool) -> dict:
         folder = root / wid

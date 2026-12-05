@@ -122,6 +122,13 @@ async def healthz():
     return {"ok": True, "phase": store.phase}
 
 
+@public_routes.get("/api/clock")
+@admin_routes.get("/api/clock")
+async def server_clock():
+    import time
+    return JSONResponse({"now": time.time()}, headers=NO_CACHE)
+
+
 @public_routes.get("/api/state")
 async def public_state(request: Request):
     snap, _, _ = viewer_entry(admin=False, remote=remote_display_scope(request), request=request)

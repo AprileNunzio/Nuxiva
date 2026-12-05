@@ -14,12 +14,16 @@ def clean_label(raw) -> str:
     return " ".join(_CONTROL.sub(" ", str(raw or "")).split())[:LABEL]
 
 
+def visible_to(item: dict, owner: str | None) -> bool:
+    return not item.get("owner") or not owner or item["owner"] == owner
+
+
 class Timers:
     def __init__(self) -> None:
         self._lock = threading.Lock()
         self._items: dict[str, dict] = {}
 
-    def add(self, seconds: float, label: str = "", now: float | None = None) -> dict:
+    def add(self, seconds: float, label: str = "", now: float | None = None, owner: str | None = None) -> dict:
         now = time.time() if now is None else now
         if not isinstance(seconds, (int, float)) or isinstance(seconds, bool) or not 1 <= seconds <= MAX_SECONDS:
             raise ValueError("timer.duration")
@@ -28,16 +32,17 @@ class Timers:
             if sum(1 for t in self._items.values() if not t["done"]) >= MAX_TIMERS:
                 raise OverflowError("timer.too_many")
             item = {"id": secrets.token_hex(4), "label": clean_label(label), "start": now, "end": now + float(seconds),
-                    "done": False, "rang": False}
+                    "done": False, "rang": False, "owner": owner or None}
             self._items[item["id"]] = item
             return dict(item)
 
-    def cancel(self, which: str = "", now: float | None = None) -> int:
+    def cancel(self, which: str = "", now: float | None = None, owner: str | None = None) -> int:
         now = time.time() if now is None else now
         wanted = clean_label(which).lower()
         with self._lock:
             self._sweep(now)
-            gone = [k for k, t in self._items.items() if not t["done"] and (not wanted or wanted in t["label"].lower() or k == wanted)]
+            gone = [k for k, t in self._items.items() if not t["done"] and visible_to(t, owner)
+                    and (not wanted or wanted in t["label"].lower() or k == wanted)]
             for k in gone:
                 del self._items[k]
             return len(gone)

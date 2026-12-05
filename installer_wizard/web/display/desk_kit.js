@@ -37,7 +37,7 @@
   const ago = (v) => {
     const s = stamp(v);
     if (s === null) return "";
-    const d = s - Date.now() / 1000, a = Math.abs(d);
+    const d = s - (window.NuxivaClock ? window.NuxivaClock.now() : Date.now() / 1000), a = Math.abs(d);
     const [n, unit] = a < 10 ? [0, "second"] : a < 50 ? [d, "second"] : a < 3000 ? [d / 60, "minute"] : a < 72000 ? [d / 3600, "hour"] : [d / 86400, "day"];
     return cached("r", { numeric: "auto", style: "short" }).format(Math.round(n), unit);
   };

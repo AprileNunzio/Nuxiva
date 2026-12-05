@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Timer con lo stesso orario su ogni schermo e visibili solo a chi li ha avviati",
+    "en": "Timers show the same time on every screen and only to whoever started them",
+    "fr": "Minuteurs à la même heure sur chaque écran et visibles seulement par qui les a lancés",
+    "es": "Temporizadores con la misma hora en cada pantalla y visibles solo para quien los inició"
+  },
+  "fixes": [
+    {
+      "it": "Ogni schermo (server, PC, telefono) allinea il proprio orologio a quello di Nuxiva, così timer, promemoria e partenze mostrano lo stesso tempo rimasto ovunque, anche se l'orologio del dispositivo è sbagliato.",
+      "en": "Every screen (server, PC, phone) aligns its clock with Nuxiva's, so timers, reminders and departures show the same remaining time everywhere, even when the device clock is wrong.",
+      "fr": "Chaque écran (serveur, PC, téléphone) aligne son horloge sur celle de Nuxiva : minuteurs, rappels et départs affichent le même temps restant partout, même si l'horloge de l'appareil est fausse.",
+      "es": "Cada pantalla (servidor, PC, teléfono) alinea su reloj con el de Nuxiva, así temporizadores, recordatorios y salidas muestran el mismo tiempo restante en todas partes, aunque el reloj del dispositivo esté mal."
+    },
+    {
+      "it": "Un timer appartiene a chi l'ha avviato: compare solo sui suoi schermi, l'avviso di fine suona lì e solo lui può fermarlo. I timer avviati senza una persona riconosciuta restano visibili a tutta la casa.",
+      "en": "A timer belongs to whoever started it: it appears only on their screens, the end alert sounds there and only they can stop it. Timers started without a recognised person stay visible to the whole home.",
+      "fr": "Un minuteur appartient à qui l'a lancé : il n'apparaît que sur ses écrans, l'alerte de fin sonne là et lui seul peut l'arrêter. Les minuteurs lancés sans personne reconnue restent visibles par toute la maison.",
+      "es": "Un temporizador pertenece a quien lo inició: aparece solo en sus pantallas, el aviso de fin suena allí y solo esa persona puede detenerlo. Los iniciados sin una persona reconocida siguen visibles para toda la casa."
+    }
+  ]
+}

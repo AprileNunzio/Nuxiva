@@ -14,7 +14,7 @@
   };
 
   function tick(el, list, ctx) {
-    const now = Date.now() / 1000;
+    const now = ctx.now();
     for (const t of list) {
       const left = t.done ? 0 : t.end - now;
       const frac = t.done ? 1 : Math.min(1, Math.max(0, (now - t.start) / (t.end - t.start)));
@@ -36,7 +36,7 @@
       if (!list.length) return "";
       const first = list[0];
       if (first.done) return { text: ctx.t("say_done", { name: first.label || ctx.t("unnamed") }), tone: "warn" };
-      return { text: ctx.t("say_left", { name: first.label || ctx.t("unnamed"), time: clock(first.end - Date.now() / 1000) }) };
+      return { text: ctx.t("say_left", { name: first.label || ctx.t("unnamed"), time: clock(first.end - ctx.now()) }) };
     },
     render(el, d, ctx) {
       impl.destroy(el);
