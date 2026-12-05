@@ -177,5 +177,33 @@ class ChatAmbiguityFastFailTest(unittest.TestCase):
         self.assertEqual(speech, "Promemoria salvato per domani alle 10.")
 
 
+    def test_ceo_guess_on_a_forbidden_connector_does_not_block_other_routes(self):
+        from agenti.authz import gate
+        called = {"agent": False}
+
+        async def fake_agent_answer(_text):
+            called["agent"] = True
+            return "Mappa di Roma mostrata.", {"mode": "focus"}
+
+        async def fake_core_call(_text):
+            return {"speech_output": "Non posso mostrare mappe.", "agent_id": "core_mock"}
+
+        denied = mock.Mock(allowed=False)
+        with mock.patch.object(understanding_router, "enabled", return_value=True),              mock.patch.object(understanding_router, "route", mock.AsyncMock(return_value=understanding_router.Decision())),              mock.patch.object(home_brain, "handle", mock.AsyncMock(return_value=None)),              mock.patch.object(actions_router, "handle", mock.AsyncMock(return_value=None)),              mock.patch.object(gate, "connector", side_effect=lambda name: denied if name == "maps" else mock.Mock(allowed=True)),              mock.patch.object(agent_cmd, "answer", fake_agent_answer):
+            result = asyncio.run(assistant._route("fammi vedere la mappa di Roma", fake_core_call, {"lang": "it"},
+                                                  mock.AsyncMock(return_value="maps")))
+        self.assertNotEqual(result.get("intent"), "authz")
+        self.assertTrue(called["agent"])
+
+    def test_forbidden_connector_claimed_by_understanding_is_still_refused(self):
+        from agenti.authz import gate
+        denied = mock.Mock(allowed=False)
+        decision = understanding_router.Decision(order=[("maps", 0.95)])
+        with mock.patch.object(understanding_router, "enabled", return_value=True),              mock.patch.object(understanding_router, "route", mock.AsyncMock(return_value=decision)),              mock.patch.object(gate, "connector", return_value=denied),              mock.patch.object(gate, "refusal", return_value="Non posso farlo."):
+            result = asyncio.run(assistant._route("quanto ci metto ad andare al lavoro", mock.AsyncMock(), {"lang": "it"},
+                                                  mock.AsyncMock(return_value="maps")))
+        self.assertEqual(result["intent"], "authz")
+
+
 if __name__ == "__main__":
     unittest.main()

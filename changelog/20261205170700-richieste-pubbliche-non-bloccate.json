@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Le richieste pubbliche non vengono bloccate dai permessi delle funzioni personali",
+    "en": "Public requests are not blocked by personal features' permissions",
+    "fr": "Les demandes publiques ne sont plus bloquées par les permissions des fonctions personnelles",
+    "es": "Las peticiones públicas ya no se bloquean por los permisos de las funciones personales"
+  },
+  "fixes": [
+    {
+      "it": "Se l'orchestratore indica una funzione personale che chi parla non può usare (per esempio le mappe con i tuoi percorsi), Nuxiva prova le altre strade, come la mappa pubblica di una città, invece di rispondere subito «non posso farlo». Le richieste davvero personali restano protette.",
+      "en": "When the orchestrator points to a personal feature the speaker may not use (for example maps with your routes), Nuxiva tries other ways, like the public map of a city, instead of replying «I can't do that» at once. Truly personal requests stay protected.",
+      "fr": "Quand l'orchestrateur désigne une fonction personnelle que la personne ne peut pas utiliser (par exemple les cartes avec vos trajets), Nuxiva essaie d'autres voies, comme la carte publique d'une ville, au lieu de répondre tout de suite «je ne peux pas». Les demandes vraiment personnelles restent protégées.",
+      "es": "Si el orquestador señala una función personal que quien habla no puede usar (por ejemplo los mapas con tus rutas), Nuxiva prueba otros caminos, como el mapa público de una ciudad, en lugar de responder enseguida «no puedo hacerlo». Las peticiones realmente personales siguen protegidas."
+    }
+  ]
+}

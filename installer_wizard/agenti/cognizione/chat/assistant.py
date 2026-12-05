@@ -304,7 +304,8 @@ async def _route(text: str, core_call, speech_lang: dict | None = None, hint=_no
     preferred = await hint()
     specialist = preferred.startswith(SPECIALIST)
     if preferred and not specialist:
-        domains = [preferred] + [d for d in domains if d != preferred]
+        if preferred in decision.domains or not _refused(preferred, started):
+            domains = [preferred] + [d for d in domains if d != preferred]
     if understanding.enabled() and domains and (refused := _refused(domains[0], started)):
         return refused
     for domain in domains:
