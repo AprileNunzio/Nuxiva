@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Il Motore CPU parte davvero dopo l'installazione",
+    "en": "The CPU engine really starts after installation",
+    "fr": "Le moteur CPU démarre vraiment après l'installation",
+    "es": "El motor CPU arranca de verdad tras la instalación"
+  },
+  "fixes": [
+    {
+      "it": "Il servizio del Motore CPU si fermava subito all'avvio perché le protezioni del servizio gli nascondevano le informazioni su memoria e processore, che servono a dimensionare il modello. Ora le vede, mentre restano nascosti gli altri processi del sistema.",
+      "en": "The CPU engine service stopped right at start because its sandbox hid the memory and processor information it needs to size the model. It can now see them, while the system's other processes stay hidden.",
+      "fr": "Le service du moteur CPU s'arrêtait dès le démarrage car ses protections lui cachaient les informations sur la mémoire et le processeur, nécessaires pour dimensionner le modèle. Il les voit désormais, tandis que les autres processus du système restent cachés.",
+      "es": "El servicio del motor CPU se detenía nada más arrancar porque sus protecciones le ocultaban la información de memoria y procesador que necesita para dimensionar el modelo. Ahora la ve, mientras los demás procesos del sistema siguen ocultos."
+    }
+  ]
+}
