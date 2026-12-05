@@ -164,16 +164,36 @@ async def display_voice_training_save(slug: str, request: Request):
     if not isinstance(body, dict):
         raise HTTPException(400, "Richiesta non valida")
     try:
-        result = voice_training.record(slug, body.get("lang"), body.get("answers"))
+        result = voice_training.record(slug, body.get("lang"), body.get("answers"), setup=body.get("setup") is True)
     except LookupError:
         raise HTTPException(404, "Persona non trovata")
     except ValueError as exc:
         raise HTTPException(400, str(exc))
+    voice_training.close_setup(slug)
     if store.voice_training.get("slug") == people.slugify(slug):
         store.voice_training = {}
         store.touch()
     store.event("INFO", f"Addestramento vocale di {slug} completato: {result['score']}% riconosciuto", "people")
     return result
+
+
+@public_routes.post("/api/people/{slug}/setup-view")
+async def display_setup_view(slug: str, request: Request):
+    """Face capture requested by the display during a guided user setup started by voice."""
+    require_display(request)
+    kind = str(request.query_params.get("kind", ""))
+    if kind not in voice_training.FACE_VIEWS:
+        raise HTTPException(400, "Tipo di vista non valido")
+    if not voice_training.setup_open(slug):
+        raise HTTPException(403, "Nessuna configurazione utente in corso")
+    profile = people.load(slug)
+    if not profile:
+        raise HTTPException(404, "Persona non trovata")
+    resp = await views._forward(f"/people/{people.slugify(slug)}/views/capture", {"kind": kind, "name": profile["name"]},
+                                None, 30)
+    if resp.status_code == 200:
+        store.event("INFO", f"Configurazione utente: vista {kind} acquisita per {profile['name']}", "people")
+    return resp
 
 
 @admin_routes.delete("/api/people/{slug}/voiceprint")

@@ -6,14 +6,28 @@ from pathlib import Path
 from config import STATE_DIR, read_env
 
 from agenti.chat import context as request_context
-from agenti.people import identity, voice_training
+from agenti.people import identity, people, voice_training
 
 PRINTS = Path("/var/lib/nuxiva/voiceprints")
 OFFERS = STATE_DIR / "voice_offers.json"
 OFFER_EVERY = 3 * 86400
 ENROLL = re.compile(r"\b(?:impara|registra|memorizza|riconosci)\b.{0,15}\b(?:la )?mia voce\b|\btest (?:di lettura|vocale)\b",
                     re.I)
+SETUP = re.compile(r"\b(?:avvia|inizia|fai|rifai|ripeti|ricomincia)\b.{0,12}\bconfigurazione\b.{0,12}\b(?:utente|"
+                   r"del (?:mio )?profilo|da zero|personale)\b|\bconfigurami da zero\b|\b(?:start|run) (?:the )?user setup\b",
+                   re.I)
+SLUG = re.compile(r"^[a-z0-9-]{1,40}$")
 FORGET = re.compile(r"\b(?:dimentica|cancella|elimina)\b.{0,15}\b(?:la )?mia voce\b", re.I)
+
+
+def corrected(slug: str, text: str) -> str:
+    """Fixes words the recogniser is known to mishear for this voice (learned while reading during setup)."""
+    if not slug or not SLUG.match(slug):
+        return text
+    try:
+        return voice_training.corrected(slug, text)
+    except (OSError, ValueError):
+        return text
 
 
 def status(slug: str) -> dict:
@@ -52,7 +66,43 @@ def offer(voice_known: bool | None) -> str:
             "Se desidera, mi dica «impara la mia voce» e facciamo un test di lettura di un minuto. È facoltativo.")
 
 
+def _setup_person() -> dict | None:
+    """Who the setup is for: the recognised voice, else the only known face, else a new profile for a stranger."""
+    voice = request_context.voice.get()
+    heard = people.load(voice) if voice else None
+    if heard:
+        return heard
+    here = identity.present()
+    if len(here) == 1:
+        return here[0]
+    if not here and identity.strangers() > 0:
+        profile = people.ensure(f"utente-{int(time.time())}", "Nuovo utente")
+        profile["auto"] = True
+        people.save(profile)
+        return profile
+    return None
+
+
+def setup(text: str) -> tuple[str, dict] | None:
+    if not SETUP.search(text):
+        return None
+    profile = _setup_person()
+    if not profile:
+        return ("Si metta da solo davanti alla webcam e ripeta «avvia configurazione utente»: "
+                "prima devo vedere chi sto configurando.", {"mode": "face"})
+    slug = profile["slug"]
+    forget(slug)
+    voice_training.open_setup(slug)
+    name = identity.first_name(profile) if not profile.get("auto") else ""
+    intro = f"Iniziamo da zero, {name}." if name else "Iniziamo da zero."
+    return (f"{intro} Prima guardi la webcam come le indico sullo schermo, poi legga ad alta voce le frasi e il testo "
+            "che compaiono: così imparo il suo volto, la sua voce e come pronuncia le parole.", session(profile, setup=True))
+
+
 def command(text: str) -> tuple[str, dict] | None:
+    configured = setup(text)
+    if configured:
+        return configured
     if not (ENROLL.search(text) or FORGET.search(text)):
         return None
     profile = identity.current(request_context.voice.get())
@@ -66,7 +116,8 @@ def command(text: str) -> tuple[str, dict] | None:
             "anche piano, a voce alta e da lontano, quando glielo indico: imparo la sua voce e come pronuncia il mio nome.", session(profile))
 
 
-def session(profile: dict) -> dict:
+def session(profile: dict, setup: bool = False) -> dict:
     lang = voice_training.language(profile.get("language") or read_env().get("NUXIVA_UI_LANG"))
+    steps = voice_training.setup_plan(lang) if setup else voice_training.plan(lang)
     return {"mode": "enroll", "train": True, "slug": profile["slug"], "name": identity.first_name(profile), "lang": lang,
-            "assistant": voice_training.get_assistant_name(), "plan": voice_training.plan(lang)}
+            "assistant": voice_training.get_assistant_name(), "plan": steps, "setup": setup}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "\"Avvia configurazione utente\": volto e voce da zero, con correzioni personali del parlato",
+    "en": "\"Start user setup\": face and voice from scratch, with personal speech corrections",
+    "fr": "« Lance la configuration utilisateur » : visage et voix depuis zéro, avec corrections personnelles",
+    "es": "\"Inicia la configuración de usuario\": cara y voz desde cero, con correcciones personales del habla"
+  },
+  "features": [
+    {
+      "it": "Dicendo \"avvia configurazione utente\" Nuxiva guida passo passo: acquisisce il volto da cinque angolazioni, poi fa leggere nomi, comandi e un testo di media lunghezza per calibrare la voce. Funziona anche per una persona nuova, che viene creata e potrà poi essere rinominata.",
+      "en": "Saying \"start user setup\" guides you step by step: the face is captured from five angles, then you read names, commands and a medium-length text to calibrate the voice. It also works for a new person, who is created and can be renamed later.",
+      "fr": "En disant « lance la configuration utilisateur », Nuxiva guide pas à pas : visage capturé sous cinq angles, puis lecture de noms, de commandes et d'un texte de longueur moyenne pour calibrer la voix. Fonctionne aussi pour une nouvelle personne.",
+      "es": "Diciendo \"inicia la configuración de usuario\" Nuxiva guía paso a paso: captura la cara desde cinco ángulos y luego hace leer nombres, órdenes y un texto de longitud media para calibrar la voz. También funciona para una persona nueva."
+    },
+    {
+      "it": "Le parole che il riconoscimento vocale sbaglia durante la lettura vengono ricordate e corrette automaticamente le volte successive per quella voce.",
+      "en": "Words the speech recogniser gets wrong during the reading are remembered and automatically corrected afterwards for that voice.",
+      "fr": "Les mots mal reconnus pendant la lecture sont mémorisés et corrigés automatiquement ensuite pour cette voix.",
+      "es": "Las palabras que el reconocimiento entiende mal durante la lectura se recuerdan y se corrigen automáticamente después para esa voz."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Le frasi inventate dal riconoscimento vocale nel rumore (\"Sottotitoli a cura di…\", \"Amara.org\") vengono scartate.",
+      "en": "Phrases the recogniser invents from noise (\"Subtitles by…\", \"Amara.org\") are discarded.",
+      "fr": "Les phrases inventées par la reconnaissance dans le bruit (« Sous-titres par… », « Amara.org ») sont ignorées.",
+      "es": "Las frases que el reconocimiento inventa con el ruido (\"Subtítulos por…\", \"Amara.org\") se descartan."
+    },
+    {
+      "it": "Le richieste esplicite di cercare online vanno sempre alla ricerca sul web, senza chiedere prima al modello.",
+      "en": "Explicit requests to search online always go to web research, without asking the model first.",
+      "fr": "Les demandes explicites de recherche en ligne vont toujours à la recherche web, sans consulter d'abord le modèle.",
+      "es": "Las peticiones explícitas de buscar en internet van siempre a la búsqueda web, sin preguntar antes al modelo."
+    }
+  ]
+}

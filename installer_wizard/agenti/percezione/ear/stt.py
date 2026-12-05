@@ -1,6 +1,7 @@
 import asyncio
 import logging
 import os
+import re
 import sys
 import time
 from collections import deque
@@ -227,8 +228,19 @@ def head(audio: np.ndarray) -> np.ndarray:
     return audio[:int(RATE * HEAD_SECONDS)]
 
 
+# Captions Whisper learned from subtitled videos and "hears" in silence or noise.
+CREDITS = re.compile(r"\b(?:sottotitoli|sottotitolazione|subtitles|subtítulos|sous-titres)\b[^.!?]{0,40}"
+                     r"(?:a cura|creati|revisione|by|por|par)[^.!?]*|amara\.org|\bqtss\b|thanks for watching"
+                     r"|grazie (?:per la|della) visione|iscriviti al canale|subscribe to (?:the|my) channel", re.I)
+
+
 def hallucination(text: str) -> bool:
-    return text.lower().strip(" .") in HALLUCINATIONS
+    if text.lower().strip(" .") in HALLUCINATIONS:
+        return True
+    if not CREDITS.search(text):
+        return False
+    rest = re.findall(r"\w+", CREDITS.sub(" ", text))
+    return len(rest) < 3
 
 
 REVIEW_MODELS: dict = {}

@@ -12,8 +12,8 @@ CACHE_MAX = 200
 TIMEOUT = 8.0
 cache: OrderedDict[str, tuple[float, bool]] = OrderedDict()
 FLIGHT = inflight.Flight()
-# Used only when the model cannot judge in time (slow or busy brain): an explicit
-# request to look something up, or to get the latest news, always needs a lookup.
+# An explicit request to look something up online, or to get the latest news, always
+# needs a lookup: the model is not asked (it may judge wrongly or not answer in time).
 EXPLICIT = re.compile(
     r"\b(?:cerca|cercami|trova|trovami|controlla|verifica)\b[^.?!]{0,40}\b(?:online|su internet|in rete|sul web|in internet|notizi\w*|news)\b"
     r"|\b(?:ultim[ei]|recenti)\s+notizi\w*|\bnotizi\w*\s+(?:di oggi|recenti|aggiornat\w*)"
@@ -34,6 +34,8 @@ def prompt(text: str) -> str:
 
 
 async def needs_lookup(text: str) -> bool:
+    if EXPLICIT.search(text):
+        return True
     key = inflight.key(text)
     hit = cache.get(key)
     if hit and time.time() - hit[0] < TTL:

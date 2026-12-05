@@ -154,6 +154,7 @@ async def assistant_chat(text: str, device: str, heard_lang: str | None = None, 
         study.engine.activity("chat")
     request_context.device.set(device)
     request_context.voice.set(heard.get("speaker") or "")
+    text = voice_id.corrected(heard.get("speaker") or "", text)
     principal = authz_resolve.for_request(device, heard.get("speaker") or "", text)
     act_as(principal)
     room = place_context.enter(principal.slug, principal.source, device)

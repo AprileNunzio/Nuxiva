@@ -1,9 +1,11 @@
 (() => {
   const D = window.NuxivaDisplay, { fmt } = D;
-  const KIND_KEYS = { wake: "enroll_kind_wake", command: "enroll_kind_command", reading: "enroll_kind_reading" };
+  const KIND_KEYS = { wake: "enroll_kind_wake", command: "enroll_kind_command", reading: "enroll_kind_reading",
+                      passage: "enroll_kind_passage", face: "enroll_kind_face" };
   const MAX_TRIES = 3;
   const START_DELAY = 3500;
   const NEXT_DELAY = 900;
+  const FACE_DELAY = 2500;
   const t = (key, params) => PageText.t("web/display", key, params);
   let session = null, seenRequest = "";
 
@@ -35,11 +37,11 @@
     const pct = Math.round((s.index / total) * 100);
     const n = s.note || { key: "enroll_hint", params: {}, tone: "" };
     box().innerHTML = `<div class="en-card">
-      <div class="en-head">${PageText.html("enroll_title", { name: s.name })}</div>
+      <div class="en-head">${PageText.html(s.setup ? "enroll_setup_title" : "enroll_title", { name: s.name })}</div>
       <div class="en-bar"><i style="width:${pct}%"></i></div>
       <div class="en-step">${PageText.html("enroll_step", { n: Math.min(s.index + 1, total), total })} · ${PageText.html(KIND_KEYS[item.kind] || KIND_KEYS.reading, { name: s.assistant })}</div>
       ${condition(item) ? `<div class="en-cond">${fmt.esc(condition(item))}</div>` : ""}
-      <div class="en-text">${fmt.esc(item.text)}</div>
+      <div class="en-text">${fmt.esc(item.kind === "face" ? t(`enroll_face_${item.view}`) : item.text)}</div>
       <div class="en-meter" aria-hidden="true"><i id="en-level"></i></div>
       ${s.heard ? `<div class="en-note">${PageText.html("enroll_heard", { text: s.heard })}</div>` : ""}
       <div class="en-note ${n.tone}">${PageText.html(n.key, n.params)}</div>
@@ -59,7 +61,37 @@
   }
 
   function expect() {
-    if (session && session.train) D.Ear.send({ type: "enroll_expect", kind: session.plan[session.index].kind });
+    if (!session) return;
+    if (session.plan[session.index].kind === "face") { faceStep(session); return; }
+    if (session.train) D.Ear.send({ type: "enroll_expect", kind: session.plan[session.index].kind });
+  }
+
+  async function faceStep(s) {
+    const item = s.plan[s.index];
+    note("enroll_face_hold");
+    await new Promise((done) => setTimeout(done, FACE_DELAY));
+    if (session !== s || s.plan[s.index] !== item) return;
+    try {
+      const r = await fetch(`/api/people/${encodeURIComponent(s.slug)}/setup-view?kind=${encodeURIComponent(item.view)}`, {
+        method: "POST", headers: { "X-Nuxiva-Request": "1" } });
+      if (!r.ok) throw new Error(`vista non acquisita (${r.status})`);
+      if (session !== s) return;
+      s.note = { key: "enroll_face_ok", params: {}, tone: "ok" };
+      s.pausing = true;
+      draw();
+      setTimeout(() => advance(true), NEXT_DELAY);
+    } catch (err) {
+      if (session !== s) return;
+      console.warn("Configurazione utente: vista del volto", err);
+      s.tries += 1;
+      if (s.tries >= MAX_TRIES) {
+        note("enroll_moving_on", {}, "warn");
+        setTimeout(() => advance(false), NEXT_DELAY * 2);
+        return;
+      }
+      note("enroll_face_retry", {}, "warn");
+      setTimeout(() => faceStep(s), NEXT_DELAY);
+    }
   }
 
   function levelNote(level) {
@@ -72,7 +104,7 @@
   async function save(s) {
     const r = await fetch(`/api/people/${encodeURIComponent(s.slug)}/voice-training`, {
       method: "POST", headers: { "Content-Type": "application/json", "X-Nuxiva-Request": "1" },
-      body: JSON.stringify({ lang: s.lang, answers: s.answers }) });
+      body: JSON.stringify({ lang: s.lang, answers: s.answers, setup: s.setup }) });
     if (!r.ok) throw new Error(`salvataggio non riuscito (${r.status})`);
     return r.json();
   }
@@ -121,6 +153,7 @@
       if (!plan.length) return false;
       const assistant = (window.NUXIVA_ASSISTANT && window.NUXIVA_ASSISTANT.name) || "";
       session = { slug: ui.slug, name: ui.name, assistant: ui.assistant || assistant, lang: ui.lang || "it", train: !!ui.train,
+                  setup: ui.setup === true,
                   plan, index: 0, tries: 0, answers: [], heard: "", note: { key: "enroll_get_ready", params: {}, tone: "" } };
       draw();
       setTimeout(() => {
@@ -141,6 +174,7 @@
       if (!("heard" in ev) && session.started === undefined) { session.started = ev.count || 0; return; }
       if (session.pausing) return;
       const item = session.plan[session.index];
+      if (item.kind === "face") return;
       if (session.train) session.heard = ev.heard || "";
       if (!ev.ok) {
         session.tries += 1;

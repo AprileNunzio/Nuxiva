@@ -21,6 +21,13 @@ class GroundingFallbackTest(unittest.TestCase):
         self.assertFalse(self.judge("come si fa la pizza napoletana?"))
         self.assertFalse(self.judge("cerca il file del preventivo"))
 
+    def test_explicit_searches_do_not_wait_for_the_model(self):
+        grounding.cache.clear()
+        judge = mock.AsyncMock(return_value={"lookup": False})
+        with mock.patch.object(grounding, "generate", judge):
+            self.assertTrue(asyncio.run(grounding.needs_lookup("cerca online le ultime notizie su SpaceX")))
+        judge.assert_not_called()
+
     def test_the_fallback_is_not_cached(self):
         with mock.patch.object(grounding, "generate", mock.AsyncMock(side_effect=BrainUnavailable("busy"))):
             grounding.cache.clear()

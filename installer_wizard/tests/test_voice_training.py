@@ -72,10 +72,10 @@ class RecordTest(unittest.TestCase):
 
     def answers(self):
         plan = voice_training.plan("it")
-        heard = {"wake": "nu xiva", "command": "", "reading": "testo letto"}
+        heard = {"wake": "nu xiva", "command": "", "reading": "testo letto", "passage": ""}
         out = []
         for i, item in enumerate(plan):
-            said = item["text"] if item["kind"] == "command" else heard[item["kind"]]
+            said = item["text"] if item["kind"] in ("command", "passage") else heard[item["kind"]]
             out.append({"index": i, "heard": said, "level": {"rms": 0.07, "peak": 0.99, "clipping": 0.05, "advice": "lower"}})
         return out
 
@@ -113,6 +113,95 @@ class RecordTest(unittest.TestCase):
         with mock.patch("agenti.people.api.require_display"), self.assertRaises(HTTPException) as caught:
             asyncio.run(api.display_voice_training_save("nunzio", request))
         self.assertEqual(caught.exception.status_code, 413)
+
+
+
+class SetupTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.patch = mock.patch.object(people, "PEOPLE_DIR", Path(self.tmp.name))
+        self.patch.start()
+        people.ensure("nunzio", "Nunzio")
+
+    def tearDown(self):
+        self.patch.stop()
+        self.tmp.cleanup()
+        voice_training.SETUPS.clear()
+
+    def test_the_setup_plan_captures_the_face_then_calibrates_the_voice_with_a_passage(self):
+        steps = voice_training.setup_plan("it")
+        self.assertEqual([s["view"] for s in steps if s["kind"] == "face"], list(voice_training.FACE_VIEWS))
+        self.assertEqual(steps[len(voice_training.FACE_VIEWS):], voice_training.plan("it"))
+        passage = " ".join(s["text"] for s in steps if s["kind"] == "passage")
+        self.assertGreaterEqual(len(passage.split()), 60)
+
+    def test_a_passage_counts_only_when_most_words_are_understood(self):
+        item = {"kind": "passage", "text": "Ogni mattina preparo il caffè e apro le finestre di casa."}
+        self.assertTrue(voice_training.evaluate(item, "ogni mattina preparo il caffe e apro le finestre di casa")["ok"])
+        self.assertFalse(voice_training.evaluate(item, "ogni mattina")["ok"])
+
+    def test_mistakes_heard_while_reading_correct_later_transcripts(self):
+        results = [{"said": "Vorrei sapere che tempo farà domani pomeriggio e se devo portare l'ombrello.",
+                    "heard": "Vorrei sapere che tempo fara domani pomerigio e se devo portare lombrello"},
+                   {"said": "accendi la luce", "heard": "accendi la voce"}]
+        found = voice_training.corrections(results)
+        self.assertIn({"heard": "pomerigio", "said": "pomeriggio"}, found)
+        self.assertNotIn("voce", [f["heard"] for f in found])
+        profile = people.load("nunzio")
+        profile["voice_training"] = {"corrections": found}
+        people.save(profile)
+        self.assertEqual(voice_training.corrected("nunzio", "Domani pomerigio porto Lombrello"),
+                         "Domani pomeriggio porto L'ombrello")
+        self.assertEqual(voice_training.corrected("nunzio", "la mia voce"), "la mia voce")
+        self.assertEqual(voice_training.corrected("", "pomerigio"), "pomerigio")
+
+    def test_setup_answers_use_the_setup_plan_and_skip_face_steps(self):
+        steps = voice_training.setup_plan("it")
+        first_voice = len(voice_training.FACE_VIEWS)
+        result = voice_training.record("nunzio", "it", [{"index": first_voice, "heard": "nu xiva"}], setup=True)
+        self.assertEqual(result["wake_variants"], ["nuxiva"])
+        with self.assertRaises(ValueError):
+            voice_training.record("nunzio", "it", [{"index": 0, "heard": "x"}], setup=True)
+        self.assertEqual(steps[0]["kind"], "face")
+
+    def test_face_capture_is_allowed_only_while_a_setup_is_open(self):
+        self.assertFalse(voice_training.setup_open("nunzio"))
+        voice_training.open_setup("nunzio", now=1000.0)
+        self.assertTrue(voice_training.setup_open("nunzio", now=1001.0))
+        self.assertFalse(voice_training.setup_open("nunzio", now=1000.0 + voice_training.SETUP_SECONDS + 1))
+        voice_training.close_setup("nunzio")
+        self.assertFalse(voice_training.setup_open("nunzio", now=1001.0))
+
+    def test_the_display_cannot_capture_a_face_without_a_setup(self):
+        request = mock.Mock(query_params={"kind": "front"})
+        with mock.patch("agenti.people.api.require_display"), self.assertRaises(HTTPException) as caught:
+            asyncio.run(api.display_setup_view("nunzio", request))
+        self.assertEqual(caught.exception.status_code, 403)
+        bad = mock.Mock(query_params={"kind": "body"})
+        with mock.patch("agenti.people.api.require_display"), self.assertRaises(HTTPException) as caught:
+            asyncio.run(api.display_setup_view("nunzio", bad))
+        self.assertEqual(caught.exception.status_code, 400)
+
+
+class SetupCommandTest(unittest.TestCase):
+    def test_the_spoken_command_starts_a_full_setup(self):
+        from agenti.chat import voice_id
+        for text in ("avvia configurazione utente", "Nuxiva, avvia la configurazione utente", "rifai la configurazione da zero"):
+            with self.subTest(text=text):
+                self.assertTrue(voice_id.SETUP.search(text))
+        self.assertFalse(voice_id.SETUP.search("avvia la configurazione del router"))
+        profile = {"slug": "nunzio", "name": "Nunzio", "first_name": "Nunzio"}
+        with mock.patch.object(voice_id, "_setup_person", return_value=profile), \
+                mock.patch.object(voice_id, "forget") as forget:
+            reply, ui = voice_id.setup("avvia configurazione utente")
+        forget.assert_called_once_with("nunzio")
+        self.assertTrue(ui["setup"])
+        self.assertEqual(ui["plan"][0]["kind"], "face")
+        self.assertTrue(voice_training.setup_open("nunzio"))
+        voice_training.SETUPS.clear()
+        with mock.patch.object(voice_id, "_setup_person", return_value=None):
+            reply, ui = voice_id.setup("avvia configurazione utente")
+        self.assertEqual(ui, {"mode": "face"})
 
 
 if __name__ == "__main__":
