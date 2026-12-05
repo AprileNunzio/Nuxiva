@@ -27,8 +27,11 @@ def units(text: str) -> float:
     return len(CJK.sub(" ", cleaned).split()) + wide / 2
 
 
+QUESTION_MARKS = ("?", "？", "؟", ";", "՞", "፧")
+
+
 def standalone_question(text: str) -> bool:
     cleaned = " ".join(str(text or "").split())
-    if not cleaned or units(cleaned) > limit():
+    if not cleaned or units(cleaned) > limit() or not cleaned.endswith(QUESTION_MARKS):
         return False
     return len(measure.sentences(cleaned)) <= 1

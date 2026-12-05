@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "La corsia rapida risponde solo alle domande",
+    "en": "The fast lane answers only questions",
+    "fr": "La voie rapide ne répond qu'aux questions",
+    "es": "El carril rápido responde solo a preguntas"
+  },
+  "fixes": [
+    {
+      "it": "Comandi e affermazioni come «metti un timer», «il mio cane si chiama Rex» o un saluto non passano più dalla corsia rapida, che con modelli locali meno precisi inventava risposte invece di avviare il timer o ricordare: vanno al percorso completo con strumenti e memoria.",
+      "en": "Commands and statements like «set a timer», «my dog is called Rex» or a greeting no longer go through the fast lane, which with less precise local models made up answers instead of starting the timer or remembering: they take the full path with tools and memory.",
+      "fr": "Les commandes et affirmations comme «lance un minuteur», «mon chien s'appelle Rex» ou une salutation ne passent plus par la voie rapide, qui avec des modèles locaux moins précis inventait des réponses au lieu de lancer le minuteur ou de mémoriser : elles suivent le parcours complet avec outils et mémoire.",
+      "es": "Órdenes y afirmaciones como «pon un temporizador», «mi perro se llama Rex» o un saludo ya no pasan por el carril rápido, que con modelos locales menos precisos inventaba respuestas en lugar de iniciar el temporizador o recordar: van al recorrido completo con herramientas y memoria."
+    }
+  ]
+}

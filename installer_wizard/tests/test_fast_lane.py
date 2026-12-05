@@ -27,6 +27,10 @@ class GateTest(unittest.TestCase):
         self.assertFalse(gate.standalone_question("Ho una domanda. Qual è la capitale?"))
         self.assertFalse(gate.standalone_question("日本の首都はどこですか？東京の人口はどれくらいですか？"))
 
+    def test_commands_and_statements_never_take_the_lane(self):
+        for text in ("metti un timer di 3 minuti", "il mio cane si chiama Rex", "ciao", "turn on the lights"):
+            self.assertFalse(gate.standalone_question(text), text)
+
     def test_limit_is_tunable(self):
         text = "one two three four five six seven eight"
         with mock.patch.dict("os.environ", {"NUXIVA_FAST_LANE_UNITS": "4"}):
