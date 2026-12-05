@@ -65,12 +65,18 @@
           ${steps ? `<div class="rm-steps-title dim">${PageText.html("route_directions")}</div><ol class="rm-steps">${steps}</ol>` : ""}
         </div></div>`;
     },
+    placemap(p) {
+      const d = p.data || {};
+      return `<div class="rm-wrap"><div class="rm-map" data-place></div>
+        <div class="rm-side"><div class="rm-dest">${fmt.esc(d.title || "")}</div>
+          ${d.detail ? `<div class="rm-from dim">${fmt.esc(d.detail)}</div>` : ""}</div></div>`;
+    },
     code: (p) => `<div class="p-code"><div class="p-code-head"><span class="p-code-lang">${p.language ? fmt.esc(p.language) : PageText.html("code_text")}</span>
       <span class="dim">${PageText.html("code_lines", { n: String(p.content || "").split("\n").length })}</span><button class="p-code-copy" type="button" data-i18n="code_copy"></button></div>
       <pre><code>${fmt.esc(p.content || "")}</code></pre></div>`,
     kv: (p) => `<div class="p-list">${Object.entries(p.data || {}).map(([k, v]) => row(fmt.esc(k), fmt.esc(v))).join("")}</div>`,
   };
-  const WIDE = { forecast: 1, text: 1, routemap: 1 };
+  const WIDE = { forecast: 1, text: 1, routemap: 1, placemap: 1 };
   let leaflet = null;
   const loadLeaflet = () => leaflet || (leaflet = new Promise((ok, ko) => {
     const v = window.NUXIVA_ASSET_V ? `?v=${window.NUXIVA_ASSET_V}` : "";
@@ -96,6 +102,20 @@
     code(el, p) {
       const b = el.querySelector(".p-code-copy");
       if (b) b.addEventListener("click", (e) => { e.stopPropagation(); copyText(p.content || "", b); });
+    },
+    async placemap(el, p) {
+      const d = p.data || {}, box = el.querySelector("[data-place]");
+      const lat = Number(d.lat), lon = Number(d.lon);
+      if (!box || !Number.isFinite(lat) || !Number.isFinite(lon)) { if (box) box.classList.add("rm-none"); return; }
+      try {
+        const L = await loadLeaflet();
+        const map = L.map(box, { zoomControl: false, attributionControl: true, fadeAnimation: false });
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+          { maxZoom: 19, className: "rm-tiles", attribution: "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a> (ODbL)" }).addTo(map);
+        L.circleMarker([lat, lon], { radius: 9, color: "#fff", weight: 2, fillColor: "#ff4d6a", fillOpacity: 1 }).addTo(map);
+        map.setView([lat, lon], Math.min(19, Math.max(3, Number(d.zoom) || 12)));
+        setTimeout(() => map.invalidateSize(), 400);
+      } catch (err) { box.classList.add("rm-none"); }
     },
     async routemap(el, p) {
       const d = p.data || {}, box = el.querySelector("[data-route]");

@@ -20,7 +20,7 @@ TOOLS: dict[str, Risk] = {
     "music_outputs": Risk.INFO, "list_timers": Risk.INFO, "set_timer": Risk.HOME, "cancel_timer": Risk.HOME,
     "list_reminders": Risk.PERSONAL, "set_reminder": Risk.PERSONAL, "cancel_reminder": Risk.PERSONAL,
     "what_i_am_doing": Risk.HOME, "team_health": Risk.HOME, "nuxiva_ideas": Risk.HOME, "nuxiva_proactive": Risk.HOME,
-    "what_i_learned": Risk.PERSONAL,
+    "what_i_learned": Risk.PERSONAL, "show_map": Risk.HOME,
     "show_widget": Risk.HOME, "show_image": Risk.HOME, "show_gallery": Risk.HOME, "show_web": Risk.HOME, "show_feed": Risk.HOME, "hide_widget": Risk.HOME, "move_widget": Risk.HOME, "avatar": Risk.HOME,
     "show_model": Risk.HOME, "run_automation": Risk.FILES, "toggle_automation": Risk.FILES, "emit_event": Risk.FILES,
     "agent_tell": Risk.FILES, "agent_ask": Risk.HOME, "ceo_delegate": Risk.FILES, "close_camera": Risk.HOME, "music_control": Risk.HOME,

@@ -1952,6 +1952,29 @@
    ]
   },
   {
+   "id": "show_map",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show a map of any place on the display using OpenStreetMap.",
+   "inputs": [
+    {
+     "name": "place",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read",
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
    "id": "show_image",
    "version": 1,
    "origin": "local",

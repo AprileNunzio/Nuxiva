@@ -64,4 +64,10 @@ async def answer(text: str) -> tuple[str, dict]:
         if NO.search(text):
             return await agent.confirm(False), {"mode": "face"}
         agent.drop_pending()
-    return await agent.run(text), {"mode": "face"}
+    from agenti.agent import registry
+    slot = registry.PRESENTED.set([])
+    try:
+        speech = await agent.run(text)
+        return speech, registry.presented() or {"mode": "face"}
+    finally:
+        registry.PRESENTED.reset(slot)

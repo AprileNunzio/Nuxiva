@@ -6,9 +6,23 @@ from contextvars import ContextVar
 TOOLS: dict[str, dict] = {}
 REQUEST: ContextVar[str] = ContextVar("agent_request", default="")
 USED: ContextVar[list | None] = ContextVar("agent_used_tools", default=None)
+PRESENTED: ContextVar[list | None] = ContextVar("agent_presented_ui", default=None)
 RECURRING = re.compile(r"\b(automazion\w*|ogni|tutti\s+i|tutte\s+le|quando|appena|se\s+\w+|alle\s+\d|alle\s+ore|"
                        r"domani|stasera|stanotte|più\s+tardi|tra\s+\d+|fra\s+\d+|ricordami|programm\w*|pianific\w*|"
                        r"routine|sempre|ogni\s+volta)\b", re.I)
+
+
+def present(ui: dict) -> bool:
+    slot = PRESENTED.get()
+    if slot is None or not isinstance(ui, dict):
+        return False
+    slot.append(ui)
+    return True
+
+
+def presented() -> dict | None:
+    slot = PRESENTED.get()
+    return slot[-1] if slot else None
 
 
 def asked_for_recurring() -> bool:

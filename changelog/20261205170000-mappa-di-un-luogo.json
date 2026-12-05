@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Mappa di qualsiasi luogo sullo schermo",
+    "en": "Map of any place on screen",
+    "fr": "Carte de n'importe quel lieu à l'écran",
+    "es": "Mapa de cualquier lugar en pantalla"
+  },
+  "features": [
+    {
+      "it": "Chiedendo di vedere un luogo sulla mappa (una città, una via, un monumento) Nuxiva lo cerca con OpenStreetMap e lo mostra sullo schermo, in qualunque lingua, senza account né chiavi.",
+      "en": "When you ask to see a place on the map (a city, a street, a landmark) Nuxiva finds it with OpenStreetMap and shows it on screen, in any language, with no account or keys.",
+      "fr": "Quand on demande de voir un lieu sur la carte (une ville, une rue, un monument), Nuxiva le trouve avec OpenStreetMap et l'affiche à l'écran, dans toutes les langues, sans compte ni clé.",
+      "es": "Al pedir ver un lugar en el mapa (una ciudad, una calle, un monumento) Nuxiva lo busca con OpenStreetMap y lo muestra en pantalla, en cualquier idioma, sin cuenta ni claves."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Ogni strumento dell'assistente può ora mostrare il proprio risultato a tutto schermo, non solo come risposta a voce.",
+      "en": "Every assistant tool can now show its result full screen, not only as a spoken answer.",
+      "fr": "Chaque outil de l'assistant peut maintenant afficher son résultat en plein écran, pas seulement comme réponse vocale.",
+      "es": "Cada herramienta del asistente puede ahora mostrar su resultado a pantalla completa, no solo como respuesta hablada."
+    }
+  ]
+}
