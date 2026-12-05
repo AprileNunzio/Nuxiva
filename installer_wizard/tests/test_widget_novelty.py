@@ -91,3 +91,48 @@ class RotationTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SeenTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.clock = Clock()
+        self.path = Path(self.temp.name) / "n.json"
+
+    def make(self):
+        return Novelty(self.path, lambda: self.clock.day, lambda: self.clock.now)
+
+    def test_content_seen_long_enough_is_not_shown_again_until_it_changes(self):
+        from agenti.desktop.novelty import SEEN_SECONDS
+        novelty = self.make()
+        novelty.tick([("power", "lavatrice", False)], SEEN_SECONDS - 1)
+        self.assertFalse(novelty.exhausted("power", "lavatrice"))
+        novelty.tick([("power", "lavatrice", False)], 2)
+        self.assertTrue(novelty.exhausted("power", "lavatrice"))
+        self.assertFalse(novelty.exhausted("power", "frigorifero"))
+
+    def test_seen_content_survives_restarts_and_new_days(self):
+        from agenti.desktop.novelty import SEEN_SECONDS
+        novelty = self.make()
+        novelty.tick([("power", "lavatrice", False)], SEEN_SECONDS)
+        novelty.save()
+        self.clock.day = "2026-10-23"
+        self.assertTrue(self.make().exhausted("power", "lavatrice"))
+
+    def test_live_widgets_are_never_exhausted(self):
+        from agenti.desktop.novelty import SEEN_SECONDS
+        novelty = self.make()
+        novelty.tick([("clock", "a", True)], SEEN_SECONDS * 10)
+        self.assertFalse(novelty.exhausted("clock", "a"))
+
+    def test_desk_drops_optional_widgets_already_seen(self):
+        from unittest import mock
+        desk = Desk.__new__(Desk)
+        desk.novelty = self.make()
+        seen = {"id": "power", "key": "power", "priority": 50, "shown_at": 1.0, "data": {"x": 1}}
+        fresh = {"id": "news", "key": "news", "priority": 40, "shown_at": 2.0, "data": {"y": 1}}
+        urgent = {"id": "alarm", "key": "alarm", "priority": 90, "shown_at": 3.0, "data": {}, "urgent": True}
+        desk.novelty.exhausted = mock.Mock(side_effect=lambda wid, sig: wid in ("power", "alarm"))
+        kept = [i["id"] for i in desk._rotate([dict(seen), dict(fresh), dict(urgent)])]
+        self.assertEqual(kept, ["alarm", "news"])

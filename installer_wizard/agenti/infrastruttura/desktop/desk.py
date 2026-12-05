@@ -308,7 +308,8 @@ class Desk:
             item["rank"] = item["priority"] if self._forced(item) else item["priority"] - self.novelty.penalty(item["id"])
         items.sort(key=lambda x: (self._forced(x) is False, -x["rank"], -x["shown_at"]))
         forced = [i for i in items if self._forced(i)]
-        optional = [i for i in items if not self._forced(i)][:AUTO_CAP]
+        optional = [i for i in items if not self._forced(i)
+                    and (i.get("refresh") or not self.novelty.exhausted(i["id"], self._sig(i.get("data"))))][:AUTO_CAP]
         return forced + optional
 
     def sweep_private(self) -> bool:

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "I widget già visti non tornano finché non cambiano",
+    "en": "Widgets already seen do not come back until they change",
+    "fr": "Les widgets déjà vus ne reviennent pas tant qu'ils ne changent pas",
+    "es": "Los widgets ya vistos no vuelven hasta que cambian"
+  },
+  "fixes": [
+    {
+      "it": "Un avviso o una scheda proposta da Nuxiva che è rimasta sullo schermo per un minuto e mezzo non viene riproposta, nemmeno il giorno dopo o dopo un riavvio, finché il suo contenuto non cambia. Restano sempre visibili i widget aperti su richiesta, gli avvisi urgenti e quelli che si aggiornano dal vivo.",
+      "en": "A notice or card Nuxiva proposed that stayed on screen for a minute and a half is not shown again, not even the next day or after a restart, until its content changes. Widgets opened on request, urgent alerts and live-updating widgets always stay visible.",
+      "fr": "Un avis ou une fiche proposés par Nuxiva restés une minute et demie à l'écran ne sont plus reproposés, même le lendemain ou après un redémarrage, tant que leur contenu ne change pas. Les widgets ouverts sur demande, les alertes urgentes et ceux mis à jour en direct restent toujours visibles.",
+      "es": "Un aviso o una ficha propuestos por Nuxiva que estuvieron minuto y medio en pantalla no se vuelven a mostrar, ni al día siguiente ni tras un reinicio, hasta que cambie su contenido. Los widgets abiertos a petición, los avisos urgentes y los que se actualizan en vivo siguen siempre visibles."
+    }
+  ]
+}
