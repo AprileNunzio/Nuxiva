@@ -1,6 +1,6 @@
 use agency_domain::{ProjectId, ProjectStatus, ReviewCheckpoint, TaskId, TaskStatus};
 use agency_scheduler::capacity;
-use agency_scheduler::leases::{JobLease, Owner};
+use agency_scheduler::leases::{JobLease, LeaseError, Owner};
 use serde_json::{Value, json};
 
 use crate::engine::projects::settle;
@@ -82,6 +82,11 @@ impl Engine {
             TaskAction::Cancel => t.cancel(),
             TaskAction::Interrupt => t.interrupt(),
         });
+        if args.action == TaskAction::Interrupt {
+            if let Some(lease) = state.leases.get_mut(task) {
+                let _ = lease.revoke(&owner);
+            }
+        }
         let exhausted = matches!(
             outcome,
             Err(agency_planner::PlanError::Domain(
@@ -194,20 +199,15 @@ impl Engine {
                 account: id.as_str().to_string(),
             };
             let now = now_ms();
+            let mut launched = Vec::new();
             for task in &picks {
+                // A dispatchable task has no live worker: any lease still on it
+                // is orphaned (crash, restart, interrupt) and must not block it.
+                let Ok(lease) = reclaim(&mut state.leases, task, &owner, now) else {
+                    continue;
+                };
                 state.graph.update(task, agency_domain::Task::start)?;
-                let job_lease = state
-                    .leases
-                    .entry(task.clone())
-                    .or_insert_with(|| JobLease::new(owner.clone()));
-                let worker_id = format!(
-                    "agent-{}-g{}",
-                    task,
-                    job_lease.generation().saturating_add(1)
-                );
-                let lease = job_lease
-                    .assign(&owner, worker_id, now, LEASE_DURATION_MS)
-                    .map_err(|e| AgencyError::BadRequest(e.to_string()))?;
+                launched.push(task.clone());
                 started.push(json!({
                     "project": id,
                     "task": task,
@@ -216,6 +216,7 @@ impl Engine {
                     "expires_at": lease.expires_at,
                 }));
             }
+            let picks = launched;
             room = room.saturating_sub(picks.len());
             if !picks.is_empty() {
                 self.persist(&id)?;
@@ -223,5 +224,29 @@ impl Engine {
             }
         }
         Ok(json!({ "started": started, "capacity": limit }))
+    }
+}
+
+/// Assigns a fresh lease to a task that is about to start, first clearing any
+/// lease left behind by a worker that no longer exists.
+fn reclaim(
+    leases: &mut std::collections::BTreeMap<TaskId, JobLease>,
+    task: &TaskId,
+    owner: &Owner,
+    now: u64,
+) -> Result<agency_scheduler::leases::Lease, LeaseError> {
+    let job_lease = leases
+        .entry(task.clone())
+        .or_insert_with(|| JobLease::new(owner.clone()));
+    if job_lease.lease().is_some() {
+        job_lease.revoke(owner)?;
+    }
+    let worker = |l: &JobLease| format!("agent-{}-g{}", task, l.generation().saturating_add(1));
+    match job_lease.assign(owner, worker(job_lease), now, LEASE_DURATION_MS) {
+        Err(LeaseError::Completed) => {
+            *job_lease = JobLease::new(owner.clone());
+            job_lease.assign(owner, worker(job_lease), now, LEASE_DURATION_MS)
+        }
+        other => other,
     }
 }

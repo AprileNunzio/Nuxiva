@@ -190,3 +190,26 @@ fn rejected_task_update_preserves_project_snapshot() -> Result<(), AgencyError> 
     assert_eq!(before, after);
     Ok(())
 }
+
+#[test]
+fn interrupted_task_is_dispatched_again_with_a_new_lease() -> Result<(), AgencyError> {
+    let sandbox = Sandbox::new("redispatch")?;
+    let mut engine = Engine::open(sandbox.config(), HOST)?;
+    create(&mut engine)?;
+    plan(&mut engine)?;
+    let first = call(&mut engine, json!({"op": "dispatch"}))?;
+    assert_eq!(at(&first, "/started/0/task"), "design");
+    call(
+        &mut engine,
+        json!({"op": "task_update", "project": "shop", "task": "design", "action": "interrupt"}),
+    )?;
+    let second = call(&mut engine, json!({"op": "dispatch"}))?;
+    let started = at(&second, "/started");
+    let design = started
+        .as_array()
+        .and_then(|s| s.iter().find(|t| at(t, "/task") == "design"))
+        .cloned()
+        .unwrap_or(Value::Null);
+    assert!(at(&design, "/generation").as_u64().unwrap_or(0) >= 2);
+    Ok(())
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "I progetti dell'Agenzia non restano più fermi allo 0%",
+    "en": "Agency projects no longer stay stuck at 0%",
+    "fr": "Les projets de l'Agence ne restent plus bloqués à 0 %",
+    "es": "Los proyectos de la Agencia ya no se quedan parados en el 0 %"
+  },
+  "fixes": [
+    {
+      "it": "Dopo un riavvio o un'interruzione, i compiti di un progetto vengono riassegnati agli agenti invece di restare bloccati da un incarico precedente ormai scaduto.",
+      "en": "After a restart or an interruption, project tasks are handed to agents again instead of staying blocked by an earlier, expired assignment.",
+      "fr": "Après un redémarrage ou une interruption, les tâches d'un projet sont de nouveau confiées aux agents au lieu de rester bloquées par une affectation précédente expirée.",
+      "es": "Tras un reinicio o una interrupción, las tareas de un proyecto se vuelven a asignar a los agentes en lugar de quedar bloqueadas por una asignación anterior ya caducada."
+    },
+    {
+      "it": "Un compito che non si riesce ad assegnare non blocca più l'avvio di tutti gli altri compiti.",
+      "en": "A task that cannot be assigned no longer prevents every other task from starting.",
+      "fr": "Une tâche impossible à affecter n'empêche plus toutes les autres de démarrer.",
+      "es": "Una tarea que no se puede asignar ya no impide que arranquen todas las demás."
+    }
+  ]
+}
