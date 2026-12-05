@@ -19,12 +19,12 @@ class VisualCeoTest(unittest.TestCase):
         with mock.patch("agenti.brain.llm.generate", fake):
             self.assertEqual(asyncio.run(ceo.choose("una nuvola")), "gaussian_splat")
 
-    def test_choose_returns_none_on_model_error(self):
+    def test_choose_defers_when_the_brain_cannot_decide(self):
         async def broken(*_a, **_k):
             raise RuntimeError("down")
 
         with mock.patch("agenti.brain.llm.generate", broken):
-            self.assertIsNone(asyncio.run(ceo.choose("una nuvola")))
+            self.assertEqual(asyncio.run(ceo.choose("il meteo dei prossimi giorni")), ceo.DEFER)
 
     def test_live_data_requests_are_deferred_to_other_capabilities(self):
         self.assertEqual(ceo.parse({"engine": "defer"}), ceo.DEFER)

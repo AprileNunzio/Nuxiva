@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Meteo e mappe non diventano particelle quando il cervello non risponde",
+    "en": "Weather and maps do not turn into particles when the brain is down",
+    "fr": "Météo et cartes ne deviennent plus des particules quand le cerveau ne répond pas",
+    "es": "El tiempo y los mapas no se convierten en partículas cuando el cerebro no responde"
+  },
+  "fixes": [
+    {
+      "it": "Se il cervello non riesce a scegliere il motore visivo, la richiesta prosegue verso la funzione giusta invece di diventare una scultura di particelle con un elenco di parole.",
+      "en": "When the brain cannot choose the visual engine, the request continues to the right feature instead of becoming a particle sculpture with a list of words.",
+      "fr": "Quand le cerveau ne peut pas choisir le moteur visuel, la demande continue vers la bonne fonction au lieu de devenir une sculpture de particules avec une liste de mots.",
+      "es": "Si el cerebro no puede elegir el motor visual, la petición sigue hacia la función correcta en lugar de convertirse en una escultura de partículas con una lista de palabras."
+    }
+  ]
+}

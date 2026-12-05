@@ -41,6 +41,6 @@ async def choose(query: str) -> str | None:
             as_json=True, max_tokens=60, temperature=0.0, kind="chat", component="visual_router", timeout=20,
         )
     except (RuntimeError, ValueError, TypeError, OSError, httpx.HTTPError, asyncio.TimeoutError) as exc:
-        log.info("scelta del motore visivo non disponibile (%s)", type(exc).__name__)
-        return None
+        log.info("scelta del motore visivo non disponibile (%s): la richiesta prosegue verso le altre funzioni", type(exc).__name__)
+        return DEFER
     return parse(reply)
