@@ -30,6 +30,7 @@ from connection.devicekey import DeviceKey
 from connection.heartbeat import Heartbeat
 from connection.ledger_watch import LedgerWatch
 from connection.peer import PeerListener
+from connection.rediscover import Rediscovery
 from connection.relocate import Relocator
 from connection.inbox import Inbox
 from connection.metrics import Sampler
@@ -83,6 +84,7 @@ class Assistant:
                                    lambda: self.ui.dispatch.post(self.unpair, True), self._security, self.sampler.timed)
         self.relocator = Relocator(self.client, cfg, lambda: self.heartbeat.online, lambda saved: store.save(saved))
         self.peer = PeerListener(cfg["peer"], self.relocator.offer) if cfg.get("peer") else None
+        self.rediscovery = Rediscovery(self.client, lambda: self.heartbeat.online, self.relocator.offer)
         self.ledger = (LedgerWatch(self.client, cfg["peer"], paths.DATA_DIR / "peer_ledger.chain", lambda: self.heartbeat.online,
                                    self.relocator.offer) if cfg.get("peer") else None)
         self.compute = ComputeRelay(
@@ -227,6 +229,7 @@ class Assistant:
         self.voice.start()
         if self.has_server:
             self.heartbeat.start()
+            self.rediscovery.start()
             if self.peer:
                 self.peer.start()
             if self.ledger:
@@ -257,6 +260,7 @@ class Assistant:
     def quit(self) -> None:
         self.voice.stop()
         self.heartbeat.stop()
+        self.rediscovery.stop()
         if self.peer:
             self.peer.stop()
         if self.ledger:

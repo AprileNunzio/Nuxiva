@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "I PC collegati ritrovano Nuxiva quando cambia indirizzo",
+    "en": "Paired PCs find Nuxiva again when its address changes",
+    "fr": "Les PC associés retrouvent Nuxiva quand son adresse change",
+    "es": "Los PC vinculados encuentran Nuxiva cuando cambia de dirección"
+  },
+  "fixes": [
+    {
+      "it": "Se il server cambia indirizzo nella rete di casa, l'assistente per Windows lo cerca da solo e si ricollega, accettando solo il server con lo stesso certificato dell'abbinamento. Prima il PC restava spento finché non veniva abbinato di nuovo.",
+      "en": "If the server changes address on the home network, the Windows assistant finds it on its own and reconnects, accepting only the server with the same certificate as at pairing. Before, the PC stayed offline until paired again.",
+      "fr": "Si le serveur change d'adresse sur le réseau domestique, l'assistant Windows le retrouve seul et se reconnecte, en n'acceptant que le serveur au même certificat qu'à l'association. Avant, le PC restait hors ligne jusqu'à une nouvelle association.",
+      "es": "Si el servidor cambia de dirección en la red de casa, el asistente de Windows lo busca solo y se vuelve a conectar, aceptando únicamente el servidor con el mismo certificado del emparejamiento. Antes el PC quedaba desconectado hasta emparejarlo de nuevo."
+    }
+  ]
+}
