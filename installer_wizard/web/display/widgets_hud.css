@@ -24,6 +24,7 @@
 .widget .wk-k { color: rgba(var(--tone), 0.9); }
 .widget .wk-chip { padding: 0; background: none; }
 .widget .wk-num { background: linear-gradient(180deg, #fff 10%, rgba(var(--tone), 0.95)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.desk .widget .wk-num.wk-num, .desk .widget .wx-temp.wx-temp span { text-shadow: none !important; }
 .widget .wk-num small, .widget .wk-num sup { -webkit-text-fill-color: var(--text-dim); }
 .widget .wk-bar { height: 3px; background: rgba(var(--tone), 0.12); }
 .widget .wk-bar > i { box-shadow: 0 0 10px rgba(var(--tone), 0.75); border-radius: 3px; }

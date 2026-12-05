@@ -22,7 +22,7 @@
 .wx-main { position: relative; z-index: 1; display: flex; align-items: center; gap: clamp(12px, 3vw, 28px); flex-wrap: wrap; margin-top: 8px; }
 .wx-ico svg { filter: drop-shadow(0 6px 18px rgba(var(--wx-a), 0.55)); }
 .wx-temp { display: flex; align-items: flex-start; line-height: 0.85; }
-.wx-temp span { font-size: clamp(48px, min(11vw, 12vh), 112px); font-weight: 200; letter-spacing: -0.05em; background: linear-gradient(180deg, #fff, rgba(var(--wx-a), 1)); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+.wx-temp span { font-size: clamp(48px, min(11vw, 12vh), 112px); font-weight: 200; letter-spacing: -0.05em; background: linear-gradient(180deg, #fff, rgba(var(--wx-a), 1)); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none !important; font-variant-numeric: tabular-nums; }
 .wx-temp sup { font-size: 0.34em; margin-top: 0.5em; color: var(--text-dim, #8fb0c2); font-size: 24px; }
 .wx-desc { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--text-dim, #8fb0c2); min-width: 0; }
 .wx-desc b { font-size: 19px; font-weight: 500; color: var(--text, #e8f4fa); }

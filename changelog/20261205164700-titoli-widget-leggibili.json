@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Titoli dei widget sempre leggibili, anche quando lo schermo alleggerisce la grafica",
+    "en": "Widget headlines always readable, even when the screen lightens its graphics",
+    "fr": "Titres des widgets toujours lisibles, même quand l'écran allège ses graphismes",
+    "es": "Títulos de los widgets siempre legibles, incluso cuando la pantalla aligera sus gráficos"
+  },
+  "fixes": [
+    {
+      "it": "Il titolo grande dei widget (per esempio \"Bagno Secondario è fredda: 15,4°\") appariva come un contorno vuoto e illeggibile quando lo schermo passava alla grafica leggera. Ora è scritto in bianco pieno con un alone scuro morbido, leggibile su qualsiasi sfondo, foto o immagine della telecamera.",
+      "en": "The large widget headline (for example \"Bagno Secondario è fredda: 15,4°\") showed up as an empty, unreadable outline when the screen switched to light graphics. It is now solid white with a soft dark halo, readable over any background, photo or camera image.",
+      "fr": "Le grand titre des widgets (par exemple « Bagno Secondario è fredda : 15,4° ») apparaissait comme un contour vide et illisible quand l'écran passait en graphismes allégés. Il est désormais en blanc plein avec un léger halo sombre, lisible sur n'importe quel fond, photo ou image de caméra.",
+      "es": "El título grande de los widgets (por ejemplo «Bagno Secondario è fredda: 15,4°») aparecía como un contorno vacío e ilegible cuando la pantalla pasaba a gráficos ligeros. Ahora es blanco sólido con un halo oscuro suave, legible sobre cualquier fondo, foto o imagen de cámara."
+    },
+    {
+      "it": "Anche i numeri grandi con sfumatura, come la temperatura del meteo, non diventano più contorni vuoti con la grafica leggera.",
+      "en": "Large gradient numbers, such as the weather temperature, no longer turn into empty outlines with light graphics either.",
+      "fr": "Les grands chiffres en dégradé, comme la température de la météo, ne deviennent plus des contours vides en graphismes allégés.",
+      "es": "Los números grandes con degradado, como la temperatura del tiempo, tampoco se convierten ya en contornos vacíos con gráficos ligeros."
+    }
+  ]
+}
