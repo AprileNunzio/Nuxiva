@@ -7,6 +7,7 @@ from typing import Any
 import httpx
 import native_core
 from config import env_get, ollama_url
+from state import store
 from tasks import background
 
 from agenti.brain import scope, token_sink
@@ -27,6 +28,9 @@ class BrainUnavailable(RuntimeError):
     pass
 
 
+_unknown_components: set[str] = set()
+
+
 async def chain(kind: str = "deep") -> list[str]:
     cfg = brains.config()
     installed = {n if ":" in n else f"{n}:latest" for n in await brains.installed()}
@@ -37,6 +41,12 @@ async def chain(kind: str = "deep") -> list[str]:
 
 async def component_chain(component: str) -> list[str]:
     if not component:
+        return []
+    from agenti.brain.components import BY_ID
+    if component not in BY_ID:
+        if component not in _unknown_components:
+            _unknown_components.add(component)
+            store.event("WARN", f"Componente «{component[:60]}» non registrato: uso la catena del suo tipo di richiesta", "brain")
         return []
     from agenti.brain.routing import assignment_service
     installed = {n if ":" in n else f"{n}:latest" for n in await brains.installed()}

@@ -65,6 +65,10 @@ def candidates() -> dict[str, str]:
                 if source is not None:
                     found[f"{package}.{folder.name}.tools"] = folder.name
                     _paths[f"{package}.{folder.name}.tools"] = source
+                for path in sorted(folder.glob("tools_*.py")):
+                    if _real_file(path):
+                        found[f"{package}.{folder.name}.{path.stem}"] = folder.name
+                        _paths[f"{package}.{folder.name}.{path.stem}"] = path
     return found
 
 

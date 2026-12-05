@@ -27,6 +27,7 @@ from agenti.understanding import router as understanding
 CONNECTORS = {"places": "agenti.places.commands", "vault": "agenti.vault.commands", "selftest": "agenti.selftest.commands", "sounds": "agenti.sounds.commands", "whiteboard": "agenti.whiteboard.commands", "games": "agenti.games.commands", "screens": "agenti.desktop.commands", "models3d": "agenti.models3d.commands", "documents": "agenti.documents.commands", "music": "agenti.music.commands", "livecam": "agenti.cameras.commands", "vision": "agenti.vision.sight", "gservices": "agenti.google.commands", "maps": "agenti.maps.maps", "sports": "agenti.sports.commands", "tv": "agenti.tv.commands", "experts": "agenti.experts.commands"}
 
 REFUSAL_MAX = 200
+SPECIALIST = "specialist:"
 EARLY = ("whiteboard", "livecam", "games")
 _DISCOVERED_CONNECTORS = discover_feature_connectors()
 CONNECTORS = {**_DISCOVERED_CONNECTORS, **CONNECTORS}
@@ -151,7 +152,10 @@ async def handle(text: str, core_call, speech_lang: dict | None = None) -> dict:
         return await core_call(text)
 
     async def hint() -> str:
-        return _hint(await asyncio.shield(planning))
+        decision = await asyncio.shield(planning)
+        chosen = _hint(decision)
+        request_context.specialist.set(decision.primary_agent.id if chosen else "")
+        return chosen
 
     tracking = reasoning_shadow.track()
     try:
@@ -206,7 +210,9 @@ async def _text_only(text: str, lang: str, started: float, *, json_only: bool) -
 
 def _hint(decision) -> str:
     agent = decision.primary_agent.id
-    return agent if (decision.reasoned or decision.confidence >= 0.85) and agent in CONNECTORS else ""
+    if not (decision.reasoned or decision.confidence >= 0.85) or decision.conversational:
+        return ""
+    return agent if agent in CONNECTORS else SPECIALIST + agent
 
 
 async def _no_hint() -> str:
@@ -296,7 +302,8 @@ async def _route(text: str, core_call, speech_lang: dict | None = None, hint=_no
         probe.note(understanding.describe(decision))
     domains = decision.domains if understanding.enabled() else list(EARLY)
     preferred = await hint()
-    if preferred:
+    specialist = preferred.startswith(SPECIALIST)
+    if preferred and not specialist:
         domains = [preferred] + [d for d in domains if d != preferred]
     if understanding.enabled() and domains and (refused := _refused(domains[0], started)):
         return refused
@@ -338,7 +345,8 @@ async def _route(text: str, core_call, speech_lang: dict | None = None, hint=_no
         speech, ui = calc
     else:
         from agenti.agent import commands as agent_cmd
-        unrouted = bool(understanding.enabled() and not decision.domains and "home" in tried and not agent_cmd.weak(text) and not actions.ACTIONISH.search(text))
+        unrouted = bool(understanding.enabled() and not decision.domains and "home" in tried and not agent_cmd.weak(text)
+                        and not actions.ACTIONISH.search(text) and not preferred)
         agent, speech, ui = await _converse(text, core_call, unrouted=unrouted)
 
     if ui.get("code"):
@@ -386,7 +394,7 @@ async def _forged(text: str):
 async def _converse(text: str, core_call, unrouted: bool = False) -> tuple[str, str, dict]:
     from agenti.agent import commands as agent_cmd
     tools = not unrouted and agent_cmd.enabled() and not code.wanted(text)
-    weak = tools and agent_cmd.weak(text)
+    weak = tools and (agent_cmd.weak(text) or bool(request_context.specialist.get()))
     lookup = asyncio.create_task(grounding.needs_lookup(text)) if tools and not weak else None
     try:
         delegated = await _delegate(text)
@@ -411,7 +419,8 @@ async def _converse(text: str, core_call, unrouted: bool = False) -> tuple[str, 
         probe.note(f"Modello: {data.get('agent_id') or 'core'}")
     reply = data.get("speech_output") or "…"
     blank = not reply.strip(" .…")
-    refused = blank or ((bool(actions.REFUSAL.search(reply)) or actions.promised(reply)) and len(reply.strip()) <= REFUSAL_MAX)
+    refused = not data.get("withheld") and (blank or ((bool(actions.REFUSAL.search(reply)) or actions.promised(reply))
+                                                     and len(reply.strip()) <= REFUSAL_MAX))
     if refused and not actions.ACTIONISH.search(text):
         found = await _diagnose(text)
         if found:

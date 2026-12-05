@@ -10,6 +10,7 @@ from agenti.agent.paths import FILES, AccessDenied, layout, level
 from agenti.authz import gate
 from agenti.authz.principal import SYSTEM, act_as, current
 from agenti.brain.llm import BrainUnavailable, generate
+from agenti.chat import context as request_context
 from agenti.chat.context import session_key
 from agenti.team import runner
 from agenti.team.board import board
@@ -78,6 +79,9 @@ class Agent:
         except Exception as exc:
             store.event("WARN", f"Selezione strumenti per agente non riuscita: {exc}", "agent")
             relevant_agents = None
+        chosen = request_context.specialist.get()
+        if relevant_agents is not None and chosen:
+            relevant_agents = {*relevant_agents, chosen}
         return registry.describe_for_agents(level(), relevant_agents, gate.within_role)
 
     async def _decide(self, request: str, steps: list[dict]) -> dict:

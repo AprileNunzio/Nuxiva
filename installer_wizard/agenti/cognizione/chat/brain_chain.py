@@ -35,6 +35,34 @@ class NoBrainAvailable(RuntimeError):
     pass
 
 
+EMPTY_REPLY = "risposta vuota"
+WITHHELD = {
+    "it": "Su questa richiesta non posso aiutarti. Se vuoi, chiedimi qualcos'altro.",
+    "en": "I can't help with this request. Feel free to ask me something else.",
+    "es": "No puedo ayudarte con esta petición. Si quieres, pregúntame otra cosa.",
+    "fr": "Je ne peux pas t'aider avec cette demande. Demande-moi autre chose si tu veux.",
+}
+
+
+def withheld(message: str) -> bool:
+    parts = [p.strip() for p in str(message or "").split(";") if p.strip()]
+    return bool(parts) and all(EMPTY_REPLY in p for p in parts)
+
+
+def unavailable(exc: Exception, lang: str = "") -> dict:
+    from fastapi import HTTPException
+    text = str(exc)
+    if text.startswith("privacy_blocked"):
+        store.event("WARN", f"Richiesta trattenuta dalla privacy del Cervello: {text}", "core")
+        raise HTTPException(503, "privacy_blocked") from exc
+    if withheld(text):
+        store.event("INFO", f"Ogni modello ha restituito una risposta vuota (filtro del fornitore): {text[:200]}", "core")
+        return {"speech_output": WITHHELD.get(lang[:2], WITHHELD["en"]), "agent_id": "cervello · risposta trattenuta",
+                "withheld": True}
+    store.event("ERROR", f"Nessun cervello ha risposto: {text}", "core")
+    raise HTTPException(502, "Nessun cervello disponibile: controlla modelli locali e chiavi cloud")
+
+
 def _scanner():
     from server.core.reasoning.engines.scanner import engine_scanner
     return engine_scanner

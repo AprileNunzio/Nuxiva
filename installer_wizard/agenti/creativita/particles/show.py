@@ -289,7 +289,8 @@ async def ensure_visual_routed(question: str) -> dict | None:
     if not enabled() or PRIVATE.search(question or "") or not morphogenesis.extract_visual_concept(question or ""):
         return None
     from agenti.visual_router import ceo
-    return ensure_visual(question, await ceo.choose(question))
+    engine = await ceo.choose(question)
+    return None if engine == ceo.DEFER else ensure_visual(question, engine)
 
 
 async def answer_visual(question: str, lang: str = "it") -> dict | None:

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Richieste visive e motore di ragionamento di nuovo funzionanti",
+    "en": "Visual requests and reasoning engine working again",
+    "fr": "Demandes visuelles et moteur de raisonnement de nouveau opérationnels",
+    "es": "Peticiones visuales y motor de razonamiento funcionando de nuevo"
+  },
+  "fixes": [
+    {
+      "it": "Mappe, meteo, modelli 3D e altre richieste visive non interrompono più la chat con «network error»: le funzioni nuove usano ora una catena di modelli valida anche quando non hanno ancora un'impostazione propria.",
+      "en": "Maps, weather, 3D models and other visual requests no longer cut the chat with «network error»: new features now get a valid model chain even before they have their own setting.",
+      "fr": "Cartes, météo, modèles 3D et autres demandes visuelles n'interrompent plus la conversation avec «network error» : les nouvelles fonctions reçoivent une chaîne de modèles valide même sans réglage propre.",
+      "es": "Mapas, tiempo, modelos 3D y otras peticiones visuales ya no cortan el chat con «network error»: las funciones nuevas usan una cadena de modelos válida aunque aún no tengan ajuste propio."
+    },
+    {
+      "it": "Il motore di ragionamento con il contratto di missione parte davvero invece di fallire a ogni richiesta, e compare tra i componenti a cui assegnare un modello.",
+      "en": "The reasoning engine with the mission contract now actually runs instead of failing on every request, and appears among the components you can assign a model to.",
+      "fr": "Le moteur de raisonnement avec le contrat de mission démarre vraiment au lieu d'échouer à chaque demande et apparaît parmi les composants auxquels attribuer un modèle.",
+      "es": "El motor de razonamiento con el contrato de misión arranca de verdad en lugar de fallar en cada petición y aparece entre los componentes a los que asignar un modelo."
+    },
+    {
+      "it": "Se un turno di chat va in errore, chi parla riceve un avviso e l'errore finisce nei registri, invece di una risposta che si interrompe in silenzio.",
+      "en": "When a chat turn fails, the person gets a notice and the error is logged, instead of a reply that silently stops.",
+      "fr": "Quand un tour de conversation échoue, la personne reçoit un avis et l'erreur est journalisée, au lieu d'une réponse qui s'arrête sans rien dire.",
+      "es": "Si un turno de chat falla, la persona recibe un aviso y el error queda en los registros, en lugar de una respuesta que se corta en silencio."
+    }
+  ]
+}

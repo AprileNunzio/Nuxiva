@@ -1,5 +1,6 @@
 import asyncio
 import json
+import logging
 from contextvars import ContextVar
 
 import httpx
@@ -75,3 +76,13 @@ async def core_stream(payload: dict) -> dict:
     if not text:
         raise StreamFailed("risposta vuota")
     return {"agent_id": agent or "nuxiva_conversation", "speech_output": "".join(text), "result_data": {"model": model}}
+
+
+def failure(exc: Exception, text: str = "") -> dict:
+    from fastapi import HTTPException
+    from state import store
+    if isinstance(exc, HTTPException):
+        return {"type": "error", "status": exc.status_code, "detail": str(exc.detail)}
+    logging.getLogger("nuxiva.chat").error("Turno di chat interrotto: %s", text[:120], exc_info=exc)
+    store.event("ERROR", f"Turno di chat interrotto: {type(exc).__name__}: {str(exc)[:200]}", "chat")
+    return {"type": "error", "status": 500, "detail": type(exc).__name__}

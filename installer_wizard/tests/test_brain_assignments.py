@@ -1,5 +1,7 @@
+import asyncio
 import json
 import os
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -221,3 +223,27 @@ class KeepAliveTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ComponentCoverageTest(unittest.TestCase):
+    LITERAL = re.compile(r"""component\s*=\s*["']([a-z0-9_]+)["']|^COMPONENT\s*=\s*["']([a-z0-9_]+)["']""", re.M)
+
+    def test_every_component_named_in_the_code_is_registered(self):
+        root = Path(__file__).resolve().parents[1] / "agenti"
+        missing = {}
+        for path in root.rglob("*.py"):
+            if "tests" in path.parts:
+                continue
+            for match in self.LITERAL.finditer(path.read_text(encoding="utf-8", errors="ignore")):
+                name = match.group(1) or match.group(2)
+                if name not in BY_ID:
+                    missing.setdefault(name, str(path.relative_to(root)))
+        self.assertEqual(missing, {})
+
+    def test_unknown_component_falls_back_to_the_request_kind(self):
+        from agenti.brain import llm
+        llm._unknown_components.clear()
+        with patch.object(llm.store, "event") as event:
+            self.assertEqual(asyncio.run(llm.component_chain("not_registered_yet")), [])
+            self.assertEqual(asyncio.run(llm.component_chain("not_registered_yet")), [])
+        event.assert_called_once()

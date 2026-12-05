@@ -101,6 +101,21 @@ class ToolScannerTest(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("zzfeatures.zz_probe.tools", tool_scanner.failed())
         self.assertNotIn("zzfeatures.zz_probe.tools", tool_scanner.loaded())
 
+    async def test_feature_tools_split_in_tools_files_are_loaded(self):
+        folder = self.root / "zz_probe"
+        (folder / "tools").mkdir(parents=True)
+        (folder / "__init__.py").write_text("")
+        (folder / "feature.json").write_text("{}")
+        (folder / "tools" / "__init__.py").write_text("")
+        (folder / "tools_extra.py").write_text(TOOL)
+        importlib.invalidate_caches()
+        tool_scanner.sync(force=True)
+        self.assertEqual(registry.TOOLS["zz_probe_tool"]["feature"], "zz_probe")
+        self.assertEqual(await registry.run("zz_probe_tool", {}), "ok")
+        (folder / "tools_extra.py").unlink()
+        tool_scanner.sync(force=True)
+        self.assertNotIn("zz_probe_tool", registry.TOOLS)
+
     def test_folder_without_manifest_is_not_a_feature(self):
         self.add_feature(manifest=False)
         tool_scanner.sync(force=True)

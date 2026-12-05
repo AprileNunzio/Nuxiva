@@ -6,6 +6,8 @@ from state import store
 from agenti.chat.multitask import awaiting, compose, decompose, engine, runner
 from agenti.chat.multitask.runner import Session
 
+QUESTION_MARKS = ("?", "？", "؟", ";")
+
 
 async def _learn(text: str, lang: str, gaps: list[str] | None) -> None:
     try:
@@ -27,6 +29,30 @@ async def plan_for(text: str, lang: str) -> dict | None:
     hit, plan = decompose.cached(text, lang)
     if hit:
         return plan
+    if _warmup_only(seen) and _plain_question(text):
+        from tasks import background
+        background(_study(text, lang))
+        return None
+    return await _decide(text, lang, seen)
+
+
+def _warmup_only(seen: dict) -> bool:
+    return list(seen.get("reasons") or []) == ["warmup"] and not seen.get("enumerated")
+
+
+def _plain_question(text: str) -> bool:
+    from agenti.chat.fastlane import gate
+    from agenti.chat.intents import detect_intent
+    asked = str(text or "").rstrip().endswith(QUESTION_MARKS)
+    return asked and gate.standalone_question(text) and detect_intent(text) == "conversation"
+
+
+async def _study(text: str, lang: str) -> None:
+    if decompose.available():
+        await _decide(text, lang, {"enumerated": False})
+
+
+async def _decide(text: str, lang: str, seen: dict) -> dict | None:
     proposal = await decompose.propose(text) if decompose.available() else None
     if proposal is None:
         return _structural(text) if seen["enumerated"] else None

@@ -94,7 +94,8 @@ def select_visual_engine(
 
 async def dispatch_visual_agent(query: str, persist: bool = True) -> dict:
     from agenti.visual_router import ceo
-    route = select_visual_engine(await ceo.choose(query))
+    choice = await ceo.choose(query)
+    route = select_visual_engine(None if choice == ceo.DEFER else choice)
     engine = route.get("selected_engine", "particles")
     if engine == "diorama":
         from agenti.diorama.agent import diorama_agent

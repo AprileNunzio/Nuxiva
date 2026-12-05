@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Domande semplici più rapide",
+    "en": "Faster simple questions",
+    "fr": "Questions simples plus rapides",
+    "es": "Preguntas simples más rápidas"
+  },
+  "fixes": [
+    {
+      "it": "Una domanda singola riceve subito la risposta anche nei primi giorni di uso: Nuxiva impara a separare le richieste multiple in background invece di far aspettare chi parla da 2 a 4 secondi.",
+      "en": "A single question is answered right away even in the first days of use: Nuxiva learns to split multiple requests in the background instead of making the person wait 2 to 4 seconds.",
+      "fr": "Une question unique reçoit tout de suite sa réponse, même les premiers jours : Nuxiva apprend à séparer les demandes multiples en arrière-plan au lieu de faire attendre 2 à 4 secondes.",
+      "es": "Una pregunta única recibe la respuesta al momento incluso en los primeros días de uso: Nuxiva aprende a separar peticiones múltiples en segundo plano en lugar de hacer esperar de 2 a 4 segundos."
+    }
+  ]
+}

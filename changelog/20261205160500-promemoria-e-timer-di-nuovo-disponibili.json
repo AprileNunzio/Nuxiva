@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Promemoria, timer e altri strumenti di nuovo disponibili",
+    "en": "Reminders, timers and other tools available again",
+    "fr": "Rappels, minuteurs et autres outils de nouveau disponibles",
+    "es": "Recordatorios, temporizadores y otras herramientas disponibles de nuevo"
+  },
+  "fixes": [
+    {
+      "it": "Promemoria, timer, coda delle attività, lezioni della memoria e idee dell'autonomia tornano tra gli strumenti che l'assistente può usare: dopo la riorganizzazione delle cartelle non venivano più caricati.",
+      "en": "Reminders, timers, the task queue, memory lessons and autonomy ideas are back among the tools the assistant can use: after the folder reorganisation they were no longer loaded.",
+      "fr": "Rappels, minuteurs, file des tâches, leçons de la mémoire et idées de l'autonomie reviennent parmi les outils de l'assistant : après la réorganisation des dossiers, ils n'étaient plus chargés.",
+      "es": "Recordatorios, temporizadores, cola de tareas, lecciones de la memoria e ideas de la autonomía vuelven a estar entre las herramientas del asistente: tras la reorganización de carpetas ya no se cargaban."
+    },
+    {
+      "it": "Quando il CEO affida una richiesta a uno specialista, l'assistente usa subito i suoi strumenti invece di rispondere solo a parole.",
+      "en": "When the CEO hands a request to a specialist, the assistant uses that specialist's tools right away instead of only answering in words.",
+      "fr": "Quand le CEO confie une demande à un spécialiste, l'assistant utilise tout de suite ses outils au lieu de répondre seulement en paroles.",
+      "es": "Cuando el CEO encarga una petición a un especialista, el asistente usa enseguida sus herramientas en lugar de responder solo con palabras."
+    }
+  ]
+}

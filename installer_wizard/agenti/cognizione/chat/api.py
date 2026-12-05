@@ -24,7 +24,7 @@ from agenti.brain.trace import trace
 from agenti.capabilities import manifest as capabilities
 from agenti.chat import duplex_feed
 from agenti.chat.shaping import context as shaping_context, decide as shaping_decide
-from agenti.chat import addressee, brain_chain, intents, interrupt, multitask, personal_memory, speaker, streaming, turns, voice_id, wake
+from agenti.chat import addressee, brain_chain, context as request_context, intents, interrupt, multitask, personal_memory, speaker, streaming, turns, voice_id, wake
 from agenti.chat.dialogue import dialogue
 from agenti.chat.interactions import trail
 from agenti.chat.journey_flow import ChatJourney
@@ -34,7 +34,7 @@ from agenti.chat.skills import ambient
 from agenti.laws import guard
 from agenti.laws.laws import laws
 from agenti.mind.mind import mind
-from agenti.chat import context as request_context
+from agenti.desktop import ownership
 from agenti.desktop.desk import desk
 from agenti.desktop.display_scope import is_host_display
 from agenti.people import learning, people, percept
@@ -131,11 +131,7 @@ async def _core_call(query: str, device: str, speech_lang: dict) -> dict:
     try:
         return await brain_chain.ask(query, device, context, route, core_local)
     except brain_chain.NoBrainAvailable as exc:
-        if str(exc).startswith("privacy_blocked"):
-            store.event("WARN", f"Richiesta trattenuta dalla privacy del Cervello: {exc}", "core")
-            raise HTTPException(503, "privacy_blocked") from exc
-        store.event("ERROR", f"Nessun cervello ha risposto: {exc}", "core")
-        raise HTTPException(502, "Nessun cervello disponibile: controlla modelli locali e chiavi cloud")
+        return brain_chain.unavailable(exc, route.get("lang") or "")
 
 
 def _speaker_name(slug: str) -> str:
@@ -251,7 +247,7 @@ async def assistant_chat(text: str, device: str, heard_lang: str | None = None, 
             "reply": result.get("reply", ""),
             "intent": result.get("intent", ""),
             "device": device,
-            "client_id": cid,
+            "client_id": cid, "owner": ownership.current(),
             "speaker_slug": principal.slug,
             "mode": (result.get("ui") or {}).get("mode", "face"),
             "ts": time.time(),
@@ -335,8 +331,8 @@ async def _stream_chat(text: str, device: str, lang: str | None, heard: dict | N
                 yield _sse(queue.get_nowait())
         yield _sse({"type": "done", **payload})
         duplex_feed.close(voice)
-    except HTTPException as exc:
-        yield _sse({"type": "error", "status": exc.status_code, "detail": str(exc.detail)})
+    except Exception as exc:
+        yield _sse(streaming.failure(exc, text))
     finally:
         duplex_feed.close(voice)
         if getter and not getter.done():
@@ -384,8 +380,8 @@ async def public_wake(request: Request):
     emit("wake", {"device": dev})
     desk.wake()
     result = await wake.greeting(wake.wake_language())
-    cid = "kiosk" if is_local(request) else "remote"
-    desk.show("g_notify", result["card"], key="wake", ttl=25, client_id=cid)
+    cid, mine = "kiosk" if is_local(request) else "remote", ownership.of_request(request)
+    desk.show("g_notify", result["card"], key="wake", ttl=25, client_id=cid, owner=mine)
     dialogue.remember(dev, assistant_name(), result["reply"], "wake")
     store.live_dialogue = {
         "id": f"dlg_{int(time.time() * 1000)}",
@@ -393,7 +389,7 @@ async def public_wake(request: Request):
         "reply": result["reply"],
         "intent": "wake",
         "device": dev,
-        "client_id": cid,
+        "client_id": cid, "owner": mine,
         "mode": "face",
         "ts": time.time(),
     }

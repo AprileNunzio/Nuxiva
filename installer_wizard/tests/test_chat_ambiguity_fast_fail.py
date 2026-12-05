@@ -124,5 +124,58 @@ class ChatAmbiguityFastFailTest(unittest.TestCase):
         self.assertEqual(result["reply"], "Non ho capito la richiesta. Puoi ripetere?")
 
 
+    def test_ceo_specialist_choice_lets_the_tool_agent_try(self):
+        called = {"agent": False}
+
+        async def fake_agent_answer(_text):
+            called["agent"] = True
+            return "Timer di 5 minuti impostato.", {"mode": "face"}
+
+        async def fake_core_call(_text):
+            return {"speech_output": "Non posso impostare timer.", "agent_id": "core_mock"}
+
+        with mock.patch.object(understanding_router, "enabled", return_value=True),              mock.patch.object(understanding_router, "route", mock.AsyncMock(return_value=understanding_router.Decision())),              mock.patch.object(home_brain, "handle", mock.AsyncMock(return_value=None)),              mock.patch.object(actions_router, "handle", mock.AsyncMock(return_value=None)),              mock.patch.object(agent_cmd, "answer", fake_agent_answer):
+            result = asyncio.run(assistant._route("metti un timer di 5 minuti", fake_core_call, {"lang": "it"},
+                                                  mock.AsyncMock(return_value="tasks")))
+
+        self.assertTrue(called["agent"])
+        self.assertEqual(result["reply"], "Timer di 5 minuti impostato.")
+
+    def test_hint_marks_confident_non_connector_specialists(self):
+        decision = mock.Mock(conversational=False, reasoned=False, confidence=0.9)
+        decision.primary_agent.id = "specialista_senza_connettore"
+        self.assertEqual(assistant._hint(decision), assistant.SPECIALIST + "specialista_senza_connettore")
+        decision.primary_agent.id = "music"
+        self.assertEqual(assistant._hint(decision), "music")
+        decision.primary_agent.id = "specialista_senza_connettore"
+        decision.conversational = True
+        self.assertEqual(assistant._hint(decision), "")
+        decision.conversational, decision.confidence = False, 0.5
+        self.assertEqual(assistant._hint(decision), "")
+
+
+    def test_ceo_specialist_goes_straight_to_the_tool_agent(self):
+        from agenti.chat import context as request_context
+        called = {"agent": False, "core": False}
+
+        async def fake_agent_answer(_text):
+            called["agent"] = True
+            return "Promemoria salvato per domani alle 10.", {"mode": "face"}
+
+        async def fake_core_call(_text):
+            called["core"] = True
+            return {"speech_output": "Il promemoria non risulta impostato.", "agent_id": "core_mock"}
+
+        async def scenario():
+            request_context.specialist.set("tasks")
+            return await assistant._converse("ricordami di chiamare Marco domani alle 10", fake_core_call)
+
+        with mock.patch.object(agent_cmd, "answer", fake_agent_answer),              mock.patch.object(assistant, "_delegate", mock.AsyncMock(return_value=None)):
+            agent, speech, _ = asyncio.run(scenario())
+        self.assertTrue(called["agent"])
+        self.assertFalse(called["core"])
+        self.assertEqual(speech, "Promemoria salvato per domani alle 10.")
+
+
 if __name__ == "__main__":
     unittest.main()

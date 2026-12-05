@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Meteo e dati dal vivo alla funzione giusta, rifiuti cortesi",
+    "en": "Weather and live data go to the right feature, polite refusals",
+    "fr": "Météo et données en direct vers la bonne fonction, refus courtois",
+    "es": "El tiempo y los datos en vivo van a la función correcta, rechazos amables"
+  },
+  "fixes": [
+    {
+      "it": "Le richieste come «mostrami il meteo dei prossimi giorni» non vengono più trasformate in una scultura di particelle con una spiegazione generica: vanno alla funzione che ha i dati veri.",
+      "en": "Requests such as «show me the weather for the coming days» are no longer turned into a particle sculpture with a generic explanation: they go to the feature that has the real data.",
+      "fr": "Les demandes comme «montre-moi la météo des prochains jours» ne deviennent plus une sculpture de particules avec une explication générique : elles vont à la fonction qui a les vraies données.",
+      "es": "Peticiones como «muéstrame el tiempo de los próximos días» ya no se convierten en una escultura de partículas con una explicación genérica: van a la función que tiene los datos reales."
+    },
+    {
+      "it": "Quando il fornitore del modello blocca una richiesta, Nuxiva risponde con un rifiuto cortese invece di un errore o di «Non ho capito».",
+      "en": "When the model provider blocks a request, Nuxiva answers with a polite refusal instead of an error or «I didn't understand».",
+      "fr": "Quand le fournisseur du modèle bloque une demande, Nuxiva répond par un refus courtois au lieu d'une erreur ou de «Je n'ai pas compris».",
+      "es": "Cuando el proveedor del modelo bloquea una petición, Nuxiva responde con un rechazo amable en lugar de un error o de «No he entendido»."
+    }
+  ]
+}

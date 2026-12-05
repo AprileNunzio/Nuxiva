@@ -156,6 +156,46 @@ class ServiceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(await service.plan_for("accendi la luce e spegni la tv", "it"), shaped)
         learn.assert_called_once_with("accendi la luce e spegni la tv", "it", ["e"])
 
+    async def test_warmup_question_is_answered_at_once_and_studied_in_background(self):
+        warm = {"probe": True, "enumerated": False, "reasons": ["warmup"]}
+        studied = asyncio.Event()
+
+        async def propose(_text: str) -> dict:
+            studied.set()
+            return {"tasks": []}
+        single = plan([task(0, "qual è la capitale del Giappone", "ask")], [])
+        single["multi"] = False
+        with mock.patch.object(service.engine, "enabled", return_value=True), \
+                mock.patch.object(service.engine, "assess", return_value=warm), \
+                mock.patch.object(service.decompose, "propose", side_effect=propose), \
+                mock.patch.object(service.engine, "validate", return_value=single), \
+                mock.patch.object(service.engine, "learn") as learn:
+            self.assertIsNone(await service.plan_for("qual è la capitale del Giappone adesso?", "it"))
+            await asyncio.wait_for(studied.wait(), 10)
+            for _ in range(200):
+                if learn.called:
+                    break
+                await asyncio.sleep(0.01)
+        learn.assert_called_once_with("qual è la capitale del Giappone adesso?", "it", None)
+
+    async def test_warmup_command_still_waits_for_the_split(self):
+        warm = {"probe": True, "enumerated": False, "reasons": ["warmup"]}
+        shaped = plan([task(0, "accendi la luce"), task(1, "spegni la tv")], [{"parallel": [], "sequential": [0, 1]}])
+        with mock.patch.object(service.engine, "enabled", return_value=True), \
+                mock.patch.object(service.engine, "assess", return_value=warm), \
+                mock.patch.object(service.decompose, "propose", mock.AsyncMock(return_value={"tasks": []})), \
+                mock.patch.object(service.engine, "validate", return_value=shaped), \
+                mock.patch.object(service.engine, "learn"):
+            self.assertEqual(await service.plan_for("accendi la luce in cucina poi spegni la tv", "it"), shaped)
+
+    async def test_connector_signal_keeps_the_blocking_split(self):
+        seen = {"probe": True, "enumerated": False, "reasons": ["connector", "warmup"]}
+        with mock.patch.object(service.engine, "enabled", return_value=True), \
+                mock.patch.object(service.engine, "assess", return_value=seen), \
+                mock.patch.object(service.decompose, "propose", mock.AsyncMock(return_value=None)) as propose:
+            self.assertIsNone(await service.plan_for("qual è la capitale e quanti abitanti ha?", "it"))
+        propose.assert_awaited_once()
+
     async def test_brain_down_uses_explicit_lists_only(self):
         listed = plan([task(0, "a b"), task(1, "c d")], [{"parallel": [], "sequential": [0, 1]}])
         with mock.patch.object(service.engine, "enabled", return_value=True), \
