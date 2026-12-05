@@ -101,6 +101,20 @@ class RoutingTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(out, refusal)
         connect.assert_not_called()
 
+    async def test_a_refused_google_reminder_falls_back_to_the_local_reminders(self):
+        refusal = {"reply": "motivo", "ui": {}, "intent": "authz", "agent": "autorizzazioni", "elapsed_ms": 1}
+        stub = mock.Mock(claiming=mock.Mock(return_value=["gservices"]))
+        with mock.patch.object(assistant, "CLAIMS", stub),                 mock.patch.object(assistant, "_refused", return_value=refusal):
+            out = await assistant._claimed("ricordami di bere un bicchiere d'acqua tra 10 minuti", 0.0)
+        self.assertIsNone(out)
+
+    def test_only_personal_creations_yield_to_the_local_default(self):
+        self.assertTrue(assistant._local_default("gservices", "ricordami di bere un bicchiere d'acqua tra 10 minuti"))
+        self.assertTrue(assistant._local_default("gservices", "prendi una nota: comprare il pane"))
+        self.assertFalse(assistant._local_default("gservices", "che appuntamenti ho domani"))
+        self.assertFalse(assistant._local_default("gservices", "leggimi le ultime mail"))
+        self.assertFalse(assistant._local_default("unknown", "ricordami di bere"))
+
 
 class IntentGuardTest(unittest.TestCase):
     def ask(self, request: str) -> str:

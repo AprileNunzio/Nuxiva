@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Promemoria e note funzionano anche per chi non può usare l'account Google",
+    "en": "Reminders and notes work even for people who cannot use the Google account",
+    "fr": "Rappels et notes fonctionnent aussi pour qui ne peut pas utiliser le compte Google",
+    "es": "Recordatorios y notas funcionan también para quien no puede usar la cuenta de Google"
+  },
+  "fixes": [
+    {
+      "it": "\"Ricordami di…\" o \"prendi una nota\" detti da una persona senza accesso a Google usano i promemoria e le note di Nuxiva invece di rispondere che non si può fare. La lettura di agenda e posta altrui resta negata.",
+      "en": "\"Remind me to…\" or \"take a note\" from someone without Google access now use Nuxiva's own reminders and notes instead of a refusal. Reading someone else's calendar or mail stays denied.",
+      "fr": "« Rappelle-moi de… » ou « prends une note » dits par une personne sans accès à Google utilisent les rappels et notes de Nuxiva au lieu d'un refus. La lecture de l'agenda ou du courrier d'autrui reste refusée.",
+      "es": "\"Recuérdame…\" o \"toma una nota\" dichos por alguien sin acceso a Google usan los recordatorios y notas de Nuxiva en lugar de un rechazo. Leer la agenda o el correo de otra persona sigue denegado."
+    }
+  ]
+}

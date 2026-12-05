@@ -141,6 +141,16 @@ def _linked(service: str) -> bool:
         return False
 
 
+# Requests that create something of one's own (a reminder, a note) are served by
+# Nuxiva's default local provider when the Google account cannot be used.
+_LOCAL_DEFAULT = {"task_add", "note_add"}
+
+
+def yields_to_local(text: str) -> bool:
+    found = match(text)
+    return bool(found and found[0] in _LOCAL_DEFAULT)
+
+
 def recognizes(text: str) -> bool:
     found = match(text)
     if found and found[0] in _SOFT and not _EXPLICIT.search(text) and not _linked(found[1]):

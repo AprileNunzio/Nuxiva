@@ -79,9 +79,20 @@ async def _connect(text: str, started: float, only: tuple | None = None, skip: t
     return None
 
 
+def _local_default(connector: str, text: str) -> bool:
+    """True when a refused connector lets Nuxiva's own default provider serve the request."""
+    try:
+        check = getattr(importlib.import_module(CONNECTORS[connector]), "yields_to_local", None)
+        return bool(check and check(text))
+    except (ImportError, KeyError):
+        return False
+
+
 async def _claimed(text: str, started: float) -> dict | None:
     for connector in CLAIMS.claiming(text):
         refused = _refused(connector, started)
+        if refused and _local_default(connector, text):
+            continue
         if refused:
             return refused
         out = await _connect(text, started, (connector,))
@@ -269,7 +280,8 @@ async def _route(text: str, core_call, speech_lang: dict | None = None, hint=_no
     intent = detect_intent(text)
     if (speech_lang or {}).get("switched") and intent not in ("voices",):
         intent = "conversation"
-    if intent in CONNECTORS and _refused(intent, started) and intent not in CLAIMS.claiming(text):
+    if intent in CONNECTORS and _refused(intent, started) and (intent not in CLAIMS.claiming(text)
+                                                             or _local_default(intent, text)):
         intent = "conversation"
     if intent != "conversation":
         refused = _refused(intent, started)
