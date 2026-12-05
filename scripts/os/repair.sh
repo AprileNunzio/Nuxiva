@@ -29,7 +29,7 @@ done
 mkdir -p "$STATE" "$LOG_DIR"
 chmod 750 "$LOG_DIR"
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 source "$SCRIPT_DIR/i18n.sh"
 load_os_language
 

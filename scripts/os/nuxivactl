@@ -3,9 +3,22 @@ set -euo pipefail
 API=http://127.0.0.1:8080/api/internal
 C='\033[0;36m'; G='\033[0;32m'; R='\033[0;31m'; N='\033[0m'
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$SCRIPT_DIR/i18n.sh"
-load_os_language
+SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+I18N=""
+for cand in "$SCRIPT_DIR/i18n.sh" /opt/Nuxiva/scripts/os/i18n.sh; do
+    [ -r "$cand" ] && { I18N=$cand; break; }
+done
+if [ -n "$I18N" ]; then
+    source "$I18N"
+    load_os_language
+else
+    declare -A L=()
+    L[sup_unresponsive]="Nuxiva non risponde"
+    case "${1:-status}" in
+        ripara|fix|repair|update|upgrade|force-upgrade|force-update) ;;
+        *) echo -e "${R}i18n.sh non trovato: esegui 'sudo nuxivactl ripara'${N}" >&2; exit 1 ;;
+    esac
+fi
 
 call() {
     curl -fsS --max-time "${2:-30}" -X POST -H "X-Nuxiva-Request: 1" "$API/$1" \
