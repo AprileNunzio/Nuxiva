@@ -12,7 +12,7 @@ from agenti._widgets import manifests as widget_manifests, system_dirs as widget
 from agenti.desktop import manifest, ownership, presence_bridge
 from agenti.desktop.manifest import clamp_refresh, level_look, level_of
 from agenti.desktop.widget_catalog import install_catalog, item_fields, report_conformance
-from agenti.desktop.novelty import AUTO_CAP, Novelty
+from agenti.desktop.novelty import AUTO_CAP, LIVE_CATEGORIES, Novelty, stable
 from agenti.desktop.privacy import privacy
 from agenti.desktop.screens import screens
 from agenti.governor import gpu
@@ -189,7 +189,11 @@ class Desk:
 
     @staticmethod
     def _sig(data) -> str:
-        return json.dumps(data or {}, sort_keys=True, default=str)
+        # Numbers and time stamps left out: a refreshing widget stays seen until what it reports changes.
+        return json.dumps(stable(data or {}), sort_keys=True, default=str)
+
+    def _live(self, item: dict) -> bool:
+        return (getattr(self, "widgets", None) or {}).get(item.get("id"), {}).get("category") in LIVE_CATEGORIES
 
     def dismiss(self, key: str) -> bool:
         inst = self.instances.get(key)
@@ -309,7 +313,7 @@ class Desk:
         items.sort(key=lambda x: (self._forced(x) is False, -x["rank"], -x["shown_at"]))
         forced = [i for i in items if self._forced(i)]
         optional = [i for i in items if not self._forced(i)
-                    and (i.get("refresh") or not self.novelty.exhausted(i["id"], self._sig(i.get("data"))))][:AUTO_CAP]
+                    and (self._live(i) or not self.novelty.exhausted(i["id"], self._sig(i.get("data"))))][:AUTO_CAP]
         return forced + optional
 
     def sweep_private(self) -> bool:
@@ -480,7 +484,7 @@ class Desk:
                 if tick % 20 == 0:
                     self.scan()
                 self.sweep_private()
-                self.novelty.tick([(i["id"], self._sig(i["data"]), bool(i.get("refresh"))) for i in store.desk
+                self.novelty.tick([(i["id"], self._sig(i["data"]), self._live(i)) for i in store.desk
                                    if isinstance(i, dict) and i.get("id")], 1.0)
                 self._bindings()
                 await self._providers()

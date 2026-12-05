@@ -1,8 +1,11 @@
 import math
+import re
 import time
 from datetime import datetime
 
 MAX_ROWS = 8
+SUPPLY = re.compile(r"\b(?:rete|mains|grid|blackout|outage|alimentazione|ups|gruppo di continuit\w*|interruzione|"
+                    r"suministro|red el[eé]ctrica|secteur|coupure)\b", re.I)
 KINDS = frozenset({"range", "on", "state"})
 FAHRENHEIT = frozenset({"°F", "℉"})
 
@@ -35,14 +38,34 @@ def _areas(brain) -> dict:
 
 
 def _usable(entity: dict) -> bool:
-    return not entity.get("disabled") and not entity.get("hidden")
+    # Configuration entities are settings (a limit, a threshold), not readings of the house.
+    return not entity.get("disabled") and not entity.get("hidden") and entity.get("category") != "config"
 
 
 def _matches(spec: dict, entity: dict, state: dict) -> bool:
     if entity.get("domain") != spec["domain"] or not _usable(entity):
         return False
+    skip = spec.get("skip")
+    if skip and re.search(skip, f"{entity.get('name') or ''} {entity.get('entity_id') or ''}", re.I):
+        return False
     classes = spec.get("classes")
     return not classes or _class(entity, state) in classes
+
+
+def _supply(brain, eid: str, entity: dict) -> bool:
+    """A power sensor that reports a missing supply, not an appliance that is simply off.
+
+    A mains-powered smart plug that still talks to us has power by definition: its "power"
+    sensor only says whether the appliance is running. A real supply sensor either says so in
+    its name or runs on a battery, so it can report when the mains are gone.
+    """
+    if SUPPLY.search(f"{entity.get('name') or ''} {eid}"):
+        return True
+    device = entity.get("device_id")
+    if not device:
+        return False
+    return any(other.get("device_id") == device and _class(other, brain.states.get(oid) or {}) == "battery"
+               for oid, other in brain.entities.items() if oid != eid)
 
 
 def _reading(spec: dict, state: dict) -> tuple[float, str] | None:
@@ -100,6 +123,8 @@ def _switched(brain, spec: dict, areas: dict, wanted: frozenset, critical_states
     for eid, entity in brain.entities.items():
         state = brain.states.get(eid) or {}
         if not _matches(spec, entity, state) or state.get("state") not in wanted:
+            continue
+        if spec.get("supply") and not _supply(brain, eid, entity):
             continue
         since = _stamp(state.get("lc"))
         if grace and since is not None and now - since < grace:

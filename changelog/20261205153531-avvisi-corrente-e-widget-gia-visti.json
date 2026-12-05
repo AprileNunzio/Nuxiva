@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Niente più falsi avvisi di corrente e i widget che si aggiornano restano nascosti dopo averli visti",
+    "en": "No more false power alerts, and refreshing widgets stay hidden once seen",
+    "fr": "Plus de fausses alertes de courant, et les widgets qui se rafraîchissent restent masqués une fois vus",
+    "es": "Se acabaron las falsas alertas de corriente y los widgets que se actualizan quedan ocultos tras verlos"
+  },
+  "fixes": [
+    {
+      "it": "\"Manca la corrente\" non scatta più quando un elettrodomestico è solo spento (per esempio \"Lavatrice Potenza\"): conta solo un sensore dell'alimentazione, riconosciuto dal nome o perché funziona a batteria.",
+      "en": "\"Power cut\" no longer fires when an appliance is simply off (for example \"Lavatrice Potenza\"): only a supply sensor counts, recognised by its name or because it runs on a battery.",
+      "fr": "« Coupure de courant » ne se déclenche plus quand un appareil est simplement éteint (par exemple « Lavatrice Potenza ») : seul un capteur d'alimentation compte, reconnu à son nom ou parce qu'il fonctionne sur batterie.",
+      "es": "«Falta la corriente» ya no salta cuando un electrodoméstico solo está apagado (por ejemplo «Lavatrice Potenza»): solo cuenta un sensor de suministro, reconocido por su nombre o porque funciona con batería."
+    },
+    {
+      "it": "\"Consumo alto\" non legge più come consumo la potenza contrattuale disponibile, i limiti e le impostazioni: segnala solo i consumi reali sopra i 3 kW.",
+      "en": "\"High consumption\" no longer reads the available contract power, limits or settings as consumption: it reports only real loads above 3 kW.",
+      "fr": "« Consommation élevée » ne lit plus la puissance contractuelle disponible, les limites ou les réglages comme une consommation : il signale seulement les vraies charges au-dessus de 3 kW.",
+      "es": "«Consumo alto» ya no interpreta como consumo la potencia contratada disponible, los límites o los ajustes: solo avisa de consumos reales por encima de 3 kW."
+    },
+    {
+      "it": "Un widget che si aggiorna da solo, una volta visto, non torna più finché non cambia ciò che segnala: le cifre che oscillano a ogni aggiornamento non lo fanno più sembrare nuovo. Orologio e cornice restano sempre disponibili.",
+      "en": "A widget that refreshes by itself, once seen, does not come back until what it reports changes: figures that move at each refresh no longer make it look new. Clock and photo frame stay available.",
+      "fr": "Un widget qui se rafraîchit seul, une fois vu, ne revient plus tant que ce qu'il signale ne change pas : les chiffres qui bougent à chaque rafraîchissement ne le font plus paraître nouveau. L'horloge et le cadre photo restent disponibles.",
+      "es": "Un widget que se actualiza solo, una vez visto, no vuelve hasta que cambia lo que indica: las cifras que oscilan en cada actualización ya no lo hacen parecer nuevo. El reloj y el marco de fotos siguen disponibles."
+    }
+  ]
+}

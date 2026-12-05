@@ -17,6 +17,21 @@ SEEN_SECONDS = 90.0
 SEEN_CAP = 512
 
 
+# Widgets that are a view of the moment (clock, photo frame): never "already seen".
+LIVE_CATEGORIES = frozenset({"ambient"})
+VOLATILE_KEYS = frozenset({"since", "at", "ts", "time", "updated", "updated_at", "refreshed_at", "now", "age",
+                           "elapsed", "remaining", "value", "percent", "progress", "seconds", "minutes"})
+
+
+def stable(value):
+    if isinstance(value, dict):
+        return {k: stable(v) for k, v in value.items()
+                if k not in VOLATILE_KEYS and (isinstance(v, bool) or not isinstance(v, (int, float)))}
+    if isinstance(value, list):
+        return [stable(v) for v in value]
+    return value
+
+
 class Novelty:
     def __init__(self, path: Path, today: Callable[[], str] = lambda: date.today().isoformat(),
                  clock: Callable[[], float] = time.time) -> None:
