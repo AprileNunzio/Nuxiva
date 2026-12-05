@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Promemoria locali, stato dei progetti e azioni promesse eseguite davvero",
+    "en": "Local reminders, project status and promised actions actually carried out",
+    "fr": "Rappels locaux, état des projets et actions promises réellement exécutées",
+    "es": "Recordatorios locales, estado de proyectos y acciones prometidas realmente ejecutadas"
+  },
+  "fixes": [
+    {
+      "it": "«Ricordami di…» e le altre richieste di promemoria, attività e note usano i promemoria di Nuxiva quando non c'è un account Google collegato per quel servizio, invece di essere rifiutate.",
+      "en": "«Remind me to…» and other reminder, task and note requests use Nuxiva's own reminders when no Google account is linked for that service, instead of being refused.",
+      "fr": "«Rappelle-moi de…» et les autres demandes de rappels, tâches et notes utilisent les rappels de Nuxiva quand aucun compte Google n'est lié pour ce service, au lieu d'être refusées.",
+      "es": "«Recuérdame que…» y las demás peticiones de recordatorios, tareas y notas usan los recordatorios de Nuxiva cuando no hay una cuenta de Google vinculada para ese servicio, en lugar de rechazarse."
+    },
+    {
+      "it": "Le domande sui progetti («a che punto è il progetto…?») arrivano all'agenzia dei progetti invece della corsia rapida che non li conosce.",
+      "en": "Questions about projects («how far along is the project…?») reach the project agency instead of the fast lane that does not know them.",
+      "fr": "Les questions sur les projets («où en est le projet… ?») arrivent à l'agence des projets au lieu de la voie rapide qui ne les connaît pas.",
+      "es": "Las preguntas sobre proyectos («¿cómo va el proyecto…?») llegan a la agencia de proyectos en lugar del carril rápido que no los conoce."
+    },
+    {
+      "it": "Se il modello risponde solo «Subito, signore.» senza fare nulla, Nuxiva passa la richiesta all'agente con strumenti, che la esegue davvero.",
+      "en": "When the model only replies «Right away, sir.» without doing anything, Nuxiva hands the request to the tool agent, which actually carries it out.",
+      "fr": "Quand le modèle répond seulement «Tout de suite, monsieur.» sans rien faire, Nuxiva confie la demande à l'agent outillé, qui l'exécute vraiment.",
+      "es": "Si el modelo solo responde «Enseguida, señor.» sin hacer nada, Nuxiva pasa la petición al agente con herramientas, que la ejecuta de verdad."
+    }
+  ]
+}

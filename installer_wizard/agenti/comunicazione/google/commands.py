@@ -133,8 +133,19 @@ def _pending(text: str) -> tuple[dict, str] | None:
     return (profile, kind) if kind else None
 
 
+def _linked(service: str) -> bool:
+    from agenti.google.accounts import accounts
+    try:
+        return any(service in accounts.granted(accounts.get(slug) or {}) for slug in accounts.slugs())
+    except (OSError, ValueError, KeyError):
+        return False
+
+
 def recognizes(text: str) -> bool:
-    return match(text) is not None or _pending(text) is not None
+    found = match(text)
+    if found and found[0] in _SOFT and not _EXPLICIT.search(text) and not _linked(found[1]):
+        return _pending(text) is not None
+    return found is not None or _pending(text) is not None
 
 
 def _follow_up(text: str) -> tuple[str, str, str] | None:

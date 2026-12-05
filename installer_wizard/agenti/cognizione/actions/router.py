@@ -131,9 +131,14 @@ PROMISE = re.compile(
     r"lo faccio|ci penso io|sto (?:scaricando|controllando|cercando|procedendo))\b", re.I)
 
 
+ACK_ONLY = re.compile(r"^\W*(?:subito|certamente|certo|ricevuto|ok|va bene|perfetto|d'accordo|right away|sure|of course)"
+                      r"\W*(?:signore|sir)?\W*$", re.I)
+
+
 def promised(reply: str) -> bool:
     text = (reply or "").strip()
-    return len(text) < 220 and bool(PROMISE.search(text) or re.search(r"\bsubito,? signore\W+procedo\b", text, re.I))
+    return len(text) < 220 and bool(PROMISE.search(text) or ACK_ONLY.match(text)
+                                    or re.search(r"\bsubito,? signore\W+procedo\b", text, re.I))
 
 
 ACTIONISH = re.compile(

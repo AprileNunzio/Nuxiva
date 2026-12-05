@@ -20,6 +20,10 @@ def pattern(lang: str, key: str) -> re.Pattern:
     return re.compile(word(lang, "commands", key), re.I)
 
 
+def recognizes(text: str) -> bool:
+    return isinstance(text, str) and len(text) <= TEXT_LIMIT and detect(text) is not None
+
+
 def detect(text: str) -> tuple[str, str, re.Match] | None:
     for keys in ORDER:
         for lang in LANGUAGES:
