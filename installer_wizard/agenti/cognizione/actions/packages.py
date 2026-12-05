@@ -26,7 +26,7 @@ async def package_action(text: str) -> tuple[str, dict]:
         if alt and (await sh("apt-cache", "show", alt, timeout=30))[0] == 0:
             pkg = alt
         else:
-            return f"Non esiste un pacchetto chiamato {pkg} nei repository di questo sistema.", {"mode": "face"}
+            raise LookupError(f"nessun pacchetto con il nome «{pkg}»: la richiesta passa al catalogo del software open source")
     code, out = await sh("dpkg-query", "-W", "-f=${Status} ${Version}", pkg)
     if code == 0 and "install ok installed" in out:
         return f"{pkg} è già installato, versione {out.split()[-1]}.", {"mode": "face"}

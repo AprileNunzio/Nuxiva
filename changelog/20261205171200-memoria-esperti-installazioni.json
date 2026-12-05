@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Memoria, esperti e installazioni più affidabili con modelli locali",
+    "en": "More reliable memory, experts and installs with local models",
+    "fr": "Mémoire, experts et installations plus fiables avec les modèles locaux",
+    "es": "Memoria, expertos e instalaciones más fiables con modelos locales"
+  },
+  "fixes": [
+    {
+      "it": "Una frase come «il mio cane si chiama Rex» non viene più scambiata per un comando da eseguire con gli strumenti: Nuxiva risponde e la ricorda.",
+      "en": "A sentence like «my dog is called Rex» is no longer mistaken for a command to run with tools: Nuxiva answers and remembers it.",
+      "fr": "Une phrase comme «mon chien s'appelle Rex» n'est plus prise pour une commande à exécuter avec des outils : Nuxiva répond et s'en souvient.",
+      "es": "Una frase como «mi perro se llama Rex» ya no se confunde con una orden que ejecutar con herramientas: Nuxiva responde y la recuerda."
+    },
+    {
+      "it": "Le domande che riprendono la conversazione non vengono più affidate a un esperto che non la conosce.",
+      "en": "Questions that pick up the conversation are no longer handed to an expert who does not know it.",
+      "fr": "Les questions qui reprennent la conversation ne sont plus confiées à un expert qui ne la connaît pas.",
+      "es": "Las preguntas que retoman la conversación ya no se confían a un experto que no la conoce."
+    },
+    {
+      "it": "«Installa il programma per modellare in 3D» non cerca più un pacchetto chiamato «il» o «open»: se il nome non esiste, la richiesta passa al catalogo del software open source, che sceglie il programma adatto.",
+      "en": "«Install the 3D modelling program» no longer looks for a package called «the» or «open»: when the name does not exist, the request goes to the open source software catalogue, which picks the right program.",
+      "fr": "«Installe le programme de modélisation 3D» ne cherche plus un paquet appelé «le» ou «open» : si le nom n'existe pas, la demande passe au catalogue des logiciels libres, qui choisit le bon programme.",
+      "es": "«Instala el programa para modelar en 3D» ya no busca un paquete llamado «el» u «open»: si el nombre no existe, la petición pasa al catálogo de software libre, que elige el programa adecuado."
+    }
+  ]
+}

@@ -28,6 +28,7 @@ CONNECTORS = {"places": "agenti.places.commands", "vault": "agenti.vault.command
 
 REFUSAL_MAX = 200
 SPECIALIST = "specialist:"
+GENERALISTS = frozenset({"chat", "agent", "understanding", "brain"})
 EARLY = ("whiteboard", "livecam", "games")
 _DISCOVERED_CONNECTORS = discover_feature_connectors()
 CONNECTORS = {**_DISCOVERED_CONNECTORS, **CONNECTORS}
@@ -210,7 +211,7 @@ async def _text_only(text: str, lang: str, started: float, *, json_only: bool) -
 
 def _hint(decision) -> str:
     agent = decision.primary_agent.id
-    if not (decision.reasoned or decision.confidence >= 0.85) or decision.conversational:
+    if not (decision.reasoned or decision.confidence >= 0.85) or decision.conversational or agent in GENERALISTS:
         return ""
     return agent if agent in CONNECTORS else SPECIALIST + agent
 
@@ -368,8 +369,11 @@ async def _diagnose(text: str) -> tuple[str, dict] | None:
 
 
 async def _delegate(text: str) -> tuple[str, str, dict] | None:
+    from agenti.chat.fastlane import gate as lane_gate, lane as quick_lane
     from agenti.experts import commands as expert_cmd
     from agenti.team.ceo import ceo
+    if lane_gate.follows_dialogue(text, quick_lane._earlier()):
+        return None
     choice = ceo.pick_expert(text)
     expert = choice.expert if choice else await _forged(text)
     if expert is None:

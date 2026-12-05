@@ -205,5 +205,19 @@ class ChatAmbiguityFastFailTest(unittest.TestCase):
         self.assertEqual(result["intent"], "authz")
 
 
+    def test_generalist_fallback_of_the_ceo_is_not_a_specialist(self):
+        for generalist in ("chat", "agent"):
+            decision = mock.Mock(conversational=False, reasoned=False, confidence=1.0)
+            decision.primary_agent.id = generalist
+            self.assertEqual(assistant._hint(decision), "", generalist)
+
+    def test_follow_up_questions_are_not_sent_to_experts_without_the_conversation(self):
+        from agenti.chat.fastlane import lane
+        from agenti.team.ceo import ceo
+        with mock.patch.object(lane, "_earlier", return_value=["il mio cane si chiama Rex"]),              mock.patch.object(ceo, "pick_expert") as pick:
+            self.assertIsNone(asyncio.run(assistant._delegate("come si chiama il mio cane?")))
+        pick.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()
