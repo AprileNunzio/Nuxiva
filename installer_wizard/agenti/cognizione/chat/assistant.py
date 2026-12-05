@@ -121,6 +121,13 @@ async def _home(text: str, started: float) -> dict | None:
 
 
 async def handle(text: str, core_call, speech_lang: dict | None = None) -> dict:
+    # Talking with the person comes first: background work on the brain waits meanwhile.
+    from agenti.brain.priority import scheduler
+    async with scheduler.conversation():
+        return await _handle(text, core_call, speech_lang)
+
+
+async def _handle(text: str, core_call, speech_lang: dict | None = None) -> dict:
     lang = (speech_lang or {}).get("lang", "it")
     started = time.monotonic()
     exact = strict_reply.deterministic(text)

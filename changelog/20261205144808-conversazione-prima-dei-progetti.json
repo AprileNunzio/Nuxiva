@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Quando parli con Nuxiva i progetti si fermano e riprendono da soli quando il cervello è libero",
+    "en": "While you talk to Nuxiva projects pause, and they resume by themselves once the brain is free",
+    "fr": "Quand vous parlez à Nuxiva les projets se mettent en pause et reprennent seuls quand le cerveau est libre",
+    "es": "Mientras hablas con Nuxiva los proyectos se pausan y se reanudan solos cuando el cerebro está libre"
+  },
+  "features": [
+    {
+      "it": "La conversazione ha sempre la precedenza sul cervello locale: mentre parli i progetti dell'agenzia non avviano nuovi compiti e la richiesta di un progetto già in corso viene fermata subito e ripetuta dallo stesso punto più tardi.",
+      "en": "Conversation always has priority on the local brain: while you talk, agency projects start no new tasks, and a project request already running is stopped at once and repeated from the same point later.",
+      "fr": "La conversation a toujours la priorité sur le cerveau local : pendant que vous parlez, les projets de l'agence ne lancent aucune nouvelle tâche, et une requête de projet en cours est arrêtée aussitôt puis répétée plus tard au même point.",
+      "es": "La conversación siempre tiene prioridad sobre el cerebro local: mientras hablas, los proyectos de la agencia no inician tareas nuevas y una petición de proyecto en curso se detiene enseguida y se repite más tarde desde el mismo punto."
+    },
+    {
+      "it": "I progetti ripartono dopo 45 secondi senza conversazione, così una domanda successiva trova il cervello libero. L'attesa si regola con NUXIVA_BACKGROUND_IDLE_SECONDS.",
+      "en": "Projects restart after 45 seconds without conversation, so a follow-up question finds the brain free. The wait is set with NUXIVA_BACKGROUND_IDLE_SECONDS.",
+      "fr": "Les projets reprennent après 45 secondes sans conversation, pour qu'une question suivante trouve le cerveau libre. L'attente se règle avec NUXIVA_BACKGROUND_IDLE_SECONDS.",
+      "es": "Los proyectos se reanudan tras 45 segundos sin conversación, para que una pregunta siguiente encuentre el cerebro libre. La espera se ajusta con NUXIVA_BACKGROUND_IDLE_SECONDS."
+    }
+  ]
+}

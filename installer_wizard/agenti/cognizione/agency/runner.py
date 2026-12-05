@@ -9,6 +9,7 @@ from agenti.agency.memory import memory
 from agenti.agency.tuning import tuner
 from agenti.agency.words import word
 from agenti.brain.llm import BrainUnavailable
+from agenti.brain.priority import BACKGROUND, scheduler
 
 log = logging.getLogger("nuxiva.agency.runner")
 TICK_SECONDS = 4.0
@@ -48,6 +49,9 @@ class Runner:
         if not self.reconciled:
             await self.reconcile()
         await self.tune()
+        # Projects pause while the person is talking and resume once the brain is quiet.
+        if not scheduler.free(BACKGROUND):
+            return 0
         started = (await client.call("dispatch"))["started"]
         for item in started:
             key = (item["project"], item["task"])
@@ -63,7 +67,8 @@ class Runner:
 
     async def work(self, project_id: str, task_id: str) -> None:
         try:
-            await self._work(project_id, task_id)
+            with scheduler.background(BACKGROUND):
+                await self._work(project_id, task_id)
         except BrainUnavailable:
             await self._safe(project_id, task_id, "interrupt")
         except (workspace.WorkspaceError, OSError, KeyError, TypeError, ValueError) as exc:

@@ -11,6 +11,7 @@ from state import store
 from tasks import background
 
 from agenti.brain import scope, token_sink
+from agenti.brain.priority import INTERACTIVE, scheduler
 from agenti.brain.assignments import load_synaptic_weights, save_synaptic_weights
 from agenti.brain.brains import brains
 from agenti.brain.privacy.gate import PrivacyBlocked, privacy_gate
@@ -89,7 +90,9 @@ def _native_client():
 
 
 async def _post_generate(base: str, body: dict, timeout: float) -> dict:
-    native = _native_client()
+    # A background request must stay cancellable when a conversation preempts it: the
+    # native client runs in a thread that cannot be stopped, so only interactive calls use it.
+    native = _native_client() if scheduler.level() <= INTERACTIVE else None
     if native is not None:
         try:
             status, text = await asyncio.to_thread(native, base, "api/generate", json.dumps(body), float(timeout), None)
@@ -205,10 +208,11 @@ async def generate(prompt: str, *, as_json: bool = False, max_tokens: int | None
                 except Exception:
                     accepts = False
                 if accepts:
-                    text = await _ollama(model, prompt, system, as_json, max_tokens, temperature, timeout,
-                                         kind=kind, component=component)
+                    text = await scheduler.run(lambda: _ollama(model, prompt, system, as_json, max_tokens, temperature,
+                                                               timeout, kind=kind, component=component))
                 else:
-                    text = await _ollama(model, prompt, system, as_json, max_tokens, temperature, timeout)
+                    text = await scheduler.run(lambda: _ollama(model, prompt, system, as_json, max_tokens, temperature,
+                                                               timeout))
             result = decode(text, as_json)
         except (httpx.HTTPError, CloudError, ValueError) as exc:
             errors.append(f"{model}: {str(exc)[:120]}")
