@@ -128,6 +128,23 @@
       ]
     },
     {
+      "key": "NUXIVA_CAMERA_ROLE",
+      "label": "Dove guarda la webcam: stanza oppure ingresso/uscita di casa",
+      "type": "select",
+      "default": "room",
+      "apply": [],
+      "options": [
+        {
+          "value": "room",
+          "label": "Una stanza: non vedermi non vuol dire che sono uscito"
+        },
+        {
+          "value": "entrance",
+          "label": "Ingresso/uscita: se non mi vede per 20 minuti sono uscito"
+        }
+      ]
+    },
+    {
       "key": "NUXIVA_FACE_AUTOIMPROVE",
       "label": "Il riconoscimento dei volti migliora da solo nel tempo",
       "type": "select",

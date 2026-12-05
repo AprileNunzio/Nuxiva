@@ -8,9 +8,11 @@
   ],
   "settings": {
     "NUXIVA_VISION_DEVICE": "Camera device index",
-    "NUXIVA_LIVENESS": "Anti-photo and anti-screen check (needs infrared)"
+    "NUXIVA_LIVENESS": "Anti-photo and anti-screen check (needs infrared)",
+    "NUXIVA_CAMERA_ROLE": "What the webcam looks at: a room or the home's entrance/exit"
   },
   "help": {
-    "NUXIVA_LIVENESS": "With a webcam without infrared the face cannot be confirmed as live, so in the report-only and strict modes the display also asks for your voice before showing personal data. Turning the check off accepts a recognized face alone, but a photo could then open the widgets."
+    "NUXIVA_LIVENESS": "With a webcam without infrared the face cannot be confirmed as live, so in the report-only and strict modes the display also asks for your voice before showing personal data. Turning the check off accepts a recognized face alone, but a photo could then open the widgets.",
+    "NUXIVA_CAMERA_ROLE": "With «Room» Nuxiva says you came home only if your phone (the Home Assistant person with your name) was away. With «Entrance/exit» not seeing you for 20 minutes also counts."
   }
 }

@@ -4,13 +4,14 @@ import time
 
 import httpx
 
-from agenti.people import arrivals as arrivals_log, people
+from agenti.people import arrivals as arrivals_log, home_state, people
 from config import env_get
 from state import store
 
 log = logging.getLogger("nuxiva.people.presence")
 VISION_URL = "http://127.0.0.1:8091"
 GREET_AGAIN_AFTER = 20 * 60
+QUIET_GREET_AFTER = 6 * 3600
 UNKNOWN_GREET_AFTER = 5 * 60
 STABLE_SECONDS = 1.2
 HOLD_SECONDS = 15.0
@@ -173,14 +174,22 @@ class PresenceMonitor:
         now = time.time()
         stable = [p for p in people_list if now - p["since"] >= STABLE_SECONDS
                   and (p.get("liveness") or {}).get("state") != "spoof"]
-        arrivals, away_for = [], {}
+        arrivals, away_for, quiet = [], {}, []
         for p in stable:
             if not p["known"]:
                 continue
             away = now - self.last_seen.get(p["slug"], 0)
             if away > GREET_AGAIN_AFTER and now - self.greeted.get(p["slug"], 0) > GREET_AGAIN_AFTER:
-                arrivals.append(p)
-                away_for[p["slug"]] = away if self.last_seen.get(p["slug"]) else 0.0
+                # Out of the camera's view is not out of the house: only a phone that was away, or the
+                # entrance camera, says someone came home. Otherwise a long absence earns a plain greeting.
+                came, _ = (True, "new") if p.get("auto") else home_state.arrived(p["name"], self.last_seen.get(p["slug"]))
+                if came:
+                    arrivals.append(p)
+                    away_for[p["slug"]] = away if self.last_seen.get(p["slug"]) else 0.0
+                else:
+                    self.greeted[p["slug"]] = now
+                    if self.last_seen.get(p["slug"]) and away >= QUIET_GREET_AFTER:
+                        quiet.append(p)
         for p in people_list:
             if p["known"]:
                 self.last_seen[p["slug"]] = now
@@ -221,6 +230,8 @@ class PresenceMonitor:
             background(welcome([p["slug"] for p in arrivals]))
             from agenti.autonomy.engine import autonomy
             autonomy.on_event("arrival")
+        elif quiet:
+            self._greet(f"{_salutation()}, {_join(sorted({p['name'] for p in quiet}))}.", [], quiet[0]["slug"])
         elif unknown_near and now - self.last_unknown_greet > UNKNOWN_GREET_AFTER:
             self.last_unknown_greet = now
             if len(stable) > 1:

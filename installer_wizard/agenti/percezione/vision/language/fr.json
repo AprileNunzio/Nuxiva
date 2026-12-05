@@ -27,9 +27,11 @@
     "NUXIVA_FACE_MARGIN": "Distance minimale de la deuxième personne la plus similaire (0 - 0,4)",
     "NUXIVA_FACE_TWIN_SIM": "Deux personnes sont « similaires » au-delà de cette similitude (0,3 - 0,95)",
     "NUXIVA_FACE_TWIN_MARGIN": "Séparation requise entre personnes similaires, par exemple des jumeaux (0 - 0,5)",
-    "NUXIVA_FACE_IR_WEIGHT": "Poids infrarouge en reconnaissance (0 - 0,8)"
+    "NUXIVA_FACE_IR_WEIGHT": "Poids infrarouge en reconnaissance (0 - 0,8)",
+    "NUXIVA_CAMERA_ROLE": "Ce que regarde la webcam : une pièce ou l'entrée/sortie de la maison"
   },
   "help": {
-    "NUXIVA_LIVENESS": "Avec une webcam sans infrarouge, le visage ne peut pas être confirmé comme vivant : dans les modes signalement et strict, l'écran demande aussi la voix avant d'afficher les données personnelles. Désactiver le contrôle accepte le seul visage reconnu, mais une photo pourrait alors ouvrir les widgets."
+    "NUXIVA_LIVENESS": "Avec une webcam sans infrarouge, le visage ne peut pas être confirmé comme vivant : dans les modes signalement et strict, l'écran demande aussi la voix avant d'afficher les données personnelles. Désactiver le contrôle accepte le seul visage reconnu, mais une photo pourrait alors ouvrir les widgets.",
+    "NUXIVA_CAMERA_ROLE": "Avec « Pièce », Nuxiva dit que vous êtes rentré seulement si votre téléphone (la personne Home Assistant à votre nom) était absent. Avec « Entrée/sortie », ne pas vous voir pendant 20 minutes compte aussi."
   }
 }

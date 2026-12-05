@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "\"Bentornato a casa\" solo quando sei davvero uscito: conta il telefono o la webcam d'ingresso",
+    "en": "\"Welcome home\" only when you really went out: your phone or the entrance webcam decides",
+    "fr": "« Bienvenue à la maison » seulement si vous êtes vraiment sorti : votre téléphone ou la webcam d'entrée décide",
+    "es": "«Bienvenido a casa» solo si de verdad saliste: decide tu teléfono o la webcam de la entrada"
+  },
+  "features": [
+    {
+      "it": "Nelle impostazioni della visione puoi dire se la webcam guarda una stanza o l'ingresso/uscita di casa. Con una webcam di ingresso, non vederti per 20 minuti significa che sei uscito.",
+      "en": "In the vision settings you can say whether the webcam looks at a room or at the home's entrance/exit. With an entrance webcam, not seeing you for 20 minutes means you went out.",
+      "fr": "Dans les réglages de la vision, vous pouvez indiquer si la webcam regarde une pièce ou l'entrée/sortie de la maison. Avec une webcam d'entrée, ne pas vous voir pendant 20 minutes signifie que vous êtes sorti.",
+      "es": "En los ajustes de visión puedes indicar si la webcam mira una habitación o la entrada/salida de casa. Con una webcam de entrada, no verte durante 20 minutos significa que has salido."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Nuxiva non dice più \"di nuovo a casa\" ogni volta che ti rivede davanti alla webcam: se il tuo telefono (la persona di Home Assistant con il tuo nome) non è mai uscito di casa, non c'è nessun arrivo. Dopo molte ore senza vederti ti saluta e basta.",
+      "en": "Nuxiva no longer says \"back home\" every time it sees you again at the webcam: if your phone (the Home Assistant person with your name) never left home, there is no arrival. After many hours without seeing you it just says hello.",
+      "fr": "Nuxiva ne dit plus « de retour à la maison » chaque fois qu'il vous revoit devant la webcam : si votre téléphone (la personne Home Assistant à votre nom) n'est jamais sorti, il n'y a pas d'arrivée. Après de longues heures sans vous voir, il vous salue simplement.",
+      "es": "Nuxiva ya no dice «de vuelta en casa» cada vez que te vuelve a ver ante la webcam: si tu teléfono (la persona de Home Assistant con tu nombre) nunca salió de casa, no hay llegada. Tras muchas horas sin verte, solo te saluda."
+    }
+  ]
+}
