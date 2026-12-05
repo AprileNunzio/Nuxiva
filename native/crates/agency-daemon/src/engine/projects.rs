@@ -53,6 +53,17 @@ impl Engine {
         match action {
             Control::Pause => state.project.transition(ProjectStatus::Paused)?,
             Control::Resume => {
+                // Resuming is the owner's way to try again: failed tasks get a
+                // new round of attempts instead of keeping the project waiting.
+                let failed: Vec<TaskId> = state
+                    .graph
+                    .tasks()
+                    .filter(|t| t.status() == agency_domain::TaskStatus::Failed)
+                    .map(|t| t.id().clone())
+                    .collect();
+                for task in &failed {
+                    state.graph.update(task, agency_domain::Task::retry)?;
+                }
                 let next = if state.graph.is_empty() {
                     ProjectStatus::Planning
                 } else {

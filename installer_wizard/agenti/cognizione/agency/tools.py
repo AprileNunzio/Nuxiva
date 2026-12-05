@@ -229,4 +229,8 @@ async def call(ctx: Context, name, args) -> str:
         return f"error: engine refused ({exc.code})"
     except sandbox.SandboxUnavailable as exc:
         return f"error: {exc}"
+    except (KeyError, TypeError, AttributeError) as exc:
+        # A malformed call (missing field, wrong type) is the model's mistake to
+        # correct on the next step, not a reason to fail the whole task.
+        return f"error: malformed call to {name} ({type(exc).__name__}: {exc}); check the arguments and retry"
 

@@ -213,3 +213,31 @@ fn interrupted_task_is_dispatched_again_with_a_new_lease() -> Result<(), AgencyE
     assert!(at(&design, "/generation").as_u64().unwrap_or(0) >= 2);
     Ok(())
 }
+
+#[test]
+fn resuming_a_waiting_project_retries_its_failed_tasks() -> Result<(), AgencyError> {
+    let sandbox = Sandbox::new("resume-failed")?;
+    let mut engine = Engine::open(sandbox.config(), HOST)?;
+    create(&mut engine)?;
+    plan(&mut engine)?;
+    call(&mut engine, json!({"op": "dispatch"}))?;
+    call(
+        &mut engine,
+        json!({"op": "task_update", "project": "shop", "task": "design", "action": "fail"}),
+    )?;
+    let waiting = call(&mut engine, json!({"op": "project_get", "id": "shop"}))?;
+    assert_eq!(at(&waiting, "/project/status"), "waiting_user");
+    let resumed = call(
+        &mut engine,
+        json!({"op": "project_control", "id": "shop", "action": "resume"}),
+    )?;
+    assert_eq!(at(&resumed, "/project/status"), "running");
+    let design = at(&resumed, "/tasks")
+        .as_array()
+        .and_then(|tasks| tasks.iter().find(|t| at(t, "/id") == "design"))
+        .map(|t| (at(t, "/status"), at(t, "/attempts")));
+    assert_eq!(design, Some((json!("pending"), json!(0))));
+    let again = call(&mut engine, json!({"op": "dispatch"}))?;
+    assert_eq!(at(&again, "/started/0/task"), "design");
+    Ok(())
+}

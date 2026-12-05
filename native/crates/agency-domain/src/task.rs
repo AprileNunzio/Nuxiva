@@ -375,6 +375,18 @@ impl Task {
         self.move_to(TaskStatus::Failed)
     }
 
+    /// Gives a failed task a fresh round of attempts when the owner of the
+    /// project asks to resume it; any other status is left untouched.
+    pub fn retry(&mut self) -> Result<(), DomainError> {
+        if self.status != TaskStatus::Failed {
+            return Ok(());
+        }
+        self.status = TaskStatus::Pending;
+        self.attempts = 0;
+        self.checkpoint = None;
+        Ok(())
+    }
+
     pub fn cancel(&mut self) -> Result<(), DomainError> {
         self.move_to(TaskStatus::Cancelled)
     }

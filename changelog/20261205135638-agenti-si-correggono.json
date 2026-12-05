@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Gli agenti dei progetti si correggono da soli e i compiti falliti si possono riprendere",
+    "en": "Project agents correct themselves and failed tasks can be resumed",
+    "fr": "Les agents des projets se corrigent seuls et les tâches échouées peuvent être reprises",
+    "es": "Los agentes de los proyectos se corrigen solos y las tareas fallidas se pueden reanudar"
+  },
+  "fixes": [
+    {
+      "it": "Se un agente usa uno strumento con dati incompleti riceve l'errore e riprova, invece di far fallire tutto il compito.",
+      "en": "When an agent calls a tool with incomplete data it gets the error back and tries again, instead of failing the whole task.",
+      "fr": "Quand un agent appelle un outil avec des données incomplètes, il reçoit l'erreur et réessaie au lieu de faire échouer toute la tâche.",
+      "es": "Cuando un agente usa una herramienta con datos incompletos recibe el error y lo vuelve a intentar, en lugar de hacer fallar toda la tarea."
+    },
+    {
+      "it": "Un errore imprevisto rimanda il compito in lavorazione con la spiegazione dell'errore; fallisce solo dopo aver esaurito i tentativi.",
+      "en": "An unexpected error sends the task back for another try with the error explained; it fails only once its attempts are used up.",
+      "fr": "Une erreur imprévue renvoie la tâche en travail avec l'explication de l'erreur ; elle n'échoue qu'une fois les tentatives épuisées.",
+      "es": "Un error imprevisto devuelve la tarea a trabajo con la explicación del error; solo falla cuando se agotan los intentos."
+    },
+    {
+      "it": "Riprendere un progetto in attesa ridà ai compiti falliti un nuovo giro di tentativi.",
+      "en": "Resuming a waiting project gives its failed tasks a new round of attempts.",
+      "fr": "Reprendre un projet en attente redonne aux tâches échouées une nouvelle série de tentatives.",
+      "es": "Reanudar un proyecto en espera da a las tareas fallidas una nueva ronda de intentos."
+    }
+  ]
+}

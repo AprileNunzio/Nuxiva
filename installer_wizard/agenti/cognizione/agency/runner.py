@@ -66,15 +66,17 @@ class Runner:
             await self._work(project_id, task_id)
         except BrainUnavailable:
             await self._safe(project_id, task_id, "interrupt")
-        except (workspace.WorkspaceError, OSError, KeyError) as exc:
-            log.error("Agency task %s/%s failed: %s", project_id, task_id, type(exc).__name__)
-            await self._safe(project_id, task_id, "fail")
+        except (workspace.WorkspaceError, OSError, KeyError, TypeError, ValueError) as exc:
+            log.error("Agency task %s/%s failed: %s", project_id, task_id, type(exc).__name__, exc_info=exc)
+            # Rework keeps the attempt budget: the task is retried with the error as
+            # feedback and fails for good only once its attempts are exhausted.
+            await self._safe(project_id, task_id, "rework", feedback=f"{type(exc).__name__}: {exc}"[:400])
         except (AgencyUnavailable, AgencyRejected) as exc:
             log.warning("Agency task %s/%s not updated: %s", project_id, task_id, type(exc).__name__)
 
-    async def _safe(self, project_id: str, task_id: str, action: str) -> None:
+    async def _safe(self, project_id: str, task_id: str, action: str, **fields) -> None:
         try:
-            await client.call("task_update", project=project_id, task=task_id, action=action)
+            await client.call("task_update", project=project_id, task=task_id, action=action, **fields)
         except (AgencyUnavailable, AgencyRejected) as exc:
             log.warning("Agency task %s/%s %s refused: %s", project_id, task_id, action, type(exc).__name__)
 
