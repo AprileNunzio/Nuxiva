@@ -21,6 +21,14 @@ PROMPT = (
 )
 
 
+def _claimed_elsewhere(text: str) -> bool:
+    try:
+        from agenti.chat.intents import detect_intent
+        return detect_intent(text) != "conversation"
+    except (ImportError, ValueError, TypeError):
+        return False
+
+
 def parse(reply: object) -> str | None:
     if not isinstance(reply, dict):
         return None
@@ -41,6 +49,8 @@ async def choose(query: str) -> str | None:
             as_json=True, max_tokens=60, temperature=0.0, kind="chat", component="visual_router", timeout=20,
         )
     except (RuntimeError, ValueError, TypeError, OSError, httpx.HTTPError, asyncio.TimeoutError) as exc:
-        log.info("scelta del motore visivo non disponibile (%s): la richiesta prosegue verso le altre funzioni", type(exc).__name__)
-        return DEFER
+        claimed = _claimed_elsewhere(text)
+        log.info("scelta del motore visivo non disponibile (%s)%s", type(exc).__name__,
+                 ": la richiesta va alla funzione che la riconosce" if claimed else "")
+        return DEFER if claimed else None
     return parse(reply)

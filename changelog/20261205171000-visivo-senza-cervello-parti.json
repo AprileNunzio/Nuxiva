@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Senza cervello le parti degli oggetti restano visibili",
+    "en": "Without the brain, object parts stay visible",
+    "fr": "Sans cerveau, les parties des objets restent visibles",
+    "es": "Sin cerebro, las partes de los objetos siguen visibles"
+  },
+  "fixes": [
+    {
+      "it": "Quando il cervello non risponde, le richieste visive come un cuore o un corpo umano mostrano ancora la scultura con i nomi delle parti; solo le richieste che un'altra funzione riconosce, come il meteo, vengono passate a quella funzione.",
+      "en": "When the brain does not answer, visual requests such as a heart or a human body still show the sculpture with the names of the parts; only requests another feature recognises, such as the weather, are handed to that feature.",
+      "fr": "Quand le cerveau ne répond pas, les demandes visuelles comme un cœur ou un corps humain montrent toujours la sculpture avec le nom des parties ; seules les demandes qu'une autre fonction reconnaît, comme la météo, lui sont confiées.",
+      "es": "Cuando el cerebro no responde, las peticiones visuales como un corazón o un cuerpo humano siguen mostrando la escultura con los nombres de las partes; solo las peticiones que reconoce otra función, como el tiempo, pasan a esa función."
+    }
+  ]
+}
