@@ -22,6 +22,7 @@ class HomeBrain(HomeConnection, HomeRegistry, HomeLive, HomeCommands, HomeAnswer
         self.error = ""
         self.ha_version = ""
         self.ha_name = ""
+        self.elevation: float | None = None
         self.url = ""
         self.connected_at = 0.0
         self.synced_at = 0.0
@@ -94,6 +95,7 @@ class HomeBrain(HomeConnection, HomeRegistry, HomeLive, HomeCommands, HomeAnswer
                            for r in q("SELECT entity_id, state, attributes, last_changed FROM states")}
             self.synced_at = float(self.db.meta("synced_at", 0) or 0)
             self.ha_version = self.db.meta("ha_version", "") or ""
+            self.elevation = self.db.meta("elevation", None)
             self._rebuild_catalog()
         except (sqlite3.Error, ValueError) as exc:
             log.warning("Copia locale della casa non leggibile: %s", exc)

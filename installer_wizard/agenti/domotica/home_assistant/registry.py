@@ -67,6 +67,9 @@ class HomeRegistry:
     def _ingest(self, cfg: dict, floors: list, areas: list, devices: list, entities: list, entries: list,
                 states: list, services: dict, extended: dict) -> None:
         self.ha_name = (cfg or {}).get("location_name", "") or self.ha_name
+        elevation = (cfg or {}).get("elevation")
+        if isinstance(elevation, (int, float)) and not isinstance(elevation, bool):
+            self.elevation = float(elevation)
         entry_domain = {e.get("entry_id"): e.get("domain") for e in entries or []}
         self.floors = {f["floor_id"]: {"floor_id": f["floor_id"], "name": f.get("name", ""), "level": f.get("level"),
                                        "aliases": list(f.get("aliases") or [])} for f in floors or []}
@@ -224,6 +227,7 @@ class HomeRegistry:
                            for k, v in self.states.items()])
             c.execute("INSERT OR REPLACE INTO meta VALUES ('synced_at', ?)", (json.dumps(self.synced_at),))
             c.execute("INSERT OR REPLACE INTO meta VALUES ('ha_version', ?)", (json.dumps(self.ha_version),))
+            c.execute("INSERT OR REPLACE INTO meta VALUES ('elevation', ?)", (json.dumps(getattr(self, "elevation", None)),))
         self.db.run(write)
 
     def _rebuild_catalog(self) -> None:

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "La pressione atmosferica si giudica al livello del mare: niente più falsi allarmi di maltempo",
+    "en": "Atmospheric pressure is judged at sea level: no more false bad-weather alerts",
+    "fr": "La pression atmosphérique est jugée au niveau de la mer : plus de fausses alertes de mauvais temps",
+    "es": "La presión atmosférica se evalúa a nivel del mar: se acabaron las falsas alertas de mal tiempo"
+  },
+  "fixes": [
+    {
+      "it": "Il widget \"Pressione bassa, arriva maltempo\" confrontava la lettura del barometro di casa con soglie pensate per il livello del mare. Una casa in collina legge sempre meno (a 230 m una bella giornata vale circa 998 hPa), quindi annunciava maltempo anche con il sole. Ora la lettura viene riportata al livello del mare con l'altitudine impostata in Home Assistant, come fanno i servizi meteo, e il valore mostrato è quello confrontabile con il meteo.",
+      "en": "The \"Low pressure, bad weather coming\" widget compared the home barometer's reading with limits meant for sea level. A house on a hill always reads lower (at 230 m a fine day is about 998 hPa), so it announced bad weather even in sunshine. The reading is now reduced to sea level with the elevation set in Home Assistant, as weather services do, and the value shown is the one you can compare with the forecast.",
+      "fr": "Le widget « Pression basse, mauvais temps en approche » comparait la mesure du baromètre de la maison à des seuils prévus pour le niveau de la mer. Une maison en hauteur mesure toujours moins (à 230 m, une belle journée vaut environ 998 hPa), il annonçait donc du mauvais temps même au soleil. La mesure est désormais ramenée au niveau de la mer avec l'altitude réglée dans Home Assistant, comme le font les services météo, et la valeur affichée est comparable à la météo.",
+      "es": "El widget «Presión baja, llega mal tiempo» comparaba la lectura del barómetro de casa con umbrales pensados para el nivel del mar. Una casa en altura siempre mide menos (a 230 m un día soleado ronda los 998 hPa), así que anunciaba mal tiempo incluso con sol. Ahora la lectura se reduce al nivel del mar con la altitud configurada en Home Assistant, como hacen los servicios meteorológicos, y el valor mostrado es comparable con el pronóstico."
+    },
+    {
+      "it": "Se l'altitudine di Home Assistant manca o è sbagliata (per esempio lasciata a 0) e il servizio meteo di Home Assistant dice tutt'altro, vale la pressione del servizio meteo. Senza nessuno dei due la lettura non viene giudicata, invece di dare un falso allarme.",
+      "en": "If Home Assistant's elevation is missing or wrong (left at 0, for example) and Home Assistant's weather service says something very different, the weather service's pressure wins. With neither, the reading is not judged rather than raising a false alarm.",
+      "fr": "Si l'altitude de Home Assistant manque ou est erronée (laissée à 0, par exemple) et que le service météo de Home Assistant dit tout autre chose, c'est la pression du service météo qui compte. Sans l'un ni l'autre, la mesure n'est pas jugée plutôt que de donner une fausse alerte.",
+      "es": "Si la altitud de Home Assistant falta o es errónea (por ejemplo, dejada en 0) y el servicio meteorológico de Home Assistant dice algo muy distinto, vale la presión del servicio meteorológico. Sin ninguno de los dos, la lectura no se evalúa en lugar de dar una falsa alarma."
+    }
+  ]
+}

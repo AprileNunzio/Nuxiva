@@ -72,5 +72,32 @@ class SeenSignatureTest(unittest.TestCase):
         self.assertEqual([i["id"] for i in desk._rotate(items)], ["clock"])
 
 
+class PressureTest(unittest.TestCase):
+    ENTS = {"sensor.stu_rack_pressure": {"name": "STU Rack Pressione", "domain": "sensor", "device_class": "atmospheric_pressure"}}
+
+    def judge(self, reading, elevation=None, weather=None):
+        states = {"sensor.stu_rack_pressure": {"state": str(reading), "attrs": {"unit_of_measurement": "hPa"}}}
+        if weather is not None:
+            states["weather.casa"] = {"state": "sunny", "attrs": {"pressure": weather, "pressure_unit": "hPa"}}
+        brain = SimpleNamespace(entities=self.ENTS, states=states, areas={}, area_entities={}, elevation=elevation)
+        with mock.patch.object(home, "brain", brain):
+            return source("pressure_drop")()
+
+    def test_a_house_on_a_hill_is_not_bad_weather(self):
+        self.assertIsNone(self.judge(998.1, elevation=230))
+        self.assertIsNone(self.judge(998.1, weather=1026.1))
+
+    def test_a_wrong_elevation_yields_to_the_weather_service(self):
+        self.assertIsNone(self.judge(998.1, elevation=0, weather=1026.1))
+
+    def test_a_real_low_is_reported_at_sea_level(self):
+        data = self.judge(970.0, elevation=230)
+        self.assertEqual(data["items"][0]["side"], "low")
+        self.assertAlmostEqual(data["items"][0]["value"], 996.9, delta=0.3)
+
+    def test_an_unknown_altitude_is_not_judged(self):
+        self.assertIsNone(self.judge(998.1))
+
+
 if __name__ == "__main__":
     unittest.main()

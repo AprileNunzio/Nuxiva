@@ -7,6 +7,9 @@ MAX_ROWS = 8
 SUPPLY = re.compile(r"\b(?:rete|mains|grid|blackout|outage|alimentazione|ups|gruppo di continuit\w*|interruzione|"
                     r"suministro|red el[eé]ctrica|secteur|coupure)\b", re.I)
 KINDS = frozenset({"range", "on", "state"})
+PRESSURE_UNITS = {"hPa": 1.0, "mbar": 1.0, "Pa": 0.01, "kPa": 10.0, "inHg": 33.8639, "mmHg": 1.33322}
+# A home elevation that disagrees with the weather service by more than this is wrong (left at 0, say).
+PRESSURE_TRUST = 8.0
 FAHRENHEIT = frozenset({"°F", "℉"})
 
 
@@ -86,6 +89,37 @@ def _reading(spec: dict, state: dict) -> tuple[float, str] | None:
     return value, spec.get("unit") or unit
 
 
+def _reference_pressure(brain) -> float | None:
+    """Sea-level pressure from a Home Assistant weather entity, in hPa."""
+    for eid, state in brain.states.items():
+        if not eid.startswith("weather."):
+            continue
+        attrs = state.get("attrs") or {}
+        value = _float(attrs.get("pressure"))
+        factor = PRESSURE_UNITS.get(str(attrs.get("pressure_unit") or "hPa"))
+        if value is not None and factor:
+            return value * factor
+    return None
+
+
+def _sea_level(brain, value: float) -> float | None:
+    """Atmospheric pressure as weather reports use it: reduced to sea level.
+
+    A barometer reads the pressure where it stands, the same indoors and outdoors (a house is
+    not airtight), but lower the higher the house is: at 230 m a fine day reads 998 hPa. The
+    "bad weather" limits are sea-level figures, so the reading is reduced with the home's
+    elevation from Home Assistant. When that elevation is missing or contradicts the weather
+    service by a lot, the weather service's sea-level pressure is used; with neither, the
+    reading cannot be judged.
+    """
+    height = _float(getattr(brain, "elevation", None))
+    reduced = value / (1 - 2.25577e-5 * height) ** 5.25588 if height is not None and -500 < height < 8000 else None
+    reference = _reference_pressure(brain)
+    if reduced is not None and (reference is None or abs(reduced - reference) <= PRESSURE_TRUST):
+        return reduced
+    return reference
+
+
 def _verdict(spec: dict, value: float) -> tuple[str, bool]:
     for key, side, critical in (("crit_high", "high", True), ("crit_low", "low", True), ("high", "high", False), ("low", "low", False)):
         limit = spec.get(key)
@@ -107,6 +141,9 @@ def _range(brain, spec: dict, areas: dict) -> list[dict]:
         if not _matches(spec, entity, state):
             continue
         reading = _reading(spec, state)
+        if reading is not None and spec.get("sea_level"):
+            level = _sea_level(brain, reading[0])
+            reading = (round(level, 1), reading[1]) if level is not None else None
         if reading is None:
             continue
         side, critical = _verdict(spec, reading[0])
