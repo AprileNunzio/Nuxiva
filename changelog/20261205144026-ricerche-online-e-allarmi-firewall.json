@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Le ricerche online esplicite arrivano sempre al web e gli allarmi del firewall restano nel registro di collaudo",
+    "en": "Explicit online searches always reach the web and firewall alerts stay in the test log",
+    "fr": "Les recherches en ligne explicites atteignent toujours le web et les alertes du pare-feu restent dans le journal de test",
+    "es": "Las búsquedas en línea explícitas siempre llegan a la web y las alertas del cortafuegos quedan en el registro de pruebas"
+  },
+  "fixes": [
+    {
+      "it": "Frasi come \"cerca online le ultime notizie su SpaceX\" non finiscono più al modello di conversazione, che rispondeva di non poter cercare: vanno sempre all'agente con la ricerca web, anche quando nessun dominio della casa le riconosce.",
+      "en": "Requests such as \"search online for the latest SpaceX news\" no longer go to the chat model, which answered that it could not search: they always go to the agent with web search, even when no home domain recognises them.",
+      "fr": "Les demandes comme « cherche en ligne les dernières nouvelles sur SpaceX » ne vont plus au modèle de conversation, qui répondait ne pas pouvoir chercher : elles vont toujours à l'agent avec la recherche web, même quand aucun domaine de la maison ne les reconnaît.",
+      "es": "Peticiones como «busca en internet las últimas noticias de SpaceX» ya no van al modelo de conversación, que respondía que no podía buscar: siempre van al agente con búsqueda web, aunque ningún dominio de la casa las reconozca."
+    },
+    {
+      "it": "Gli allarmi del firewall che contengono un indirizzo di origine non fanno più fallire il registro eventi di collaudo: l'evento viene salvato con l'indirizzo in un campo dedicato.",
+      "en": "Firewall alerts that carry a source address no longer break the test event log: the event is saved with the address in its own field.",
+      "fr": "Les alertes du pare-feu qui contiennent une adresse source ne font plus échouer le journal d'événements de test : l'événement est enregistré avec l'adresse dans un champ dédié.",
+      "es": "Las alertas del cortafuegos que llevan una dirección de origen ya no hacen fallar el registro de eventos de pruebas: el evento se guarda con la dirección en un campo propio."
+    }
+  ]
+}

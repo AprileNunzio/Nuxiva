@@ -48,6 +48,9 @@ def install_log_tap() -> LogTap:
     return handler
 
 
+RESERVED = frozenset({"domain", "level", "kind", "src", "corr"})
+
+
 def bus_event(envelope) -> None:
     topic = envelope.topic
     if topic.startswith(NOISY):
@@ -56,10 +59,12 @@ def bus_event(envelope) -> None:
     kind = TOPIC_UNSAFE.sub("_", topic.lower())[:64]
     fields = {}
     for key, value in list(envelope.payload.items())[:SAFE_FIELDS]:
+        # A payload may carry keys that emit() takes as its own arguments (src, kind...).
+        name = f"payload_{key}" if str(key) in RESERVED else str(key)
         if isinstance(value, (bool, int, float)):
-            fields[str(key)] = value
+            fields[name] = value
         elif isinstance(value, str) and len(value) <= 64:
-            fields[str(key)] = value
+            fields[name] = value
     emit.emit(domain, "info", kind, src=(envelope.origin or "bus")[:48], **fields)
 
 

@@ -362,7 +362,7 @@ async def _route(text: str, core_call, speech_lang: dict | None = None, hint=_no
     else:
         from agenti.agent import commands as agent_cmd
         unrouted = bool(understanding.enabled() and not decision.domains and "home" in tried and not agent_cmd.weak(text)
-                        and not actions.ACTIONISH.search(text) and not preferred)
+                        and not actions.ACTIONISH.search(text) and not preferred and not grounding.EXPLICIT.search(text))
         agent, speech, ui = await _converse(text, core_call, unrouted=unrouted)
 
     if ui.get("code"):
