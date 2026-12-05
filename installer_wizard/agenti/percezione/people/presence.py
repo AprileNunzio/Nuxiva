@@ -110,6 +110,14 @@ class PresenceMonitor:
             log.warning("Dettagli dell'aspetto non salvati: %s", exc)
 
     @staticmethod
+    def _attire(visible: list) -> None:
+        from agenti.people.attire import memory
+        try:
+            memory.ingest(visible)
+        except (OSError, ValueError, KeyError) as exc:
+            log.warning("Abbigliamento non salvato: %s", exc)
+
+    @staticmethod
     def _vitals_targets() -> list[str]:
         from agenti.medico.vitals.camera import camera
         return camera.targets(store.presence.get("people") or [])
@@ -299,6 +307,7 @@ class PresenceMonitor:
                     self._publish(data, visible)
                     self._affect(visible)
                     self._details(looks)
+                    self._attire(visible)
                     self._vitals(data, visible, wanted)
                     if store.phase in ("READY", "DEGRADED"):
                         self._evaluate(visible)

@@ -11,7 +11,9 @@ import selection
 log = logging.getLogger("nuxiva.vision")
 AUTO_ENROLL = os.environ.get("NUXIVA_AUTO_ENROLL", "1") != "0"
 AUTO_MIN_SECONDS = 2.5
-AUTO_MIN_RATIO = 0.09
+# Share of the frame width a face must cover before a stranger is saved on their own:
+# small enough to catch people crossing the room, large enough for a reliable embedding.
+AUTO_MIN_RATIO = float(os.environ.get("NUXIVA_AUTO_ENROLL_MIN_RATIO", "0.06"))
 AUTO_SAMPLES = 8
 MERGE_THRESHOLD = 0.30
 GUEST_GUARD = 0.06

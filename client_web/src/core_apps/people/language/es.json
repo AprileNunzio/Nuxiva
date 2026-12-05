@@ -795,6 +795,20 @@
     "hair_cyan": "celeste",
     "hair_blue": "azul",
     "hair_purple": "morado",
-    "hair_pink": "rosa"
+    "hair_pink": "rosa",
+    "look_attire_usual": "suele vestir de {color}",
+    "look_attire_last": "la última vez vestía de {color}",
+    "cloth_black": "negro",
+    "cloth_white": "blanco",
+    "cloth_grey": "gris",
+    "cloth_red": "rojo",
+    "cloth_orange": "naranja",
+    "cloth_yellow": "amarillo",
+    "cloth_green": "verde",
+    "cloth_cyan": "celeste",
+    "cloth_blue": "azul",
+    "cloth_purple": "morado",
+    "cloth_pink": "rosa",
+    "cloth_brown": "marrón"
   }
 }

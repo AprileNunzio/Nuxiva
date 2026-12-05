@@ -25,7 +25,16 @@ export interface LookEvent {
   readonly status: LookStatus;
 }
 
+export const CLOTH_COLORS = ['black', 'white', 'grey', 'red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'purple', 'pink', 'brown'] as const;
+export type ClothColor = (typeof CLOTH_COLORS)[number];
+
+export interface AttireSummary {
+  readonly usual: ClothColor | null;
+  readonly last: ClothColor | null;
+}
+
 export interface LookDetails {
+  readonly attire: AttireSummary;
   readonly available: boolean;
   readonly consent: boolean;
   readonly summary: LookSummary | null;
@@ -70,9 +79,18 @@ function eventOf(raw: unknown): LookEvent[] {
   return [{ id, at: typeof e.at === 'number' ? e.at : 0, kind: e.kind, value, previous: word(e.previous), status }];
 }
 
+const isCloth = (value: unknown): value is ClothColor => CLOTH_COLORS.includes(value as ClothColor);
+
+function attireOf(raw: unknown): AttireSummary {
+  const a = asRecord(raw);
+  const last = asRecord(a.last);
+  return { usual: isCloth(a.favourite) ? a.favourite : null, last: isCloth(last.color) ? last.color : null };
+}
+
 export async function fetchLook(slug: string, signal?: AbortSignal): Promise<LookDetails> {
   const raw = asRecord(await requestJson<unknown>(`/api/people/${encodeURIComponent(slug)}/look`, { signal }));
   return {
+    attire: attireOf(raw.attire),
     available: raw.available === true,
     consent: raw.consent !== false,
     summary: summaryOf(raw.summary),

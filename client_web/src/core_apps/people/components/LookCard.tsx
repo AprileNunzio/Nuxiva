@@ -36,19 +36,27 @@ export const LookCard: React.FC<LookCardProps> = ({ slug, tick }) => {
     [slug],
   );
 
-  if (!look?.available) {
+  if (!look || (!look.available && !look.attire.usual)) {
     return null;
   }
   const s = look.summary;
-  const traits = s
-    ? [
-        s.glasses && t('look_glasses'),
-        s.beard && t('look_beard'),
-        s.fringe && t('look_fringe'),
-        s.hair && t('look_hair', { color: t(`hair_${s.hair}`) }),
-        s.smoker && t('look_smoker', { count: s.smokingEpisodes }),
-      ].filter((v): v is string => typeof v === 'string')
-    : [];
+  const { usual, last } = look.attire;
+  const clothes = [
+    usual && t('look_attire_usual', { color: t(`cloth_${usual}`) }),
+    last && last !== usual && t('look_attire_last', { color: t(`cloth_${last}`) }),
+  ].filter((v): v is string => typeof v === 'string');
+  const traits = [
+    ...(s
+      ? [
+          s.glasses && t('look_glasses'),
+          s.beard && t('look_beard'),
+          s.fringe && t('look_fringe'),
+          s.hair && t('look_hair', { color: t(`hair_${s.hair}`) }),
+          s.smoker && t('look_smoker', { count: s.smokingEpisodes }),
+        ].filter((v): v is string => typeof v === 'string')
+      : []),
+    ...clothes,
+  ];
   const describe = (e: LookEvent): string => {
     if (e.kind === 'hair_color') {
       const to = t(`hair_${e.value}`);

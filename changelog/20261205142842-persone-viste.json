@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Gestore Identità: più persone salvate da sole e abbigliamento ricordato per ciascuno",
+    "en": "Identity Manager: more people saved automatically and clothing remembered for each",
+    "fr": "Gestionnaire d'identités : plus de personnes enregistrées automatiquement et tenue mémorisée pour chacune",
+    "es": "Gestor de identidades: más personas guardadas automáticamente y ropa recordada para cada una"
+  },
+  "features": [
+    {
+      "it": "Nuxiva ricorda, giorno per giorno, il colore con cui si veste ogni persona riconosciuta e lo mostra nella sua scheda (\"di solito veste di blu\"), in forma cifrata e solo con il suo consenso.",
+      "en": "Nuxiva remembers, day by day, the colour each recognised person wears and shows it on their card (\"usually dresses in blue\"), encrypted and only with their consent.",
+      "fr": "Nuxiva mémorise jour après jour la couleur portée par chaque personne reconnue et l'affiche sur sa fiche, de façon chiffrée et seulement avec son consentement.",
+      "es": "Nuxiva recuerda día a día el color que viste cada persona reconocida y lo muestra en su ficha, cifrado y solo con su consentimiento."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Le persone sconosciute vengono salvate da sole in Gestore Identità anche quando passano più lontano dalla telecamera; la distanza minima si può regolare.",
+      "en": "Unknown people are now saved on their own in the Identity Manager even when they pass farther from the camera; the minimum distance can be adjusted.",
+      "fr": "Les personnes inconnues sont enregistrées automatiquement même lorsqu'elles passent plus loin de la caméra ; la distance minimale est réglable.",
+      "es": "Las personas desconocidas se guardan solas aunque pasen más lejos de la cámara; la distancia mínima se puede ajustar."
+    }
+  ]
+}

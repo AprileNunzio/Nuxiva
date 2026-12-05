@@ -129,9 +129,12 @@ LOOK_ID = re.compile(r"^[0-9a-f]{10}$")
 
 @admin_routes.get("/api/people/{slug}/look")
 async def look_details(slug: str, _: str = Depends(require_admin)):
+    from agenti.people.attire import memory as attire
     from agenti.people.details import learner
     _person(slug)
-    return Response(json.dumps(learner.view(people.slugify(slug))), media_type="application/json", headers=NO_CACHE)
+    clean = people.slugify(slug)
+    return Response(json.dumps({**learner.view(clean), "attire": attire.view(clean)}), media_type="application/json",
+                    headers=NO_CACHE)
 
 
 @admin_routes.post("/api/people/{slug}/look/{entry_id}")
