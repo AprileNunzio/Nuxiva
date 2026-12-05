@@ -35,3 +35,18 @@ def standalone_question(text: str) -> bool:
     if not cleaned or units(cleaned) > limit() or not cleaned.endswith(QUESTION_MARKS):
         return False
     return len(measure.sentences(cleaned)) <= 1
+
+
+WORD = re.compile(r"\w{3,}", re.UNICODE)
+SHARED_WORDS = 2
+
+
+def words(text: str) -> set[str]:
+    cleaned = str(text or "").casefold()
+    found = set(WORD.findall(CJK.sub(" ", cleaned)))
+    return found | {c for c in CJK.findall(cleaned)}
+
+
+def follows_dialogue(text: str, earlier: list[str]) -> bool:
+    asked = words(text)
+    return any(len(asked & words(line)) >= SHARED_WORDS for line in earlier)

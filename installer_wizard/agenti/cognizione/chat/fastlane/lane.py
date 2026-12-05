@@ -60,8 +60,19 @@ def _streaming_into_chat():
         yield
 
 
+def _earlier() -> list[str]:
+    try:
+        from agenti.chat import context
+        from agenti.chat.dialogue import dialogue
+        return [line for turn in dialogue.recent(context.device.get()) for line in (turn.text, turn.reply)]
+    except (ImportError, AttributeError, OSError, ValueError):
+        return []
+
+
 def eligible(text: str, claims) -> bool:
     if not gate.enabled() or not track.worthwhile() or not gate.standalone_question(text):
+        return False
+    if gate.follows_dialogue(text, _earlier()):
         return False
     if detect_intent(text) != "conversation":
         return False

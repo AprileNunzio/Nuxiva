@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Le domande sulla conversazione in corso usano la memoria",
+    "en": "Questions about the ongoing conversation use memory",
+    "fr": "Les questions sur la conversation en cours utilisent la mémoire",
+    "es": "Las preguntas sobre la conversación en curso usan la memoria"
+  },
+  "fixes": [
+    {
+      "it": "Una domanda che riprende qualcosa detto poco prima (per esempio «come si chiama il mio cane?» dopo «il mio cane si chiama Rex») non passa più dalla corsia rapida senza memoria: Nuxiva risponde con il contesto della conversazione, in qualsiasi lingua.",
+      "en": "A question that picks up something said just before (for example «what is my dog called?» after «my dog is called Rex») no longer goes through the memory-less fast lane: Nuxiva answers with the conversation context, in any language.",
+      "fr": "Une question qui reprend ce qui vient d'être dit (par exemple «comment s'appelle mon chien ?» après «mon chien s'appelle Rex») ne passe plus par la voie rapide sans mémoire : Nuxiva répond avec le contexte de la conversation, dans toutes les langues.",
+      "es": "Una pregunta que retoma algo dicho poco antes (por ejemplo «¿cómo se llama mi perro?» tras «mi perro se llama Rex») ya no pasa por el carril rápido sin memoria: Nuxiva responde con el contexto de la conversación, en cualquier idioma."
+    }
+  ]
+}

@@ -31,6 +31,15 @@ class GateTest(unittest.TestCase):
         for text in ("metti un timer di 3 minuti", "il mio cane si chiama Rex", "ciao", "turn on the lights"):
             self.assertFalse(gate.standalone_question(text), text)
 
+    def test_questions_about_the_ongoing_dialogue_leave_the_lane(self):
+        earlier = ["il mio cane si chiama Rex", "Che bel nome per un cane."]
+        self.assertTrue(gate.follows_dialogue("come si chiama il mio cane?", earlier))
+        self.assertFalse(gate.follows_dialogue("qual è la capitale del Giappone?", earlier))
+        self.assertTrue(gate.follows_dialogue("我的狗叫什么名字？", ["我的狗叫雷克斯"]))
+        with mock.patch.object(lane, "_earlier", return_value=earlier),                 mock.patch.object(gate, "enabled", return_value=True),                 mock.patch.object(track, "worthwhile", return_value=True):
+            claims = mock.Mock(claiming=mock.Mock(return_value=[]))
+            self.assertFalse(lane.eligible("come si chiama il mio cane?", claims))
+
     def test_limit_is_tunable(self):
         text = "one two three four five six seven eight"
         with mock.patch.dict("os.environ", {"NUXIVA_FAST_LANE_UNITS": "4"}):
