@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Il Motore CPU completa l'installazione e nessun passaggio fallisce più senza spiegazione",
+    "en": "The CPU engine completes its installation and no step fails without an explanation any more",
+    "fr": "Le moteur CPU termine son installation et aucune étape n'échoue plus sans explication",
+    "es": "El motor CPU completa su instalación y ningún paso falla ya sin explicación"
+  },
+  "fixes": [
+    {
+      "it": "Ogni nuovo tentativo di installare il Motore CPU si fermava in silenzio quando trovava il proprio file di configurazione già corretto, così il pannello restava su \"Non riuscito, riproverò\" anche con il motore funzionante. Ora il passaggio si completa.",
+      "en": "Every new attempt to install the CPU engine stopped silently when it found its own configuration file already correct, so the panel stayed on \"Failed, will retry\" even with the engine working. The step now completes.",
+      "fr": "Chaque nouvel essai d'installation du moteur CPU s'arrêtait en silence en trouvant son propre fichier de configuration déjà correct, si bien que le panneau restait sur « Échec, nouvel essai » même avec le moteur en marche. L'étape se termine désormais.",
+      "es": "Cada nuevo intento de instalar el motor CPU se detenía en silencio al encontrar su propio archivo de configuración ya correcto, así que el panel seguía en «No se pudo, lo reintentaré» aunque el motor funcionara. Ahora el paso se completa."
+    },
+    {
+      "it": "Se un passaggio di installazione si interrompe per un errore imprevisto, il pannello ora mostra dove si è fermato invece di un fallimento senza motivo.",
+      "en": "If an installation step stops on an unexpected error, the panel now shows where it stopped instead of a failure with no reason.",
+      "fr": "Si une étape d'installation s'interrompt sur une erreur imprévue, le panneau indique désormais où elle s'est arrêtée au lieu d'un échec sans raison.",
+      "es": "Si un paso de instalación se interrumpe por un error imprevisto, el panel muestra ahora dónde se detuvo en lugar de un fallo sin motivo."
+    },
+    {
+      "it": "La misura di velocità del Motore CPU ha un limite di 15 minuti, così su un processore lento non fa fallire l'installazione.",
+      "en": "The CPU engine speed measurement has a 15 minute limit, so on a slow processor it cannot make the installation fail.",
+      "fr": "La mesure de vitesse du moteur CPU est limitée à 15 minutes, pour qu'un processeur lent ne fasse pas échouer l'installation.",
+      "es": "La medición de velocidad del motor CPU tiene un límite de 15 minutos, para que en un procesador lento no haga fallar la instalación."
+    }
+  ]
+}

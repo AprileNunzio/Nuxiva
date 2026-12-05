@@ -128,13 +128,16 @@ start_failed() {
 }
 
 write_env() {
-    printf 'NUXIVA_CPU_ENGINE_THREADS=%s\n' "$(threads)" | write_if_changed "$ENV_FILE" 0640
+    # write_if_changed answers 1 when the file is already right: that is not an error.
+    printf 'NUXIVA_CPU_ENGINE_THREADS=%s\n' "$(threads)" | write_if_changed "$ENV_FILE" 0640 || true
 }
 
 measure() {
     [ -f "$BENCH_TOOL" ] || return 0
     command -v python3 >/dev/null 2>&1 || return 0
-    python3 -I "$BENCH_TOOL" --engine "http://127.0.0.1:$PORT" --ollama "$(get_ollama_url)" --model "${NUXIVA_LLM_MODEL:-}" --out "$BENCH" \
+    # Bounded: on a slow processor both engines can take many minutes, and a measurement that
+    # overruns must not make the whole step fail (the step itself has a 30 minute limit).
+    timeout 900 python3 -I "$BENCH_TOOL" --engine "http://127.0.0.1:$PORT" --ollama "$(get_ollama_url)" --model "${NUXIVA_LLM_MODEL:-}" --out "$BENCH" \
         || warn "Misura del motore CPU non riuscita: la scelta resta sul criterio del processore"
 }
 

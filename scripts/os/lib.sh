@@ -52,7 +52,7 @@ detail()   { echo "@@DETAIL $*"; }
 speed()    { echo "@@SPEED $*"; }
 info()     { echo "[INFO] $*"; }
 warn()     { echo "[WARN] $*"; }
-fail()     { echo "[FAIL] $*"; exit 1; }
+fail()     { _step_failed=1; echo "[FAIL] $*"; exit 1; }
 
 download_file() {
     local target=$1 url=$2 label=${3:-$(basename "$target")} base_pct=${4:-0} span_pct=${5:-100}
@@ -281,10 +281,20 @@ core_src_hash() {
     )
 }
 
+# A step that stops on an unhandled error (set -e) says where, instead of failing with no reason:
+# the panel shows the last [FAIL] line. Only the first error of the main shell is kept, which is
+# the one that stopped the step; errors inside $(...) stay in their subshell.
+_step_error=""
+_step_trace() { [ -n "$_step_error" ] || _step_error="${FUNCNAME[1]:-main}, riga $1: ${2:0:120}"; }
+_step_exit() {
+    [ "$1" -eq 0 ] || [ -n "${_step_failed:-}" ] || [ -z "$_step_error" ] \
+        || echo "[FAIL] Passaggio interrotto in $_step_error (codice $1)"
+}
+
 step_main() {
     case "${1:-}" in
         check) step_check ;;
-        apply) step_apply ;;
+        apply) trap '_step_trace "$LINENO" "$BASH_COMMAND"' ERR; trap '_step_exit $?' EXIT; step_apply ;;
         *) echo "Uso: $0 check|apply" >&2; exit 2 ;;
     esac
 }
