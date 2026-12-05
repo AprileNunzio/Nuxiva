@@ -269,6 +269,8 @@ async def _route(text: str, core_call, speech_lang: dict | None = None, hint=_no
     intent = detect_intent(text)
     if (speech_lang or {}).get("switched") and intent not in ("voices",):
         intent = "conversation"
+    if intent in CONNECTORS and _refused(intent, started) and intent not in CLAIMS.claiming(text):
+        intent = "conversation"
     if intent != "conversation":
         refused = _refused(intent, started)
         if refused:
@@ -426,14 +428,14 @@ async def _converse(text: str, core_call, unrouted: bool = False) -> tuple[str, 
     blank = not reply.strip(" .…")
     refused = not data.get("withheld") and (blank or ((bool(actions.REFUSAL.search(reply)) or actions.promised(reply))
                                                      and len(reply.strip()) <= REFUSAL_MAX))
-    if refused and not actions.ACTIONISH.search(text):
-        found = await _diagnose(text)
-        if found:
-            return "diagnostica · comando di sistema", *found
     if refused and not unrouted and agent_cmd.enabled():
         async with stages.stage("agent", "Agente con strumenti", "Il modello ha rifiutato: provo con gli strumenti"):
             speech, ui = await agent_cmd.answer(text)
         return "agente · strumenti", speech, ui
+    if refused and not actions.ACTIONISH.search(text):
+        found = await _diagnose(text)
+        if found:
+            return "diagnostica · comando di sistema", *found
     if refused:
         actions.note_gap(text, "il modello ha rifiutato e nessuno strumento è adatto")
         if unrouted:

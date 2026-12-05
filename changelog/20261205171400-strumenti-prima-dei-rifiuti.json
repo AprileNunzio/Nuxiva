@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "title": {
+    "it": "Promemoria e ricerche eseguiti dagli strumenti invece che rifiutati o suggeriti",
+    "en": "Reminders and searches run by tools instead of being refused or suggested",
+    "fr": "Rappels et recherches exécutés par les outils au lieu d'être refusés ou suggérés",
+    "es": "Recordatorios y búsquedas ejecutados por las herramientas en lugar de rechazarse o sugerirse"
+  },
+  "fixes": [
+    {
+      "it": "Se il classificatore indica una funzione personale vietata a chi parla ma quella funzione non riconosce la frase (per esempio Google senza account per un promemoria), Nuxiva prosegue con le altre strade invece di rifiutare.",
+      "en": "When the classifier points to a personal feature forbidden to the speaker but that feature does not recognise the sentence (for example Google with no account for a reminder), Nuxiva continues on the other paths instead of refusing.",
+      "fr": "Quand le classifieur désigne une fonction personnelle interdite à la personne mais que cette fonction ne reconnaît pas la phrase (par exemple Google sans compte pour un rappel), Nuxiva continue sur les autres voies au lieu de refuser.",
+      "es": "Si el clasificador señala una función personal prohibida para quien habla pero esa función no reconoce la frase (por ejemplo Google sin cuenta para un recordatorio), Nuxiva sigue por los demás caminos en lugar de rechazar."
+    },
+    {
+      "it": "Quando il modello non sa fare una cosa, prima prova l'agente con strumenti (ricerca online, promemoria, installazioni) e solo dopo propone un comando di sistema.",
+      "en": "When the model cannot do something, the tool agent (web search, reminders, installs) is tried first and a system command is suggested only after.",
+      "fr": "Quand le modèle ne sait pas faire quelque chose, l'agent outillé (recherche en ligne, rappels, installations) est essayé d'abord et une commande système n'est proposée qu'ensuite.",
+      "es": "Cuando el modelo no sabe hacer algo, primero se prueba el agente con herramientas (búsqueda en línea, recordatorios, instalaciones) y solo después se propone un comando del sistema."
+    }
+  ]
+}

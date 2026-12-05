@@ -219,5 +219,20 @@ class ChatAmbiguityFastFailTest(unittest.TestCase):
         pick.assert_not_called()
 
 
+    def test_intent_of_a_forbidden_connector_that_does_not_claim_the_text_is_skipped(self):
+        from agenti.authz import gate
+
+        async def fake_agent_answer(_text):
+            return "Promemoria salvato.", {"mode": "face"}
+
+        async def fake_core_call(_text):
+            return {"speech_output": "Non posso farlo.", "agent_id": "core_mock"}
+
+        denied = mock.Mock(allowed=False)
+        with mock.patch.object(assistant, "detect_intent", return_value="gservices"),              mock.patch.object(assistant.CLAIMS, "claiming", return_value=[]),              mock.patch.object(understanding_router, "enabled", return_value=True),              mock.patch.object(understanding_router, "route", mock.AsyncMock(return_value=understanding_router.Decision())),              mock.patch.object(home_brain, "handle", mock.AsyncMock(return_value=None)),              mock.patch.object(actions_router, "handle", mock.AsyncMock(return_value=None)),              mock.patch.object(gate, "connector", side_effect=lambda name: denied if name == "gservices" else mock.Mock(allowed=True)),              mock.patch.object(agent_cmd, "answer", fake_agent_answer):
+            result = asyncio.run(assistant._route("ricordami di bere acqua tra 10 minuti", fake_core_call, {"lang": "it"}))
+        self.assertNotEqual(result.get("intent"), "authz")
+
+
 if __name__ == "__main__":
     unittest.main()
