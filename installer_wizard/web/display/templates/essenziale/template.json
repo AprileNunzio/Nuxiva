@@ -1,0 +1,16 @@
+{
+  "id": "essenziale",
+  "name": {
+    "it": "Essenziale",
+    "en": "Essential",
+    "fr": "Essentiel",
+    "es": "Esencial"
+  },
+  "description": {
+    "it": "Sobrio e silenzioso: niente aloni né animazioni, solo l'informazione.",
+    "en": "Calm and quiet: no glows or animations, only the information.",
+    "fr": "Sobre et silencieux : ni halos ni animations, seulement l'information.",
+    "es": "Sobrio y silencioso: sin halos ni animaciones, solo la información."
+  },
+  "script": false
+}

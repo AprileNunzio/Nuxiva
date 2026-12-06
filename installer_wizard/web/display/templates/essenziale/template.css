@@ -1,0 +1,14 @@
+body[data-template="essenziale"] .desk { --wg-glow-a: 0; --wg-sweep: 0s; }
+body[data-template="essenziale"] .widget:not(.fullscreen):not(.takeover) { text-shadow: 0 1px 2px rgba(2, 6, 14, 0.95); }
+body[data-template="essenziale"] .desk > .widget:not(.fullscreen):not(.takeover)::before { opacity: 0.55; }
+body[data-template="essenziale"] .widget .wk-num { background: none; -webkit-text-fill-color: currentColor; color: #f2fbff; filter: none; font-weight: 300; }
+body[data-template="essenziale"] .widget .wk-bar { background: rgba(var(--tone), 0.14); height: 3px; }
+body[data-template="essenziale"] .widget .wk-bar > i { box-shadow: none; background: rgb(var(--tone)); }
+body[data-template="essenziale"] .widget .wk-ring .value { filter: none; }
+body[data-template="essenziale"] .widget .wk-alert::before { box-shadow: none; animation: none; }
+body[data-template="essenziale"] .widget .wk-head { letter-spacing: 0.06em; }
+body[data-template="essenziale"] .widget .wk-chip.live::before { animation: none; }
+body[data-template="essenziale"] .widget.enter, body[data-template="essenziale"] .widget.enter .wk-bar > i, body[data-template="essenziale"] .widget.enter .wk-ring .value { animation-duration: 0.2s; }
+body[data-template="essenziale"] .widget .wk-k { color: var(--text-dim); }
+body[data-template="essenziale"] .edge-glow { display: none; }
+@media (prefers-reduced-motion: no-preference) { body[data-template="essenziale"] .widget[data-density] { transition: none; } }

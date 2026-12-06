@@ -1,4 +1,5 @@
 (() => {
+  const ID = "jarvis";
   const KEY = "nuxiva.display.focus";
   const CHOICES = Object.freeze(["auto", "lavoro", "casa", "salute", "off"]);
   const DOMAINS = Object.freeze([
@@ -7,7 +8,7 @@
     ["casa", /light|luci|clima|climate|thermo|temperat|camera|energy|energia|door|porta|window|finestra|plant|pianta|robot|vacuum|shutter|tende|curtain|bell|campanello|garage|home|casa|room|stanza|appliance|lavatrice|air|aria|solar|weather|meteo|map|timer|music|musica|presence|people|persone|lock|alarm|smoke|gas/],
   ]);
   const LABELS = Object.freeze({ lavoro: "Lavoro", casa: "Casa", salute: "Salute" });
-  let tag = null, scheduled = 0;
+  let tag = null, select = null, observer = null, tick = 0, scheduled = 0, onStorage = null, onChange = null;
 
   const choice = () => {
     const q = new URLSearchParams(location.search).get("focus");
@@ -27,11 +28,10 @@
   const domainOf = (el) => {
     const m = /(?:^|\s)w-([a-z0-9_]+)/.exec(el.className);
     if (!m) return "";
-    const id = m[1];
-    for (const [name, re] of DOMAINS) if (re.test(id)) return name;
+    for (const [name, re] of DOMAINS) if (re.test(m[1])) return name;
     return "";
   };
-  const protectedCard = (el) => el.classList.contains("urgent") || el.classList.contains("essential") || el.classList.contains("priority-overlay") || el.classList.contains("takeover") || el.classList.contains("fullscreen");
+  const protectedCard = (el) => ["urgent", "essential", "priority-overlay", "takeover", "fullscreen"].some((c) => el.classList.contains(c));
   const paint = () => {
     scheduled = 0;
     const focus = resolve(), desk = document.getElementById("desk");
@@ -53,22 +53,37 @@
     schedule();
     return next;
   };
-  const bind = () => {
+
+  const mount = () => {
     tag = document.createElement("div");
     tag.className = "ctx-tag";
     tag.setAttribute("aria-hidden", "true");
     document.body.appendChild(tag);
-    const select = document.getElementById("focus-pref");
+    select = document.getElementById("focus-pref");
     if (select) {
       select.value = choice();
-      select.addEventListener("change", (e) => { set(e.target.value); e.target.value = choice(); });
+      onChange = (e) => { set(e.target.value); e.target.value = choice(); };
+      select.addEventListener("change", onChange);
     }
     const desk = document.getElementById("desk");
-    if (desk) new MutationObserver(schedule).observe(desk, { childList: true });
-    setInterval(() => { if (!document.hidden) schedule(); }, 60000);
+    if (desk) { observer = new MutationObserver(schedule); observer.observe(desk, { childList: true }); }
+    tick = setInterval(() => { if (!document.hidden) schedule(); }, 60000);
+    onStorage = (e) => { if (e.key === KEY) schedule(); };
+    window.addEventListener("storage", onStorage);
     schedule();
   };
-  window.addEventListener("storage", (e) => { if (e.key === KEY) schedule(); });
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind); else bind();
-  window.NuxivaContextFocus = Object.freeze({ get: choice, set, resolve, choices: CHOICES });
+  const unmount = () => {
+    if (scheduled) cancelAnimationFrame(scheduled);
+    scheduled = 0;
+    clearInterval(tick);
+    if (observer) observer.disconnect();
+    if (select && onChange) select.removeEventListener("change", onChange);
+    if (onStorage) window.removeEventListener("storage", onStorage);
+    if (tag) tag.remove();
+    delete document.body.dataset.focus;
+    document.querySelectorAll("#desk > .widget[data-ctx]").forEach((el) => { delete el.dataset.ctx; });
+    tag = select = observer = onStorage = onChange = null;
+  };
+
+  window.NuxivaTemplates.register(ID, { mount, unmount, focus: Object.freeze({ get: choice, set, resolve, choices: CHOICES }) });
 })();

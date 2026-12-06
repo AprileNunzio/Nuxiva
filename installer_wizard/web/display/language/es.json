@@ -707,6 +707,9 @@
     "focus_casa": "Casa",
     "focus_salute": "Salud",
     "focus_off": "Sin contexto: todo igual",
-    "focus_hint": "El contexto elegido queda en primer plano y el resto pasa al fondo. Los avisos urgentes y las alarmas siempre destacan."
+    "focus_hint": "El contexto elegido queda en primer plano y el resto pasa al fondo. Los avisos urgentes y las alarmas siempre destacan.",
+    "template_title": "Aspecto de la pantalla",
+    "template_label": "Plantilla de la pantalla",
+    "btn_look": "Aspecto"
   }
 }

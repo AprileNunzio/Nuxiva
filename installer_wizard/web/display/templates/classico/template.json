@@ -1,0 +1,16 @@
+{
+  "id": "classico",
+  "name": {
+    "it": "Classico",
+    "en": "Classic",
+    "fr": "Classique",
+    "es": "Clásico"
+  },
+  "description": {
+    "it": "L'aspetto originale di Nuxiva, senza modifiche.",
+    "en": "The original Nuxiva look, unchanged.",
+    "fr": "L'aspect d'origine de Nuxiva, sans modification.",
+    "es": "El aspecto original de Nuxiva, sin cambios."
+  },
+  "script": false
+}

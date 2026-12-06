@@ -66,6 +66,7 @@ body.guest-lock #btn-tools,
 body.guest-lock #btn-brain,
 body.guest-lock #btn-flow,
 body.guest-lock #btn-vol,
+body.guest-lock #btn-look,
 body.guest-lock #btn-voice {
   opacity: 0.25;
   pointer-events: none;
@@ -360,7 +361,7 @@ body[data-surfaces-off~="token_usage"] [data-surface="token_usage"] { display: n
 .sw b { font-weight: 500; }
 .sw small { font-size: 11px; color: var(--text-faint); line-height: 1.4; }
 .sw-error { min-height: 14px; margin-top: 8px; font-size: 11px; color: var(--amber); }
-body:has(#vol-panel.show) :is(.bgq, .setup-cta, .brain-route-host) { opacity: 0; visibility: hidden; pointer-events: none; }
+body:has(:is(#vol-panel, #look-panel).show) :is(.bgq, .setup-cta, .brain-route-host) { opacity: 0; visibility: hidden; pointer-events: none; }
 [data-surface][data-stage="min"] { filter: opacity(0.45) saturate(0.7); transition: filter 0.35s; }
 [data-surface][data-stage="min"]:is(:hover, :focus-within) { filter: none; }
 [data-surface][data-stage="hidden"] { opacity: 0 !important; visibility: hidden; pointer-events: none !important; transition: opacity 0.35s, visibility 0s 0.35s; }
@@ -382,3 +383,4 @@ body.voice-only .voice-strip { opacity: 1; transform: translateX(-50%) scale(1);
 body.presence-mini #core, body.presence-mini #scene { z-index: 35; filter: drop-shadow(0 8px 32px rgba(41, 224, 255, 0.35)); }
 
 
+.look-panel { right: 86px; }

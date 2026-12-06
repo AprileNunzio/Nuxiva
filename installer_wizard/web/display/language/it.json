@@ -707,6 +707,9 @@
     "focus_casa": "Casa",
     "focus_salute": "Salute",
     "focus_off": "Nessun contesto: tutto uguale",
-    "focus_hint": "Il contesto scelto resta in primo piano, il resto passa sullo sfondo. Avvisi urgenti e allarmi restano sempre in evidenza."
+    "focus_hint": "Il contesto scelto resta in primo piano, il resto passa sullo sfondo. Avvisi urgenti e allarmi restano sempre in evidenza.",
+    "template_title": "Aspetto del display",
+    "template_label": "Template del display",
+    "btn_look": "Aspetto"
   }
 }

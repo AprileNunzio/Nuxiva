@@ -707,6 +707,9 @@
     "focus_casa": "Home",
     "focus_salute": "Health",
     "focus_off": "No context: everything equal",
-    "focus_hint": "The chosen context stays in the foreground and the rest moves to the background. Urgent alerts and alarms always stand out."
+    "focus_hint": "The chosen context stays in the foreground and the rest moves to the background. Urgent alerts and alarms always stand out.",
+    "template_title": "Display look",
+    "template_label": "Display template",
+    "btn_look": "Look"
   }
 }

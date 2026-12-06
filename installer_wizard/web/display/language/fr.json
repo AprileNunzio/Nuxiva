@@ -707,6 +707,9 @@
     "focus_casa": "Maison",
     "focus_salute": "Santé",
     "focus_off": "Aucun contexte : tout est égal",
-    "focus_hint": "Le contexte choisi reste au premier plan, le reste passe à l'arrière-plan. Les alertes urgentes et les alarmes restent toujours visibles."
+    "focus_hint": "Le contexte choisi reste au premier plan, le reste passe à l'arrière-plan. Les alertes urgentes et les alarmes restent toujours visibles.",
+    "template_title": "Aspect de l'écran",
+    "template_label": "Modèle d'écran",
+    "btn_look": "Aspect"
   }
 }

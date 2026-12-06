@@ -1,0 +1,8 @@
+{
+  "default": "jarvis",
+  "templates": [
+    "classico",
+    "jarvis",
+    "essenziale"
+  ]
+}
