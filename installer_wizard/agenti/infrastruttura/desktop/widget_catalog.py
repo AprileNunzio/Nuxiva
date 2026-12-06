@@ -37,7 +37,8 @@ def item_fields(m: dict) -> dict:
             "immersive": bool(m.get("immersive")), "personal": m.get("personal", False),
             "sensitivity": m.get("sensitivity"), "guest_safe": bool(m.get("guest_safe")),
             "category": m.get("category", "info"), "media": m.get("media"), "exclusive": m.get("exclusive"),
-            "simple": m.get("simple"), "screen_role": m.get("screen_role")}
+            "simple": m.get("simple"), "screen_role": m.get("screen_role"),
+            "dwell": m.get("dwell"), "hours": m.get("hours")}
 
 
 def _load_source(m: dict):

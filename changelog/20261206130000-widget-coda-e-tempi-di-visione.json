@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "title": {
+    "it": "Widget della pagina 80 con coda, tempo di visione e rotazione",
+    "en": "Page 80 widgets with queue, viewing time and rotation",
+    "fr": "Widgets de la page 80 avec file d'attente, temps d'affichage et rotation",
+    "es": "Widgets de la página 80 con cola, tiempo de visualización y rotación"
+  },
+  "features": [
+    {
+      "it": "Ogni widget ora ha una coda e un tempo di visione: Nuxiva decide chi mostrare in base a chi è presente, a quando è il momento giusto (orario e contesto) e a perché conta (urgenza o novità), e salta quelli non necessari o già visti. Così lo schermo ruota senza ripetere sempre le stesse cose; gli avvisi urgenti restano sempre in primo piano.",
+      "en": "Every widget now has a queue and a viewing time: Nuxiva decides what to show based on who is present, when the moment is right (time of day and context) and why it matters (urgency or news), and skips what is unnecessary or already seen. The screen rotates instead of repeating the same things; urgent alerts always stay on top.",
+      "fr": "Chaque widget a désormais une file d'attente et un temps d'affichage : Nuxiva choisit quoi montrer selon qui est présent, quand le moment est opportun (heure et contexte) et pourquoi c'est important (urgence ou nouveauté), et ignore ce qui est inutile ou déjà vu. L'écran tourne au lieu de répéter les mêmes choses ; les alertes urgentes restent toujours au premier plan.",
+      "es": "Cada widget tiene ahora una cola y un tiempo de visualización: Nuxiva decide qué mostrar según quién está presente, cuándo es el momento adecuado (hora y contexto) y por qué importa (urgencia o novedad), y omite lo innecesario o ya visto. La pantalla rota en lugar de repetir siempre lo mismo; las alertas urgentes siempre quedan en primer plano."
+    }
+  ]
+}

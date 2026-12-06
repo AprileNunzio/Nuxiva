@@ -12,7 +12,8 @@ from agenti._widgets import manifests as widget_manifests, system_dirs as widget
 from agenti.desktop import manifest, ownership, presence_bridge
 from agenti.desktop.manifest import clamp_refresh, level_look, level_of
 from agenti.desktop.widget_catalog import install_catalog, item_fields, report_conformance
-from agenti.desktop.novelty import AUTO_CAP, LIVE_CATEGORIES, Novelty, stable
+from agenti.desktop.curator import Curator
+from agenti.desktop.novelty import LIVE_CATEGORIES, Novelty, stable
 from agenti.desktop.privacy import privacy
 from agenti.desktop.screens import screens
 from agenti.governor import gpu
@@ -50,6 +51,7 @@ class Desk:
         self.idle_at = 0.0
         self.prefs = self._load()
         self.novelty = Novelty(NOVELTY_FILE)
+        self.curator = Curator()
         USER_DIR.mkdir(parents=True, exist_ok=True)
 
     @staticmethod
@@ -303,6 +305,13 @@ class Desk:
         return screens.assign(out, wanted, session_mode=mode)
 
     @staticmethod
+    def _audience() -> dict:
+        presence = store.presence if isinstance(store.presence, dict) else {}
+        people = presence.get("people")
+        sensing = presence.get("status") == "ok" and isinstance(people, list)
+        return {"sensing": sensing, "present": len(people) if sensing else 0}
+
+    @staticmethod
     def _forced(item: dict) -> bool:
         return bool(item.get("intent") or item.get("urgent") or item.get("essential") or item.get("takeover")
                     or item.get("fullscreen") or item["key"].startswith(FORCED_KEY_PREFIXES))
@@ -312,8 +321,10 @@ class Desk:
             item["rank"] = item["priority"] if self._forced(item) else item["priority"] - self.novelty.penalty(item["id"])
         items.sort(key=lambda x: (self._forced(x) is False, -x["rank"], -x["shown_at"]))
         forced = [i for i in items if self._forced(i)]
-        optional = [i for i in items if not self._forced(i)
-                    and (self._live(i) or not self.novelty.exhausted(i["id"], self._sig(i.get("data"))))][:AUTO_CAP]
+        pool = [i for i in items if not self._forced(i)
+                and (self._live(i) or not self.novelty.exhausted(i["id"], self._sig(i.get("data"))))]
+        curator = self.__dict__.get("curator") or self.__dict__.setdefault("curator", Curator())
+        optional = curator.select(pool, self._audience(), self._sig)
         return forced + optional
 
     def sweep_private(self) -> bool:
@@ -468,7 +479,7 @@ class Desk:
                              "effective_priority": self.priority(m["id"]), "cost": self.cost_of(m["id"]),
                              "on_screen": sum(1 for i in self.instances.values() if i["id"] == m["id"])}
                             for m in sorted(self.widgets.values(), key=lambda x: -self.priority(x["id"]))],
-                "active": self.active(), "errors": self.errors, "user_dir": str(USER_DIR)}
+                "active": self.active(), "queue": self.curator.view(), "errors": self.errors, "user_dir": str(USER_DIR)}
 
     def file(self, wid: str, name: str) -> Path | None:
         m = self.widgets.get(wid)
@@ -486,6 +497,8 @@ class Desk:
                 self.sweep_private()
                 self.novelty.tick([(i["id"], self._sig(i["data"]), self._live(i)) for i in store.desk
                                    if isinstance(i, dict) and i.get("id")], 1.0)
+                if self.curator.expired():
+                    self.publish()
                 self._bindings()
                 await self._providers()
                 if screens.changed() or any(self.instances.pop(k, None) for k, i in list(self.instances.items())

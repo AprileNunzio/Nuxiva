@@ -1,6 +1,8 @@
 import re
 from pathlib import Path
 
+from agenti.desktop.curator import clean_dwell, clean_hours
+
 SIZES = ("s", "m", "l", "full")
 TONES = ("cyan", "green", "blue", "violet", "amber", "red")
 REFRESH_MIN, REFRESH_MAX = 1, 86400
@@ -91,6 +93,8 @@ def normalize(m: dict, folder: Path, system_dirs: tuple[Path, ...]) -> None:
     m["simple"] = clean_simple(m.get("simple"))
     m["tone"] = m.get("tone") if m.get("tone") in TONES else "cyan"
     m["refresh"] = clamp_refresh(m.get("refresh"))
+    m["dwell"] = clean_dwell(m.get("dwell"))
+    m["hours"] = clean_hours(m.get("hours"))
     m["cost"] = clean_cost(m.get("cost"))
     m["levels"] = clean_levels(m.get("levels"))
     m["source"] = "system" if any(folder.is_relative_to(d) for d in system_dirs) else (m.get("source") if m.get("source") in ("ai", "user") else "user")
