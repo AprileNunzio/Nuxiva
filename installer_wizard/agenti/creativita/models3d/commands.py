@@ -11,8 +11,16 @@ CREATE = re.compile(r"\b" + VERB + r"\b(?:\s+(?:mi|me|ci|per\s+me|pure|subito|ge
                     r"(?:(?:una|uno|un|il|la|lo|dei|delle)\s+|un')?"
                     r"(modello\s+(3d\s+)?(di|del|della|dello)\s+(?:(?:una|uno|un)\s+|un')?)?(?P<what>.+?)\s*"
                     r"\b(in\s+3\s*d|3\s*d|tridimensional[ei]|in\s+tre\s+dimensioni)\b", re.I)
-CREATE_MODEL = re.compile(r"\b" + VERB + r"\b(?:\s+(?:mi|me|ci))*\s+(un|il)\s+modello\s+(3d|tridimensionale)\s+(di|del|della)\s+"
+CREATE_MODEL = re.compile(r"\b" + VERB + r"\b(?:\s+(?:mi|me|ci))*\s+(un|il)\s+modello\s+(3d|tridimensionale|cad|parametrico)\s+(di|del|della)\s+"
                           r"(?:(?:una|uno|un)\s+|un')?(?P<what>.+)$", re.I)
+CREATE_CAD = re.compile(
+    r"(?:\b(?:usa(?:re)?|apri(?:re)?|avvia(?:re)?|utilizza(?:re)?)\s+(?:il\s+|lo\s+|la\s+)?(?:cad|freecad|openscad)\b"
+    r".{0,40}?\b" + VERB + r"\b(?:\s+(?:mi|me|ci|per\s+me|pure|subito|gentilmente|per\s+favore))*\s*"
+    r"(?:(?:una|uno|un|il|la|lo|dei|delle)\s+|un')?(?P<what>.+?)[.?!]*$"
+    r"|\b" + VERB + r"\b(?:\s+(?:mi|me|ci|per\s+me|pure|subito|gentilmente|per\s+favore))*\s*"
+    r"(?:(?:al|col|con\s+il|in)\s+(?:cad|freecad|openscad)\s+)?"
+    r"(?:(?:una|uno|un|il|la|lo|dei|delle)\s+|un')?(?P<what_alt>.+?)\s+"
+    r"(?:(?:al|col|con\s+il|in)\s+(?:cad|freecad|openscad)\b|in\s+formato\s+(?:stl|step|obj|glb|cad)\b))", re.I)
 SHOW = re.compile(r"\b(mostra|mostrami|apri|aprimi|fammi vedere|visualizza|riapri)\b\s*(il|la|lo|l')?\s*"
                   r"(modello|file|oggetto)?\s*(3d\s+)?(?P<what>.*)$", re.I)
 CLOSE = re.compile(r"\b(chiudi|nascondi|togli)\b.*\b(modello|visualizzatore|3d|oggetto)\b", re.I)
@@ -23,14 +31,26 @@ UPGRADE_3D = re.compile(r"\b(?:ora\s+)?(?:rendil[oa]|fall[oa]|trasformal[oa])\s+
 
 
 async def _build(subject: str) -> None:
+    from agenti.brain.priority import ASSIST, scheduler
     try:
-        meta = await generator.create(subject)
+        with scheduler.background(ASSIST):
+            meta = await generator.create(subject)
     except Exception as exc:
         store.event("WARN", f"Generazione 3D di «{subject}» non riuscita: {exc}", "models3d")
         desk.show("notice", {"title": "Modello 3D", "text": f"Non sono riuscito a progettare «{subject}»."}, ttl=20)
         return
     store.event("INFO", f"Modello 3D creato: {meta['title']} ({len(meta.get('parts', []))} parti)", "models3d")
     library.show(meta, f"Ecco {meta['title']} in 3D. Puoi ruotarlo e scaricarlo in GLB, STL o OBJ.")
+
+
+def recognizes(text: str) -> bool:
+    if not isinstance(text, str) or len(text) > 1000:
+        return False
+    from agenti.agency import commands as agency_commands
+    if agency_commands.recognizes(text):
+        return False
+    return bool(CREATE_MODEL.search(text) or CREATE.search(text) or CREATE_CAD.search(text)
+                or HOLOGRAM.search(text) or CLOSE.search(text) or LIST.search(text))
 
 
 async def answer(text: str) -> tuple[str, dict]:
@@ -48,12 +68,13 @@ async def answer(text: str) -> tuple[str, dict]:
         return voice.answer(text)
     except LookupError:
         pass
-    m = CREATE_MODEL.search(text) or CREATE.search(text)
+    m = CREATE_MODEL.search(text) or CREATE.search(text) or CREATE_CAD.search(text)
     if m:
-        subject = re.sub(r"[.?!]+$", "", m.group("what")).strip()
+        raw_what = (m.groupdict().get("what") or m.groupdict().get("what_alt") or "").strip()
+        subject = re.sub(r"[.?!]+$", "", raw_what).strip()
         if subject:
             background(_build(subject))
-            return f"Sto progettando {subject} in 3D: te lo mostro appena è pronto.", {"mode": "face"}
+            return f"Sto progettando {subject} in 3D/CAD: te lo mostro appena è pronto.", {"mode": "face"}
     if CLOSE.search(text):
         desk.hide("viewer_3d")
         return "Chiuso.", {"mode": "face"}

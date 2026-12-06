@@ -160,7 +160,8 @@ class Request:
     timeout: float
 
 
-async def prepare(ref: str, messages: list[dict], system: str, max_tokens: int | None, temperature, json_mode: bool) -> Request:
+async def prepare(ref: str, messages: list[dict], system: str, max_tokens: int | None, temperature, json_mode: bool,
+                  timeout: float | None = None) -> Request:
     pid, model = parse_ref(ref)
     spec, entry = BY_ID[pid], vault.get(pid)
     if not vault.configured(pid):
@@ -168,19 +169,21 @@ async def prepare(ref: str, messages: list[dict], system: str, max_tokens: int |
     if not usage_ledger.allows(ref):
         raise CloudError(f"{spec.name}: limite di consumo mensile raggiunto", 429)
     opts = entry.get("options", {})
-    head, timeout = headers(spec, entry), float(opts.get("timeout") or 120)
+    base_timeout = float(opts.get("timeout") or 120)
+    resolved_timeout = max(base_timeout, float(timeout)) if timeout is not None else base_timeout
+    head = headers(spec, entry)
     if spec.kind == "anthropic":
         root = endpoint(spec, entry)
         model_limit = await _anthropic_model_limit(root, model, head) if max_tokens is None and not opts.get("max_tokens") else None
         body = _anthropic_body(model, messages, system, max_tokens, temperature, opts, json_mode, model_limit)
-        return Request(pid, model, spec, f"{root}/messages", body, head, timeout)
+        return Request(pid, model, spec, f"{root}/messages", body, head, resolved_timeout)
     body = harden(_openai_body(spec, model, messages, system, max_tokens, temperature, opts, json_mode), entry)
-    return Request(pid, model, spec, f"{endpoint(spec, entry)}/chat/completions", body, head, timeout)
+    return Request(pid, model, spec, f"{endpoint(spec, entry)}/chat/completions", body, head, resolved_timeout)
 
 
 async def complete(ref: str, messages: list[dict], system: str = "", max_tokens: int | None = 800, temperature=None,
-                   json_mode: bool = False, _retried: bool = False) -> Reply:
-    request = await prepare(ref, messages, system, max_tokens, temperature, json_mode)
+                   json_mode: bool = False, _retried: bool = False, timeout: float | None = None) -> Reply:
+    request = await prepare(ref, messages, system, max_tokens, temperature, json_mode, timeout=timeout)
     pid, model, spec, url, body, head, timeout = (request.pid, request.model, request.spec, request.url, request.body,
                                                   request.head, request.timeout)
     started = time.perf_counter()
@@ -211,7 +214,7 @@ async def complete(ref: str, messages: list[dict], system: str = "", max_tokens:
     if _cut(spec, data) and json_mode:
         if _retried or max_tokens is None:
             raise CloudError(f"{spec.name}: risposta troncata dal limite di lunghezza")
-        return await complete(ref, messages, system, min(RETRY_TOKENS, max(max_tokens * 3, 1500)), temperature, json_mode, True)
+        return await complete(ref, messages, system, min(RETRY_TOKENS, max(max_tokens * 3, 1500)), temperature, json_mode, True, timeout=timeout)
     text, tokens = _text(spec, data)
     usage_ledger.record(ref, _input_tokens(spec, data), tokens)
     if not text.strip():

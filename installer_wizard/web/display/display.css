@@ -143,7 +143,7 @@ body.focus .focus-say { opacity: 1; }
 .ibtn:hover { border-color: var(--cyan); background: var(--cyan-soft); }
 .ibtn.on { border-color: var(--cyan); background: rgba(41,224,255,0.22); }
 .ibtn svg { width: 22px; height: 22px; }
-.dock-note { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); font-size: 11px; color: var(--text-faint); white-space: nowrap; }
+.dock-note { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); font-size: 11px; color: var(--text-dim); white-space: nowrap; max-width: calc(100vw - 24px); overflow: hidden; text-overflow: ellipsis; }
 
 .brain-ui { opacity: 0; pointer-events: none; transition: opacity 0.6s; }
 body.brain .brain-ui { opacity: 1; pointer-events: auto; }
@@ -249,8 +249,12 @@ body.desk-full .desk { z-index: 10; }
 .caption { left: var(--av-x, var(--cap-x, 50%)); bottom: var(--av-bottom, 128px); width: min(920px, var(--av-w, 90vw), var(--cap-w, 100vw));
            transition: left 0.7s cubic-bezier(.2,.8,.2,1), bottom 0.7s cubic-bezier(.2,.8,.2,1), width 0.7s, opacity 0.5s; }
 @media (max-width: 700px) {
+  header { top: 14px; left: 16px; right: 16px; }
   header .chips { display: none; }
   .clock b { font-size: 32px; }
+  .presence { top: 68px; }
+  .presence .who { padding: 4px 12px 4px 5px; font-size: 12px; }
+  .dock-note { font-size: 10px; bottom: 4px; }
 }
 body.desk-alert .dock { opacity: 0.35; }
 body.desk-whiteboard .dock, body.desk-full .dock { opacity: 0.15; pointer-events: auto; transition: opacity 0.3s; z-index: 25; }

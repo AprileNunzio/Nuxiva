@@ -9,6 +9,7 @@ from agenti.agency.memory import memory
 from agenti.agency.text import clean, folder_name, unique_id
 from agenti.agency.words import dictionary, lang_of, word
 from agenti.brain.llm import BrainUnavailable
+from agenti.brain.priority import ASSIST, scheduler
 
 log = logging.getLogger("nuxiva.agency")
 GOAL_MIN = 8
@@ -66,7 +67,8 @@ async def start(goal: str, lang: str) -> dict:
 
 async def launch(goal: str, lang: str) -> None:
     try:
-        await start(goal, lang)
+        with scheduler.background(ASSIST):
+            await start(goal, lang)
     except AgencyFailure as exc:
         store.event("WARN", f"Agency project not started: {exc.code}", "agency")
     except (AgencyRejected, AgencyUnavailable, workspace.WorkspaceError, OSError) as exc:

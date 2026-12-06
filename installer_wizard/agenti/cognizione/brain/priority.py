@@ -41,6 +41,15 @@ class Scheduler:
         self.stopped: set[asyncio.Future] = set()
         self.preempted = 0
         self.paused = False
+        self._bg_lock: asyncio.Lock | None = None
+        self._bg_loop: asyncio.AbstractEventLoop | None = None
+
+    def _lock(self) -> asyncio.Lock:
+        loop = asyncio.get_running_loop()
+        if self._bg_lock is None or self._bg_loop is not loop:
+            self._bg_lock = asyncio.Lock()
+            self._bg_loop = loop
+        return self._bg_lock
 
     def level(self) -> int:
         return _level.get()
@@ -90,25 +99,27 @@ class Scheduler:
         self._note()
 
     async def run(self, factory: Callable[[], Awaitable]):
-        """Runs one brain request at the caller's level, repeating it if a conversation interrupts it."""
         level = self.level()
         if level <= INTERACTIVE:
             return await factory()
         while True:
             await self.wait_turn(level)
-            job = asyncio.ensure_future(factory())
-            self.running.add(job)
-            try:
-                return await job
-            except asyncio.CancelledError:
-                current = asyncio.current_task()
-                outer = current is not None and current.cancelling() > 0
-                if job not in self.stopped or outer:
-                    raise
-                self.preempted += 1
-            finally:
-                self.running.discard(job)
-                self.stopped.discard(job)
+            async with self._lock():
+                if not self.free(level):
+                    continue
+                job = asyncio.ensure_future(factory())
+                self.running.add(job)
+                try:
+                    return await job
+                except asyncio.CancelledError:
+                    current = asyncio.current_task()
+                    outer = current is not None and current.cancelling() > 0
+                    if job not in self.stopped or outer:
+                        raise
+                    self.preempted += 1
+                finally:
+                    self.running.discard(job)
+                    self.stopped.discard(job)
 
     def _note(self) -> None:
         paused = not self.free(BACKGROUND)

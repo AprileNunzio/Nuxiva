@@ -51,7 +51,7 @@
   },
   "commands": {
     "start": "\\b(?:start|create|make|build|open|launch)\\s+(?:me\\s+)?(?:a\\s+|an\\s+|the\\s+|new\\s+)*(?:new\\s+)?project\\b",
-    "build": "\\b(?:create|build|develop|make|program|code)\\s+(?:me\\s+|us\\s+)?(?:a\\s+|an\\s+|the\\s+)?(?:new\\s+)?(?:website|site|application|app|platform|portal|e-?commerce|software)\\b",
+    "build": "\\b(?:create|build|develop|make|program|code|design|engineer)\\s+(?:me\\s+|us\\s+)?(?:a\\s+|an\\s+|the\\s+)?(?:[a-z0-9'-]+\\s+){0,2}(?:website|site|application|app|platform|portal|e-?commerce|software|robotic\\s+arm|robot\\w*|drone|rover|prototype|circuit|pcb|embedded\\s+system|control\\s+system)\\b",
     "status": "\\b(?:status|progress|how (?:is|are))\\b.*\\bprojects?\\b|\\bprojects\\s+in\\s+progress\\b",
     "show": "\\b(?:show(?: me)?|open|display)\\s+(?:all\\s+)?(?:my\\s+|the\\s+)?projects\\b",
     "open": "\\b(?:open|show(?: me)?)\\s+(?:the\\s+)?project\\s+(?:for\\s+|about\\s+|called\\s+)?(?P<name>.{2,120})$",

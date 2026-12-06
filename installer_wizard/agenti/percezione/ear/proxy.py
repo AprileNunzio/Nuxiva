@@ -122,5 +122,5 @@ async def proxy(socket: WebSocket) -> None:
         logger.info("ear proxy closed: %s", exc)
     try:
         await socket.close()
-    except RuntimeError:
+    except (RuntimeError, WebSocketDisconnect):
         return

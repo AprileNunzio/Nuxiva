@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "title": {
+    "it": "Instradamento rapido per progetti robotici, CAD, timer e pagina 80 senza errori",
+    "en": "Fast routing for robotics projects, CAD, timers and error-free page 80",
+    "fr": "Routage rapide pour projets robotiques, CAO, minuteurs et page 80 sans erreurs",
+    "es": "Enrutamiento rápido para proyectos robóticos, CAD, temporizadores y página 80 sin errores"
+  },
+  "fixes": [
+    {
+      "it": "I progetti multidisciplinari (bracci robotici, droni, impianti, schede elettroniche e siti web) si avviano subito in Agenzia senza essere spezzati dal multitasking né bloccati da attese inutili del CEO.",
+      "en": "Multidisciplinary projects (robotic arms, drones, electrical systems, PCBs and websites) start immediately in Agency without being split by multitasking or blocked by unused CEO waits.",
+      "fr": "Les projets multidisciplinaires (bras robotiques, drones, systèmes électriques, cartes et sites web) démarrent immédiatement dans l'Agence sans découpage inutile ni attente superflue du CEO.",
+      "es": "Los proyectos multidisciplinarios (brazos robóticos, drones, sistemas eléctricos, placas y sitios web) arrancan de inmediato en la Agencia sin fragmentarse ni bloquearse en esperas del CEO."
+    },
+    {
+      "it": "Le richieste CAD entrano subito nel motore 3D/CAD, l'agente corregge le chiamate con nome agente anziché strumento, i timer non vengono intercettati dagli esperti e la priorità GPU copre anche i server Ollama in LAN.",
+      "en": "CAD requests route directly to the 3D/CAD engine, the tool agent self-corrects agent-id calls, timers are no longer hijacked by experts and GPU priority scheduling now covers LAN Ollama servers.",
+      "fr": "Les requêtes CAO passent directement au moteur 3D/CAO, l'agent corrige les appels d'identifiant d'agent, les minuteurs ne sont plus captés par les experts et la priorité GPU couvre aussi les serveurs LAN.",
+      "es": "Las peticiones CAD van directo al motor 3D/CAD, el agente corrige llamadas con ID de agente, los temporizadores ya no los interceptan expertos y la prioridad GPU cubre también servidores LAN."
+    },
+    {
+      "it": "Risolti gli errori Sentinella su voci sconosciute, i testi duplicati nelle allerte meteo, le disconnessioni WebSocket di Ear, gli errori 403 e i18n su pagina 80 e le sovrapposizioni mobile e privacy.",
+      "en": "Fixed Sentinel unknown-voice schema errors, duplicate words in weather alerts, unhandled Ear WebSocket disconnects, page 80 403 and i18n console errors, and mobile and privacy hint overlaps.",
+      "fr": "Correction des erreurs Sentinel sur voix inconnues, doublons d'alertes météo, déconnexions WebSocket d'Ear, erreurs 403 et i18n sur la page 80 et chevauchements mobile et confidentialité.",
+      "es": "Corregidos errores de Sentinel en voces desconocidas, palabras duplicadas en alertas meteorológicas, desconexiones WebSocket de Ear, errores 403 e i18n en página 80 y solapamientos en móvil y privacidad."
+    }
+  ]
+}

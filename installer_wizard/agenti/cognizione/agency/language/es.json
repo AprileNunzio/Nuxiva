@@ -51,7 +51,7 @@
   },
   "commands": {
     "start": "\\b(?:inicia|crea(?:me)?|créame|abre|empieza|lanza|hazme)\\s+(?:un\\s+|el\\s+|nuevo\\s+)*(?:nuevo\\s+)?proyecto\\b",
-    "build": "\\b(?:crea\\w*|créame|construy\\w*|desarroll\\w*|program\\w*)\\s+(?:un\\s+|una\\s+|el\\s+|la\\s+)?(?:nuev[oa]\\s+)?(?:sitio|web|aplicación|app|plataforma|portal|e-?commerce|software)\\b",
+    "build": "\\b(?:crea\\w*|créame|construy\\w*|desarroll\\w*|program\\w*|diseñ\\w*)\\s+(?:un\\s+|una\\s+|el\\s+|la\\s+)?(?:[a-záéíóúñ0-9'-]+\\s+){0,2}(?:sitio|web|aplicación|app|plataforma|portal|e-?commerce|software|brazo\\s+robótic\\w*|robot\\w*|dron|prototipo|circuito|sistema\\s+(?:robótic\\w*|eléctric\\w*|de\\s+control))\\b",
     "status": "\\b(?:estado|avance|cómo van?)\\b.*\\bproyectos?\\b|\\bproyectos\\s+en\\s+curso\\b",
     "show": "\\b(?:muestra(?:me)?|muéstrame|abre|enséñame)\\s+(?:todos\\s+)?(?:mis\\s+|los\\s+)?proyectos\\b",
     "open": "\\b(?:abre|muéstrame|muestra)\\s+(?:el\\s+)?proyecto\\s+(?:de\\s+|del\\s+|llamado\\s+)?(?P<name>.{2,120})$",

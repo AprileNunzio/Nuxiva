@@ -190,12 +190,18 @@ async def generate(prompt: str, *, as_json: bool = False, max_tokens: int | None
         started = time.perf_counter()
         try:
             if is_cloud(model):
-                if on_token is not None and not as_json:
-                    reply = await complete_stream(model, [{"role": "user", "content": prompt}], system, max_tokens=max_tokens,
-                                                  temperature=temperature, on_token=on_token)
-                else:
-                    reply = await complete(model, [{"role": "user", "content": prompt}], system, max_tokens=max_tokens,
-                                           temperature=temperature, json_mode=as_json)
+                def _call_cloud():
+                    if on_token is not None and not as_json:
+                        return complete_stream(model, [{"role": "user", "content": prompt}], system, max_tokens=max_tokens,
+                                               temperature=temperature, on_token=on_token)
+                    import inspect
+                    sig = inspect.signature(getattr(complete, "side_effect", None) or complete)
+                    if "timeout" in sig.parameters or any(p.kind == inspect.Parameter.VAR_KEYWORD for p in sig.parameters.values()):
+                        return complete(model, [{"role": "user", "content": prompt}], system, max_tokens=max_tokens,
+                                        temperature=temperature, json_mode=as_json, timeout=timeout)
+                    return complete(model, [{"role": "user", "content": prompt}], system, max_tokens=max_tokens,
+                                    temperature=temperature, json_mode=as_json)
+                reply = await (scheduler.run(_call_cloud) if scope.origin(model) != scope.CLOUD else _call_cloud())
                 text = reply.text
                 if not as_json and on_token is None:
                     token_sink.emit(text)

@@ -140,7 +140,8 @@ class Agent:
         self.last_steps = steps
         registry.REQUEST.set(request)
         for _ in range(MAX_STEPS):
-            allowed = {t["name"] for t in registry.available(level()) if gate.within_role(t["name"])}
+            available_tools = [t for t in registry.available(level()) if gate.within_role(t["name"])]
+            allowed = {t["name"] for t in available_tools}
             try:
                 move = await self._decide(request, steps)
             except BrainUnavailable as exc:
@@ -152,7 +153,15 @@ class Agent:
                 return answer[:600]
             name, args = str(move["tool"]), move.get("args") or {}
             if name not in allowed:
-                steps.append({"tool": name, "args": {}, "result": "ERRORE: strumento inesistente o non consentito"})
+                from agenti.team import roster
+                owned = [t["name"] for t in available_tools if t.get("agent") == name or roster.owner(t["name"]) == name]
+                if owned:
+                    hint_msg = f"ERRORE: '{name}' è un agente, non uno strumento. Usa uno dei suoi strumenti: {', '.join(owned[:6])}"
+                else:
+                    stem = name.removeprefix("app_").lower()
+                    near = [t["name"] for t in available_tools if stem and (stem in t["name"].lower() or stem in t.get("description", "").lower())][:6]
+                    hint_msg = f"ERRORE: strumento '{name}' inesistente o non consentito" + (f". Prova con: {', '.join(near)}" if near else "")
+                steps.append({"tool": name, "args": {}, "result": hint_msg})
                 continue
             decision = gate.tool(name, args if isinstance(args, dict) else {})
             if not decision.allowed:

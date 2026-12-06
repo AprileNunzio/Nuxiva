@@ -19,6 +19,9 @@ async def _learn(text: str, lang: str, gaps: list[str] | None) -> None:
 async def plan_for(text: str, lang: str) -> dict | None:
     if not engine.enabled():
         return None
+    from agenti.agency import commands as agency_commands
+    if agency_commands.recognizes(text):
+        return None
     try:
         seen = await asyncio.to_thread(engine.assess, text, lang)
     except (OSError, ValueError) as exc:

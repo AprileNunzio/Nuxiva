@@ -1,6 +1,10 @@
+import logging
+
 from agenti.brain.llm import BrainUnavailable, generate
 from agenti.models3d import export, library
 from agenti.models3d.mesh import SHAPES
+
+log = logging.getLogger("nuxiva.models3d")
 
 SYSTEM = (
     "Sei un modellatore 3D. Descrivi l'oggetto richiesto come insieme di forme primitive e rispondi SOLO con JSON valido:\n"
@@ -59,18 +63,21 @@ def _template(subject: str) -> list[dict] | None:
 
 
 async def design(subject: str) -> tuple[str, list[dict], str]:
+    last_error = ""
     try:
         reply = await generate(f"Oggetto da modellare: {subject}", as_json=True, max_tokens=2500, temperature=0.2,
-                               kind="deep", system=SYSTEM, timeout=300)
+                               kind="deep", system=SYSTEM, component="models3d", timeout=300)
         parts = _clean(reply.get("parts")) if isinstance(reply, dict) else []
         if len(parts) >= 2:
             return str(reply.get("title") or subject)[:60], parts, "ai"
-    except (BrainUnavailable, ValueError, TypeError, AttributeError):
-        pass
+        last_error = f"parti insufficienti ({len(parts)})"
+    except (BrainUnavailable, ValueError, TypeError, AttributeError) as exc:
+        last_error = f"{type(exc).__name__}: {exc}"
+        log.warning("Progettazione 3D di «%s» non riuscita: %s", subject[:80], last_error)
     parts = _template(subject)
     if parts:
         return subject, parts, "template"
-    raise ValueError("Il cervello non è riuscito a progettare l'oggetto")
+    raise ValueError(f"Il cervello non è riuscito a progettare l'oggetto ({last_error or 'risposta vuota'})")
 
 
 def render(meta: dict) -> dict:

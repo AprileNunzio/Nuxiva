@@ -41,6 +41,11 @@ body.nucleus-only[data-gate="on"] .privacy-veil {
   transition: opacity 400ms ease 1200ms, visibility 0s linear 1200ms;
 }
 
+body:has(.remote-lock-hint:not([hidden])) .privacy-veil {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .privacy-veil,
   body.nucleus-only[data-gate="on"] .privacy-veil { transition: none; }

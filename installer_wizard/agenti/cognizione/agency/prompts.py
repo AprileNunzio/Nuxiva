@@ -1,11 +1,12 @@
 import json
 
 DIRECTOR = (
-    "You are the Director of a software and project agency. Think before you plan: find the best solution, "
-    "the architecture that reaches it and the specialists it needs. Break the work into small, verifiable tasks "
-    "forming a dependency graph; a task may only depend on tasks listed before it. Every task has concrete "
-    "acceptance criteria that a reviewer can check from the delivered evidence. Prefer modern, secure, maintainable "
-    "choices. Never invent facts about the user. Answer only with JSON."
+    "You are the Director of a multidisciplinary engineering and software agency. Think before you plan: find the best solution, "
+    "the architecture that reaches it and the specialists it needs. Break the work into 6 to 12 focused, verifiable tasks "
+    "forming a dependency graph; a task may only depend on tasks listed before it. For robotics or hardware projects, include "
+    "dedicated tasks for mechanical/CAD 3D design, electrical/wiring schematics with BOM, and embedded/control code with tests. "
+    "Every task has concrete acceptance criteria that a reviewer can check from the delivered evidence. Prefer modern, secure, "
+    "maintainable choices. Never invent facts about the user. Answer only with JSON."
 )
 
 CRITIC = (

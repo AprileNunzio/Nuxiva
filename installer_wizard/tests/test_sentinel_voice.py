@@ -25,6 +25,7 @@ class SentinelVoiceTest(unittest.TestCase):
         mock_record.assert_called_once()
         args, kwargs = mock_record.call_args
         self.assertEqual(kwargs["kind"], "voice.unknown")
+        self.assertEqual(kwargs["subject"], {"type": "guest", "id": 1})
         self.assertEqual(kwargs["params"]["person"], "sconosciuto")
 
     def test_empty_phrase_returns_none(self):

@@ -165,12 +165,14 @@ async def _handle(text: str, core_call, speech_lang: dict | None = None) -> dict
     planning = asyncio.create_task(ceo.decide(routing, {"lang": lang}))
 
     generated = {"by_model": False}
+    hint_used = {"called": False}
 
     async def ask(_query: str) -> dict:
         generated["by_model"] = True
         return await core_call(text)
 
     async def hint() -> str:
+        hint_used["called"] = True
         decision = await asyncio.shield(planning)
         chosen = _hint(decision)
         request_context.specialist.set(decision.primary_agent.id if chosen else "")
@@ -180,7 +182,11 @@ async def _handle(text: str, core_call, speech_lang: dict | None = None) -> dict
     try:
         async with stages.stage("ceo", "CEO Orchestrator") as probe:
             raw_result = await _route(routing, ask, speech_lang, hint)
-            ceo_decision = await planning
+            if planning.done() or hint_used["called"]:
+                ceo_decision = await planning
+            else:
+                planning.cancel()
+                ceo_decision = ceo.analyze_request(routing, {"lang": lang})
             probe.note(ceo_decision.delegation_plan)
             result = ceo.synthesize(ceo_decision, raw_result)
     finally:
@@ -188,13 +194,13 @@ async def _handle(text: str, core_call, speech_lang: dict | None = None) -> dict
         if not planning.done():
             planning.cancel()
     reasoning_shadow.schedule(text, role, raw_result, used_tools, CONNECTORS)
-    return await _translated(result, text, lang, by_model=generated["by_model"])
+    return await _translated(result, text, lang, by_model=generated["by_model"], visual_checked=True)
 
 
-async def _translated(result: dict, text: str, lang: str, *, by_model: bool) -> dict:
+async def _translated(result: dict, text: str, lang: str, *, by_model: bool, visual_checked: bool = False) -> dict:
     if lang != pivot.PIVOT and result.get("reply"):
         result["reply"] = await pivot.from_pivot(result["reply"], lang, force=not by_model)
-    if result.get("reply"):
+    if result.get("reply") and not visual_checked:
         from agenti.particles import show as particles_show
         if await particles_show.ensure_visual_routed(text) is not None and isinstance(result.get("ui"), dict):
             current_particles = particles_show.current()
@@ -419,11 +425,14 @@ async def _forged(text: str):
 
 async def _converse(text: str, core_call, unrouted: bool = False) -> tuple[str, str, dict]:
     from agenti.agent import commands as agent_cmd
-    # A question about what was already said is answered from the thread, not with tools.
     recall = threads.recalls(text)
     tools = not unrouted and agent_cmd.enabled() and not code.wanted(text) and not recall
     weak = tools and (agent_cmd.weak(text) or bool(request_context.specialist.get()))
-    lookup = asyncio.create_task(grounding.needs_lookup(text)) if tools and not weak else None
+    if weak:
+        async with stages.stage("agent", "Agente con strumenti"):
+            speech, ui = await agent_cmd.answer(text)
+        return "agente · strumenti", speech, ui
+    lookup = asyncio.create_task(grounding.needs_lookup(text)) if tools else None
     try:
         delegated = await _delegate(text)
     except BaseException:
@@ -434,7 +443,7 @@ async def _converse(text: str, core_call, unrouted: bool = False) -> tuple[str, 
         if lookup is not None:
             lookup.cancel()
         return delegated
-    if weak or (lookup is not None and await lookup):
+    if lookup is not None and await lookup:
         async with stages.stage("agent", "Agente con strumenti"):
             speech, ui = await agent_cmd.answer(text)
         return "agente · strumenti", speech, ui

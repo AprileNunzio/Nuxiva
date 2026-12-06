@@ -1,4 +1,4 @@
-from agenti.sentinel.record import person, record
+from agenti.sentinel.record import guest, person, record
 
 
 def record_voice(phrase: str, speaker_slug: str | None = None, recognized: bool = True,
@@ -8,7 +8,7 @@ def record_voice(phrase: str, speaker_slug: str | None = None, recognized: bool 
         return None
     is_known = bool(recognized and speaker_slug and speaker_slug.lower() not in ("utente", "unknown", "anonimo"))
     kind = "voice.recognized" if is_known else "voice.unknown"
-    subject = person(speaker_slug) if is_known else {"type": "voice", "id": "unknown"}
+    subject = person(speaker_slug) if is_known else guest(1)
     key = f"sentinel.{kind}"
     params = {
         "person": speaker_slug if is_known else "sconosciuto",

@@ -11,7 +11,7 @@
   let kind = "";
   let browserDesk = false;
 
-  const t = (key, fallback) => (window.PageText && typeof window.PageText.t === "function" ? window.PageText.t(key) || fallback : fallback);
+  const t = (key, fallback) => (window.PageText && typeof window.PageText.t === "function" ? window.PageText.t("web/display", key) || fallback : fallback);
   const isPrivate = (card) => !!(card.inst && (card.inst.personal || PRIVATE.has(card.inst.sensitivity)));
 
   function isSensitive(card) {

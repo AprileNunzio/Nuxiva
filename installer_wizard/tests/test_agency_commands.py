@@ -22,7 +22,9 @@ class CommandsTest(unittest.TestCase):
 
     def test_builds_start_the_agency_in_the_speaker_language(self):
         for text, lang in (("creami un sito con 100 pagine", "it"), ("sviluppa una piattaforma gestionale", "it"),
-                           ("build me a website for my bakery", "en"), ("créame una aplicación para el gimnasio", "es"),
+                           ("Progetta un braccio robotico a 4 assi dalla progettazione meccanica all'impianto elettrico fino al codice di controllo", "it"),
+                           ("build me a website for my bakery", "en"), ("design a 4-axis robotic arm with CAD, wiring and firmware", "en"),
+                           ("créame una aplicación para el gimnasio", "es"),
                            ("crée-moi un site pour la boulangerie", "fr")):
             with self.subTest(text=text), mock.patch.object(commands, "background") as queued, \
                     mock.patch.object(service, "launch", mock.MagicMock()) as launch:

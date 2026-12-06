@@ -51,7 +51,7 @@
   },
   "commands": {
     "start": "\\b(?:lance|crée(?:-moi)?|cree(?:-moi)?|ouvre|commence|démarre|fais(?:-moi)?)\\s+(?:un\\s+|le\\s+|nouveau\\s+)*(?:nouveau\\s+)?projet\\b",
-    "build": "\\b(?:crée|cree|construi[st]|développe|developpe|programme)(?:z)?(?:-moi|-nous)?\\s+(?:un\\s+|une\\s+|le\\s+|la\\s+)?(?:nouvel(?:le)?\\s+|nouveau\\s+)?(?:site|application|app|plateforme|portail|e-?commerce|logiciel)\\b",
+    "build": "\\b(?:crée|cree|construi[st]|développe|developpe|programme|conçoi[st]|concoi[st])(?:z)?(?:-moi|-nous)?\\s+(?:un\\s+|une\\s+|le\\s+|la\\s+)?(?:[a-zàâçéèêëîïôûùüÿœ0-9'-]+\\s+){0,2}(?:site|application|app|plateforme|portail|e-?commerce|logiciel|bras\\s+robot\\w*|robot\\w*|drone|prototype|circuit|système\\s+(?:robot\\w*|électrique|de\\s+contrôle))\\b",
     "status": "\\b(?:état|avancement|où en est|où en sont)\\b.*\\bprojets?\\b|\\bprojets\\s+en\\s+cours\\b",
     "show": "\\b(?:montre(?:-moi)?|ouvre|affiche)\\s+(?:tous\\s+)?(?:mes\\s+|les\\s+)?projets\\b",
     "open": "\\b(?:ouvre|montre(?:-moi)?|affiche)\\s+(?:le\\s+)?projet\\s+(?:de\\s+|du\\s+|appelé\\s+)?(?P<name>.{2,120})$",

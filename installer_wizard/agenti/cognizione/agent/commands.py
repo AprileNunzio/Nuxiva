@@ -21,13 +21,13 @@ STRONG = re.compile(
     r"|\b(programmami|pianifica\w*|automatizza\w*)\b|\bprogramma\s+(un|una|ogni|di|che|per)\b"
     r"|\b(compiti|routine|attivit[àa]) programmat\w*"
     r"|\b(cancella|elimina|togli|ferma)\b.*\b(compito|routine|programmazione)\b", re.I)
-APPROVE = re.compile(r"^\s*((?:ehi[, ]+)?(?:nuxiva|nuxiva)[, ]+)?(approva|approvo|autorizz\w+|via libera)\b", re.I)
+APPROVE = re.compile(r"^\s*((?:ehi[, ]+)?(?:nuxiva|jarvis)[, ]+)?(approva|approvo|autorizz\w+|via libera)\b", re.I)
 ALWAYS = re.compile(r"\b(sempre|d'ora in poi|ogni volta)\b", re.I)
-REJECT = re.compile(r"^\s*((?:ehi[, ]+)?(?:nuxiva|nuxiva)[, ]+)?(rifiuta|rifiuto|non approv\w+|nega)\b", re.I)
+REJECT = re.compile(r"^\s*((?:ehi[, ]+)?(?:nuxiva|jarvis)[, ]+)?(rifiuta|rifiuto|non approv\w+|nega)\b", re.I)
 WEAK = re.compile(
-    rf"^\s*((?:ehi[, ]+)?(?:nuxiva|nuxiva)[, ]+)?(per favore\s+)?{VERB}\w*\b.*\b(file|cartell\w*|directory|documento|progetto|widget|schermo"
+    rf"^\s*((?:ehi[, ]+)?(?:nuxiva|jarvis)[, ]+)?(per favore\s+)?{VERB}\w*\b.*\b(file|cartell\w*|directory|documento|progetto|widget|schermo"
     r"|modello|ologramma|avatar|comando|archivio|pagina|percorso|server|scambio|condivis\w*|pdf|docx|xlsx|pptx|excel"
-    r"|word|foglio)\b", re.I)
+    r"|word|foglio|timer|cronometr\w*|sveglia|promemoria|mappa|cartina|cad|freecad|openscad|kicad|software|pacchett\w*)\b", re.I)
 
 
 def enabled() -> bool:

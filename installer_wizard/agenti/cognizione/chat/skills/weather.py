@@ -91,6 +91,7 @@ def _week_speech(place: str, current: dict, days: list[dict]) -> str:
 
 
 LEVEL_WORDS = {"yellow": "gialla", "orange": "arancione", "red": "rossa"}
+ALERT_REDUNDANT = re.compile(r"\b(?:allerta|avviso|giall[oa]|arancione|ross[oa])\b", re.I)
 
 
 def _warnings(report: dict, focus: int) -> str:
@@ -99,7 +100,10 @@ def _warnings(report: dict, focus: int) -> str:
     if official:
         first = official[0]
         level = LEVEL_WORDS.get(first.get("level", ""), "")
-        out.append(f"Attenzione: allerta {level} {first.get('event', '').lower()} per {first.get('area', '')}.".replace("  ", " "))
+        event = re.sub(r"\s+", " ", ALERT_REDUNDANT.sub("", str(first.get("event") or ""))).strip().lower()
+        body = " ".join(part for part in ("allerta", level, event) if part)
+        area = str(first.get("area") or "").strip()
+        out.append(f"Attenzione: {body} per {area}." if area else f"Attenzione: {body}.")
     if focus == 0:
         soon = next((i for i in report.get("insights") or [] if i.get("kind") == "rain_soon"), None)
         if soon and soon.get("time"):

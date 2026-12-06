@@ -12,6 +12,7 @@
   }
 
   D.refreshBrain = async (announce) => {
+    if (!document.body.classList.contains("super-admin")) return;
     try {
       const graph = await fetch("/api/assistant/memory").then((r) => (r.ok ? r.json() : null));
       if (!graph) return;
