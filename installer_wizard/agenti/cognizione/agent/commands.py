@@ -3,6 +3,7 @@ import re
 from config import env_get
 
 from agenti.agent.agent import agent
+from agenti.authz import gate
 
 YES = re.compile(r"^\s*(s[iì]|certo|confermo|conferma|procedi|vai|ok|okay|va bene|fallo|esatto|s[iì] grazie)\b", re.I)
 NO = re.compile(r"^\s*(no|annulla|lascia stare|ferma|stop|non farlo|aspetta)\b", re.I)
@@ -24,10 +25,25 @@ STRONG = re.compile(
 APPROVE = re.compile(r"^\s*((?:ehi[, ]+)?(?:nuxiva|jarvis)[, ]+)?(approva|approvo|autorizz\w+|via libera)\b", re.I)
 ALWAYS = re.compile(r"\b(sempre|d'ora in poi|ogni volta)\b", re.I)
 REJECT = re.compile(r"^\s*((?:ehi[, ]+)?(?:nuxiva|jarvis)[, ]+)?(rifiuta|rifiuto|non approv\w+|nega)\b", re.I)
+CREATE_WIDGET = re.compile(r"\b(?:crea|creami|aggiungi|genera|create|add|build)\b.{0,28}\bwidget\b", re.I)
+CREATE_TOOL = re.compile(r"\b(?:crea|creami|aggiungi|forgia|create|add|forge)\b.{0,28}\b(?:strument[oi]|tool)\b", re.I)
+CREATE_FEATURE = re.compile(r"\b(?:crea|creami|aggiungi|create|add)\b.{0,28}\b(?:funzionalit[àa]|feature)\b", re.I)
+FORGE_GUARDS = (
+    (CREATE_WIDGET, "create_widget"),
+    (CREATE_TOOL, "create_tool"),
+    (CREATE_FEATURE, "create_feature"),
+)
 WEAK = re.compile(
     rf"^\s*((?:ehi[, ]+)?(?:nuxiva|jarvis)[, ]+)?(per favore\s+)?{VERB}\w*\b.*\b(file|cartell\w*|directory|documento|progetto|widget|schermo"
-    r"|modello|ologramma|avatar|comando|archivio|pagina|percorso|server|scambio|condivis\w*|pdf|docx|xlsx|pptx|excel"
+    r"|strument\w*|tool\w*|funzionalit[àa]|modello|ologramma|avatar|comando|archivio|pagina|percorso|server|scambio|condivis\w*|pdf|docx|xlsx|pptx|excel"
     r"|word|foglio|timer|cronometr\w*|sveglia|promemoria|mappa|cartina|cad|freecad|openscad|kicad|software|pacchett\w*)\b", re.I)
+
+
+def _forge_tool(text: str) -> str | None:
+    for pattern, name in FORGE_GUARDS:
+        if pattern.search(text):
+            return name
+    return None
 
 
 def enabled() -> bool:
@@ -44,7 +60,7 @@ def strong(text: str) -> bool:
         return False
     if (APPROVE.search(text) or REJECT.search(text)) and _approvals():
         return True
-    return agent.has_pending() or bool(STRONG.search(text))
+    return agent.has_pending() or bool(STRONG.search(text)) or _forge_tool(text) is not None
 
 
 def weak(text: str) -> bool:
@@ -64,6 +80,13 @@ async def answer(text: str) -> tuple[str, dict]:
         if NO.search(text):
             return await agent.confirm(False), {"mode": "face"}
         agent.drop_pending()
+    forge_name = _forge_tool(text)
+    if forge_name is not None:
+        decision = gate.tool(forge_name, {"text": text[:200]})
+        if not decision.allowed:
+            return gate.refusal(decision), {"mode": "face"}
+        from agenti.chat import context as request_context
+        request_context.specialist.set("forge")
     from agenti.agent import registry
     slot = registry.PRESENTED.set([])
     try:

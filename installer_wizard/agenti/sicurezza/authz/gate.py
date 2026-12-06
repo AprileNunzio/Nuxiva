@@ -101,7 +101,11 @@ def require_tool(name: str, args: dict | None = None) -> None:
 
 
 def within_role(name: str) -> bool:
-    return risks.of_tool(name) <= policy.limit(acting())
+    who = acting()
+    level = risks.of_tool(name)
+    if level > policy.limit(who):
+        return False
+    return guard.decide(who, capmap.of_call(name, None), level, None, count=False).allowed
 
 
 def connector_allowed(name: str) -> bool:

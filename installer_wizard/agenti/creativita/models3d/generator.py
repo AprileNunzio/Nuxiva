@@ -1,10 +1,13 @@
 import logging
+import re
 
 from agenti.brain.llm import BrainUnavailable, generate
 from agenti.models3d import export, library
 from agenti.models3d.mesh import SHAPES
 
 log = logging.getLogger("nuxiva.models3d")
+GENERIC_TITLES = frozenset({"oggetto da modellare", "oggetto", "modello", "modello 3d", "nome in italiano", "cad", "3d"})
+PREFIX_RE = re.compile(r"^\s*(?:progetta|disegna|crea|modella|genera|fammi)\s+(?:in\s+cad(?:\s+3d)?\s+|un\s+modello\s+(?:3d|cad)\s+(?:di\s+)?)?(?:un|una|uno|il|la|lo|l')?\s*", re.I)
 
 SYSTEM = (
     "Sei un modellatore 3D. Descrivi l'oggetto richiesto come insieme di forme primitive e rispondi SOLO con JSON valido:\n"
@@ -62,6 +65,14 @@ def _template(subject: str) -> list[dict] | None:
     return None
 
 
+def _clean_title(raw_title, subject: str) -> str:
+    candidate = " ".join(str(raw_title or "").split()).strip()
+    if candidate and candidate.lower() not in GENERIC_TITLES and len(candidate) >= 3:
+        return candidate[:60]
+    cleaned = PREFIX_RE.sub("", " ".join(str(subject or "").split())).strip(" .,;:")
+    return (cleaned[:1].upper() + cleaned[1:])[:60] if cleaned else str(subject or "Modello 3D")[:60]
+
+
 async def design(subject: str) -> tuple[str, list[dict], str]:
     last_error = ""
     try:
@@ -69,7 +80,7 @@ async def design(subject: str) -> tuple[str, list[dict], str]:
                                kind="deep", system=SYSTEM, component="models3d", timeout=300)
         parts = _clean(reply.get("parts")) if isinstance(reply, dict) else []
         if len(parts) >= 2:
-            return str(reply.get("title") or subject)[:60], parts, "ai"
+            return _clean_title(reply.get("title"), subject), parts, "ai"
         last_error = f"parti insufficienti ({len(parts)})"
     except (BrainUnavailable, ValueError, TypeError, AttributeError) as exc:
         last_error = f"{type(exc).__name__}: {exc}"

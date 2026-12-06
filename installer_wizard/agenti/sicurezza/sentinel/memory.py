@@ -31,6 +31,7 @@ class Memory:
         self._lock = threading.RLock()
         self.engine = None
         self.heads: dict[str, str | None] = {}
+        self.sizes: dict[str, int] = {}
         self.swept_at = 0.0
 
     def ready(self):
@@ -60,26 +61,33 @@ class Memory:
         return store.wrapped_key(day, self.ready().new_day_key)
 
     def _head(self, day: str) -> str | None:
-        if day in self.heads:
+        path = store.day_path(day)
+        disk_size = path.stat().st_size if path.exists() else 0
+        if day in self.heads and self.sizes.get(day) == disk_size:
             return self.heads[day]
         data = store.read_day(day)
         if not data:
             self.heads[day] = None
+            self.sizes[day] = 0
             return None
         head, _, valid, torn = self.ready().verify(day, data)
         if torn:
             log.error("Memoria di Sentinella del %s con una scrittura interrotta: coda messa da parte", day)
             store.set_aside(day, valid)
+            disk_size = valid
         self.heads[day] = head
+        self.sizes[day] = disk_size
         return head
 
     def add(self, sighting: dict) -> str:
-        with self._lock:
-            day = day_of(sighting["start_ms"] / 1000)
+        day = day_of(sighting["start_ms"] / 1000)
+        with self._lock, store.day_lock(day):
             wrapped = self._key(day)
             frame, head = self.ready().seal(wrapped, day, self._head(day), json.dumps(sighting))
-            store.append_day(day, bytes(frame))
+            raw = bytes(frame)
+            store.append_day(day, raw)
             self.heads[day] = head
+            self.sizes[day] = self.sizes.get(day, 0) + len(raw)
         self._maybe_sweep()
         return sighting["id"]
 
@@ -117,8 +125,10 @@ class Memory:
                 if result is None:
                     continue
                 new_data, head, count, moved = result
-                store.replace_day(day, bytes(new_data))
+                raw = bytes(new_data)
+                store.replace_day(day, raw)
                 self.heads[day] = head if count else None
+                self.sizes[day] = len(raw)
                 changed += moved
         return changed
 
@@ -137,8 +147,10 @@ class Memory:
             if result is None:
                 return False
             new_data, head, _, _ = result
-            store.replace_day(day, bytes(new_data))
+            raw = bytes(new_data)
+            store.replace_day(day, raw)
             self.heads[day] = head
+            self.sizes[day] = len(raw)
             return True
 
     def _maybe_sweep(self) -> None:
@@ -164,6 +176,7 @@ class Memory:
                 if engine.day_expired(age):
                     store.destroy(day)
                     self.heads.pop(day, None)
+                    self.sizes.pop(day, None)
                     destroyed.append(day)
                     continue
                 data = store.read_day(day)
@@ -178,8 +191,10 @@ class Memory:
                 if result is None:
                     continue
                 new_data, head, count, removed = result
-                store.replace_day(day, bytes(new_data))
+                raw = bytes(new_data)
+                store.replace_day(day, raw)
                 self.heads[day] = head if count else None
+                self.sizes[day] = len(raw)
                 trimmed += removed
         if destroyed or trimmed:
             log.info("Memoria di Sentinella: %d giorni cancellati, %d passaggi scaduti rimossi", len(destroyed), trimmed)

@@ -1,7 +1,13 @@
 import json
 import os
 import re
+from contextlib import contextmanager
 from pathlib import Path
+
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
 
 from agenti.sentinel import vault
 
@@ -59,6 +65,20 @@ def set_aside(day: str, valid_len: int) -> None:
     data = path.read_bytes()
     vault.private_write(path.with_suffix(".torn"), data[valid_len:])
     vault.private_write(path, data[:valid_len])
+
+
+@contextmanager
+def day_lock(day: str):
+    lock_path = _dir("locks") / f"{_day(day)}.lock"
+    fd = os.open(lock_path, os.O_WRONLY | os.O_CREAT, 0o600)
+    try:
+        if fcntl is not None:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        if fcntl is not None:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+        os.close(fd)
 
 
 def wrapped_key(day: str, create) -> bytes:

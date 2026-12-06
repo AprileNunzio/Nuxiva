@@ -2,7 +2,13 @@ import json
 import os
 import re
 import secrets
+from contextlib import contextmanager
 from pathlib import Path
+
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
 
 from config import STATE_DIR
 
@@ -101,6 +107,30 @@ def set_aside(day: str, valid_len: int) -> None:
     data = path.read_bytes()
     _private_write(path.with_suffix(f".torn.{secrets.token_hex(4)}"), data[valid_len:])
     _private_write(path, data[:valid_len])
+
+
+def quarantine_broken(day: str) -> Path:
+    path = day_path(day)
+    target = path.with_suffix(f".broken.{secrets.token_hex(4)}")
+    if path.exists():
+        os.replace(path, target)
+        os.chmod(target, 0o600)
+    checkpoint_path(day).unlink(missing_ok=True)
+    return target
+
+
+@contextmanager
+def day_lock(day: str):
+    lock_path = _dir("locks") / f"{_day(day)}.lock"
+    fd = os.open(lock_path, os.O_WRONLY | os.O_CREAT, 0o600)
+    try:
+        if fcntl is not None:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        if fcntl is not None:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+        os.close(fd)
 
 
 def wrapped_key(day: str, create) -> bytes:

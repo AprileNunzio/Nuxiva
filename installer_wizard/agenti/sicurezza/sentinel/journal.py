@@ -39,6 +39,7 @@ class Journal:
         self._lock = threading.RLock()
         self.engine = None
         self.heads: dict[str, tuple[str | None, int]] = {}
+        self.sizes: dict[str, int] = {}
         self.signed_at: dict[str, float] = {}
         self.retention: str | None = None
         self.swept_at = 0.0
@@ -68,28 +69,45 @@ class Journal:
         return vault.wrapped_key(day, engine.new_day_key)
 
     def _head(self, day: str) -> tuple[str | None, int]:
-        if day in self.heads:
+        path = vault.day_path(day)
+        disk_size = path.stat().st_size if path.exists() else 0
+        if day in self.heads and self.sizes.get(day) == disk_size:
             return self.heads[day]
         data = vault.read_day(day)
         if not data:
             self.heads[day] = (None, 0)
+            self.sizes[day] = 0
             return self.heads[day]
         head, count, valid, torn = self.ready().verify(day, data)
         if torn:
             log.error("Diario Sentinella del %s con una scrittura interrotta: coda messa da parte", day)
             vault.set_aside(day, valid)
+            disk_size = valid
         self.heads[day] = (head, count)
+        self.sizes[day] = disk_size
         return self.heads[day]
 
     def append(self, event: dict) -> str:
-        with self._lock:
-            at = event["at_ms"] / 1000
-            day = day_of(at)
+        at = event["at_ms"] / 1000
+        day = day_of(at)
+        with self._lock, vault.day_lock(day):
             wrapped = self._key(day)
-            prev, count = self._head(day)
+            try:
+                prev, count = self._head(day)
+            except ValueError as exc:
+                if not str(exc).startswith("sentinel.chain.broken"):
+                    raise
+                quarantined = vault.quarantine_broken(day)
+                log.error("Diario Sentinella del %s con catena interrotta (%s): prova archiviata in %s e catena riavviata",
+                          day, exc, quarantined.name)
+                prev, count = None, 0
+                self.heads[day] = (None, 0)
+                self.sizes[day] = 0
             frame, head = self.ready().append(wrapped, day, prev, json.dumps(event, ensure_ascii=False))
-            vault.append_day(day, bytes(frame))
+            raw = bytes(frame)
+            vault.append_day(day, raw)
             self.heads[day] = (head, count + 1)
+            self.sizes[day] = self.sizes.get(day, 0) + len(raw)
             self._maybe_sign(day)
             self._maybe_sweep()
             return event["id"]
@@ -163,8 +181,10 @@ class Journal:
         for event in events:
             frame, head = engine.append(wrapped, day, head, json.dumps(event, ensure_ascii=False))
             data += bytes(frame)
-        vault.replace_day(day, bytes(data))
+        raw = bytes(data)
+        vault.replace_day(day, raw)
         self.heads[day] = (head, len(events))
+        self.sizes[day] = len(raw)
         if head:
             self._maybe_sign(day, force=True)
         else:
@@ -172,31 +192,40 @@ class Journal:
 
     def sweep(self) -> dict:
         now_ms = int(self.clock() * 1000)
-        destroyed, trimmed = [], 0
+        destroyed, corrupted, trimmed = [], [], 0
         with self._lock:
             engine = self.ready()
             for day in vault.days():
-                _, end = day_bounds(day)
-                if engine.day_expired(end, now_ms):
-                    vault.destroy(day)
-                    self.heads.pop(day, None)
-                    destroyed.append(day)
-                    continue
-                data = vault.read_day(day)
-                if not data:
-                    continue
-                compacted, _, removed = engine.compact(self._key(day), day, data, now_ms)
-                if removed:
-                    vault.replace_day(day, bytes(compacted))
-                    self.heads.pop(day, None)
-                    if self._head(day)[0]:
-                        self._maybe_sign(day, force=True)
-                    else:
-                        vault.checkpoint_path(day).unlink(missing_ok=True)
-                    trimmed += removed
+                with vault.day_lock(day):
+                    _, end = day_bounds(day)
+                    if engine.day_expired(end, now_ms):
+                        vault.destroy(day)
+                        self.heads.pop(day, None)
+                        self.sizes.pop(day, None)
+                        destroyed.append(day)
+                        continue
+                    data = vault.read_day(day)
+                    if not data:
+                        continue
+                    try:
+                        compacted, _, removed = engine.compact(self._key(day), day, data, now_ms)
+                    except ValueError as exc:
+                        corrupted.append(day)
+                        log.error("Diario Sentinella del %s con catena interrotta (%s): giorno isolato", day, exc)
+                        continue
+                    if removed:
+                        raw = bytes(compacted)
+                        vault.replace_day(day, raw)
+                        self.heads.pop(day, None)
+                        self.sizes.pop(day, None)
+                        if self._head(day)[0]:
+                            self._maybe_sign(day, force=True)
+                        else:
+                            vault.checkpoint_path(day).unlink(missing_ok=True)
+                        trimmed += removed
         if destroyed or trimmed:
             log.info("Sentinella: %d giorni cancellati, %d eventi scaduti rimossi", len(destroyed), trimmed)
-        return {"destroyed": destroyed, "trimmed": trimmed}
+        return {"destroyed": destroyed, "corrupted": corrupted, "trimmed": trimmed}
 
 
 def _subject_key(event: dict) -> str:

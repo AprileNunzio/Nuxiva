@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "title": {
+    "it": "Lock cross-processo Sentinella, protezione RBAC creazione tool/widget, filtro capacità e titoli CAD",
+    "en": "Cross-process Sentinel locking, RBAC tool/widget creation guards, capability filtering and CAD titles",
+    "fr": "Verrou Sentinelle inter-processus, garde RBAC création outils/widgets, filtrage capacités et titres CAO",
+    "es": "Bloqueo entre procesos Centinela, guardia RBAC para herramientas/widgets, filtro de capacidades y títulos CAD"
+  },
+  "fixes": [
+    {
+      "it": "Aggiunto blocco file cross-processo (flock) su diario e memoria di Sentinella, quarantena forense automatica delle catene interrotte in append per non perdere eventi di sicurezza, e isolamento dei giorni corrotti nello sweep.",
+      "en": "Added cross-process file locking (flock) to Sentinel journal and memory vaults, automatic forensic quarantine of broken chains on append so security events keep recording, and corrupted-day isolation during sweeps.",
+      "fr": "Ajout du verrouillage inter-processus (flock) sur Sentinelle, mise en quarantaine forensique des chaînes brisées à l'écriture et isolement des jours corrompus lors du nettoyage.",
+      "es": "Añadido bloqueo entre procesos (flock) en Centinela, cuarentena forense automática de cadenas rotas al registrar eventos y aislamiento de días corruptos durante el barrido."
+    },
+    {
+      "it": "Applicato il controllo RBAC preventivo per la creazione di widget, strumenti e funzionalità eliminando risposte allucinate, allineato within_role alla matrice delle capacità, ripuliti i titoli 3D/CAD generici e aggiunta la traduzione os_network.",
+      "en": "Enforced upfront RBAC checks on widget, tool and feature creation to prevent hallucinations, aligned within_role with the capability matrix, cleaned generic 3D/CAD titles and added the os_network taskbar translation.",
+      "fr": "Application du contrôle RBAC en amont sur la création de widgets, outils et fonctions, alignement de within_role sur la matrice des capacités, nettoyage des titres 3D/CAO et ajout de os_network.",
+      "es": "Aplicado control RBAC previo en la creación de widgets, herramientas y funciones, alineado within_role con la matriz de capacidades, limpiados los títulos 3D/CAD genéricos y añadida la traducción os_network."
+    }
+  ]
+}
