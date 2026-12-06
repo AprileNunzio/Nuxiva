@@ -12,7 +12,7 @@ from agenti._widgets import manifests as widget_manifests, system_dirs as widget
 from agenti.desktop import manifest, ownership, presence_bridge
 from agenti.desktop.manifest import clamp_refresh, level_look, level_of
 from agenti.desktop.widget_catalog import install_catalog, item_fields, report_conformance
-from agenti.desktop.curator import Curator
+from agenti.desktop.curator import Curator, audience
 from agenti.desktop.novelty import LIVE_CATEGORIES, Novelty, stable
 from agenti.desktop.privacy import privacy
 from agenti.desktop.screens import screens
@@ -46,12 +46,10 @@ class Desk:
         self.polled: dict[str, float] = {}
         self.cost: dict[str, dict] = {}
         self.suppressed: set = set()
-        self.request_at = 0.0
+        self.request_at = self.idle_at = 0.0
         self.dismissed: dict[str, tuple[str, float]] = {}
-        self.idle_at = 0.0
         self.prefs = self._load()
-        self.novelty = Novelty(NOVELTY_FILE)
-        self.curator = Curator()
+        self.novelty, self.curator = Novelty(NOVELTY_FILE), Curator()
         USER_DIR.mkdir(parents=True, exist_ok=True)
 
     @staticmethod
@@ -305,27 +303,18 @@ class Desk:
         return screens.assign(out, wanted, session_mode=mode)
 
     @staticmethod
-    def _audience() -> dict:
-        presence = store.presence if isinstance(store.presence, dict) else {}
-        people = presence.get("people")
-        sensing = presence.get("status") == "ok" and isinstance(people, list)
-        return {"sensing": sensing, "present": len(people) if sensing else 0}
-
-    @staticmethod
     def _forced(item: dict) -> bool:
         return bool(item.get("intent") or item.get("urgent") or item.get("essential") or item.get("takeover")
                     or item.get("fullscreen") or item["key"].startswith(FORCED_KEY_PREFIXES))
 
     def _rotate(self, items: list[dict]) -> list[dict]:
         for item in items:
-            item["rank"] = item["priority"] if self._forced(item) else item["priority"] - self.novelty.penalty(item["id"])
+            item["rank"] = item["priority"] - (0.0 if self._forced(item) else self.novelty.penalty(item["id"]))
         items.sort(key=lambda x: (self._forced(x) is False, -x["rank"], -x["shown_at"]))
         forced = [i for i in items if self._forced(i)]
-        pool = [i for i in items if not self._forced(i)
-                and (self._live(i) or not self.novelty.exhausted(i["id"], self._sig(i.get("data"))))]
+        pool = [i for i in items if i not in forced and (self._live(i) or not self.novelty.exhausted(i["id"], self._sig(i.get("data"))))]
         curator = self.__dict__.get("curator") or self.__dict__.setdefault("curator", Curator())
-        optional = curator.select(pool, self._audience(), self._sig)
-        return forced + optional
+        return forced + curator.select(pool, audience(store.presence), self._sig)
 
     def sweep_private(self) -> bool:
         privacy.watch()
@@ -497,11 +486,9 @@ class Desk:
                 self.sweep_private()
                 self.novelty.tick([(i["id"], self._sig(i["data"]), self._live(i)) for i in store.desk
                                    if isinstance(i, dict) and i.get("id")], 1.0)
-                if self.curator.expired():
-                    self.publish()
                 self._bindings()
                 await self._providers()
-                if screens.changed() or any(self.instances.pop(k, None) for k, i in list(self.instances.items())
+                if screens.changed() or self.curator.expired() or any(self.instances.pop(k, None) for k, i in list(self.instances.items())
                                            if i.get("expires_at") and i["expires_at"] <= time.time()):
                     self.publish()
             except Exception:

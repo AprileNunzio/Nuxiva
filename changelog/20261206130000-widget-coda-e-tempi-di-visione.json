@@ -9,10 +9,10 @@
   },
   "features": [
     {
-      "it": "Ogni widget ora ha una coda e un tempo di visione: Nuxiva decide chi mostrare in base a chi è presente, a quando è il momento giusto (orario e contesto) e a perché conta (urgenza o novità), e salta quelli non necessari o già visti. Così lo schermo ruota senza ripetere sempre le stesse cose; gli avvisi urgenti restano sempre in primo piano.",
-      "en": "Every widget now has a queue and a viewing time: Nuxiva decides what to show based on who is present, when the moment is right (time of day and context) and why it matters (urgency or news), and skips what is unnecessary or already seen. The screen rotates instead of repeating the same things; urgent alerts always stay on top.",
-      "fr": "Chaque widget a désormais une file d'attente et un temps d'affichage : Nuxiva choisit quoi montrer selon qui est présent, quand le moment est opportun (heure et contexte) et pourquoi c'est important (urgence ou nouveauté), et ignore ce qui est inutile ou déjà vu. L'écran tourne au lieu de répéter les mêmes choses ; les alertes urgentes restent toujours au premier plan.",
-      "es": "Cada widget tiene ahora una cola y un tiempo de visualización: Nuxiva decide qué mostrar según quién está presente, cuándo es el momento adecuado (hora y contexto) y por qué importa (urgencia o novedad), y omite lo innecesario o ya visto. La pantalla rota en lugar de repetir siempre lo mismo; las alertas urgentes siempre quedan en primer plano."
+      "it": "Ogni widget ha una coda e un tempo di visione: Nuxiva sceglie chi mostrare in base a chi è presente, a quando è il momento giusto e a perché conta, e salta ciò che non serve o è già visto. Lo schermo ruota senza ripetersi; gli avvisi urgenti restano sempre in primo piano.",
+      "en": "Every widget has a queue and a viewing time: Nuxiva picks what to show based on who is present, when the moment is right and why it matters, and skips what is unneeded or already seen. The screen rotates without repeating; urgent alerts always stay on top.",
+      "fr": "Chaque widget a une file d'attente et un temps d'affichage : Nuxiva choisit quoi montrer selon qui est présent, quand c'est le bon moment et pourquoi c'est important, et ignore l'inutile ou le déjà vu. L'écran tourne sans se répéter ; les alertes urgentes restent toujours au premier plan.",
+      "es": "Cada widget tiene una cola y un tiempo de visualización: Nuxiva elige qué mostrar según quién está presente, cuándo es el momento adecuado y por qué importa, y omite lo innecesario o ya visto. La pantalla rota sin repetirse; las alertas urgentes siempre quedan en primer plano."
     }
   ]
 }

@@ -39,6 +39,12 @@ def within(hour: int, start: int, end: int) -> bool:
     return start <= hour < end if start < end else hour >= start or hour < end
 
 
+def audience(presence) -> dict:
+    people = presence.get("people") if isinstance(presence, dict) else None
+    sensing = isinstance(presence, dict) and presence.get("status") == "ok" and isinstance(people, list)
+    return {"sensing": sensing, "present": len(people) if sensing else 0}
+
+
 def clean_dwell(value) -> int | None:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return None
