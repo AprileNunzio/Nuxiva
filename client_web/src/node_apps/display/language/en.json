@@ -54,6 +54,12 @@
     "upload_submit": "Upload",
     "remove_title": "Delete this model?",
     "remove_body": "“{name}” and all its files will be deleted.",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "template_node_title": "Display template",
+    "template_node_label": "Template of this node",
+    "template_node_hint": "Pick how the displays of this server or satellite look. Templates are created and edited in Control Panel > Templates.",
+    "template_option_jarvis": "Jarvis",
+    "template_option_classico": "Classic",
+    "template_option_essenziale": "Essential"
   }
 }

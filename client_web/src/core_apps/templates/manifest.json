@@ -1,0 +1,17 @@
+{
+  "id": "templates",
+  "tone": "dark",
+  "name": "Templates",
+  "scope": "core_apps/templates",
+  "category": "system",
+  "target": "global",
+  "launcher": true,
+  "version": "1.0.0",
+  "icon3d": "./icon.png",
+  "window": {
+    "defaultWidth": 80,
+    "defaultHeight": 90,
+    "minWidth": 25,
+    "resizable": true
+  }
+}

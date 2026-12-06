@@ -6,6 +6,8 @@
   const capacity = (W) => (W < 700 ? 2 : W < 1200 ? 3 : 5);
 
   function level(inst, crowded) {
+    const forced = window.NuxivaDeskMode && window.NuxivaDeskMode.level(inst);
+    if (LEVELS.has(forced)) return forced;
     if (foreground(inst)) return "max";
     if (inst.essential) return "std";
     return crowded ? "min" : "std";

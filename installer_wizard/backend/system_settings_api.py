@@ -9,6 +9,8 @@ from fastapi.responses import JSONResponse
 
 from access import NO_CACHE, require_admin, require_display
 from config import NUXIVA_DIR, env_get, read_env, write_env
+from display_layout import available_templates, clean_layout, default_template, delete_custom, load_custom, save_custom
+from display_layout import resolve as resolve_template
 from settings import normalize_ollama
 from state import store
 
@@ -115,6 +117,19 @@ def _env_get(key: str, default: str = "") -> str:
     return env_get(key, default)
 
 
+def _republish() -> None:
+    try:
+        from agenti.desktop.desk import desk
+        desk.publish()
+    except Exception:
+        pass
+
+
+def _template_fields() -> dict:
+    template, layout = resolve_template(_nuxiva_dir(), _env_get("NUXIVA_DISPLAY_TEMPLATE", ""))
+    return {"template": template, "template_layout": layout}
+
+
 def get_display_settings() -> dict:
     path = _nuxiva_dir() / "display_settings.json"
     if path.is_file():
@@ -123,10 +138,11 @@ def get_display_settings() -> dict:
                 data = json.load(f)
                 if isinstance(data, dict):
                     return {**DEFAULT_DISPLAY_SETTINGS, **data, "surfaces": _surfaces(data.get("surfaces")),
-                            "screen_roles": _screen_roles(data.get("screen_roles"))}
+                            "screen_roles": _screen_roles(data.get("screen_roles")),
+                            **_template_fields()}
         except (OSError, ValueError) as exc:
             log.warning("Impostazioni del display non lette: %s", exc)
-    return {**DEFAULT_DISPLAY_SETTINGS, "surfaces": _surfaces(None)}
+    return {**DEFAULT_DISPLAY_SETTINGS, "surfaces": _surfaces(None), **_template_fields()}
 
 
 def save_display_settings(data: dict) -> dict:
@@ -155,11 +171,7 @@ def save_display_settings(data: dict) -> dict:
             _write_env({"NUXIVA_REMOTE_KIOSK": "1" if current["remote_kiosk_enabled"] else "0"})
         except Exception as exc:
             log.warning("Variabile NUXIVA_REMOTE_KIOSK non aggiornata: %s", exc)
-    try:
-        from agenti.desktop.desk import desk
-        desk.publish()
-    except Exception:
-        pass
+    _republish()
     return current
 
 
@@ -277,6 +289,40 @@ async def _json_object(request: Request) -> dict:
 @admin_routes.get("/api/system/display-settings")
 async def get_system_display_settings():
     return {"ok": True, "settings": get_display_settings()}
+
+
+def _templates_payload(custom: dict) -> dict:
+    return {"ok": True, "builtin": available_templates(), "default": default_template(),
+            "custom": [{"id": k, "name": v["name"], "layout": v["layout"]} for k, v in custom.items()]}
+
+
+@admin_routes.get("/api/display-templates")
+async def get_display_templates(_: str = Depends(require_admin)):
+    return _templates_payload(load_custom(_nuxiva_dir()))
+
+
+@admin_routes.put("/api/display-templates/{slug}")
+async def put_display_template(slug: str, request: Request, _: str = Depends(require_admin)):
+    body = await _json_object(request)
+    try:
+        custom = save_custom(_nuxiva_dir(), slug, body.get("name"), body.get("layout"))
+    except ValueError as exc:
+        raise HTTPException(400, "Template non valido o limite raggiunto") from exc
+    except OSError as exc:
+        log.error("Template del display non salvato: %s", exc)
+        raise HTTPException(500, "Salvataggio non riuscito") from exc
+    _republish()
+    return _templates_payload(custom)
+
+
+@admin_routes.delete("/api/display-templates/{slug}")
+async def remove_display_template(slug: str, _: str = Depends(require_admin)):
+    try:
+        custom = delete_custom(_nuxiva_dir(), slug)
+    except KeyError as exc:
+        raise HTTPException(404, "Template sconosciuto") from exc
+    _republish()
+    return _templates_payload(custom)
 
 
 @admin_routes.post("/api/system/display-settings")

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "title": {
+    "it": "Template del display: crea in Template, assegna in Rete",
+    "en": "Display templates: create in Templates, assign in Network",
+    "fr": "Modèles d'écran : crée dans Modèles, assigne dans Réseau",
+    "es": "Plantillas de pantalla: crea en Plantillas, asigna en Red"
+  },
+  "features": [
+    {
+      "it": "Nuova app Template nel Pannello di Controllo: crei e modifichi i tuoi template trascinando le categorie nelle zone, con versione desktop e mobile e modalità grande, media o minimal per categoria e per singolo widget.",
+      "en": "New Templates app in the Control Panel: create and edit your own templates by dragging categories into zones, with desktop and mobile versions and large, medium or minimal mode per category and per widget.",
+      "fr": "Nouvelle app Modèles dans le Panneau de configuration : crée et modifie tes modèles en glissant les catégories dans les zones, version bureau et mobile, mode grand, moyen ou minimal par catégorie et par widget.",
+      "es": "Nueva app Plantillas en el Panel de control: creas y editas tus plantillas arrastrando categorías a las zonas, con versión escritorio y móvil y modo grande, medio o minimal por categoría y por widget."
+    },
+    {
+      "it": "In Rete scegli per ogni server o satellite quale template usare sul suo display. Il display lo applica da solo, senza ricaricare la pagina.",
+      "en": "In Network you choose, for each server or satellite, which template its display uses. The display applies it on its own, without reloading the page.",
+      "fr": "Dans Réseau tu choisis, pour chaque serveur ou satellite, le modèle utilisé par son écran. L'écran l'applique seul, sans recharger la page.",
+      "es": "En Red eliges, para cada servidor o satélite, qué plantilla usa su pantalla. La pantalla la aplica sola, sin recargar la página."
+    }
+  ]
+}

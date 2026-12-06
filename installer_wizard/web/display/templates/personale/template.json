@@ -1,0 +1,24 @@
+{
+  "id": "personale",
+  "name": {
+    "it": "Personale",
+    "en": "Custom",
+    "fr": "Personnel",
+    "es": "Personal"
+  },
+  "description": {
+    "it": "Lo crei tu: trascini le categorie nelle zone e scegli per ognuna grande, medio o minimal, per desktop e mobile.",
+    "en": "You build it: drag categories into zones and pick large, medium or minimal for each, for desktop and mobile.",
+    "fr": "Tu le crées : glisse les catégories dans les zones et choisis grand, moyen ou minimal pour chacune, pour bureau et mobile.",
+    "es": "Lo creas tú: arrastras las categorías a las zonas y eliges grande, medio o minimal para cada una, en escritorio y móvil."
+  },
+  "styles": [
+    "template.css"
+  ],
+  "scripts": [
+    "store.js",
+    "presets.js",
+    "engine.js",
+    "template.js"
+  ]
+}

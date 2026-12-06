@@ -54,6 +54,12 @@
     "upload_submit": "Carica",
     "remove_title": "Eliminare il modello?",
     "remove_body": "«{name}» e tutti i suoi file verranno eliminati.",
-    "cancel": "Annulla"
+    "cancel": "Annulla",
+    "template_node_title": "Template del display",
+    "template_node_label": "Template di questo nodo",
+    "template_node_hint": "Scegli l'aspetto dei display di questo server o satellite. I template si creano e si modificano in Pannello di Controllo > Template.",
+    "template_option_jarvis": "Jarvis",
+    "template_option_classico": "Classico",
+    "template_option_essenziale": "Essenziale"
   }
 }

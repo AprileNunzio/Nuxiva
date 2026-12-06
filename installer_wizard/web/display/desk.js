@@ -320,7 +320,7 @@
     const current = lastList.map((i) => cards.get(i.key)).filter(Boolean);
     if (window.NuxivaDeskDensity) window.NuxivaDeskDensity.apply(current, window.innerWidth);
     if (layoutFullscreen(current)) return;
-    if (hooks.layout) { hooks.layout({ cards: current, place, measure }); return; }
+    if (hooks.layout) { hooks.layout({ cards: current, place, measure, finish: finishLayout, W: window.innerWidth, H: window.innerHeight, reserved }); return; }
     const W = window.innerWidth, H = window.innerHeight;
     const M = W < 700 ? 14 : 26, GAP = 14, TOP = W < 700 ? 110 : 124, BOTTOM = H - (W < 700 ? 96 : 104);
     const ordered = lastList.map((i) => cards.get(i.key)).filter(Boolean);
@@ -403,14 +403,16 @@
     if (!portrait && !takeover && zone && !covers(normal.concat(pinned), W, H)) zone = null;
     if (zone) zone = clipAbove(zone, fixed, GAP);
     if (zone && Math.min(zone.w, zone.h) < Math.min(W, H) * VOICE_ONLY) zone = { ...zone, voice: true };
+    finishLayout({ zone, band, hasNormal: normal.length > 0, hasTakeover: !!takeover, current, W });
+  }
+  function finishLayout({ zone, band, hasNormal, hasTakeover, current, W }) {
     const rootStyle = document.documentElement.style;
     if (band) { rootStyle.setProperty("--cap-x", `${Math.round(band.cx)}px`); rootStyle.setProperty("--cap-w", `${Math.round(band.w)}px`); }
     else { rootStyle.removeProperty("--cap-x"); rootStyle.removeProperty("--cap-w"); }
-    document.body.classList.toggle("desk-has", normal.length > 0 || !!takeover);
-    document.body.classList.toggle("desk-alert", !!takeover);
+    document.body.classList.toggle("desk-has", hasNormal || hasTakeover);
+    document.body.classList.toggle("desk-alert", hasTakeover);
     const stage = zone ? { ...zone, cx: zone.x + zone.w / 2, cy: zone.y + zone.h / 2 } : null;
-    const sig = JSON.stringify(stage);
-    if (sig !== lastZone) { lastZone = sig; hooks.onStage(stage); }
+    const sig = JSON.stringify(stage); if (sig !== lastZone) { lastZone = sig; hooks.onStage(stage); }
     if (window.NuxivaDeskDensity) { window.NuxivaDeskDensity.apply(current, W); if (current.some((c) => c.dirty)) scheduleLayout(); }
   }
   function resized(entries) {
@@ -483,6 +485,7 @@
     ctx,
     implOf: (id) => impls[id] || null,
     mount, render, relayout: scheduleLayout, moveTo, neighbor, setVeto,
+    setLayout(fn) { hooks.layout = typeof fn === "function" ? fn : null; lastZone = ""; scheduleLayout(); },
     setScreens(list) { screens = list || []; document.body.classList.toggle("multi-screen", screens.length > 1); },
     cardAt(x, y) {
       const el = document.elementFromPoint(x, y), sec = el && el.closest(".desk > .widget");

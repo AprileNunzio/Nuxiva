@@ -1,6 +1,5 @@
 (() => {
-  const KEY = "nuxiva.display.template";
-  const BASE = "/static/display/templates/";
+    const BASE = "/static/display/templates/";
   const ID = /^[a-z][a-z0-9_]{1,31}$/;
   const registry = new Map();
   const manifests = new Map();
@@ -10,11 +9,23 @@
   let assets = [];
   let mounted = null;
 
-  const stored = () => {
+  const preview = () => {
     const q = new URLSearchParams(location.search).get("template");
-    if (q && ID.test(q)) { try { localStorage.setItem(KEY, q); } catch (err) {} return q; }
-    try { const v = localStorage.getItem(KEY); return v && ID.test(v) ? v : ""; } catch (err) { return ""; }
+    return q && ID.test(q) ? q : "";
   };
+  let settings = { template: "", template_layout: null };
+  const fetchSettings = async () => {
+    try {
+      const res = await getJson("/api/system/display-settings");
+      const s = res && res.settings;
+      if (!s || typeof s !== "object") return false;
+      const next = { template: typeof s.template === "string" ? s.template : "", template_layout: s.template_layout && typeof s.template_layout === "object" ? s.template_layout : null };
+      const changed = JSON.stringify(next) !== JSON.stringify(settings);
+      settings = next;
+      return changed;
+    } catch (err) { return false; }
+  };
+  const wanted = () => preview() || settings.template || index.default;
   const getJson = async (path) => {
     const res = await fetch(path, { credentials: "same-origin", cache: "no-cache" });
     if (!res.ok) throw new Error(`${path} ${res.status}`);
@@ -50,17 +61,21 @@
     const manifest = manifests.get(id) || await getJson(`${BASE}${id}/template.json`).catch(() => ({}));
     manifests.set(id, manifest);
     if (mine !== ticket) return id;
-    const css = document.createElement("link");
-    css.rel = "stylesheet";
-    css.href = `${BASE}${id}/template.css`;
-    assets.push(css);
-    await load(css);
-    if (manifest.script) {
+    const FILE = /^[a-z0-9_]{1,40}\.(css|js)$/;
+    const pick = (list, fallback, ext) => (Array.isArray(list) ? list : fallback).filter((n) => typeof n === "string" && FILE.test(n) && n.endsWith(ext));
+    for (const name of pick(manifest.styles, ["template.css"], ".css")) {
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = `${BASE}${id}/${name}`;
+      assets.push(css);
+      await load(css);
+    }
+    for (const name of pick(manifest.scripts, manifest.script ? ["template.js"] : [], ".js")) {
       const js = document.createElement("script");
-      js.src = `${BASE}${id}/template.js`;
-      js.async = true;
+      js.src = `${BASE}${id}/${name}`;
       assets.push(js);
       await load(js);
+      if (mine !== ticket) return id;
     }
     if (mine !== ticket) return id;
     await ready();
@@ -75,41 +90,21 @@
     registry.set(id, impl);
     if (id === current) mountNow(id);
   };
-  const set = (id) => {
-    if (!ID.test(String(id))) return Promise.resolve(current);
-    try { localStorage.setItem(KEY, id); } catch (err) {}
-    return activate(id);
-  };
-  const lang = () => ((document.documentElement.lang || navigator.language || "it").slice(0, 2).toLowerCase());
-  const label = (m, key, id) => (m && m[key] && (m[key][lang()] || m[key].it || m[key].en)) || id;
-  const bind = async () => {
-    await ready();
-    const select = document.getElementById("template-pref");
-    if (!select) return;
-    const hint = document.getElementById("template-hint");
-    const paint = () => {
-      const m = manifests.get(select.value);
-      if (hint) hint.textContent = label(m, "description", "");
-    };
-    for (const id of index.templates) {
-      if (!manifests.has(id)) manifests.set(id, await getJson(`${BASE}${id}/template.json`).catch(() => ({})));
-      const opt = document.createElement("option");
-      opt.value = id;
-      opt.textContent = label(manifests.get(id), "name", id);
-      select.appendChild(opt);
-    }
-    select.value = current;
-    paint();
-    select.addEventListener("change", async (e) => { await set(e.target.value); e.target.value = current; paint(); });
-    window.addEventListener("nuxiva-template", () => { select.value = current; paint(); });
+  const set = (id) => (ID.test(String(id)) ? activate(id) : Promise.resolve(current));
+  const POLL = 20000;
+  const refresh = async () => {
+    if (!(await fetchSettings())) return;
+    window.dispatchEvent(new CustomEvent("nuxiva-template-settings"));
+    await activate(wanted());
   };
   const start = async () => {
     try { index = await getJson(`${BASE}index.json`); } catch (err) { index = { default: "classico", templates: ["classico"] }; }
     index.templates = (index.templates || []).filter((t) => ID.test(t));
-    await activate(stored() || index.default);
-    bind();
+    await fetchSettings();
+    await activate(wanted());
+    setInterval(refresh, POLL);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
   };
-  window.addEventListener("storage", (e) => { if (e.key === KEY && e.newValue && ID.test(e.newValue)) activate(e.newValue); });
-  window.NuxivaTemplates = Object.freeze({ register, set, get: () => current, list: () => index.templates.slice() });
+  window.NuxivaTemplates = Object.freeze({ register, set, get: () => current, list: () => index.templates.slice(), layout: () => settings.template_layout });
   start();
 })();

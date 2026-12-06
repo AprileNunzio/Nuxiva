@@ -54,6 +54,12 @@
     "upload_submit": "Importer",
     "remove_title": "Supprimer ce modèle ?",
     "remove_body": "« {name} » et tous ses fichiers seront supprimés.",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "template_node_title": "Modèle d'écran",
+    "template_node_label": "Modèle de ce nœud",
+    "template_node_hint": "Choisis l'aspect des écrans de ce serveur ou satellite. Les modèles se créent et se modifient dans Panneau de configuration > Modèles.",
+    "template_option_jarvis": "Jarvis",
+    "template_option_classico": "Classique",
+    "template_option_essenziale": "Essentiel"
   }
 }
