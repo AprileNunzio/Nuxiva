@@ -24,9 +24,11 @@ pub struct WorkerTemplate {
 
 #[must_use]
 pub fn intent_slug(text: &str) -> Option<Ident> {
-    let slug = normalize(text).replace(' ', "_");
-    if valid_token(&slug, Ceilings::IDENT) {
-        Ident::new(&slug).ok()
+    let raw = normalize(text).replace(' ', "_");
+    let clipped: String = raw.chars().take(Ceilings::IDENT).collect();
+    let slug = clipped.trim_end_matches('_');
+    if valid_token(slug, Ceilings::IDENT) {
+        Ident::new(slug).ok()
     } else {
         None
     }
@@ -62,6 +64,9 @@ fn template(manifest: &Manifest, settings: &Settings) -> SwarmResult<WorkerTempl
                 intents.push(intent);
             }
         }
+    }
+    if intents.is_empty() {
+        intents.push(agent.clone());
     }
     Ok(WorkerTemplate {
         agent,

@@ -6,7 +6,7 @@ from state import store
 
 from agenti.brain.llm import BrainUnavailable, generate
 
-TIMEOUT = 6.0
+TIMEOUT = 15.0
 CACHE_SECONDS = 600
 CACHE_SIZE = 64
 SYSTEM = (
@@ -17,7 +17,8 @@ SYSTEM = (
     "text: the same request rewritten to stand alone, in the language of the message, using only words found in the message. "
     "kind: act when it changes, controls, creates, buys or sends something; ask when it only wants information. "
     "after: zero-based indexes of earlier tasks whose result this task needs; empty when it is independent. "
-    "A single request, or one action applied to several objects, is one task. Never add, drop or merge requests."
+    "Two distinct questions or actions joined by a conjunction (e.g. time and weather, or two separate commands) are SEPARATE tasks. "
+    "Only a single request, or one action applied to several items of the same kind, is one task. Never add, drop or merge distinct requests."
 )
 BACKOFF_BASE = 30.0
 BACKOFF_MAX = 3600.0

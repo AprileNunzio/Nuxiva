@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "title": {
+    "it": "Sicurezza RBAC sulle azioni, CAD 3D reale per l'Agenzia, esperti su richiesta e multitasking affidabile",
+    "en": "Zero-Trust RBAC on actions, real 3D CAD for Agency, on-demand experts and reliable multitasking",
+    "fr": "RBAC Zero-Trust sur les actions, CAO 3D réelle pour l'Agence, experts à la demande et multitâche fiable",
+    "es": "RBAC Zero-Trust en acciones, CAD 3D real para la Agencia, expertos bajo demanda y multitarea fiable"
+  },
+  "features": [
+    {
+      "it": "Aggiunta la creazione diretta di nuovi esperti da chat con verifica RBAC e aggiunto lo strumento create_3d_cad nell'Agenzia per generare veri modelli 3D binari (.glb, .stl, .obj, .mtl) dentro il progetto.",
+      "en": "Added direct on-demand expert creation from chat with RBAC checks and added the create_3d_cad Agency tool to export real binary 3D CAD assemblies (.glb, .stl, .obj, .mtl) inside the project workspace.",
+      "fr": "Ajout de la création directe d'experts par chat avec contrôle RBAC et ajout de l'outil create_3d_cad dans l'Agence pour générer de vrais modèles 3D binaires (.glb, .stl, .obj, .mtl) dans le projet.",
+      "es": "Añadida la creación directa de expertos por chat con verificación RBAC y la herramienta create_3d_cad en la Agencia para generar modelos 3D binarios reales (.glb, .stl, .obj, .mtl) en el proyecto."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Applicato il controllo RBAC Zero-Trust prima di tutte le azioni del router (pacchetti, aggiornamenti, SMB, file, siti, Bluetooth, risorse), bloccando gli ospiti non autorizzati e impedendo i dirottamenti della corsia rapida su diagnostica, widget, vault e richieste composte.",
+      "en": "Enforced Zero-Trust RBAC before all action router handlers (packages, updates, SMB, files, sites, Bluetooth, resources), blocking unauthorized guests and stopping fast-lane hijacks on diagnostics, widgets, vault and compound queries.",
+      "fr": "Application du contrôle RBAC Zero-Trust avant toutes les actions du routeur et blocage des captures de la voie rapide sur les diagnostics, les widgets, le coffre-fort et les requêtes composées.",
+      "es": "Aplicado el control RBAC Zero-Trust antes de todas las acciones del enrutador y bloqueados los secuestros de la vía rápida en diagnósticos, widgets, bóveda y peticiones compuestas."
+    },
+    {
+      "it": "Rimossa la frase d'esempio nelle leggi ripetuta dal modello, bloccati segnaposto e stub nei file CAD/PDF dell'Agenzia, ripristinato lo splitting delle domande composte, corretto swarm.plan.unknown_intent in swarm-core e isolati i giorni corrotti nello sweep di Sentinella.",
+      "en": "Removed the leaked behavior-law example phrase, blocked plain-text placeholders and stubs in Agency CAD/PDF deliverables, restored compound-query splitting, fixed swarm.plan.unknown_intent in Rust swarm-core and isolated corrupted days in Sentinel sweeps.",
+      "fr": "Suppression de la phrase d'exemple parasite dans les lois, blocage des fichiers factices CAO/PDF dans l'Agence, rétablissement du découpage des requêtes composées, correction de swarm.plan.unknown_intent dans swarm-core et isolement des jours corrompus dans Sentinelle.",
+      "es": "Eliminada la frase de ejemplo filtrada en las leyes, bloqueados los archivos ficticios CAD/PDF en la Agencia, restaurada la división de preguntas compuestas, corregido swarm.plan.unknown_intent en swarm-core y aislados los días corruptos en Centinela."
+    }
+  ]
+}

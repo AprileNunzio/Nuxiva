@@ -1,3 +1,4 @@
+import re
 import time
 from contextlib import contextmanager
 
@@ -11,6 +12,13 @@ from agenti.chat.intents import detect_intent
 
 AGENT = "fast_lane"
 MAX_TOKENS = 320
+LIVE_OR_SELF = re.compile(
+    r"\b(widget\w*|scherm[oi]|display|strument[oi]|tool\w*|api|mcp|software|programm[ai]|pacchett[oi]"
+    r"|server|debian|linux|serviz[io]|stato|process[io]|cpu|ram|memoria|disco|spazio|temperatura"
+    r"|ip|rete|wi-?fi|docker|password|cassaforte|vault|segret[oi]|progett[oi]|timer|cronometr\w*"
+    r"|sveglia|promemoria|agenda|calendario|email|mail|mappa|cartina|file|cartell\w*|telecamer\w*"
+    r"|fotocamer\w*|luc[ie]|stanz[ae]|modello|3d|cad|che\s+or[ae]|ore\s+sono)\b", re.I)
+COMPOUND_Q = re.compile(r"\be\s+(?:che|qual[ei]?|come|quanto|dove|chi|dimmi|mostrami)\b", re.I)
 SYSTEM = (
     "Answer in {lang}. The question is standalone and general. Reply in one to three short spoken sentences of plain prose, "
     "without lists, markdown or symbols. If you are not sure, say so briefly. Never claim to have performed any action. "
@@ -72,9 +80,13 @@ def _earlier() -> list[str]:
 def eligible(text: str, claims) -> bool:
     if not gate.enabled() or not track.worthwhile() or not gate.standalone_question(text):
         return False
+    if LIVE_OR_SELF.search(text) or COMPOUND_Q.search(text):
+        return False
+    from agenti.actions import router as actions_router
+    if actions_router.ACTIONISH.search(text) or actions_router.match(text):
+        return False
     if gate.follows_dialogue(text, _earlier()):
         return False
-    # The fast lane answers without the conversation: not for a request that continues a thread.
     from agenti.chat import context, threads
     if threads.continues(context.device.get(), text):
         return False

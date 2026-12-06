@@ -58,6 +58,7 @@ class Laws:
             done = set()
         if SEED_VERSION in done:
             return
+        self.rules = [r for r in self.rules if "corromperà il database" not in str(r.get("text") or "")]
         known = {r["text"] for r in self.rules}
         now = time.time()
         fresh = [{"id": uuid.uuid4().hex[:8], "text": t[:400], "created": now, "origin": SEED_VERSION}

@@ -2,6 +2,7 @@ use nuxiva_agent_core::manifest::validate as validate_manifest;
 
 use crate::catalog::{Catalog, intent_slug};
 use crate::error::SwarmError;
+use crate::limits::Ceilings;
 use crate::settings::Settings;
 use crate::wire::{
     Constraints, Edge, Ident, Level, Percept, Plan, SCHEMA_VERSION, Step, StepBudget, TaskEnvelope,
@@ -332,6 +333,25 @@ fn settings_reject_values_above_ceilings_and_unknown_keys() {
         Some(SwarmError::Settings)
     );
     assert!(Settings::from_json(r#"{"max_steps":8,"max_edges":16}"#).is_ok());
+}
+
+#[test]
+fn intent_slug_truncates_long_capabilities_and_catalog_falls_back_to_agent_id() {
+    let long_cap = "Progettazione meccanica completa di bracci robotici industriali a sei assi con cinematica inversa schemi elettrici e firmware di controllo in tempo reale";
+    let slug = intent_slug(long_cap).unwrap_or_else(|| unreachable!("long capability rejected"));
+    assert!(slug.as_str().len() <= Ceilings::IDENT);
+    assert!(!slug.as_str().ends_with('_'));
+    let manifest = validate_manifest(
+        r#"{"id":"meccanico","name":"Meccanico","capabilities":[]}"#,
+        "meccanico",
+        None,
+    )
+    .manifest
+    .unwrap_or_else(|| unreachable!("manifest rejected"));
+    let built = Catalog::build(&[manifest], &Settings::default())
+        .unwrap_or_else(|_| unreachable!("catalog rejected"));
+    assert!(built.knows_intent(&id("meccanico")));
+    assert_eq!(built.agents_for(&id("meccanico")), [id("meccanico")]);
 }
 
 #[test]

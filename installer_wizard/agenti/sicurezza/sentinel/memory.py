@@ -156,7 +156,7 @@ class Memory:
 
     def sweep(self) -> dict:
         today = date.fromtimestamp(self.clock())
-        destroyed, trimmed = [], 0
+        destroyed, corrupted, trimmed = [], [], 0
         with self._lock:
             engine = self.ready()
             for day in store.days():
@@ -167,7 +167,14 @@ class Memory:
                     destroyed.append(day)
                     continue
                 data = store.read_day(day)
-                result = engine.compact(self._key(day), day, data, age) if data else None
+                if not data:
+                    continue
+                try:
+                    result = engine.compact(self._key(day), day, data, age)
+                except ValueError as exc:
+                    corrupted.append(day)
+                    log.error("Memoria di Sentinella del %s con catena interrotta (%s): giorno isolato", day, exc)
+                    continue
                 if result is None:
                     continue
                 new_data, head, count, removed = result
@@ -176,7 +183,7 @@ class Memory:
                 trimmed += removed
         if destroyed or trimmed:
             log.info("Memoria di Sentinella: %d giorni cancellati, %d passaggi scaduti rimossi", len(destroyed), trimmed)
-        return {"destroyed": destroyed, "trimmed": trimmed}
+        return {"destroyed": destroyed, "corrupted": corrupted, "trimmed": trimmed}
 
 
 memory = Memory()

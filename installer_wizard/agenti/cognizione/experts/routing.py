@@ -10,6 +10,10 @@ HEAVY = 6
 DELEGATE_MIN = 2
 SHORTLIST = 3
 ASK_EXPERT = re.compile(r"\b(chiedi|domanda|passa|fai\s+rispondere|senti)\b.{0,30}\b(all'?|a\s+un\s+|al\s+|l'?)?esperto\b|\besperto\s+(di|in|del|della|dei)\b")
+CREATE_EXPERT = re.compile(
+    r"\b(?:crea|creami|aggiungi|creare|create|add)\b.{0,28}\b(?:esperto|esperta|specialista|expert|specialist)\b"
+    r"|\b(?:nuovo|nuova|new)\s+(?:esperto|esperta|specialista|agente\s+esperto|expert|specialist)\b"
+)
 
 
 def flat(text: str) -> str:
@@ -64,10 +68,13 @@ def best(experts: list[Expert], text: str, minimum: int = 1) -> Expert | None:
 
 
 def route(experts: list[Expert], text: str) -> Expert | None:
+    body = flat(text)
+    if CREATE_EXPERT.search(body):
+        return None
     live = [e for e in experts if e.enabled]
     direct = addressed(live, text)
     if direct:
         return direct
-    if ASK_EXPERT.search(flat(text)):
+    if ASK_EXPERT.search(body):
         return best(live, text)
     return None

@@ -169,11 +169,31 @@ def match(text: str) -> tuple[str, object] | None:
     return None
 
 
+ACTION_TOOLS = {
+    "package": "packages",
+    "updates": "packages",
+    "smb": "share_folder",
+    "file": "write_file",
+    "site": "create_site",
+    "bluetooth": "run_command",
+    "device": "debian_status",
+    "resources": "debian_status",
+    "sites_list": "list_dir",
+    "speedtest": "http_get",
+}
+
+
 async def handle(text: str) -> tuple[str, dict, str] | None:
     found = match(text)
     if not found:
         return None
     name, fn = found
+    tool_name = ACTION_TOOLS.get(name)
+    if tool_name:
+        from agenti.authz import gate
+        decision = gate.tool(tool_name, {"action": name})
+        if not decision.allowed:
+            return gate.refusal(decision), {"mode": "face"}, f"autorizzazioni · {name}"
     try:
         speech, ui = await fn(text)
     except LookupError:

@@ -23,22 +23,30 @@ def folder(name: str) -> Path:
     return target
 
 
-def write(name: str, relative: str, text: str) -> Path:
+def _target(name: str, relative: str) -> Path:
     base = folder(name)
     parts = [p for p in relative.split("/") if p]
     if not parts or any(p in (".", "..") or p.startswith(".") for p in parts):
         raise WorkspaceError("invalid file name")
-    data = text.encode("utf-8")
-    if len(data) > FILE_LIMIT:
-        raise WorkspaceError("file too large")
     target = base.joinpath(*parts)
     target.parent.mkdir(parents=True, exist_ok=True, mode=0o775)
     if not target.parent.resolve().is_relative_to(base):
         raise WorkspaceError("path escapes the workspace")
+    return target
+
+
+def save_binary(name: str, relative: str, data: bytes) -> Path:
+    if len(data) > FILE_LIMIT:
+        raise WorkspaceError("file too large")
+    target = _target(name, relative)
     fd = os.open(target, FLAGS, 0o664)
     with os.fdopen(fd, "wb") as handle:
         handle.write(data)
     return target
+
+
+def write(name: str, relative: str, text: str) -> Path:
+    return save_binary(name, relative, text.encode("utf-8"))
 
 
 def read(name: str, relative: str, limit: int = 20000) -> str:

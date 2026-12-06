@@ -1,4 +1,6 @@
 import json
+import posixpath
+import re
 from dataclasses import dataclass, field
 from typing import Awaitable, Callable
 
@@ -16,6 +18,8 @@ CONTENT_LIMIT = workspace.FILE_LIMIT
 PATH_LIMIT = 240
 QUERY_LIMIT = 200
 FORGES_PER_TASK = 2
+BINARY_EXTS = frozenset({".stp", ".step", ".stl", ".glb", ".gltf", ".obj", ".dxf", ".pdf", ".png", ".jpg", ".jpeg", ".webp", ".zip"})
+STUB_RE = re.compile(r"\b(?:placeholder|todo|stub|codice\s+per|file\s+cad\s+per|esempio\s+di\s+file|contenuto\s+qui)\b", re.I)
 
 
 class ToolError(ValueError):
@@ -80,13 +84,52 @@ async def _read(ctx: Context, args: dict) -> str:
     return body or "(file not found or empty)"
 
 
+def _validate_artifact(path: str, content: str) -> str | None:
+    ext = posixpath.splitext(path)[1].lower()
+    if ext in BINARY_EXTS:
+        return (f"refused writing plain text to binary/CAD extension '{ext}'; "
+                "use create_3d_cad for real .glb/.stl/.obj 3D models, .scad for parametric OpenSCAD CAD, "
+                ".svg/.kicad_sch for schematics, .csv for BOM, or .md for documentation")
+    stripped = content.strip()
+    if len(stripped) < 120 and STUB_RE.search(stripped):
+        return "refused writing a stub or placeholder file; write complete, production-ready implementation"
+    return None
+
+
 async def _write(ctx: Context, args: dict) -> str:
     path = _text(args, "path", PATH_LIMIT)
     content = _text(args, "content", CONTENT_LIMIT, required=False)
+    problem = _validate_artifact(path, content)
+    if problem:
+        raise ToolError(problem)
     workspace.write(ctx.folder, path, content)
     if path not in ctx.written:
         ctx.written.append(path)
     return f"written {path} ({len(content.encode())} bytes)"
+
+
+async def _create_3d_cad(ctx: Context, args: dict) -> str:
+    subject = _text(args, "subject", 240)
+    folder_rel = _text(args, "directory", 120, required=False).strip("/ ") or "cad"
+    from agenti.models3d import export as m3d_export, generator as m3d_gen, library as m3d_lib
+    title, parts, how = await m3d_gen.design(subject)
+    meshes = m3d_export.build(parts)
+    base = m3d_lib.slug(title)
+    glb_data = m3d_export.glb(meshes, title)
+    stl_data = m3d_export.stl(meshes, title)
+    obj_data, mtl_data = m3d_export.obj(meshes, title, f"{base}.mtl")
+    files = (
+        (f"{folder_rel}/{base}.glb", glb_data),
+        (f"{folder_rel}/{base}.stl", stl_data),
+        (f"{folder_rel}/{base}.obj", obj_data),
+        (f"{folder_rel}/{base}.mtl", mtl_data),
+    )
+    for rel, blob in files:
+        workspace.save_binary(ctx.folder, rel, blob)
+        if rel not in ctx.written:
+            ctx.written.append(rel)
+    summary = ", ".join(f"{rel} ({len(blob)} B)" for rel, blob in files)
+    return f"generated real 3D CAD assembly '{title}' ({len(parts)} parts, source={how}): {summary}"
 
 
 async def _check(ctx: Context, args: dict) -> str:
@@ -150,6 +193,8 @@ BASE_TOOLS: dict[str, Tool] = {tool.name: tool for tool in (
          {"path": "relative/path.ext", "start_line": 1, "end_line": 10, "target_content": "exact lines", "replacement_content": "new lines"},
          "write", surgical.replace_content),
     Tool("write_file", "Create or replace a project file with the full content.", {"path": "relative/path.ext", "content": "full file content"}, "write", _write),
+    Tool("create_3d_cad", "Generate a real binary 3D CAD assembly (.glb, .stl, .obj, .mtl) inside the project workspace from an engineering description.",
+         {"subject": "detailed 3D assembly description with dimensions", "directory": "optional relative directory, default cad"}, "write", _create_3d_cad),
     Tool("run_check", "Run a check in an offline sandbox: " + ", ".join(checks.names()) + ". 'entry' is the file for *_run checks.",
          {"check": "python_tests", "entry": "optional file"}, "execute", _check),
     Tool("forge_tool", "Create a new reusable pure-Python tool when none of the existing ones fits; it is tested in a "
@@ -230,7 +275,5 @@ async def call(ctx: Context, name, args) -> str:
     except sandbox.SandboxUnavailable as exc:
         return f"error: {exc}"
     except (KeyError, TypeError, AttributeError) as exc:
-        # A malformed call (missing field, wrong type) is the model's mistake to
-        # correct on the next step, not a reason to fail the whole task.
         return f"error: malformed call to {name} ({type(exc).__name__}: {exc}); check the arguments and retry"
 

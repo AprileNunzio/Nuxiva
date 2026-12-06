@@ -1,4 +1,5 @@
 import asyncio
+import re
 import time
 
 from state import store
@@ -7,6 +8,13 @@ from agenti.chat.multitask import awaiting, compose, decompose, engine, runner
 from agenti.chat.multitask.runner import Session
 
 QUESTION_MARKS = ("?", "？", "؟", ";")
+COMPOUND_CLAUSE = re.compile(
+    r"\b(?:e|ed|poi|inoltre|anche|and|then|also|et|puis|y|luego)\s+"
+    r"(?:che|cosa|quale|quali|quanto|quanti|come|dove|quando|chi|dimmi|apri|imposta|mostra|crea|"
+    r"what|which|how|where|when|who|tell|open|set|show|create|"
+    r"quel|quelle|comment|o[uù]|quand|que|cu[aá]l|c[oó]mo|d[oó]nde|cu[aá]ndo)\b",
+    re.I,
+)
 
 
 async def _learn(text: str, lang: str, gaps: list[str] | None) -> None:
@@ -27,12 +35,12 @@ async def plan_for(text: str, lang: str) -> dict | None:
     except (OSError, ValueError) as exc:
         store.event("WARN", f"Valutazione dei comandi multipli non riuscita: {exc}", "multitask")
         return None
-    if not seen["probe"]:
+    if not seen["probe"] and not COMPOUND_CLAUSE.search(text):
         return None
     hit, plan = decompose.cached(text, lang)
     if hit:
         return plan
-    if _warmup_only(seen) and _plain_question(text):
+    if _warmup_only(seen) and _plain_question(text) and not COMPOUND_CLAUSE.search(text):
         from tasks import background
         background(_study(text, lang))
         return None
