@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "title": {
+    "it": "Widget con stelle GitHub e follower social",
+    "en": "GitHub stars and social followers widget",
+    "fr": "Widget d'étoiles GitHub et d'abonnés sociaux",
+    "es": "Widget de estrellas de GitHub y seguidores sociales"
+  },
+  "features": [
+    {
+      "it": "Nuova sezione Social e GitHub in Persone: scegli repository GitHub e profili Facebook, Instagram e X. Quando ti avvicini compare un widget con stelle e follower che si aggiorna da solo (GitHub senza chiavi, i social con token API nelle impostazioni).",
+      "en": "New Social and GitHub section in People: pick GitHub repositories and Facebook, Instagram and X profiles. When you step up, a self-updating widget shows stars and followers (GitHub needs no key, social networks need an API token in settings).",
+      "fr": "Nouvelle section Social et GitHub dans Personnes : choisis des dépôts GitHub et des profils Facebook, Instagram et X. En t'approchant, un widget affiche étoiles et abonnés et se met à jour seul (GitHub sans clé, réseaux sociaux avec jeton d'API).",
+      "es": "Nueva sección Social y GitHub en Personas: elige repositorios de GitHub y perfiles de Facebook, Instagram y X. Al acercarte aparece un widget con estrellas y seguidores que se actualiza solo (GitHub sin claves, redes con token de API en ajustes)."
+    }
+  ],
+  "fixes": []
+}

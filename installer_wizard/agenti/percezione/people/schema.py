@@ -177,6 +177,16 @@ SECTIONS = [
             {"key": "date", "label": "Data", "type": "date"}, {"key": "title", "label": "Evento", "type": "text"},
             {"key": "feeling", "label": "Come l'ha vissuto", "type": "text"}]},
     ]},
+    {"id": "social", "title": "Social e GitHub", "icon": "📈", "fields": [
+        {"key": "social_enabled", "label": "Mostra i widget con follower e stelle quando sono davanti al display", "type": "bool"},
+        {"key": "social_accounts", "label": "Profili e progetti da seguire", "type": "list", "fields": [
+            {"key": "network", "label": "Servizio", "type": "select", "options": ["github", "facebook", "instagram", "x"],
+             "labels": {"github": "GitHub (stelle del repository)", "facebook": "Facebook (follower della pagina)",
+                        "instagram": "Instagram (follower, account professionale)", "x": "X (follower)"}},
+            {"key": "target", "label": "Repository, ID pagina o utente", "type": "text",
+             "placeholder": "GitHub: proprietario/repo · Facebook e Instagram: ID numerico · X: nome utente"},
+            {"key": "paused", "label": "In pausa", "type": "bool"}]},
+    ]},
     {"id": "notes", "title": "Note e privacy", "icon": "📝", "fields": [
         {"key": "tags", "label": "Etichette", "type": "tags"},
         {"key": "notes", "label": "Note per Nuxiva", "type": "textarea"},

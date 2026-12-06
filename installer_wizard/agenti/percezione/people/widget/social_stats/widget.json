@@ -1,0 +1,26 @@
+{
+  "id": "social_stats",
+  "name": "Stelle e follower",
+  "icon": "📈",
+  "priority": 45,
+  "size": "m",
+  "tone": "amber",
+  "personal": true,
+  "bind": "person_social",
+  "screen_role": "person",
+  "intents": [
+    "stelle",
+    "follower",
+    "social",
+    "github"
+  ],
+  "description": "Stelle del progetto su GitHub e follower di Facebook, Instagram e X della persona davanti allo schermo, aggiornati di continuo. Compare solo se la persona lo ha attivato in Persone.",
+  "refresh": 10,
+  "chrome": false,
+  "category": "personal",
+  "sensitivity": "personal",
+  "simple": {
+    "icon": "star",
+    "mode": "collapse"
+  }
+}

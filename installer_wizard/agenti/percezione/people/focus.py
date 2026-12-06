@@ -1,6 +1,6 @@
 import time
 
-from agenti.people import mood, people, sync_view
+from agenti.people import mood, people, social, sync_view
 from agenti.people.panel import focus_of, initials, series, visible_people
 from agenti.medico.vitals import cloud, service
 from agenti.medico.vitals.checkup import checkup
@@ -96,3 +96,12 @@ def checkup_card() -> dict | None:
         if who:
             rows.append({"person": who, "values": reading["values"], "source": reading["source"], "at": reading["at"]})
     return {"people": rows} if rows else None
+
+
+def social_card() -> dict | None:
+    slug = _focus()
+    who = _who(slug)
+    if not who:
+        return None
+    items = social.snapshot(slug, time.time())
+    return {"person": who, "items": items} if items else None

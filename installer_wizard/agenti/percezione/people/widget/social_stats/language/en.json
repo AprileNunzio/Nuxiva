@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/social_stats",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Stars and followers",
+    "empty": "No profile to show",
+    "stale": "Updated {{when}}",
+    "s_loading": "Loading data…",
+    "s_needs_key": "The access key is needed in settings",
+    "s_limited": "Request limit reached, retrying later",
+    "s_denied": "Access refused by the service",
+    "s_missing": "Profile not found",
+    "s_error": "Service unreachable",
+    "gain_today": "+{{n}} today",
+    "unit_github": "stars",
+    "unit_facebook": "followers",
+    "unit_instagram": "followers",
+    "unit_x": "followers",
+    "x_forks": "forks",
+    "x_watchers": "watchers",
+    "x_issues": "open issues",
+    "x_following": "following",
+    "x_posts": "posts",
+    "say_stars": "Your project has {{n}} stars",
+    "say_followers": "You have {{n}} followers",
+    "simple_title": "Stars and followers"
+  }
+}

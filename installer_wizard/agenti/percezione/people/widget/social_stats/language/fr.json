@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/social_stats",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Étoiles et abonnés",
+    "empty": "Aucun profil à afficher",
+    "stale": "Mis à jour {{when}}",
+    "s_loading": "Chargement des données…",
+    "s_needs_key": "La clé d'accès est requise dans les réglages",
+    "s_limited": "Limite de requêtes atteinte, nouvel essai plus tard",
+    "s_denied": "Accès refusé par le service",
+    "s_missing": "Profil introuvable",
+    "s_error": "Service injoignable",
+    "gain_today": "+{{n}} aujourd'hui",
+    "unit_github": "étoiles",
+    "unit_facebook": "abonnés",
+    "unit_instagram": "abonnés",
+    "unit_x": "abonnés",
+    "x_forks": "forks",
+    "x_watchers": "observateurs",
+    "x_issues": "issues ouvertes",
+    "x_following": "abonnements",
+    "x_posts": "posts",
+    "say_stars": "Ton projet a {{n}} étoiles",
+    "say_followers": "Tu as {{n}} abonnés",
+    "simple_title": "Étoiles et abonnés"
+  }
+}

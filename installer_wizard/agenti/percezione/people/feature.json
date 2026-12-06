@@ -16,7 +16,8 @@
     "Abitudini dichiarate e rilevate di ogni persona",
     "Abitudini della casa (proposte, previsioni, situazioni insolite)",
     "Aggiorna da sola le informazioni della persona che parla e annota lo stato d'animo, con il tuo giudizio",
-    "Battito e respiro stimati dalla webcam per chi non ha un bracciale collegato, disattivabili per risparmiare risorse"
+    "Battito e respiro stimati dalla webcam per chi non ha un bracciale collegato, disattivabili per risparmiare risorse",
+    "Stelle di un repository GitHub e follower di Facebook, Instagram e X di ogni persona, in widget che si aggiornano da soli e compaiono quando la persona è davanti al display"
   ],
   "icon3d": "./icon.png",
   "icon3dSource": {
@@ -39,11 +40,36 @@
       "label": "Battito e respiro dalla webcam per chi non ha un bracciale collegato",
       "type": "bool",
       "default": "1"
+    },
+    {
+      "key": "NUXIVA_GITHUB_TOKEN",
+      "label": "GitHub: token facoltativo (senza token bastano 60 richieste l'ora)",
+      "type": "secret",
+      "default": ""
+    },
+    {
+      "key": "NUXIVA_FACEBOOK_TOKEN",
+      "label": "Facebook: token di accesso della pagina (obbligatorio per i follower)",
+      "type": "secret",
+      "default": ""
+    },
+    {
+      "key": "NUXIVA_INSTAGRAM_TOKEN",
+      "label": "Instagram: token di accesso, account professionale (obbligatorio per i follower)",
+      "type": "secret",
+      "default": ""
+    },
+    {
+      "key": "NUXIVA_X_TOKEN",
+      "label": "X: Bearer token delle API (obbligatorio per i follower)",
+      "type": "secret",
+      "default": ""
     }
   ],
   "widgets": [
     "home_arrival",
     "mood_aura",
-    "people_seen"
+    "people_seen",
+    "social_stats"
   ]
 }

@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/social_stats",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Estrellas y seguidores",
+    "empty": "Ningún perfil que mostrar",
+    "stale": "Actualizado {{when}}",
+    "s_loading": "Cargando datos…",
+    "s_needs_key": "Falta la clave de acceso en los ajustes",
+    "s_limited": "Límite de solicitudes alcanzado, reintento más tarde",
+    "s_denied": "Acceso rechazado por el servicio",
+    "s_missing": "Perfil no encontrado",
+    "s_error": "Servicio no disponible",
+    "gain_today": "+{{n}} hoy",
+    "unit_github": "estrellas",
+    "unit_facebook": "seguidores",
+    "unit_instagram": "seguidores",
+    "unit_x": "seguidores",
+    "x_forks": "forks",
+    "x_watchers": "observadores",
+    "x_issues": "issues abiertas",
+    "x_following": "siguiendo",
+    "x_posts": "publicaciones",
+    "say_stars": "Tu proyecto tiene {{n}} estrellas",
+    "say_followers": "Tienes {{n}} seguidores",
+    "simple_title": "Estrellas y seguidores"
+  }
+}
