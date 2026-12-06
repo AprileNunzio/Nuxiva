@@ -26,11 +26,12 @@
     const sub = make("p", "ag-view-sub");
     titles.append(kicker, title, sub);
     const chip = make("span", "ag-chip");
+    const filesBtn = make("button", "ag-btn ag-btn-files", "agency_files_btn", { n: 0 }); filesBtn.type = "button";
     const brainBtn = make("button", "ag-btn ag-btn-brain", "agency_brain_title"); brainBtn.type = "button";
     const graphBtn = make("button", "ag-btn ag-btn-graph", "agency_btn_graph"); graphBtn.type = "button";
     const toggle = make("button", "ag-btn ag-toggle"); toggle.type = "button";
     const removeBtn = make("button", "ag-btn ag-btn-danger", "agency_delete"); removeBtn.type = "button";
-    header.append(back, titles, chip, brainBtn, graphBtn, toggle, removeBtn);
+    header.append(back, titles, chip, filesBtn, brainBtn, graphBtn, toggle, removeBtn);
 
     const workspace = make("div", "ag-office-workspace");
     const stageHost = make("div", "ag-office-stage");
@@ -66,12 +67,26 @@
       onSelectAgent: (agent) => openAgentDrawer(agent),
       onSelectBrain: () => openBrainDrawer(),
     });
+    const filesViewer = window.NuxivaAgencyFiles ? window.NuxivaAgencyFiles.create(workspace, actions) : null;
+
+    function openFilesDrawer() {
+      if (!current || !filesViewer) return;
+      inspectMode = "files";
+      inspectId = "files";
+      drawer.hidden = false;
+      filesViewer.renderDrawer(drawer, current, () => {
+        drawer.hidden = true;
+        inspectMode = null;
+        filesViewer.hide();
+      });
+    }
 
     back.addEventListener("click", () => {
       resetDelete();
       office3d.stop();
       drawer.hidden = true;
       graphModal.hidden = true;
+      if (filesViewer) filesViewer.hide();
       actions.back();
     });
 
@@ -96,6 +111,7 @@
       if (ok) office3d.stop();
     });
 
+    filesBtn.addEventListener("click", () => openFilesDrawer());
     brainBtn.addEventListener("click", () => openBrainDrawer());
     graphBtn.addEventListener("click", () => { graphModal.hidden = !graphModal.hidden; });
     graphClose.addEventListener("click", () => { graphModal.hidden = true; });
@@ -182,20 +198,30 @@
           noteInput.placeholder = T("agency_edit_placeholder") || "Direttiva / modifica...";
 
           const btnRow = make("div", "ag-task-actions");
-          const approveBtn = make("button", "ag-action-btn", "agency_btn_approve"); approveBtn.type = "button";
-          approveBtn.addEventListener("click", () => actions.taskAction(current.id, t.id, "approve", {}));
-
-          const modifyBtn = make("button", "ag-action-btn ag-action-alt", "agency_btn_reject"); modifyBtn.type = "button";
-          modifyBtn.addEventListener("click", () => {
-            actions.taskAction(current.id, t.id, "modify", { notes: noteInput.value.trim() || "Revisione richiesta dal supervisore" });
-            noteInput.value = "";
-          });
-
-          const stopBtn = make("button", "ag-action-btn ag-action-danger", "agency_btn_interrupt"); stopBtn.type = "button";
-          stopBtn.addEventListener("click", () => actions.taskAction(current.id, t.id, "interrupt", { reason: noteInput.value.trim() }));
-
-          btnRow.append(approveBtn, modifyBtn, stopBtn);
-          card.append(top, noteInput, btnRow);
+          if (t.status === "review") {
+            const approveBtn = make("button", "ag-action-btn", "agency_btn_approve"); approveBtn.type = "button";
+            approveBtn.addEventListener("click", () => actions.taskAction(current.id, t.id, "approve", {}));
+            btnRow.append(approveBtn);
+          }
+          if (t.status !== "done") {
+            const modifyBtn = make("button", "ag-action-btn ag-action-alt", "agency_btn_reject"); modifyBtn.type = "button";
+            modifyBtn.addEventListener("click", () => {
+              actions.taskAction(current.id, t.id, "modify", { notes: noteInput.value.trim() || "Revisione richiesta dal supervisore" });
+              noteInput.value = "";
+            });
+            btnRow.append(modifyBtn);
+          }
+          if (t.status === "running") {
+            const stopBtn = make("button", "ag-action-btn ag-action-danger", "agency_btn_interrupt"); stopBtn.type = "button";
+            stopBtn.addEventListener("click", () => actions.taskAction(current.id, t.id, "interrupt", { reason: noteInput.value.trim() }));
+            btnRow.append(stopBtn);
+          }
+          if (t.status === "done") {
+            btnRow.append(make("span", "ag-auto-badge", "agency_auto_done"));
+          }
+          card.append(top);
+          if (t.status !== "done") card.append(noteInput);
+          card.append(btnRow);
           list.appendChild(card);
         });
         tasksSec.appendChild(list);
@@ -312,12 +338,29 @@
                 if (input.value.trim()) actions.answerQuestion(current.id, item.id, input.value.trim());
               });
               actRow.append(input, replyBtn);
-            } else {
+            } else if (col.kind === "approve") {
               const appBtn = make("button", "ag-action-btn", "agency_btn_approve"); appBtn.type = "button";
               appBtn.addEventListener("click", () => actions.taskAction(current.id, item.id, "approve", {}));
               const rejBtn = make("button", "ag-action-btn ag-action-alt", "agency_btn_reject"); rejBtn.type = "button";
               rejBtn.addEventListener("click", () => actions.taskAction(current.id, item.id, "rework", { notes: "Richiesta revisione" }));
               actRow.append(appBtn, rejBtn);
+            } else if (col.kind === "watch") {
+              if (item.status === "failed") {
+                const retryBtn = make("button", "ag-action-btn ag-action-alt", "agency_btn_retry"); retryBtn.type = "button";
+                retryBtn.addEventListener("click", () => actions.taskAction(current.id, item.id, "rework", { notes: "Riprova automaticamente" }));
+                actRow.append(retryBtn);
+              } else {
+                actRow.append(make("span", "ag-auto-badge", "agency_auto_done"));
+              }
+            } else {
+              const stTag = make("span", "ag-chip ag-chip-xs");
+              stTag.textContent = status(item.status || "running");
+              actRow.append(stTag);
+              if (item.status === "running") {
+                const stopBtn = make("button", "ag-action-btn ag-action-danger", "agency_btn_interrupt"); stopBtn.type = "button";
+                stopBtn.addEventListener("click", () => actions.taskAction(current.id, item.id, "interrupt", {}));
+                actRow.append(stopBtn);
+              }
             }
 
             card.append(top, subEl, actRow);
@@ -339,13 +382,17 @@
       chip.dataset.status = p.status;
       toggle.hidden = !["running", "paused"].includes(p.status);
       window.PageText.bind(toggle, p.status === "paused" ? "agency_resume" : "agency_pause");
+      const fileTotal = (p.file_counts && Number(p.file_counts.total)) || (Array.isArray(p.files) ? p.files.length : 0);
+      window.PageText.bind(filesBtn, "agency_files_btn", { n: fileTotal });
 
       office3d.update(office, { title: p.title, goal: p.goal, percent: p.percent || 0, status: p.status, counts: p.counts || {} });
       renderRoster(office);
       renderKanban(office);
       window.NuxivaAgencyGraph.render(svg, p.tasks || [], status);
 
-      if (!drawer.hidden && inspectMode === "brain") {
+      if (!drawer.hidden && inspectMode === "files") {
+        openFilesDrawer();
+      } else if (!drawer.hidden && inspectMode === "brain") {
         openBrainDrawer();
       } else if (!drawer.hidden && inspectMode === "agent" && inspectId) {
         const all = [office.ceo, ...(office.agents || [])].filter(Boolean);

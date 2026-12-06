@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import secrets
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -63,8 +64,17 @@ def replace_day(day: str, data: bytes) -> None:
 def set_aside(day: str, valid_len: int) -> None:
     path = day_path(day)
     data = path.read_bytes()
-    vault.private_write(path.with_suffix(".torn"), data[valid_len:])
+    vault.private_write(path.with_suffix(f".torn.{secrets.token_hex(4)}"), data[valid_len:])
     vault.private_write(path, data[:valid_len])
+
+
+def quarantine_broken(day: str) -> Path:
+    path = day_path(day)
+    target = path.with_suffix(f".broken.{secrets.token_hex(4)}")
+    if path.exists():
+        os.replace(path, target)
+        os.chmod(target, 0o600)
+    return target
 
 
 @contextmanager

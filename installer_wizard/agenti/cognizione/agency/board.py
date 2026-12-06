@@ -62,10 +62,12 @@ async def overview() -> dict:
 
 
 async def focus(project_id: str) -> dict:
-    from agenti.agency import office
+    from agenti.agency import deliverables, office
     data = await service.detail(project_id)
     blueprint = data.get("blueprint") or {}
     reasoning = data.get("reasoning") or {}
+    folder = str((data.get("project") or {}).get("workspace") or data.get("folder") or "")
+    manifest = deliverables.catalog(folder)
     base = {
         **card(data),
         "goal": clean((data.get("project") or {}).get("goal"), 400),
@@ -76,5 +78,7 @@ async def focus(project_id: str) -> dict:
         "questions": _questions(reasoning),
         "issues": [clean(i, 300) for i in (reasoning.get("issues") or [])[:MAX_QUESTIONS]],
         "tools": [t.call_name for t in registry.all() if t.origin.get("project") == project_id],
+        "files": manifest["files"],
+        "file_counts": manifest["counts"],
     }
     return office.enrich_focus(data, base)

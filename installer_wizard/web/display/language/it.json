@@ -718,6 +718,24 @@
     "focus_hint": "Il contesto scelto resta in primo piano, il resto passa sullo sfondo. Avvisi urgenti e allarmi restano sempre in evidenza.",
     "template_title": "Aspetto del display",
     "template_label": "Template del display",
-    "btn_look": "Aspetto"
+    "btn_look": "Aspetto",
+    "agency_auto_done": "✓ Completato autonomamente",
+    "agency_btn_retry": "Riprova",
+    "agency_files_btn": "Risultati e File ({{n}})",
+    "agency_files_title": "Risultati e File del progetto",
+    "agency_files_sub": "Documenti, spiegazioni, immagini, modelli 3D, siti web e codice generati dagli agenti",
+    "agency_files_all": "Tutti",
+    "agency_files_documents": "Documenti",
+    "agency_files_images": "Immagini",
+    "agency_files_3d": "3D",
+    "agency_files_web": "Sito Web",
+    "agency_files_code": "Codice",
+    "agency_files_empty": "Nessun file in questa categoria.",
+    "agency_files_preview": "Apri",
+    "agency_files_open_3d": "Apri in 3D",
+    "agency_files_3d_hint": "Modello 3D pronto per il viewer olografico interattivo di Pagina 80.",
+    "agency_files_loading": "Caricamento anteprima…",
+    "agency_files_truncated": "Anteprima troncata ai primi 128 KB.",
+    "agency_files_error": "Impossibile caricare questo file."
   }
 }

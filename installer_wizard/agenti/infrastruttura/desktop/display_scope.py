@@ -44,13 +44,14 @@ def remote_display_scope(request) -> RemoteScope:
         return False
     if remote_presence.occupied() and remote_presence.holder(viewer(request)):
         return "recognized"
-    if is_remote_kiosk_active() and is_private(request) and not any(name in request.headers for name in PROXY_HEADERS):
-        return False
-    if (env_get("NUXIVA_KIOSK", "1") == "0" and not gate_enabled() and is_private(request)
-            and not any(name in request.headers for name in PROXY_HEADERS)):
-        user = session_user(request) if request.url.scheme == "https" else None
+    private_direct = is_private(request) and not any(name in request.headers for name in PROXY_HEADERS)
+    if private_direct and request.url.scheme == "https":
+        user = session_user(request)
         if user and allows(account(user)["role"], "api.admin"):
             return "signed_in"
+    if is_remote_kiosk_active() and private_direct:
+        return False
+    if env_get("NUXIVA_KIOSK", "1") == "0" and not gate_enabled() and private_direct:
         return "browser"
     return True
 

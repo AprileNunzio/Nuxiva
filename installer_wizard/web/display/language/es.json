@@ -718,6 +718,24 @@
     "focus_hint": "El contexto elegido queda en primer plano y el resto pasa al fondo. Los avisos urgentes y las alarmas siempre destacan.",
     "template_title": "Aspecto de la pantalla",
     "template_label": "Plantilla de la pantalla",
-    "btn_look": "Aspecto"
+    "btn_look": "Aspecto",
+    "agency_auto_done": "✓ Completado autónomamente",
+    "agency_btn_retry": "Reintentar",
+    "agency_files_btn": "Entregables y Archivos ({{n}})",
+    "agency_files_title": "Entregables y Archivos del proyecto",
+    "agency_files_sub": "Documentos, explicaciones, imágenes, modelos 3D, sitios web y código creados por los agentes",
+    "agency_files_all": "Todos",
+    "agency_files_documents": "Documentos",
+    "agency_files_images": "Imágenes",
+    "agency_files_3d": "3D",
+    "agency_files_web": "Sitio Web",
+    "agency_files_code": "Código",
+    "agency_files_empty": "No hay archivos en esta categoría.",
+    "agency_files_preview": "Abrir",
+    "agency_files_open_3d": "Abrir en 3D",
+    "agency_files_3d_hint": "Modelo 3D listo para el visor holográfico interactivo de Página 80.",
+    "agency_files_loading": "Cargando vista previa…",
+    "agency_files_truncated": "Vista previa truncada a los primeros 128 KB.",
+    "agency_files_error": "No se pudo cargar este archivo."
   }
 }

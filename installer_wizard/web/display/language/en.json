@@ -718,6 +718,24 @@
     "focus_hint": "The chosen context stays in the foreground and the rest moves to the background. Urgent alerts and alarms always stand out.",
     "template_title": "Display look",
     "template_label": "Display template",
-    "btn_look": "Look"
+    "btn_look": "Look",
+    "agency_auto_done": "✓ Completed autonomously",
+    "agency_btn_retry": "Retry",
+    "agency_files_btn": "Deliverables & Files ({{n}})",
+    "agency_files_title": "Project Deliverables & Files",
+    "agency_files_sub": "Documents, explanations, images, 3D models, websites and code built by the agents",
+    "agency_files_all": "All",
+    "agency_files_documents": "Documents",
+    "agency_files_images": "Images",
+    "agency_files_3d": "3D",
+    "agency_files_web": "Website",
+    "agency_files_code": "Code",
+    "agency_files_empty": "No files in this category.",
+    "agency_files_preview": "Open",
+    "agency_files_open_3d": "Open in 3D",
+    "agency_files_3d_hint": "3D model ready for the interactive Page 80 holographic viewer.",
+    "agency_files_loading": "Loading preview…",
+    "agency_files_truncated": "Preview truncated to the first 128 KB.",
+    "agency_files_error": "Unable to load this file."
   }
 }

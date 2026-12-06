@@ -144,10 +144,11 @@ async def _handle(text: str, core_call, speech_lang: dict | None = None) -> dict
     held = await holo.answer(text, lang)
     if held is not None:
         return held
-    from agenti.particles import show as particles_show
-    visual = await particles_show.answer_visual(text, lang)
-    if visual is not None:
-        return holo.follow(visual, text, lang)
+    if not CLAIMS.claiming(text):
+        from agenti.particles import show as particles_show
+        visual = await particles_show.answer_visual(text, lang)
+        if visual is not None:
+            return holo.follow(visual, text, lang)
     switched = bool((speech_lang or {}).get("switched"))
     if not switched and fast_lane.eligible(text, CLAIMS):
         quick = await fast_lane.answer(text, lang, started)

@@ -287,9 +287,9 @@ def _build_kanban(tasks: list[dict], raw_questions: list[dict]) -> dict:
         if st == "review":
             to_approve.append({**item, "actions": ["approve", "rework"]})
         elif st in ("running", "pending"):
-            in_progress.append({**item, "actions": ["approve", "rework", "interrupt"] if st == "running" else ["approve", "interrupt"]})
+            in_progress.append({**item, "actions": ["interrupt"] if st == "running" else []})
         elif st in ("done", "failed"):
-            to_watch.append({**item, "actions": ["rework"] if st == "failed" else ["approve"]})
+            to_watch.append({**item, "actions": ["rework"] if st == "failed" else []})
     return {
         "to_watch": to_watch[:24],
         "to_approve": to_approve[:24],

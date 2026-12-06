@@ -98,13 +98,16 @@ class WebVerifyAndAntiLoopTests(unittest.IsolatedAsyncioTestCase):
     def test_team_assignees_collects_roles_and_recruited_specialists(self):
         bp = blueprint.parse({
             "title": "Atelier",
-            "summary": "Shop",
-            "architecture": "Python",
+            "summary": "E-commerce gioielli",
+            "architecture": "Python stdlib + SQLite",
             "roles": [{"id": "frontend", "mission": "UI"}, {"id": "backend", "mission": "API"}],
             "tasks": [{"id": "t1", "title": "Build", "role": "frontend"}],
-        }, "shop")
-        assigned = service._team_assignees(bp, {"specialists": [{"id": "qa"}, {"id": "security"}]})
-        self.assertEqual(assigned, ["frontend", "backend", "qa", "security"])
+        }, "Crea un sito e-commerce di gioielli")
+        assigned = service._team_assignees(bp, {"specialists": [{"id": "cybersecurity"}]}, goal="Crea un sito e-commerce di gioielli")
+        self.assertIn("esperto-web-developer", assigned)
+        self.assertIn("esperto-backend-developer", assigned)
+        self.assertIn("esperto-ecommerce-seo", assigned)
+        self.assertIn("esperto-cybersecurity", assigned)
 
     def test_person_sync_widget_hidden_when_healthy_and_visible_on_errors(self):
         with patch("agenti.people.focus.sync_card", return_value={"phase": "ok", "errors": 0, "rows": []}):

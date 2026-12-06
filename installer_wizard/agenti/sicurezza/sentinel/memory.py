@@ -83,7 +83,18 @@ class Memory:
         day = day_of(sighting["start_ms"] / 1000)
         with self._lock, store.day_lock(day):
             wrapped = self._key(day)
-            frame, head = self.ready().seal(wrapped, day, self._head(day), json.dumps(sighting))
+            try:
+                prev = self._head(day)
+            except ValueError as exc:
+                if not str(exc).startswith("memory.chain.broken"):
+                    raise
+                quarantined = store.quarantine_broken(day)
+                log.error("Memoria di Sentinella del %s con catena interrotta (%s): prova archiviata in %s e catena riavviata",
+                          day, exc, quarantined.name)
+                prev = None
+                self.heads[day] = None
+                self.sizes[day] = 0
+            frame, head = self.ready().seal(wrapped, day, prev, json.dumps(sighting))
             raw = bytes(frame)
             store.append_day(day, raw)
             self.heads[day] = head

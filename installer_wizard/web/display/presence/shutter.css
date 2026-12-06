@@ -127,7 +127,7 @@ body:has(.remote-lock-hint:not([hidden])) .privacy-veil {
 .remote-lock-hint {
   position: fixed;
   left: 50%;
-  bottom: max(16px, env(safe-area-inset-bottom));
+  bottom: max(54px, calc(env(safe-area-inset-bottom) + 46px));
   transform: translateX(-50%);
   width: min(92vw, 560px);
   margin: 0;

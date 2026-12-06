@@ -1,12 +1,13 @@
 import re
 
 from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi.responses import Response
 
 from access import require_admin, require_display
 from state import store
 from tasks import background
 
-from agenti.agency import board, service
+from agenti.agency import board, cad_pipeline, deliverables, service, workspace
 from agenti.agency.client import AgencyRejected, AgencyUnavailable
 from agenti.agency.foresight.api import routes as foresight_routes
 from agenti.agency.forge.guard import NAME, ForgeRejected
@@ -236,6 +237,39 @@ async def board_create(request: Request):
     return await _accept(request)
 
 
+@public_routes.post("/api/agency/board/{project_id}/open-3d")
+async def board_open_3d(project_id: str, request: Request):
+    _display_write(request)
+    pid = _project(request, project_id)
+    folder, title = await _project_folder(request, pid)
+    try:
+        body = await request.json()
+    except ValueError:
+        body = {}
+    wanted = str(body.get("path") or "").strip() if isinstance(body, dict) else ""
+    scene, _ = cad_pipeline.load_project_scene(folder) if folder else (None, None)
+    glb_rel = ""
+    if wanted:
+        try:
+            cand = deliverables.resolve(folder, wanted)
+            if cand.suffix.lower() == ".glb":
+                glb_rel = cand.relative_to(workspace.folder(folder)).as_posix()
+        except (FileNotFoundError, workspace.WorkspaceError):
+            pass
+    if not glb_rel:
+        manifest = deliverables.catalog(folder)
+        glb = next((f for f in manifest["files"] if f["ext"] == "glb"), None)
+        if glb:
+            glb_rel = str(glb["path"])
+    if scene is None and not glb_rel:
+        _fail(request, "not_found", 404)
+    base_scene = dict(scene) if isinstance(scene, dict) else {"title": title, "parts": []}
+    if glb_rel:
+        base_scene = cad_pipeline.attach_project_asset(folder, glb_rel, title, base_scene)
+    holo = cad_pipeline.project_live(title, base_scene, mode="realistic", explode=False)
+    return {"ok": True, "holo": holo}
+
+
 @public_routes.post("/api/agency/board/{project_id}/{action}")
 async def board_control(project_id: str, action: str, request: Request):
     _display_write(request)
@@ -253,6 +287,59 @@ async def board_delete(project_id: str, request: Request):
     await _guard(request, service.force_delete(pid))
     _audit("display", pid, "deleted")
     return await _guard(request, board.overview())
+
+
+async def _project_folder(request: Request, project_id: str) -> tuple[str, str]:
+    data = await _guard(request, service.detail(project_id))
+    project = data.get("project") or {}
+    folder = str(project.get("workspace") or data.get("folder") or "")
+    title = str(project.get("title") or project_id)
+    return folder, title
+
+
+@public_routes.get("/api/agency/board/{project_id}/files")
+async def board_files(project_id: str, request: Request):
+    require_display(request)
+    pid = _project(request, project_id)
+    folder, _ = await _project_folder(request, pid)
+    return deliverables.catalog(folder)
+
+
+@public_routes.get("/api/agency/board/{project_id}/file")
+async def board_file(project_id: str, path: str, request: Request, mode: str = "json"):
+    require_display(request)
+    pid = _project(request, project_id)
+    folder, _ = await _project_folder(request, pid)
+    try:
+        if mode == "json":
+            return deliverables.read_preview(folder, path)
+        target = deliverables.resolve(folder, path)
+    except (FileNotFoundError, workspace.WorkspaceError):
+        _fail(request, "not_found", 404)
+    headers = {"X-Content-Type-Options": "nosniff", "Cache-Control": "no-store"}
+    if target.suffix.lower() in (".html", ".htm", ".svg"):
+        headers["Content-Security-Policy"] = "default-src 'self' 'unsafe-inline' data: blob:; object-src 'none'; frame-ancestors 'self'"
+    return Response(content=target.read_bytes(), media_type=deliverables.mime_for(target), headers=headers)
+
+
+@public_routes.get("/api/agency/board/{project_id}/site/{subpath:path}")
+async def board_site_asset(project_id: str, subpath: str, request: Request):
+    require_display(request)
+    pid = _project(request, project_id)
+    folder, _ = await _project_folder(request, pid)
+    target = None
+    for candidate in (subpath, f"static/{subpath}" if not subpath.startswith("static/") else subpath):
+        try:
+            target = deliverables.resolve(folder, candidate)
+            break
+        except (FileNotFoundError, workspace.WorkspaceError):
+            continue
+    if target is None:
+        _fail(request, "not_found", 404)
+    headers = {"X-Content-Type-Options": "nosniff", "Cache-Control": "no-store"}
+    if target.suffix.lower() in (".html", ".htm", ".svg"):
+        headers["Content-Security-Policy"] = "default-src 'self' 'unsafe-inline' data: blob:; object-src 'none'; frame-ancestors 'self'"
+    return Response(content=target.read_bytes(), media_type=deliverables.mime_for(target), headers=headers)
 
 
 @public_routes.post("/api/agency/board/{project_id}/tasks/{task_id}/{action}")

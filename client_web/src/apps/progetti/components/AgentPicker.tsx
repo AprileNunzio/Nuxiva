@@ -15,12 +15,13 @@ interface Props {
   readonly onSave: (agents: readonly string[]) => void;
 }
 
-const URL = '/api/fleet/agents?limit=50&state=active';
+const URL = '/api/fleet/agents?limit=200&state=active';
 
 export const AgentPicker: React.FC<Props> = ({ current, busy, t, onSave }) => {
   const [chosen, setChosen] = useState<readonly string[]>(current);
   const fleet = useResource<{ readonly items: readonly FleetItem[] }>(URL);
-  const items = fleet.data?.items ?? [];
+  const rawItems = fleet.data?.items ?? [];
+  const items = [...rawItems].sort((a, b) => Number(chosen.includes(b.id)) - Number(chosen.includes(a.id)));
   const toggle = (id: string) => setChosen((now) => (now.includes(id) ? now.filter((x) => x !== id) : [...now, id]));
   const same = chosen.length === current.length && chosen.every((id) => current.includes(id));
 

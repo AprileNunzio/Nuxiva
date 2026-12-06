@@ -1,5 +1,8 @@
+import json
 import logging
 import re
+from functools import lru_cache
+from pathlib import Path
 
 from state import store
 
@@ -61,7 +64,7 @@ async def start(goal: str, lang: str) -> dict:
     detail = await client.call("project_plan", id=project_id, tasks=[t.spec() for t in blueprint.tasks],
                                decisions=[d.spec() for d in blueprint.decisions],
                                questions=[q.spec() for q in blueprint.questions])
-    assigned = _team_assignees(blueprint, specialists)
+    assigned = _team_assignees(blueprint, specialists, goal)
     if assigned:
         try:
             await client.call("project_assign", id=project_id, agents=assigned)
@@ -71,17 +74,103 @@ async def start(goal: str, lang: str) -> dict:
     return detail
 
 
-def _team_assignees(blueprint, specialists) -> list[str]:
+ROLE_EXPERTS: dict[str, tuple[str, ...]] = {
+    "frontend": ("web-developer", "ux-designer"),
+    "ui": ("ux-designer", "graphic-designer"),
+    "ux": ("ux-designer", "graphic-designer"),
+    "design": ("graphic-designer", "ux-designer"),
+    "backend": ("backend-developer", "python-developer", "database-engineer"),
+    "api": ("backend-developer", "software-architect"),
+    "database": ("database-engineer", "database-admin"),
+    "testing": ("deploy-verifier", "code-reviewer"),
+    "qa": ("deploy-verifier", "code-reviewer"),
+    "security": ("cybersecurity", "code-reviewer"),
+    "devops": ("devops-engineer", "server-linux-admin"),
+    "architect": ("software-architect", "project-manager"),
+    "software": ("software-engineer", "python-developer"),
+    "hardware": ("electronics-engineer", "robotics-maker"),
+    "electrical": ("electrician", "electronics-engineer"),
+    "electronics": ("electronics-engineer", "electrician"),
+    "firmware": ("embedded-firmware", "systems-programmer"),
+    "control": ("robotics-maker", "embedded-firmware"),
+    "mechanical": ("mechanic", "metalworker", "printing-3d"),
+    "cad": ("printing-3d", "robotics-maker", "teacher-engineering"),
+    "robotics": ("robotics-maker", "electronics-engineer", "embedded-firmware"),
+    "ecommerce": ("ecommerce-seo", "web-developer", "backend-developer"),
+    "seo": ("ecommerce-seo", "marketing"),
+    "ai": ("ai-engineer", "python-developer"),
+}
+
+
+@lru_cache(maxsize=1)
+def _expert_catalog() -> tuple[tuple[str, tuple[str, ...]], ...]:
+    path = Path(__file__).resolve().parents[1] / "experts" / "catalog.json"
+    if not path.is_file():
+        return ()
+    try:
+        items = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ()
+    entries: list[tuple[str, tuple[str, ...]]] = []
+    for item in items if isinstance(items, list) else []:
+        if not isinstance(item, dict):
+            continue
+        eid = str(item.get("id") or "").strip().lower()
+        if not eid:
+            continue
+        kws = tuple(str(k).strip().lower() for k in (item.get("keywords") or []) if isinstance(k, str) and len(k.strip()) >= 4)
+        entries.append((eid, kws))
+    return tuple(entries)
+
+
+def _fleet_id(expert_id: str) -> str:
+    return f"esperto-{expert_id}"[:64].rstrip("-")
+
+
+def _team_assignees(blueprint, specialists, goal: str = "") -> list[str]:
+    catalog = _expert_catalog()
+    known = {eid for eid, _ in catalog}
     names: list[str] = []
-    for role in blueprint.roles:
+
+    def add(agent_id: str) -> None:
+        if agent_id and AGENT_ID.fullmatch(agent_id) and agent_id not in names:
+            names.append(agent_id)
+
+    for role in getattr(blueprint, "roles", ()) or ():
         rid = str(getattr(role, "id", "") or "").strip().lower()
-        if rid and AGENT_ID.fullmatch(rid) and rid not in names:
-            names.append(rid)
+        mission = str(getattr(role, "mission", "") or "").lower()
+        matched_role = False
+        for key, experts in ROLE_EXPERTS.items():
+            if key in rid or re.search(rf"\b{re.escape(key)}\w*", mission):
+                for eid in experts:
+                    if not known or eid in known:
+                        add(_fleet_id(eid))
+                        matched_role = True
+        if not matched_role and rid and rid in known:
+            add(_fleet_id(rid))
+
+    corpus = f"{goal} {getattr(blueprint, 'title', '')} {getattr(blueprint, 'summary', '')} {getattr(blueprint, 'architecture', '')}".lower()
+    scored: list[tuple[int, str]] = []
+    for eid, kws in catalog:
+        hits = sum(1 for kw in kws if re.search(rf"\b{re.escape(kw)}", corpus))
+        if hits:
+            scored.append((hits, eid))
+    scored.sort(key=lambda pair: (-pair[0], pair[1]))
+    for _, eid in scored[:6]:
+        add(_fleet_id(eid))
+
+    if len(getattr(blueprint, "tasks", ()) or ()) >= 4 and (not known or "project-manager" in known):
+        add(_fleet_id("project-manager"))
+    if len(getattr(blueprint, "tasks", ()) or ()) >= 6 and (not known or "software-architect" in known):
+        add(_fleet_id("software-architect"))
+
     items = specialists.get("specialists") if isinstance(specialists, dict) else (specialists if isinstance(specialists, list) else [])
     for item in items or []:
         sid = str(item.get("id") or item.get("role") or "" if isinstance(item, dict) else item).strip().lower()
-        if sid and AGENT_ID.fullmatch(sid) and sid not in names:
-            names.append(sid)
+        if sid in known:
+            add(_fleet_id(sid))
+        elif sid and not names:
+            add(sid)
     return names[:MAX_ASSIGNEES]
 
 

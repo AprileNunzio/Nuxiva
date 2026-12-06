@@ -65,6 +65,7 @@
     back: () => backToGalaxy(),
     control: (id, action) => control(id, action),
     remove: (id) => removeProject(id),
+    open3d: (id, path) => open3d(id, path),
     taskAction: (projectId, taskId, action, payload) => taskAction(projectId, taskId, action, payload),
     answerQuestion: (projectId, questionId, answer) => answerQuestion(projectId, questionId, answer),
   });
@@ -155,6 +156,19 @@
       backToGalaxy();
       renderOverview(overview);
       return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  async function open3d(id, path = "") {
+    try {
+      const res = await request(`/api/agency/board/${encodeURIComponent(id)}/open-3d`, {
+        method: "POST",
+        body: JSON.stringify({ path: String(path || "") }),
+      });
+      if (res && res.ok) shut();
+      return Boolean(res && res.ok);
     } catch (err) {
       return false;
     }

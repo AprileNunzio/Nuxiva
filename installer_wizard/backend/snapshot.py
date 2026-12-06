@@ -203,7 +203,7 @@ def _shared_entry(admin: bool, remote: RemoteScope = False) -> tuple[int, float,
         snap = remote_state({**store.snapshot(), "asset_version": ASSET_VERSION}, queue.snapshot(),
                             face_options(), browser=remote == "browser")
     else:
-        snap = full_snapshot(admin, recognized=True) if remote == "recognized" else full_snapshot(admin)
+        snap = full_snapshot(admin, recognized=True) if remote in ("recognized", "signed_in") else full_snapshot(admin)
     text = json.dumps(snap, ensure_ascii=False, default=str)
     if cached and cached[3] == text:
         entry = (version, now, cached[2], cached[3], cached[4])

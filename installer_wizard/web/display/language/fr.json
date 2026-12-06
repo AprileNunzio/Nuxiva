@@ -718,6 +718,24 @@
     "focus_hint": "Le contexte choisi reste au premier plan, le reste passe à l'arrière-plan. Les alertes urgentes et les alarmes restent toujours visibles.",
     "template_title": "Aspect de l'écran",
     "template_label": "Modèle d'écran",
-    "btn_look": "Aspect"
+    "btn_look": "Aspect",
+    "agency_auto_done": "✓ Terminé en autonomie",
+    "agency_btn_retry": "Réessayer",
+    "agency_files_btn": "Livrables et Fichiers ({{n}})",
+    "agency_files_title": "Livrables et Fichiers du projet",
+    "agency_files_sub": "Documents, explications, images, modèles 3D, sites web et code générés par les agents",
+    "agency_files_all": "Tous",
+    "agency_files_documents": "Documents",
+    "agency_files_images": "Images",
+    "agency_files_3d": "3D",
+    "agency_files_web": "Site Web",
+    "agency_files_code": "Code",
+    "agency_files_empty": "Aucun fichier dans cette catégorie.",
+    "agency_files_preview": "Ouvrir",
+    "agency_files_open_3d": "Ouvrir en 3D",
+    "agency_files_3d_hint": "Modèle 3D prêt pour la visionneuse holographique interactive Page 80.",
+    "agency_files_loading": "Chargement de l’aperçu…",
+    "agency_files_truncated": "Aperçu tronqué aux 128 premiers Ko.",
+    "agency_files_error": "Impossible de charger ce fichier."
   }
 }

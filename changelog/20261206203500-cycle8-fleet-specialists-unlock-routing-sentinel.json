@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "title": {
+    "it": "Specialisti reali Flotta, Pagina 80 autonoma senza Approva superflui, visualizzatore Risultati e File e sblocco HTTPS",
+    "en": "Real Fleet specialists, autonomous Page 80 without redundant Approve buttons, Deliverables & Files viewer and HTTPS unlock",
+    "fr": "Spécialistes réels Flotte, Page 80 autonome sans boutons Approuver superflus, visionneuse de livrables et déverrouillage HTTPS",
+    "es": "Especialistas reales de Flota, Página 80 autónoma sin botones Aprobar redundantes, visor de entregables y desbloqueo HTTPS"
+  },
+  "features": [
+    {
+      "it": "Visualizzatore «Risultati e File» direttamente su Pagina 80 dentro NunzioTech Agency: elenca e apre in anteprima documenti e spiegazioni (Markdown, CSV in tabella, testo, PDF), immagini, modelli 3D (apertura diretta nel viewer 3D olografico), siti web in iframe isolato e codice sorgente.",
+      "en": "Built-in 'Deliverables & Files' viewer directly on Page 80 inside NunzioTech Agency: browses and previews documents and explanations (Markdown, CSV tables, text, PDF), images, 3D models (one-click launch into Page 80 3D viewer), generated websites in a sandboxed iframe, and source code.",
+      "fr": "Visionneuse « Livrables et Fichiers » intégrée directement sur la Page 80 dans NunzioTech Agency : affiche documents et explications (Markdown, CSV, texte, PDF), images, modèles 3D (ouverture directe dans la vue 3D), sites web en iframe isolée et code source.",
+      "es": "Visor «Entregables y Archivos» integrado directamente en Página 80 dentro de NunzioTech Agency: muestra documentos y explicaciones (Markdown, CSV en tabla, texto, PDF), imágenes, modelos 3D (apertura directa en el visor 3D), sitios web en iframe aislado y código fuente."
+    },
+    {
+      "it": "Assegnazione automatica degli specialisti reali della Flotta (`esperto-*` dal catalogo 109 esperti) ai progetti in base a ruoli, obiettivo e architettura, con tutti gli agenti attivi caricati e selezionati ordinati in cima in Admin Progetti.",
+      "en": "Automatic assignment of real Fleet specialists (`esperto-*` from the 109-expert catalog) to projects based on roles, goal and architecture, with all active agents loaded and assigned ones sorted first in Admin Projects.",
+      "fr": "Affectation automatique des spécialistes réels de la Flotte (`esperto-*` du catalogue des 109 experts) selon rôles, objectif et architecture, avec tous les agents actifs chargés et triés en tête dans Admin Projets.",
+      "es": "Asignación automática de especialistas reales de la Flota (`esperto-*` del catálogo de 109 expertos) según roles, objetivo y arquitectura, con todos los agentes activos cargados y los asignados ordenados primero en Admin Proyectos."
+    },
+    {
+      "it": "Sblocco automatico di Pagina 80 in rete locale per l'amministratore autenticato in HTTPS (`signed_in` con udienza autorizzata), coerente con il messaggio della schermata di blocco privacy.",
+      "en": "Automatic Page 80 unlock on private LAN for authenticated HTTPS administrators (`signed_in` with authorized audience), matching the privacy lock banner guidance.",
+      "fr": "Déverrouillage automatique de la Page 80 sur réseau privé pour les administrateurs authentifiés en HTTPS (`signed_in` avec audience autorisée), conformément au bandeau de confidentialité.",
+      "es": "Desbloqueo automático de la Página 80 en red local para administradores autenticados en HTTPS (`signed_in` con audiencia autorizada), en coherencia con el aviso de privacidad."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Rimossi i pulsanti «Approva» superflui dalle schede autonome già completate («Da guardare») e in esecuzione («In corso») nella schermata NunzioTech Agency su Pagina 80, lasciando «Approva» solo per reali blocchi in revisione.",
+      "en": "Removed redundant 'Approve' buttons from autonomously completed ('To watch') and running ('In progress') cards in NunzioTech Agency on Page 80, showing 'Approve' only for genuine review holds.",
+      "fr": "Suppression des boutons « Approuver » superflus sur les cartes autonomes déjà terminées ou en cours dans NunzioTech Agency sur Page 80, ne les gardant que pour les vraies validations en attente.",
+      "es": "Eliminados los botones «Aprobar» redundantes en tarjetas autónomas completadas o en curso dentro de NunzioTech Agency en Página 80, mostrándolos solo ante revisiones reales."
+    },
+    {
+      "it": "Priorità ai connettori dichiarati (`CLAIMS`) prima delle particelle in `assistant.py` così richieste come «Mostrami tutti i progetti» aprono subito l'Agenzia Progetti invece di generare sculture di particelle.",
+      "en": "Prioritized claimed connectors (`CLAIMS`) ahead of ambient particles in `assistant.py` so requests like 'Show me all projects' open Project Agency directly instead of spawning particle visuals.",
+      "fr": "Priorité donnée aux connecteurs déclarés (`CLAIMS`) avant les particules dans `assistant.py` afin que les demandes sur les projets ouvrent directement l'Agence Projets.",
+      "es": "Prioridad a los conectores declarados (`CLAIMS`) antes de partículas en `assistant.py` para que peticiones sobre proyectos abran directamente la Agencia de Proyectos."
+    },
+    {
+      "it": "Auto-quarantena forense (`0600`) per catene corrotte `memory.chain.broken` nella memoria della Sentinella e correzione delle sovrapposizioni grafiche su mobile 390px in Pagina 80.",
+      "en": "Forensic auto-quarantine (`0600`) for broken `memory.chain.broken` chains in Sentinel memory and fixed Page 80 mobile 390px overlay overlaps.",
+      "fr": "Mise en quarantaine forensique automatique (`0600`) pour les chaînes corrompues `memory.chain.broken` dans la mémoire Sentinelle et correction des chevauchements mobile 390px sur Page 80.",
+      "es": "Cuarentena forense automática (`0600`) para cadenas corruptas `memory.chain.broken` en la memoria de Centinela y corrección de solapamientos en móvil 390px en Página 80."
+    }
+  ]
+}
