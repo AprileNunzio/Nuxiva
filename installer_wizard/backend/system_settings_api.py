@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse
 
 from access import NO_CACHE, require_admin, require_display
 from config import NUXIVA_DIR, env_get, read_env, write_env
-from display_layout import available_templates, clean_layout, default_template, delete_custom, load_custom, save_custom
+from display_layout import available_templates, default_template, delete_custom, load_custom, save_custom
 from display_layout import resolve as resolve_template
 from settings import normalize_ollama
 from state import store

@@ -13,5 +13,11 @@
     "defaultHeight": 90,
     "minWidth": 25,
     "resizable": true
+  },
+  "icon3dSource": {
+    "provider": "Icons8",
+    "technique": "3d",
+    "id": "J2fYkPtfcYwj",
+    "url": "https://img.icons8.com/?size=240&id=J2fYkPtfcYwj&format=png"
   }
 }
