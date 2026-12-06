@@ -26,6 +26,18 @@
     "x_posts": "publicaciones",
     "say_stars": "Tu proyecto tiene {{n}} estrellas",
     "say_followers": "Tienes {{n}} seguidores",
-    "simple_title": "Estrellas y seguidores"
+    "simple_title": "Estrellas y seguidores",
+    "talk_milestone_0": "¡Felicidades! {{label}} ha llegado a {{n}} {{unit}}, un hito precioso.",
+    "talk_milestone_1": "¡Qué gran noticia! {{label}} ha superado las {{n}} {{unit}}. Muy bien hecho.",
+    "talk_milestone_2": "¡Hurra, {{n}} {{unit}} para {{label}}! Sigue así, el trabajo da frutos.",
+    "talk_gain_0": "Buenas noticias: {{label}} sube a {{n}} {{unit}}, {{gain}} más.",
+    "talk_gain_1": "{{gain}} {{unit}} nuevos para {{label}}, ya son {{n}}. ¡Buen trabajo!",
+    "talk_gain_2": "Se crece: {{label}} tiene {{n}} {{unit}}, {{gain}} más que hace un momento.",
+    "talk_recap_gain_0": "Un vistazo a los números: {{label}} tiene {{n}} {{unit}} y hoy ha ganado {{gain}}. Buen ritmo.",
+    "talk_recap_gain_1": "Hoy {{label}} ha crecido {{gain}} {{unit}} y llega a {{n}}. Vas por buen camino.",
+    "talk_recap_gain_2": "¡Bienvenido! {{label}} cuenta {{n}} {{unit}}, {{gain}} más desde esta mañana. Felicidades.",
+    "talk_recap_flat_0": "Un vistazo a los números: {{label}} tiene {{n}} {{unit}}. Hoy todo estable, pero la constancia da resultados.",
+    "talk_recap_flat_1": "{{label}} cuenta {{n}} {{unit}}. Sin novedades por ahora: sigue compartiendo tu trabajo.",
+    "talk_recap_flat_2": "Este es el panorama: {{n}} {{unit}} para {{label}}. Números sólidos, adelante."
   }
 }

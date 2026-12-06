@@ -26,6 +26,18 @@
     "x_posts": "posts",
     "say_stars": "Ton projet a {{n}} étoiles",
     "say_followers": "Tu as {{n}} abonnés",
-    "simple_title": "Étoiles et abonnés"
+    "simple_title": "Étoiles et abonnés",
+    "talk_milestone_0": "Félicitations ! {{label}} a atteint {{n}} {{unit}}, une très belle étape.",
+    "talk_milestone_1": "Quelle nouvelle ! {{label}} a dépassé {{n}} {{unit}}. Vraiment bravo.",
+    "talk_milestone_2": "Hourra, {{n}} {{unit}} pour {{label}} ! Continue, ton travail paie.",
+    "talk_gain_0": "Bonne nouvelle : {{label}} monte à {{n}} {{unit}}, {{gain}} de plus.",
+    "talk_gain_1": "{{gain}} nouveaux {{unit}} pour {{label}}, soit {{n}} au total. Beau travail !",
+    "talk_gain_2": "Ça progresse : {{label}} a {{n}} {{unit}}, {{gain}} de plus qu'il y a un instant.",
+    "talk_recap_gain_0": "Un coup d'œil aux chiffres : {{label}} a {{n}} {{unit}} et en a gagné {{gain}} aujourd'hui. Belle tendance.",
+    "talk_recap_gain_1": "Aujourd'hui {{label}} a gagné {{gain}} {{unit}} et atteint {{n}}. Tu es sur la bonne voie.",
+    "talk_recap_gain_2": "Bon retour ! {{label}} compte {{n}} {{unit}}, {{gain}} de plus depuis ce matin. Félicitations.",
+    "talk_recap_flat_0": "Un coup d'œil aux chiffres : {{label}} a {{n}} {{unit}}. Stable aujourd'hui, mais la constance paie.",
+    "talk_recap_flat_1": "{{label}} compte {{n}} {{unit}}. Rien de nouveau pour l'instant : continue à partager ton travail.",
+    "talk_recap_flat_2": "Voici le point : {{n}} {{unit}} pour {{label}}. Des chiffres solides, on continue."
   }
 }

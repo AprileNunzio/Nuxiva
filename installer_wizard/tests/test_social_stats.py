@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 from unittest import mock
 
@@ -101,6 +102,46 @@ class FetchTest(unittest.IsolatedAsyncioTestCase):
         with mock.patch.object(social.people, "load", return_value=profile), mock.patch.object(social, "background", lambda coro: coro.close()):
             rows = social.snapshot("ana", 1.0)
         self.assertEqual([(r["network"], r["state"], r["value"]) for r in rows], [("github", "loading", None)])
+
+
+class TalkTest(unittest.TestCase):
+    def setUp(self):
+        social._entries.clear()
+        social._talk_at.clear()
+        self.profile = {"social_enabled": True}
+        patcher = mock.patch.object(social.people, "load", lambda slug: self.profile)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def _rows(self, value, state="ok", gain=None):
+        social._entry("github:a/b").update(value=value, state=state)
+        return [{"network": "github", "target": "a/b", "label": "a/b", "value": value, "gain": gain, "extra": {}, "state": state, "at": 1.0}]
+
+    def test_first_sight_is_silent_then_recap(self):
+        self.assertEqual(social.talk("ana", self._rows(40), 100000.0)["kind"], "recap_flat")
+        self.assertIsNone(social.talk("ana", self._rows(40), 100100.0))
+
+    def test_gain_and_throttle(self):
+        social.talk("ana", self._rows(40), 1000.0)
+        self.assertIsNone(social.talk("ana", self._rows(41), 1100.0))
+        event = social.talk("ana", self._rows(42), 1000.0 + social.GAIN_EVERY + 5)
+        self.assertEqual((event["kind"], event["n"], event["gain"]), ("gain", 42, 2))
+
+    def test_milestone_ignores_throttle(self):
+        social.talk("ana", self._rows(98), 1000.0)
+        event = social.talk("ana", self._rows(101), 1010.0)
+        self.assertEqual((event["kind"], event["n"]), ("milestone", 100))
+
+    def test_decrease_and_quiet_stay_silent(self):
+        social.talk("ana", self._rows(50), 1000.0)
+        self.assertIsNone(social.talk("ana", self._rows(49), 1100.0))
+        self.profile["social_quiet"] = True
+        self.assertIsNone(social.talk("ana", self._rows(80), 1200.0))
+
+    def test_quiet_hours(self):
+        self.assertTrue(social._quiet("22:00-07:00", datetime(2026, 1, 1, 23, 30).timestamp()))
+        self.assertFalse(social._quiet("22:00-07:00", datetime(2026, 1, 1, 12, 0).timestamp()))
+        self.assertFalse(social._quiet("boh", 1.0))
 
 
 class WidgetFilesTest(unittest.TestCase):

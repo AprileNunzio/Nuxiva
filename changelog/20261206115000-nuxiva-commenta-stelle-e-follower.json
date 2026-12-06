@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "title": {
+    "it": "Nuxiva commenta a voce stelle e follower",
+    "en": "Nuxiva comments on stars and followers out loud",
+    "fr": "Nuxiva commente à voix haute étoiles et abonnés",
+    "es": "Nuxiva comenta en voz alta estrellas y seguidores"
+  },
+  "features": [
+    {
+      "it": "Quando stelle GitHub o follower aumentano Nuxiva ti fa i complimenti a voce, festeggia i traguardi (10, 100, 1000…) e ogni tanto fa il punto. Rispetta gli orari di silenzio e si spegne con l'opzione in Persone.",
+      "en": "When GitHub stars or followers grow Nuxiva congratulates you out loud, celebrates milestones (10, 100, 1000…) and now and then gives a recap. It respects quiet hours and can be switched off in People.",
+      "fr": "Quand les étoiles GitHub ou les abonnés augmentent, Nuxiva te félicite à voix haute, fête les paliers (10, 100, 1000…) et fait de temps en temps le point. Il respecte les heures de silence et se désactive dans Personnes.",
+      "es": "Cuando suben las estrellas de GitHub o los seguidores, Nuxiva te felicita en voz alta, celebra los hitos (10, 100, 1000…) y de vez en cuando hace un resumen. Respeta las horas de silencio y se desactiva en Personas."
+    }
+  ],
+  "fixes": []
+}

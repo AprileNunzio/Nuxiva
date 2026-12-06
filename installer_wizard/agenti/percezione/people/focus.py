@@ -103,5 +103,12 @@ def social_card() -> dict | None:
     who = _who(slug)
     if not who:
         return None
-    items = social.snapshot(slug, time.time())
-    return {"person": who, "items": items} if items else None
+    now = time.time()
+    items = social.snapshot(slug, now)
+    if not items:
+        return None
+    card = {"person": who, "items": items}
+    spoken = social.talk(slug, items, now)
+    if spoken:
+        card["talk"] = spoken
+    return card

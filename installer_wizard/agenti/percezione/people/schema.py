@@ -179,6 +179,7 @@ SECTIONS = [
     ]},
     {"id": "social", "title": "Social e GitHub", "icon": "📈", "fields": [
         {"key": "social_enabled", "label": "Mostra i widget con follower e stelle quando sono davanti al display", "type": "bool"},
+        {"key": "social_quiet", "label": "Non commentare a voce stelle e follower (niente complimenti parlati)", "type": "bool"},
         {"key": "social_accounts", "label": "Profili e progetti da seguire", "type": "list", "fields": [
             {"key": "network", "label": "Servizio", "type": "select", "options": ["github", "facebook", "instagram", "x"],
              "labels": {"github": "GitHub (stelle del repository)", "facebook": "Facebook (follower della pagina)",

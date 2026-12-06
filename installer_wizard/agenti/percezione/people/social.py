@@ -4,7 +4,7 @@ import logging
 import os
 import re
 import time
-from datetime import date
+from datetime import date, datetime
 
 import httpx
 
@@ -25,6 +25,10 @@ GRAPH_VERSION = "v21.0"
 MAX_ACCOUNTS = 8
 MAX_ENTRIES = 256
 MAX_BACKOFF = 3600
+MILESTONES = (10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000)
+GAIN_EVERY = 1200
+RECAP_EVERY = 4 * 3600
+QUIET = re.compile(r"^\s*(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})\s*$")
 TIMEOUT = httpx.Timeout(10.0, connect=5.0)
 MAX_BODY = 262144
 USER_AGENT = "Nuxiva-Social/1.0"
@@ -62,12 +66,12 @@ def _load() -> None:
         net, _, target = str(key).partition(":")
         if net in NETWORKS and isinstance(item, dict) and clean_target(net, target):
             _entries[key] = {"value": _int(item.get("value")), "extra": _extra(item.get("extra")), "label": str(item.get("label") or "")[:80],
-                             "at": _num(item.get("at")), "day": str(item.get("day") or "")[:10], "base": _int(item.get("base")),
+                             "at": _num(item.get("at")), "day": str(item.get("day") or "")[:10], "base": _int(item.get("base")), "told": _int(item.get("told")),
                              "state": "ok" if item.get("value") is not None else "loading", "next": 0.0, "fails": 0, "etag": ""}
 
 
 def _save() -> None:
-    payload = {k: {f: v[f] for f in ("value", "extra", "label", "at", "day", "base")} for k, v in _entries.items() if v.get("value") is not None}
+    payload = {k: {f: v[f] for f in ("value", "extra", "label", "at", "day", "base", "told")} for k, v in _entries.items() if v.get("value") is not None}
     tmp = STATS_FILE.with_suffix(".tmp")
     try:
         STATS_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -98,7 +102,7 @@ def _entry(key: str) -> dict:
         if len(_entries) >= MAX_ENTRIES:
             oldest = min(_entries, key=lambda k: _entries[k]["at"])
             _entries.pop(oldest, None)
-        _entries[key] = {"value": None, "extra": {}, "label": "", "at": 0.0, "day": "", "base": None, "state": "loading", "next": 0.0, "fails": 0, "etag": ""}
+        _entries[key] = {"value": None, "extra": {}, "label": "", "at": 0.0, "day": "", "base": None, "told": None, "state": "loading", "next": 0.0, "fails": 0, "etag": ""}
     return _entries[key]
 
 
@@ -235,3 +239,65 @@ def snapshot(slug: str, now: float | None = None) -> list[dict]:
         rows.append({"network": acc["network"], "target": acc["target"], "label": entry["label"] or acc["target"], "value": entry["value"],
                      "gain": gain, "extra": entry["extra"], "state": entry["state"], "at": entry["at"] or None})
     return rows
+
+
+_talk_at: dict[str, float] = {}
+_serial = 0
+
+
+def _quiet(spec, now: float) -> bool:
+    match = QUIET.match(str(spec or ""))
+    if not match:
+        return False
+    a, b, c, d = (int(x) for x in match.groups())
+    if a > 23 or c > 23 or b > 59 or d > 59:
+        return False
+    start, end, cur = a * 60 + b, c * 60 + d, datetime.fromtimestamp(now).hour * 60 + datetime.fromtimestamp(now).minute
+    if start == end:
+        return False
+    return start <= cur < end if start < end else cur >= start or cur < end
+
+
+def _event(kind: str, row: dict, n: int, gain: int | None, now: float) -> dict:
+    global _serial
+    _serial += 1
+    return {"id": f"{int(now)}-{_serial}", "kind": kind, "network": row["network"], "label": row["label"][:60], "n": n, "gain": gain}
+
+
+def talk(slug: str, rows: list[dict], now: float | None = None) -> dict | None:
+    now = time.time() if now is None else now
+    profile = people.load(slug) if slug else None
+    if not profile or profile.get("social_quiet") or _quiet(profile.get("quiet_hours"), now):
+        for row in rows:
+            entry = _entries.get(_key(row["network"], row["target"]))
+            if entry and entry["value"] is not None:
+                entry["told"] = entry["value"]
+        return None
+    live = [r for r in rows if r["value"] is not None and r["state"] in ("ok", "stale")]
+    milestones, gains = [], []
+    for row in live:
+        entry = _entries[_key(row["network"], row["target"])]
+        told, value = entry["told"], row["value"]
+        if told is None or value < told:
+            entry["told"] = value
+            continue
+        crossed = [m for m in MILESTONES if told < m <= value]
+        if crossed:
+            milestones.append((max(crossed), row, entry, value - told))
+        elif value > told and now - _talk_at.get(slug, 0.0) >= GAIN_EVERY:
+            gains.append((value - told, row, entry))
+    if milestones:
+        n, row, entry, gain = max(milestones, key=lambda m: m[0])
+        entry["told"] = row["value"]
+        _talk_at[slug] = now
+        return _event("milestone", row, n, gain, now)
+    if gains:
+        gain, row, entry = max(gains, key=lambda g: g[0])
+        entry["told"] = row["value"]
+        _talk_at[slug] = now
+        return _event("gain", row, row["value"], gain, now)
+    if live and now - _talk_at.get(slug, 0.0) >= RECAP_EVERY:
+        row = max(live, key=lambda r: r["gain"] or 0)
+        _talk_at[slug] = now
+        return _event("recap_gain" if (row["gain"] or 0) > 0 else "recap_flat", row, row["value"], row["gain"], now)
+    return None

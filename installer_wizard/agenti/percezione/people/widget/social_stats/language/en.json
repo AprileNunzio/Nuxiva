@@ -26,6 +26,18 @@
     "x_posts": "posts",
     "say_stars": "Your project has {{n}} stars",
     "say_followers": "You have {{n}} followers",
-    "simple_title": "Stars and followers"
+    "simple_title": "Stars and followers",
+    "talk_milestone_0": "Congratulations! {{label}} has reached {{n}} {{unit}}, a wonderful milestone.",
+    "talk_milestone_1": "What great news! {{label}} just passed {{n}} {{unit}}. Really well done.",
+    "talk_milestone_2": "Hooray, {{n}} {{unit}} for {{label}}! Keep it up, the work is paying off.",
+    "talk_gain_0": "Good news: {{label}} is up to {{n}} {{unit}}, {{gain}} more.",
+    "talk_gain_1": "{{gain}} new {{unit}} for {{label}}, now at {{n}}. Nice work!",
+    "talk_gain_2": "Growing: {{label}} has {{n}} {{unit}}, {{gain}} more than a moment ago.",
+    "talk_recap_gain_0": "A look at the numbers: {{label}} has {{n}} {{unit}} and gained {{gain}} today. Great trend.",
+    "talk_recap_gain_1": "Today {{label}} grew by {{gain}} {{unit}} and reaches {{n}}. You are on the right track.",
+    "talk_recap_gain_2": "Welcome back! {{label}} counts {{n}} {{unit}}, {{gain}} more since this morning. Congratulations.",
+    "talk_recap_flat_0": "A look at the numbers: {{label}} has {{n}} {{unit}}. Steady today, but consistency pays off.",
+    "talk_recap_flat_1": "{{label}} counts {{n}} {{unit}}. Nothing new for now: keep sharing your work.",
+    "talk_recap_flat_2": "Here is the picture: {{n}} {{unit}} for {{label}}. Solid numbers, let's keep going."
   }
 }

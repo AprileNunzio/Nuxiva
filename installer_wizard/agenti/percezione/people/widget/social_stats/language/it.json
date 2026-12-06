@@ -26,6 +26,18 @@
     "x_posts": "post",
     "say_stars": "Il tuo progetto ha {{n}} stelle",
     "say_followers": "Hai {{n}} follower",
-    "simple_title": "Stelle e follower"
+    "simple_title": "Stelle e follower",
+    "talk_milestone_0": "Complimenti! {{label}} ha raggiunto {{n}} {{unit}}, un traguardo bellissimo.",
+    "talk_milestone_1": "Che notizia! {{label}} ha superato quota {{n}} {{unit}}. Sei davvero bravo.",
+    "talk_milestone_2": "Evviva, {{n}} {{unit}} per {{label}}! Continua così, il lavoro sta pagando.",
+    "talk_gain_0": "Ottime notizie: {{label}} è salito a {{n}} {{unit}}, {{gain}} in più.",
+    "talk_gain_1": "{{gain}} nuovi {{unit}} per {{label}}, ora sono {{n}}. Bel lavoro!",
+    "talk_gain_2": "Si cresce: {{label}} ha {{n}} {{unit}}, {{gain}} in più rispetto a poco fa.",
+    "talk_recap_gain_0": "Un'occhiata ai numeri: {{label}} ha {{n}} {{unit}} e oggi ne ha guadagnati {{gain}}. Ottimo andamento.",
+    "talk_recap_gain_1": "Oggi {{label}} è cresciuto di {{gain}} {{unit}} e arriva a {{n}}. Sei sulla strada giusta.",
+    "talk_recap_gain_2": "Bentornato! {{label}} conta {{n}} {{unit}}, {{gain}} in più da stamattina. Complimenti.",
+    "talk_recap_flat_0": "Un'occhiata ai numeri: {{label}} ha {{n}} {{unit}}. Oggi è tutto stabile, ma la costanza paga.",
+    "talk_recap_flat_1": "{{label}} conta {{n}} {{unit}}. Nessuna novità per ora: continua a condividere il tuo lavoro.",
+    "talk_recap_flat_2": "Ecco il punto: {{n}} {{unit}} per {{label}}. Sono numeri solidi, andiamo avanti."
   }
 }
