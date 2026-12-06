@@ -15,6 +15,11 @@
     "say_on_other": "{{n}} lumières sont allumées",
     "say_waste_one": "Lumières allumées dans une pièce vide",
     "say_waste_other": "Lumières allumées dans {{n}} pièces vides",
-    "simple_title": "Quelles lumières sont allumées ?"
+    "simple_title": "Quelles lumières sont allumées ?",
+    "all_off": "Tout éteindre",
+    "room_off": "Éteindre",
+    "rooms_one": "1 pièce",
+    "rooms_other": "{{n}} pièces",
+    "other_area": "Autres lumières"
   }
 }

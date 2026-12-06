@@ -1,20 +1,51 @@
-.w-home_lights .hl-rooms { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.w-home_lights .hl-room { display: flex; flex-direction: column; gap: 6px; animation: hl-in 0.45s ease-out both; animation-delay: calc(var(--i) * 50ms); }
-.w-home_lights .hl-area { display: flex; align-items: baseline; gap: 8px; }
-.w-home_lights .hl-area b { font-size: 13px; font-weight: 500; color: var(--text); }
-.w-home_lights .hl-area small { font-size: 11px; color: var(--text-faint); }
-.w-home_lights .hl-room.empty .hl-area small { color: var(--amber); }
-.w-home_lights .hl-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.w-home_lights .hl-pill { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.04); color: var(--text-dim); font: inherit; font-size: 12px; cursor: pointer; transition: background 0.3s, color 0.3s; }
-.w-home_lights .hl-pill i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); transition: background 0.3s, transform 0.3s; }
-.w-home_lights .hl-pill.on { color: var(--text); background: rgba(255, 196, 80, calc(0.08 + var(--lv) * 0.16)); }
-.w-home_lights .hl-pill.on i { background: #ffc450; transform: scale(1.15); }
-.w-home_lights .hl-pill.on i::after { content: ""; position: absolute; width: 10px; height: 10px; margin: 0; border-radius: 50%; background: #ffc450; opacity: 0.5; animation: hl-glow 2.4s ease-in-out infinite; }
-.w-home_lights .hl-pill small { color: var(--text-faint); }
-.w-home_lights .hl-pill:disabled { opacity: 0.6; }
-.w-home_lights .hl-pill:focus-visible { outline: 2px solid rgb(var(--tone)); outline-offset: 2px; }
-.w-home_lights .hl-scenes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.w-home_lights .hl-summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; margin-bottom: 10px;
+  border-radius: 14px; background: linear-gradient(135deg, rgba(255, 196, 80, 0.14), rgba(41, 224, 255, 0.08));
+  border: 1px solid rgba(255, 206, 102, 0.28); backdrop-filter: blur(12px); }
+.w-home_lights .hl-metric { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.w-home_lights .hl-orb { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0;
+  background: radial-gradient(circle at 35% 35%, #fff7d6, #ffc450 55%, #ff8c2b);
+  box-shadow: 0 0 14px rgba(255, 196, 80, 0.85), 0 0 28px rgba(255, 196, 80, 0.35); animation: hl-pulse 2.6s ease-in-out infinite; }
+.w-home_lights .hl-metric-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.w-home_lights .hl-metric-copy strong { font-size: 13px; font-weight: 600; color: #fff8e7; letter-spacing: 0.02em; }
+.w-home_lights .hl-metric-copy small { font-size: 11px; color: rgba(214, 236, 255, 0.72); }
+.w-home_lights .hl-master,
+.w-home_lights .hl-room-off { padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(94, 242, 255, 0.38);
+  background: rgba(6, 18, 34, 0.72); color: #dff8ff; font: 600 11px var(--font, sans-serif); cursor: pointer;
+  white-space: nowrap; transition: all 0.2s ease; }
+.w-home_lights .hl-master:hover,
+.w-home_lights .hl-room-off:hover { background: rgba(94, 242, 255, 0.2); border-color: #5ef2ff; box-shadow: 0 0 12px rgba(94, 242, 255, 0.35); }
+.w-home_lights .hl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 9px; }
+.w-home_lights .hl-card { display: flex; flex-direction: column; gap: 7px; padding: 10px 11px; border-radius: 14px;
+  background: linear-gradient(160deg, rgba(11, 22, 39, 0.82), rgba(5, 11, 22, 0.9));
+  border: 1px solid rgba(148, 163, 184, 0.18); backdrop-filter: blur(12px);
+  animation: hl-in 0.4s ease-out both; animation-delay: calc(var(--i) * 45ms); transition: border-color 0.25s, box-shadow 0.25s; }
+.w-home_lights .hl-card.is-lit { border-color: rgba(255, 196, 80, 0.36); box-shadow: inset 0 1px 0 rgba(255, 234, 179, 0.12), 0 6px 20px rgba(0, 0, 0, 0.26); }
+.w-home_lights .hl-card.empty { border-color: rgba(255, 159, 67, 0.58); box-shadow: 0 0 16px rgba(255, 159, 67, 0.18); }
+.w-home_lights .hl-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.w-home_lights .hl-toggle { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.w-home_lights .hl-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; background: rgba(148, 163, 184, 0.35); }
+.w-home_lights .hl-card.is-lit .hl-dot { background: #ffd166; box-shadow: 0 0 10px rgba(255, 209, 102, 0.9); }
+.w-home_lights .hl-room-meta { display: flex; flex-direction: column; min-width: 0; }
+.w-home_lights .hl-room-meta b { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.w-home_lights .hl-room-meta small { font-size: 10.5px; color: var(--text-faint); }
+.w-home_lights .hl-card.empty .hl-room-meta small { color: var(--amber); font-weight: 600; }
+.w-home_lights .hl-meter { height: 3px; width: 100%; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.w-home_lights .hl-meter i { display: block; height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, #ff9f43, #ffd166, #fff3c4); box-shadow: 0 0 10px rgba(255, 209, 102, 0.7); transition: width 0.35s ease; }
+.w-home_lights .hl-preview { margin: 0; font-size: 11px; color: rgba(214, 236, 255, 0.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.w-home_lights .hl-pills { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px; }
+.w-home_lights .hl-pills[hidden] { display: none; }
+.w-home_lights .hl-pill { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px; background: rgba(255, 255, 255, 0.04); color: var(--text-dim); font: inherit; font-size: 11.5px; cursor: pointer; transition: all 0.25s ease; }
+.w-home_lights .hl-pill i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.24); transition: all 0.25s ease; }
+.w-home_lights .hl-pill.on { color: #fff8e7; border-color: rgba(255, 209, 102, 0.45); background: linear-gradient(135deg, rgba(255, 196, 80, calc(0.14 + var(--lv) * 0.16)), rgba(255, 140, 43, 0.08)); }
+.w-home_lights .hl-pill.on i { background: #ffd166; box-shadow: 0 0 8px rgba(255, 209, 102, 0.9); }
+.w-home_lights .hl-pill small { color: rgba(255, 240, 204, 0.78); font-size: 10px; }
+.w-home_lights .hl-pill:disabled,
+.w-home_lights .hl-master:disabled,
+.w-home_lights .hl-room-off:disabled { opacity: 0.55; }
+.w-home_lights .hl-scenes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .w-home_lights .hl-scenes .wk-btn.done { color: var(--green); }
 @keyframes hl-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@keyframes hl-glow { 50% { transform: scale(2.2); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .w-home_lights .hl-room, .w-home_lights .hl-pill.on i::after { animation: none; } }
+@keyframes hl-pulse { 50% { box-shadow: 0 0 20px rgba(255, 196, 80, 0.95), 0 0 34px rgba(94, 242, 255, 0.3); } }
+@media (prefers-reduced-motion: reduce) { .w-home_lights .hl-card, .w-home_lights .hl-orb { animation: none; } }

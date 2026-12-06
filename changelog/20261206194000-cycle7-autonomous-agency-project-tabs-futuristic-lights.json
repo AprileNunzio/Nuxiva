@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "title": {
+    "it": "Agenzia autonoma senza blocchi manuali, tab ed eliminazione progetti su pagina 80, widget luci futuristico raggruppato",
+    "en": "Autonomous Agency execution without manual stalls, Page 80 project tabs and delete, futuristic grouped lights widget",
+    "fr": "Agence autonome sans blocage manuel, onglets et suppression de projets page 80, widget lumières futuriste groupé",
+    "es": "Agencia autónoma sin bloqueos manuales, pestañas y borrado de proyectos en página 80, widget de luces futurista agrupado"
+  },
+  "features": [
+    {
+      "it": "Aggiunte su pagina 80 le tab di filtro progetti con contatori dal vivo (Tutti, In corso, Completati, In pausa, Chiusi / Annullati) e l'eliminazione sicura con conferma a due clic (DELETE /api/agency/board/{id}), più assegnazione automatica dell'intera squadra specialista all'avvio.",
+      "en": "Added live-counted project status filter tabs on Page 80 (All, Active, Completed, Paused, Closed / Cancelled) and 2-click project deletion (DELETE /api/agency/board/{id}), plus automatic full specialist team assignment on project launch.",
+      "fr": "Ajout d'onglets de filtrage de projets avec compteurs sur la page 80, suppression sécurisée en deux clics et assignation automatique de l'équipe spécialiste.",
+      "es": "Añadidas pestañas de filtro de proyectos con contadores en página 80, borrado seguro en dos clics y asignación automática del equipo especialista."
+    },
+    {
+      "it": "Ridisegnato il widget luci accesse (home_lights) con grafica futuristica glassmorfica, raggruppamento per stanza espandibile, barra luminosa e comandi rapidi Spegni stanza / Spegni tutte; aggiunto il tool verify_web_app con blocco URL fittizi.",
+      "en": "Redesigned the active lights widget (home_lights) with futuristic glassmorphic room-grouped cards, luminous brightness bars, and quick Room Off / All Off controls; added verify_web_app tool with fake URL rejection.",
+      "fr": "Refonte du widget lumières (home_lights) avec cartes futuristes groupées par pièce et boutons Éteindre pièce / Tout éteindre ; ajout de l'outil verify_web_app.",
+      "es": "Rediseñado el widget de luces (home_lights) con tarjetas futuristas agrupadas por habitación y controles rápidos Apagar habitación / Apagar todas; añadida la herramienta verify_web_app."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Eliminati i blocchi in approvazione manuale sui normali task di codice in runner.py (restano bloccati solo comandi distruttivi sull'host), aggiunto anti-loop su write_file in agent.py e nascosto il widget di sincronizzazione Google quando non ci sono errori.",
+      "en": "Removed false manual-approval stalls on normal coding tasks in runner.py (holding only destructive host commands), added write_file anti-loop guard in agent.py, and hid the Google sync widget when healthy.",
+      "fr": "Suppression des blocages manuels injustifiés dans runner.py, ajout d'un garde-fou anti-boucle dans agent.py et masquage du widget de synchronisation Google hors erreurs.",
+      "es": "Eliminados los bloqueos de aprobación manual en runner.py, añadido anti-bucle en agent.py y ocultado el widget de sincronización Google cuando no hay errores."
+    }
+  ]
+}

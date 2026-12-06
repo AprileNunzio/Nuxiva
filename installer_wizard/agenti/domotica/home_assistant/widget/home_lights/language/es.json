@@ -15,6 +15,11 @@
     "say_on_other": "{{n}} luces están encendidas",
     "say_waste_one": "Luces encendidas en una habitación vacía",
     "say_waste_other": "Luces encendidas en {{n}} habitaciones vacías",
-    "simple_title": "¿Qué luces están encendidas?"
+    "simple_title": "¿Qué luces están encendidas?",
+    "all_off": "Apagar todas",
+    "room_off": "Apagar",
+    "rooms_one": "1 habitación",
+    "rooms_other": "{{n}} habitaciones",
+    "other_area": "Otras luces"
   }
 }

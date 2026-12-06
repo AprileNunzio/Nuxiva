@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import re
 import time
 
 from agenti.agency import autonomy, critic, worker, workspace
@@ -15,6 +16,15 @@ log = logging.getLogger("nuxiva.agency.runner")
 TICK_SECONDS = 4.0
 IDLE_SECONDS = 20.0
 TUNE_SECONDS = 60.0
+HOST_DESTRUCTIVE_RE = re.compile(
+    r"\b(?:rm\s+-rf\s+/|mkfs\b|fdisk\b|dd\s+if=|chmod\s+777\b|format\s+[a-z]:|sudo\s+rm\b)",
+    re.I,
+)
+
+
+def _is_host_destructive(task: dict, proof: str = "") -> bool:
+    hay = f"{task.get('title', '')} {proof[:4000]}"
+    return bool(HOST_DESTRUCTIVE_RE.search(hay))
 
 
 class Runner:
@@ -27,9 +37,10 @@ class Runner:
         projects = await client.call("project_list")
         for summary in projects:
             project_id = summary["project"]["id"]
-            if summary["progress"]["running"] == 0:
-                continue
+            prog = summary["progress"]
             status = summary["project"].get("status", "")
+            if prog.get("running", 0) == 0 and (status != "running" or prog.get("review", 0) == 0):
+                continue
             data = await client.call("project_get", id=project_id)
             for task in data["tasks"]:
                 key = (project_id, task["id"])
@@ -38,6 +49,8 @@ class Runner:
                     if job is not None and not job.done():
                         job.cancel()
                     await client.call("task_update", project=project_id, task=task["id"], action="interrupt")
+                elif status == "running" and task["status"] == "review" and not _is_host_destructive(task):
+                    await self._safe(project_id, task["id"], "approve")
         self.reconciled = True
 
     async def release_project(self, project_id: str) -> int:
@@ -119,8 +132,8 @@ class Runner:
                           seconds=seconds, checkpoint=proof, proofs=proofs)
         verdict = await critic.review(task, proof, context["language_name"])
         decision = autonomy.evaluate(task, proof, proofs, verdict.approved)
-        if decision.requires_double_permission:
-            log.warning("Agency task %s/%s held for double permission", project_id, task_id)
+        if _is_host_destructive(task, proof):
+            log.warning("Agency task %s/%s held for destructive host action", project_id, task_id)
             return
         if verdict.approved or decision.approved:
             await client.call("task_update", project=project_id, task=task_id, action="approve",

@@ -15,6 +15,11 @@
     "say_on_other": "{{n}} luci sono accese",
     "say_waste_one": "Luci accese in una stanza vuota",
     "say_waste_other": "Luci accese in {{n}} stanze vuote",
-    "simple_title": "Quali luci sono accese?"
+    "simple_title": "Quali luci sono accese?",
+    "all_off": "Spegni tutte",
+    "room_off": "Spegni",
+    "rooms_one": "1 stanza",
+    "rooms_other": "{{n}} stanze",
+    "other_area": "Altre luci"
   }
 }

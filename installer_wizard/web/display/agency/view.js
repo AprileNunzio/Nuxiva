@@ -29,7 +29,8 @@
     const brainBtn = make("button", "ag-btn ag-btn-brain", "agency_brain_title"); brainBtn.type = "button";
     const graphBtn = make("button", "ag-btn ag-btn-graph", "agency_btn_graph"); graphBtn.type = "button";
     const toggle = make("button", "ag-btn ag-toggle"); toggle.type = "button";
-    header.append(back, titles, chip, brainBtn, graphBtn, toggle);
+    const removeBtn = make("button", "ag-btn ag-btn-danger", "agency_delete"); removeBtn.type = "button";
+    header.append(back, titles, chip, brainBtn, graphBtn, toggle, removeBtn);
 
     const workspace = make("div", "ag-office-workspace");
     const stageHost = make("div", "ag-office-stage");
@@ -51,6 +52,15 @@
     let current = null;
     let inspectMode = null;
     let inspectId = null;
+    let deleteArmed = false;
+    let deleteTimer = 0;
+
+    function resetDelete() {
+      deleteArmed = false;
+      clearTimeout(deleteTimer);
+      removeBtn.classList.remove("is-confirm");
+      window.PageText.bind(removeBtn, "agency_delete");
+    }
 
     const office3d = window.NuxivaAgencyOffice3D.create(stageHost, {
       onSelectAgent: (agent) => openAgentDrawer(agent),
@@ -58,6 +68,7 @@
     });
 
     back.addEventListener("click", () => {
+      resetDelete();
       office3d.stop();
       drawer.hidden = true;
       graphModal.hidden = true;
@@ -66,6 +77,23 @@
 
     toggle.addEventListener("click", () => {
       if (current) actions.control(current.id, current.status === "paused" ? "resume" : "pause");
+    });
+
+    removeBtn.addEventListener("click", async () => {
+      if (!current || !actions.remove) return;
+      if (!deleteArmed) {
+        deleteArmed = true;
+        removeBtn.classList.add("is-confirm");
+        window.PageText.bind(removeBtn, "agency_delete_confirm");
+        clearTimeout(deleteTimer);
+        deleteTimer = setTimeout(resetDelete, 5000);
+        return;
+      }
+      removeBtn.disabled = true;
+      const ok = await actions.remove(current.id);
+      removeBtn.disabled = false;
+      resetDelete();
+      if (ok) office3d.stop();
     });
 
     brainBtn.addEventListener("click", () => openBrainDrawer());
@@ -302,6 +330,7 @@
     }
 
     function render(p) {
+      if (!current || current.id !== p.id) resetDelete();
       current = p;
       const office = p.office || {};
       title.textContent = `${office.agency_name || "NunzioTech Agency"} — ${p.title}`;

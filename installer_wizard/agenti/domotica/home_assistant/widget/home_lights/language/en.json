@@ -15,6 +15,11 @@
     "say_on_other": "{{n}} lights are on",
     "say_waste_one": "Lights on in an empty room",
     "say_waste_other": "Lights on in {{n}} empty rooms",
-    "simple_title": "Which lights are on?"
+    "simple_title": "Which lights are on?",
+    "all_off": "All off",
+    "room_off": "Turn off",
+    "rooms_one": "1 room",
+    "rooms_other": "{{n}} rooms",
+    "other_area": "Other lights"
   }
 }

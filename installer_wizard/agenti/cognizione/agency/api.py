@@ -17,7 +17,7 @@ admin_routes = APIRouter()
 public_routes = APIRouter()
 admin_routes.include_router(foresight_routes)
 PROJECT_ID = re.compile(r"[a-z0-9][a-z0-9_-]{0,63}")
-BOARD_CONTROLS = ("pause", "resume")
+BOARD_CONTROLS = ("pause", "resume", "cancel")
 TOOL_ACTIONS = {"retire": RETIRED, "restore": ACTIVE}
 STATUS = {"not_found": 404, "invalid": 400, "bad_request": 400, "plan": 400, "exists": 409, "too_many": 429}
 
@@ -244,6 +244,15 @@ async def board_control(project_id: str, action: str, request: Request):
     pid = _project(request, project_id)
     await _guard(request, service.control(pid, action))
     return await _guard(request, board.focus(pid))
+
+
+@public_routes.delete("/api/agency/board/{project_id}")
+async def board_delete(project_id: str, request: Request):
+    _display_write(request)
+    pid = _project(request, project_id)
+    await _guard(request, service.force_delete(pid))
+    _audit("display", pid, "deleted")
+    return await _guard(request, board.overview())
 
 
 @public_routes.post("/api/agency/board/{project_id}/tasks/{task_id}/{action}")

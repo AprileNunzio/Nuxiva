@@ -22,6 +22,7 @@ BINARY_EXTS = frozenset({".stp", ".step", ".stl", ".glb", ".gltf", ".obj", ".dxf
 STUB_RE = re.compile(r"\b(?:placeholder|todo|stub|codice\s+per|file\s+cad\s+per|esempio\s+di\s+file|contenuto\s+qui)\b", re.I)
 HTML_PLACEHOLDER_RE = re.compile(r"<!--\s*(?:inserire\s+qui|insert\s+here|todo|placeholder|aggiungi\s+qui)[^>]*-->", re.I)
 UNAVAILABLE_FRAMEWORK_RE = re.compile(r"^\s*(?:from\s+(?:flask|django|pymongo)\b|import\s+(?:flask|django|pymongo)\b)", re.I | re.M)
+FAKE_URL_RE = re.compile(r"https?://(?:www\.)?(?:example\.(?:com|org|net)|via\.placeholder\.com|placeholder\.com|placehold\.it)/", re.I)
 
 
 class ToolError(ValueError):
@@ -99,6 +100,8 @@ def _validate_artifact(path: str, content: str) -> str | None:
         return "refused writing HTML with placeholder comments (e.g. 'Inserire qui...'); write the complete production markup and UI components"
     if ext == ".py" and UNAVAILABLE_FRAMEWORK_RE.search(content):
         return "refused importing flask/django/pymongo (not installed in offline sandbox); use Python stdlib http.server + sqlite3 or fastapi so tests run offline"
+    if ext in (".py", ".html", ".htm", ".js", ".css") and FAKE_URL_RE.search(content):
+        return "refused fake external URL (example.com/placeholder.com); use inline SVG artwork or local /static/ assets"
     return None
 
 
@@ -151,6 +154,14 @@ async def _refine_3d_cad(ctx: Context, args: dict) -> str:
     summary = ", ".join(manifest.get("files") or [])
     return (f"refined 3D CAD assembly '{manifest['title']}' ({manifest['parts_count']} parts, "
             f"engine={manifest['engine']}, stage={manifest['stage']}): {summary}")
+
+
+async def _verify_web_app(ctx: Context, args: dict) -> str:
+    from agenti.agency import web_verify
+    ok, report = await web_verify.verify_project(ctx.folder)
+    summary = json.dumps(report, ensure_ascii=False)
+    ctx.checks.append({"check": "verify_web_app", "entry": "", "exit_code": 0 if ok else 1, "output": summary[-1500:]})
+    return f"exit code {0 if ok else 1}\n{summary}"
 
 
 async def _check(ctx: Context, args: dict) -> str:
@@ -220,6 +231,8 @@ BASE_TOOLS: dict[str, Tool] = {tool.name: tool for tool in (
          {"directory": "optional relative directory, default cad", "detail_level": "2 or 3"}, "write", _refine_3d_cad),
     Tool("run_check", "Run a check in an offline sandbox: " + ", ".join(checks.names()) + ". 'entry' is the file for *_run checks.",
          {"check": "python_tests", "entry": "optional file"}, "execute", _check),
+    Tool("verify_web_app", "Verify a web/e-commerce project end-to-end: validates HTML/CSS/JS local assets, JS syntax, zero fake URLs/placeholders, starts server.py on localhost, and tests GET / and /api/* JSON endpoints.",
+         {}, "execute", _verify_web_app),
     Tool("forge_tool", "Create a new reusable pure-Python tool when none of the existing ones fits; it is tested in a "
          "sandbox and then callable as x_<name> by every agent.",
          {"name": "lowercase_identifier", "purpose": "what it must compute", "example": "an example input and output"},

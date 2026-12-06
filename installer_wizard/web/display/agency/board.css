@@ -24,6 +24,16 @@ body.agency-open .hud > :not(.dock) { visibility: hidden; }
   color: var(--text); font: 500 13px var(--font, sans-serif); cursor: pointer; transition: background 0.2s, box-shadow 0.2s; }
 .ag-btn-sm { min-height: 30px; padding: 0 12px; font-size: 12px; }
 .ag-btn-brain { border-color: #38bdf8; background: rgba(14, 165, 233, 0.18); color: #e0f2fe; }
+.ag-btn-danger { border-color: rgba(244, 63, 94, 0.55); background: rgba(136, 19, 55, 0.25); color: #fecdd3; }
+.ag-btn-danger:hover, .ag-btn-danger.is-confirm { background: rgba(225, 29, 72, 0.55); border-color: #fb7185; box-shadow: 0 0 18px rgba(244, 63, 94, 0.45); }
+.ag-tabs { position: relative; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px clamp(14px, 3vw, 32px);
+  background: rgba(3, 10, 22, 0.68); border-bottom: 1px solid rgba(41, 224, 255, 0.16); backdrop-filter: blur(10px); }
+.ag-tab { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.25); background: rgba(8, 19, 36, 0.62); color: var(--text-dim);
+  font: 500 12px var(--font, sans-serif); cursor: pointer; transition: all 0.2s ease; }
+.ag-tab:hover { border-color: rgba(41, 224, 255, 0.5); color: var(--text); }
+.ag-tab.is-active { border-color: #29e0ff; background: rgba(41, 224, 255, 0.18); color: #e6fbff; box-shadow: 0 0 14px rgba(41, 224, 255, 0.25); }
+.ag-tab-count { padding: 1px 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); font: 600 10px var(--mono); color: inherit; }
 .ag-btn:hover, .ag-btn:focus-visible { background: rgba(41, 224, 255, 0.2); box-shadow: 0 0 16px rgba(41, 224, 255, 0.35); outline: none; }
 .ag-btn[hidden] { display: none; }
 .ag-planets { position: absolute; inset: 0; z-index: 1; pointer-events: none; }

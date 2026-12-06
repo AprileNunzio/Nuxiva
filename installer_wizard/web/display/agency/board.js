@@ -2,7 +2,14 @@
   const D = window.NuxivaDisplay;
   const T = (key, params) => window.PageText.t("web/display", key, params);
   const POLL_MS = 3000, IDLE_POLL_MS = 15000;
-  const st = { open: false, focus: null, timer: 0, data: null, offline: false, seq: 0 };
+  const st = { open: false, focus: null, timer: 0, data: null, offline: false, seq: 0, filter: "all" };
+  const TABS = [
+    { id: "all", key: "agency_tab_all", match: () => true },
+    { id: "active", key: "agency_tab_active", match: (p) => !p.archived && ["running", "planning", "waiting_user"].includes(p.status) },
+    { id: "completed", key: "agency_tab_completed", match: (p) => !p.archived && ["completed", "done"].includes(p.status) },
+    { id: "paused", key: "agency_tab_paused", match: (p) => !p.archived && p.status === "paused" },
+    { id: "closed", key: "agency_tab_closed", match: (p) => p.archived || ["cancelled", "failed"].includes(p.status) },
+  ];
   const root = document.getElementById("agency-board");
   if (!D || !root) return;
 
@@ -22,10 +29,34 @@
   const tools = make("span", "ag-chip ag-tools");
   const close = make("button", "ag-btn ag-close", "agency_close"); close.type = "button";
   head.append(titles, agents, tools, close);
+  const tabsBar = make("nav", "ag-tabs");
+  tabsBar.setAttribute("role", "tablist");
+  const tabButtons = {};
+  TABS.forEach((tab) => {
+    const btn = make("button", `ag-tab${tab.id === st.filter ? " is-active" : ""}`);
+    btn.type = "button";
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", String(tab.id === st.filter));
+    const label = make("span", "", tab.key);
+    const count = make("small", "ag-tab-count");
+    count.textContent = "0";
+    btn.append(label, count);
+    btn.addEventListener("click", () => {
+      st.filter = tab.id;
+      Object.entries(tabButtons).forEach(([id, entry]) => {
+        const active = id === st.filter;
+        entry.btn.classList.toggle("is-active", active);
+        entry.btn.setAttribute("aria-selected", String(active));
+      });
+      if (st.data) renderOverview(st.data);
+    });
+    tabsBar.appendChild(btn);
+    tabButtons[tab.id] = { btn, count, match: tab.match };
+  });
   const planets = make("div", "ag-planets");
   const notice = make("p", "ag-notice");
   const hint = make("p", "ag-hint", "agency_hint");
-  galaxyBox.append(head, planets, notice, hint);
+  galaxyBox.append(head, tabsBar, planets, notice, hint);
   const viewRoot = make("section", "ag-view"); viewRoot.hidden = true;
   root.append(sky, galaxyBox, viewRoot);
 
@@ -33,6 +64,7 @@
   const view = window.NuxivaAgencyView.create(viewRoot, {
     back: () => backToGalaxy(),
     control: (id, action) => control(id, action),
+    remove: (id) => removeProject(id),
     taskAction: (projectId, taskId, action, payload) => taskAction(projectId, taskId, action, payload),
     answerQuestion: (projectId, questionId, answer) => answerQuestion(projectId, questionId, answer),
   });
@@ -46,12 +78,19 @@
 
   function renderOverview(data) {
     st.data = data;
+    const all = Array.isArray(data.projects) ? data.projects : [];
     window.PageText.bind(agents, "agency_agents", { running: data.agents.running, parallel: data.agents.parallel });
     window.PageText.bind(tools, "agency_tools", { n: data.tools });
-    galaxy.update(data.projects);
-    notice.hidden = data.projects.length > 0 && !st.offline;
+    Object.values(tabButtons).forEach((entry) => {
+      entry.count.textContent = String(all.filter(entry.match).length);
+    });
+    const activeTab = tabButtons[st.filter] || tabButtons.all;
+    const visible = all.filter(activeTab.match);
+    galaxy.update(visible);
+    notice.hidden = visible.length > 0 && !st.offline;
     if (st.offline) window.PageText.bind(notice, "agency_offline");
-    else if (!data.projects.length) window.PageText.bind(notice, "agency_empty");
+    else if (!all.length) window.PageText.bind(notice, "agency_empty");
+    else if (!visible.length) window.PageText.bind(notice, "agency_tab_empty");
   }
 
   async function refresh() {
@@ -108,6 +147,17 @@
   async function control(id, action) {
     try { view.render(await request(`/api/agency/board/${encodeURIComponent(id)}/${action}`, { method: "POST", body: "{}" })); return true; }
     catch (err) { return false; }
+  }
+
+  async function removeProject(id) {
+    try {
+      const overview = await request(`/api/agency/board/${encodeURIComponent(id)}`, { method: "DELETE" });
+      backToGalaxy();
+      renderOverview(overview);
+      return true;
+    } catch (err) {
+      return false;
+    }
   }
 
   async function taskAction(projectId, taskId, action, payload = {}) {

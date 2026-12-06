@@ -6,7 +6,7 @@ from agenti.agency import cognition, prompts, tools
 from agenti.agency.text import clean, estimate_tokens
 from agenti.brain import llm
 
-MAX_STEPS = 14
+MAX_STEPS = 10
 STEP_TOKENS = 3000
 HISTORY_CHARS = 14000
 ARG_PREVIEW = 300
@@ -62,6 +62,7 @@ async def _run_batch(ctx: tools.Context, raw_batch: list) -> list[dict]:
 async def act(brief: dict, task: dict, ctx: tools.Context) -> Outcome:
     history: list[dict] = []
     tokens = 0
+    last_write_path = ""
     for step in range(1, MAX_STEPS + 1):
         prompt = prompts.act(brief, task, tools.manifest(), _history(history), step, MAX_STEPS)
         reply = await llm.generate(prompt, as_json=True, max_tokens=STEP_TOKENS, temperature=0.2, kind="deep",
@@ -72,11 +73,23 @@ async def act(brief: dict, task: dict, ctx: tools.Context) -> Outcome:
             return Outcome(clean(data["final"], 20000), tokens, step)
         if isinstance(data.get("batch"), list) and data.get("batch"):
             batch_res = await _run_batch(ctx, data["batch"])
+            last_write_path = ""
             history.append({"step": step, "thought": clean(data.get("thought"), 600), "batch": batch_res})
             continue
+        tool_name = data.get("tool")
         args = data.get("args") if isinstance(data.get("args"), dict) else {}
-        observation = await tools.call(ctx, data.get("tool"), args)
-        history.append({"step": step, "thought": clean(data.get("thought"), 600), "tool": data.get("tool"),
+        observation = await tools.call(ctx, tool_name, args)
+        if tool_name == "write_file" and isinstance(args.get("path"), str):
+            written_path = args["path"].strip()
+            if written_path and written_path == last_write_path and not observation.startswith("error:"):
+                observation += " (note: you already wrote this exact file; run verify_web_app/run_check or return final summary now)"
+            last_write_path = written_path
+        else:
+            last_write_path = ""
+        history.append({"step": step, "thought": clean(data.get("thought"), 600), "tool": tool_name,
                         "args": _preview(args), "observation": observation})
+    if ctx.written:
+        summary = "Delivered files: " + ", ".join(ctx.written)
+        return Outcome(summary, tokens, MAX_STEPS)
     return Outcome("", tokens, MAX_STEPS)
 

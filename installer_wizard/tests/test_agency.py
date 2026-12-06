@@ -49,7 +49,11 @@ class FakeAgency:
         return getattr(self, op)(**fields)
 
     def project_create(self, id, title, goal, workspace, budget):
-        self.projects[id] = {"project": {"id": id, "title": title, "status": "planning"}, "tasks": [], "folder": workspace}
+        self.projects[id] = {"project": {"id": id, "title": title, "status": "planning", "assignees": []}, "tasks": [], "folder": workspace}
+        return self.projects[id]
+
+    def project_assign(self, id, agents):
+        self.projects[id]["project"]["assignees"] = list(agents)
         return self.projects[id]
 
     def project_plan(self, id, tasks, **kwargs):
@@ -201,7 +205,7 @@ class ServiceTest(AgencyCase):
         detail = self.start_project()
         self.assertEqual(detail["project"]["status"], "running")
         ops = [op for op, _ in self.fake.calls]
-        self.assertEqual(ops, ["project_create", "project_plan"])
+        self.assertEqual(ops, ["project_create", "project_plan", "project_assign"])
         tasks = self.fake.calls[1][1]["tasks"]
         self.assertIn("checkout", [t["id"] for t in tasks])
         folders = list((self.tmp / "condivisa" / "09 Progetti").iterdir())

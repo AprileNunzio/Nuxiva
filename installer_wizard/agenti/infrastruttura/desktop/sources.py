@@ -93,7 +93,10 @@ def person_checkup() -> dict | None:
 
 def person_sync() -> dict | None:
     from agenti.people.focus import sync_card
-    return sync_card()
+    card = sync_card()
+    if not isinstance(card, dict) or not card.get("errors"):
+        return None
+    return card
 
 
 def person_social() -> dict | None:

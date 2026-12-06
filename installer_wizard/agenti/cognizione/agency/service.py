@@ -61,8 +61,28 @@ async def start(goal: str, lang: str) -> dict:
     detail = await client.call("project_plan", id=project_id, tasks=[t.spec() for t in blueprint.tasks],
                                decisions=[d.spec() for d in blueprint.decisions],
                                questions=[q.spec() for q in blueprint.questions])
-    store.event("INFO", f"Agency project {project_id} planned with {len(blueprint.tasks)} tasks", "agency")
+    assigned = _team_assignees(blueprint, specialists)
+    if assigned:
+        try:
+            await client.call("project_assign", id=project_id, agents=assigned)
+        except (AgencyUnavailable, AgencyRejected, AttributeError):
+            pass
+    store.event("INFO", f"Agency project {project_id} planned with {len(blueprint.tasks)} tasks and {len(assigned)} agents", "agency")
     return detail
+
+
+def _team_assignees(blueprint, specialists) -> list[str]:
+    names: list[str] = []
+    for role in blueprint.roles:
+        rid = str(getattr(role, "id", "") or "").strip().lower()
+        if rid and AGENT_ID.fullmatch(rid) and rid not in names:
+            names.append(rid)
+    items = specialists.get("specialists") if isinstance(specialists, dict) else (specialists if isinstance(specialists, list) else [])
+    for item in items or []:
+        sid = str(item.get("id") or item.get("role") or "" if isinstance(item, dict) else item).strip().lower()
+        if sid and AGENT_ID.fullmatch(sid) and sid not in names:
+            names.append(sid)
+    return names[:MAX_ASSIGNEES]
 
 
 async def launch(goal: str, lang: str) -> None:
@@ -138,6 +158,19 @@ async def delete(project_id: str, confirm: str) -> dict:
     result = await client.call("project_delete", id=project_id, confirm=confirm)
     memory.forget(project_id)
     return result
+
+
+async def force_delete(project_id: str) -> dict:
+    try:
+        current = await client.call("project_get", id=project_id)
+        status = str((current.get("project") or {}).get("status") or "")
+        if status in ("running", "planning", "waiting_user"):
+            await control(project_id, "pause")
+    except (AgencyUnavailable, AgencyRejected):
+        pass
+    from agenti.agency.runner import runner
+    await runner.release_project(project_id)
+    return await delete(project_id, project_id)
 
 
 async def review(project_id: str, task_id: str, action: str, feedback: str = "") -> dict:
