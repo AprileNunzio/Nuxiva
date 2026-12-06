@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "title": {
+    "it": "Fix lettura query_params su richieste ASGI prive di query_string",
+    "en": "Fix query_params lookup on ASGI requests omitting query_string",
+    "fr": "Correction de la lecture query_params sur les requêtes ASGI sans query_string",
+    "es": "Corrección de lectura query_params en peticiones ASGI sin query_string"
+  },
+  "fixes": [
+    {
+      "it": "Resa sicura l'estrazione del dispositivo satellite in snapshot.py e display_api.py quando uno scope ASGI sintetico non include query_string, risolvendo l'unico test fallito in CI (test_display_events).",
+      "en": "Guarded satellite device extraction in snapshot.py and display_api.py when a synthetic ASGI scope omits query_string, fixing the single CI failure in test_display_events.",
+      "fr": "Sécurisation de la lecture du paramètre satellite dans snapshot.py et display_api.py lorsqu'un scope ASGI omet query_string.",
+      "es": "Protegida la lectura del parámetro de satélite en snapshot.py y display_api.py cuando un scope ASGI omite query_string."
+    }
+  ]
+}

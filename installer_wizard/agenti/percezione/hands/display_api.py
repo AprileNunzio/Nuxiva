@@ -82,7 +82,8 @@ async def display_events(request: Request):
 
 
 def _request_device(request: Request) -> str:
-    raw = str(request.query_params.get("device") or request.query_params.get("node") or request.headers.get("x-nuxiva-device") or "").strip()
+    params = request.query_params if "query_string" in getattr(request, "scope", {}) else {}
+    raw = str(params.get("device") or params.get("node") or request.headers.get("x-nuxiva-device") or "").strip()
     if raw and TOKEN.match(raw):
         return raw
     return "kiosk"

@@ -222,7 +222,8 @@ def shared_snapshot(admin: bool, remote: RemoteScope = False) -> tuple[dict, str
 def _request_device(request: Request | None) -> str | None:
     if request is None:
         return None
-    raw = str(request.query_params.get("device") or request.query_params.get("node") or request.headers.get("x-nuxiva-device") or "").strip()
+    params = request.query_params if "query_string" in getattr(request, "scope", {}) else {}
+    raw = str(params.get("device") or params.get("node") or request.headers.get("x-nuxiva-device") or "").strip()
     if raw and len(raw) <= 64 and all(c.isalnum() or c in "_.:-" for c in raw):
         return raw
     return None
