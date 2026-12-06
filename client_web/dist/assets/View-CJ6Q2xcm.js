@@ -1,1 +1,0 @@
-import"./rolldown-runtime-XKyaHtl9.js";import{c as e,r as t}from"./I18nContext-CuGc2mAL.js";import{t as n}from"./neural_mesh-D45rmN8S.js";e();var r=t(),i=()=>(0,r.jsx)(n,{onOpenCore:()=>window.NuxivaOS.openWindow({appId:`features_hub`}),onOpenNeuron:e=>window.NuxivaOS.openWindow({appId:`node_apps/console`,targetNodeId:e.id,initialPayload:{name:e.name}})});export{i as View};
