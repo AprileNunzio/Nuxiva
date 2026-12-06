@@ -1,0 +1,1 @@
+import"./useResource-g8DokA0s.js";
