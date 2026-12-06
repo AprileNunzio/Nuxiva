@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "title": {
+    "it": "Rotazione widget più stabile",
+    "en": "More stable widget rotation",
+    "fr": "Rotation des widgets plus stable",
+    "es": "Rotación de widgets más estable"
+  },
+  "fixes": [
+    {
+      "it": "Controlli di qualità sul codice che gestisce la coda dei widget della pagina 80, senza cambiare il comportamento.",
+      "en": "Quality checks on the code that manages the page 80 widget queue, with no change in behavior.",
+      "fr": "Contrôles de qualité du code qui gère la file des widgets de la page 80, sans changer le comportement.",
+      "es": "Controles de calidad del código que gestiona la cola de widgets de la página 80, sin cambiar el comportamiento."
+    }
+  ]
+}
