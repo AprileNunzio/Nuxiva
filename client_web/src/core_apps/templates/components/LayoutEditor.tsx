@@ -1,24 +1,8 @@
 import React, { useState } from 'react';
-import {
-  CATEGORIES,
-  Category,
-  DEVICES,
-  Device,
-  Layout,
-  MODES,
-  Mode,
-  PREVIEW,
-  PRESETS,
-  Side,
-  WidgetInfo,
-  defaultLayout,
-  moveCategory,
-  setMode,
-  setOverride,
-  switchPreset,
-  zoneOf,
-} from '../data/templateApi';
+import { CATEGORIES, CORE, Category, DEVICES, Device, Layout, MODES, PRESETS, Side, WidgetInfo, applyPreset, defaultLayout, moveCategory, setMode, setOverride, zoneOf } from '../data/templateApi';
+import { AreaInspector } from './AreaInspector';
 import { CategoryChip } from './CategoryChip';
+import { GridCanvas } from './GridCanvas';
 import { WidgetOverrides } from './WidgetOverrides';
 
 type Translate = (key: string, params?: Record<string, string | number>) => string;
@@ -37,20 +21,16 @@ const isCategory = (v: string): v is Category => (CATEGORIES as readonly string[
 export const LayoutEditor: React.FC<Props> = ({ layout, widgets, onChange, t }) => {
   const [device, setDevice] = useState<Device>('desktop');
   const [selected, setSelected] = useState<Category | null>(null);
+  const [area, setArea] = useState('');
   const [over, setOver] = useState<string | null>(null);
   const side = layout[device];
-  const zones = PRESETS[device][side.preset];
+  const zones = side.areas.filter((a) => a.id !== CORE).map((a) => a.id);
 
   const update = (next: Side) => onChange({ ...layout, [device]: next });
   const place = (category: Category, zone: string, index?: number) => update(moveCategory(side, category, zone === HIDDEN ? null : zone, index));
   const hidden = CATEGORIES.filter((c) => !zoneOf(side, c));
+  const mode = (category: Category) => side.zones[zoneOf(side, category)]?.find((i) => i.c === category)?.m ?? 'std';
 
-  const dropOn = (zone: string) => (event: React.DragEvent) => {
-    event.preventDefault();
-    setOver(null);
-    const value = event.dataTransfer.getData(DRAG_TYPE);
-    if (isCategory(value)) place(value, zone);
-  };
   const zoneProps = (zone: string) => ({
     onDragOver: (event: React.DragEvent) => {
       if (event.dataTransfer.types.includes(DRAG_TYPE)) {
@@ -59,16 +39,19 @@ export const LayoutEditor: React.FC<Props> = ({ layout, widgets, onChange, t }) 
       }
     },
     onDragLeave: () => setOver((cur) => (cur === zone ? null : cur)),
-    onDrop: dropOn(zone),
+    onDrop: (event: React.DragEvent) => {
+      event.preventDefault();
+      setOver(null);
+      const value = event.dataTransfer.getData(DRAG_TYPE);
+      if (isCategory(value)) place(value, zone);
+    },
   });
-  const mode = (category: Category): Mode => side.zones[zoneOf(side, category)]?.find((i) => i.c === category)?.m ?? 'std';
 
-  const move = (category: Category, zone: string, delta: number) => {
+  const shift = (category: Category, zone: string, delta: number) => {
     const list = side.zones[zone] ?? [];
     const at = list.findIndex((i) => i.c === category);
     const to = at + delta;
-    if (at < 0 || to < 0 || to >= list.length) return;
-    update(moveCategory(side, category, zone, to));
+    if (at >= 0 && to >= 0 && to < list.length) update(moveCategory(side, category, zone, to));
   };
 
   const chip = (category: Category, zone: string) => (
@@ -84,7 +67,7 @@ export const LayoutEditor: React.FC<Props> = ({ layout, widgets, onChange, t }) 
       onSelect={() => setSelected(selected === category ? null : category)}
       onMode={(m) => update(setMode(side, category, m))}
       onMove={(z) => place(category, z)}
-      onShift={(d) => move(category, zone, d)}
+      onShift={(d) => shift(category, zone, d)}
     />
   );
 
@@ -98,7 +81,10 @@ export const LayoutEditor: React.FC<Props> = ({ layout, widgets, onChange, t }) 
               type="button"
               role="tab"
               aria-selected={d === device}
-              onClick={() => setDevice(d)}
+              onClick={() => {
+                setDevice(d);
+                setArea('');
+              }}
               className={`min-h-[2.5rem] rounded-lg px-4 text-sm transition focus-visible:ring-2 focus-visible:ring-cyan-400/40 ${d === device ? 'bg-cyan-400 font-semibold text-slate-950' : 'text-slate-300'}`}
             >
               {t(`layout_${d}`)}
@@ -106,12 +92,13 @@ export const LayoutEditor: React.FC<Props> = ({ layout, widgets, onChange, t }) 
           ))}
         </div>
         <label className="flex items-center gap-2 text-sm text-on-surface-variant">
-          {t('layout_scheme')}
+          {t('layout_start_from')}
           <select
-            value={side.preset}
-            onChange={(e) => update(switchPreset(device, side, e.target.value))}
+            value=""
+            onChange={(e) => e.target.value && update(applyPreset(device, side, e.target.value))}
             className="min-h-[2.5rem] rounded-xl border border-slate-700 bg-slate-950/70 px-3 text-sm text-slate-100 focus-visible:ring-2 focus-visible:ring-cyan-400/40"
           >
+            <option value="">{t('layout_pick_scheme')}</option>
             {Object.keys(PRESETS[device]).map((p) => (
               <option key={p} value={p}>
                 {t(`preset_${p}`)}
@@ -119,38 +106,23 @@ export const LayoutEditor: React.FC<Props> = ({ layout, widgets, onChange, t }) 
             ))}
           </select>
         </label>
-        <button
-          type="button"
-          onClick={() => onChange(defaultLayout())}
-          className="ml-auto min-h-[2.5rem] rounded-xl border border-slate-700 px-3 text-sm text-slate-300 focus-visible:ring-2 focus-visible:ring-cyan-400/40"
-        >
+        <button type="button" onClick={() => onChange(defaultLayout())} className="ml-auto min-h-[2.5rem] rounded-xl border border-slate-700 px-3 text-sm text-slate-300 focus-visible:ring-2 focus-visible:ring-cyan-400/40">
           {t('layout_reset')}
         </button>
       </div>
+      <GridCanvas
+        side={side}
+        selected={area}
+        aspect={device === 'desktop' ? '16 / 9' : '9 / 16'}
+        t={t}
+        onSelect={setArea}
+        onChange={update}
+        zoneProps={zoneProps}
+        highlight={over}
+        renderZone={(id) => side.zones[id]?.map((i) => chip(i.c, id))}
+      />
+      <AreaInspector device={device} side={side} selected={area} t={t} onSelect={setArea} onChange={update} />
       <p className="text-xs text-on-surface-variant">{t('layout_drag_hint')}</p>
-      <div
-        className={`grid gap-2 ${device === 'desktop' ? 'mx-auto w-full max-w-4xl aspect-video' : 'mx-auto w-full max-w-xs aspect-[9/16]'}`}
-        style={{ gridTemplateColumns: device === 'desktop' ? '1fr 1.4fr 1fr' : '1fr', gridTemplateRows: device === 'desktop' ? '1fr 1.2fr 1fr' : '1fr 1.1fr 1.2fr' }}
-      >
-        <div
-          className="flex items-center justify-center rounded-xl border border-dashed border-cyan-400/40 text-xs uppercase tracking-widest text-cyan-300/80"
-          style={{ gridArea: device === 'desktop' ? (side.preset === 'pannello' ? '1 / 1 / 4 / 2' : side.preset === 'griglia' ? '1 / 2 / 2 / 3' : '2 / 2 / 3 / 3') : '1 / 1 / 2 / 2' }}
-        >
-          {t('layout_core')}
-        </div>
-        {zones.map((zone) => (
-          <ul
-            key={zone}
-            {...zoneProps(zone)}
-            aria-label={t(`zone_${zone}`)}
-            className={`flex min-h-0 flex-col gap-1.5 overflow-y-auto rounded-xl border p-2 transition ${over === zone ? 'border-cyan-400 bg-cyan-400/10' : 'border-slate-700 bg-slate-900/50'}`}
-            style={{ gridArea: PREVIEW[side.preset][zone] }}
-          >
-            <li className="text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">{t(`zone_${zone}`)}</li>
-            {side.zones[zone].map((i) => chip(i.c, zone))}
-          </ul>
-        ))}
-      </div>
       <ul
         {...zoneProps(HIDDEN)}
         aria-label={t('layout_hidden')}

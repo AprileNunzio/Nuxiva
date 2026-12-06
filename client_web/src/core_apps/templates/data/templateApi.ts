@@ -8,19 +8,34 @@ export type Category = (typeof CATEGORIES)[number];
 export type Mode = (typeof MODES)[number];
 export type Device = (typeof DEVICES)[number];
 
-export const PRESETS: Readonly<Record<Device, Readonly<Record<string, readonly string[]>>>> = {
-  desktop: { orbita: ['left', 'right', 'top', 'bottom'], griglia: ['c1', 'c2', 'c3'], laterali: ['left', 'right', 'bottom'], pannello: ['r1', 'r2'] },
-  mobile: { pila: ['a', 'b'], duo: ['a', 'b'], striscia: ['a', 'b'] },
+export const GRID_LIMITS: Readonly<Record<Device, { readonly c: readonly [number, number]; readonly r: readonly [number, number] }>> = {
+  desktop: { c: [4, 12], r: [3, 8] },
+  mobile: { c: [2, 4], r: [4, 10] },
 };
+export const MAX_AREAS = 9;
+export const CORE = 'core';
 
-export const PREVIEW: Readonly<Record<string, Readonly<Record<string, string>>>> = {
-  orbita: { left: '1 / 1 / 4 / 2', top: '1 / 2 / 2 / 3', right: '1 / 3 / 4 / 4', bottom: '3 / 2 / 4 / 3' },
-  griglia: { c1: '2 / 1 / 3 / 2', c2: '2 / 2 / 3 / 3', c3: '2 / 3 / 3 / 4' },
-  laterali: { left: '1 / 1 / 3 / 2', right: '1 / 3 / 3 / 4', bottom: '2 / 2 / 3 / 3' },
-  pannello: { r1: '1 / 2 / 2 / 3', r2: '2 / 2 / 3 / 3' },
-  pila: { a: '2 / 1 / 3 / 2', b: '3 / 1 / 4 / 2' },
-  duo: { a: '2 / 1 / 4 / 2', b: '2 / 2 / 4 / 3' },
-  striscia: { a: '2 / 1 / 3 / 2', b: '3 / 1 / 4 / 2' },
+export interface Area {
+  readonly id: string;
+  readonly x: number;
+  readonly y: number;
+  readonly w: number;
+  readonly h: number;
+}
+
+type PresetDef = { readonly c: number; readonly r: number; readonly areas: readonly (readonly [string, number, number, number, number])[] };
+export const PRESETS: Readonly<Record<Device, Readonly<Record<string, PresetDef>>>> = {
+  desktop: {
+    orbita: { c: 12, r: 8, areas: [['z1', 0, 0, 3, 8], ['z2', 9, 0, 3, 8], ['z3', 3, 0, 6, 2], ['z4', 3, 6, 6, 2], [CORE, 3, 2, 6, 4]] },
+    griglia: { c: 12, r: 8, areas: [[CORE, 4, 0, 4, 2], ['z1', 0, 2, 4, 6], ['z2', 4, 2, 4, 6], ['z3', 8, 2, 4, 6]] },
+    laterali: { c: 12, r: 8, areas: [['z1', 0, 0, 3, 8], ['z2', 9, 0, 3, 8], [CORE, 3, 0, 6, 6], ['z3', 3, 6, 6, 2]] },
+    pannello: { c: 12, r: 8, areas: [[CORE, 0, 0, 5, 8], ['z1', 5, 0, 7, 4], ['z2', 5, 4, 7, 4]] },
+  },
+  mobile: {
+    pila: { c: 4, r: 10, areas: [[CORE, 0, 0, 4, 3], ['z1', 0, 3, 4, 5], ['z2', 0, 8, 4, 2]] },
+    duo: { c: 4, r: 10, areas: [[CORE, 0, 0, 4, 3], ['z1', 0, 3, 2, 7], ['z2', 2, 3, 2, 7]] },
+    striscia: { c: 4, r: 10, areas: [[CORE, 0, 0, 4, 2], ['z1', 0, 2, 4, 2], ['z2', 0, 4, 4, 6]] },
+  },
 };
 
 export interface Entry {
@@ -35,13 +50,14 @@ export interface Override {
 }
 
 export interface Side {
-  readonly preset: string;
+  readonly grid: { readonly c: number; readonly r: number };
+  readonly areas: readonly Area[];
   readonly zones: Readonly<Record<string, readonly Entry[]>>;
   readonly over: Readonly<Record<string, Override>>;
 }
 
 export interface Layout {
-  readonly v: 1;
+  readonly v: 2;
   readonly desktop: Side;
   readonly mobile: Side;
 }
@@ -69,37 +85,73 @@ const isCategory = (v: unknown): v is Category => typeof v === 'string' && (CATE
 const isMode = (v: unknown): v is Mode => typeof v === 'string' && (MODES as readonly string[]).includes(v);
 const e = (c: Category, m: Mode = 'std'): Entry => ({ c, m });
 
+const DEFAULT_CONTENT: Readonly<Record<Device, Readonly<Record<string, readonly Entry[]>>>> = {
+  desktop: {
+    z1: [e('home'), e('personal')],
+    z2: [e('info'), e('media'), e('work')],
+    z3: [e('safety'), e('conversation')],
+    z4: [e('system', 'min'), e('ambient', 'min')],
+  },
+  mobile: {
+    z1: [e('safety'), e('home'), e('personal'), e('work'), e('info'), e('media'), e('conversation')],
+    z2: [e('system', 'min'), e('ambient', 'min')],
+  },
+};
+
+export function presetSide(device: Device, name?: string): Side {
+  const presets = PRESETS[device];
+  const def = presets[name && name in presets ? name : Object.keys(presets)[0]];
+  const areas = def.areas.map(([id, x, y, w, h]) => ({ id, x, y, w, h }));
+  const zones = Object.fromEntries(areas.filter((a) => a.id !== CORE).map((a) => [a.id, [...(DEFAULT_CONTENT[device][a.id] ?? [])]]));
+  return { grid: { c: def.c, r: def.r }, areas, zones, over: {} };
+}
+
 export function defaultLayout(): Layout {
-  return {
-    v: 1,
-    desktop: {
-      preset: 'orbita',
-      zones: { left: [e('home'), e('personal')], right: [e('info'), e('media'), e('work')], top: [e('safety'), e('conversation')], bottom: [e('system', 'min'), e('ambient', 'min')] },
-      over: {},
-    },
-    mobile: {
-      preset: 'pila',
-      zones: { a: [e('safety'), e('home'), e('personal'), e('work'), e('info'), e('media'), e('conversation')], b: [e('system', 'min'), e('ambient', 'min')] },
-      over: {},
-    },
-  };
+  return { v: 2, desktop: presetSide('desktop'), mobile: presetSide('mobile') };
+}
+
+const intIn = (v: unknown, min: number, max: number): number | null => (typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max ? v : null);
+
+export function overlaps(a: Omit<Area, 'id'>, b: Omit<Area, 'id'>): boolean {
+  return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+}
+
+function parseAreas(value: unknown, c: number, r: number): Area[] | null {
+  const list = Array.isArray(value) ? (value as unknown[]).slice(0, MAX_AREAS) : [];
+  const out: Area[] = [];
+  for (const item of list) {
+    const o = asRecord(item);
+    const id = typeof o.id === 'string' && /^(core|z[1-8])$/.test(o.id) ? o.id : null;
+    const x = intIn(o.x, 0, c - 1);
+    const y = intIn(o.y, 0, r - 1);
+    const w = intIn(o.w, 1, c);
+    const h = intIn(o.h, 1, r);
+    if (id === null || x === null || y === null || w === null || h === null || x + w > c || y + h > r) continue;
+    const area = { id, x, y, w, h };
+    if (out.some((a) => a.id === id || overlaps(a, area))) continue;
+    out.push(area);
+  }
+  return out.some((a) => a.id === CORE) && out.length > 1 ? out : null;
 }
 
 function parseSide(device: Device, value: unknown): Side {
   const raw = asRecord(value);
-  const names = Object.keys(PRESETS[device]);
-  const preset = typeof raw.preset === 'string' && names.includes(raw.preset) ? raw.preset : names[0];
-  const ids = PRESETS[device][preset];
+  const grid = asRecord(raw.grid);
+  const limits = GRID_LIMITS[device];
+  const c = intIn(grid.c, limits.c[0], limits.c[1]);
+  const r = intIn(grid.r, limits.r[0], limits.r[1]);
+  const areas = c !== null && r !== null ? parseAreas(raw.areas, c, r) : null;
+  if (c === null || r === null || areas === null) return presetSide(device);
   const src = asRecord(raw.zones);
   const seen = new Set<string>();
   const zones: Record<string, Entry[]> = {};
-  for (const zone of ids) {
-    const list = Array.isArray(src[zone]) ? (src[zone] as unknown[]) : [];
-    zones[zone] = list.flatMap((item) => {
-      const r = asRecord(item);
-      if (!isCategory(r.c) || seen.has(r.c)) return [];
-      seen.add(r.c);
-      return [{ c: r.c, m: isMode(r.m) ? r.m : 'std' }];
+  for (const area of areas.filter((a) => a.id !== CORE)) {
+    const list = Array.isArray(src[area.id]) ? (src[area.id] as unknown[]) : [];
+    zones[area.id] = list.flatMap((item) => {
+      const o = asRecord(item);
+      if (!isCategory(o.c) || seen.has(o.c)) return [];
+      seen.add(o.c);
+      return [{ c: o.c, m: isMode(o.m) ? o.m : 'std' }];
     });
   }
   const over: Record<string, Override> = {};
@@ -110,15 +162,15 @@ function parseSide(device: Device, value: unknown): Side {
     const next: { m?: Mode; h?: true; z?: string } = {};
     if (isMode(o.m)) next.m = o.m;
     if (o.h === true) next.h = true;
-    if (typeof o.z === 'string' && ids.includes(o.z)) next.z = o.z;
+    if (typeof o.z === 'string' && o.z in zones) next.z = o.z;
     if (Object.keys(next).length) over[id] = next;
   }
-  return { preset, zones, over };
+  return { grid: { c, r }, areas, zones, over };
 }
 
 export function parseLayout(value: unknown): Layout {
   const raw = asRecord(value);
-  return { v: 1, desktop: parseSide('desktop', raw.desktop), mobile: parseSide('mobile', raw.mobile) };
+  return { v: 2, desktop: parseSide('desktop', raw.desktop), mobile: parseSide('mobile', raw.mobile) };
 }
 
 function parseLibrary(value: unknown): TemplateLibrary {
@@ -167,19 +219,61 @@ export function zoneOf(side: Side, category: Category): string {
   return Object.keys(side.zones).find((z) => side.zones[z].some((i) => i.c === category)) ?? '';
 }
 
-export function switchPreset(device: Device, side: Side, preset: string): Side {
-  const ids = PRESETS[device][preset];
+function rebuild(side: Side, areas: readonly Area[]): Side {
+  const ids = new Set(areas.map((a) => a.id));
+  const zones: Record<string, readonly Entry[]> = {};
+  for (const a of areas) if (a.id !== CORE) zones[a.id] = side.zones[a.id] ?? [];
+  const over: Record<string, Override> = {};
+  for (const [k, v] of Object.entries(side.over)) {
+    const { z, ...rest } = v;
+    over[k] = z && ids.has(z) ? v : rest;
+  }
+  return { ...side, areas, zones, over };
+}
+
+export function applyPreset(device: Device, side: Side, name: string): Side {
+  const next = presetSide(device, name);
   const flat = Object.values(side.zones).flat();
+  const ids = Object.keys(next.zones);
   const zones: Record<string, Entry[]> = Object.fromEntries(ids.map((z) => [z, [] as Entry[]]));
   flat.forEach((item, i) => zones[ids[i % ids.length]].push(item));
-  const over: Record<string, Override> = {};
-  for (const [id, o] of Object.entries(side.over)) {
-    const next: { m?: Mode; h?: true } = {};
-    if (o.m) next.m = o.m;
-    if (o.h) next.h = true;
-    if (Object.keys(next).length) over[id] = next;
-  }
-  return { preset, zones, over };
+  return rebuild({ ...next, zones, over: side.over }, next.areas);
+}
+
+export function resizeGrid(device: Device, side: Side, c: number, r: number): Side {
+  const limits = GRID_LIMITS[device];
+  const cols = Math.min(limits.c[1], Math.max(limits.c[0], c));
+  const rows = Math.min(limits.r[1], Math.max(limits.r[0], r));
+  const areas = side.areas.filter((a) => a.x + a.w <= cols && a.y + a.h <= rows);
+  if (!areas.some((a) => a.id === CORE)) return side;
+  return rebuild({ ...side, grid: { c: cols, r: rows } }, areas);
+}
+
+export function fits(side: Side, rect: Omit<Area, 'id'>, ignore?: string): boolean {
+  return rect.w >= 1 && rect.h >= 1 && rect.x >= 0 && rect.y >= 0 && rect.x + rect.w <= side.grid.c && rect.y + rect.h <= side.grid.r && !side.areas.some((a) => a.id !== ignore && overlaps(a, rect));
+}
+
+export function addZone(side: Side, rect: Omit<Area, 'id'>): { readonly side: Side; readonly id: string } | null {
+  const id = ['z1', 'z2', 'z3', 'z4', 'z5', 'z6', 'z7', 'z8'].find((z) => !side.areas.some((a) => a.id === z));
+  if (!id || side.areas.length >= MAX_AREAS || !fits(side, rect)) return null;
+  return { side: rebuild(side, [...side.areas, { id, ...rect }]), id };
+}
+
+export function updateArea(side: Side, id: string, rect: Omit<Area, 'id'>): Side {
+  if (!fits(side, rect, id)) return side;
+  return rebuild(side, side.areas.map((a) => (a.id === id ? { id, ...rect } : a)));
+}
+
+export function removeZone(side: Side, id: string): Side {
+  return id === CORE ? side : rebuild(side, side.areas.filter((a) => a.id !== id));
+}
+
+export function makeCore(side: Side, id: string): Side {
+  const old = side.areas.find((a) => a.id === CORE);
+  const target = side.areas.find((a) => a.id === id);
+  if (!old || !target || id === CORE) return side;
+  const areas = side.areas.map((a) => (a.id === id ? { ...a, id: CORE } : a.id === CORE ? { ...a, id } : a));
+  return rebuild({ ...side, zones: { ...side.zones, [id]: [] } }, areas);
 }
 
 export function moveCategory(side: Side, category: Category, zone: string | null, index?: number): Side {

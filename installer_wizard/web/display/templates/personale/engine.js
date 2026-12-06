@@ -70,7 +70,7 @@
       finish({ zone, band: null, hasNormal: false, hasTakeover: true, current: cards, W });
       return;
     }
-    const geo = P.presets.rects(side.preset, W, H);
+    const geo = P.presets.rects(side, W, H);
     const ids = Object.keys(geo.zones);
     const { byZone, hidden } = assign(live, side, ids);
     hidden.forEach((c) => { c.el.classList.add("hidden"); modes.delete(c.inst.key); });

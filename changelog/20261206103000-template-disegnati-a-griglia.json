@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "title": {
+    "it": "Template del display disegnati su una griglia",
+    "en": "Display templates drawn on a grid",
+    "fr": "Modèles d'écran dessinés sur une grille",
+    "es": "Plantillas de pantalla dibujadas en una cuadrícula"
+  },
+  "features": [
+    {
+      "it": "In Template disegni la disposizione su una piccola griglia: trascini per creare le zone, le sposti o ridimensioni, scegli il nucleo e poi trascini le categorie dei widget dove vuoi, per desktop e mobile.",
+      "en": "In Templates you draw the layout on a small grid: drag to create zones, move or resize them, pick the core and then drag widget categories wherever you want, for desktop and mobile.",
+      "fr": "Dans Modèles tu dessines la disposition sur une petite grille : glisse pour créer des zones, déplace-les ou redimensionne-les, choisis le noyau puis glisse les catégories de widgets où tu veux, pour bureau et mobile.",
+      "es": "En Plantillas dibujas la disposición en una pequeña cuadrícula: arrastras para crear zonas, las mueves o redimensionas, eliges el núcleo y luego arrastras las categorías de widgets donde quieras, en escritorio y móvil."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "L'app Template ora compare correttamente nel Pannello di Controllo e la compilazione della pagina 8080 torna a funzionare.",
+      "en": "The Templates app now shows up correctly in the Control Panel and the 8080 page build works again.",
+      "fr": "L'app Modèles apparaît correctement dans le Panneau de configuration et la compilation de la page 8080 refonctionne.",
+      "es": "La app Plantillas aparece correctamente en el Panel de control y la compilación de la página 8080 vuelve a funcionar."
+    }
+  ]
+}
