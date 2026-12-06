@@ -111,25 +111,28 @@ async def _write(ctx: Context, args: dict) -> str:
 async def _create_3d_cad(ctx: Context, args: dict) -> str:
     subject = _text(args, "subject", 240)
     folder_rel = _text(args, "directory", 120, required=False).strip("/ ") or "cad"
-    from agenti.models3d import export as m3d_export, generator as m3d_gen, library as m3d_lib
-    title, parts, how = await m3d_gen.design(subject)
-    meshes = m3d_export.build(parts)
-    base = m3d_lib.slug(title)
-    glb_data = m3d_export.glb(meshes, title)
-    stl_data = m3d_export.stl(meshes, title)
-    obj_data, mtl_data = m3d_export.obj(meshes, title, f"{base}.mtl")
-    files = (
-        (f"{folder_rel}/{base}.glb", glb_data),
-        (f"{folder_rel}/{base}.stl", stl_data),
-        (f"{folder_rel}/{base}.obj", obj_data),
-        (f"{folder_rel}/{base}.mtl", mtl_data),
-    )
-    for rel, blob in files:
-        workspace.save_binary(ctx.folder, rel, blob)
+    level = int(args.get("detail_level") or 2)
+    from agenti.agency import cad_pipeline
+    manifest = await cad_pipeline.build_progressive(ctx.folder, subject, directory=folder_rel, detail_level=level, live=True)
+    for rel in manifest.get("files") or []:
         if rel not in ctx.written:
             ctx.written.append(rel)
-    summary = ", ".join(f"{rel} ({len(blob)} B)" for rel, blob in files)
-    return f"generated real 3D CAD assembly '{title}' ({len(parts)} parts, source={how}): {summary}"
+    summary = ", ".join(manifest.get("files") or [])
+    return (f"generated real 3D CAD assembly '{manifest['title']}' ({manifest['parts_count']} parts, "
+            f"engine={manifest['engine']}, stage={manifest['stage']}): {summary}")
+
+
+async def _refine_3d_cad(ctx: Context, args: dict) -> str:
+    folder_rel = _text(args, "directory", 120, required=False).strip("/ ") or "cad"
+    level = int(args.get("detail_level") or 3)
+    from agenti.agency import cad_pipeline
+    manifest = await cad_pipeline.refine_existing(ctx.folder, directory=folder_rel, detail_level=level, live=True)
+    for rel in manifest.get("files") or []:
+        if rel not in ctx.written:
+            ctx.written.append(rel)
+    summary = ", ".join(manifest.get("files") or [])
+    return (f"refined 3D CAD assembly '{manifest['title']}' ({manifest['parts_count']} parts, "
+            f"engine={manifest['engine']}, stage={manifest['stage']}): {summary}")
 
 
 async def _check(ctx: Context, args: dict) -> str:
@@ -193,8 +196,10 @@ BASE_TOOLS: dict[str, Tool] = {tool.name: tool for tool in (
          {"path": "relative/path.ext", "start_line": 1, "end_line": 10, "target_content": "exact lines", "replacement_content": "new lines"},
          "write", surgical.replace_content),
     Tool("write_file", "Create or replace a project file with the full content.", {"path": "relative/path.ext", "content": "full file content"}, "write", _write),
-    Tool("create_3d_cad", "Generate a real binary 3D CAD assembly (.glb, .stl, .obj, .mtl) inside the project workspace from an engineering description.",
-         {"subject": "detailed 3D assembly description with dimensions", "directory": "optional relative directory, default cad"}, "write", _create_3d_cad),
+    Tool("create_3d_cad", "Build a progressive open-source 3D CAD assembly (Blender PBR .glb/.stl/.obj + interactive hologram scene.json with named parts and explanations) inside the project workspace.",
+         {"subject": "detailed 3D assembly description with dimensions", "directory": "optional relative directory, default cad", "detail_level": "1=draft, 2=beveled PBR, 3=high detail"}, "write", _create_3d_cad),
+    Tool("refine_3d_cad", "Iteratively refine an existing project 3D CAD assembly with higher Blender geometry/bevel detail and update the live hologram.",
+         {"directory": "optional relative directory, default cad", "detail_level": "2 or 3"}, "write", _refine_3d_cad),
     Tool("run_check", "Run a check in an offline sandbox: " + ", ".join(checks.names()) + ". 'entry' is the file for *_run checks.",
          {"check": "python_tests", "entry": "optional file"}, "execute", _check),
     Tool("forge_tool", "Create a new reusable pure-Python tool when none of the existing ones fits; it is tested in a "

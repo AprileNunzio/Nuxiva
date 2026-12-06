@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "title": {
+    "it": "Pipeline CAD 3D progressiva con Blender open source e spiegazione olografica esplosa dei progetti",
+    "en": "Progressive open-source Blender 3D CAD pipeline and interactive exploded holographic project walkthroughs",
+    "fr": "Pipeline CAO 3D progressive avec Blender open source et explication holographique éclatée des projets",
+    "es": "Pipeline CAD 3D progresivo con Blender open source y explicación holográfica explosionada de proyectos"
+  },
+  "features": [
+    {
+      "it": "Aggiunta la pipeline progressiva cad_pipeline.py per l'Agenzia: proietta subito l'ologramma 3D su schermo, genera script Python Blender con smussi, materiali PBR e collezioni per sotto-assiemi, esporta .glb/.stl/.obj reali e supporta l'affinamento iterativo con refine_3d_cad.",
+      "en": "Added the progressive cad_pipeline.py Agency engine: projects an instant live 3D hologram, generates beveled PBR Blender Python scripts with sub-assembly collections, exports real .glb/.stl/.obj files and supports iterative refinement via refine_3d_cad.",
+      "fr": "Ajout du moteur progressif cad_pipeline.py : projection holographique immédiate, scripts Blender PBR chanfreinés avec collections, export .glb/.stl/.obj réels et raffinement itératif avec refine_3d_cad.",
+      "es": "Añadido el motor progresivo cad_pipeline.py: proyección holográfica inmediata, scripts Blender PBR con biseles y colecciones, exportación .glb/.stl/.obj reales y refinamiento iterativo con refine_3d_cad."
+    },
+    {
+      "it": "Esteso il riconoscimento progetti a qualsiasi oggetto meccanico o industriale (motori, turbine, riduttori, veicoli, protesi, CNC) e aggiunto il comando interattivo «apri il progetto ... e spiegami le cose» che carica la vista anatomica esplosa con spiegazione di ogni componente.",
+      "en": "Expanded project recognition to any mechanical or industrial assembly (engines, turbines, gearboxes, vehicles, prosthetics, CNC) and added interactive «open the project ... and explain» commands launching exploded anatomy view with per-part explanations.",
+      "fr": "Extension de la détection des projets à tout ensemble mécanique ou industriel et ajout de la commande interactive « ouvre le projet ... et explique » en vue éclatée avec explication par pièce.",
+      "es": "Ampliado el reconocimiento de proyectos a cualquier conjunto mecánico o industrial y añadido el comando interactivo «abre el proyecto ... y explícame» en vista explosionada con explicación por componente."
+    }
+  ]
+}

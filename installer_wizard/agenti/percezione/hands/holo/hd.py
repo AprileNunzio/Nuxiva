@@ -52,7 +52,15 @@ async def design(subject: str, lang: str, observed: dict | None = None) -> dict:
     for key in ("params", "derived"):
         if key in reply:
             scene[key] = reply[key]
-    return prepare(scene)
+    try:
+        return prepare(scene)
+    except ValueError as exc:
+        if "params" not in scene and "derived" not in scene:
+            raise
+        log.info("scena olografica senza params per «%s» (%s)", subject[:60], exc)
+        scene.pop("params", None)
+        scene.pop("derived", None)
+        return prepare(scene)
 
 
 async def build(session_id: str, subject: str, spec: dict | None, lang: str) -> None:

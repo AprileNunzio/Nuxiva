@@ -51,9 +51,10 @@
   },
   "commands": {
     "start": "\\b(?:inicia|crea(?:me)?|créame|abre|empieza|lanza|hazme)\\s+(?:un\\s+|el\\s+|nuevo\\s+)*(?:nuevo\\s+)?proyecto\\b",
-    "build": "\\b(?:crea\\w*|créame|construy\\w*|desarroll\\w*|program\\w*|diseñ\\w*)\\s+(?:un\\s+|una\\s+|el\\s+|la\\s+)?(?:[a-záéíóúñ0-9'-]+\\s+){0,2}(?:sitio|web|aplicación|app|plataforma|portal|e-?commerce|software|brazo\\s+robótic\\w*|robot\\w*|dron|prototipo|circuito|sistema\\s+(?:robótic\\w*|eléctric\\w*|de\\s+control))\\b",
+    "build": "\\b(?:crea\\w*|créame|construy\\w*|desarroll\\w*|program\\w*|diseñ\\w*)\\s+(?:un\\s+|una\\s+|el\\s+|la\\s+)?(?:[a-záéíóúñ0-9'-]+\\s+){0,2}(?:sitio|web|aplicación|app|plataforma|portal|e-?commerce|software|brazo\\s+robótic\\w*|robot\\w*|dron|motor|turbina|chasis|vehículo|cohete|armadura|exoesqueleto|prototipo|circuito|sistema\\s+(?:robótic\\w*|eléctric\\w*|de\\s+control))\\b",
     "status": "\\b(?:estado|avance|cómo van?)\\b.*\\bproyectos?\\b|\\bproyectos\\s+en\\s+curso\\b",
     "show": "\\b(?:muestra(?:me)?|muéstrame|abre|enséñame)\\s+(?:todos\\s+)?(?:mis\\s+|los\\s+)?proyectos\\b",
+    "explain": "\\b(?:abre|muéstrame|muestra)\\s+(?:el\\s+)?(?:proyecto\\s+)?(?:de\\s+|del\\s+)?(?P<name>[^.,;!?]{2,100}?)\\s+y\\s+(?:explícame|explica|describe)\\b|\\b(?:explícame|explica)\\s+(?:las\\s+piezas\\s+del\\s+)?proyecto\\s+(?:de\\s+|del\\s+)?(?P<name2>[^.,;!?]{2,100})",
     "open": "\\b(?:abre|muéstrame|muestra)\\s+(?:el\\s+)?proyecto\\s+(?:de\\s+|del\\s+|llamado\\s+)?(?P<name>.{2,120})$",
     "close": "\\b(?:cierra|oculta)\\s+(?:los\\s+)?proyectos?\\b"
   },
@@ -66,6 +67,7 @@
     "short": "Descríbeme el proyecto con algunas palabras más.",
     "shown": "Aquí tienes tus proyectos en la pantalla.",
     "opened": "Aquí está el proyecto «{title}» en la pantalla.",
+    "explaining_cad": "He abierto el proyecto «{title}» en pantalla y estoy generando el modelo 3D interactivo con Blender en vista explosionada. {summary}",
     "closed": "He cerrado la vista de proyectos.",
     "not_found": "No encuentro un proyecto con ese nombre."
   },

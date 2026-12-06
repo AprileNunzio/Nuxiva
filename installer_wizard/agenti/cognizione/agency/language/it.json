@@ -51,9 +51,10 @@
   },
   "commands": {
     "start": "\\b(?:avvia|crea(?:mi)?|apri|inizia|comincia|lancia|fammi|realizza(?:mi)?)\\s+(?:un\\s+|uno\\s+|una\\s+|il\\s+|nuovo\\s+)*(?:nuovo\\s+)?progetto\\b",
-    "build": "\\b(?:crea\\w*|costruisc\\w*|sviluppa\\w*|realizza\\w*|programma\\w*|progett\\w*)\\s+(?:mi\\s+|ci\\s+)?(?:un\\s+|uno\\s+|una\\s+|il\\s+|la\\s+|l')?(?:[a-zàèéìòù0-9'-]+\\s+){0,2}(?:sito|applicazione|app|gestionale|piattaforma|portale|e-?commerce|software|braccio\\s+robotic\\w*|robot\\w*|drone|rover|prototipo|impianto|circuito|scheda\\s+elettronic\\w*|sistema\\s+(?:robotic\\w*|domotic\\w*|elettric\\w*|elettronic\\w*|meccanic\\w*|di\\s+controllo|embedded|iot))\\b",
+    "build": "\\b(?:crea\\w*|costruisc\\w*|sviluppa\\w*|realizza\\w*|programma\\w*|progett\\w*)\\s+(?:mi\\s+|ci\\s+)?(?:un\\s+|uno\\s+|una\\s+|il\\s+|la\\s+|l')?(?:[a-zàèéìòù0-9'-]+\\s+){0,2}(?:sito|applicazione|app|gestionale|piattaforma|portale|e-?commerce|software|braccio\\s+robotic\\w*|robot\\w*|drone|rover|motore|turbina|riduttore|cambio|telaio|veicolo|aereo|razzo|armatura|esoscheletro|protesi|cnc|pompa|compressore|generatore|prototipo|impianto|circuito|scheda\\s+elettronic\\w*|sistema\\s+(?:robotic\\w*|domotic\\w*|elettric\\w*|elettronic\\w*|meccanic\\w*|di\\s+controllo|embedded|iot))\\b",
     "status": "\\b(?:stato|a che punto|avanzamento|come va(?:nno)?)\\b.*\\bprogett[oi]\\b|\\bprogetti\\s+in\\s+corso\\b",
     "show": "\\b(?:mostra(?:mi)?|apri|fammi vedere|fai vedere|visualizza)\\s+(?:tutti\\s+)?(?:i\\s+)?(?:miei\\s+)?progetti\\b",
+    "explain": "\\b(?:apri|mostra(?:mi)?|fammi vedere|esplodi)\\s+(?:il\\s+)?(?:progetto\\s+)?(?:del\\s+|della\\s+|dello\\s+|di\\s+)?(?P<name>[^.,;!?]{2,100}?)\\s+e\\s+(?:spiega(?:mi)?|illustra(?:mi)?|descrivi(?:mi)?)\\b|\\b(?:spiega(?:mi)?|illustra(?:mi)?)\\s+(?:i\\s+componenti\\s+|le\\s+parti\\s+|le\\s+cose\\s+)?(?:del\\s+|della\\s+|dello\\s+)?progetto\\s+(?:del\\s+|della\\s+|dello\\s+|di\\s+)?(?P<name2>[^.,;!?]{2,100})",
     "open": "\\b(?:apri|mostra(?:mi)?|fammi vedere)\\s+(?:il\\s+)?progetto\\s+(?:del\\s+|della\\s+|dello\\s+|di\\s+|chiamato\\s+)?(?P<name>.{2,120})$",
     "close": "\\b(?:chiudi|nascondi)\\s+(?:i\\s+)?progett[oi]\\b"
   },
@@ -66,6 +67,7 @@
     "short": "Descrivimi il progetto con qualche parola in più.",
     "shown": "Ecco i tuoi progetti sul display.",
     "opened": "Ecco il progetto «{title}» sul display.",
+    "explaining_cad": "Ho aperto il progetto «{title}» sul display e sto generando il modello 3D interattivo con Blender per mostrarti tutti i componenti in vista esplosa. {summary}",
     "closed": "Ho chiuso la vista dei progetti.",
     "not_found": "Non trovo un progetto con quel nome."
   },

@@ -234,12 +234,57 @@
 
     function placeLabels(w, h) {
       const v = new THREE.Vector3();
-      for (const { el, holder } of st.labels) {
-        holder.getWorldPosition(v);
+      const visible = [];
+      for (const item of st.labels) {
+        item.holder.getWorldPosition(v);
         v.project(camera);
         const hidden = v.z > 1;
-        el.style.display = hidden ? "none" : "";
-        el.style.transform = `translate(${((v.x + 1) / 2) * w}px, ${((1 - v.y) / 2) * h}px)`;
+        item.el.style.display = hidden ? "none" : "";
+        if (!hidden) {
+          visible.push({
+            el: item.el,
+            sx: ((v.x + 1) / 2) * w,
+            sy: ((1 - v.y) / 2) * h,
+            eh: item.el.offsetHeight || 42,
+            ew: item.el.offsetWidth || 220,
+          });
+        }
+      }
+      visible.sort((a, b) => a.sy - b.sy);
+      const compact = w < 680;
+      const sides = [[], []];
+      visible.forEach((item, idx) => {
+        const right = compact ? true : (idx % 2 === 1);
+        sides[right ? 1 : 0].push(item);
+      });
+      const minY = 64;
+      const maxY = Math.max(minY + 40, h - 128);
+      const pad = 18;
+      for (let side = 0; side < 2; side++) {
+        const list = sides[side];
+        let cursor = minY;
+        for (const item of list) {
+          const y = Math.max(cursor, Math.min(maxY - item.eh, item.sy - item.eh / 2));
+          cursor = y + item.eh + 8;
+          item.y = y;
+        }
+        if (list.length) {
+          const overflow = (list[list.length - 1].y + list[list.length - 1].eh) - maxY;
+          if (overflow > 0) {
+            let bottom = maxY;
+            for (let i = list.length - 1; i >= 0; i--) {
+              list[i].y = Math.max(minY, Math.min(list[i].y, bottom - list[i].eh));
+              bottom = list[i].y - 8;
+            }
+          }
+        }
+        for (const item of list) {
+          item.el.classList.toggle("left", side === 0);
+          const x = side === 0
+            ? Math.max(pad, Math.min(w * 0.36 - item.ew, item.sx - item.ew - 72))
+            : Math.max(compact ? w - item.ew - pad : w * 0.62, Math.min(w - item.ew - pad, item.sx + 72));
+          item.el.style.transform = `translate(${Math.round(x)}px, ${Math.round(item.y)}px)`;
+        }
       }
     }
 
