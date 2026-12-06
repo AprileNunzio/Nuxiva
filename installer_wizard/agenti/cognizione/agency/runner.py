@@ -29,17 +29,39 @@ class Runner:
             project_id = summary["project"]["id"]
             if summary["progress"]["running"] == 0:
                 continue
+            status = summary["project"].get("status", "")
             data = await client.call("project_get", id=project_id)
             for task in data["tasks"]:
-                if task["status"] == "running" and (project_id, task["id"]) not in self.inflight:
+                key = (project_id, task["id"])
+                if task["status"] == "running" and (status in ("paused", "cancelled") or key not in self.inflight):
+                    job = self.inflight.pop(key, None)
+                    if job is not None and not job.done():
+                        job.cancel()
                     await client.call("task_update", project=project_id, task=task["id"], action="interrupt")
         self.reconciled = True
+
+    async def release_project(self, project_id: str) -> int:
+        released = 0
+        for key in [k for k in self.inflight if k[0] == project_id]:
+            job = self.inflight.pop(key, None)
+            if job is not None and not job.done():
+                job.cancel()
+        try:
+            data = await client.call("project_get", id=project_id)
+        except (AgencyUnavailable, AgencyRejected):
+            return released
+        for task in data.get("tasks") or []:
+            if task.get("status") == "running":
+                await self._safe(project_id, task["id"], "interrupt")
+                released += 1
+        return released
 
     async def tune(self) -> None:
         now = time.monotonic()
         if now - self.tuned_at < TUNE_SECONDS:
             return
         self.tuned_at = now
+        await self.reconcile()
         try:
             await tuner.sync()
         except AgencyRejected as exc:

@@ -97,7 +97,11 @@ async def detail(project_id: str) -> dict:
 async def control(project_id: str, action: str) -> dict:
     if action not in CONTROLS:
         raise AgencyFailure("invalid")
-    return await client.call("project_control", id=project_id, action=action)
+    result = await client.call("project_control", id=project_id, action=action)
+    if action in ("pause", "cancel"):
+        from agenti.agency.runner import runner
+        await runner.release_project(project_id)
+    return result
 
 
 async def answer(project_id: str, question: str, option: str | None = None, answer_text: str | None = None) -> dict:

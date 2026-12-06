@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "title": {
+    "it": "Fix scheduler Agenzia per progetti in pausa, deduplica task del Critico e guardrail per siti web eseguibili",
+    "en": "Agency paused-project slot release, Critic task deduplication, and self-contained web build guardrails",
+    "fr": "Libération des slots d'agence en pause, déduplication du Critique et garde-fous web autonomes",
+    "es": "Liberación de slots de agencia en pausa, deduplicación del Crítico y salvaguardas web autónomas"
+  },
+  "features": [
+    {
+      "it": "Aggiornati i prompt di Direttore, Critico e Agenti in prompts.py per produrre siti ed e-commerce 100% autonomi ed eseguibili offline (Python stdlib http.server + SQLite + HTML5/CSS3/ES6 + SVG vettoriali e test unittest).",
+      "en": "Updated Director, Critic, and Agent prompts in prompts.py to build 100% self-contained offline-runnable websites and e-commerce stores (Python stdlib http.server + SQLite + HTML5/CSS3/ES6 + inline SVG and unittest suites).",
+      "fr": "Mise à jour des prompts Directeur/Critique/Agents pour générer des sites web 100 % autonomes (Python stdlib + SQLite + HTML5/CSS3/ES6 + SVG).",
+      "es": "Actualizados los prompts de Director, Crítico y Agentes para generar sitios web 100 % autónomos (Python stdlib + SQLite + HTML5/CSS3/ES6 + SVG)."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Risolto lo stallo dello scheduler Agenzia in runner.py e service.py: mettere in pausa o annullare un progetto rilascia subito gli slot running evitando di bloccare i nuovi progetti.",
+      "en": "Fixed Agency scheduler starvation in runner.py and service.py: pausing or cancelling a project immediately releases running task slots so new projects start right away.",
+      "fr": "Correction du blocage du planificateur d'agence lors de la mise en pause d'un projet dans runner.py et service.py.",
+      "es": "Corregido el bloqueo del planificador de agencia al pausar un proyecto en runner.py y service.py."
+    },
+    {
+      "it": "Eliminati i task duplicati generati dal Critico in blueprint.py:extend (deduplica su titolo normalizzato e slug base, massimo 3 aggiunte) e bloccati in tools.py import non disponibili (flask/django/pymongo) e commenti segnaposto HTML.",
+      "en": "Eliminated Critic duplicate tasks in blueprint.py:extend (normalized title + base slug deduplication, capped at 3 additions) and blocked unavailable frameworks (flask/django/pymongo) and HTML placeholder comments in tools.py.",
+      "fr": "Suppression des tâches dupliquées du Critique dans blueprint.py et blocage des frameworks absents et placeholders HTML dans tools.py.",
+      "es": "Eliminadas las tareas duplicadas del Crítico en blueprint.py y bloqueados frameworks no instalados y placeholders HTML en tools.py."
+    }
+  ]
+}

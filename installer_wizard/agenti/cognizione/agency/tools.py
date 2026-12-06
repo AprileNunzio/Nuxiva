@@ -20,6 +20,8 @@ QUERY_LIMIT = 200
 FORGES_PER_TASK = 2
 BINARY_EXTS = frozenset({".stp", ".step", ".stl", ".glb", ".gltf", ".obj", ".dxf", ".pdf", ".png", ".jpg", ".jpeg", ".webp", ".zip"})
 STUB_RE = re.compile(r"\b(?:placeholder|todo|stub|codice\s+per|file\s+cad\s+per|esempio\s+di\s+file|contenuto\s+qui)\b", re.I)
+HTML_PLACEHOLDER_RE = re.compile(r"<!--\s*(?:inserire\s+qui|insert\s+here|todo|placeholder|aggiungi\s+qui)[^>]*-->", re.I)
+UNAVAILABLE_FRAMEWORK_RE = re.compile(r"^\s*(?:from\s+(?:flask|django|pymongo)\b|import\s+(?:flask|django|pymongo)\b)", re.I | re.M)
 
 
 class ToolError(ValueError):
@@ -93,6 +95,10 @@ def _validate_artifact(path: str, content: str) -> str | None:
     stripped = content.strip()
     if len(stripped) < 120 and STUB_RE.search(stripped):
         return "refused writing a stub or placeholder file; write complete, production-ready implementation"
+    if ext in (".html", ".htm") and HTML_PLACEHOLDER_RE.search(content):
+        return "refused writing HTML with placeholder comments (e.g. 'Inserire qui...'); write the complete production markup and UI components"
+    if ext == ".py" and UNAVAILABLE_FRAMEWORK_RE.search(content):
+        return "refused importing flask/django/pymongo (not installed in offline sandbox); use Python stdlib http.server + sqlite3 or fastapi so tests run offline"
     return None
 
 

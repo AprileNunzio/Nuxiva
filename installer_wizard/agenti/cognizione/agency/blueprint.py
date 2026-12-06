@@ -211,11 +211,43 @@ def parse(raw, goal: str) -> Blueprint:
                      _questions(data.get("questions")))
 
 
+MAX_CRITIC_ADD = 3
+
+
+def _norm_title(title: str) -> str:
+    return " ".join("".join(c if c.isalnum() else " " for c in title.lower()).split())
+
+
+def _base_slug(task_id: str) -> str:
+    parts = task_id.rsplit("-", 1)
+    return parts[0] if len(parts) == 2 and parts[1].isdigit() else task_id
+
+
 def extend(blueprint: Blueprint, raw) -> list[TaskPlan]:
     known = {t.id for t in blueprint.tasks}
-    room = MAX_TASKS - len(blueprint.tasks)
+    known_bases = {_base_slug(t.id) for t in blueprint.tasks}
+    known_titles = {_norm_title(t.title) for t in blueprint.tasks}
+    room = min(MAX_CRITIC_ADD, MAX_TASKS - len(blueprint.tasks))
     if room <= 0:
         return []
-    added = _tasks(raw, {r.id for r in blueprint.roles}, len(blueprint.tasks), known)[:room]
+    filtered = []
+    for item in raw if isinstance(raw, list) else []:
+        if not isinstance(item, dict):
+            continue
+        title = clean(item.get("title"), TASK_TITLE)
+        if not title:
+            continue
+        norm = _norm_title(title)
+        cand_id = slug(item.get("id") or title, 40, "")
+        base = _base_slug(cand_id) if cand_id else ""
+        if norm in known_titles or (base and base in known_bases):
+            continue
+        known_titles.add(norm)
+        if base:
+            known_bases.add(base)
+        filtered.append(item)
+        if len(filtered) >= room:
+            break
+    added = _tasks(filtered, {r.id for r in blueprint.roles}, len(blueprint.tasks), known)[:room]
     blueprint.tasks.extend(added)
     return added
