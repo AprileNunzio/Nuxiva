@@ -28,15 +28,15 @@
     }
     const composer = new THREE.EffectComposer(renderer);
     composer.addPass(new THREE.RenderPass(scene, camera));
-    composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(512, 512), 0.32, 0.4, 0.92));
+    composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(512, 512), 0.42, 0.48, 0.86));
     composer.addPass(new THREE.ShaderPass(THREE.GammaCorrectionShader));
     return composer;
   }
 
   function lights(THREE, scene) {
-    scene.add(new THREE.HemisphereLight(0xcfe9ff, 0x0b1020, 0.55));
-    const key = new THREE.DirectionalLight(0xffffff, 2.4);
-    key.position.set(2.6, 4.2, 3.1);
+    scene.add(new THREE.HemisphereLight(0xd9eeff, 0x10182b, 0.72));
+    const key = new THREE.DirectionalLight(0xfff6ea, 3.0);
+    key.position.set(2.8, 4.4, 3.4);
     key.castShadow = true;
     key.shadow.mapSize.set(2048, 2048);
     key.shadow.camera.left = -2.2;
@@ -45,12 +45,15 @@
     key.shadow.camera.bottom = -2.2;
     key.shadow.bias = -0.0004;
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0x5ef2ff, 1.3);
-    rim.position.set(-3, 1.5, -2.5);
+    const rim = new THREE.DirectionalLight(0x66dcff, 1.8);
+    rim.position.set(-3.2, 1.8, -2.6);
     scene.add(rim);
-    const ground = new THREE.Mesh(new THREE.CircleGeometry(2.6, 96), new THREE.ShadowMaterial({ opacity: 0.32 }));
+    const fill = new THREE.DirectionalLight(0x4b628c, 0.9);
+    fill.position.set(-2.0, -1.2, 2.4);
+    scene.add(fill);
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(2.6, 96), new THREE.ShadowMaterial({ opacity: 0.38 }));
     ground.rotation.x = -Math.PI / 2;
-    ground.position.y = -1.15;
+    ground.position.y = -1.18;
     ground.receiveShadow = true;
     scene.add(ground);
   }
@@ -62,26 +65,26 @@
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.24;
     renderer.physicallyCorrectLights = true;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x020409);
+    scene.background = new THREE.Color(0x050911);
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
     const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 60);
     lights(THREE, scene);
     const composer = await post(renderer, scene, camera);
     const picker = window.NuxivaHoloSelect.create(THREE, camera, labelLayer.parentNode, () => st.parts, T);
-    const hud = window.NuxivaHoloHud.create(THREE, scene, () => st.parts, (holder) => styleLayer(holder));
+    const hud = window.NuxivaHoloHud.create(THREE, scene, () => st.parts, (holder) => styleLayer(holder), () => (st.asset ? st.asset.pieces : []), () => { if (st.asset) window.NuxivaHoloAsset.style(st.asset, st.anatomy); });
     const root = new THREE.Group();
     const pivot = new THREE.Group();
     pivot.add(root);
     scene.add(pivot);
 
-    const st = { parts: [], layers: 1, anatomy: false, explode: 0, explodeTarget: 0, animate: true, yaw: 0.5, pitch: 0.22,
-                 zoom: 1, pan: [0, 0], touched: 0, raf: 0, last: 0, labels: [], asset: null, ticket: 0 };
+    const st = { parts: [], layers: 1, anatomy: false, explode: 0, explodeTarget: 0, animate: true, yaw: 0.42, pitch: 0.16,
+                 zoom: 1, pan: [0, 0], touched: 0, raf: 0, last: 0, labels: [], asset: null, assetMeta: [], ticket: 0 };
 
     function dispose() {
       picker.clear();
@@ -101,6 +104,7 @@
         });
         st.asset = null;
       }
+      st.assetMeta = [];
       labelLayer.textContent = "";
       st.labels = [];
     }
@@ -116,10 +120,46 @@
       mesh.material.needsUpdate = true;
     }
 
+    function metaFor(piece) {
+      const raw = String(piece.rawName || "").toLowerCase();
+      const clean = String(piece.label || "").toLowerCase();
+      for (const m of st.assetMeta) {
+        const mn = String(m.name || "").toLowerCase();
+        const ml = String(m.label || "").toLowerCase();
+        if ((mn && (mn === raw || raw.startsWith(mn))) || (ml && clean && ml === clean)) return m;
+      }
+      return null;
+    }
+
     function labelsFor() {
       labelLayer.textContent = "";
       st.labels = [];
       if (!st.anatomy) return;
+      if (st.asset && st.asset.pieces.length) {
+        const seen = new Set();
+        for (const piece of st.asset.pieces) {
+          const meta = metaFor(piece);
+          const rawLabel = String((meta && meta.label) || piece.label || "");
+          const label = rawLabel.replace(/_(?:bezel|plasma|core|coils|cap|L|R)$/i, "").replace(/[_]+/g, " ").trim();
+          if (!label || seen.has(label.toLowerCase())) continue;
+          seen.add(label.toLowerCase());
+          const el = document.createElement("div");
+          el.className = "holo-label";
+          const name = document.createElement("b");
+          name.textContent = label;
+          el.appendChild(name);
+          const infoText = String((meta && meta.info) || (meta && meta.group) || "").trim();
+          if (infoText) {
+            const info = document.createElement("span");
+            info.textContent = infoText;
+            el.appendChild(info);
+          }
+          labelLayer.appendChild(el);
+          st.labels.push({ el, holder: piece.mesh, isAsset: true });
+          if (st.labels.length >= 12) break;
+        }
+        return;
+      }
       const groups = new Map();
       for (const holder of st.parts) {
         const { part } = holder.userData;
@@ -143,7 +183,7 @@
           el.appendChild(info);
         }
         labelLayer.appendChild(el);
-        st.labels.push({ el, holder });
+        st.labels.push({ el, holder, isAsset: false });
       });
     }
 
@@ -154,8 +194,11 @@
         const asset = await window.NuxivaHoloAsset.load(THREE, data.asset.url);
         if (ticket !== st.ticket) return;
         st.asset = asset;
+        st.assetMeta = Array.isArray(data.parts) ? data.parts : [];
         root.add(asset.root);
         window.NuxivaHoloAsset.style(asset, st.anatomy);
+        hud.refresh();
+        labelsFor();
         play();
         return;
       }
@@ -234,9 +277,11 @@
 
     function placeLabels(w, h) {
       const v = new THREE.Vector3();
+      const box = new THREE.Box3();
       const visible = [];
       for (const item of st.labels) {
-        item.holder.getWorldPosition(v);
+        if (item.isAsset) box.setFromObject(item.holder).getCenter(v);
+        else item.holder.getWorldPosition(v);
         v.project(camera);
         const hidden = v.z > 1;
         item.el.style.display = hidden ? "none" : "";
@@ -304,7 +349,7 @@
       if (st.animate && now - st.touched > 4000) st.yaw += dt * 0.25;
       pivot.rotation.set(st.pitch, st.yaw, 0, "XYZ");
       pivot.position.set(st.pan[0], st.pan[1], 0);
-      camera.position.set(0, 0.3, 4.4 / st.zoom);
+      camera.position.set(0, 0.25, 4.7 / st.zoom);
       camera.lookAt(st.pan[0] * 0.2, st.pan[1] * 0.2, 0);
       animateParts(t);
       hud.tick(dt);

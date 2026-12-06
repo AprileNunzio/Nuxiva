@@ -219,13 +219,27 @@ def shared_snapshot(admin: bool, remote: RemoteScope = False) -> tuple[dict, str
     return entry[2], entry[3]
 
 
+def _request_device(request: Request | None) -> str | None:
+    if request is None:
+        return None
+    raw = str(request.query_params.get("device") or request.query_params.get("node") or request.headers.get("x-nuxiva-device") or "").strip()
+    if raw and len(raw) <= 64 and all(c.isalnum() or c in "_.:-" for c in raw):
+        return raw
+    return None
+
+
 def viewer_entry(admin: bool, remote: RemoteScope = False, request: Request | None = None) -> tuple[dict, str, int]:
     entry = _shared_entry(admin, remote)
     viewer = ownership.of_request(request) if request is not None else None
+    device = _request_device(request)
     snap = ownership.lens(entry[2], viewer)
+    if device and device != "kiosk":
+        snap = {**snap, "agency": agency_intent.for_device(device)}
+        snap = ownership.lens(snap, viewer)
     if snap is entry[2]:
         return snap, entry[3], entry[4]
-    return snap, json.dumps(snap, ensure_ascii=False, default=str), ownership.build_number(entry[4], viewer)
+    scope = f"{viewer or ''}|{device or ''}"
+    return snap, json.dumps(snap, ensure_ascii=False, default=str), ownership.build_number(entry[4], scope)
 
 
 def shared_build(admin: bool, remote: RemoteScope = False, request: Request | None = None) -> stream_delta.Build:

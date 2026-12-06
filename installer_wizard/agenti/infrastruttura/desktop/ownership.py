@@ -26,15 +26,19 @@ def visible(owner: str | None, viewer: str | None) -> bool:
 def lens(snap: dict, viewer: str | None) -> dict:
     desk = snap.get("desk")
     dialogue = snap.get("live_dialogue")
+    agency = snap.get("agency")
     hidden = isinstance(desk, list) and any(isinstance(i, dict) and not visible(i.get("owner"), viewer) for i in desk)
     muted = isinstance(dialogue, dict) and not visible(dialogue.get("owner"), viewer)
-    if not hidden and not muted:
+    hidden_agency = isinstance(agency, dict) and not visible(agency.get("owner"), viewer)
+    if not hidden and not muted and not hidden_agency:
         return snap
     out = dict(snap)
     if hidden:
         out["desk"] = [i for i in desk if not isinstance(i, dict) or visible(i.get("owner"), viewer)]
     if muted:
         out["live_dialogue"] = None
+    if hidden_agency:
+        out["agency"] = None
     return out
 
 

@@ -8,10 +8,10 @@ import site
 import tempfile
 from pathlib import Path
 
-from agenti.agency import workspace
+from agenti.agency import blender_forge, workspace
 
 log = logging.getLogger("nuxiva.agency.cad")
-BLENDER_TIMEOUT = 90
+BLENDER_TIMEOUT = 110
 CM_TO_M = 0.01
 
 
@@ -110,7 +110,7 @@ def generate_blender_script(scene: dict, out_glb: str, out_stl: str, out_obj: st
         "        bsdf.inputs['Metallic'].default_value = metal",
         "        bsdf.inputs['Roughness'].default_value = rough",
         "        if 'Coat Weight' in bsdf.inputs:",
-        "            bsdf.inputs['Coat Weight'].default_value = 0.25 if metal > 0.4 else 0.08",
+        "            bsdf.inputs['Coat Weight'].default_value = 0.45 if metal > 0.4 else 0.12",
         "    return mat",
         "s = DATA['scale']",
         "v = DATA['verts']",
@@ -152,7 +152,7 @@ def generate_blender_script(scene: dict, out_glb: str, out_stl: str, out_obj: st
         "    bpy.ops.wm.obj_export(filepath=DATA['obj'])",
         "else:",
         "    bpy.ops.export_scene.obj(filepath=DATA['obj'])",
-        "bpy.ops.export_scene.gltf(filepath=DATA['glb'], export_format='GLB')",
+        "bpy.ops.export_scene.gltf(filepath=DATA['glb'], export_format='GLB', export_apply=True)",
     ]
     return "\n".join(lines) + "\n"
 
@@ -179,7 +179,14 @@ async def run_blender(script_text: str, timeout: int = BLENDER_TIMEOUT) -> tuple
         out_stl = tmp_dir / "model.stl"
         out_obj = tmp_dir / "model.obj"
         out_mtl = tmp_dir / "model.mtl"
-        script_path.write_text(script_text.replace("__GLB__", str(out_glb)).replace("__STL__", str(out_stl)).replace("__OBJ__", str(out_obj)), encoding="utf-8")
+        out_meta = tmp_dir / "parts_meta.json"
+        rendered = (
+            script_text.replace("__GLB__", str(out_glb))
+            .replace("__STL__", str(out_stl))
+            .replace("__OBJ__", str(out_obj))
+            .replace("__META__", str(out_meta))
+        )
+        script_path.write_text(rendered, encoding="utf-8")
         proc = await asyncio.create_subprocess_exec(
             blender, "-b", "--factory-startup", "--python-use-system-env", "--python-exit-code", "1", "--python", str(script_path),
             stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE, env=_blender_env(),
@@ -191,7 +198,7 @@ async def run_blender(script_text: str, timeout: int = BLENDER_TIMEOUT) -> tuple
             await proc.communicate()
             return False, {}, "blender_timeout"
         if proc.returncode != 0 or not out_glb.is_file() or out_glb.stat().st_size < 128:
-            return False, {}, stderr.decode("utf-8", errors="replace")[-400:]
+            return False, {}, stderr.decode("utf-8", errors="replace")[-500:]
         blobs = {"glb": out_glb.read_bytes()}
         if out_stl.is_file():
             blobs["stl"] = out_stl.read_bytes()
@@ -199,16 +206,38 @@ async def run_blender(script_text: str, timeout: int = BLENDER_TIMEOUT) -> tuple
             blobs["obj"] = out_obj.read_bytes()
         if out_mtl.is_file():
             blobs["mtl"] = out_mtl.read_bytes()
+        if out_meta.is_file():
+            blobs["meta"] = out_meta.read_bytes()
         return True, blobs, ""
 
 
-def project_live(title: str, scene: dict, mode: str = "realistic", explode: bool = False) -> dict:
+def attach_project_asset(folder: str, glb_rel: str, title: str, scene: dict, engine: str = "blender") -> dict:
     from agenti.hands.holo.session import session
-    sid = session.begin(title, mode)
-    session.scene_ready(sid, scene, "designed")
+    out = dict(scene)
+    try:
+        glb_path = workspace.folder(folder) / glb_rel
+        if glb_path.is_file():
+            url = session.register_asset(glb_path)
+            out["asset"] = {
+                "url": url,
+                "name": title,
+                "author": "Nuxiva · Blender 4.3" if engine.startswith("blender") else "Nuxiva CAD",
+                "license": "forge_local",
+                "score": 96 if engine == "blender_forge" else (88 if engine == "blender" else 74),
+            }
+    except Exception as exc:
+        log.warning("Registrazione asset GLB non riuscita per «%s»: %s", title, exc)
+    return out
+
+
+def project_live(title: str, scene: dict, mode: str = "realistic", explode: bool = False, device: str | None = None) -> dict:
+    from agenti.hands.holo.session import session
+    sid = session.begin(title, mode, device=device)
+    source = "exact" if scene.get("asset") else "designed"
+    session.scene_ready(sid, scene, source)
     if explode:
-        session.command("explode")
-    return session.brief()
+        session.command("explode", device=device)
+    return session.brief(device=device)
 
 
 async def _design_scene(subject: str, lang: str) -> tuple[str, dict]:
@@ -251,36 +280,83 @@ def _export_fallback(scene: dict, title: str, base: str) -> dict[str, bytes]:
     return {"glb": m3d_export.glb(meshes, title), "stl": m3d_export.stl(meshes, title), "obj": obj_data, "mtl": mtl_data}
 
 
+async def _try_procedural_forge(subject: str, lang: str, detail_level: int) -> tuple[bool, dict[str, bytes], list[dict], str]:
+    if not shutil.which("blender"):
+        return False, {}, [], ""
+    err = ""
+    for _ in range(2):
+        try:
+            _, script = await blender_forge.forge_blender_script(subject, lang=lang, detail_level=detail_level, previous_error=err)
+        except Exception as exc:
+            err = str(exc)
+            continue
+        ok, blobs, run_err = await run_blender(script)
+        if ok:
+            meta_raw = blobs.pop("meta", b"")
+            parts = []
+            if meta_raw:
+                try:
+                    parsed = json.loads(meta_raw.decode("utf-8"))
+                    if isinstance(parsed, list):
+                        parts = [p for p in parsed if isinstance(p, dict)]
+                except ValueError:
+                    parts = []
+            return True, blobs, parts, script
+        err = run_err
+    log.warning("Procedural Blender forge fallback per «%s»: %s", subject[:80], err[:240])
+    return False, {}, [], ""
+
+
 async def build_progressive(folder: str, subject: str, directory: str = "cad", lang: str = "it",
                             detail_level: int = 2, live: bool = True) -> dict:
+    from agenti.models3d import generator as m3d_gen
     from agenti.models3d import library as m3d_lib
     rel_dir = directory.strip("/ ") or "cad"
-    title, scene = await _design_scene(subject, lang)
+    title = m3d_gen._clean_title(subject, subject)
     base = m3d_lib.slug(title)
+    forged_ok, blobs, forged_parts, script = await _try_procedural_forge(subject, lang, detail_level)
+    if forged_ok and forged_parts:
+        engine = "blender_forge"
+        scene = {"title": title, "source": "blender_forge", "layers": 2, "parts": forged_parts}
+    else:
+        title, scene = await _design_scene(subject, lang)
+        base = m3d_lib.slug(title)
+        script = generate_blender_script(scene, "__GLB__", "__STL__", "__OBJ__", detail_level=detail_level)
+        ok, blobs, err = await run_blender(script)
+        engine = "blender" if ok else "nuxiva_mesh"
+        if not ok:
+            if err != "blender_not_installed":
+                log.warning("Blender fallback per «%s»: %s", title, err)
+            blobs = _export_fallback(scene, title, base)
     workspace.write(folder, f"{rel_dir}/scene.json", json.dumps(scene, ensure_ascii=False, indent=2))
-    if live:
-        project_live(title, scene, mode="realistic", explode=False)
-    script = generate_blender_script(scene, "__GLB__", "__STL__", "__OBJ__", detail_level=detail_level)
     workspace.write(folder, f"{rel_dir}/{base}_blender.py", script)
-    ok, blobs, err = await run_blender(script)
-    engine = "blender" if ok else "nuxiva_mesh"
-    if not ok:
-        if err != "blender_not_installed":
-            log.warning("Blender fallback per «%s»: %s", title, err)
-        blobs = _export_fallback(scene, title, base)
     written = [f"{rel_dir}/scene.json", f"{rel_dir}/{base}_blender.py"]
+    glb_rel = ""
     for ext, blob in blobs.items():
+        if ext == "meta":
+            continue
         rel = f"{rel_dir}/{base}.{ext}"
-        workspace.save_binary(folder, rel, blob)
+        try:
+            workspace.save_binary(folder, rel, blob)
+        except workspace.WorkspaceError as exc:
+            if ext == "glb":
+                raise
+            log.warning("Export secondario %s saltato per «%s»: %s", rel, title, exc)
+            continue
         written.append(rel)
+        if ext == "glb":
+            glb_rel = rel
+    if live:
+        live_scene = attach_project_asset(folder, glb_rel, title, scene, engine=engine) if glb_rel else scene
+        project_live(title, live_scene, mode="realistic", explode=False)
     groups = sorted({str(p.get("group") or "") for p in scene.get("parts") or [] if p.get("group")})
-    manifest = {"title": title, "slug": base, "engine": engine, "stage": detail_level, "parts_count": len(scene.get("parts") or []),
-                "groups": groups, "files": written}
+    manifest = {"title": title, "slug": base, "engine": engine, "stage": detail_level, "glb": glb_rel,
+                "parts_count": len(scene.get("parts") or []), "groups": groups, "files": written}
     workspace.write(folder, f"{rel_dir}/manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2))
     return manifest
 
 
-async def refine_existing(folder: str, directory: str = "cad", detail_level: int = 3, live: bool = True) -> dict:
+async def refine_existing(folder: str, directory: str = "cad", detail_level: int = 3, live: bool = True, lang: str = "it") -> dict:
     from agenti.models3d import library as m3d_lib
     rel_dir = directory.strip("/ ") or "cad"
     raw = workspace.read(folder, f"{rel_dir}/scene.json", limit=512_000)
@@ -289,21 +365,39 @@ async def refine_existing(folder: str, directory: str = "cad", detail_level: int
     scene = json.loads(raw)
     title = str(scene.get("title") or "Modello 3D")
     base = m3d_lib.slug(title)
-    script = generate_blender_script(scene, "__GLB__", "__STL__", "__OBJ__", detail_level=detail_level)
+    forged_ok, blobs, forged_parts, script = await _try_procedural_forge(title, lang, detail_level)
+    if forged_ok and forged_parts:
+        engine = "blender_forge"
+        scene = {"title": title, "source": "blender_forge", "layers": 2, "parts": forged_parts}
+        workspace.write(folder, f"{rel_dir}/scene.json", json.dumps(scene, ensure_ascii=False, indent=2))
+    else:
+        script = generate_blender_script(scene, "__GLB__", "__STL__", "__OBJ__", detail_level=detail_level)
+        ok, blobs, err = await run_blender(script)
+        engine = "blender" if ok else "nuxiva_mesh"
+        if not ok:
+            log.warning("Refinement Blender fallback per «%s»: %s", title, err)
+            blobs = _export_fallback(scene, title, base)
     workspace.write(folder, f"{rel_dir}/{base}_blender.py", script)
-    ok, blobs, err = await run_blender(script)
-    engine = "blender" if ok else "nuxiva_mesh"
-    if not ok:
-        log.warning("Refinement Blender fallback per «%s»: %s", title, err)
-        blobs = _export_fallback(scene, title, base)
     written = [f"{rel_dir}/{base}_blender.py"]
+    glb_rel = ""
     for ext, blob in blobs.items():
+        if ext == "meta":
+            continue
         rel = f"{rel_dir}/{base}.{ext}"
-        workspace.save_binary(folder, rel, blob)
+        try:
+            workspace.save_binary(folder, rel, blob)
+        except workspace.WorkspaceError as exc:
+            if ext == "glb":
+                raise
+            log.warning("Export secondario %s saltato per «%s»: %s", rel, title, exc)
+            continue
         written.append(rel)
+        if ext == "glb":
+            glb_rel = rel
     if live:
-        project_live(title, scene, mode="realistic", explode=False)
-    manifest = {"title": title, "slug": base, "engine": engine, "stage": detail_level,
+        live_scene = attach_project_asset(folder, glb_rel, title, scene, engine=engine) if glb_rel else scene
+        project_live(title, live_scene, mode="realistic", explode=False)
+    manifest = {"title": title, "slug": base, "engine": engine, "stage": detail_level, "glb": glb_rel,
                 "parts_count": len(scene.get("parts") or []), "files": written}
     workspace.write(folder, f"{rel_dir}/manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2))
     return manifest
@@ -317,6 +411,8 @@ def load_project_scene(folder: str) -> tuple[dict | None, dict | None]:
         scene = json.loads(raw_scene)
     except ValueError:
         return None, None
+    if not isinstance(scene, dict):
+        return None, None
     raw_manifest = workspace.read(folder, "cad/manifest.json", limit=64_000)
     manifest = None
     if raw_manifest:
@@ -324,7 +420,18 @@ def load_project_scene(folder: str) -> tuple[dict | None, dict | None]:
             manifest = json.loads(raw_manifest)
         except ValueError:
             manifest = None
-    return scene if isinstance(scene, dict) else None, manifest if isinstance(manifest, dict) else None
+    manifest = manifest if isinstance(manifest, dict) else None
+    glb_rel = str((manifest or {}).get("glb") or "")
+    if not glb_rel:
+        for rel in (manifest or {}).get("files") or []:
+            if isinstance(rel, str) and rel.lower().endswith(".glb"):
+                glb_rel = rel
+                break
+    if glb_rel:
+        engine = str((manifest or {}).get("engine") or "blender")
+        title = str(scene.get("title") or (manifest or {}).get("title") or "Modello 3D")
+        scene = attach_project_asset(folder, glb_rel, title, scene, engine=engine)
+    return scene, manifest
 
 
 def explain_scene(title: str, scene: dict, lang: str = "it") -> str:

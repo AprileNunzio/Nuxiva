@@ -4,6 +4,7 @@ from pathlib import Path
 from agenti.shares import archive
 
 FILE_LIMIT = 2 * 1024 * 1024
+BINARY_LIMIT = 24 * 1024 * 1024
 FLAGS = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0)
 
 
@@ -35,8 +36,8 @@ def _target(name: str, relative: str) -> Path:
     return target
 
 
-def save_binary(name: str, relative: str, data: bytes) -> Path:
-    if len(data) > FILE_LIMIT:
+def save_binary(name: str, relative: str, data: bytes, limit: int = BINARY_LIMIT) -> Path:
+    if len(data) > limit:
         raise WorkspaceError("file too large")
     target = _target(name, relative)
     fd = os.open(target, FLAGS, 0o664)
@@ -46,7 +47,7 @@ def save_binary(name: str, relative: str, data: bytes) -> Path:
 
 
 def write(name: str, relative: str, text: str) -> Path:
-    return save_binary(name, relative, text.encode("utf-8"))
+    return save_binary(name, relative, text.encode("utf-8"), limit=FILE_LIMIT)
 
 
 def read(name: str, relative: str, limit: int = 20000) -> str:

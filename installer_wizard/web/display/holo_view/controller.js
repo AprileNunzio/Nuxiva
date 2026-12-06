@@ -77,8 +77,7 @@
     if (STYLES.includes(saved)) return saved;
     const configured = String((window.NUXIVA_FACE || {}).holo_style || "auto");
     if (STYLES.includes(configured)) return configured;
-    const gpu = (window.nuxivaPerf && window.nuxivaPerf.gpu) || "";
-    return /swiftshader|llvmpipe|software|nessuna/i.test(gpu) ? "solid" : "hologram";
+    return "solid";
   }
 
   async function engine() {
@@ -166,7 +165,8 @@
     const solid = Boolean(scene && (scene.asset || (st.mode !== "particles" && Array.isArray(scene.parts) && scene.parts.length)));
     if (solid) {
       const made = await engine();
-      const key = `${snap.id}:${snap.source}`;
+      const assetUrl = scene && scene.asset ? String(scene.asset.url || "") : "";
+      const key = `${snap.id}:${snap.source}:${assetUrl}`;
       if (key !== st.key) {
         st.key = key;
         made.load(snap.scene).catch((err) => console.info("Modello 3D non caricato:", err.message));
@@ -184,10 +184,16 @@
     paint(snap);
   }
 
+  function deviceQuery() {
+    const params = new URLSearchParams(window.location.search);
+    const dev = String(params.get("device") || params.get("node") || window.NUXIVA_DEVICE || "").trim();
+    return dev ? `?device=${encodeURIComponent(dev)}` : "";
+  }
+
   async function poll() {
     if (document.hidden) return;
     try {
-      const r = await fetch("/api/hands/display/holo", { cache: "no-store", credentials: "same-origin" });
+      const r = await fetch(`/api/hands/display/holo${deviceQuery()}`, { cache: "no-store", credentials: "same-origin" });
       if (!r.ok) return;
       await sync(await r.json());
     } catch (err) {

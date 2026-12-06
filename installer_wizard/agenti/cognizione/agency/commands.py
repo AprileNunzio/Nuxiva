@@ -62,7 +62,7 @@ async def status(lang: str, cards: list[dict]) -> str:
 
 def _query_name(match: re.Match) -> str:
     groups = match.groupdict()
-    return str(groups.get("name") or groups.get("name2") or "").strip()
+    return str(groups.get("name") or groups.get("name2") or groups.get("name3") or "").strip()
 
 
 async def _open_with_3d(project: dict, lang: str, explain: bool) -> tuple[str, dict | None]:

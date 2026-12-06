@@ -1,3 +1,6 @@
+from collections import OrderedDict
+from pathlib import Path
+import re
 import secrets
 import threading
 import time
@@ -8,6 +11,27 @@ VIEW = ("zoom_in", "zoom_out", "rotate_left", "rotate_right", "rotate_up", "rota
 TTL_SECONDS = 600.0
 SUBJECT_MAX = 64
 FINAL = ("designed", "exact", "catalog")
+DEFAULT_DEVICE = "kiosk"
+DEVICE_RE = re.compile(r"^[A-Za-z0-9_.:-]{1,64}$")
+ASSET_TOKEN_RE = re.compile(r"^[0-9a-f]{24}$")
+MAX_PROJECT_ASSETS = 32
+
+
+def _sanitize_device(device: str | None) -> str:
+    raw = str(device or "").strip()
+    if raw in ("admin", "selftest"):
+        return DEFAULT_DEVICE
+    if raw and DEVICE_RE.match(raw):
+        return raw
+    return DEFAULT_DEVICE
+
+
+def _context_device() -> str:
+    try:
+        from agenti.chat.context import device as ctx_device
+        return _sanitize_device(ctx_device.get())
+    except Exception:
+        return DEFAULT_DEVICE
 
 
 class Session:
@@ -15,95 +39,164 @@ class Session:
     def __init__(self, clock=time.time) -> None:
         self.clock = clock
         self.lock = threading.Lock()
-        self.data = self._empty()
+        self._devices: dict[str, dict] = {DEFAULT_DEVICE: self._empty()}
+        self._assets: OrderedDict[str, Path] = OrderedDict()
 
     @staticmethod
     def _empty() -> dict:
         return {"id": "", "subject": "", "mode": "particles", "status": "idle", "source": "", "reason": "", "scene": None,
                 "command": {"seq": 0, "name": ""}, "progress": {"key": "", "params": {}}, "animate": True, "until": 0.0, "updated_at": 0.0}
 
-    def _touch(self) -> None:
-        now = self.clock()
-        self.data["until"] = now + TTL_SECONDS
-        self.data["updated_at"] = round(now, 3)
+    def _key(self, device: str | None = None) -> str:
+        return _sanitize_device(device) if device is not None else _context_device()
 
-    def begin(self, subject: str, mode: str = "particles") -> str:
+    def _slot(self, device: str | None = None) -> dict:
+        key = self._key(device)
+        if key not in self._devices:
+            self._devices[key] = self._empty()
+        return self._devices[key]
+
+    @property
+    def data(self) -> dict:
+        return self._slot()
+
+    @data.setter
+    def data(self, value: dict) -> None:
+        self._devices[self._key()] = value
+
+    def _touch(self, slot: dict) -> None:
+        now = self.clock()
+        slot["until"] = now + TTL_SECONDS
+        slot["updated_at"] = round(now, 3)
+
+    def _find_by_id(self, session_id: str) -> dict | None:
+        for slot in self._devices.values():
+            if slot["id"] == session_id:
+                return slot
+        return None
+
+    def register_asset(self, path: Path) -> str:
+        resolved = Path(path).resolve()
+        if not resolved.is_file() or resolved.suffix.lower() != ".glb":
+            raise ValueError("holo_invalid_asset")
         with self.lock:
-            seq = self.data["command"]["seq"]
-            self.data = self._empty()
-            self.data.update(id=secrets.token_hex(8), subject=str(subject or "").strip()[:SUBJECT_MAX],
-                             mode=mode if mode in MODES else "particles", status="building", command={"seq": seq, "name": ""})
-            self._touch()
-            return self.data["id"]
+            for existing_token, existing_path in self._assets.items():
+                if existing_path == resolved:
+                    self._assets.move_to_end(existing_token)
+                    return f"/api/hands/display/holo/project_asset/{existing_token}"
+            token = secrets.token_hex(12)
+            self._assets[token] = resolved
+            while len(self._assets) > MAX_PROJECT_ASSETS:
+                self._assets.popitem(last=False)
+        return f"/api/hands/display/holo/project_asset/{token}"
+
+    def asset_path(self, token: str) -> Path | None:
+        if not isinstance(token, str) or not ASSET_TOKEN_RE.match(token):
+            return None
+        with self.lock:
+            path = self._assets.get(token)
+        if path is None or not path.is_file():
+            return None
+        return path
+
+    def begin(self, subject: str, mode: str = "particles", device: str | None = None) -> str:
+        with self.lock:
+            key = self._key(device)
+            prev = self._devices.get(key) or self._empty()
+            seq = prev["command"]["seq"]
+            slot = self._empty()
+            slot.update(id=secrets.token_hex(8), subject=str(subject or "").strip()[:SUBJECT_MAX],
+                        mode=mode if mode in MODES else "particles", status="building", command={"seq": seq, "name": ""})
+            self._touch(slot)
+            self._devices[key] = slot
+            return slot["id"]
 
     def scene_ready(self, session_id: str, scene: dict, source: str) -> bool:
         with self.lock:
-            if session_id != self.data["id"] or (self.data["source"] in FINAL and source not in FINAL):
+            slot = self._find_by_id(session_id)
+            if slot is None or (slot["source"] in FINAL and source not in FINAL):
                 return False
-            self.data.update(scene=scene, source=source, status="ready" if source in FINAL else "refining", reason="")
-            self.data["updated_at"] = round(self.clock(), 3)
+            slot.update(scene=scene, source=source, status="ready" if source in FINAL else "refining", reason="")
+            slot["updated_at"] = round(self.clock(), 3)
             return True
 
     def progress(self, session_id: str, key: str, **params) -> None:
         clean = {k: (v if isinstance(v, (int, float)) else str(v)[:SUBJECT_MAX]) for k, v in params.items()}
         with self.lock:
-            if session_id != self.data["id"]:
+            slot = self._find_by_id(session_id)
+            if slot is None:
                 return
-            self.data["progress"] = {"key": str(key)[:24], "params": clean}
-            self.data["updated_at"] = round(self.clock(), 3)
+            slot["progress"] = {"key": str(key)[:24], "params": clean}
+            slot["updated_at"] = round(self.clock(), 3)
 
     def failed(self, session_id: str, reason: str) -> None:
         with self.lock:
-            if session_id != self.data["id"]:
+            slot = self._find_by_id(session_id)
+            if slot is None:
                 return
-            self.data.update(status="draft_only" if self.data["scene"] else "failed", reason=str(reason)[:80])
-            self.data["updated_at"] = round(self.clock(), 3)
+            slot.update(status="draft_only" if slot["scene"] else "failed", reason=str(reason)[:80])
+            slot["updated_at"] = round(self.clock(), 3)
 
     def rename(self, session_id: str, subject: str) -> None:
         with self.lock:
-            if session_id != self.data["id"]:
+            slot = self._find_by_id(session_id)
+            if slot is None:
                 return
-            self.data["subject"] = str(subject or "").strip()[:SUBJECT_MAX]
-            self._touch()
+            slot["subject"] = str(subject or "").strip()[:SUBJECT_MAX]
+            self._touch(slot)
 
-    def active(self) -> bool:
+    def active(self, device: str | None = None) -> bool:
         with self.lock:
-            return bool(self.data["id"]) and self.data["until"] > self.clock()
+            slot = self._slot(device)
+            return bool(slot["id"]) and slot["until"] > self.clock()
 
-    def set_mode(self, mode: str) -> None:
+    def active_devices(self) -> list[str]:
+        now = self.clock()
+        with self.lock:
+            return sorted(k for k, slot in self._devices.items() if slot["id"] and slot["until"] > now)
+
+    def set_mode(self, mode: str, device: str | None = None) -> None:
         if mode not in MODES:
             raise ValueError(f"holo_bad_mode:{mode}")
         with self.lock:
-            self.data["mode"] = mode
-            self._touch()
+            slot = self._slot(device)
+            slot["mode"] = mode
+            self._touch(slot)
 
-    def command(self, name: str) -> None:
+    def command(self, name: str, device: str | None = None) -> None:
         if name not in VIEW:
             raise ValueError(f"holo_bad_command:{name}")
         with self.lock:
+            slot = self._slot(device)
             if name in ("animate", "still"):
-                self.data["animate"] = name == "animate"
-            self.data["command"] = {"seq": self.data["command"]["seq"] + 1, "name": name}
-            self._touch()
+                slot["animate"] = name == "animate"
+            slot["command"] = {"seq": slot["command"]["seq"] + 1, "name": name}
+            self._touch(slot)
 
-    def close(self) -> None:
+    def close(self, device: str | None = None) -> None:
         with self.lock:
-            seq = self.data["command"]["seq"]
-            self.data = self._empty()
-            self.data["command"] = {"seq": seq, "name": ""}
-            self.data["updated_at"] = round(self.clock(), 3)
+            key = self._key(device)
+            prev = self._devices.get(key) or self._empty()
+            seq = prev["command"]["seq"]
+            slot = self._empty()
+            slot["command"] = {"seq": seq, "name": ""}
+            slot["updated_at"] = round(self.clock(), 3)
+            self._devices[key] = slot
 
-    def brief(self) -> dict:
-        out = self.snapshot()
+    def brief(self, device: str | None = None) -> dict:
+        out = self.snapshot(device=device)
         out["scene"] = None
         return out
 
-    def snapshot(self) -> dict:
+    def snapshot(self, device: str | None = None) -> dict:
         with self.lock:
-            live = bool(self.data["id"]) and self.data["until"] > self.clock()
-            out = {k: v for k, v in self.data.items() if k != "until"}
-            out["command"] = dict(self.data["command"])
-            out["progress"] = {"key": self.data["progress"]["key"], "params": dict(self.data["progress"]["params"])}
+            key = self._key(device)
+            slot = self._devices.get(key) or self._empty()
+            live = bool(slot["id"]) and slot["until"] > self.clock()
+            out = {k: v for k, v in slot.items() if k != "until"}
+            out["device"] = key
+            out["command"] = dict(slot["command"])
+            out["progress"] = {"key": slot["progress"]["key"], "params": dict(slot["progress"]["params"])}
             out["active"] = live
             if not live:
                 out.update(scene=None, mode="particles")

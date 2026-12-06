@@ -108,8 +108,20 @@ async def _write(ctx: Context, args: dict) -> str:
     return f"written {path} ({len(content.encode())} bytes)"
 
 
+BAD_CAD_SUBJECT_RE = re.compile(r"^(?:detailed\s+3d\s+assembly|concrete\s+subject|3d\s+model|subject|modello\s+3d)$|with\s+dimensions", re.I)
+
+
+def _resolve_cad_subject(raw: str, ctx: Context) -> str:
+    text = raw.strip()
+    if len(text) >= 6 and not BAD_CAD_SUBJECT_RE.search(text):
+        return text
+    folder_title = re.sub(r"\s+[0-9a-f]{6}$", "", ctx.folder.strip())
+    fallback = f"{folder_title}: {ctx.task}".strip(": ") if ctx.task else folder_title
+    return (fallback or text or "Modello 3D")[:240]
+
+
 async def _create_3d_cad(ctx: Context, args: dict) -> str:
-    subject = _text(args, "subject", 240)
+    subject = _resolve_cad_subject(_text(args, "subject", 240), ctx)
     folder_rel = _text(args, "directory", 120, required=False).strip("/ ") or "cad"
     level = int(args.get("detail_level") or 2)
     from agenti.agency import cad_pipeline
@@ -197,7 +209,7 @@ BASE_TOOLS: dict[str, Tool] = {tool.name: tool for tool in (
          "write", surgical.replace_content),
     Tool("write_file", "Create or replace a project file with the full content.", {"path": "relative/path.ext", "content": "full file content"}, "write", _write),
     Tool("create_3d_cad", "Build a progressive open-source 3D CAD assembly (Blender PBR .glb/.stl/.obj + interactive hologram scene.json with named parts and explanations) inside the project workspace.",
-         {"subject": "detailed 3D assembly description with dimensions", "directory": "optional relative directory, default cad", "detail_level": "1=draft, 2=beveled PBR, 3=high detail"}, "write", _create_3d_cad),
+         {"subject": "concrete object name and sub-assemblies to build", "directory": "optional relative directory, default cad", "detail_level": "1=draft, 2=beveled PBR, 3=high detail"}, "write", _create_3d_cad),
     Tool("refine_3d_cad", "Iteratively refine an existing project 3D CAD assembly with higher Blender geometry/bevel detail and update the live hologram.",
          {"directory": "optional relative directory, default cad", "detail_level": "2 or 3"}, "write", _refine_3d_cad),
     Tool("run_check", "Run a check in an offline sandbox: " + ", ".join(checks.names()) + ". 'entry' is the file for *_run checks.",

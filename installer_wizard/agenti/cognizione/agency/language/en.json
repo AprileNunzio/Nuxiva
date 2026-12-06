@@ -54,7 +54,7 @@
     "build": "\\b(?:create|build|develop|make|program|code|design|engineer)\\s+(?:me\\s+|us\\s+)?(?:a\\s+|an\\s+|the\\s+)?(?:[a-z0-9'-]+\\s+){0,2}(?:website|site|application|app|platform|portal|e-?commerce|software|robotic\\s+arm|robot\\w*|drone|rover|engine|motor|turbine|gearbox|chassis|vehicle|aircraft|rocket|armor|armour|suit|exoskeleton|prosthetic|cnc|pump|compressor|generator|prototype|circuit|pcb|embedded\\s+system|control\\s+system)\\b",
     "status": "\\b(?:status|progress|how (?:is|are))\\b.*\\bprojects?\\b|\\bprojects\\s+in\\s+progress\\b",
     "show": "\\b(?:show(?: me)?|open|display)\\s+(?:all\\s+)?(?:my\\s+|the\\s+)?projects\\b",
-    "explain": "\\b(?:open|show(?: me)?|explode)\\s+(?:the\\s+)?(?:project\\s+)?(?:for\\s+|about\\s+|of\\s+)?(?P<name>[^.,;!?]{2,100}?)\\s+and\\s+(?:explain|walk\\s+me\\s+through|describe)\\b|\\bexplain\\s+(?:the\\s+parts\\s+of\\s+|the\\s+components\\s+of\\s+)?(?:the\\s+)?project\\s+(?:for\\s+|of\\s+)?(?P<name2>[^.,;!?]{2,100})",
+    "explain": "\\b(?:open|show(?: me)?|explode)\\s+and\\s+(?:explain|walk\\s+me\\s+through|describe)\\s+(?:the\\s+)?(?:project\\s+)?(?:for\\s+|about\\s+|of\\s+)?(?P<name3>[^.,;!?]{2,100})|\\b(?:open|show(?: me)?|explode)\\s+(?:the\\s+)?(?:project\\s+)?(?:for\\s+|about\\s+|of\\s+)?(?P<name>[^.,;!?]{2,100}?)\\s+and\\s+(?:explain|walk\\s+me\\s+through|describe)\\b|\\bexplain\\s+(?:the\\s+parts\\s+of\\s+|the\\s+components\\s+of\\s+)?(?:the\\s+)?project\\s+(?:for\\s+|of\\s+)?(?P<name2>[^.,;!?]{2,100})",
     "open": "\\b(?:open|show(?: me)?)\\s+(?:the\\s+)?project\\s+(?:for\\s+|about\\s+|called\\s+)?(?P<name>.{2,120})$",
     "close": "\\b(?:close|hide)\\s+(?:the\\s+)?projects?\\b"
   },

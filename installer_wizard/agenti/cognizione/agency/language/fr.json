@@ -54,7 +54,7 @@
     "build": "\\b(?:crée|cree|construi[st]|développe|developpe|programme|conçoi[st]|concoi[st])(?:z)?(?:-moi|-nous)?\\s+(?:un\\s+|une\\s+|le\\s+|la\\s+)?(?:[a-zàâçéèêëîïôûùüÿœ0-9'-]+\\s+){0,2}(?:site|application|app|plateforme|portail|e-?commerce|logiciel|bras\\s+robot\\w*|robot\\w*|drone|moteur|turbine|châssis|véhicule|fusée|armure|exosquelette|prototype|circuit|système\\s+(?:robot\\w*|électrique|de\\s+contrôle))\\b",
     "status": "\\b(?:état|avancement|où en est|où en sont)\\b.*\\bprojets?\\b|\\bprojets\\s+en\\s+cours\\b",
     "show": "\\b(?:montre(?:-moi)?|ouvre|affiche)\\s+(?:tous\\s+)?(?:mes\\s+|les\\s+)?projets\\b",
-    "explain": "\\b(?:ouvre|montre(?:-moi)?|affiche)\\s+(?:le\\s+)?(?:projet\\s+)?(?:de\\s+|du\\s+)?(?P<name>[^.,;!?]{2,100}?)\\s+et\\s+(?:explique(?:-moi)?|décris(?:-moi)?)\\b|\\bexplique(?:-moi)?\\s+(?:les\\s+pièces\\s+du\\s+)?projet\\s+(?:de\\s+|du\\s+)?(?P<name2>[^.,;!?]{2,100})",
+    "explain": "\\b(?:ouvre|montre(?:-moi)?|affiche|éclate)\\s+et\\s+(?:explique(?:-moi)?|décris(?:-moi)?)\\s+(?:le\\s+)?(?:projet\\s+)?(?:de\\s+|du\\s+|de\\s+la\\s+|d')?(?P<name3>[^.,;!?]{2,100})|\\b(?:ouvre|montre(?:-moi)?|affiche)\\s+(?:le\\s+)?(?:projet\\s+)?(?:de\\s+|du\\s+)?(?P<name>[^.,;!?]{2,100}?)\\s+et\\s+(?:explique(?:-moi)?|décris(?:-moi)?)\\b|\\bexplique(?:-moi)?\\s+(?:les\\s+pièces\\s+du\\s+)?projet\\s+(?:de\\s+|du\\s+)?(?P<name2>[^.,;!?]{2,100})",
     "open": "\\b(?:ouvre|montre(?:-moi)?|affiche)\\s+(?:le\\s+)?projet\\s+(?:de\\s+|du\\s+|appelé\\s+)?(?P<name>.{2,120})$",
     "close": "\\b(?:ferme|cache)\\s+(?:les\\s+)?projets?\\b"
   },

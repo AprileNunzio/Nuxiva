@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "title": {
+    "it": "Motore CAD 3D PBR procedurale in Blender 4.3, streaming GLB su pagina 80 e isolamento display per satellite",
+    "en": "Procedural Blender 4.3 PBR CAD forge, live GLB streaming on Page 80, and per-satellite display isolation",
+    "fr": "Forge CAO 3D PBR procédurale Blender 4.3, streaming GLB sur la page 80 et isolation des écrans par satellite",
+    "es": "Forja CAD 3D PBR procedimental en Blender 4.3, streaming GLB en página 80 y aislamiento por satélite"
+  },
+  "features": [
+    {
+      "it": "Aggiunta la fucina procedurale Blender 4.3 validata via AST (blender_forge.py) con materiali PBR metallici/clearcoat/emissivi e primitive scolpite (piastre curve, cupole, reattori, giunti servo, cablaggi e bullonerie).",
+      "en": "Added an AST-validated procedural Blender 4.3 forge (blender_forge.py) with metallic/clearcoat/emissive PBR shaders and sculpted builders (curved plates, domes, reactors, servo joints, cables, and bolt rings).",
+      "fr": "Ajout de la forge procédurale Blender 4.3 validée par AST (blender_forge.py) avec matériaux PBR métalliques/émissifs et géométries sculptées.",
+      "es": "Añadida la forja procedimental Blender 4.3 validada por AST (blender_forge.py) con materiales PBR metálicos/emisivos y geometrías esculpidas."
+    },
+    {
+      "it": "Collegato lo streaming diretto dei .glb di progetto verso pagina 80 (/api/hands/display/holo/project_asset/{token}) con stile Studio PBR solido predefinito, etichette anatomiche senza sovrapposizioni e HUD pulito su desktop e mobile.",
+      "en": "Wired Zero-Trust project .glb streaming directly to Page 80 (/api/hands/display/holo/project_asset/{token}) with solid Studio PBR default rendering, collision-free callout labels, and clean desktop/mobile HUD framing.",
+      "fr": "Diffusion directe des fichiers .glb de projet vers la page 80 en rendu Studio PBR solide par défaut, avec étiquettes anatomiques sans chevauchement et HUD responsive.",
+      "es": "Streaming directo de archivos .glb de proyecto hacia la página 80 en modo Studio PBR sólido por defecto, con etiquetas sin solapamientos y HUD limpio."
+    },
+    {
+      "it": "Isolati ologrammi 3D e intenti di progetto per singolo dispositivo satellite (?device=/?node=) e proprietario (ownership.lens), così ogni stanza della casa vede solo ciò che richiede.",
+      "en": "Scoped 3D hologram sessions and Agency display intents per room satellite (?device=/?node=) and viewer owner (ownership.lens) so each room sees only its own requests.",
+      "fr": "Isolation des hologrammes 3D et des vues de projets par satellite de pièce (?device=/?node=) et par propriétaire (ownership.lens).",
+      "es": "Aislamiento de hologramas 3D y vistas de proyectos por satélite de habitación (?device=/?node=) y propietario (ownership.lens)."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Risolto il riconoscimento vocale «Apri e spiegami il progetto ...» nelle 4 lingue, aggiunta la guardia contro i soggetti segnaposto in create_3d_cad ed esteso il limite binario workspace a 24 MB per esportazioni CAD 3D ad alta densità.",
+      "en": "Fixed multilingual 'Open and explain the project ...' commands, guarded create_3d_cad against echoed schema descriptions, and raised workspace binary limit to 24 MB for high-poly 3D CAD exports.",
+      "fr": "Correction de la commande « Ouvre et explique le projet ... », protection contre les descriptions génériques dans create_3d_cad et hausse de la limite binaire à 24 Mo.",
+      "es": "Corregido el comando «Abre y explica el proyecto ...», protección contra descripciones genéricas en create_3d_cad y límite binario ampliado a 24 MB."
+    }
+  ]
+}

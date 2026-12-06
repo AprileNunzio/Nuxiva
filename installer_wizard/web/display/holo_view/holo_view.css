@@ -78,12 +78,12 @@ body.holo-solid .privacy-veil {
 .holo-bar {
   position: absolute;
   left: 50%;
-  bottom: clamp(0.75rem, 3vh, 1.6rem);
+  bottom: clamp(1.95rem, 4.2vh, 2.5rem);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem;
-  width: min(94vw, 900px);
+  gap: 0.45rem;
+  width: min(96vw, 1180px);
   transform: translateX(-50%);
 }
 
@@ -108,24 +108,33 @@ body.holo-solid .privacy-veil {
   text-transform: uppercase;
 }
 
-.holo-hint,
+.holo-hint {
+  position: absolute;
+  left: clamp(0.8rem, 2vw, 1.4rem);
+  top: clamp(0.7rem, 2.2vh, 1.25rem);
+  max-width: min(56vw, 680px);
+  margin: 0;
+  text-align: left;
+  color: rgba(214, 240, 250, 0.72);
+  font-size: clamp(0.64rem, 1vw, 0.76rem);
+}
+
 .holo-privacy {
   position: absolute;
   left: 50%;
+  bottom: clamp(0.35rem, 1.1vh, 0.75rem);
   width: min(92vw, 760px);
   margin: 0;
   transform: translateX(-50%);
   text-align: center;
-  color: rgba(214, 240, 250, 0.7);
-  font-size: clamp(0.64rem, 1.05vw, 0.78rem);
+  color: rgba(214, 240, 250, 0.6);
+  font-size: clamp(0.62rem, 0.95vw, 0.72rem);
 }
 
-.holo-hint {
-  top: clamp(0.75rem, 3vh, 1.4rem);
-}
-
-.holo-privacy {
-  bottom: clamp(3.4rem, 9vh, 5rem);
+@media (max-width: 760px) {
+  .holo-hint {
+    display: none;
+  }
 }
 
 @media (max-width: 680px) {

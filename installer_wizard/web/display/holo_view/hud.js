@@ -5,9 +5,9 @@
     hologram: { edge: 0x5ef2ff, fill: 0.13, ring: 0x5ef2ff, background: 0x020a14 },
     blueprint: { edge: 0x66ff9e, fill: 0, ring: 0x66ff9e, background: 0x02110a },
   };
-  const FLOOR = -1.15;
+  const FLOOR = -1.18;
 
-  function create(THREE, scene, holders, restyle) {
+  function create(THREE, scene, holders, restyle, assetPieces, restyleAsset) {
     const st = { style: "solid", rings: null, background: scene.background };
 
     function rings() {
@@ -26,16 +26,15 @@
       return group;
     }
 
-    function edgesFor(holder, look) {
-      const { mesh } = holder.userData;
-      let lines = holder.userData.edges;
+    function edgesFor(mesh, store, look) {
+      let lines = store.edges;
       if (!lines) {
         lines = new THREE.LineSegments(
           new THREE.EdgesGeometry(mesh.geometry, EDGE_ANGLE),
-          new THREE.LineBasicMaterial({ color: look.edge, transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending }),
+          new THREE.LineBasicMaterial({ color: look.edge, transparent: true, opacity: 0.92, depthWrite: false, blending: THREE.AdditiveBlending }),
         );
         mesh.add(lines);
-        holder.userData.edges = lines;
+        store.edges = lines;
       }
       lines.material.color.set(look.edge);
       lines.visible = true;
@@ -50,6 +49,30 @@
       restyle(holder);
     }
 
+    function refreshAsset(look) {
+      const pieces = assetPieces ? assetPieces() : [];
+      if (!pieces.length) return;
+      for (const piece of pieces) {
+        const mesh = piece.mesh;
+        if (!look) {
+          if (piece.edges) piece.edges.visible = false;
+          mesh.visible = true;
+          continue;
+        }
+        edgesFor(mesh, piece, look);
+        mesh.visible = look.fill > 0;
+        for (const m of piece.materials) {
+          if (!m) continue;
+          if (m.userData.holoOpacity === undefined) {
+            m.userData.holoOpacity = { t: m.transparent, o: m.opacity, d: m.depthWrite, b: m.blending };
+          }
+          Object.assign(m, { transparent: true, opacity: look.fill, depthWrite: false, blending: THREE.AdditiveBlending });
+          m.needsUpdate = true;
+        }
+      }
+      if (!look && restyleAsset) restyleAsset();
+    }
+
     function refresh() {
       const look = LOOK[st.style];
       for (const holder of holders()) {
@@ -58,11 +81,12 @@
           continue;
         }
         const { mesh } = holder.userData;
-        edgesFor(holder, look);
+        edgesFor(mesh, holder.userData, look);
         mesh.visible = look.fill > 0;
         Object.assign(mesh.material, { transparent: true, opacity: look.fill, depthWrite: false, blending: THREE.AdditiveBlending });
         mesh.material.needsUpdate = true;
       }
+      refreshAsset(look);
       if (look && !st.rings) st.rings = rings();
       if (st.rings) {
         st.rings.visible = Boolean(look);
@@ -94,6 +118,13 @@
         edges.material.dispose();
         holder.userData.mesh.remove(edges);
         holder.userData.edges = null;
+      }
+      for (const piece of (assetPieces ? assetPieces() : [])) {
+        if (!piece.edges) continue;
+        piece.edges.geometry.dispose();
+        piece.edges.material.dispose();
+        piece.mesh.remove(piece.edges);
+        piece.edges = null;
       }
     }
 

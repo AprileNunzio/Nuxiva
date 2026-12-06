@@ -81,11 +81,28 @@ async def display_events(request: Request):
     return {"ok": True, "recorded": len(clean)}
 
 
+def _request_device(request: Request) -> str:
+    raw = str(request.query_params.get("device") or request.query_params.get("node") or request.headers.get("x-nuxiva-device") or "").strip()
+    if raw and TOKEN.match(raw):
+        return raw
+    return "kiosk"
+
+
 @public_routes.get("/api/hands/display/holo")
 async def display_holo(request: Request):
     require_display(request, "Solo dal display")
     from agenti.hands.holo.session import session
-    return JSONResponse(session.snapshot(), headers=NO_CACHE)
+    return JSONResponse(session.snapshot(device=_request_device(request)), headers=NO_CACHE)
+
+
+@public_routes.get("/api/hands/display/holo/project_asset/{token}")
+async def display_holo_project_asset(token: str, request: Request):
+    require_display(request, "Solo dal display")
+    from agenti.hands.holo.session import session
+    path = session.asset_path(token)
+    if path is None:
+        raise HTTPException(404, "Modello progetto sconosciuto")
+    return FileResponse(path, media_type="model/gltf-binary", headers={**NO_CACHE, "X-Content-Type-Options": "nosniff"})
 
 
 @public_routes.get("/api/hands/display/holo/asset/{asset_id}")
