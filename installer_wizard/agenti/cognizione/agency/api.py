@@ -17,7 +17,7 @@ admin_routes = APIRouter()
 public_routes = APIRouter()
 admin_routes.include_router(foresight_routes)
 PROJECT_ID = re.compile(r"[a-z0-9][a-z0-9_-]{0,63}")
-BOARD_CONTROLS = ("pause", "resume", "cancel")
+BOARD_CONTROLS = ("pause", "resume")
 TOOL_ACTIONS = {"retire": RETIRED, "restore": ACTIVE}
 STATUS = {"not_found": 404, "invalid": 400, "bad_request": 400, "plan": 400, "exists": 409, "too_many": 429}
 

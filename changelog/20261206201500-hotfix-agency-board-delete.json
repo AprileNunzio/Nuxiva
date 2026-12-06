@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "title": {
+    "it": "Hotfix controlli board Pagina 80 e test eliminazione progetti",
+    "en": "Page 80 board controls hotfix and project deletion test",
+    "fr": "Correctif des contrôles du tableau Page 80 et test de suppression",
+    "es": "Corrección de controles del panel Página 80 y prueba de eliminación"
+  },
+  "fixes": [
+    {
+      "it": "Ripristinato il codice 400 su POST /api/agency/board/{id}/cancel mantenendo DELETE /api/agency/board/{id} con conferma a doppio clic per eliminare i progetti da Pagina 80.",
+      "en": "Restored 400 status on POST /api/agency/board/{id}/cancel while keeping DELETE /api/agency/board/{id} with two-click confirmation for deleting projects from Page 80.",
+      "fr": "Restauration du code 400 sur POST /api/agency/board/{id}/cancel tout en conservant DELETE /api/agency/board/{id} avec double confirmation sur la Page 80.",
+      "es": "Restaurado el código 400 en POST /api/agency/board/{id}/cancel manteniendo DELETE /api/agency/board/{id} con doble confirmación desde la Página 80."
+    }
+  ]
+}

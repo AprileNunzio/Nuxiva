@@ -146,6 +146,9 @@ class BoardApiTest(BoardCase):
         self.assertEqual(self.web.post("/api/agency/board/shop/questions/q1/answer", json={"answer": "Stripe"}, headers=HEADERS).status_code, 200)
         self.assertIn(("project_answer", {"id": "shop", "question": "q1", "option": None, "answer": "Stripe"}), self.engine.calls)
         self.assertEqual(self.web.post("/api/agency/board/shop/cancel", headers=HEADERS).status_code, 400)
+        self.assertEqual(self.web.delete("/api/agency/board/shop").status_code, 403)
+        self.assertEqual(self.web.delete("/api/agency/board/shop", headers=HEADERS).status_code, 200)
+        self.assertIn(("project_delete", {"id": "shop", "confirm": "shop"}), self.engine.calls)
         self.assertEqual(self.web.post("/api/agency/board/shop/pause").status_code, 403)
         self.assertEqual(self.web.get("/api/agency/board/Bad..Id").status_code, 404)
 
