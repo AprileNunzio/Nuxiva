@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "title": {
+    "it": "Controlli del widget stelle e follower",
+    "en": "Stars and followers widget checks",
+    "fr": "Contrôles du widget étoiles et abonnés",
+    "es": "Comprobaciones del widget de estrellas y seguidores"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Sistemati i controlli automatici del widget con stelle GitHub e follower.",
+      "en": "Fixed the automatic checks of the GitHub stars and followers widget.",
+      "fr": "Correction des contrôles automatiques du widget d'étoiles GitHub et d'abonnés.",
+      "es": "Corregidas las comprobaciones automáticas del widget de estrellas de GitHub y seguidores."
+    }
+  ]
+}
