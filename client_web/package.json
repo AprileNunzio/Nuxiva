@@ -16,7 +16,7 @@
     "@fontsource/rajdhani": "^5.3.0",
     "@types/three": "^0.162.0",
     "hls.js": "^1.7.3",
-    "lucide-react": "^0.577.0",
+    "lucide-react": "^1.88.0",
     "monaco-editor": "^0.57.0",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",
