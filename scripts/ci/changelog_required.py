@@ -8,6 +8,11 @@ REV = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
 NOTE = re.compile(r"^changelog/[0-9]{14}-[a-z0-9]+(?:-[a-z0-9]+)*\.json$")
 NULL = re.compile(r"^0+$")
 GENERATED = ("client_web/dist/",)
+DEPENDABOT_EMAIL = "49699333+dependabot[bot]@users.noreply.github.com"
+DEP_FILES = re.compile(
+    r"(?:^|/)(?:Cargo\.(?:toml|lock)|package(?:-lock)?\.json|pyproject\.toml|requirements[^/]*\.txt|Dockerfile(?:\.[^/]+)?)$"
+    r"|^\.github/workflows/[^/]+\.ya?ml$"
+)
 
 
 def git(*args: str) -> str:
@@ -30,9 +35,18 @@ def paths(sha: str, *flags: str) -> list[str]:
     return [path for path in out.split("\0") if path]
 
 
+def is_dependabot_dep_commit(sha: str, changed: list[str]) -> bool:
+    if not changed or not all(DEP_FILES.search(path) for path in changed):
+        return False
+    author = git("log", "-1", "--format=%ae", sha).strip().lower()
+    return author == DEPENDABOT_EMAIL
+
+
 def has_note(sha: str) -> bool:
     changed = paths(sha)
     if changed and all(path.startswith(GENERATED) for path in changed):
+        return True
+    if is_dependabot_dep_commit(sha, changed):
         return True
     return any(NOTE.match(path) for path in paths(sha, "--diff-filter=A"))
 

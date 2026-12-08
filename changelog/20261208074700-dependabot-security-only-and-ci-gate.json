@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "title": {
+    "it": "Aggiornamenti Dependabot limitati alla sicurezza e compatibilità CI",
+    "en": "Scoped Dependabot to security updates only and aligned CI changelog gate",
+    "fr": "Dependabot limité aux mises à jour de sécurité et alignement du contrôle CI",
+    "es": "Dependabot limitado a actualizaciones de seguridad y ajuste del control CI"
+  },
+  "fixes": [
+    {
+      "it": "Rimossi gli aggiornamenti automatici settimanali delle versioni per evitare pull request rumorose, mantenendo attivi solo gli aggiornamenti di sicurezza Dependabot e rendendoli compatibili con il controllo del changelog in CI.",
+      "en": "Removed weekly version-bump automation to prevent noisy pull requests, keeping only Dependabot security updates active and exempting automated dependency-only security commits from the manual changelog gate.",
+      "fr": "Suppression des mises à jour automatiques hebdomadaires de versions pour éviter les pull requests superflues, tout en conservant les alertes de sécurité Dependabot compatibles avec le contrôle CI.",
+      "es": "Eliminadas las actualizaciones automáticas semanales de versiones para evitar pull requests ruidosas, manteniendo solo las actualizaciones de seguridad de Dependabot compatibles con la verificación de CI."
+    }
+  ]
+}
