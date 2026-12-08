@@ -1,0 +1,41 @@
+name: Hardware Benchmark & Compatibility Report
+description: Share your tested Linux/mini-PC/GPU setup to help build the community compatibility matrix
+title: "[HARDWARE] "
+labels: ["documentation", "area: installer"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing your real-world hardware test! Verified entries help other users pick the right machine and Ollama models.
+
+  - type: input
+    id: device
+    attributes:
+      label: Machine / Hardware Profile
+      placeholder: e.g. Beelink Mini S12 Pro (Intel N100, 16 GB RAM, 512 GB NVMe) or Custom PC (RTX 3060 12 GB)
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: OS & Architecture
+      placeholder: e.g. Debian 12 x86_64 / Ubuntu 24.04 arm64
+    validations:
+      required: true
+
+  - type: input
+    id: models
+    attributes:
+      label: Recommended Ollama Models & Latency
+      placeholder: e.g. granite3.3:2b (~25 tok/s CPU), llama3.1:8b (~65 tok/s GPU)
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Voice, Vision & Tips
+      description: Share how wake word, STT/TTS, face recognition, or Home Assistant performed, plus any tuning notes.
+    validations:
+      required: true

@@ -1,0 +1,91 @@
+name: Bug Report
+description: Report a reproducible bug or unexpected behavior in Nuxiva
+title: "[BUG] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Security vulnerability?** Do **not** open a public issue. Report it privately via [Security → Report a vulnerability](https://github.com/AprileNunzio/Nuxiva/security/advisories/new) or follow [SECURITY.md](../../SECURITY.md).
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      description: Which subsystem is affected?
+      options:
+        - Supervisor & Backend API (FastAPI)
+        - Core AI / Brain / Ollama Routing
+        - Autonomous Agency & Multi-Agent Workflows
+        - Native Rust Core (PyO3 / Reflex / Crates)
+        - Voice & Vision (Wake Word / STT / TTS / Face / NVR)
+        - Home Automation & Home Assistant
+        - MCP Server / External MCP Client
+        - Web Admin Desktop & Kiosk Display Widgets
+        - 3D Studio / CAD / Blender Pipeline
+        - Clients (Android / iOS / Windows / Edge / ESP32)
+        - Installer / systemd / nuxivactl / Updater
+        - Sandbox Broker / Firewall / Security
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Nuxiva Version / Commit
+      description: Output of `nuxivactl version` or the commit shown at `/api/state`.
+      placeholder: e.g. 5.8.28 (dbf83aa)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: OS & Architecture
+      options:
+        - Debian 12 (x86_64)
+        - Debian 12 (arm64)
+        - Ubuntu 22.04 LTS (x86_64)
+        - Ubuntu 24.04 LTS (x86_64)
+        - Ubuntu 22.04 / 24.04 (arm64)
+        - Windows Satellite / WSL2
+        - Android Client
+        - Other (specify in details)
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the issue clearly and what you expected instead. If it involves a voice command, include the exact spoken phrase and Nuxiva's reply.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Run or say ...
+        3. Observe error ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs & Diagnostics (sanitized)
+      description: Output of `nuxivactl status` or `nuxivactl logs <source>`. Remove tokens, API keys, passwords, private IPs, and personal data before posting.
+      render: shell
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-submission check
+      options:
+        - label: I have removed all secrets, tokens, passwords, and personal data from logs/screenshots.
+          required: true
+        - label: I searched existing issues and Discussions to confirm this is not a duplicate.
+          required: true

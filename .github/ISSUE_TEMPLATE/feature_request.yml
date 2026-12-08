@@ -1,0 +1,55 @@
+name: Feature Request
+description: Propose a new capability, agent tool, display widget, or integration
+title: "[FEATURE] "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have a general question or want to brainstorm first? Start a thread in [GitHub Discussions](https://github.com/AprileNunzio/Nuxiva/discussions/categories/ideas)!
+
+  - type: dropdown
+    id: fit
+    attributes:
+      label: Where does this fit?
+      options:
+        - New feature module (installer_wizard/features/)
+        - New agent tool or MCP capability
+        - Display / kiosk widget
+        - Voice, vision, or Home Assistant integration
+        - Core AI / reasoning / Ollama routing
+        - 3D Studio / CAD / creative workflow
+        - Client app (Android / iOS / Windows / Edge / ESP32)
+        - Installer, operations, or security hardening
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem or use case
+      description: Who needs this and what is difficult or impossible today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the ideal behavior, example voice/chat commands, UI screens, or API/MCP interactions.
+    validations:
+      required: true
+
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Local-first, security & privacy considerations
+      description: Does this require external network access? Can it run fully offline or be switched off? Should risky actions require explicit user confirmation?
+
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Participation
+      options:
+        - label: I would be willing to submit a PR (see CONTRIBUTING.md)
+        - label: I can help test this on real hardware
