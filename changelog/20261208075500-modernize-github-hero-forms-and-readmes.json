@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "title": {
+    "it": "Restyling completo GitHub: banner vettoriale, card nei README e moduli issue YAML",
+    "en": "Full GitHub modernization: vector hero banner, README feature cards, and YAML issue forms",
+    "fr": "Modernisation GitHub : bannière vectorielle, cartes README et formulaires d'issues YAML",
+    "es": "Modernización de GitHub: banner vectorial, tarjetas en README y formularios YAML"
+  },
+  "features": [
+    {
+      "it": "Aggiunto un banner vettoriale SVG personalizzato, una griglia di 4 schede principali, badge uniformati, alert moderni e blocco contributori nei quattro README.",
+      "en": "Added a bespoke vector SVG hero banner, a 4-card feature highlight grid, harmonized flat-square badges, modern GitHub alerts, and a live contributors block across all four READMEs.",
+      "fr": "Ajout d'une bannière vectorielle SVG sur mesure, d'une grille de 4 cartes clés, de badges harmonisés, d'alertes GitHub modernes et d'une section contributeurs dans les quatre README.",
+      "es": "Añadidos un banner vectorial SVG a medida, una cuadrícula de 4 tarjetas clave, insignias unificadas, alertas modernas de GitHub y bloque de colaboradores en los cuatro README."
+    },
+    {
+      "it": "Sostituiti i vecchi modelli Markdown con moduli guidati YAML per bug, proposte di funzionalità e report hardware, aggiornando anche il modello di pull request e la guida di supporto.",
+      "en": "Replaced legacy Markdown templates with structured YAML issue forms for bug reports, feature requests, and hardware compatibility benchmarks, and refreshed the PR template and support guide.",
+      "fr": "Remplacement des anciens modèles Markdown par des formulaires YAML guidés (bugs, fonctionnalités, matériel) et mise à jour du modèle de pull request et du guide de support.",
+      "es": "Sustituidas las plantillas Markdown por formularios YAML guiados para errores, propuestas y compatibilidad de hardware, además de renovar la plantilla de PR y la guía de soporte."
+    }
+  ]
+}

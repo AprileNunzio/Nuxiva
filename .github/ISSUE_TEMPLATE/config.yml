@@ -1,11 +1,17 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Security vulnerability
-    url: https://github.com/AprileNunzio/Nuxiva/blob/main/SECURITY.md
-    about: Report vulnerabilities privately as described in the security policy. Do not open a public issue.
-  - name: Code of Conduct concern
+  - name: Questions, Ideas & Show and Tell (GitHub Discussions)
+    url: https://github.com/AprileNunzio/Nuxiva/discussions
+    about: Ask installation/setup questions, vote on roadmap ideas, or share your hardware setup.
+  - name: Security Vulnerability (Private Report)
+    url: https://github.com/AprileNunzio/Nuxiva/security/advisories/new
+    about: Report vulnerabilities privately via GitHub Security Advisories (see SECURITY.md). Never open a public issue.
+  - name: Documentation & Quick Start
+    url: https://github.com/AprileNunzio/Nuxiva#readme
+    about: Full architecture, 1-command installation, configuration, and operations guide (EN/IT/FR/ES).
+  - name: Official Website
+    url: https://nunziotech.com/
+    about: Project overview and commercial licensing information from NunzioTech.
+  - name: Code of Conduct
     url: https://github.com/AprileNunzio/Nuxiva/blob/main/CODE_OF_CONDUCT.md
-    about: Report conduct problems to the address in the Code of Conduct.
-  - name: Documentation
-    url: https://github.com/AprileNunzio/Nuxiva#contents
-    about: The README covers installation, configuration, API, troubleshooting and FAQ.
+    about: Community guidelines and reporting contacts.

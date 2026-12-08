@@ -1,39 +1,72 @@
 <div align="center">
 
-# NUXIVA
+<a href="https://nunziotech.com/">
+  <img src=".github/readme/nuxiva-hero.svg" alt="NUXIVA — Assistant IA auto-hébergé, local-first et inspiré de Jarvis" width="100%">
+</a>
 
-**Un assistant IA auto-hébergé, local-first et inspiré de Jarvis pour la maison et le travail — sur votre propre matériel Linux.**
+<br>
 
-Voix hors ligne, vision par ordinateur, domotique Home Assistant, workflows multi-agents autonomes, serveur MCP, Studio 3D et sandbox zero-trust dans une plateforme modulaire. **Gratuit pour un usage personnel à domicile** · modèles locaux Ollama par défaut, modèles cloud uniquement si vous choisissez d'en ajouter.
+[🇬🇧 English](README.md) · [🇮🇹 Italiano](README_IT.md) · [🇫🇷 **Français**](README_FR.md) · [🇪🇸 Español](README_ES.md)
 
-[🇬🇧 English](README.md) · [🇮🇹 Italiano](README_IT.md) · [🇫🇷 Français](README_FR.md) · [🇪🇸 Español](README_ES.md)
+<br>
 
-[![CI](https://github.com/AprileNunzio/Nuxiva/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AprileNunzio/Nuxiva/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/AprileNunzio/Nuxiva?color=0A1A2F&label=release)](https://github.com/AprileNunzio/Nuxiva/releases/latest)
-[![Stars](https://img.shields.io/github/stars/AprileNunzio/Nuxiva?style=flat&color=0EA5E9)](https://github.com/AprileNunzio/Nuxiva/stargazers)
-![Rust Core](https://img.shields.io/badge/Rust-93%20crates%20%C2%B7%20forbid(unsafe)-DEA584?logo=rust&logoColor=white)
-![MCP](https://img.shields.io/badge/MCP-Server%20%26%20Client-006B75)
-![Platform](https://img.shields.io/badge/platform-Debian%20%7C%20Ubuntu-0A1A2F)
-![Arch](https://img.shields.io/badge/arch-x86__64%20%7C%20arm64-0A1A2F)
-[![License](https://img.shields.io/badge/license-Free%20Personal%20%7C%20Commercial-0A1A2F)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/AprileNunzio/Nuxiva/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI&color=0EA5E9)](https://github.com/AprileNunzio/Nuxiva/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/AprileNunzio/Nuxiva?style=flat-square&logo=github&logoColor=white&label=Release&color=0A1A2F)](https://github.com/AprileNunzio/Nuxiva/releases/latest)
+[![Stars](https://img.shields.io/github/stars/AprileNunzio/Nuxiva?style=flat-square&logo=github&logoColor=white&color=22D3EE&labelColor=0A1A2F)](https://github.com/AprileNunzio/Nuxiva/stargazers)
+![Rust Core](https://img.shields.io/badge/Rust-93_crates_%C2%B7_forbid(unsafe)-DEA584?style=flat-square&logo=rust&logoColor=white&labelColor=0A1A2F)
+![MCP](https://img.shields.io/badge/MCP-Server_%26_Client-006B75?style=flat-square&labelColor=0A1A2F)
+![Platform](https://img.shields.io/badge/Linux-Debian_%7C_Ubuntu_(x86__64_%7C_arm64)-0A1A2F?style=flat-square&logo=linux&logoColor=white)
+[![License](https://img.shields.io/badge/License-Free_Personal_%7C_Commercial-0A1A2F?style=flat-square)](LICENSE)
+[![Discussions](https://img.shields.io/github/discussions/AprileNunzio/Nuxiva?style=flat-square&color=0EA5E9&labelColor=0A1A2F)](https://github.com/AprileNunzio/Nuxiva/discussions)
 
-[Démarrage rapide](#démarrage-rapide) · [Pourquoi Nuxiva ?](#pourquoi-nuxiva-) · [Captures d'écran](#2-captures-décran) · [Versions (Android & Windows)](https://github.com/AprileNunzio/Nuxiva/releases/latest) · [Discussions](https://github.com/AprileNunzio/Nuxiva/discussions) · [Site web](https://nunziotech.com/)
+<br>
+
+[**Démarrage rapide**](#démarrage-rapide) · [**Pourquoi Nuxiva ?**](#pourquoi-nuxiva-) · [**Captures d'écran**](#2-captures-décran) · [**Architecture**](#4-architecture) · [**Clients Android & Windows**](https://github.com/AprileNunzio/Nuxiva/releases/latest) · [**Discussions**](https://github.com/AprileNunzio/Nuxiva/discussions) · [**Site web**](https://nunziotech.com/)
+
+<br>
 
 <img src=".github/readme/display-home.webp" alt="Écran principal de Nuxiva" width="100%">
 
 </div>
 
+<br>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🧠 Cerveau 100 % Local-First</h3>
+      Mot d'activation hors ligne, STT/TTS neuronal, LLM locaux Ollama (cloud optionnel) et compilateur de réflexes Rust zéro-token en <code>&lt;1ms</code>.
+    </td>
+    <td width="50%" valign="top">
+      <h3>🤖 Multi-Agents Autonomes &amp; Studio 3D</h3>
+      Planificateur Active Inference, exécution DAG parallèle, Tool Forge isolé et pipelines Blender PBR/GLB, CAO STEP et PCB KiCad.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🏠 Domotique, Vision &amp; MCP Natif</h3>
+      Intégration Home Assistant avec jumeau numérique, reconnaissance faciale/gestuelle/NVR et serveur <code>/mcp</code> avec journal d'audit vérifiable.
+    </td>
+    <td width="50%" valign="top">
+      <h3>🛡️ Cœur Rust Zero-Trust (93 Crates)</h3>
+      <code>unsafe_code = "forbid"</code> sur tout le workspace, Linux PAM, coffre chiffré, proxy de sortie Rust, pare-feu <code>nftables</code> et sandbox gVisor/Firecracker.
+    </td>
+  </tr>
+</table>
+
 ---
 
 ### Démarrage rapide
 
-Installez sur Debian 12 ou Ubuntu 22.04+ (`x86_64` ou `arm64`) en une seule commande vérifiée (ou téléchargez `install.sh` et lancez `sudo bash install.sh --check` pour inspecter votre matériel sans rien installer) :
+Installez sur **Debian 12** ou **Ubuntu 22.04+** (`x86_64` ou `arm64`) en une seule commande vérifiée :
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/AprileNunzio/Nuxiva/main/install.sh | sudo bash
 ```
 
-Ouvrez ensuite `http://<host>/` pour l'écran et l'assistant de configuration, et `http://<host>:8080/` pour le bureau d'administration. Tous les détails sont dans la [Section 6 : Installation](#6-installation).
+> [!TIP]
+> **Vous souhaitez vérifier votre matériel avant d'installer quoi que ce soit ?**
+> Téléchargez `install.sh`, inspectez-le et exécutez `sudo bash install.sh --check`. Après installation, ouvrez `http://<host>/` pour l'écran principal et `http://<host>:8080/` pour le bureau d'administration. Tous les détails sont dans la [Section 6 : Installation](#6-installation).
 
 ---
 
@@ -422,6 +455,12 @@ Des serveurs MCP externes peuvent être connectés comme sources d'outils, et Nu
 - **Sécurité :** voir [SECURITY.md](SECURITY.md) ou signaler en privé via *Security → Report a vulnerability*.
 - **Logiciels tiers :** voir [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - **Licence :** [Nuxiva Personal and Commercial License 1.0](LICENSE) (**gratuit pour un usage personnel à domicile**). Les révisions antérieures distribuées sous licence MIT restent couvertes par [LICENSE-MIT-LEGACY](LICENSE-MIT-LEGACY).
+
+### Contributeurs
+
+<a href="https://github.com/AprileNunzio/Nuxiva/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=AprileNunzio/Nuxiva" alt="Contributeurs de Nuxiva" />
+</a>
 
 ### Star History
 
