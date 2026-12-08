@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "title": {
+    "it": "Documentazione GitHub potenziata, confronto rapido e automazione Dependabot",
+    "en": "Enhanced GitHub documentation, quick comparison table, and Dependabot automation",
+    "fr": "Documentation GitHub enrichie, tableau comparatif et automatisation Dependabot",
+    "es": "Documentación de GitHub mejorada, tabla comparativa y automatización con Dependabot"
+  },
+  "features": [
+    {
+      "it": "I README nelle quattro lingue includono ora badge aggiornati, guida rapida in cima, tabella comparativa, grafico Star History, collegamenti a Discussions e nota di indipendenza sui marchi.",
+      "en": "All four localized READMEs now include live status badges, an upfront quick-start block, a comparison table, a Star History chart, GitHub Discussions links, and an independent trademark notice.",
+      "fr": "Les quatre README localisés incluent désormais des badges dynamiques, un démarrage rapide en tête, un tableau comparatif, un graphique Star History, des liens vers Discussions et une mention d'indépendance.",
+      "es": "Los cuatro README localizados incluyen ahora insignias dinámicas, inicio rápido al principio, tabla comparativa, gráfico Star History, enlaces a Discussions y aviso de independencia de marcas."
+    },
+    {
+      "it": "Aggiunta la configurazione settimanale di Dependabot per mantenere aggiornate in sicurezza le dipendenze di Rust, Python, web, Docker e GitHub Actions.",
+      "en": "Added weekly grouped Dependabot configuration to keep Rust, Python, web, Docker, and GitHub Actions dependencies securely up to date.",
+      "fr": "Ajout d'une configuration hebdomadaire Dependabot pour maintenir à jour en toute sécurité les dépendances Rust, Python, web, Docker et GitHub Actions.",
+      "es": "Añadida configuración semanal de Dependabot para mantener actualizadas con seguridad las dependencias de Rust, Python, web, Docker y GitHub Actions."
+    }
+  ]
+}

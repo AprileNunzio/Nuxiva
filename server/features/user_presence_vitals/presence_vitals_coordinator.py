@@ -106,7 +106,7 @@ class UserPresenceVitalsCoordinator:
     def _initialize_default_profile(self):
         owner_profile = UserHealthProfile(
             user_id="owner",
-            full_name="Nunzio (Amministratore Primario)",
+            full_name="Amministratore Primario (Owner)",
             associated_wearable_ids=["fitbit_edge_primary", "renpho_scale_01"],
             emergency_contacts=[
                 EmergencyContact(

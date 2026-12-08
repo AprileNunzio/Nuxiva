@@ -77,7 +77,7 @@ export const ProjectWidget: React.FC = () => {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     sender_id: 'user_primary',
-                    sender_name: 'Nunzio (Owner)',
+                    sender_name: 'Owner',
                     sender_role: t('proj_human_overseer'),
                     message_type: 'user_input',
                     content: newMessage,

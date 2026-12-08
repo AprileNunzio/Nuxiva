@@ -39,9 +39,9 @@ class WearableDeviceRegistry:
     def _initialize_default_catalog(self):
         fitbit = WearableDeviceRegistration(
             device_id="fitbit_edge_primary",
-            name="Google Fitbit Edge (Nunzio)",
+            name="Google Fitbit Edge (Owner)",
             protocol=WearableProtocol.GOOGLE_FITBIT,
-            mac_address="E4:5F:01:2A:9C:14",
+            mac_address="00:00:00:00:00:01",
             is_active=True,
             status=ConnectionStatus.CONNECTED,
             last_sync_timestamp=time.time()
@@ -50,7 +50,7 @@ class WearableDeviceRegistry:
             device_id="renpho_scale_01",
             name="Renpho Smart Body Composition Scale",
             protocol=WearableProtocol.RENPHO_SMART_SCALE,
-            mac_address="C8:FD:19:B3:04:77",
+            mac_address="00:00:00:00:00:02",
             is_active=True,
             status=ConnectionStatus.CONNECTED,
             last_sync_timestamp=time.time()

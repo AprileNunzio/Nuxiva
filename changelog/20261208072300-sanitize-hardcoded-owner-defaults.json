@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "title": {
+    "it": "Rimozione di nomi personali e indirizzi MAC predefiniti dai profili di default",
+    "en": "Removed hardcoded personal names and MAC addresses from default profiles",
+    "fr": "Suppression des noms personnels et adresses MAC codés en dur dans les profils par défaut",
+    "es": "Eliminación de nombres personales y direcciones MAC fijas en los perfiles por defecto"
+  },
+  "fixes": [
+    {
+      "it": "Sostituiti i riferimenti personali predefiniti e gli indirizzi MAC statici nei profili wearable, presenza e controllo progetto con segnaposto generici di sistema.",
+      "en": "Replaced hardcoded personal names and static MAC addresses in default wearable, presence, and project control profiles with generic owner placeholders.",
+      "fr": "Remplacement des noms personnels et adresses MAC statiques dans les profils par défaut (wearables, présence, contrôle de projet) par des valeurs génériques.",
+      "es": "Sustituidos los nombres personales y direcciones MAC estáticas en los perfiles predeterminados de wearables, presencia y control de proyectos por marcadores genéricos."
+    }
+  ]
+}

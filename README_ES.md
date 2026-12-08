@@ -2,20 +2,38 @@
 
 # NUXIVA
 
-**Un asistente para el hogar y el trabajo, autoalojado y local-first, que funciona en tu propio hardware.**
+**Un asistente de IA autoalojado, local-first e inspirado en Jarvis para el hogar y el trabajo — en tu propio hardware Linux.**
 
-Voz, visión, domótica, agentes y herramientas en una única plataforma modular. Modelos de lenguaje locales por defecto, modelos en la nube solo si tú los añades.
+Voz sin conexión, visión por computador, domótica con Home Assistant, flujos multiagente autónomos, servidor MCP, Estudio 3D y sandbox zero-trust en una plataforma modular. **Gratis para uso personal doméstico** · modelos locales de Ollama por defecto, modelos en la nube solo si tú decides añadirlos.
 
 [🇬🇧 English](README.md) · [🇮🇹 Italiano](README_IT.md) · [🇫🇷 Français](README_FR.md) · [🇪🇸 Español](README_ES.md)
 
 [![CI](https://github.com/AprileNunzio/Nuxiva/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AprileNunzio/Nuxiva/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/AprileNunzio/Nuxiva?color=0A1A2F&label=release)](https://github.com/AprileNunzio/Nuxiva/releases/latest)
+[![Stars](https://img.shields.io/github/stars/AprileNunzio/Nuxiva?style=flat&color=0EA5E9)](https://github.com/AprileNunzio/Nuxiva/stargazers)
+![Rust Core](https://img.shields.io/badge/Rust-93%20crates%20%C2%B7%20forbid(unsafe)-DEA584?logo=rust&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-Server%20%26%20Client-006B75)
 ![Platform](https://img.shields.io/badge/platform-Debian%20%7C%20Ubuntu-0A1A2F)
 ![Arch](https://img.shields.io/badge/arch-x86__64%20%7C%20arm64-0A1A2F)
-[![License](https://img.shields.io/badge/license-Nuxiva%20Personal%20%26%20Commercial-0A1A2F)](LICENSE)
+[![License](https://img.shields.io/badge/license-Free%20Personal%20%7C%20Commercial-0A1A2F)](LICENSE)
+
+[Inicio rápido](#inicio-rápido) · [¿Por qué Nuxiva?](#por-qué-nuxiva) · [Capturas de pantalla](#2-capturas-de-pantalla) · [Lanzamientos (Android & Windows)](https://github.com/AprileNunzio/Nuxiva/releases/latest) · [Discussions](https://github.com/AprileNunzio/Nuxiva/discussions) · [Sitio web](https://nunziotech.com/)
 
 <img src=".github/readme/display-home.webp" alt="Pantalla principal de Nuxiva" width="100%">
 
 </div>
+
+---
+
+### Inicio rápido
+
+Instala en Debian 12 o Ubuntu 22.04+ (`x86_64` o `arm64`) con un único comando verificado (o descarga `install.sh` y ejecuta primero `sudo bash install.sh --check` para comprobar tu hardware sin instalar nada):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AprileNunzio/Nuxiva/main/install.sh | sudo bash
+```
+
+Luego abre `http://<host>/` para la pantalla y el asistente inicial, y `http://<host>:8080/` para el escritorio de administración. Requisitos y desinstalación en la [Sección 6: Instalación](#6-instalación).
 
 ---
 
@@ -38,6 +56,18 @@ Voz, visión, domótica, agentes y herramientas en una única plataforma modular
 ## 1. Descripción general
 
 Nuxiva convierte una máquina Linux, o un pequeño grupo de máquinas, en un asistente privado para el hogar y el trabajo. Todo lo que necesita se ejecuta en hardware de tu propiedad: reconocimiento de voz, síntesis de voz, reconocimiento facial, modelos de lenguaje, automatizaciones y almacenamiento. Nada sale de la red a menos que conectes un servicio externo a propósito.
+
+### ¿Por qué Nuxiva?
+
+| Capacidad | Asistentes de voz en la nube | UI de chat LLM locales | Solo hubs domóticos | **Nuxiva** |
+| :--- | :---: | :---: | :---: | :---: |
+| **100 % local-first (Ollama + STT/TTS offline)** | No | Solo chat | Parcial | **Sí** |
+| **Voz, visión y pantalla kiosco estilo Jarvis** | Propietario | No | Complementos | **Integrado** |
+| **Flujos multiagente autónomos y Tool Forge** | No | Limitado | No | **Sí (DAG + Active Inference)** |
+| **Integración Home Assistant + gemelo digital** | Puente nube | No | Solo núcleo | **Integrado** |
+| **Servidor MCP nativo (`/mcp`) y Cliente MCP** | No | Parcial | No | **Integrado (consentimientos + auditoría)** |
+| **Sandbox zero-trust y proxy de salida Rust** | N/D | No | No | **93 crates Rust (`forbid(unsafe)`)** |
+| **Clientes Android, Windows, Linux Edge y ESP32** | Ecosistema cerrado | Solo web | Móvil/ESP | **Multiplataforma** |
 
 Principios de diseño:
 
@@ -386,10 +416,24 @@ Se pueden conectar servidores MCP externos como fuentes de herramientas, y Nuxiv
 
 ## 11. Proyecto
 
+- **Sitio web:** [nunziotech.com](https://nunziotech.com/)
+- **Comunidad:** [GitHub Discussions](https://github.com/AprileNunzio/Nuxiva/discussions) · [Good First Issues](https://github.com/AprileNunzio/Nuxiva/labels/good%20first%20issue)
 - **Contribuir:** consulta [CONTRIBUTING.md](CONTRIBUTING.md) y el [Código de conducta](CODE_OF_CONDUCT.md).
-- **Seguridad:** consulta [SECURITY.md](SECURITY.md).
+- **Seguridad:** consulta [SECURITY.md](SECURITY.md) o informa en privado mediante *Security → Report a vulnerability*.
 - **Software de terceros:** consulta [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- **Licencia:** [Nuxiva Personal and Commercial License 1.0](LICENSE). Las revisiones anteriores distribuidas con licencia MIT siguen cubiertas por [LICENSE-MIT-LEGACY](LICENSE-MIT-LEGACY).
+- **Licencia:** [Nuxiva Personal and Commercial License 1.0](LICENSE) (**gratis para uso personal doméstico**). Las revisiones anteriores distribuidas bajo licencia MIT siguen cubiertas por [LICENSE-MIT-LEGACY](LICENSE-MIT-LEGACY).
+
+### Star History
+
+Si Nuxiva te resulta útil, considera dejar una ⭐ en GitHub para ayudar a otras personas a descubrir el proyecto.
+
+<a href="https://www.star-history.com/#AprileNunzio/Nuxiva&Date">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=AprileNunzio/Nuxiva&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=AprileNunzio/Nuxiva&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=AprileNunzio/Nuxiva&type=Date" />
+ </picture>
+</a>
 
 ### Apoya el proyecto
 
@@ -400,3 +444,7 @@ Si Nuxiva te resulta útil, puedes apoyar su desarrollo:
     <img src="https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="Donar con PayPal">
   </a>
 </p>
+
+---
+
+<sub>**Aviso sobre marcas e independencia:** Nuxiva es un proyecto de software independiente creado por NunzioTech. Cualquier referencia descriptiva como «inspirado en Jarvis» se refiere únicamente al concepto general de asistente personal inteligente y no implica afiliación, patrocinio ni respaldo por parte de Marvel Entertainment ni de The Walt Disney Company. Todas las marcas de terceros pertenecen a sus respectivos propietarios.</sub>
