@@ -1,5 +1,5 @@
 customtkinter>=5.2
-pillow>=10.0
+pillow>=13.0.0
 numpy>=1.26
 sounddevice>=0.4.6
 websockets>=12.0
