@@ -22,7 +22,7 @@ class PresenceService:
                 widget_id="personal_profile",
                 is_sensitive=True,
                 max_exposure_seconds=30,
-                allowed_users=["owner", "admin", "nunzio"],
+                allowed_users=["owner", "admin"],
             ),
             "cognitive_flow": WidgetPrivacyPolicy(
                 widget_id="cognitive_flow",
