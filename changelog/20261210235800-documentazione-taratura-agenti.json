@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "title": {
+    "it": "Documentazione della taratura degli agenti",
+    "en": "Agent tuning documentation",
+    "fr": "Documentation du réglage des agents",
+    "es": "Documentación del ajuste de agentes"
+  },
+  "features": [
+    {
+      "it": "Aggiunta la guida docs/harness-tuning.md con componenti, flusso, misure di sicurezza e stato del miglioramento automatico degli agenti.",
+      "en": "Added the docs/harness-tuning.md guide covering components, flow, security measures and status of automatic agent improvement.",
+      "fr": "Ajout du guide docs/harness-tuning.md sur les composants, le flux, la sécurité et l'état de l'amélioration automatique des agents.",
+      "es": "Añadida la guía docs/harness-tuning.md con componentes, flujo, medidas de seguridad y estado de la mejora automática de agentes."
+    }
+  ]
+}
