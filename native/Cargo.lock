@@ -2310,6 +2310,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-harness-sandbox"
+version = "5.8.28"
+dependencies = [
+ "base64 0.23.1",
+ "hmac",
+ "nuxiva-harness-core",
+ "serde",
+ "serde_json",
+ "sha2",
+ "zeroize",
+]
+
+[[package]]
 name = "nuxiva-holo-core"
 version = "5.8.28"
 dependencies = [

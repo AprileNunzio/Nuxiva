@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "title": {
+    "it": "Prove di miglioramento agenti eseguite nella sandbox isolata",
+    "en": "Agent improvement probes run inside the isolated sandbox",
+    "fr": "Essais d'amélioration des agents exécutés dans le bac à sable isolé",
+    "es": "Pruebas de mejora de agentes ejecutadas en el sandbox aislado"
+  },
+  "features": [
+    {
+      "it": "Aggiunto il crate harness-sandbox: esegue le prove di harness-core tramite il broker della sandbox con richiesta firmata HMAC, rete disabilitata, limiti di risorse e controllo del livello minimo di isolamento.",
+      "en": "Added the harness-sandbox crate: it runs harness-core probes through the sandbox broker with an HMAC-signed request, network disabled, resource limits and a minimum isolation strength check.",
+      "fr": "Ajout du crate harness-sandbox : il exécute les essais de harness-core via le broker du bac à sable avec requête signée HMAC, réseau désactivé, limites de ressources et contrôle du niveau d'isolation minimal.",
+      "es": "Añadido el crate harness-sandbox: ejecuta las pruebas de harness-core mediante el broker del sandbox con petición firmada HMAC, red desactivada, límites de recursos y control del nivel mínimo de aislamiento."
+    }
+  ]
+}
