@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "locale": "it"
+  },
+  "dictionary": {
+    "title": "Taratura agenti",
+    "description": "Rivedi e approva i miglioramenti che il sistema propone per i propri agenti",
+    "loading": "Caricamento…",
+    "unreachable": "Server non raggiungibile",
+    "ingest": "Raccogli proposte",
+    "stat_pending": "In attesa",
+    "stat_approved": "Approvate",
+    "stat_rejected": "Rifiutate",
+    "filter_pending": "In attesa",
+    "filter_approved": "Approvate",
+    "filter_rejected": "Rifiutate",
+    "filter_all": "Tutte",
+    "list_title": "Modifiche proposte",
+    "empty": "Nessuna proposta in questa vista",
+    "approve": "Approva",
+    "reject": "Rifiuta",
+    "op_set": "Imposta",
+    "op_remove": "Rimuovi",
+    "locked": "Richiede approvazione umana",
+    "rationale": "Motivo",
+    "decided_by": "Deciso da {name}",
+    "ingested": "Proposte raccolte"
+  }
+}

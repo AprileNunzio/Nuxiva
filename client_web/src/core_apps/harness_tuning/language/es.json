@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "locale": "es"
+  },
+  "dictionary": {
+    "title": "Ajuste de agentes",
+    "description": "Revisa y aprueba las mejoras que el sistema propone para sus propios agentes",
+    "loading": "Cargando…",
+    "unreachable": "Servidor inaccesible",
+    "ingest": "Recoger propuestas",
+    "stat_pending": "Pendientes",
+    "stat_approved": "Aprobadas",
+    "stat_rejected": "Rechazadas",
+    "filter_pending": "Pendientes",
+    "filter_approved": "Aprobadas",
+    "filter_rejected": "Rechazadas",
+    "filter_all": "Todas",
+    "list_title": "Cambios propuestos",
+    "empty": "No hay propuestas en esta vista",
+    "approve": "Aprobar",
+    "reject": "Rechazar",
+    "op_set": "Establecer",
+    "op_remove": "Eliminar",
+    "locked": "Requiere aprobación humana",
+    "rationale": "Motivo",
+    "decided_by": "Decidido por {name}",
+    "ingested": "Propuestas recogidas"
+  }
+}

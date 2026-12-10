@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "locale": "fr"
+  },
+  "dictionary": {
+    "title": "Réglage des agents",
+    "description": "Examinez et approuvez les améliorations que le système propose pour ses propres agents",
+    "loading": "Chargement…",
+    "unreachable": "Serveur injoignable",
+    "ingest": "Collecter les propositions",
+    "stat_pending": "En attente",
+    "stat_approved": "Approuvées",
+    "stat_rejected": "Refusées",
+    "filter_pending": "En attente",
+    "filter_approved": "Approuvées",
+    "filter_rejected": "Refusées",
+    "filter_all": "Toutes",
+    "list_title": "Modifications proposées",
+    "empty": "Aucune proposition dans cette vue",
+    "approve": "Approuver",
+    "reject": "Refuser",
+    "op_set": "Définir",
+    "op_remove": "Supprimer",
+    "locked": "Nécessite une approbation humaine",
+    "rationale": "Motif",
+    "decided_by": "Décidé par {name}",
+    "ingested": "Propositions collectées"
+  }
+}

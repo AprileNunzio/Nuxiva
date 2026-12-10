@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "title": {
+    "it": "Nuovo pannello per approvare i miglioramenti proposti agli agenti",
+    "en": "New panel to approve the improvements proposed for agents",
+    "fr": "Nouveau panneau pour approuver les améliorations proposées aux agents",
+    "es": "Nuevo panel para aprobar las mejoras propuestas para los agentes"
+  },
+  "features": [
+    {
+      "it": "L'app Taratura agenti mostra le modifiche proposte con motivo e anteprima, permette di approvarle o rifiutarle e di raccogliere le nuove proposte. Le modifiche a guardrail, script e plugin sono segnalate come bisognose di approvazione umana.",
+      "en": "The Agent Tuning app lists proposed changes with reason and preview, lets you approve or reject them and collect new proposals. Changes to guardrails, scripts and plugins are flagged as needing human approval.",
+      "fr": "L'app Réglage des agents liste les modifications proposées avec motif et aperçu, permet de les approuver ou refuser et de collecter de nouvelles propositions. Les changements de garde-fous, scripts et plugins sont signalés.",
+      "es": "La app Ajuste de agentes lista los cambios propuestos con motivo y vista previa, permite aprobarlos o rechazarlos y recoger nuevas propuestas. Los cambios de guardarraíles, scripts y plugins se marcan como pendientes de aprobación humana."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "harness_tuning",
+  "tone": "light",
+  "name": "Agent Tuning",
+  "icon": "Brain",
+  "version": "1.0.0",
+  "description": "Human approval of agent improvements proposed by the harness",
+  "scope": "core_apps/harness_tuning",
+  "target": "global",
+  "window": {
+    "defaultWidth": 65,
+    "defaultHeight": 75,
+    "minWidth": 25,
+    "resizable": true
+  },
+  "toolbars": [
+    {
+      "id": "system",
+      "items": [
+        {
+          "type": "action",
+          "id": "refresh",
+          "labelKey": "os_refresh",
+          "shortcut": "F5"
+        }
+      ]
+    }
+  ],
+  "icon3d": "./icon.png",
+  "icon3dSource": {
+    "provider": "Nuxiva",
+    "technique": "3d",
+    "id": "harness_tuning",
+    "url": "https://github.com/AprileNunzio/Nuxiva"
+  },
+  "category": "intelligence"
+}
