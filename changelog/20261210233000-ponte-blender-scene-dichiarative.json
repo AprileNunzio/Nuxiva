@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "title": {
+    "it": "Primo ponte verso Blender: scene 3D descritte e renderizzate in sicurezza",
+    "en": "First bridge to Blender: 3D scenes described and rendered safely",
+    "fr": "Premier pont vers Blender : scènes 3D décrites et rendues en sécurité",
+    "es": "Primer puente hacia Blender: escenas 3D descritas y renderizadas con seguridad"
+  },
+  "features": [
+    {
+      "it": "Nuxiva descrive una scena 3D (forme, materiali, luci, camera, animazione) e Blender la renderizza in immagini o sequenze di fotogrammi. La scena viene controllata prima del render e non può contenere codice.",
+      "en": "Nuxiva describes a 3D scene (shapes, materials, lights, camera, animation) and Blender renders it to images or frame sequences. The scene is checked before rendering and cannot contain code.",
+      "fr": "Nuxiva décrit une scène 3D (formes, matériaux, lumières, caméra, animation) et Blender la rend en images ou séquences. La scène est vérifiée avant le rendu et ne peut pas contenir de code.",
+      "es": "Nuxiva describe una escena 3D (formas, materiales, luces, cámara, animación) y Blender la renderiza en imágenes o secuencias de fotogramas. La escena se comprueba antes del render y no puede contener código."
+    }
+  ],
+  "fixes": []
+}
