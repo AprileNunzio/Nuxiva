@@ -1,10 +1,7 @@
-import time
-import logging
 from typing import Dict, Any, List
 from server.core.scanner.base import DiscoveryManifest
 from server.features.agent_tools.base import BaseAgentTool
-
-logger = logging.getLogger("nuxiva.tool.social")
+from server.features.agent_tools.outcome import APPROVAL_QUEUE_MISSING, not_configured
 
 def instagram_generate_copy(topic: str, tone: str = "engaging", target_audience: str = "professionals") -> Dict[str, Any]:
     hashtags = [
@@ -19,13 +16,15 @@ def instagram_generate_copy(topic: str, tone: str = "engaging", target_audience:
     hook = f"🚀 La rivoluzione del {topic} è qui: ecco cosa devi sapere oggi."
     body = (
         f"Nel contesto attuale di rapida evoluzione, gestire {topic} in modo intelligente fa la differenza.\n"
-        f"Abbiamo integrato strumenti autonomi per ottimizzare ogni fase del processo senza perdite di tempo.\n"
-        f"I risultati? +40% efficienza e controllo totale in tempo reale."
+        f"Abbiamo integrato strumenti autonomi per ottimizzare ogni fase del processo senza perdite di tempo."
     )
     cta = "👇 Salva questo post e dicci la tua nei commenti: quale strumento usi di più?"
 
     return {
         "status": "success",
+        "performed": True,
+        "kind": "draft",
+        "published": False,
         "topic": topic,
         "tone": tone,
         "hook": hook,
@@ -36,24 +35,24 @@ def instagram_generate_copy(topic: str, tone: str = "engaging", target_audience:
     }
 
 def telegram_broadcast_message(channel_id: str, text: str, parse_mode: str = "Markdown") -> Dict[str, Any]:
-    logger.info("Telegram broadcast to %s: %s", channel_id, text[:60])
-    return {
-        "status": "success",
-        "channel_id": channel_id,
-        "sent_text": text,
-        "timestamp": time.time(),
-        "delivered": True,
-    }
+    return not_configured(
+        "social",
+        "telegram_broadcast",
+        APPROVAL_QUEUE_MISSING,
+        channel_id=channel_id,
+        draft_text=text,
+        parse_mode=parse_mode,
+    )
 
 def telegram_create_poll(chat_id: str, question: str, options: List[str]) -> Dict[str, Any]:
-    return {
-        "status": "success",
-        "chat_id": chat_id,
-        "question": question,
-        "options": options,
-        "timestamp": time.time(),
-        "poll_id": f"poll_{int(time.time())}",
-    }
+    return not_configured(
+        "social",
+        "telegram_poll",
+        APPROVAL_QUEUE_MISSING,
+        chat_id=chat_id,
+        question=question,
+        options=list(options),
+    )
 
 class SocialTool(BaseAgentTool):
     @property

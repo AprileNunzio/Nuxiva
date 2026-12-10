@@ -13,6 +13,7 @@ from server.features.project_workspace.project_models import (
 from server.features.agent_tools.social_tools import instagram_generate_copy
 from server.features.agent_tools.cad_tools import cad_generate_dxf
 from server.features.agent_tools.google_suite_tools import google_gmail_send
+from server.features.agent_tools.outcome import performed
 
 logger = logging.getLogger("nuxiva.autonomous_runner")
 
@@ -106,12 +107,15 @@ class AutonomousProjectRunner:
 
         elif "instagram" in agent_id or "social" in agent_id:
             res = instagram_generate_copy(topic=project.name)
-            action_text = f"Pianificato post Instagram con copy strategico ed hook: '{res['hook']}'"
+            action_text = f"Preparata bozza di post Instagram (non pubblicata) con hook: '{res['hook']}'"
             deliverable_data = res
 
         elif "google" in agent_id:
             res = google_gmail_send(to="team@nuxiva.local", subject=f"Avanzamento: {project.name}", body_text="Report generato automaticamente")
-            action_text = f"Creata bozza Gmail di coordinamento per '{project.name}' con allegati."
+            if performed(res):
+                action_text = f"Creata bozza Gmail di coordinamento per '{project.name}'."
+            else:
+                action_text = f"Bozza Gmail per '{project.name}' non creata: integrazione non configurata ({res.get('reason', '')})."
             deliverable_data = res
 
         else:
