@@ -294,3 +294,34 @@ fn library_dedupes_evicts_and_promotes() {
         MAX_LESSONS
     );
 }
+
+fn rows(data: &[&[u16]]) -> Vec<Vec<u16>> {
+    data.iter().map(|r| r.to_vec()).collect()
+}
+
+#[test]
+fn pareto_front_drops_dominated_and_duplicates() {
+    let scores = rows(&[&[5, 1], &[1, 5], &[3, 3], &[2, 2], &[5, 1]]);
+    assert_eq!(front(&scores).expect("front"), vec![0, 1, 2]);
+    assert!(dominates(&[3, 3], &[2, 2]));
+    assert!(!dominates(&[3, 3], &[3, 3]));
+    assert!(!dominates(&[1], &[1, 0]));
+}
+
+#[test]
+fn pareto_wins_and_pick_are_deterministic() {
+    let scores = rows(&[&[5, 1, 1], &[1, 5, 5], &[0, 0, 0]]);
+    let members = front(&scores).expect("front");
+    assert_eq!(wins(&scores, &members).expect("wins"), vec![1, 2]);
+    let a = pick(&scores, 7).expect("pick");
+    assert_eq!(a, pick(&scores, 7).expect("pick"));
+    assert!(matches!(a, Some(0 | 1)));
+    assert_eq!(pick(&[], 1).expect("pick"), None);
+}
+
+#[test]
+fn pareto_rejects_ragged_and_oversized_input() {
+    assert!(front(&rows(&[&[1, 2], &[1]])).is_err());
+    let big = vec![vec![0u16]; MAX_CANDIDATES + 1];
+    assert!(matches!(front(&big), Err(HarnessError::TooMany(_))));
+}
