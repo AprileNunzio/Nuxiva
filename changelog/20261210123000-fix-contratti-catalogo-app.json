@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "title": {
+    "it": "Regole di rischio e contratti per i nuovi strumenti del catalogo app",
+    "en": "Risk rules and contracts for the new app catalog tools",
+    "fr": "Règles de risque et contrats pour les nouveaux outils du catalogue d'apps",
+    "es": "Reglas de riesgo y contratos para las nuevas herramientas del catálogo de apps"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Gli strumenti degli agenti per guida, rimozione e registro delle app open source hanno ora livello di rischio e contratto dichiarati, come richiesto dai controlli di sicurezza.",
+      "en": "Agent tools for the guide, removal and log of open source apps now declare their risk level and contract, as the security checks require.",
+      "fr": "Les outils des agents pour le guide, la suppression et le journal des apps libres déclarent désormais niveau de risque et contrat, comme l'exigent les contrôles de sécurité.",
+      "es": "Las herramientas de los agentes para guía, eliminación y registro de apps de código abierto declaran ahora nivel de riesgo y contrato, como exigen los controles de seguridad."
+    }
+  ]
+}
