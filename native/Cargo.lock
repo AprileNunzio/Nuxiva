@@ -2316,6 +2316,8 @@ dependencies = [
  "blake3",
  "nuxiva-harness-core",
  "nuxiva-reason-learn",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

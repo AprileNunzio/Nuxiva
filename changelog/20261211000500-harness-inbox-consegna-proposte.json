@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "title": {
+    "it": "Le proposte degli agenti arrivano alla coda di approvazione tramite inbox locale",
+    "en": "Agent proposals reach the approval queue through a local inbox",
+    "fr": "Les propositions des agents atteignent la file d'approbation via une boîte locale",
+    "es": "Las propuestas de los agentes llegan a la cola de aprobación mediante un buzón local"
+  },
+  "features": [
+    {
+      "it": "Il core Rust scrive le modifiche proposte in una cartella privata, in file atomici con permessi 0600. Un endpoint riservato agli amministratori le valida e le mette in coda; i file non validi vanno in quarantena.",
+      "en": "The Rust core writes proposed changes to a private folder as atomic 0600 files. An admin-only endpoint validates them and queues them; invalid files are quarantined.",
+      "fr": "Le noyau Rust écrit les modifications proposées dans un dossier privé sous forme de fichiers atomiques 0600. Un point d'accès réservé aux administrateurs les valide et les met en file; les fichiers invalides sont mis en quarantaine.",
+      "es": "El núcleo Rust escribe los cambios propuestos en una carpeta privada como archivos atómicos 0600. Un endpoint solo para administradores los valida y los encola; los archivos inválidos van a cuarentena."
+    }
+  ]
+}

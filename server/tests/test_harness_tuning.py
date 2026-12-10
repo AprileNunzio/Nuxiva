@@ -10,6 +10,7 @@ from pydantic import ValidationError
 
 from server.core.security_guard.rbac_controller import require_rbac_admin
 from server.features.harness_tuning import harness_tuning_controller as controller
+from server.features.harness_tuning.inbox import ingest
 from server.features.harness_tuning.models import Status, Submission
 from server.features.harness_tuning.queue_store import (
     MAX_ITEMS,
@@ -160,6 +161,70 @@ class ControllerTests(unittest.TestCase):
         app.include_router(controller.harness_tuning_router)
         response = TestClient(app).get("/harness-tuning/pending")
         self.assertEqual(response.status_code, 401)
+
+
+def batch_document(**overrides):
+    return json.dumps({"items": [submission(**overrides).model_dump(mode="json")]})
+
+
+class InboxTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.root = os.path.join(self.directory.name, "inbox")
+        self.queue = ApprovalQueue(os.path.join(self.directory.name, "queue.json"), clock=fixed_clock)
+        os.makedirs(self.root)
+
+    def drop(self, name, text):
+        with open(os.path.join(self.root, name), "w", encoding="utf-8") as handle:
+            handle.write(text)
+
+    def test_ingests_valid_and_quarantines_invalid(self):
+        self.drop("a" * 32 + ".json", batch_document())
+        self.drop("b" * 32 + ".json", "{broken")
+        self.drop("c" * 32 + ".json", json.dumps({"items": [{"domain": "x"}]}))
+        self.drop("d" * 32 + ".json", batch_document())
+        self.drop("ignored.json", batch_document())
+        self.drop(".tmp-" + "e" * 32, batch_document())
+        result = ingest(self.queue, self.root)
+        self.assertEqual((result.accepted, result.rejected, result.deferred), (2, 2, 0))
+        self.assertEqual(len(self.queue.list(Status.PENDING)), 2)
+        self.assertEqual(sorted(os.listdir(os.path.join(self.root, "rejected"))), ["b" * 32 + ".json", "c" * 32 + ".json"])
+        self.assertEqual(len(os.listdir(os.path.join(self.root, "processed"))), 2)
+        self.assertTrue(os.path.exists(os.path.join(self.root, "ignored.json")))
+        again = ingest(self.queue, self.root)
+        self.assertEqual((again.accepted, again.rejected), (0, 0))
+
+    def test_rejects_symlinks_and_oversized_files(self):
+        outside = os.path.join(self.directory.name, "outside.json")
+        with open(outside, "w", encoding="utf-8") as handle:
+            handle.write(batch_document())
+        os.symlink(outside, os.path.join(self.root, "a" * 32 + ".json"))
+        self.drop("b" * 32 + ".json", " " * (256 * 1024 + 1))
+        result = ingest(self.queue, self.root)
+        self.assertEqual(result.accepted, 0)
+        self.assertEqual(self.queue.list(), [])
+        self.assertTrue(os.path.exists(outside))
+        self.assertTrue(os.path.islink(os.path.join(self.root, "a" * 32 + ".json")))
+
+    def test_full_queue_defers_remaining_files(self):
+        self.queue.submit([submission(name=f"n{i}") for i in range(MAX_ITEMS)])
+        self.drop("a" * 32 + ".json", batch_document(name="late"))
+        result = ingest(self.queue, self.root)
+        self.assertEqual((result.accepted, result.deferred), (0, 1))
+        self.assertTrue(os.path.exists(os.path.join(self.root, "a" * 32 + ".json")))
+
+    def test_endpoint_requires_admin_and_ingests(self):
+        root = self.root
+        app = FastAPI()
+        app.include_router(controller.harness_tuning_router)
+        self.assertEqual(TestClient(app).post("/harness-tuning/ingest").status_code, 401)
+        app.dependency_overrides[controller.get_queue] = lambda: self.queue
+        app.dependency_overrides[controller.get_inbox_dir] = lambda: root
+        app.dependency_overrides[require_rbac_admin] = lambda: "admin"
+        self.drop("a" * 32 + ".json", batch_document())
+        response = TestClient(app).post("/harness-tuning/ingest")
+        self.assertEqual(response.json()["accepted"], 1)
 
 
 class ScorerTests(unittest.TestCase):

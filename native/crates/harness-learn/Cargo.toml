@@ -17,3 +17,5 @@ workspace = true
 nuxiva-harness-core = { path = "../harness-core" }
 nuxiva-reason-learn = { path = "../reason-learn" }
 blake3 = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
