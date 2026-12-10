@@ -2321,6 +2321,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-harness-night"
+version = "5.8.28"
+dependencies = [
+ "nuxiva-harness-core",
+ "nuxiva-harness-learn",
+ "nuxiva-reason-learn",
+]
+
+[[package]]
 name = "nuxiva-harness-sandbox"
 version = "5.8.28"
 dependencies = [

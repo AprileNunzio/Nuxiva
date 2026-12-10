@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "title": {
+    "it": "Job notturno per il miglioramento degli agenti, con finestra e budget",
+    "en": "Nightly agent improvement job with time window and budget",
+    "fr": "Tâche nocturne d'amélioration des agents avec fenêtre et budget",
+    "es": "Tarea nocturna de mejora de agentes con ventana y presupuesto"
+  },
+  "features": [
+    {
+      "it": "Aggiunto il crate harness-night: esegue i compiti di taratura solo nella finestra oraria scelta, con limite di compiti e di esecuzioni per notte, consegna le proposte bloccate all'inbox e salva le lezioni nella conoscenza.",
+      "en": "Added the harness-night crate: it runs tuning tasks only inside the chosen time window, with per-night task and execution limits, delivers locked proposals to the inbox and stores lessons in the knowledge base.",
+      "fr": "Ajout du crate harness-night : il exécute les tâches de réglage uniquement dans la fenêtre horaire choisie, avec limites de tâches et d'exécutions par nuit, livre les propositions verrouillées à la boîte et enregistre les leçons.",
+      "es": "Añadido el crate harness-night: ejecuta las tareas de ajuste solo en la ventana horaria elegida, con límites de tareas y ejecuciones por noche, entrega las propuestas bloqueadas al buzón y guarda las lecciones."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[package]
+name = "nuxiva-harness-night"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "harness_night"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+nuxiva-harness-core = { path = "../harness-core" }
+nuxiva-harness-learn = { path = "../harness-learn" }
+nuxiva-reason-learn = { path = "../reason-learn" }
