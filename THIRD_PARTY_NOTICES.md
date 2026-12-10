@@ -151,3 +151,4 @@ a chi installa e usa Nuxiva.
 - **Attribuzioni:** immagini Wikimedia con autore e licenza in didascalia, Wikipedia, OpenStreetMap, VoxCeleb, il
   volto di Lee Perry-Smith e «Built with Llama» per i modelli Llama.
 - **Marchi:** Nuxiva OS non è affiliata a nessuna delle aziende citate.
+- **Harness² (Google Research, Apache-2.0):** il crate harness-core reimplementa in Rust il metodo Propose–Probe–Compose descritto nel paper arXiv:2610.14224; non include codice né prompt del progetto originale.

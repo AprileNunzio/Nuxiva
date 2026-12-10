@@ -2301,6 +2301,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-harness-core"
+version = "5.8.28"
+dependencies = [
+ "blake3",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-holo-core"
 version = "5.8.28"
 dependencies = [

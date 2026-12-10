@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "title": {
+    "it": "Nuovo nucleo Rust per il miglioramento guidato degli agenti",
+    "en": "New Rust core for guided agent self-improvement",
+    "fr": "Nouveau noyau Rust pour l'amélioration guidée des agents",
+    "es": "Nuevo núcleo Rust para la mejora guiada de los agentes"
+  },
+  "features": [
+    {
+      "it": "Aggiunto il crate harness-core: imbracatura a otto componenti con impronta, prove con budget, composizione delle modifiche vincenti, ricorsione parallela e sequenziale e libreria di lezioni. Guardrail, script e plugin restano in attesa di approvazione umana.",
+      "en": "Added the harness-core crate: eight-component harness with fingerprint, budgeted probes, composition of winning edits, parallel and sequential recursion and a lesson library. Guardrails, scripts and plugins always wait for human approval.",
+      "fr": "Ajout du crate harness-core : harnais à huit composants avec empreinte, essais sous budget, composition des modifications gagnantes, récursion parallèle et séquentielle et bibliothèque de leçons. Garde-fous, scripts et plugins attendent l'approbation humaine.",
+      "es": "Añadido el crate harness-core: arnés de ocho componentes con huella, pruebas con presupuesto, composición de ediciones ganadoras, recursión paralela y secuencial y biblioteca de lecciones. Guardarraíles, scripts y plugins esperan aprobación humana."
+    }
+  ]
+}
