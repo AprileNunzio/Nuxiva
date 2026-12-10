@@ -1,13 +1,14 @@
 {
   "capabilities": [
-    "Controllo di licenza aperta e di spazio e memoria prima di installare",
-    "Installazione da pacchetti firmati della distribuzione",
-    "Uso del programma da riga di comando in una cartella isolata con limiti",
-    "Anteprima del risultato nel widget"
+    "Catalogue de centaines de logiciels libres pour chaque travail, projet et étude, non installés par défaut",
+    "Contrôle de licence ouverte, disponibilité du paquet, espace et mémoire avant l'installation",
+    "Installation et suppression depuis des paquets signés de la distribution, avec confirmation obligatoire pour les logiciels lourds",
+    "État partagé entre agents et Nuxiva Store, avec journal d'actions à chaîne d'intégrité",
+    "Guide d'utilisation pour les agents pour chaque logiciel et usage en ligne de commande dans un dossier isolé avec limites"
   ],
-  "description": "Trova, installa e usa software open source (CAD, schede elettroniche, schemi di flusso, grafica, video, calcolo) controllando licenza e spazio, e mostra il lavoro nel widget",
+  "description": "Catalogue de logiciels libres (CAO, graphisme, vidéo, audio, bureautique, développement, science, mathématiques, étude, système, réseau et plus) : les agents et le Store l'installent et l'utilisent ensemble, en contrôlant licence et espace",
   "dictionary": {
-    "description": "Trova, installa e usa software open source (CAD, schede elettroniche, schemi di flusso, grafica, video, calcolo) controllando licenza e spazio, e mostra il lavoro nel widget",
+    "description": "Catalogue de logiciels libres (CAO, graphisme, vidéo, audio, bureautique, développement, science, mathématiques, étude, système, réseau et plus) : les agents et le Store l'installent et l'utilisent ensemble, en contrôlant licence et espace",
     "name": "Hub dei software open source"
   },
   "meta": {

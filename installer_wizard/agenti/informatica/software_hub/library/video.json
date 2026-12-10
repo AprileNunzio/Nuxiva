@@ -1,0 +1,391 @@
+{
+ "category": "video",
+ "apps": [
+  {
+   "id": "gaupol",
+   "name": "Gaupol",
+   "category": "video",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://otsaloma.io/gaupol",
+   "summary": "Editor di sottotitoli",
+   "guide": "Interattivo; correzione dei tempi e conversione di formato.",
+   "requires": {
+    "disk_mb": 265,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "gaupol"
+   },
+   "binary": "gaupol",
+   "dependencies": [
+    "python3-aeidon",
+    "python3-gi-cairo",
+    "gir1.2-gtk-3.0",
+    "gir1.2-gstreamer-1.0",
+    "gir1.2-gst-plugins-base-1.0",
+    "gstreamer1.0-gtk3",
+    "gstreamer1.0-plugins-good"
+   ]
+  },
+  {
+   "id": "gifsicle",
+   "name": "gifsicle",
+   "category": "video",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.lcdf.org/gifsicle",
+   "summary": "Creazione e ottimizzazione di GIF animate",
+   "guide": "gifsicle -O3 in.gif -o out.gif; --colors 64 per ridurre.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "gifsicle"
+   },
+   "binary": "gifsicle",
+   "dependencies": []
+  },
+  {
+   "id": "handbrake",
+   "name": "HandBrake",
+   "category": "video",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://handbrake.fr",
+   "summary": "Transcodifica di video con preset",
+   "guide": "HandBrakeCLI -i in.mkv -o out.mp4 --preset \"Fast 1080p30\".",
+   "requires": {
+    "disk_mb": 190,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "handbrake-cli"
+   },
+   "binary": "HandBrakeCLI",
+   "dependencies": []
+  },
+  {
+   "id": "kdenlive",
+   "name": "Kdenlive",
+   "category": "video",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://kdenlive.org",
+   "summary": "Montaggio video non lineare",
+   "guide": "Interattivo; renderizza da CLI i progetti .kdenlive con melt (MLT): melt progetto.mlt -consumer avformat:out.mp4.",
+   "requires": {
+    "disk_mb": 1035,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "kdenlive"
+   },
+   "binary": "kdenlive",
+   "dependencies": [
+    "breeze",
+    "breeze-icon-theme",
+    "ffmpeg",
+    "gstreamer1.0-plugins-bad",
+    "kded5",
+    "kdenlive-data",
+    "kinit",
+    "kio"
+   ]
+  },
+  {
+   "id": "mkvtoolnix",
+   "name": "MKVToolNix",
+   "category": "video",
+   "license": "GPL-2.0-only",
+   "homepage": "https://mkvtoolnix.download",
+   "summary": "Creazione e modifica di file Matroska",
+   "guide": "mkvmerge -o out.mkv video.mp4 audio.mp3 sub.srt; mkvinfo per ispezionare.",
+   "requires": {
+    "disk_mb": 35,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "mkvtoolnix"
+   },
+   "binary": "mkvmerge",
+   "dependencies": []
+  },
+  {
+   "id": "mlt",
+   "name": "MLT (melt)",
+   "category": "video",
+   "license": "LGPL-2.1-or-later",
+   "homepage": "https://www.mltframework.org",
+   "summary": "Motore di montaggio video da riga di comando",
+   "guide": "melt a.mp4 b.mp4 -consumer avformat:out.mp4 concatena e codifica; usato da Kdenlive e Shotcut.",
+   "requires": {
+    "disk_mb": 545,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "melt"
+   },
+   "binary": "melt",
+   "dependencies": []
+  },
+  {
+   "id": "mpv",
+   "name": "mpv",
+   "category": "video",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://mpv.io",
+   "summary": "Lettore multimediale leggero e scriptabile",
+   "guide": "mpv file.mp4; con --vo=null --ao=null controlla senza uscita; --screenshot per fotogrammi.",
+   "requires": {
+    "disk_mb": 355,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "mpv"
+   },
+   "binary": "mpv",
+   "dependencies": []
+  },
+  {
+   "id": "obs_studio",
+   "name": "OBS Studio",
+   "category": "video",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://obsproject.com",
+   "summary": "Registrazione dello schermo e streaming dal vivo",
+   "guide": "Interattivo; usa i profili e le scene; controllo remoto con obs-websocket.",
+   "requires": {
+    "disk_mb": 435,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "obs-studio"
+   },
+   "binary": "obs",
+   "dependencies": [
+    "qt6-image-formats-plugins",
+    "qt6-wayland"
+   ]
+  },
+  {
+   "id": "openshot",
+   "name": "OpenShot",
+   "category": "video",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.openshot.org",
+   "summary": "Editor video semplice",
+   "guide": "Interattivo; trascina clip, titoli e transizioni.",
+   "requires": {
+    "disk_mb": 570,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "openshot-qt"
+   },
+   "binary": "openshot-qt",
+   "dependencies": [
+    "fonts-cantarell",
+    "python3-openshot",
+    "python3-pyqt5",
+    "python3-pyqt5.qtsvg",
+    "python3-pyqt5.qtwebkit",
+    "python3-requests",
+    "python3-zmq"
+   ]
+  },
+  {
+   "id": "pitivi",
+   "name": "Pitivi",
+   "category": "video",
+   "license": "LGPL-2.1-or-later",
+   "homepage": "https://www.pitivi.org",
+   "summary": "Editor video per GNOME",
+   "guide": "Interattivo; progetti .xges.",
+   "requires": {
+    "disk_mb": 650,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "pitivi"
+   },
+   "binary": "pitivi",
+   "dependencies": [
+    "gir1.2-gstreamer-1.0",
+    "gir1.2-gst-plugins-base-1.0",
+    "gir1.2-gst-plugins-bad-1.0",
+    "gir1.2-ges-1.0",
+    "gir1.2-pango-1.0",
+    "gir1.2-gdkpixbuf-2.0",
+    "gir1.2-gtk-3.0",
+    "gir1.2-peas-1.0"
+   ]
+  },
+  {
+   "id": "shotcut",
+   "name": "Shotcut",
+   "category": "video",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://shotcut.org",
+   "summary": "Editor video multipiattaforma",
+   "guide": "Interattivo; i progetti sono XML MLT renderizzabili con melt.",
+   "requires": {
+    "disk_mb": 670,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "shotcut"
+   },
+   "binary": "shotcut",
+   "dependencies": [
+    "qml6-module-qt-labs-animation",
+    "qml6-module-qt-labs-folderlistmodel",
+    "qml6-module-qt-labs-lottieqt",
+    "qml6-module-qt-labs-platform",
+    "qml6-module-qt-labs-qmlmodels",
+    "qml6-module-qt-labs-settings",
+    "qml6-module-qt-labs-sharedimage",
+    "qml6-module-qt-labs-wavefrontmesh"
+   ]
+  },
+  {
+   "id": "subtitleeditor",
+   "name": "Subtitle Editor",
+   "category": "video",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://kitone.github.io/subtitleeditor",
+   "summary": "Creazione e sincronizzazione di sottotitoli",
+   "guide": "Interattivo; formati SRT, ASS, SSA.",
+   "requires": {
+    "disk_mb": 125,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "subtitleeditor"
+   },
+   "binary": "subtitleeditor",
+   "dependencies": [
+    "gstreamer1.0-plugins-base",
+    "gstreamer1.0-plugins-good",
+    "gstreamer1.0-x"
+   ]
+  },
+  {
+   "id": "v4l_utils",
+   "name": "Video4Linux utils",
+   "category": "video",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://linuxtv.org",
+   "summary": "Controllo di webcam e dispositivi video",
+   "guide": "v4l2-ctl --list-devices; v4l2-ctl --list-formats-ext; imposta risoluzione e controlli.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "v4l-utils"
+   },
+   "binary": "v4l2-ctl",
+   "dependencies": []
+  },
+  {
+   "id": "vlc",
+   "name": "VLC",
+   "category": "video",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.videolan.org",
+   "summary": "Lettore multimediale universale",
+   "guide": "cvlc file.mp4 riproduce; vlc --sout converte e trasmette in rete; vlc -I dummy per uso headless.",
+   "requires": {
+    "disk_mb": 340,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "vlc"
+   },
+   "binary": "vlc",
+   "dependencies": [
+    "vlc-bin",
+    "vlc-plugin-base",
+    "vlc-plugin-qt",
+    "vlc-plugin-video-output"
+   ]
+  },
+  {
+   "id": "x264",
+   "name": "x264",
+   "category": "video",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.videolan.org/developers/x264.html",
+   "summary": "Encoder H.264",
+   "guide": "x264 --crf 22 -o out.264 in.y4m.",
+   "requires": {
+    "disk_mb": 115,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "x264"
+   },
+   "binary": "x264",
+   "dependencies": []
+  },
+  {
+   "id": "x265",
+   "name": "x265",
+   "category": "video",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.videolan.org/developers/x265.html",
+   "summary": "Encoder H.265/HEVC",
+   "guide": "x265 --crf 24 --input in.y4m -o out.265.",
+   "requires": {
+    "disk_mb": 15,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "x265"
+   },
+   "binary": "x265",
+   "dependencies": []
+  },
+  {
+   "id": "yt_dlp",
+   "name": "yt-dlp",
+   "category": "video",
+   "license": "Unlicense",
+   "homepage": "https://github.com/yt-dlp/yt-dlp",
+   "summary": "Scaricamento di video e audio da siti web",
+   "guide": "yt-dlp -x --audio-format mp3 URL; -f bestvideo+bestaudio per la qualità massima. Rispetta il diritto d'autore.",
+   "requires": {
+    "disk_mb": 20,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "yt-dlp"
+   },
+   "binary": "yt-dlp",
+   "dependencies": [
+    "python3-brotli",
+    "python3-certifi",
+    "python3-mutagen",
+    "python3-pycryptodome",
+    "python3-requests",
+    "python3-urllib3",
+    "python3-websockets"
+   ]
+  }
+ ]
+}

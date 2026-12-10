@@ -86,6 +86,8 @@ async def run(app_id: str, content: str, on_progress=None) -> dict:
     app = catalog.get(app_id)
     if not policy.open_license(app["license"]):
         return {"status": "blocked", "reason": "license_not_open"}
+    if "drive" not in app:
+        return {"status": "not_scriptable", "app": app["id"], "guide": app.get("guide", "")}
     binary = shutil.which(app["binary"])
     if binary is None:
         return {"status": "not_installed", "app": app["id"]}

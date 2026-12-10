@@ -25,5 +25,8 @@
     "env": {}
   },
   "usage": "Schemi di flusso e diagrammi a grafo: descrivi nodi e archi in un file .dot e ottieni un SVG.",
-  "example": "digraph G { rankdir=LR; inizio -> controllo -> fine; controllo -> inizio [label=\"no\"]; }\n"
+  "example": "digraph G { rankdir=LR; inizio -> controllo -> fine; controllo -> inizio [label=\"no\"]; }\n",
+  "category": "dati",
+  "summary": "Diagrammi a grafo da testo",
+  "guide": "Schemi di flusso e diagrammi a grafo: descrivi nodi e archi in un file .dot e ottieni un SVG."
 }

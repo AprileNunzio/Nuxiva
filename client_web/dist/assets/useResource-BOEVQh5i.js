@@ -1,0 +1,1 @@
+import"./useResource-BYm2PDMA.js";

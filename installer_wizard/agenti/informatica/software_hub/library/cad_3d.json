@@ -1,0 +1,188 @@
+{
+ "category": "cad_3d",
+ "apps": [
+  {
+   "id": "assimp_utils",
+   "name": "Assimp (assimp-utils)",
+   "category": "cad_3d",
+   "license": "BSD-3-Clause",
+   "homepage": "https://www.assimp.org",
+   "summary": "Conversione fra formati di modelli 3D",
+   "guide": "Converti: assimp export in.obj out.stl (supporta decine di formati: FBX, DAE, GLTF, 3DS).",
+   "requires": {
+    "disk_mb": 10,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "assimp-utils"
+   },
+   "binary": "assimp",
+   "dependencies": []
+  },
+  {
+   "id": "brlcad",
+   "name": "BRL-CAD",
+   "category": "cad_3d",
+   "license": "BSD-2-Clause",
+   "homepage": "https://brlcad.org",
+   "summary": "Modellazione solida CSG per ingegneria e simulazione",
+   "guide": "Uso con mged (shell di comandi) o librerie; conversione con g-stl, g-obj e simili. Per batch: mged -c file.g \"comandi\".",
+   "requires": {
+    "disk_mb": 600,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "brlcad"
+   },
+   "binary": "mged",
+   "dependencies": []
+  },
+  {
+   "id": "f3d",
+   "name": "F3D",
+   "category": "cad_3d",
+   "license": "BSD-3-Clause",
+   "homepage": "https://f3d.app",
+   "summary": "Visualizzatore veloce di modelli 3D",
+   "guide": "Anteprima da CLI: f3d modello.stl --output=anteprima.png senza finestra interattiva.",
+   "requires": {
+    "disk_mb": 560,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "f3d"
+   },
+   "binary": "f3d",
+   "dependencies": []
+  },
+  {
+   "id": "librecad",
+   "name": "LibreCAD",
+   "category": "cad_3d",
+   "license": "GPL-2.0-only",
+   "homepage": "https://librecad.org",
+   "summary": "CAD 2D per disegni tecnici in formato DXF",
+   "guide": "Apre e salva DXF. Per conversioni usa dxf2pdf o dwg2dxf (libredwg) senza GUI; la modellazione è interattiva.",
+   "requires": {
+    "disk_mb": 265,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "librecad"
+   },
+   "binary": "librecad",
+   "dependencies": []
+  },
+  {
+   "id": "meshlab",
+   "name": "MeshLab",
+   "category": "cad_3d",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.meshlab.net",
+   "summary": "Elaborazione e pulizia di mesh 3D",
+   "guide": "Per batch senza GUI usa meshlabserver oppure pymeshlab (Python): carica la mesh, applica filtri (decimazione, riparazione) e salva in OBJ/STL/PLY.",
+   "requires": {
+    "disk_mb": 225,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "meshlab"
+   },
+   "binary": "meshlab",
+   "dependencies": []
+  },
+  {
+   "id": "povray",
+   "name": "POV-Ray",
+   "category": "cad_3d",
+   "license": "AGPL-3.0-or-later",
+   "homepage": "https://www.povray.org",
+   "summary": "Ray tracer da descrizione testuale della scena",
+   "guide": "Scrivi scena.pov e lancia povray +Iscena.pov +Oout.png +W1280 +H720 -D per immagini fotorealistiche.",
+   "requires": {
+    "disk_mb": 25,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "povray"
+   },
+   "binary": "povray",
+   "dependencies": []
+  },
+  {
+   "id": "solvespace",
+   "name": "SolveSpace",
+   "category": "cad_3d",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://solvespace.com",
+   "summary": "CAD parametrico 2D/3D con vincoli geometrici",
+   "guide": "Da riga di comando: solvespace-cli export-view -o out.svg -t file.slvs oppure export-mesh -o out.stl file.slvs. Per modellare crea il file .slvs dalla GUI.",
+   "requires": {
+    "disk_mb": 155,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "solvespace"
+   },
+   "binary": "solvespace-cli",
+   "dependencies": [
+    "unifont"
+   ]
+  },
+  {
+   "id": "sweethome3d",
+   "name": "Sweet Home 3D",
+   "category": "cad_3d",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.sweethome3d.com",
+   "summary": "Progettazione di interni e planimetrie in 3D",
+   "guide": "Interattivo: disegna muri, stanze, arredi e produce viste 3D e immagini. I file .sh3d sono archivi ZIP.",
+   "requires": {
+    "disk_mb": 470,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "sweethome3d"
+   },
+   "binary": "sweethome3d",
+   "dependencies": [
+    "default-jre",
+    "icedtea-netx",
+    "java-wrappers"
+   ]
+  },
+  {
+   "id": "wings3d",
+   "name": "Wings 3D",
+   "category": "cad_3d",
+   "license": "BSD-3-Clause",
+   "homepage": "https://www.wings3d.com",
+   "summary": "Modellatore poligonale subdivision",
+   "guide": "Interattivo; importa/esporta OBJ, 3DS, STL.",
+   "requires": {
+    "disk_mb": 430,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "wings3d"
+   },
+   "binary": "wings3d",
+   "dependencies": [
+    "erlang-base",
+    "erlang-abi",
+    "erlang-wx",
+    "erlang-xmerl",
+    "erlang-cl"
+   ]
+  }
+ ]
+}

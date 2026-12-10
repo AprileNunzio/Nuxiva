@@ -1,0 +1,260 @@
+{
+ "category": "ocr_documenti",
+ "apps": [
+  {
+   "id": "antiword",
+   "name": "antiword",
+   "category": "ocr_documenti",
+   "license": "GPL-2.0-or-later",
+   "homepage": "http://www.winfield.demon.nl",
+   "summary": "Estrazione di testo da documenti Word .doc",
+   "guide": "antiword file.doc stampa il testo.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "antiword"
+   },
+   "binary": "antiword",
+   "dependencies": []
+  },
+  {
+   "id": "djvulibre",
+   "name": "DjVuLibre",
+   "category": "ocr_documenti",
+   "license": "GPL-2.0-or-later",
+   "homepage": "http://djvu.sourceforge.net",
+   "summary": "Strumenti per file DjVu",
+   "guide": "djvutxt file.djvu estrae il testo; ddjvu -format=pdf in.djvu out.pdf.",
+   "requires": {
+    "disk_mb": 10,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "djvulibre-bin"
+   },
+   "binary": "djvutxt",
+   "dependencies": [
+    "curl"
+   ]
+  },
+  {
+   "id": "ghostscript",
+   "name": "Ghostscript",
+   "category": "ocr_documenti",
+   "license": "AGPL-3.0-or-later",
+   "homepage": "https://www.ghostscript.com",
+   "summary": "Interprete PostScript e PDF",
+   "guide": "gs -sDEVICE=pdfwrite -dPDFSETTINGS=/ebook -o out.pdf in.pdf comprime; -sDEVICE=png16m converte in immagini.",
+   "requires": {
+    "disk_mb": 65,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "ghostscript"
+   },
+   "binary": "gs",
+   "dependencies": []
+  },
+  {
+   "id": "ocrmypdf",
+   "name": "OCRmyPDF",
+   "category": "ocr_documenti",
+   "license": "MPL-2.0",
+   "homepage": "https://ocrmypdf.readthedocs.io",
+   "summary": "PDF ricercabili da scansioni",
+   "guide": "ocrmypdf -l ita scansione.pdf out.pdf aggiunge il livello di testo.",
+   "requires": {
+    "disk_mb": 125,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "ocrmypdf"
+   },
+   "binary": "ocrmypdf",
+   "dependencies": [
+    "ghostscript",
+    "icc-profiles-free",
+    "python3-pdfminer",
+    "python3-pil",
+    "python3-reportlab",
+    "python3-pikepdf",
+    "python3-pluggy",
+    "python3-coloredlogs"
+   ]
+  },
+  {
+   "id": "pdfarranger",
+   "name": "PDFArranger",
+   "category": "ocr_documenti",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://github.com/pdfarranger/pdfarranger",
+   "summary": "Riordino e unione di pagine PDF",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 95,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "pdfarranger"
+   },
+   "binary": "pdfarranger",
+   "dependencies": [
+    "python3-dateutil",
+    "python3-pikepdf",
+    "gir1.2-gtk-3.0",
+    "gir1.2-poppler-0.18",
+    "python3-cairo",
+    "python3-gi-cairo"
+   ]
+  },
+  {
+   "id": "pdftk",
+   "name": "PDFtk",
+   "category": "ocr_documenti",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://gitlab.com/pdftk-java/pdftk",
+   "summary": "Unione, divisione e rotazione di PDF",
+   "guide": "pdftk a.pdf b.pdf cat output unito.pdf; burst per dividere.",
+   "requires": {
+    "disk_mb": 205,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "pdftk-java"
+   },
+   "binary": "pdftk",
+   "dependencies": [
+    "default-jre-headless"
+   ]
+  },
+  {
+   "id": "poppler_utils",
+   "name": "Poppler utils",
+   "category": "ocr_documenti",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://poppler.freedesktop.org",
+   "summary": "Strumenti per estrarre testo e immagini da PDF",
+   "guide": "pdftotext -layout in.pdf out.txt; pdftoppm -png -r 150 in.pdf pagina; pdfinfo; pdfimages.",
+   "requires": {
+    "disk_mb": 20,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "poppler-utils"
+   },
+   "binary": "pdftotext",
+   "dependencies": []
+  },
+  {
+   "id": "qpdf",
+   "name": "QPDF",
+   "category": "ocr_documenti",
+   "license": "Apache-2.0",
+   "homepage": "https://qpdf.sourceforge.io",
+   "summary": "Trasformazione e riparazione di PDF",
+   "guide": "qpdf --pages . 1-5 -- in.pdf out.pdf; --decrypt, --linearize, --check.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "qpdf"
+   },
+   "binary": "qpdf",
+   "dependencies": []
+  },
+  {
+   "id": "sane_utils",
+   "name": "SANE utils",
+   "category": "ocr_documenti",
+   "license": "GPL-2.0-or-later",
+   "homepage": "http://www.sane-project.org",
+   "summary": "Scansione da riga di comando",
+   "guide": "scanimage -L elenca gli scanner; scanimage --format=png --resolution 300 > scan.png.",
+   "requires": {
+    "disk_mb": 95,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "sane-utils"
+   },
+   "binary": "scanimage",
+   "dependencies": [
+    "update-inetd"
+   ]
+  },
+  {
+   "id": "tesseract_ocr",
+   "name": "Tesseract OCR",
+   "category": "ocr_documenti",
+   "license": "Apache-2.0",
+   "homepage": "https://github.com/tesseract-ocr/tesseract",
+   "summary": "Riconoscimento ottico dei caratteri",
+   "guide": "tesseract img.png out -l ita produce out.txt; aggiungi pdf come ultimo argomento per un PDF ricercabile (serve il pacchetto lingua tesseract-ocr-ita).",
+   "requires": {
+    "disk_mb": 40,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "tesseract-ocr"
+   },
+   "binary": "tesseract",
+   "dependencies": [
+    "tesseract-ocr-eng",
+    "tesseract-ocr-osd"
+   ]
+  },
+  {
+   "id": "unpaper",
+   "name": "unpaper",
+   "category": "ocr_documenti",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://github.com/unpaper/unpaper",
+   "summary": "Pulizia di documenti scansionati",
+   "guide": "unpaper in.pnm out.pnm raddrizza e rimuove i bordi.",
+   "requires": {
+    "disk_mb": 115,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "unpaper"
+   },
+   "binary": "unpaper",
+   "dependencies": []
+  },
+  {
+   "id": "xsane",
+   "name": "XSane",
+   "category": "ocr_documenti",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://gitlab.com/sane-project/frontend/xsane",
+   "summary": "Scansione di documenti",
+   "guide": "Per CLI usa scanimage da sane-utils.",
+   "requires": {
+    "disk_mb": 150,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "xsane"
+   },
+   "binary": "xsane",
+   "dependencies": [
+    "xsane-common"
+   ]
+  }
+ ]
+}

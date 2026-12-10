@@ -1,0 +1,214 @@
+{
+ "category": "svago",
+ "apps": [
+  {
+   "id": "a0ad",
+   "name": "0 A.D.",
+   "category": "svago",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://play0ad.com",
+   "summary": "Strategia in tempo reale storica",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 2800,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "0ad"
+   },
+   "binary": "0ad",
+   "dependencies": []
+  },
+  {
+   "id": "dosbox",
+   "name": "DOSBox",
+   "category": "svago",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.dosbox.com",
+   "summary": "Emulatore DOS",
+   "guide": "dosbox -c \"mount c /giochi\" -c \"c:\".",
+   "requires": {
+    "disk_mb": 170,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "dosbox"
+   },
+   "binary": "dosbox",
+   "dependencies": []
+  },
+  {
+   "id": "gnuchess",
+   "name": "GNU Chess",
+   "category": "svago",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.gnu.org/software/chess",
+   "summary": "Motore di scacchi",
+   "guide": "gnuchess -e per analisi.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "gnuchess"
+   },
+   "binary": "gnuchess",
+   "dependencies": []
+  },
+  {
+   "id": "luanti",
+   "name": "Luanti (Minetest)",
+   "category": "svago",
+   "license": "LGPL-2.1-or-later",
+   "homepage": "https://www.luanti.org",
+   "summary": "Mondo a blocchi sandbox",
+   "guide": "Interattivo; mod in Lua.",
+   "requires": {
+    "disk_mb": 120,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "luanti"
+   },
+   "binary": "luanti",
+   "dependencies": []
+  },
+  {
+   "id": "pychess",
+   "name": "PyChess",
+   "category": "svago",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://pychess.github.io",
+   "summary": "Interfaccia di scacchi",
+   "guide": "Interattivo; collega motori UCI.",
+   "requires": {
+    "disk_mb": 635,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "pychess"
+   },
+   "binary": "pychess",
+   "dependencies": [
+    "gnome-icon-theme",
+    "python3-cairo",
+    "python3-gi-cairo",
+    "python3-pexpect",
+    "python3-sqlalchemy",
+    "python3-psutil",
+    "python3-websockets",
+    "gobject-introspection"
+   ]
+  },
+  {
+   "id": "retroarch",
+   "name": "RetroArch",
+   "category": "svago",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.retroarch.com",
+   "summary": "Frontend per console retro",
+   "guide": "Interattivo; core libretro.",
+   "requires": {
+    "disk_mb": 785,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "retroarch"
+   },
+   "binary": "retroarch",
+   "dependencies": [
+    "fonts-dejavu-core",
+    "retroarch-assets"
+   ]
+  },
+  {
+   "id": "scummvm",
+   "name": "ScummVM",
+   "category": "svago",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.scummvm.org",
+   "summary": "Avventure grafiche classiche",
+   "guide": "Interattivo; serve il gioco originale.",
+   "requires": {
+    "disk_mb": 260,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "scummvm"
+   },
+   "binary": "scummvm",
+   "dependencies": [
+    "scummvm-data"
+   ]
+  },
+  {
+   "id": "stockfish",
+   "name": "Stockfish",
+   "category": "svago",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://stockfishchess.org",
+   "summary": "Motore di scacchi fortissimo",
+   "guide": "Protocollo UCI: echo -e \"position startpos\\ngo depth 15\" | stockfish.",
+   "requires": {
+    "disk_mb": 40,
+    "ram_mb": 256
+   },
+   "install": {
+    "method": "apt",
+    "package": "stockfish"
+   },
+   "binary": "stockfish",
+   "dependencies": []
+  },
+  {
+   "id": "supertuxkart",
+   "name": "SuperTuxKart",
+   "category": "svago",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://supertuxkart.net",
+   "summary": "Gioco di corse con kart",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 790,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "supertuxkart"
+   },
+   "binary": "supertuxkart",
+   "dependencies": [
+    "supertuxkart-data"
+   ]
+  },
+  {
+   "id": "wesnoth",
+   "name": "Battle for Wesnoth",
+   "category": "svago",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.wesnoth.org",
+   "summary": "Strategia a turni fantasy",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 470,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "wesnoth"
+   },
+   "binary": "wesnoth",
+   "dependencies": [
+    "wesnoth-1.16",
+    "wesnoth-1.16-data"
+   ]
+  }
+ ]
+}

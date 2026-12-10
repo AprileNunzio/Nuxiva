@@ -28,5 +28,8 @@
     "env": {},
     "needs_display": false
   },
-  "usage": "Video e audio: converte, taglia, monta e analizza file multimediali."
+  "usage": "Video e audio: converte, taglia, monta e analizza file multimediali.",
+  "category": "video",
+  "summary": "Conversione, taglio e streaming di audio e video",
+  "guide": "Video e audio: converte, taglia, monta e analizza file multimediali."
 }

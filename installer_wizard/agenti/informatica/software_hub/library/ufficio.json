@@ -1,0 +1,560 @@
+{
+ "category": "ufficio",
+ "apps": [
+  {
+   "id": "abiword",
+   "name": "AbiWord",
+   "category": "ufficio",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.abisource.com",
+   "summary": "Elaboratore di testi leggero",
+   "guide": "abiword --to=pdf file.doc converte da CLI.",
+   "requires": {
+    "disk_mb": 155,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "abiword"
+   },
+   "binary": "abiword",
+   "dependencies": [
+    "abiword-common",
+    "fonts-urw-base35"
+   ]
+  },
+  {
+   "id": "calibre",
+   "name": "calibre",
+   "category": "ufficio",
+   "license": "GPL-3.0-only",
+   "homepage": "https://calibre-ebook.com",
+   "summary": "Gestione e conversione di ebook",
+   "guide": "ebook-convert in.epub out.pdf; calibredb list per la libreria; ebook-meta per i metadati.",
+   "requires": {
+    "disk_mb": 720,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "calibre"
+   },
+   "binary": "ebook-convert",
+   "dependencies": [
+    "calibre-bin",
+    "fonts-liberation",
+    "optipng",
+    "poppler-utils",
+    "pyqt6-dev-tools",
+    "python3-apsw",
+    "python3-bs4",
+    "python3-chm"
+   ]
+  },
+  {
+   "id": "calligra",
+   "name": "Calligra Suite",
+   "category": "ufficio",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://calligra.org",
+   "summary": "Suite per ufficio di KDE",
+   "guide": "Interattivo; Words, Sheets, Stage.",
+   "requires": {
+    "disk_mb": 655,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "calligra"
+   },
+   "binary": "calligrawords",
+   "dependencies": [
+    "calligrasheets",
+    "calligrastage",
+    "calligrawords",
+    "karbon"
+   ]
+  },
+  {
+   "id": "chromium",
+   "name": "Chromium",
+   "category": "ufficio",
+   "license": "BSD-3-Clause",
+   "homepage": "https://www.chromium.org",
+   "summary": "Browser web open source",
+   "guide": "chromium --headless --no-sandbox --screenshot=out.png URL; --print-to-pdf=out.pdf URL.",
+   "requires": {
+    "disk_mb": 450,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "chromium"
+   },
+   "binary": "chromium",
+   "dependencies": []
+  },
+  {
+   "id": "evince",
+   "name": "Evince",
+   "category": "ufficio",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://wiki.gnome.org/Apps/Evince",
+   "summary": "Lettore di documenti PDF",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 165,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "evince"
+   },
+   "binary": "evince",
+   "dependencies": [
+    "evince-common",
+    "gsettings-desktop-schemas",
+    "dconf-gsettings-backend"
+   ]
+  },
+  {
+   "id": "evolution",
+   "name": "Evolution",
+   "category": "ufficio",
+   "license": "LGPL-2.1-or-later",
+   "homepage": "https://wiki.gnome.org/Apps/Evolution",
+   "summary": "Gestore di posta, calendario e attività",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 455,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "evolution"
+   },
+   "binary": "evolution",
+   "dependencies": [
+    "evolution-common",
+    "evolution-data-server",
+    "default-dbus-system-bus"
+   ]
+  },
+  {
+   "id": "firefox",
+   "name": "Firefox",
+   "category": "ufficio",
+   "license": "MPL-2.0",
+   "homepage": "https://www.mozilla.org/firefox",
+   "summary": "Browser web",
+   "guide": "firefox --headless --screenshot out.png URL per catture senza interfaccia.",
+   "requires": {
+    "disk_mb": 105,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "firefox"
+   },
+   "binary": "firefox",
+   "dependencies": [
+    "snapd"
+   ]
+  },
+  {
+   "id": "ghostwriter",
+   "name": "ghostwriter",
+   "category": "ufficio",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://ghostwriter.kde.org",
+   "summary": "Editor Markdown senza distrazioni",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 475,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "ghostwriter"
+   },
+   "binary": "ghostwriter",
+   "dependencies": []
+  },
+  {
+   "id": "gnucash",
+   "name": "GNUCash",
+   "category": "ufficio",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://gnucash.org",
+   "summary": "Contabilità personale e piccole aziende",
+   "guide": "Interattivo; report da CLI con gnucash-cli --report.",
+   "requires": {
+    "disk_mb": 630,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "gnucash"
+   },
+   "binary": "gnucash",
+   "dependencies": [
+    "gnucash-common",
+    "guile-3.0-libs",
+    "perl",
+    "guile-3.0"
+   ]
+  },
+  {
+   "id": "gnumeric",
+   "name": "Gnumeric",
+   "category": "ufficio",
+   "license": "GPL-2.0-or-later",
+   "homepage": "http://www.gnumeric.org",
+   "summary": "Foglio di calcolo veloce",
+   "guide": "ssconvert in.xlsx out.csv converte fogli senza GUI; ssconvert --export-type per altri formati.",
+   "requires": {
+    "disk_mb": 115,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "gnumeric"
+   },
+   "binary": "gnumeric",
+   "dependencies": [
+    "gnumeric-common",
+    "pxlib1"
+   ]
+  },
+  {
+   "id": "hledger",
+   "name": "hledger",
+   "category": "ufficio",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://hledger.org",
+   "summary": "Contabilità in testo semplice",
+   "guide": "hledger -f diario.journal balance; hledger incomestatement per i rendiconti.",
+   "requires": {
+    "disk_mb": 50,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "hledger"
+   },
+   "binary": "hledger",
+   "dependencies": []
+  },
+  {
+   "id": "homebank",
+   "name": "HomeBank",
+   "category": "ufficio",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://homebank.free.fr",
+   "summary": "Gestione delle finanze personali",
+   "guide": "Interattivo; importa QIF, OFX, CSV.",
+   "requires": {
+    "disk_mb": 80,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "homebank"
+   },
+   "binary": "homebank",
+   "dependencies": [
+    "homebank-data"
+   ]
+  },
+  {
+   "id": "keepassxc",
+   "name": "KeePassXC",
+   "category": "ufficio",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://keepassxc.org",
+   "summary": "Gestore di password locale cifrato",
+   "guide": "keepassxc-cli ls db.kdbx; keepassxc-cli show db.kdbx voce; la password del database non va mai salvata in chiaro.",
+   "requires": {
+    "disk_mb": 230,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "keepassxc"
+   },
+   "binary": "keepassxc-cli",
+   "dependencies": []
+  },
+  {
+   "id": "ledger",
+   "name": "Ledger",
+   "category": "ufficio",
+   "license": "BSD-3-Clause",
+   "homepage": "https://ledger-cli.org",
+   "summary": "Contabilità a partita doppia da riga di comando",
+   "guide": "ledger -f libro.dat balance; ledger register per i movimenti.",
+   "requires": {
+    "disk_mb": 25,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "ledger"
+   },
+   "binary": "ledger",
+   "dependencies": []
+  },
+  {
+   "id": "lyx",
+   "name": "LyX",
+   "category": "ufficio",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.lyx.org",
+   "summary": "Editor di documenti scientifici WYSIWYM su LaTeX",
+   "guide": "lyx -e pdf2 file.lyx esporta da CLI.",
+   "requires": {
+    "disk_mb": 270,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "lyx"
+   },
+   "binary": "lyx",
+   "dependencies": [
+    "lyx-common",
+    "xdg-utils"
+   ]
+  },
+  {
+   "id": "okular",
+   "name": "Okular",
+   "category": "ufficio",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://okular.kde.org",
+   "summary": "Lettore di PDF e documenti",
+   "guide": "Interattivo; annotazioni e firme.",
+   "requires": {
+    "disk_mb": 585,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "okular"
+   },
+   "binary": "okular",
+   "dependencies": [
+    "kinit",
+    "kio",
+    "phonon4qt5"
+   ]
+  },
+  {
+   "id": "pandoc",
+   "name": "Pandoc",
+   "category": "ufficio",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://pandoc.org",
+   "summary": "Conversione universale fra formati di documento",
+   "guide": "pandoc in.md -o out.docx; pandoc in.docx -t markdown; --pdf-engine per PDF; -s per pagina completa.",
+   "requires": {
+    "disk_mb": 190,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "pandoc"
+   },
+   "binary": "pandoc",
+   "dependencies": [
+    "pandoc-data"
+   ],
+   "drive": {
+    "kind": "cli",
+    "input_ext": ".md",
+    "args": [
+     "-s",
+     "-o",
+     "{out}",
+     "{in}"
+    ],
+    "output_ext": ".html",
+    "env": {}
+   },
+   "example": "# Titolo\n\nUn paragrafo con **testo** e una tabella.\n\n| a | b |\n|---|---|\n| 1 | 2 |\n",
+   "usage": "Con software_run passa il contenuto di un file .md (vedi l'esempio): ottieni un file .html. Conversione universale fra formati di documento."
+  },
+  {
+   "id": "sigil",
+   "name": "Sigil",
+   "category": "ufficio",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://sigil-ebook.com",
+   "summary": "Editor di ebook EPUB",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 415,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "sigil"
+   },
+   "binary": "sigil",
+   "dependencies": [
+    "python3-dulwich",
+    "python3-lxml",
+    "sigil-data"
+   ]
+  },
+  {
+   "id": "taskwarrior",
+   "name": "Taskwarrior",
+   "category": "ufficio",
+   "license": "MIT",
+   "homepage": "https://taskwarrior.org",
+   "summary": "Gestione di attività da riga di comando",
+   "guide": "task add \"testo\"; task list; task 1 done.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "taskwarrior"
+   },
+   "binary": "task",
+   "dependencies": []
+  },
+  {
+   "id": "texlive",
+   "name": "TeX Live (LaTeX)",
+   "category": "ufficio",
+   "license": "LPPL-1.3c",
+   "homepage": "https://tug.org/texlive",
+   "summary": "Composizione tipografica di documenti scientifici",
+   "guide": "pdflatex -interaction=nonstopmode doc.tex; latexmk -pdf per ricompilare automaticamente.",
+   "requires": {
+    "disk_mb": 190,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "texlive-latex-recommended"
+   },
+   "binary": "pdflatex",
+   "dependencies": [
+    "tex-common",
+    "texlive-base",
+    "texlive-binaries",
+    "texlive-latex-base"
+   ],
+   "drive": {
+    "kind": "cli",
+    "input_ext": ".tex",
+    "args": [
+     "-interaction=nonstopmode",
+     "-no-shell-escape",
+     "-output-directory={outdir}",
+     "-jobname=result",
+     "{in}"
+    ],
+    "output_ext": ".pdf",
+    "env": {}
+   },
+   "example": "\\documentclass{article}\n\\begin{document}\nCiao, \\LaTeX!\n\\end{document}\n",
+   "usage": "Con software_run passa il contenuto di un file .tex (vedi l'esempio): ottieni un file .pdf. Composizione tipografica di documenti scientifici."
+  },
+  {
+   "id": "texstudio",
+   "name": "TeXstudio",
+   "category": "ufficio",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.texstudio.org",
+   "summary": "Editor LaTeX integrato",
+   "guide": "Interattivo; compilazione e anteprima PDF.",
+   "requires": {
+    "disk_mb": 245,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "texstudio"
+   },
+   "binary": "texstudio",
+   "dependencies": []
+  },
+  {
+   "id": "thunderbird",
+   "name": "Thunderbird",
+   "category": "ufficio",
+   "license": "MPL-2.0",
+   "homepage": "https://www.thunderbird.net",
+   "summary": "Client di posta, calendario e contatti",
+   "guide": "Interattivo; account IMAP, SMTP e CalDAV.",
+   "requires": {
+    "disk_mb": 105,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "thunderbird"
+   },
+   "binary": "thunderbird",
+   "dependencies": [
+    "snapd"
+   ]
+  },
+  {
+   "id": "typst",
+   "name": "Typst",
+   "category": "ufficio",
+   "license": "Apache-2.0",
+   "homepage": "https://typst.app",
+   "summary": "Composizione di documenti moderna alternativa a LaTeX",
+   "guide": "typst compile doc.typ out.pdf; sintassi più semplice di LaTeX.",
+   "requires": {
+    "disk_mb": 40,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "typst"
+   },
+   "binary": "typst",
+   "dependencies": [],
+   "drive": {
+    "kind": "cli",
+    "input_ext": ".typ",
+    "args": [
+     "compile",
+     "{in}",
+     "{out}"
+    ],
+    "output_ext": ".pdf",
+    "env": {}
+   },
+   "example": "= Titolo\n\nTesto con $x^2 + y^2 = z^2$.\n",
+   "usage": "Con software_run passa il contenuto di un file .typ (vedi l'esempio): ottieni un file .pdf. Composizione di documenti moderna alternativa a LaTeX."
+  },
+  {
+   "id": "xournalpp",
+   "name": "Xournal++",
+   "category": "ufficio",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://xournalpp.github.io",
+   "summary": "Appunti scritti a mano e annotazione di PDF",
+   "guide": "xournalpp -p out.pdf file.xopp esporta da CLI.",
+   "requires": {
+    "disk_mb": 105,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "xournalpp"
+   },
+   "binary": "xournalpp",
+   "dependencies": []
+  }
+ ]
+}

@@ -1,0 +1,561 @@
+{
+ "category": "rete",
+ "apps": [
+  {
+   "id": "apache2",
+   "name": "Apache HTTP Server",
+   "category": "rete",
+   "license": "Apache-2.0",
+   "homepage": "https://httpd.apache.org",
+   "summary": "Server web",
+   "guide": "apache2ctl configtest; systemctl reload apache2.",
+   "requires": {
+    "disk_mb": 60,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "apache2"
+   },
+   "binary": "apache2",
+   "dependencies": [
+    "apache2-bin",
+    "apache2-data",
+    "apache2-utils",
+    "perl"
+   ]
+  },
+  {
+   "id": "aria2",
+   "name": "aria2",
+   "category": "rete",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://aria2.github.io",
+   "summary": "Scaricamento multi-connessione e torrent",
+   "guide": "aria2c -x16 URL; aria2c file.torrent.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "aria2"
+   },
+   "binary": "aria2c",
+   "dependencies": []
+  },
+  {
+   "id": "bind9",
+   "name": "BIND 9",
+   "category": "rete",
+   "license": "MPL-2.0",
+   "homepage": "https://www.isc.org/bind",
+   "summary": "Server DNS",
+   "guide": "named-checkconf; rndc reload.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "bind9"
+   },
+   "binary": "named",
+   "dependencies": [
+    "bind9-utils",
+    "dns-root-data"
+   ]
+  },
+  {
+   "id": "caddy",
+   "name": "Caddy",
+   "category": "rete",
+   "license": "Apache-2.0",
+   "homepage": "https://caddyserver.com",
+   "summary": "Server web con HTTPS automatico",
+   "guide": "caddy file-server --root /srv --listen :8080.",
+   "requires": {
+    "disk_mb": 45,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "caddy"
+   },
+   "binary": "caddy",
+   "dependencies": []
+  },
+  {
+   "id": "curl",
+   "name": "curl",
+   "category": "rete",
+   "license": "curl",
+   "homepage": "https://curl.se",
+   "summary": "Trasferimenti HTTP e altri protocolli",
+   "guide": "curl -fsSL URL -o file; -H per intestazioni; --json per richieste JSON.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "curl"
+   },
+   "binary": "curl",
+   "dependencies": []
+  },
+  {
+   "id": "dnsmasq",
+   "name": "dnsmasq",
+   "category": "rete",
+   "license": "GPL-2.0-only",
+   "homepage": "https://thekelleys.org.uk/dnsmasq/doc.html",
+   "summary": "DNS e DHCP leggeri per reti piccole",
+   "guide": "dnsmasq --test per verificare.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "dnsmasq"
+   },
+   "binary": "dnsmasq",
+   "dependencies": [
+    "dnsmasq-base"
+   ]
+  },
+  {
+   "id": "dnsutils",
+   "name": "dig e nslookup",
+   "category": "rete",
+   "license": "MPL-2.0",
+   "homepage": "https://www.isc.org/bind",
+   "summary": "Interrogazione DNS",
+   "guide": "dig +short A dominio; dig @server dominio ANY.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "dnsutils"
+   },
+   "binary": "dig",
+   "dependencies": []
+  },
+  {
+   "id": "dovecot",
+   "name": "Dovecot",
+   "category": "rete",
+   "license": "MIT",
+   "homepage": "https://www.dovecot.org",
+   "summary": "Server di posta IMAP",
+   "guide": "doveadm user '*'.",
+   "requires": {
+    "disk_mb": 15,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "dovecot-imapd"
+   },
+   "binary": "dovecot",
+   "dependencies": [
+    "dovecot-core"
+   ]
+  },
+  {
+   "id": "haproxy",
+   "name": "HAProxy",
+   "category": "rete",
+   "license": "GPL-2.0-only",
+   "homepage": "https://www.haproxy.org",
+   "summary": "Bilanciatore di carico",
+   "guide": "haproxy -c -f /etc/haproxy/haproxy.cfg.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "haproxy"
+   },
+   "binary": "haproxy",
+   "dependencies": [
+    "lsb-base"
+   ]
+  },
+  {
+   "id": "iperf3",
+   "name": "iperf3",
+   "category": "rete",
+   "license": "BSD-3-Clause",
+   "homepage": "https://iperf.fr",
+   "summary": "Misura della velocità di rete",
+   "guide": "iperf3 -s sul server, iperf3 -c server sul client.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "iperf3"
+   },
+   "binary": "iperf3",
+   "dependencies": []
+  },
+  {
+   "id": "mosh",
+   "name": "Mosh",
+   "category": "rete",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://mosh.org",
+   "summary": "Shell remota resistente alle interruzioni",
+   "guide": "mosh utente@host.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "mosh"
+   },
+   "binary": "mosh",
+   "dependencies": []
+  },
+  {
+   "id": "mtr",
+   "name": "mtr",
+   "category": "rete",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.bitwizard.nl/mtr",
+   "summary": "Traceroute e ping combinati",
+   "guide": "mtr -rwc 10 host.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "mtr-tiny"
+   },
+   "binary": "mtr",
+   "dependencies": []
+  },
+  {
+   "id": "nextcloud_desktop",
+   "name": "Nextcloud Desktop",
+   "category": "rete",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://nextcloud.com",
+   "summary": "Client di sincronizzazione Nextcloud",
+   "guide": "nextcloudcmd cartella https://server per sincronizzare da CLI.",
+   "requires": {
+    "disk_mb": 405,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "nextcloud-desktop"
+   },
+   "binary": "nextcloud",
+   "dependencies": [
+    "nextcloud-desktop-common",
+    "nextcloud-desktop-l10n",
+    "qml-module-qt-labs-platform",
+    "qml-module-qtgraphicaleffects",
+    "qml-module-qtqml",
+    "qml-module-qtqml-models2",
+    "qml-module-qtquick-controls2",
+    "qml-module-qtquick-layouts"
+   ]
+  },
+  {
+   "id": "nginx",
+   "name": "nginx",
+   "category": "rete",
+   "license": "BSD-2-Clause",
+   "homepage": "https://nginx.org",
+   "summary": "Server web e reverse proxy",
+   "guide": "nginx -t verifica la configurazione; systemctl reload nginx.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "nginx"
+   },
+   "binary": "nginx",
+   "dependencies": [
+    "nginx-common"
+   ]
+  },
+  {
+   "id": "openssh_client",
+   "name": "OpenSSH client",
+   "category": "rete",
+   "license": "BSD-2-Clause",
+   "homepage": "https://www.openssh.com",
+   "summary": "Accesso remoto cifrato",
+   "guide": "ssh -i chiave utente@host comando; scp e sftp per i file.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "openssh-client"
+   },
+   "binary": "ssh",
+   "dependencies": []
+  },
+  {
+   "id": "openssh_server",
+   "name": "OpenSSH server",
+   "category": "rete",
+   "license": "BSD-2-Clause",
+   "homepage": "https://www.openssh.com",
+   "summary": "Server per accesso remoto cifrato",
+   "guide": "Usa solo chiavi pubbliche e disattiva le password in /etc/ssh/sshd_config.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "openssh-server"
+   },
+   "binary": "sshd",
+   "dependencies": [
+    "lsb-base",
+    "openssh-sftp-server"
+   ]
+  },
+  {
+   "id": "openvpn",
+   "name": "OpenVPN",
+   "category": "rete",
+   "license": "GPL-2.0-only",
+   "homepage": "https://openvpn.net",
+   "summary": "VPN con certificati",
+   "guide": "openvpn --config client.ovpn.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "openvpn"
+   },
+   "binary": "openvpn",
+   "dependencies": []
+  },
+  {
+   "id": "postfix",
+   "name": "Postfix",
+   "category": "rete",
+   "license": "EPL-2.0",
+   "homepage": "https://www.postfix.org",
+   "summary": "Server di posta SMTP",
+   "guide": "postfix check; postqueue -p.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "postfix"
+   },
+   "binary": "postfix",
+   "dependencies": [
+    "ssl-cert"
+   ]
+  },
+  {
+   "id": "rclone",
+   "name": "rclone",
+   "category": "rete",
+   "license": "MIT",
+   "homepage": "https://rclone.org",
+   "summary": "Sincronizzazione con servizi cloud",
+   "guide": "rclone config; rclone sync origine remoto:cartella --dry-run.",
+   "requires": {
+    "disk_mb": 60,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "rclone"
+   },
+   "binary": "rclone",
+   "dependencies": []
+  },
+  {
+   "id": "samba",
+   "name": "Samba",
+   "category": "rete",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.samba.org",
+   "summary": "Condivisione file compatibile con Windows",
+   "guide": "testparm verifica smb.conf; smbclient -L host.",
+   "requires": {
+    "disk_mb": 65,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "samba"
+   },
+   "binary": "smbd",
+   "dependencies": [
+    "python3-dnspython",
+    "python3-samba",
+    "samba-common",
+    "samba-common-bin",
+    "tdb-tools",
+    "samba-libs"
+   ]
+  },
+  {
+   "id": "syncthing",
+   "name": "Syncthing",
+   "category": "rete",
+   "license": "MPL-2.0",
+   "homepage": "https://syncthing.net",
+   "summary": "Sincronizzazione di cartelle fra dispositivi",
+   "guide": "syncthing --no-browser; interfaccia web su 127.0.0.1:8384.",
+   "requires": {
+    "disk_mb": 25,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "syncthing"
+   },
+   "binary": "syncthing",
+   "dependencies": []
+  },
+  {
+   "id": "tcpdump",
+   "name": "tcpdump",
+   "category": "rete",
+   "license": "BSD-3-Clause",
+   "homepage": "https://www.tcpdump.org",
+   "summary": "Cattura di pacchetti",
+   "guide": "tcpdump -i eth0 -w cattura.pcap port 443.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "tcpdump"
+   },
+   "binary": "tcpdump",
+   "dependencies": []
+  },
+  {
+   "id": "transmission_cli",
+   "name": "Transmission",
+   "category": "rete",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://transmissionbt.com",
+   "summary": "Client BitTorrent",
+   "guide": "transmission-cli file.torrent -w cartella.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "transmission-cli"
+   },
+   "binary": "transmission-cli",
+   "dependencies": [
+    "transmission-common"
+   ]
+  },
+  {
+   "id": "unbound",
+   "name": "Unbound",
+   "category": "rete",
+   "license": "BSD-3-Clause",
+   "homepage": "https://nlnetlabs.nl/projects/unbound",
+   "summary": "Resolver DNS con validazione",
+   "guide": "unbound-checkconf; unbound-control status.",
+   "requires": {
+    "disk_mb": 15,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "unbound"
+   },
+   "binary": "unbound",
+   "dependencies": []
+  },
+  {
+   "id": "wget",
+   "name": "GNU Wget",
+   "category": "rete",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.gnu.org/software/wget",
+   "summary": "Scaricamento di file e siti",
+   "guide": "wget -c URL; wget -r -np per copiare una cartella.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "wget"
+   },
+   "binary": "wget",
+   "dependencies": []
+  },
+  {
+   "id": "wireguard",
+   "name": "WireGuard",
+   "category": "rete",
+   "license": "GPL-2.0-only",
+   "homepage": "https://www.wireguard.com",
+   "summary": "VPN moderna e veloce",
+   "guide": "wg genkey | tee privata | wg pubkey; wg-quick up wg0.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "wireguard"
+   },
+   "binary": "wg",
+   "dependencies": [
+    "wireguard-tools"
+   ]
+  },
+  {
+   "id": "wireshark",
+   "name": "Wireshark",
+   "category": "rete",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.wireshark.org",
+   "summary": "Analisi del traffico di rete",
+   "guide": "tshark -r cattura.pcap -Y \"http\" per analisi da CLI.",
+   "requires": {
+    "disk_mb": 460,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "wireshark"
+   },
+   "binary": "wireshark",
+   "dependencies": [
+    "wireshark-common"
+   ]
+  }
+ ]
+}

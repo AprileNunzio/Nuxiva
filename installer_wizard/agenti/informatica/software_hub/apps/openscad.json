@@ -25,5 +25,8 @@
     "needs_display": true
   },
   "usage": "Modellazione solida parametrica da testo: scrivi un file .scad con forme e variabili e ottieni un STL; ogni quota può essere una variabile.",
-  "example": "cube([20, 10, 5]);\ntranslate([10, 5, 5]) cylinder(h=8, r=3, $fn=48);\n"
+  "example": "cube([20, 10, 5]);\ntranslate([10, 5, 5]) cylinder(h=8, r=3, $fn=48);\n",
+  "category": "cad_3d",
+  "summary": "CAD solido programmatico",
+  "guide": "Modellazione solida parametrica da testo: scrivi un file .scad con forme e variabili e ottieni un STL; ogni quota può essere una variabile."
 }

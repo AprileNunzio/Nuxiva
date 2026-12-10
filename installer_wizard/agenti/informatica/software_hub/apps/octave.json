@@ -24,5 +24,8 @@
     "env": {}
   },
   "usage": "Calcolo numerico e simulazione: esegue script compatibili con MATLAB e scrive i risultati sull'uscita standard o su file.",
-  "example": "x = linspace(0, 1, 5);\ndisp(sum(x .^ 2));\n"
+  "example": "x = linspace(0, 1, 5);\ndisp(sum(x .^ 2));\n",
+  "category": "scienza",
+  "summary": "Calcolo numerico compatibile con MATLAB",
+  "guide": "Calcolo numerico e simulazione: esegue script compatibili con MATLAB e scrive i risultati sull'uscita standard o su file."
 }

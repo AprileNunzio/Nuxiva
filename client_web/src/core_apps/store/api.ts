@@ -1,4 +1,4 @@
-import { StoreCatalogResponse, StoreInstallResponse, StoreRepository } from './types';
+import { StoreAppJobResponse, StoreAppsHistory, StoreAppsResponse, StoreCatalogResponse, StoreInstallResponse, StoreRepository } from './types';
 
 export async function fetchStoreCatalog(): Promise<StoreCatalogResponse> {
   const res = await fetch('/api/store/packages', {
@@ -89,4 +89,41 @@ export async function uninstallPackage(itemId: string): Promise<void> {
     const data = await res.json().catch(() => ({}));
     throw new Error(data.detail || data.error || 'uninstall_failed');
   }
+}
+
+export async function fetchStoreApps(params: { query: string; category: string; state: string; offset: number; limit: number }): Promise<StoreAppsResponse> {
+  const qs = new URLSearchParams({
+    query: params.query,
+    category: params.category,
+    state: params.state,
+    offset: String(params.offset),
+    limit: String(params.limit)
+  });
+  const res = await fetch(`/api/store/apps?${qs.toString()}`, { credentials: 'same-origin', cache: 'no-store' });
+  if (!res.ok) {
+    throw new Error('fetch_apps_failed');
+  }
+  return res.json();
+}
+
+export async function runStoreApp(appId: string, op: 'install' | 'uninstall', approved: boolean): Promise<StoreAppJobResponse> {
+  const res = await fetch(`/api/store/apps/${encodeURIComponent(appId)}/${op}`, {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json', 'X-Nuxiva-Request': '1' },
+    body: JSON.stringify({ approved })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.detail || (data.blockers || []).join(', ') || `${op}_failed`);
+  }
+  return data;
+}
+
+export async function fetchStoreAppsHistory(): Promise<StoreAppsHistory> {
+  const res = await fetch('/api/store/apps/history', { credentials: 'same-origin', cache: 'no-store' });
+  if (!res.ok) {
+    throw new Error('fetch_history_failed');
+  }
+  return res.json();
 }

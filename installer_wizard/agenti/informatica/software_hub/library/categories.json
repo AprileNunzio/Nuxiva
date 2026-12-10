@@ -1,0 +1,21 @@
+{
+  "cad_3d": {"it": "CAD e modellazione 3D", "en": "CAD and 3D modelling", "fr": "CAO et modélisation 3D", "es": "CAD y modelado 3D"},
+  "stampa_3d": {"it": "Stampa 3D", "en": "3D printing", "fr": "Impression 3D", "es": "Impresión 3D"},
+  "elettronica": {"it": "Elettronica e microcontrollori", "en": "Electronics and microcontrollers", "fr": "Électronique et microcontrôleurs", "es": "Electrónica y microcontroladores"},
+  "grafica": {"it": "Grafica e fotografia", "en": "Graphics and photography", "fr": "Graphisme et photographie", "es": "Gráficos y fotografía"},
+  "video": {"it": "Video", "en": "Video", "fr": "Vidéo", "es": "Vídeo"},
+  "audio": {"it": "Audio e musica", "en": "Audio and music", "fr": "Audio et musique", "es": "Audio y música"},
+  "ufficio": {"it": "Ufficio e produttività", "en": "Office and productivity", "fr": "Bureautique et productivité", "es": "Ofimática y productividad"},
+  "ocr_documenti": {"it": "Documenti, PDF e OCR", "en": "Documents, PDF and OCR", "fr": "Documents, PDF et OCR", "es": "Documentos, PDF y OCR"},
+  "sviluppo": {"it": "Sviluppo software", "en": "Software development", "fr": "Développement logiciel", "es": "Desarrollo de software"},
+  "dati": {"it": "Dati e database", "en": "Data and databases", "fr": "Données et bases de données", "es": "Datos y bases de datos"},
+  "scienza": {"it": "Scienza e ingegneria", "en": "Science and engineering", "fr": "Science et ingénierie", "es": "Ciencia e ingeniería"},
+  "matematica": {"it": "Matematica", "en": "Mathematics", "fr": "Mathématiques", "es": "Matemáticas"},
+  "didattica": {"it": "Studio e didattica", "en": "Study and education", "fr": "Étude et éducation", "es": "Estudio y educación"},
+  "sistema": {"it": "Sistema e manutenzione", "en": "System and maintenance", "fr": "Système et maintenance", "es": "Sistema y mantenimiento"},
+  "rete": {"it": "Rete e server", "en": "Networking and servers", "fr": "Réseau et serveurs", "es": "Red y servidores"},
+  "sicurezza": {"it": "Sicurezza e privacy", "en": "Security and privacy", "fr": "Sécurité et confidentialité", "es": "Seguridad y privacidad"},
+  "geo": {"it": "Mappe e geografia", "en": "Maps and geography", "fr": "Cartes et géographie", "es": "Mapas y geografía"},
+  "web": {"it": "Web e siti", "en": "Web and sites", "fr": "Web et sites", "es": "Web y sitios"},
+  "svago": {"it": "Giochi e svago", "en": "Games and leisure", "fr": "Jeux et loisirs", "es": "Juegos y ocio"}
+}

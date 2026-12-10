@@ -1,0 +1,386 @@
+{
+ "category": "elettronica",
+ "apps": [
+  {
+   "id": "arduino",
+   "name": "Arduino IDE",
+   "category": "elettronica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.arduino.cc",
+   "summary": "Programmazione di schede Arduino",
+   "guide": "Compila e carica sketch .ino da CLI: arduino --verify/--upload sketch.ino con --board e --port.",
+   "requires": {
+    "disk_mb": 680,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "arduino"
+   },
+   "binary": "arduino",
+   "dependencies": [
+    "arduino-builder",
+    "arduino-core-avr",
+    "avrdude",
+    "default-jre",
+    "dpkg-dev",
+    "pkexec"
+   ]
+  },
+  {
+   "id": "avrdude",
+   "name": "AVRDUDE",
+   "category": "elettronica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://github.com/avrdudes/avrdude",
+   "summary": "Programmatore di microcontrollori AVR",
+   "guide": "avrdude -c usbasp -p m328p -U flash:w:firmware.hex per scrivere il firmware.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "avrdude"
+   },
+   "binary": "avrdude",
+   "dependencies": []
+  },
+  {
+   "id": "fritzing",
+   "name": "Fritzing",
+   "category": "elettronica",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://fritzing.org",
+   "summary": "Prototipazione di circuiti su breadboard, schema e PCB",
+   "guide": "Interattivo; salva .fzz ed esporta PDF, immagini e Gerber.",
+   "requires": {
+    "disk_mb": 455,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "fritzing"
+   },
+   "binary": "fritzing",
+   "dependencies": [
+    "fritzing-data",
+    "fritzing-parts",
+    "zenity"
+   ]
+  },
+  {
+   "id": "ghdl",
+   "name": "GHDL",
+   "category": "elettronica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://github.com/ghdl/ghdl",
+   "summary": "Compilatore e simulatore VHDL",
+   "guide": "ghdl -a file.vhd; ghdl -e top; ghdl -r top --vcd=out.vcd.",
+   "requires": {
+    "disk_mb": 10,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "ghdl"
+   },
+   "binary": "ghdl",
+   "dependencies": [
+    "ghdl-common",
+    "ghdl-mcode"
+   ]
+  },
+  {
+   "id": "gnuradio",
+   "name": "GNU Radio",
+   "category": "elettronica",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.gnuradio.org",
+   "summary": "Elaborazione di segnali radio definita dal software",
+   "guide": "Flussi in Python generati da .grc: grcc flusso.grc compila lo script Python.",
+   "requires": {
+    "disk_mb": 670,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "gnuradio"
+   },
+   "binary": "gnuradio-companion",
+   "dependencies": [
+    "gnome-terminal",
+    "python3-click",
+    "python3-click-plugins",
+    "python3-gi-cairo",
+    "python3-jsonschema",
+    "python3-lxml",
+    "python3-mako",
+    "python3-numpy"
+   ]
+  },
+  {
+   "id": "gtkwave",
+   "name": "GTKWave",
+   "category": "elettronica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://gtkwave.sourceforge.net",
+   "summary": "Visualizzatore di forme d'onda digitali VCD/FST",
+   "guide": "Apri file .vcd/.fst generati da simulatori; da CLI usa vcd2fst per convertire.",
+   "requires": {
+    "disk_mb": 80,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "gtkwave"
+   },
+   "binary": "gtkwave",
+   "dependencies": [
+    "dconf-gsettings-backend"
+   ]
+  },
+  {
+   "id": "iverilog",
+   "name": "Icarus Verilog",
+   "category": "elettronica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://steveicarus.github.io/iverilog",
+   "summary": "Simulatore e compilatore Verilog",
+   "guide": "iverilog -o sim modulo.v test.v poi vvp sim; usa $dumpfile per generare VCD.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "iverilog"
+   },
+   "binary": "iverilog",
+   "dependencies": []
+  },
+  {
+   "id": "nextpnr_ice40",
+   "name": "nextpnr (iCE40)",
+   "category": "elettronica",
+   "license": "ISC",
+   "homepage": "https://github.com/YosysHQ/nextpnr",
+   "summary": "Place and route per FPGA Lattice iCE40",
+   "guide": "Dopo yosys: nextpnr-ice40 --json top.json --pcf pins.pcf --asc out.asc.",
+   "requires": {
+    "disk_mb": 240,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "nextpnr-ice40"
+   },
+   "binary": "nextpnr-ice40",
+   "dependencies": [
+    "nextpnr-ice40-chipdb"
+   ]
+  },
+  {
+   "id": "ngspice",
+   "name": "ngspice",
+   "category": "elettronica",
+   "license": "BSD-3-Clause",
+   "homepage": "https://ngspice.sourceforge.io",
+   "summary": "Simulatore di circuiti elettronici SPICE",
+   "guide": "Batch: ngspice -b circuito.cir -o risultato.log; nella netlist usa .tran/.ac/.dc e .print o .control con write.",
+   "requires": {
+    "disk_mb": 35,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "ngspice"
+   },
+   "binary": "ngspice",
+   "dependencies": [],
+   "drive": {
+    "kind": "cli",
+    "input_ext": ".cir",
+    "args": [
+     "-b",
+     "-o",
+     "{out}",
+     "{in}"
+    ],
+    "output_ext": ".txt",
+    "env": {}
+   },
+   "example": "Partitore\nV1 in 0 DC 10\nR1 in out 1k\nR2 out 0 1k\n.op\n.end\n",
+   "usage": "Con software_run passa il contenuto di un file .cir (vedi l'esempio): ottieni un file .txt. Simulatore di circuiti elettronici SPICE."
+  },
+  {
+   "id": "openocd",
+   "name": "OpenOCD",
+   "category": "elettronica",
+   "license": "GPL-2.0-only",
+   "homepage": "https://openocd.org",
+   "summary": "Debug e programmazione on-chip di microcontrollori",
+   "guide": "openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c \"program fw.elf verify reset exit\".",
+   "requires": {
+    "disk_mb": 15,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "openocd"
+   },
+   "binary": "openocd",
+   "dependencies": []
+  },
+  {
+   "id": "platformio",
+   "name": "PlatformIO Core",
+   "category": "elettronica",
+   "license": "Apache-2.0",
+   "homepage": "https://platformio.org",
+   "summary": "Ambiente di sviluppo per microcontrollori e IoT",
+   "guide": "pio project init --board uno; pio run per compilare; pio run -t upload per caricare.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "platformio"
+   },
+   "binary": "pio",
+   "dependencies": [
+    "python3-bottle",
+    "python3-click",
+    "python3-colorama",
+    "python3-marshmallow",
+    "python3-pyelftools",
+    "python3-requests",
+    "python3-semantic-version",
+    "python3-serial"
+   ]
+  },
+  {
+   "id": "pulseview",
+   "name": "PulseView",
+   "category": "elettronica",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://sigrok.org/wiki/PulseView",
+   "summary": "Interfaccia grafica per analisi di segnali digitali",
+   "guide": "Interattivo; apre catture .sr e decodifica protocolli (I2C, SPI, UART).",
+   "requires": {
+    "disk_mb": 220,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "pulseview"
+   },
+   "binary": "pulseview",
+   "dependencies": []
+  },
+  {
+   "id": "qucs_s",
+   "name": "Qucs-S",
+   "category": "elettronica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://ra3xdh.github.io/",
+   "summary": "Simulatore di circuiti con interfaccia grafica su ngspice",
+   "guide": "Interattivo; salva schemi .sch e usa ngspice come motore.",
+   "requires": {
+    "disk_mb": 90,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "qucs-s"
+   },
+   "binary": "qucs-s",
+   "dependencies": []
+  },
+  {
+   "id": "sigrok_cli",
+   "name": "sigrok-cli",
+   "category": "elettronica",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://sigrok.org",
+   "summary": "Acquisizione da analizzatori logici e oscilloscopi",
+   "guide": "sigrok-cli --scan per trovare dispositivi; sigrok-cli -d fx2lafw --samples 1M -o out.sr per catturare.",
+   "requires": {
+    "disk_mb": 10,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "sigrok-cli"
+   },
+   "binary": "sigrok-cli",
+   "dependencies": []
+  },
+  {
+   "id": "verilator",
+   "name": "Verilator",
+   "category": "elettronica",
+   "license": "LGPL-3.0-only",
+   "homepage": "https://www.veripool.org/verilator",
+   "summary": "Simulatore Verilog/SystemVerilog ad alte prestazioni",
+   "guide": "verilator --cc --exe --build modulo.v main.cpp genera un eseguibile C++ di simulazione.",
+   "requires": {
+    "disk_mb": 90,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "verilator"
+   },
+   "binary": "verilator",
+   "dependencies": [
+    "perl",
+    "sphinx-rtd-theme-common"
+   ]
+  },
+  {
+   "id": "xcircuit",
+   "name": "XCircuit",
+   "category": "elettronica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://opencircuitdesign.com/xcircuit",
+   "summary": "Disegno di schemi elettrici per documentazione",
+   "guide": "Interattivo; esporta in PostScript/SVG.",
+   "requires": {
+    "disk_mb": 15,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "xcircuit"
+   },
+   "binary": "xcircuit",
+   "dependencies": [
+    "wish"
+   ]
+  },
+  {
+   "id": "yosys",
+   "name": "Yosys",
+   "category": "elettronica",
+   "license": "ISC",
+   "homepage": "https://yosyshq.net/yosys",
+   "summary": "Sintesi logica RTL per FPGA e ASIC",
+   "guide": "yosys -p \"read_verilog top.v; synth -top top; write_json out.json\" sintetizza un progetto.",
+   "requires": {
+    "disk_mb": 30,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "yosys"
+   },
+   "binary": "yosys",
+   "dependencies": [
+    "python3-click",
+    "yosys-abc"
+   ]
+  }
+ ]
+}

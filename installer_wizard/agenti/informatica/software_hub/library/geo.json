@@ -1,0 +1,197 @@
+{
+ "category": "geo",
+ "apps": [
+  {
+   "id": "gdal_bin",
+   "name": "GDAL",
+   "category": "geo",
+   "license": "MIT",
+   "homepage": "https://gdal.org",
+   "summary": "Conversione e analisi di dati geografici",
+   "guide": "gdalinfo file.tif; gdal_translate in.tif out.png; ogr2ogr -f GeoJSON out.json in.shp.",
+   "requires": {
+    "disk_mb": 155,
+    "ram_mb": 1536
+   },
+   "install": {
+    "method": "apt",
+    "package": "gdal-bin"
+   },
+   "binary": "gdalinfo",
+   "dependencies": [
+    "python3-gdal",
+    "python3-numpy",
+    "python3-numpy-abi9"
+   ]
+  },
+  {
+   "id": "gpsbabel",
+   "name": "GPSBabel",
+   "category": "geo",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.gpsbabel.org",
+   "summary": "Conversione di tracce GPS",
+   "guide": "gpsbabel -i gpx -f in.gpx -o kml -F out.kml.",
+   "requires": {
+    "disk_mb": 10,
+    "ram_mb": 1536
+   },
+   "install": {
+    "method": "apt",
+    "package": "gpsbabel"
+   },
+   "binary": "gpsbabel",
+   "dependencies": []
+  },
+  {
+   "id": "grass",
+   "name": "GRASS GIS",
+   "category": "geo",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://grass.osgeo.org",
+   "summary": "Analisi geospaziale avanzata",
+   "guide": "grass --tmp-project EPSG:4326 --exec comando.",
+   "requires": {
+    "disk_mb": 460,
+    "ram_mb": 1536
+   },
+   "install": {
+    "method": "apt",
+    "package": "grass"
+   },
+   "binary": "grass",
+   "dependencies": [
+    "grass-core",
+    "grass-gui"
+   ]
+  },
+  {
+   "id": "josm",
+   "name": "JOSM",
+   "category": "geo",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://josm.openstreetmap.de",
+   "summary": "Editor di mappe OpenStreetMap",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 625,
+    "ram_mb": 1536
+   },
+   "install": {
+    "method": "apt",
+    "package": "josm"
+   },
+   "binary": "josm",
+   "dependencies": [
+    "default-jre",
+    "fonts-noto",
+    "jmapviewer",
+    "openjfx",
+    "proj-data"
+   ]
+  },
+  {
+   "id": "osmium_tool",
+   "name": "Osmium",
+   "category": "geo",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://osmcode.org/osmium-tool",
+   "summary": "Elaborazione di dati OpenStreetMap",
+   "guide": "osmium extract -b xmin,ymin,xmax,ymax in.osm.pbf -o out.osm.pbf.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 1536
+   },
+   "install": {
+    "method": "apt",
+    "package": "osmium-tool"
+   },
+   "binary": "osmium",
+   "dependencies": []
+  },
+  {
+   "id": "proj_bin",
+   "name": "PROJ",
+   "category": "geo",
+   "license": "MIT",
+   "homepage": "https://proj.org",
+   "summary": "Conversione di coordinate",
+   "guide": "echo \"9 45\" | cs2cs EPSG:4326 EPSG:32632.",
+   "requires": {
+    "disk_mb": 35,
+    "ram_mb": 1536
+   },
+   "install": {
+    "method": "apt",
+    "package": "proj-bin"
+   },
+   "binary": "proj",
+   "dependencies": []
+  },
+  {
+   "id": "qgis",
+   "name": "QGIS",
+   "category": "geo",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://qgis.org",
+   "summary": "Sistema informativo geografico",
+   "guide": "Interattivo; per batch usa qgis_process o PyQGIS.",
+   "requires": {
+    "disk_mb": 1155,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "qgis"
+   },
+   "binary": "qgis",
+   "dependencies": [
+    "python3-qgis",
+    "qgis-common",
+    "qgis-providers",
+    "ocl-icd-libopencl1"
+   ]
+  },
+  {
+   "id": "spatialite_bin",
+   "name": "SpatiaLite",
+   "category": "geo",
+   "license": "MPL-1.1",
+   "homepage": "https://www.gaia-gis.it/fossil/libspatialite",
+   "summary": "Database SQLite con funzioni geografiche",
+   "guide": "spatialite db.sqlite \"SELECT ...\"",
+   "requires": {
+    "disk_mb": 45,
+    "ram_mb": 1536
+   },
+   "install": {
+    "method": "apt",
+    "package": "spatialite-bin"
+   },
+   "binary": "spatialite",
+   "dependencies": []
+  },
+  {
+   "id": "viking",
+   "name": "Viking",
+   "category": "geo",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://sourceforge.net/projects/viking",
+   "summary": "Gestione di tracce e mappe GPS",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 445,
+    "ram_mb": 1536
+   },
+   "install": {
+    "method": "apt",
+    "package": "viking"
+   },
+   "binary": "viking",
+   "dependencies": [
+    "gpsbabel",
+    "yelp"
+   ]
+  }
+ ]
+}

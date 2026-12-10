@@ -1,0 +1,235 @@
+{
+ "category": "web",
+ "apps": [
+  {
+   "id": "certbot",
+   "name": "Certbot",
+   "category": "web",
+   "license": "Apache-2.0",
+   "homepage": "https://certbot.eff.org",
+   "summary": "Certificati HTTPS gratuiti Let's Encrypt",
+   "guide": "certbot certonly --standalone -d dominio; certbot renew --dry-run.",
+   "requires": {
+    "disk_mb": 10,
+    "ram_mb": 256
+   },
+   "install": {
+    "method": "apt",
+    "package": "certbot"
+   },
+   "binary": "certbot",
+   "dependencies": [
+    "python3-certbot"
+   ]
+  },
+  {
+   "id": "httpie",
+   "name": "HTTPie",
+   "category": "web",
+   "license": "BSD-3-Clause",
+   "homepage": "https://httpie.io",
+   "summary": "Client HTTP leggibile per API",
+   "guide": "http GET URL; http POST URL chiave=valore.",
+   "requires": {
+    "disk_mb": 15,
+    "ram_mb": 256
+   },
+   "install": {
+    "method": "apt",
+    "package": "httpie"
+   },
+   "binary": "http",
+   "dependencies": [
+    "python3-charset-normalizer",
+    "python3-defusedxml",
+    "python3-importlib-metadata",
+    "python3-multidict",
+    "python3-pip",
+    "python3-requests",
+    "python3-requests-toolbelt",
+    "python3-socks"
+   ]
+  },
+  {
+   "id": "hugo",
+   "name": "Hugo",
+   "category": "web",
+   "license": "Apache-2.0",
+   "homepage": "https://gohugo.io",
+   "summary": "Generatore di siti statici veloce",
+   "guide": "hugo new site nome; hugo server; hugo per generare in public/.",
+   "requires": {
+    "disk_mb": 80,
+    "ram_mb": 256
+   },
+   "install": {
+    "method": "apt",
+    "package": "hugo"
+   },
+   "binary": "hugo",
+   "dependencies": []
+  },
+  {
+   "id": "jekyll",
+   "name": "Jekyll",
+   "category": "web",
+   "license": "MIT",
+   "homepage": "https://jekyllrb.com",
+   "summary": "Generatore di siti statici",
+   "guide": "jekyll new sito; jekyll build; jekyll serve.",
+   "requires": {
+    "disk_mb": 50,
+    "ram_mb": 256
+   },
+   "install": {
+    "method": "apt",
+    "package": "jekyll"
+   },
+   "binary": "jekyll",
+   "dependencies": [
+    "ruby",
+    "ruby-bundler",
+    "ruby-classifier-reborn",
+    "ruby-coderay",
+    "ruby-kramdown",
+    "ruby-kramdown-parser-gfm",
+    "ruby-mime-types",
+    "ruby-pygments.rb"
+   ]
+  },
+  {
+   "id": "lighttpd",
+   "name": "Lighttpd",
+   "category": "web",
+   "license": "BSD-3-Clause",
+   "homepage": "https://www.lighttpd.net",
+   "summary": "Server web leggero",
+   "guide": "lighttpd -t -f /etc/lighttpd/lighttpd.conf.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 256
+   },
+   "install": {
+    "method": "apt",
+    "package": "lighttpd"
+   },
+   "binary": "lighttpd",
+   "dependencies": []
+  },
+  {
+   "id": "lynx",
+   "name": "Lynx",
+   "category": "web",
+   "license": "GPL-2.0-only",
+   "homepage": "https://lynx.invisible-island.net",
+   "summary": "Browser testuale",
+   "guide": "lynx -dump -nolist URL.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 256
+   },
+   "install": {
+    "method": "apt",
+    "package": "lynx"
+   },
+   "binary": "lynx",
+   "dependencies": [
+    "lynx-common"
+   ]
+  },
+  {
+   "id": "mkdocs",
+   "name": "MkDocs",
+   "category": "web",
+   "license": "BSD-2-Clause",
+   "homepage": "https://www.mkdocs.org",
+   "summary": "Documentazione in Markdown",
+   "guide": "mkdocs new doc; mkdocs build.",
+   "requires": {
+    "disk_mb": 35,
+    "ram_mb": 256
+   },
+   "install": {
+    "method": "apt",
+    "package": "mkdocs"
+   },
+   "binary": "mkdocs",
+   "dependencies": [
+    "fonts-font-awesome",
+    "python3-livereload",
+    "python3-lunr",
+    "sphinx-rtd-theme-common",
+    "ghp-import",
+    "python3-click",
+    "python3-importlib-metadata",
+    "python3-jinja2"
+   ]
+  },
+  {
+   "id": "sphinx",
+   "name": "Sphinx",
+   "category": "web",
+   "license": "BSD-2-Clause",
+   "homepage": "https://www.sphinx-doc.org",
+   "summary": "Documentazione tecnica da reStructuredText",
+   "guide": "sphinx-build -b html sorgente build.",
+   "requires": {
+    "disk_mb": 90,
+    "ram_mb": 256
+   },
+   "install": {
+    "method": "apt",
+    "package": "python3-sphinx"
+   },
+   "binary": "sphinx-build",
+   "dependencies": [
+    "sphinx-common",
+    "python3-alabaster",
+    "python3-babel",
+    "python3-docutils",
+    "python3-imagesize",
+    "python3-importlib-metadata",
+    "python3-jinja2",
+    "python3-packaging"
+   ]
+  },
+  {
+   "id": "tidy",
+   "name": "HTML Tidy",
+   "category": "web",
+   "license": "HPND",
+   "homepage": "https://www.html-tidy.org",
+   "summary": "Controllo e pulizia di HTML",
+   "guide": "tidy -q -e pagina.html segnala gli errori.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 256
+   },
+   "install": {
+    "method": "apt",
+    "package": "tidy"
+   },
+   "binary": "tidy",
+   "dependencies": []
+  },
+  {
+   "id": "w3m",
+   "name": "w3m",
+   "category": "web",
+   "license": "MIT",
+   "homepage": "https://w3m.sourceforge.net",
+   "summary": "Browser testuale",
+   "guide": "w3m -dump URL stampa la pagina come testo.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 256
+   },
+   "install": {
+    "method": "apt",
+    "package": "w3m"
+   },
+   "binary": "w3m",
+   "dependencies": []
+  }
+ ]
+}

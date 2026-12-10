@@ -1,12 +1,13 @@
 {
   "capabilities": [
-    "Controllo di licenza aperta e di spazio e memoria prima di installare",
-    "Installazione da pacchetti firmati della distribuzione",
-    "Uso del programma da riga di comando in una cartella isolata con limiti",
-    "Anteprima del risultato nel widget"
+    "Catalogo di centinaia di programmi open source per ogni lavoro, progetto e studio, non installati di default",
+    "Controllo di licenza aperta, disponibilità del pacchetto, spazio e memoria prima di installare",
+    "Installazione e rimozione da pacchetti firmati della distribuzione, con conferma obbligatoria per i programmi pesanti",
+    "Stato condiviso fra agenti e Nuxiva Store e registro delle azioni a catena di integrità",
+    "Guida d'uso per gli agenti per ogni programma e uso da riga di comando in una cartella isolata con limiti"
   ],
   "category": "informatica",
-  "description": "Trova, installa e usa software open source (CAD, schede elettroniche, schemi di flusso, grafica, video, calcolo) controllando licenza e spazio, e mostra il lavoro nel widget",
+  "description": "Catalogo di software open source (CAD, grafica, video, audio, ufficio, sviluppo, scienza, matematica, studio, sistema, rete e altro): gli agenti e lo Store lo installano e lo usano insieme, controllando licenza e spazio",
   "icon": "◆",
   "icon3d": "./icon.png",
   "id": "software_hub",
@@ -81,11 +82,14 @@
   "tools": [
     "software_list",
     "software_plan",
+    "software_guide",
     "software_install",
+    "software_remove",
+    "software_history",
     "software_run",
     "software_discover",
     "software_connect_mcp"
   ],
-  "version": "1.0.0",
+  "version": "2.0.0",
   "widgets": []
 }

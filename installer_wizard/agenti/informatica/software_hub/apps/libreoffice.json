@@ -26,5 +26,8 @@
     "output_ext": ".pdf",
     "env": {}
   },
-  "usage": "Documenti, fogli e presentazioni: converte i file in PDF e altri formati senza interfaccia."
+  "usage": "Documenti, fogli e presentazioni: converte i file in PDF e altri formati senza interfaccia.",
+  "category": "ufficio",
+  "summary": "Suite per ufficio: testi, fogli, presentazioni",
+  "guide": "Documenti, fogli e presentazioni: converte i file in PDF e altri formati senza interfaccia."
 }

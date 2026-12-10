@@ -45,3 +45,42 @@ export interface StoreInstallResponse {
   ram_total_gb?: number;
   recommended_ram_gb?: number;
 }
+
+export interface StoreApp {
+  id: string;
+  name: string;
+  category: string;
+  summary: string;
+  license: string;
+  homepage: string;
+  disk_mb: number;
+  ram_mb: number;
+  state: 'available' | 'installed' | 'installing' | 'removing';
+  installed: boolean;
+  scriptable: boolean;
+  heavy: boolean;
+}
+
+export interface StoreAppCategory {
+  names: Record<string, string>;
+  count: number;
+}
+
+export interface StoreAppsResponse {
+  total: number;
+  offset: number;
+  apps: StoreApp[];
+  categories: Record<string, StoreAppCategory>;
+  installed_count: number;
+  disk_free_gb: number;
+}
+
+export interface StoreAppJobResponse {
+  status: 'accepted' | 'needs_confirmation' | 'blocked' | 'busy';
+  blockers?: string[];
+}
+
+export interface StoreAppsHistory {
+  intact: boolean;
+  entries: { ts: number; actor: string; op: string; app: string; result: string }[];
+}

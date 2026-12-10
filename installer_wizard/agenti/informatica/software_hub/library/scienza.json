@@ -1,0 +1,627 @@
+{
+ "category": "scienza",
+ "apps": [
+  {
+   "id": "avogadro",
+   "name": "Avogadro",
+   "category": "scienza",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://avogadro.cc",
+   "summary": "Editor e visualizzatore molecolare",
+   "guide": "Interattivo; esporta PDB, XYZ, CML.",
+   "requires": {
+    "disk_mb": 215,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "avogadro"
+   },
+   "binary": "avogadro",
+   "dependencies": []
+  },
+  {
+   "id": "celestia",
+   "name": "Celestia",
+   "category": "scienza",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://celestiaproject.space",
+   "summary": "Simulatore dell'universo in 3D",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 200,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "celestia"
+   },
+   "binary": "celestia",
+   "dependencies": []
+  },
+  {
+   "id": "elmerfem",
+   "name": "Elmer FEM",
+   "category": "scienza",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.csc.fi/web/elmer",
+   "summary": "Simulazione multifisica agli elementi finiti",
+   "guide": "ElmerSolver caso.sif.",
+   "requires": {
+    "disk_mb": 900,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "elmerfem-csc"
+   },
+   "binary": "ElmerSolver",
+   "dependencies": []
+  },
+  {
+   "id": "emboss",
+   "name": "EMBOSS",
+   "category": "scienza",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://emboss.sourceforge.net",
+   "summary": "Analisi di sequenze molecolari",
+   "guide": "Centinaia di programmi: seqret, needle, water, transeq.",
+   "requires": {
+    "disk_mb": 500,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "emboss"
+   },
+   "binary": "embossversion",
+   "dependencies": [
+    "emboss-lib",
+    "emboss-data"
+   ]
+  },
+  {
+   "id": "gchempaint",
+   "name": "GChemPaint",
+   "category": "scienza",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://gchemutils.nongnu.org",
+   "summary": "Disegno di strutture chimiche",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 295,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "gchempaint"
+   },
+   "binary": "gchempaint",
+   "dependencies": [
+    "dconf-gsettings-backend"
+   ]
+  },
+  {
+   "id": "gmsh",
+   "name": "Gmsh",
+   "category": "scienza",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://gmsh.info",
+   "summary": "Generatore di mesh per elementi finiti",
+   "guide": "gmsh modello.geo -3 -o mesh.msh per mesh 3D da CLI.",
+   "requires": {
+    "disk_mb": 325,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "gmsh"
+   },
+   "binary": "gmsh",
+   "dependencies": []
+  },
+  {
+   "id": "gromacs",
+   "name": "GROMACS",
+   "category": "scienza",
+   "license": "LGPL-2.1-or-later",
+   "homepage": "https://www.gromacs.org",
+   "summary": "Dinamica molecolare",
+   "guide": "gmx grompp, mdrun per simulare; richiede molta CPU.",
+   "requires": {
+    "disk_mb": 515,
+    "ram_mb": 4096
+   },
+   "install": {
+    "method": "apt",
+    "package": "gromacs"
+   },
+   "binary": "gmx",
+   "dependencies": [
+    "gromacs-data",
+    "sse4.2-support"
+   ]
+  },
+  {
+   "id": "jupyter_notebook",
+   "name": "Jupyter Notebook",
+   "category": "scienza",
+   "license": "BSD-3-Clause",
+   "homepage": "https://jupyter.org",
+   "summary": "Quaderni interattivi di calcolo",
+   "guide": "jupyter nbconvert --to html --execute q.ipynb esegue ed esporta da CLI.",
+   "requires": {
+    "disk_mb": 155,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "jupyter-notebook"
+   },
+   "binary": "jupyter",
+   "dependencies": [
+    "jupyter-core",
+    "python3-notebook"
+   ]
+  },
+  {
+   "id": "kstars",
+   "name": "KStars",
+   "category": "scienza",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://edu.kde.org/kstars",
+   "summary": "Planetario e controllo di telescopi",
+   "guide": "Interattivo; integrazione INDI.",
+   "requires": {
+    "disk_mb": 500,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "kstars"
+   },
+   "binary": "kstars",
+   "dependencies": [
+    "kstars-data",
+    "kio"
+   ]
+  },
+  {
+   "id": "maxima",
+   "name": "Maxima",
+   "category": "scienza",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://maxima.sourceforge.io",
+   "summary": "Algebra computazionale simbolica",
+   "guide": "maxima --very-quiet --batch-string=\"integrate(x^2,x);\".",
+   "requires": {
+    "disk_mb": 50,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "maxima"
+   },
+   "binary": "maxima",
+   "dependencies": []
+  },
+  {
+   "id": "ncbi_blastplus",
+   "name": "NCBI BLAST+",
+   "category": "scienza",
+   "license": "Public-Domain",
+   "homepage": "https://blast.ncbi.nlm.nih.gov",
+   "summary": "Allineamento di sequenze biologiche",
+   "guide": "makeblastdb -in db.fa -dbtype nucl; blastn -query q.fa -db db.fa -outfmt 6.",
+   "requires": {
+    "disk_mb": 120,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "ncbi-blast+"
+   },
+   "binary": "blastn",
+   "dependencies": [
+    "ncbi-data",
+    "perl"
+   ]
+  },
+  {
+   "id": "openbabel",
+   "name": "Open Babel",
+   "category": "scienza",
+   "license": "GPL-2.0-only",
+   "homepage": "https://openbabel.org",
+   "summary": "Conversione fra formati chimici",
+   "guide": "obabel in.sdf -O out.pdb; --gen3d per generare coordinate 3D.",
+   "requires": {
+    "disk_mb": 25,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "openbabel"
+   },
+   "binary": "obabel",
+   "dependencies": []
+  },
+  {
+   "id": "openfoam",
+   "name": "OpenFOAM",
+   "category": "scienza",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.openfoam.com",
+   "summary": "Fluidodinamica computazionale",
+   "guide": "Casi in cartelle: blockMesh poi il solver (simpleFoam, icoFoam); richiede molto spazio.",
+   "requires": {
+    "disk_mb": 405,
+    "ram_mb": 4096
+   },
+   "install": {
+    "method": "apt",
+    "package": "openfoam"
+   },
+   "binary": "simpleFoam",
+   "dependencies": [
+    "mpi-default-bin"
+   ]
+  },
+  {
+   "id": "paraview",
+   "name": "ParaView",
+   "category": "scienza",
+   "license": "BSD-3-Clause",
+   "homepage": "https://www.paraview.org",
+   "summary": "Visualizzazione di dati scientifici 3D",
+   "guide": "pvpython script.py per batch; apre VTK, CSV, OpenFOAM.",
+   "requires": {
+    "disk_mb": 1295,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "paraview"
+   },
+   "binary": "paraview",
+   "dependencies": [
+    "tclsh",
+    "python3-matplotlib",
+    "python3-mpi4py"
+   ]
+  },
+  {
+   "id": "pymol",
+   "name": "PyMOL",
+   "category": "scienza",
+   "license": "BSD-3-Clause",
+   "homepage": "https://pymol.org",
+   "summary": "Visualizzazione di molecole 3D",
+   "guide": "pymol -cq script.pml per rendering batch (png out.png, ray).",
+   "requires": {
+    "disk_mb": 300,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "pymol"
+   },
+   "binary": "pymol",
+   "dependencies": [
+    "python3-pymol"
+   ]
+  },
+  {
+   "id": "python3_astropy",
+   "name": "Astropy",
+   "category": "scienza",
+   "license": "BSD-3-Clause",
+   "homepage": "https://www.astropy.org",
+   "summary": "Strumenti per l'astronomia",
+   "guide": "Coordinate, unità, FITS: from astropy.io import fits.",
+   "requires": {
+    "disk_mb": 75,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "python3-astropy"
+   },
+   "binary": "python3",
+   "dependencies": [
+    "python3-configobj",
+    "python3-pytest",
+    "python3-pytest-astropy",
+    "python3-ply-lex-3.10",
+    "python3-ply-yacc-3.10",
+    "python3-astropy-iers-data",
+    "python3-erfa",
+    "python3-numpy"
+   ]
+  },
+  {
+   "id": "python3_biopython",
+   "name": "Biopython",
+   "category": "scienza",
+   "license": "BSD-3-Clause",
+   "homepage": "https://biopython.org",
+   "summary": "Bioinformatica in Python",
+   "guide": "from Bio import SeqIO per leggere FASTA e GenBank.",
+   "requires": {
+    "disk_mb": 85,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "python3-biopython"
+   },
+   "binary": "python3",
+   "dependencies": [
+    "python3-numpy",
+    "python3-numpy-abi9",
+    "python3-reportlab",
+    "w3c-sgml-lib"
+   ]
+  },
+  {
+   "id": "python3_matplotlib",
+   "name": "Matplotlib",
+   "category": "scienza",
+   "license": "PSF-2.0",
+   "homepage": "https://matplotlib.org",
+   "summary": "Grafici scientifici in Python",
+   "guide": "plt.plot(...); plt.savefig(\"g.png\") con backend Agg per uso senza schermo.",
+   "requires": {
+    "disk_mb": 230,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "python3-matplotlib"
+   },
+   "binary": "python3",
+   "dependencies": [
+    "python-matplotlib-data",
+    "python3-dateutil",
+    "python3-pil.imagetk",
+    "python3-pyparsing",
+    "python3-six",
+    "python3-numpy",
+    "python3-numpy-abi9",
+    "python3-contourpy"
+   ]
+  },
+  {
+   "id": "python3_numpy",
+   "name": "NumPy",
+   "category": "scienza",
+   "license": "BSD-3-Clause",
+   "homepage": "https://numpy.org",
+   "summary": "Calcolo numerico con array in Python",
+   "guide": "python3 -c \"import numpy as np; ...\"; base di SciPy e pandas.",
+   "requires": {
+    "disk_mb": 35,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "python3-numpy"
+   },
+   "binary": "python3",
+   "dependencies": []
+  },
+  {
+   "id": "python3_pandas",
+   "name": "pandas",
+   "category": "scienza",
+   "license": "BSD-3-Clause",
+   "homepage": "https://pandas.pydata.org",
+   "summary": "Analisi di dati tabulari in Python",
+   "guide": "pd.read_csv(\"f.csv\").describe(); groupby, merge, plot.",
+   "requires": {
+    "disk_mb": 75,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "python3-pandas"
+   },
+   "binary": "python3",
+   "dependencies": [
+    "python3-dateutil",
+    "python3-numpy",
+    "python3-tz",
+    "python3-pandas-lib"
+   ]
+  },
+  {
+   "id": "python3_scipy",
+   "name": "SciPy",
+   "category": "scienza",
+   "license": "BSD-3-Clause",
+   "homepage": "https://scipy.org",
+   "summary": "Algoritmi scientifici per Python",
+   "guide": "import scipy.optimize, integrate, stats, signal.",
+   "requires": {
+    "disk_mb": 90,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "python3-scipy"
+   },
+   "binary": "python3",
+   "dependencies": [
+    "python3-decorator",
+    "python3-numpy",
+    "python3-numpy-abi9"
+   ]
+  },
+  {
+   "id": "python3_sympy",
+   "name": "SymPy",
+   "category": "scienza",
+   "license": "BSD-3-Clause",
+   "homepage": "https://www.sympy.org",
+   "summary": "Calcolo simbolico in Python",
+   "guide": "from sympy import *; solve, diff, integrate, simplify.",
+   "requires": {
+    "disk_mb": 25,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "python3-sympy"
+   },
+   "binary": "python3",
+   "dependencies": [
+    "python3-mpmath"
+   ]
+  },
+  {
+   "id": "r_base",
+   "name": "R",
+   "category": "scienza",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.r-project.org",
+   "summary": "Linguaggio per statistica e grafici",
+   "guide": "Rscript script.R; install.packages dentro R; i grafici con png(\"out.png\") e dev.off().",
+   "requires": {
+    "disk_mb": 105,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "r-base"
+   },
+   "binary": "Rscript",
+   "dependencies": [
+    "r-base-core",
+    "r-recommended"
+   ],
+   "drive": {
+    "kind": "cli",
+    "input_ext": ".r",
+    "args": [
+     "--vanilla",
+     "{in}"
+    ],
+    "output_ext": ".png",
+    "env": {
+     "NUXIVA_OUT": "{out}"
+    }
+   },
+   "example": "png(Sys.getenv(\"NUXIVA_OUT\"))\nplot(cars)\ndev.off()\n",
+   "usage": "Con software_run passa il contenuto di un file .r (vedi l'esempio): ottieni un file .png. Linguaggio per statistica e grafici."
+  },
+  {
+   "id": "samtools",
+   "name": "SAMtools",
+   "category": "scienza",
+   "license": "MIT",
+   "homepage": "https://www.htslib.org",
+   "summary": "Elaborazione di allineamenti genomici",
+   "guide": "samtools view -b, sort, index, flagstat.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "samtools"
+   },
+   "binary": "samtools",
+   "dependencies": []
+  },
+  {
+   "id": "scikit_learn",
+   "name": "scikit-learn",
+   "category": "scienza",
+   "license": "BSD-3-Clause",
+   "homepage": "https://scikit-learn.org",
+   "summary": "Apprendimento automatico classico",
+   "guide": "from sklearn... fit/predict per classificazione, regressione, clustering.",
+   "requires": {
+    "disk_mb": 125,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "python3-sklearn"
+   },
+   "binary": "python3",
+   "dependencies": [
+    "python3-joblib",
+    "python3-numpy",
+    "python3-scipy",
+    "python3-threadpoolctl",
+    "python3-sklearn-lib"
+   ]
+  },
+  {
+   "id": "scilab",
+   "name": "Scilab",
+   "category": "scienza",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.scilab.org",
+   "summary": "Calcolo numerico e simulazione",
+   "guide": "scilab-cli -f script.sce -quit esegue da CLI.",
+   "requires": {
+    "disk_mb": 835,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "scilab"
+   },
+   "binary": "scilab-cli",
+   "dependencies": [
+    "scilab-cli",
+    "scilab-full-bin"
+   ]
+  },
+  {
+   "id": "siril",
+   "name": "Siril",
+   "category": "scienza",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://siril.org",
+   "summary": "Elaborazione di immagini astronomiche",
+   "guide": "siril-cli -s script.ssf per automatizzare.",
+   "requires": {
+    "disk_mb": 200,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "siril"
+   },
+   "binary": "siril-cli",
+   "dependencies": [
+    "siril-common"
+   ]
+  },
+  {
+   "id": "stellarium",
+   "name": "Stellarium",
+   "category": "scienza",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://stellarium.org",
+   "summary": "Planetario virtuale",
+   "guide": "Interattivo; scripting con file .ssc.",
+   "requires": {
+    "disk_mb": 775,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "stellarium"
+   },
+   "binary": "stellarium",
+   "dependencies": [
+    "stellarium-data",
+    "qtbase-abi-5-15-13"
+   ]
+  }
+ ]
+}

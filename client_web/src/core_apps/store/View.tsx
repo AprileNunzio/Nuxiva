@@ -18,6 +18,7 @@ import { AddRepositoryModal } from './components/AddRepositoryModal';
 import { MemoryAdvisoryModal } from './components/MemoryAdvisoryModal';
 import { AddonsStepInstallerModal } from './components/AddonsStepInstallerModal';
 import { DeveloperGuideView } from './components/DeveloperGuideView';
+import { OpenSourceAppsView } from './components/OpenSourceAppsView';
 import {
   Brain,
   Eye,
@@ -43,7 +44,7 @@ export function View() {
   const [resources, setResources] = useState<StoreResources | null>(null);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<'packages' | 'repositories' | 'developer_guide'>('packages');
+  const [activeTab, setActiveTab] = useState<'packages' | 'apps' | 'repositories' | 'developer_guide'>('packages');
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [currentPage, setCurrentPage] = useState<number>(1);
@@ -315,6 +316,8 @@ export function View() {
             </div>
           )}
         </>
+      ) : activeTab === 'apps' ? (
+        <OpenSourceAppsView t={t} locale={document.documentElement.lang || 'en'} />
       ) : activeTab === 'developer_guide' ? (
         <DeveloperGuideView t={t} />
       ) : (

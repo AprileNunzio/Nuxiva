@@ -22,5 +22,8 @@
     "output_ext": ".frd",
     "env": {}
   },
-  "usage": "Analisi agli elementi finiti: il file .inp descrive mesh, materiali e carichi; i risultati sono scritti accanto al file di ingresso."
+  "usage": "Analisi agli elementi finiti: il file .inp descrive mesh, materiali e carichi; i risultati sono scritti accanto al file di ingresso.",
+  "category": "scienza",
+  "summary": "Analisi strutturale agli elementi finiti",
+  "guide": "Analisi agli elementi finiti: il file .inp descrive mesh, materiali e carichi; i risultati sono scritti accanto al file di ingresso."
 }

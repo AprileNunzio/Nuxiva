@@ -26,5 +26,8 @@
     "output_ext": ".svg",
     "env": {}
   },
-  "usage": "Schede elettroniche: kicad-cli esporta schemi e circuiti in SVG, PDF, Gerber e controlla le regole; il file di ingresso è uno schema o un circuito KiCad."
+  "usage": "Schede elettroniche: kicad-cli esporta schemi e circuiti in SVG, PDF, Gerber e controlla le regole; il file di ingresso è uno schema o un circuito KiCad.",
+  "category": "elettronica",
+  "summary": "Schemi elettrici e circuiti stampati",
+  "guide": "Schede elettroniche: kicad-cli esporta schemi e circuiti in SVG, PDF, Gerber e controlla le regole; il file di ingresso è uno schema o un circuito KiCad."
 }

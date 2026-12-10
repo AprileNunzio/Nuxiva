@@ -1,0 +1,227 @@
+{
+ "category": "matematica",
+ "apps": [
+  {
+   "id": "coinor_cbc",
+   "name": "COIN-OR CBC",
+   "category": "matematica",
+   "license": "EPL-2.0",
+   "homepage": "https://github.com/coin-or/Cbc",
+   "summary": "Ottimizzazione lineare intera",
+   "guide": "cbc modello.lp solve solution out.txt.",
+   "requires": {
+    "disk_mb": 20,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "coinor-cbc"
+   },
+   "binary": "cbc",
+   "dependencies": [
+    "coinor-libcbc3.1",
+    "coinor-libclp1"
+   ]
+  },
+  {
+   "id": "coq",
+   "name": "Coq",
+   "category": "matematica",
+   "license": "LGPL-2.1-only",
+   "homepage": "https://coq.inria.fr",
+   "summary": "Assistente di dimostrazioni formali",
+   "guide": "coqc file.v compila e verifica.",
+   "requires": {
+    "disk_mb": 1050,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "coq"
+   },
+   "binary": "coqc",
+   "dependencies": [
+    "ocaml-base-4.14.1",
+    "ocaml",
+    "ocaml-findlib"
+   ]
+  },
+  {
+   "id": "gap",
+   "name": "GAP",
+   "category": "matematica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.gap-system.org",
+   "summary": "Algebra discreta e teoria dei gruppi",
+   "guide": "gap -q script.g.",
+   "requires": {
+    "disk_mb": 60,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "gap"
+   },
+   "binary": "gap",
+   "dependencies": [
+    "gap-core",
+    "gap-libs",
+    "gap-online-help"
+   ]
+  },
+  {
+   "id": "giac",
+   "name": "Giac/Xcas",
+   "category": "matematica",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www-fourier.ujf-grenoble.fr/~parisse/giac.html",
+   "summary": "Sistema di calcolo simbolico",
+   "guide": "giac \"integrate(x^2,x)\".",
+   "requires": {
+    "disk_mb": 250,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "giac"
+   },
+   "binary": "giac",
+   "dependencies": []
+  },
+  {
+   "id": "glpk_utils",
+   "name": "GLPK",
+   "category": "matematica",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.gnu.org/software/glpk",
+   "summary": "Programmazione lineare e intera",
+   "guide": "glpsol --model m.mod --output out.txt.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "glpk-utils"
+   },
+   "binary": "glpsol",
+   "dependencies": []
+  },
+  {
+   "id": "kig",
+   "name": "Kig",
+   "category": "matematica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://edu.kde.org/kig",
+   "summary": "Geometria interattiva",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 370,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "kig"
+   },
+   "binary": "kig",
+   "dependencies": []
+  },
+  {
+   "id": "minisat",
+   "name": "MiniSat",
+   "category": "matematica",
+   "license": "MIT",
+   "homepage": "http://minisat.se",
+   "summary": "Risolutore SAT",
+   "guide": "minisat problema.cnf risultato.txt.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "minisat"
+   },
+   "binary": "minisat",
+   "dependencies": []
+  },
+  {
+   "id": "pari_gp",
+   "name": "PARI/GP",
+   "category": "matematica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://pari.math.u-bordeaux.fr",
+   "summary": "Teoria dei numeri e algebra",
+   "guide": "gp -q script.gp; echo \"factor(2^64-1)\" | gp -q.",
+   "requires": {
+    "disk_mb": 10,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "pari-gp"
+   },
+   "binary": "gp",
+   "dependencies": []
+  },
+  {
+   "id": "sagemath",
+   "name": "SageMath",
+   "category": "matematica",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.sagemath.org",
+   "summary": "Matematica simbolica e numerica unificata",
+   "guide": "sage script.sage; sage -c \"print(factor(2^64-1))\".",
+   "requires": {
+    "disk_mb": 4500,
+    "ram_mb": 4096
+   },
+   "install": {
+    "method": "apt",
+    "package": "sagemath"
+   },
+   "binary": "sage",
+   "dependencies": []
+  },
+  {
+   "id": "wxmaxima",
+   "name": "wxMaxima",
+   "category": "matematica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://wxmaxima-developers.github.io/wxmaxima",
+   "summary": "Interfaccia grafica per Maxima",
+   "guide": "Interattivo; quaderni .wxmx.",
+   "requires": {
+    "disk_mb": 450,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "wxmaxima"
+   },
+   "binary": "wxmaxima",
+   "dependencies": [
+    "maxima"
+   ]
+  },
+  {
+   "id": "z3",
+   "name": "Z3",
+   "category": "matematica",
+   "license": "MIT",
+   "homepage": "https://github.com/Z3Prover/z3",
+   "summary": "Risolutore SMT",
+   "guide": "z3 problema.smt2; echo \"(assert ...)(check-sat)\" | z3 -in.",
+   "requires": {
+    "disk_mb": 15,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "z3"
+   },
+   "binary": "z3",
+   "dependencies": []
+  }
+ ]
+}

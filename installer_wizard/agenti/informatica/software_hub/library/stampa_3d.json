@@ -1,0 +1,68 @@
+{
+ "category": "stampa_3d",
+ "apps": [
+  {
+   "id": "printrun",
+   "name": "Printrun / Pronterface",
+   "category": "stampa_3d",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://github.com/kliment/Printrun",
+   "summary": "Controllo diretto di stampanti 3D via USB",
+   "guide": "Invia G-code: pronsole o pronterface; collega la porta seriale e carica il file .gcode.",
+   "requires": {
+    "disk_mb": 50,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "printrun"
+   },
+   "binary": "pronterface",
+   "dependencies": []
+  },
+  {
+   "id": "prusa_slicer",
+   "name": "PrusaSlicer",
+   "category": "stampa_3d",
+   "license": "AGPL-3.0-only",
+   "homepage": "https://www.prusa3d.com/prusaslicer",
+   "summary": "Slicer avanzato per stampanti FDM e resina",
+   "guide": "CLI: prusa-slicer --export-gcode --load profilo.ini modello.stl --output out.gcode.",
+   "requires": {
+    "disk_mb": 695,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "prusa-slicer"
+   },
+   "binary": "prusa-slicer",
+   "dependencies": [
+    "fonts-noto-core",
+    "fonts-noto-cjk"
+   ]
+  },
+  {
+   "id": "slic3r",
+   "name": "Slic3r",
+   "category": "stampa_3d",
+   "license": "AGPL-3.0-only",
+   "homepage": "https://slic3r.org",
+   "summary": "Slicer per stampa 3D che genera G-code",
+   "guide": "CLI: slic3r modello.stl --output out.gcode; opzioni di profilo con --load config.ini.",
+   "requires": {
+    "disk_mb": 70,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "slic3r"
+   },
+   "binary": "slic3r",
+   "dependencies": [
+    "perl",
+    "perlapi-5.38.2"
+   ]
+  }
+ ]
+}

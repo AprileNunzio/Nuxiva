@@ -25,5 +25,8 @@
     "needs_display": false
   },
   "usage": "CAD parametrico scriptabile: lo script Python usa il modulo FreeCAD, crea le parti e le esporta nel percorso indicato dalla variabile d'ambiente NUXIVA_OUT (STEP, STL o IGES).",
-  "example": "import os\nimport Part\nPart.makeBox(20, 10, 5).exportStep(os.environ['NUXIVA_OUT'])\n"
+  "example": "import os\nimport Part\nPart.makeBox(20, 10, 5).exportStep(os.environ['NUXIVA_OUT'])\n",
+  "category": "cad_3d",
+  "summary": "CAD parametrico 3D per progettazione meccanica",
+  "guide": "CAD parametrico scriptabile: lo script Python usa il modulo FreeCAD, crea le parti e le esporta nel percorso indicato dalla variabile d'ambiente NUXIVA_OUT (STEP, STL o IGES)."
 }

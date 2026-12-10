@@ -1,0 +1,261 @@
+{
+ "category": "dati",
+ "apps": [
+  {
+   "id": "csvkit",
+   "name": "csvkit",
+   "category": "dati",
+   "license": "MIT",
+   "homepage": "https://csvkit.readthedocs.io",
+   "summary": "Strumenti per file CSV da riga di comando",
+   "guide": "csvstat dati.csv; csvcut -c col dati.csv; csvsql --query \"...\" dati.csv; in2csv per xlsx.",
+   "requires": {
+    "disk_mb": 45,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "csvkit"
+   },
+   "binary": "csvstat",
+   "dependencies": [
+    "python3-csvkit"
+   ]
+  },
+  {
+   "id": "duckdb",
+   "name": "DuckDB",
+   "category": "dati",
+   "license": "MIT",
+   "homepage": "https://duckdb.org",
+   "summary": "Database analitico locale per CSV e Parquet",
+   "guide": "duckdb -c \"SELECT * FROM 'dati.csv' LIMIT 10\"; legge direttamente file CSV e Parquet.",
+   "requires": {
+    "disk_mb": 60,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "duckdb"
+   },
+   "binary": "duckdb",
+   "dependencies": []
+  },
+  {
+   "id": "gource",
+   "name": "Gource",
+   "category": "dati",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://gource.io",
+   "summary": "Visualizzazione dell'evoluzione di un repository",
+   "guide": "gource -o - | ffmpeg ... per registrare un video.",
+   "requires": {
+    "disk_mb": 185,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "gource"
+   },
+   "binary": "gource",
+   "dependencies": [
+    "fonts-freefont-ttf"
+   ]
+  },
+  {
+   "id": "mariadb_server",
+   "name": "MariaDB",
+   "category": "dati",
+   "license": "GPL-2.0-only",
+   "homepage": "https://mariadb.org",
+   "summary": "Database relazionale compatibile MySQL",
+   "guide": "mariadb -e \"SELECT ...\"; mariadb-dump per i salvataggi.",
+   "requires": {
+    "disk_mb": 230,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "mariadb-server"
+   },
+   "binary": "mariadb",
+   "dependencies": [
+    "mariadb-common",
+    "galera-4",
+    "gawk",
+    "mariadb-client",
+    "mariadb-server-core",
+    "perl",
+    "socat"
+   ]
+  },
+  {
+   "id": "miller",
+   "name": "Miller",
+   "category": "dati",
+   "license": "BSD-2-Clause",
+   "homepage": "https://miller.readthedocs.io",
+   "summary": "Elaborazione di CSV, TSV e JSON",
+   "guide": "mlr --icsv --opprint sort -nr x file.csv.",
+   "requires": {
+    "disk_mb": 30,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "miller"
+   },
+   "binary": "mlr",
+   "dependencies": []
+  },
+  {
+   "id": "openrefine",
+   "name": "OpenRefine",
+   "category": "dati",
+   "license": "BSD-3-Clause",
+   "homepage": "https://openrefine.org",
+   "summary": "Pulizia di dati disordinati",
+   "guide": "Interattivo nel browser.",
+   "requires": {
+    "disk_mb": 615,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "openrefine"
+   },
+   "binary": "openrefine",
+   "dependencies": [
+    "curl",
+    "default-jre",
+    "fonts-glyphicons-halflings",
+    "jython",
+    "velocity"
+   ]
+  },
+  {
+   "id": "plantuml",
+   "name": "PlantUML",
+   "category": "dati",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://plantuml.com",
+   "summary": "Diagrammi UML da testo",
+   "guide": "plantuml diagramma.puml produce diagramma.png; -tsvg per SVG.",
+   "requires": {
+    "disk_mb": 465,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "plantuml"
+   },
+   "binary": "plantuml",
+   "dependencies": [
+    "default-jre"
+   ]
+  },
+  {
+   "id": "postgresql",
+   "name": "PostgreSQL",
+   "category": "dati",
+   "license": "PostgreSQL",
+   "homepage": "https://www.postgresql.org",
+   "summary": "Database relazionale avanzato",
+   "guide": "psql -d db -c \"SELECT ...\"; pg_dump per i salvataggi.",
+   "requires": {
+    "disk_mb": 215,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "postgresql"
+   },
+   "binary": "psql",
+   "dependencies": [
+    "postgresql-16"
+   ]
+  },
+  {
+   "id": "redis_server",
+   "name": "Redis",
+   "category": "dati",
+   "license": "BSD-3-Clause",
+   "homepage": "https://redis.io",
+   "summary": "Archivio chiave-valore in memoria",
+   "guide": "redis-cli ping; redis-cli SET k v; GET k.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "redis-server"
+   },
+   "binary": "redis-cli",
+   "dependencies": [
+    "redis-tools"
+   ]
+  },
+  {
+   "id": "rrdtool",
+   "name": "RRDtool",
+   "category": "dati",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://oss.oetiker.ch/rrdtool",
+   "summary": "Archivio e grafici di serie temporali",
+   "guide": "rrdtool create, update, graph per metriche.",
+   "requires": {
+    "disk_mb": 15,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "rrdtool"
+   },
+   "binary": "rrdtool",
+   "dependencies": []
+  },
+  {
+   "id": "sqlitebrowser",
+   "name": "DB Browser for SQLite",
+   "category": "dati",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://sqlitebrowser.org",
+   "summary": "Esplorazione e modifica di database SQLite",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 205,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "sqlitebrowser"
+   },
+   "binary": "sqlitebrowser",
+   "dependencies": []
+  },
+  {
+   "id": "visidata",
+   "name": "VisiData",
+   "category": "dati",
+   "license": "GPL-3.0-only",
+   "homepage": "https://www.visidata.org",
+   "summary": "Esplorazione interattiva di dati tabulari",
+   "guide": "vd file.csv; in batch: vd -b file.csv -p comandi.vdj.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "visidata"
+   },
+   "binary": "vd",
+   "dependencies": [
+    "python3-dateutil",
+    "python3-importlib-metadata",
+    "python3-importlib-resources"
+   ]
+  }
+ ]
+}

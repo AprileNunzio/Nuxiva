@@ -14,6 +14,7 @@ from agenti.store.repositories import (
     remove_repository,
 )
 from agenti.store.service import store_service
+from agenti.software_hub import catalog as app_catalog, manager as app_manager
 
 public_routes = APIRouter()
 admin_routes = APIRouter()
@@ -182,3 +183,66 @@ async def uninstall_store_package(
     if not res.get("ok"):
         raise HTTPException(400, res.get("error", "uninstall_failed"))
     return JSONResponse(res, headers=NO_CACHE)
+
+
+@public_routes.get("/api/store/apps")
+@admin_routes.get("/api/store/apps")
+async def list_store_apps(query: str = "", category: str = "", state: str = "", limit: int = 60, offset: int = 0) -> JSONResponse:
+    if state not in ("", "installed", "available", "installing", "removing"):
+        raise HTTPException(400, "Stato non valido")
+    data = app_manager.listing(query, category, state, limit, offset)
+    disk_free_gb = round(psutil.disk_usage("/").free / (1024**3), 1)
+    return JSONResponse({**data, "disk_free_gb": disk_free_gb}, headers=NO_CACHE)
+
+
+@public_routes.get("/api/store/apps/history")
+@admin_routes.get("/api/store/apps/history")
+async def store_apps_history(_: str = Depends(require_admin)) -> JSONResponse:
+    return JSONResponse({"intact": app_manager.verify_history(), "entries": app_manager.history(50)}, headers=NO_CACHE)
+
+
+@public_routes.get("/api/store/apps/{app_id}")
+@admin_routes.get("/api/store/apps/{app_id}")
+async def get_store_app(app_id: str) -> JSONResponse:
+    try:
+        return JSONResponse(app_manager.describe(app_id), headers=NO_CACHE)
+    except app_catalog.CatalogError:
+        raise HTTPException(404, "Programma non trovato")
+
+
+async def _app_job(op: str, app_id: str, request: Request) -> JSONResponse:
+    approved = False
+    try:
+        body = await request.json()
+        approved = isinstance(body, dict) and body.get("approved") is True
+    except Exception:
+        pass
+    try:
+        res = app_manager.start(op, app_id, "store", approved)
+    except app_catalog.CatalogError:
+        raise HTTPException(404, "Programma non trovato")
+    if res["status"] in ("blocked", "needs_confirmation"):
+        return JSONResponse(res, status_code=200 if res["status"] == "needs_confirmation" else 400, headers=NO_CACHE)
+    return JSONResponse(res, status_code=202, headers=NO_CACHE)
+
+
+@public_routes.post("/api/store/apps/{app_id}/install")
+@admin_routes.post("/api/store/apps/{app_id}/install")
+async def install_store_app(
+    app_id: str,
+    request: Request,
+    _: str = Depends(require_admin),
+    __: None = Depends(_verify_origin_and_csrf),
+) -> JSONResponse:
+    return await _app_job("install", app_id, request)
+
+
+@public_routes.post("/api/store/apps/{app_id}/uninstall")
+@admin_routes.post("/api/store/apps/{app_id}/uninstall")
+async def uninstall_store_app(
+    app_id: str,
+    request: Request,
+    _: str = Depends(require_admin),
+    __: None = Depends(_verify_origin_and_csrf),
+) -> JSONResponse:
+    return await _app_job("remove", app_id, request)

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "title": {
+    "it": "Catalogo di oltre 360 app open source nello Store, condiviso con gli agenti",
+    "en": "Over 360 open source apps in the Store, shared with the agents",
+    "fr": "Plus de 360 apps libres dans le Store, partagées avec les agents",
+    "es": "Más de 360 apps de código abierto en la Tienda, compartidas con los agentes"
+  },
+  "features": [
+    {
+      "it": "Nuova scheda «App open source» nello Store: oltre 360 programmi in 19 categorie (CAD, grafica, video, audio, ufficio, sviluppo, scienza, studio, sistema, rete e altro), non installati di default, con licenza, peso e ricerca.",
+      "en": "New 'Open source apps' tab in the Store: over 360 programs in 19 categories (CAD, graphics, video, audio, office, development, science, study, system, network and more), not installed by default, with license, size and search.",
+      "fr": "Nouvel onglet « Apps libres » dans le Store : plus de 360 logiciels en 19 catégories (CAO, graphisme, vidéo, audio, bureautique, développement, science, étude, système, réseau…), non installés par défaut, avec licence, taille et recherche.",
+      "es": "Nueva pestaña «Apps de código abierto» en la Tienda: más de 360 programas en 19 categorías (CAD, gráficos, vídeo, audio, ofimática, desarrollo, ciencia, estudio, sistema, red…), no instalados por defecto, con licencia, peso y búsqueda."
+    },
+    {
+      "it": "Gli agenti cercano, leggono la guida, installano e rimuovono queste app da soli e lo stato è lo stesso dello Store: ciò che installa un agente compare subito nello Store e viceversa. Le app pesanti chiedono conferma; ogni azione è registrata.",
+      "en": "Agents search, read the guide, install and remove these apps on their own, and the state matches the Store: what an agent installs shows up in the Store right away and vice versa. Heavy apps ask for confirmation; every action is logged.",
+      "fr": "Les agents cherchent, lisent le guide, installent et suppriment ces apps seuls et l'état est celui du Store : ce qu'un agent installe apparaît aussitôt dans le Store et inversement. Les apps lourdes demandent confirmation ; chaque action est journalisée.",
+      "es": "Los agentes buscan, leen la guía, instalan y quitan estas apps por su cuenta y el estado es el de la Tienda: lo que instala un agente aparece enseguida en la Tienda y viceversa. Las apps pesadas piden confirmación; cada acción queda registrada."
+    }
+  ],
+  "fixes": []
+}
