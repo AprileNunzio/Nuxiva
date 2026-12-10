@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "title": {
+    "it": "Coda di approvazione umana per le modifiche proposte agli agenti",
+    "en": "Human approval queue for agent changes proposed by tuning",
+    "fr": "File d'approbation humaine pour les modifications d'agents proposées",
+    "es": "Cola de aprobación humana para los cambios de agentes propuestos"
+  },
+  "features": [
+    {
+      "it": "Nuova funzione harness_tuning: API riservata agli amministratori per inviare, elencare, approvare o rifiutare le modifiche proposte ad agenti (guardrail, script, plugin), con validazione rigorosa e scorer di esempio per la sandbox.",
+      "en": "New harness_tuning feature: admin-only API to submit, list, approve or reject proposed agent changes (guardrails, scripts, plugins), with strict validation and an example scorer for the sandbox.",
+      "fr": "Nouvelle fonction harness_tuning : API réservée aux administrateurs pour soumettre, lister, approuver ou rejeter les modifications d'agents proposées, avec validation stricte et un scorer d'exemple pour le bac à sable.",
+      "es": "Nueva función harness_tuning: API solo para administradores para enviar, listar, aprobar o rechazar los cambios de agentes propuestos, con validación estricta y un scorer de ejemplo para el sandbox."
+    }
+  ]
+}
