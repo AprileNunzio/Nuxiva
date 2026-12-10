@@ -26,7 +26,7 @@ pub struct Limits {
 impl Default for Limits {
     fn default() -> Self {
         Self {
-            timeout: Duration::from_secs(180),
+            timeout: Duration::from_mins(3),
             connect: Duration::from_secs(5),
             max_json: 8 << 20,
             max_media: 48 << 20,

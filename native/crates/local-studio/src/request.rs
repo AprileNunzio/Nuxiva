@@ -90,6 +90,18 @@ pub enum ImageSize {
 }
 
 impl ImageSize {
+    #[must_use]
+    pub fn parse(raw: &str) -> Option<Self> {
+        match raw.trim().to_ascii_lowercase().as_str() {
+            "512x512" | "square512" => Some(Self::Square512),
+            "768x768" | "square768" => Some(Self::Square768),
+            "1024x1024" | "square1024" | "1:1" => Some(Self::Square1024),
+            "1344x768" | "wide" | "16:9" => Some(Self::Wide),
+            "768x1344" | "tall" | "9:16" => Some(Self::Tall),
+            _ => None,
+        }
+    }
+
     const fn spec(self) -> &'static str {
         match self {
             Self::Square512 => "512x512",

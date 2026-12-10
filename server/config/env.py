@@ -47,6 +47,11 @@ class ServerSettings(BaseSettings):
     NUXIVA_ASSISTANT_GENDER: str = ""
     NUXIVA_USER_NAME: str = ""
     NUXIVA_DEFAULT_LANGUAGE: str = "it"
+    NUXIVA_STUDIO_BIN: str = "/opt/nuxiva-native/bin/nuxiva-studio"
+    NUXIVA_STUDIO_ENDPOINT: str = ""
+    NUXIVA_STUDIO_KEY: str = ""
+    NUXIVA_STUDIO_IMAGE_MODEL: str = ""
+    NUXIVA_STUDIO_TIMEOUT_SECONDS: float = 240.0
     HOME_ASSISTANT_URL: str = "http://127.0.0.1:8123"
 
     HOME_ASSISTANT_TOKEN: str = ""
