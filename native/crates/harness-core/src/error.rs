@@ -16,6 +16,7 @@ pub enum HarnessError {
     Budget,
     InvalidBudget,
     Parse,
+    Store(String),
 }
 
 pub type HarnessResult<T> = Result<T, HarnessError>;
@@ -41,6 +42,7 @@ impl fmt::Display for HarnessError {
             Self::Budget => f.write_str("execution budget exhausted"),
             Self::InvalidBudget => f.write_str("invalid recursion budget"),
             Self::Parse => f.write_str("malformed document"),
+            Self::Store(msg) => write!(f, "knowledge store failed: {msg}"),
         }
     }
 }

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "title": {
+    "it": "Le lezioni degli agenti entrano nella base di conoscenza in modo sicuro",
+    "en": "Agent lessons enter the knowledge base safely",
+    "fr": "Les leçons des agents entrent dans la base de connaissances en toute sécurité",
+    "es": "Las lecciones de los agentes entran en la base de conocimiento con seguridad"
+  },
+  "features": [
+    {
+      "it": "Aggiunto il crate harness-learn: converte le lezioni di harness-core in proposte di reason-learn. Le lezioni autodichiarate vanno solo in memoria, quelle verificate o umane possono diventare skill con fonte.",
+      "en": "Added the harness-learn crate: it turns harness-core lessons into reason-learn proposals. Self-claimed lessons go to memory only, while verified or human ones can become skills with a source.",
+      "fr": "Ajout du crate harness-learn : il convertit les leçons de harness-core en propositions reason-learn. Les leçons auto-déclarées vont seulement en mémoire, les vérifiées ou humaines peuvent devenir des skills sourcées.",
+      "es": "Añadido el crate harness-learn: convierte las lecciones de harness-core en propuestas de reason-learn. Las autodeclaradas solo van a memoria; las verificadas o humanas pueden ser skills con fuente."
+    }
+  ]
+}

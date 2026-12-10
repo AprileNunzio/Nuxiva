@@ -1,0 +1,19 @@
+[package]
+name = "nuxiva-harness-learn"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "harness_learn"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+nuxiva-harness-core = { path = "../harness-core" }
+nuxiva-reason-learn = { path = "../reason-learn" }
+blake3 = "1"
