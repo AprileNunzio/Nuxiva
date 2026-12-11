@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Taratura agenti: documentazione aggiornata",
+    "en": "Agent tuning: documentation updated",
+    "fr": "Réglage des agents : documentation mise à jour",
+    "es": "Ajuste de agentes: documentación actualizada"
+  },
+  "features": [
+    {
+      "it": "La guida della taratura notturna indica ora dove vive l'API del pannello e quale cartella dati deve coincidere tra job notturno e server amministrativo.",
+      "en": "The nightly tuning guide now states where the panel API lives and which data folder must match between the nightly job and the admin server.",
+      "fr": "Le guide du réglage nocturne indique désormais où se trouve l'API du panneau et quel dossier de données doit coïncider entre la tâche nocturne et le serveur d'administration.",
+      "es": "La guía del ajuste nocturno indica ahora dónde está la API del panel y qué carpeta de datos debe coincidir entre la tarea nocturna y el servidor de administración."
+    }
+  ]
+}
