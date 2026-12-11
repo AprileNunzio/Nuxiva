@@ -3087,6 +3087,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-social-core"
+version = "5.8.28"
+dependencies = [
+ "nuxiva-agenda-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-spatial-core"
 version = "5.8.28"
 dependencies = [

@@ -1,0 +1,23 @@
+[package]
+name = "nuxiva-social-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "social_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "nuxiva-social"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+nuxiva-agenda-core = { path = "../agenda-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
