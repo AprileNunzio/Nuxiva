@@ -3228,6 +3228,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-web-forge"
+version = "5.8.28"
+dependencies = [
+ "nuxiva-site-forge",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "once_cell"
 version = "1.21.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"

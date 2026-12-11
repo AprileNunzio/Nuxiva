@@ -1,0 +1,12 @@
+{
+    frankenphp
+    admin off
+}
+
+:8080 {
+    root * /app/public
+    encode zstd gzip
+    php_server {
+        try_files {path} index.php
+    }
+}

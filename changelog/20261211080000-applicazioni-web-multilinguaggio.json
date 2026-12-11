@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Applicazioni web professionali in React TSX, PHP, Python, Rust e Java",
+    "en": "Professional web apps in React TSX, PHP, Python, Rust and Java",
+    "fr": "Applications web professionnelles en React TSX, PHP, Python, Rust et Java",
+    "es": "Aplicaciones web profesionales en React TSX, PHP, Python, Rust y Java"
+  },
+  "features": [
+    {
+      "it": "L'assistente genera progetti web completi da una descrizione: React 19 con TypeScript, PHP 8.3, Python FastAPI, Rust axum o Java 21 con Javalin 7. Ogni progetto ha intestazioni di sicurezza, API di contatto validata, test e Dockerfile senza privilegi. La pubblicazione richiede l'approvazione di un amministratore.",
+      "en": "The assistant generates complete web projects from a description: React 19 with TypeScript, PHP 8.3, Python FastAPI, Rust axum or Java 21 with Javalin 7. Each project has security headers, a validated and rate-limited contact API, tests and an unprivileged Dockerfile. Publishing requires administrator approval.",
+      "fr": "L'assistant génère des projets web complets : React 19 avec TypeScript, PHP 8.3, Python FastAPI, Rust axum ou Java 21 avec Javalin 7, avec en-têtes de sécurité, API de contact validée, tests et Dockerfile sans privilèges. La publication exige l'accord d'un administrateur.",
+      "es": "El asistente genera proyectos web completos: React 19 con TypeScript, PHP 8.3, Python FastAPI, Rust axum o Java 21 con Javalin 7, con cabeceras de seguridad, API de contacto validada, pruebas y Dockerfile sin privilegios. Publicar requiere la aprobación de un administrador."
+    }
+  ]
+}

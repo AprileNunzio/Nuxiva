@@ -54,6 +54,7 @@ class ServerSettings(BaseSettings):
     NUXIVA_STUDIO_TIMEOUT_SECONDS: float = 240.0
     NUXIVA_BLENDER_PLAN_BIN: str = "/opt/nuxiva-native/bin/nuxiva-blender-plan"
     NUXIVA_SITE_BIN: str = "/opt/nuxiva-native/bin/nuxiva-site"
+    NUXIVA_WEBAPP_BIN: str = "/opt/nuxiva-native/bin/nuxiva-webapp"
     NUXIVA_APP_BRIDGE_BIN: str = ""
     NUXIVA_APP_BRIDGE_CONFIG: str = ""
     NUXIVA_APP_BRIDGE_TIMEOUT: float = 900.0

@@ -17,6 +17,7 @@ STUDIO_BIN="$NATIVE_HOME/bin/nuxiva-studio"
 BLENDER_PLAN_BIN="$NATIVE_HOME/bin/nuxiva-blender-plan"
 SITE_BIN="$NATIVE_HOME/bin/nuxiva-site"
 TUTOR_BIN="$NATIVE_HOME/bin/nuxiva-tutor"
+WEBAPP_BIN="$NATIVE_HOME/bin/nuxiva-webapp"
 APP_BRIDGE_BIN="$NATIVE_HOME/bin/nuxiva-app-bridge"
 AGENCY_BIN="$NATIVE_HOME/bin/nuxiva-agency"
 AGENCY_UNIT_SRC="$NUXIVA_DIR/scripts/os/systemd/nuxiva-agency.service"
@@ -228,6 +229,14 @@ step_apply() {
     ) || fail "Compilazione del docente non riuscita"
     install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-tutor" "$TUTOR_BIN.new"
     mv -f "$TUTOR_BIN.new" "$TUTOR_BIN"
+
+    BUILD_STAGE=webapp
+    (
+        cd "$NATIVE_SRC"
+        cargo_stream "Compilazione del generatore di applicazioni web" 81 81 nuxiva-webapp cargo build --profile "$BUILD_PROFILE" --locked -p nuxiva-web-forge --bin nuxiva-webapp
+    ) || fail "Compilazione del generatore di applicazioni web non riuscita"
+    install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-webapp" "$WEBAPP_BIN.new"
+    mv -f "$WEBAPP_BIN.new" "$WEBAPP_BIN"
 
     BUILD_STAGE=app-bridge
     (
