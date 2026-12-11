@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "La lavagna include di nuovo il suo modulo di disegno",
+    "en": "The whiteboard ships its drawing module again",
+    "fr": "Le tableau blanc embarque de nouveau son module de dessin",
+    "es": "La pizarra vuelve a incluir su módulo de dibujo"
+  },
+  "fixes": [
+    {
+      "it": "Il pezzo separato che disegna sulla lavagna veniva escluso dal pacchetto: ora viene sempre incluso e la lavagna funziona come prima.",
+      "en": "The separate piece that draws on the whiteboard was left out of the package: it is now always included and the whiteboard works as before.",
+      "fr": "La partie distincte qui dessine sur le tableau blanc était exclue du paquet : elle est désormais toujours incluse et le tableau blanc fonctionne comme avant.",
+      "es": "La pieza separada que dibuja en la pizarra quedaba fuera del paquete: ahora siempre se incluye y la pizarra funciona como antes."
+    }
+  ]
+}
