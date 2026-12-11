@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://nunziotech.com/">
-  <img src=".github/readme/nuxiva-hero.svg" alt="NUXIVA — Assistant IA auto-hébergé, local-first et inspiré de Jarvis" width="100%">
+  <img src=".github/readme/nuxiva-hero.svg" alt="NUXIVA — Assistant IA auto-hébergé et local-first" width="100%">
 </a>
 
 <br>
@@ -95,7 +95,7 @@ Nuxiva transforme une machine Linux, ou un petit groupe de machines, en assistan
 | Capacité | Assistants vocaux cloud | Interfaces LLM locales | Hubs domotiques seuls | **Nuxiva** |
 | :--- | :---: | :---: | :---: | :---: |
 | **100 % local-first (Ollama + STT/TTS hors ligne)** | Non | Chat seul | Partiel | **Oui** |
-| **Voix, vision et écran kiosque style Jarvis** | Propriétaire | Non | Modules | **Intégré** |
+| **Voix, vision et écran kiosque** | Propriétaire | Non | Modules | **Intégré** |
 | **Workflows multi-agents autonomes & Tool Forge** | Non | Limité | Non | **Oui (DAG + Active Inference)** |
 | **Intégration Home Assistant + jumeau numérique** | Pont cloud | Non | Cœur seul | **Intégré** |
 | **Serveur MCP natif (`/mcp`) & Client MCP** | Non | Partiel | Non | **Intégré (consentements + audit)** |
@@ -486,4 +486,4 @@ Si Nuxiva vous est utile, vous pouvez soutenir son développement :
 
 ---
 
-<sub>**Mention sur les marques et l'indépendance :** Nuxiva est un projet logiciel indépendant créé par NunzioTech. Toute référence descriptive telle que « inspiré de Jarvis » désigne uniquement le concept général d'assistant personnel intelligent et n'implique aucune affiliation, parrainage ou approbation de Marvel Entertainment ou de The Walt Disney Company. Toutes les marques tierces appartiennent à leurs propriétaires respectifs.</sub>
+<sub>**Mention sur les marques et l'indépendance :** Nuxiva est un projet logiciel indépendant créé par NunzioTech. Il n'implique aucune affiliation, parrainage ou approbation de la part de sociétés de cinéma, de divertissement ou de médias, ni d'aucune marque. Toutes les marques tierces appartiennent à leurs propriétaires respectifs.</sub>

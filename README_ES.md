@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://nunziotech.com/">
-  <img src=".github/readme/nuxiva-hero.svg" alt="NUXIVA — Asistente de IA autoalojado, local-first e inspirado en Jarvis" width="100%">
+  <img src=".github/readme/nuxiva-hero.svg" alt="NUXIVA — Asistente de IA autoalojado y local-first" width="100%">
 </a>
 
 <br>
@@ -95,7 +95,7 @@ Nuxiva convierte una máquina Linux, o un pequeño grupo de máquinas, en un asi
 | Capacidad | Asistentes de voz en la nube | UI de chat LLM locales | Solo hubs domóticos | **Nuxiva** |
 | :--- | :---: | :---: | :---: | :---: |
 | **100 % local-first (Ollama + STT/TTS offline)** | No | Solo chat | Parcial | **Sí** |
-| **Voz, visión y pantalla kiosco estilo Jarvis** | Propietario | No | Complementos | **Integrado** |
+| **Voz, visión y pantalla kiosco** | Propietario | No | Complementos | **Integrado** |
 | **Flujos multiagente autónomos y Tool Forge** | No | Limitado | No | **Sí (DAG + Active Inference)** |
 | **Integración Home Assistant + gemelo digital** | Puente nube | No | Solo núcleo | **Integrado** |
 | **Servidor MCP nativo (`/mcp`) y Cliente MCP** | No | Parcial | No | **Integrado (consentimientos + auditoría)** |
@@ -486,4 +486,4 @@ Si Nuxiva te resulta útil, puedes apoyar su desarrollo:
 
 ---
 
-<sub>**Aviso sobre marcas e independencia:** Nuxiva es un proyecto de software independiente creado por NunzioTech. Cualquier referencia descriptiva como «inspirado en Jarvis» se refiere únicamente al concepto general de asistente personal inteligente y no implica afiliación, patrocinio ni respaldo por parte de Marvel Entertainment ni de The Walt Disney Company. Todas las marcas de terceros pertenecen a sus respectivos propietarios.</sub>
+<sub>**Aviso sobre marcas e independencia:** Nuxiva es un proyecto de software independiente creado por NunzioTech. No implica afiliación, patrocinio ni respaldo por parte de empresas de cine, entretenimiento o medios ni de ninguna marca. Todas las marcas de terceros pertenecen a sus respectivos propietarios.</sub>

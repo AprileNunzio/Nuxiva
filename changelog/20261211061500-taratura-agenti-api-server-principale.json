@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Corretto l'errore 404 dell'app Taratura agenti",
+    "en": "Fixed the 404 error of the Agent Tuning app",
+    "fr": "Erreur 404 de l'app Réglage des agents corrigée",
+    "es": "Corregido el error 404 de la app Ajuste de agentes"
+  },
+  "fixes": [
+    {
+      "it": "L'app Taratura agenti chiamava un'API presente solo nel servizio interno: ora il server principale espone coda, decisioni e raccolta delle proposte con accesso riservato agli amministratori.",
+      "en": "The Agent Tuning app called an API that only existed in the internal service: the main server now exposes the queue, decisions and proposal collection restricted to administrators.",
+      "fr": "L'app Réglage des agents appelait une API présente seulement dans le service interne : le serveur principal expose désormais la file, les décisions et la collecte, réservées aux administrateurs.",
+      "es": "La app Ajuste de agentes llamaba a una API presente solo en el servicio interno: ahora el servidor principal expone la cola, las decisiones y la recogida, reservadas a administradores."
+    }
+  ]
+}

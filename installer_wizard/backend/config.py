@@ -104,7 +104,7 @@ EDITABLE_KEYS = {
     "NUXIVA_AVATAR": "Aspetto dell'assistente (auto = in base al dispositivo, full = ologramma 3D con volto, light = nucleo leggero)",
     "NUXIVA_AVATAR_STYLE": "Stile dell'aspetto (character = personaggio 3D, hologram = ologramma wireframe)",
     "NUXIVA_FACE_COLOR": "Colore dell'ologramma (colore, es. #29e0ff)",
-    "NUXIVA_DISPLAY_TEMPLATE": "Template del display (jarvis, classico, essenziale oppure custom:nome)",
+    "NUXIVA_DISPLAY_TEMPLATE": "Template del display (futuristico, classico, essenziale oppure custom:nome)",
     "NUXIVA_AUTO_UPDATE": "Aggiornamenti automatici (1/0)",
     "NUXIVA_UPDATE_INTERVAL_MIN": "Controllo aggiornamenti ogni N minuti (default 5)",
     "NUXIVA_UPDATE_BRANCH": "Ramo GitHub",

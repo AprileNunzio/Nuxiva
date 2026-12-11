@@ -1,0 +1,9 @@
+{
+  "name": "Réglage des agents",
+  "description": "File d'approbation humaine pour les améliorations que le système propose à ses propres agents pendant le réglage nocturne.",
+  "capabilities": [
+    "Liste des modifications proposées avec motif et aperçu",
+    "Approbation ou refus réservés aux administrateurs",
+    "Collecte des propositions livrées par la tâche nocturne"
+  ]
+}

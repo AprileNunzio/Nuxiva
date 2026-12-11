@@ -9,16 +9,16 @@
   },
   "features": [
     {
-      "it": "Il display ha template indipendenti, ognuno in una cartella propria con stile e comportamento suoi: Classico (l'aspetto originale), Jarvis (futuristico, con contesto in primo piano) ed Essenziale (sobrio, senza aloni né animazioni).",
-      "en": "The display has independent templates, each in its own folder with its own style and behaviour: Classic (the original look), Jarvis (futuristic, with foreground context) and Essential (calm, no glows or animations).",
-      "fr": "L'écran a des modèles indépendants, chacun dans son dossier avec son style et son comportement : Classique (l'aspect d'origine), Jarvis (futuriste, avec contexte au premier plan) et Essentiel (sobre, sans halos ni animations).",
-      "es": "La pantalla tiene plantillas independientes, cada una en su carpeta con su estilo y comportamiento: Clásico (el aspecto original), Jarvis (futurista, con contexto en primer plano) y Esencial (sobrio, sin halos ni animaciones)."
+      "it": "Il display ha template indipendenti, ognuno in una cartella propria con stile e comportamento suoi: Classico (l'aspetto originale), Futuristico (futuristico, con contesto in primo piano) ed Essenziale (sobrio, senza aloni né animazioni).",
+      "en": "The display has independent templates, each in its own folder with its own style and behaviour: Classic (the original look), Futuristico (futuristic, with foreground context) and Essential (calm, no glows or animations).",
+      "fr": "L'écran a des modèles indépendants, chacun dans son dossier avec son style et son comportement : Classique (l'aspect d'origine), Futuristico (futuriste, avec contexte au premier plan) et Essentiel (sobre, sans halos ni animations).",
+      "es": "La pantalla tiene plantillas independientes, cada una en su carpeta con su estilo y comportamiento: Clásico (el aspecto original), Futuristico (futurista, con contexto en primer plano) y Esencial (sobrio, sin halos ni animaciones)."
     },
     {
-      "it": "Un nuovo pulsante Aspetto apre il pannello dove scegli template, sfondo (normale, nero puro o trasparente) e, con Jarvis, il contesto in primo piano. Prima queste voci erano nel pannello Audio.",
-      "en": "A new Look button opens the panel where you choose the template, background (normal, pure black or transparent) and, with Jarvis, the foreground context. These options used to live in the Audio panel.",
-      "fr": "Un nouveau bouton Aspect ouvre le panneau où tu choisis le modèle, l'arrière-plan (normal, noir pur ou transparent) et, avec Jarvis, le contexte au premier plan. Ces réglages étaient dans le panneau Audio.",
-      "es": "Un nuevo botón Aspecto abre el panel donde eliges plantilla, fondo (normal, negro puro o transparente) y, con Jarvis, el contexto en primer plano. Antes estas opciones estaban en el panel de Audio."
+      "it": "Un nuovo pulsante Aspetto apre il pannello dove scegli template, sfondo (normale, nero puro o trasparente) e, con Futuristico, il contesto in primo piano. Prima queste voci erano nel pannello Audio.",
+      "en": "A new Look button opens the panel where you choose the template, background (normal, pure black or transparent) and, with Futuristico, the foreground context. These options used to live in the Audio panel.",
+      "fr": "Un nouveau bouton Aspect ouvre le panneau où tu choisis le modèle, l'arrière-plan (normal, noir pur ou transparent) et, avec Futuristico, le contexte au premier plan. Ces réglages étaient dans le panneau Audio.",
+      "es": "Un nuevo botón Aspecto abre el panel donde eliges plantilla, fondo (normal, negro puro o transparente) y, con Futuristico, el contexto en primer plano. Antes estas opciones estaban en el panel de Audio."
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Nomi neutri per template e documentazione",
+    "en": "Neutral names for templates and documentation",
+    "fr": "Noms neutres pour modèles et documentation",
+    "es": "Nombres neutros para plantillas y documentación"
+  },
+  "features": [
+    {
+      "it": "Il template del display ora si chiama Futuristico e la documentazione usa solo descrizioni generiche, senza nomi di terzi che possano creare problemi di marchio.",
+      "en": "The display template is now called Futuristico and the documentation uses generic descriptions only, with no third-party names that could cause trademark issues.",
+      "fr": "Le modèle d'écran s'appelle désormais Futuristico et la documentation utilise des descriptions génériques, sans noms de tiers pouvant poser des problèmes de marque.",
+      "es": "La plantilla de pantalla ahora se llama Futuristico y la documentación usa solo descripciones genéricas, sin nombres de terceros que puedan causar problemas de marca."
+    }
+  ]
+}

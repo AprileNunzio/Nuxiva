@@ -139,7 +139,7 @@ fn improves_delivers_locked_proposals_and_stores_lessons() {
         proposer: &Scripted,
         policy: &policy,
     };
-    let mut store = Mem::default();
+    let mut store = Plain(Mem::default());
     let clock = || 120u16;
     let mut job = Night {
         run: &run,
@@ -168,7 +168,7 @@ fn improves_delivers_locked_proposals_and_stores_lessons() {
     );
     assert!(report.proposals_delivered >= 1);
     assert!(report.lessons_added >= 1);
-    assert!(!store.0.is_empty());
+    assert!(!store.0.0.is_empty());
     assert_eq!(report.stop, Stop::Finished);
     assert!(std::fs::read_dir(&dir).expect("ls").count() >= 1);
     let _ = std::fs::remove_dir_all(&dir);
@@ -185,7 +185,7 @@ fn stops_outside_window_and_when_limits_are_hit() {
     };
     let window = Window::new(60, 300).expect("window");
 
-    let mut store = Mem::default();
+    let mut store = Plain(Mem::default());
     let outside = || 600u16;
     let mut job = Night {
         run: &run,
@@ -203,7 +203,7 @@ fn stops_outside_window_and_when_limits_are_hit() {
     .expect("night");
     assert_eq!((report.tasks_run, report.stop), (0, Stop::OutsideWindow));
 
-    let mut store = Mem::default();
+    let mut store = Plain(Mem::default());
     let inside = || 100u16;
     let mut job = Night {
         run: &run,
@@ -221,7 +221,7 @@ fn stops_outside_window_and_when_limits_are_hit() {
     .expect("night");
     assert_eq!((report.tasks_run, report.stop), (1, Stop::TaskLimit));
 
-    let mut store = Mem::default();
+    let mut store = Plain(Mem::default());
     let ticks = Cell::new(100u16);
     let drifting = || {
         let now = ticks.get();
@@ -245,7 +245,7 @@ fn stops_outside_window_and_when_limits_are_hit() {
     assert_eq!(report.stop, Stop::OutsideWindow);
     assert!(report.tasks_run < 5);
 
-    let mut store = Mem::default();
+    let mut store = Plain(Mem::default());
     let mut job = Night {
         run: &run,
         store: &mut store,

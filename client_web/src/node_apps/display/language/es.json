@@ -58,7 +58,7 @@
     "template_node_title": "Plantilla de pantalla",
     "template_node_label": "Plantilla de este nodo",
     "template_node_hint": "Elige el aspecto de las pantallas de este servidor o satélite. Las plantillas se crean y editan en Panel de control > Plantillas.",
-    "template_option_jarvis": "Jarvis",
+    "template_option_futuristico": "Futurista",
     "template_option_classico": "Clásico",
     "template_option_essenziale": "Esencial"
   }

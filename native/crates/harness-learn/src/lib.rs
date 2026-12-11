@@ -3,7 +3,7 @@
 mod bridge;
 mod inbox;
 
-pub use bridge::{Built, build_manifest, commit};
+pub use bridge::{Built, build_manifest, commit, commit_versioned};
 pub use inbox::{MAX_BATCH, MAX_FILE_BYTES, deliver, render};
 
 #[cfg(test)]
