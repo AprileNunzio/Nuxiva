@@ -2330,6 +2330,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-harness-runtime"
+version = "5.8.28"
+dependencies = [
+ "nuxiva-harness-core",
+ "nuxiva-harness-learn",
+ "nuxiva-harness-night",
+ "nuxiva-harness-sandbox",
+ "nuxiva-llm-client",
+ "nuxiva-reason-learn",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "nuxiva-harness-sandbox"
 version = "5.8.28"
 dependencies = [

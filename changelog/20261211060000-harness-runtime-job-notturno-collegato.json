@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Il job notturno di taratura agenti diventa eseguibile",
+    "en": "The nightly agent tuning job becomes runnable",
+    "fr": "La tâche nocturne de réglage des agents devient exécutable",
+    "es": "La tarea nocturna de ajuste de agentes pasa a ser ejecutable"
+  },
+  "features": [
+    {
+      "it": "Nuovo binario nuxiva-harness-night: usa il modello locale (solo loopback) per proporre modifiche, le prova nel broker della sandbox con firma HMAC, salva le lezioni in un repository git e consegna le modifiche bloccate all'inbox.",
+      "en": "New nuxiva-harness-night binary: it uses the local model (loopback only) to propose edits, probes them in the sandbox broker with an HMAC signature, saves lessons in a git repository and delivers locked edits to the inbox.",
+      "fr": "Nouveau binaire nuxiva-harness-night : il utilise le modèle local (loopback uniquement) pour proposer des modifications, les teste dans le broker du bac à sable avec signature HMAC, enregistre les leçons dans un dépôt git et livre les modifications verrouillées à la boîte.",
+      "es": "Nuevo binario nuxiva-harness-night: usa el modelo local (solo loopback) para proponer cambios, los prueba en el broker del sandbox con firma HMAC, guarda las lecciones en un repositorio git y entrega los cambios bloqueados al buzón."
+    }
+  ]
+}

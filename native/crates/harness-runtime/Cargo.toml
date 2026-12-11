@@ -1,0 +1,29 @@
+[package]
+name = "nuxiva-harness-runtime"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "harness_runtime"
+path = "src/lib.rs"
+
+[[bin]]
+name = "nuxiva-harness-night"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+nuxiva-harness-core = { path = "../harness-core" }
+nuxiva-harness-learn = { path = "../harness-learn" }
+nuxiva-harness-night = { path = "../harness-night" }
+nuxiva-harness-sandbox = { path = "../harness-sandbox" }
+nuxiva-llm-client = { path = "../llm-client" }
+nuxiva-reason-learn = { path = "../reason-learn" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "time", "net"] }

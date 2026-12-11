@@ -1,7 +1,9 @@
 use std::path::Path;
 
-use harness_core::{Budget, Executor, Harness, HarnessResult, Library, Proposer, Run, run_mode};
-use reason_learn::Store;
+use harness_core::{
+    Budget, Executor, Harness, HarnessResult, Lesson, Library, Proposer, Run, run_mode,
+};
+use reason_learn::{GitStore, Store};
 
 use crate::plan::{Plan, Task};
 
@@ -25,20 +27,44 @@ pub struct Report {
     pub stop: Stop,
 }
 
-pub struct Night<'a, E: Executor + ?Sized, P: Proposer + ?Sized, S: Store> {
+pub trait Knowledge {
+    fn save(&mut self, lessons: &[Lesson]) -> HarnessResult<()>;
+}
+
+#[derive(Debug)]
+pub struct Plain<S: Store>(pub S);
+
+#[derive(Debug)]
+pub struct Versioned(pub GitStore);
+
+impl<S: Store> Knowledge for Plain<S> {
+    fn save(&mut self, lessons: &[Lesson]) -> HarnessResult<()> {
+        harness_learn::commit(&mut self.0, lessons).map(|_| ())
+    }
+}
+
+impl Knowledge for Versioned {
+    fn save(&mut self, lessons: &[Lesson]) -> HarnessResult<()> {
+        harness_learn::commit_versioned(&mut self.0, lessons).map(|_| ())
+    }
+}
+
+pub struct Night<'a, E: Executor + ?Sized, P: Proposer + ?Sized, S: Knowledge> {
     pub run: &'a Run<'a, E, P>,
     pub store: &'a mut S,
     pub inbox: &'a Path,
     pub clock: &'a dyn Fn() -> u16,
 }
 
-impl<E: Executor + ?Sized, P: Proposer + ?Sized, S: Store> std::fmt::Debug for Night<'_, E, P, S> {
+impl<E: Executor + ?Sized, P: Proposer + ?Sized, S: Knowledge> std::fmt::Debug
+    for Night<'_, E, P, S>
+{
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("Night").finish_non_exhaustive()
     }
 }
 
-pub fn run_night<E: Executor + ?Sized, P: Proposer + ?Sized, S: Store>(
+pub fn run_night<E: Executor + ?Sized, P: Proposer + ?Sized, S: Knowledge>(
     night: &mut Night<'_, E, P, S>,
     plan: &Plan,
     base: &Harness,
@@ -100,7 +126,7 @@ pub fn run_night<E: Executor + ?Sized, P: Proposer + ?Sized, S: Store>(
         }
     }
     if !library.is_empty() {
-        harness_learn::commit(night.store, library.lessons())?;
+        night.store.save(library.lessons())?;
     }
     Ok(report)
 }

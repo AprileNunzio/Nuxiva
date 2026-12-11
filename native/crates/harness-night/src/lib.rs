@@ -3,7 +3,7 @@
 mod job;
 mod plan;
 
-pub use job::{Night, Report, Stop, run_night};
+pub use job::{Knowledge, Night, Plain, Report, Stop, Versioned, run_night};
 pub use plan::{
     MAX_NIGHT_EXECUTIONS, MAX_TASK_TEXT, MAX_TASKS, MINUTES_PER_DAY, Plan, Task, Window,
 };

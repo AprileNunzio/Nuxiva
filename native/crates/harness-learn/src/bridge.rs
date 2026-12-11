@@ -1,5 +1,7 @@
 use harness_core::{HarnessError, HarnessResult, Lesson, Provenance};
-use reason_learn::{MAX_PROPOSALS, Manifest, Outcome, Proposal, Store, apply, scan};
+use reason_learn::{
+    GitStore, MAX_PROPOSALS, Manifest, Outcome, Proposal, Store, apply, apply_committed, scan,
+};
 
 const MAX_DOMAIN_PART: usize = 40;
 
@@ -82,5 +84,15 @@ pub fn build_manifest(lessons: &[Lesson]) -> HarnessResult<Built> {
 pub fn commit<S: Store>(store: &mut S, lessons: &[Lesson]) -> HarnessResult<(Outcome, usize)> {
     let built = build_manifest(lessons)?;
     let outcome = apply(store, &built.manifest).map_err(|e| HarnessError::Store(e.to_string()))?;
+    Ok((outcome, built.skipped))
+}
+
+pub fn commit_versioned(
+    store: &mut GitStore,
+    lessons: &[Lesson],
+) -> HarnessResult<(Outcome, usize)> {
+    let built = build_manifest(lessons)?;
+    let outcome =
+        apply_committed(store, &built.manifest).map_err(|e| HarnessError::Store(e.to_string()))?;
     Ok((outcome, built.skipped))
 }
