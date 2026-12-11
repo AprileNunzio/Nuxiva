@@ -1,0 +1,8 @@
+client_web/dist/* generated
+giochi/scacchi-3d/assets/* generated
+server/web/index.html generated
+client_web/package-lock.json lockfile
+giochi/scacchi-3d/package-lock.json lockfile
+native/Cargo.lock lockfile
+installer_wizard/bootstrap.sh single-file-installer
+client_ios/Nuxiva/Resources/Localizable.xcstrings tool-managed

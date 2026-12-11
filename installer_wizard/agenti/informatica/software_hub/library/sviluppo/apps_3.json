@@ -1,0 +1,189 @@
+{
+ "category": "sviluppo",
+ "apps": [
+  {
+   "id": "ruby",
+   "name": "Ruby",
+   "category": "sviluppo",
+   "license": "BSD-2-Clause",
+   "homepage": "https://www.ruby-lang.org",
+   "summary": "Linguaggio di scripting",
+   "guide": "ruby script.rb; gem install per le librerie.",
+   "requires": {
+    "disk_mb": 25,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "ruby"
+   },
+   "binary": "ruby",
+   "dependencies": [
+    "ruby3.2",
+    "ruby-rubygems"
+   ]
+  },
+  {
+   "id": "rustc",
+   "name": "Rust (compilatore)",
+   "category": "sviluppo",
+   "license": "MIT OR Apache-2.0",
+   "homepage": "https://www.rust-lang.org",
+   "summary": "Linguaggio sicuro e veloce",
+   "guide": "rustc main.rs; con il pacchetto cargo: cargo new, cargo build, cargo test.",
+   "requires": {
+    "disk_mb": 435,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "rustc"
+   },
+   "binary": "rustc",
+   "dependencies": [
+    "gcc",
+    "binutils"
+   ]
+  },
+  {
+   "id": "shellcheck",
+   "name": "ShellCheck",
+   "category": "sviluppo",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.shellcheck.net",
+   "summary": "Analisi statica di script shell",
+   "guide": "shellcheck script.sh segnala errori e insidie.",
+   "requires": {
+    "disk_mb": 20,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "shellcheck"
+   },
+   "binary": "shellcheck",
+   "dependencies": []
+  },
+  {
+   "id": "sqlite3",
+   "name": "SQLite",
+   "category": "sviluppo",
+   "license": "blessing",
+   "homepage": "https://sqlite.org",
+   "summary": "Database SQL su singolo file",
+   "guide": "sqlite3 db.sqlite \"SELECT ...\"; .schema; -json per output strutturato.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "sqlite3"
+   },
+   "binary": "sqlite3",
+   "dependencies": []
+  },
+  {
+   "id": "strace",
+   "name": "strace",
+   "category": "sviluppo",
+   "license": "LGPL-2.1-or-later",
+   "homepage": "https://strace.io",
+   "summary": "Tracciamento delle chiamate di sistema",
+   "guide": "strace -f -o log.txt comando per vedere file e rete usati.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "strace"
+   },
+   "binary": "strace",
+   "dependencies": []
+  },
+  {
+   "id": "tmux",
+   "name": "tmux",
+   "category": "sviluppo",
+   "license": "ISC",
+   "homepage": "https://github.com/tmux/tmux",
+   "summary": "Multiplexer di terminale",
+   "guide": "tmux new -d -s nome 'comando' per processi persistenti; tmux capture-pane -p -t nome.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "tmux"
+   },
+   "binary": "tmux",
+   "dependencies": []
+  },
+  {
+   "id": "valgrind",
+   "name": "Valgrind",
+   "category": "sviluppo",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://valgrind.org",
+   "summary": "Analisi di memoria e prestazioni",
+   "guide": "valgrind --leak-check=full ./prog.",
+   "requires": {
+    "disk_mb": 85,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "valgrind"
+   },
+   "binary": "valgrind",
+   "dependencies": []
+  },
+  {
+   "id": "vim",
+   "name": "Vim",
+   "category": "sviluppo",
+   "license": "Vim",
+   "homepage": "https://www.vim.org",
+   "summary": "Editor di testo modale",
+   "guide": "vim -es -c \"%s/a/b/g\" -c wq file per modifiche non interattive.",
+   "requires": {
+    "disk_mb": 50,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "vim"
+   },
+   "binary": "vim",
+   "dependencies": [
+    "vim-runtime"
+   ]
+  },
+  {
+   "id": "yq",
+   "name": "yq",
+   "category": "sviluppo",
+   "license": "MIT",
+   "homepage": "https://github.com/mikefarah/yq",
+   "summary": "Elaborazione di YAML da riga di comando",
+   "guide": "yq '.a.b' file.yaml; yq -i '.a=1' file.yaml.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "yq"
+   },
+   "binary": "yq",
+   "dependencies": [
+    "jq",
+    "python3-argcomplete",
+    "python3-toml",
+    "python3-xmltodict"
+   ]
+  }
+ ]
+}

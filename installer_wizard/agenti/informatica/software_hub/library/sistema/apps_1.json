@@ -1,0 +1,443 @@
+{
+ "category": "sistema",
+ "apps": [
+  {
+   "id": "borgbackup",
+   "name": "BorgBackup",
+   "category": "sistema",
+   "license": "BSD-3-Clause",
+   "homepage": "https://www.borgbackup.org",
+   "summary": "Backup deduplicati e cifrati",
+   "guide": "borg init -e repokey repo; borg create repo::nome /dati.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "borgbackup"
+   },
+   "binary": "borg",
+   "dependencies": [
+    "python3-msgpack",
+    "python3-packaging"
+   ]
+  },
+  {
+   "id": "btop",
+   "name": "btop",
+   "category": "sistema",
+   "license": "Apache-2.0",
+   "homepage": "https://github.com/aristocratos/btop",
+   "summary": "Monitor di risorse con grafici",
+   "guide": "Interattivo nel terminale.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "btop"
+   },
+   "binary": "btop",
+   "dependencies": []
+  },
+  {
+   "id": "clamav",
+   "name": "ClamAV",
+   "category": "sistema",
+   "license": "GPL-2.0-only",
+   "homepage": "https://www.clamav.net",
+   "summary": "Antivirus open source",
+   "guide": "freshclam aggiorna le firme; clamscan -r --infected /cartella.",
+   "requires": {
+    "disk_mb": 55,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "clamav"
+   },
+   "binary": "clamscan",
+   "dependencies": [
+    "clamav-freshclam"
+   ]
+  },
+  {
+   "id": "cron",
+   "name": "cron",
+   "category": "sistema",
+   "license": "ISC",
+   "homepage": "https://github.com/vixie/cron",
+   "summary": "Pianificazione di attività",
+   "guide": "crontab -l; crontab -e.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "cron"
+   },
+   "binary": "crontab",
+   "dependencies": []
+  },
+  {
+   "id": "ddrescue",
+   "name": "GNU ddrescue",
+   "category": "sistema",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.gnu.org/software/ddrescue",
+   "summary": "Copia di dischi danneggiati",
+   "guide": "ddrescue -n /dev/sdX immagine.img mappa.log.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "gddrescue"
+   },
+   "binary": "ddrescue",
+   "dependencies": []
+  },
+  {
+   "id": "fail2ban",
+   "name": "Fail2ban",
+   "category": "sistema",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.fail2ban.org",
+   "summary": "Blocco automatico di tentativi di accesso",
+   "guide": "fail2ban-client status; fail2ban-client status sshd.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "fail2ban"
+   },
+   "binary": "fail2ban-client",
+   "dependencies": [
+    "python3-systemd"
+   ]
+  },
+  {
+   "id": "fastfetch",
+   "name": "Fastfetch",
+   "category": "sistema",
+   "license": "MIT",
+   "homepage": "https://github.com/fastfetch-cli/fastfetch",
+   "summary": "Riepilogo del sistema con grafica a caratteri",
+   "guide": "fastfetch.",
+   "requires": {
+    "disk_mb": 8,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "fastfetch"
+   },
+   "binary": "fastfetch",
+   "dependencies": []
+  },
+  {
+   "id": "fio",
+   "name": "fio",
+   "category": "sistema",
+   "license": "GPL-2.0-only",
+   "homepage": "https://github.com/axboe/fio",
+   "summary": "Benchmark dei dischi",
+   "guide": "fio --name=prova --rw=randread --size=256M --runtime=30.",
+   "requires": {
+    "disk_mb": 40,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "fio"
+   },
+   "binary": "fio",
+   "dependencies": []
+  },
+  {
+   "id": "gparted",
+   "name": "GParted",
+   "category": "sistema",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://gparted.org",
+   "summary": "Gestione delle partizioni",
+   "guide": "Interattivo; per CLI usa parted.",
+   "requires": {
+    "disk_mb": 80,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "gparted"
+   },
+   "binary": "gparted",
+   "dependencies": [
+    "gparted-common",
+    "pkexec"
+   ]
+  },
+  {
+   "id": "htop",
+   "name": "htop",
+   "category": "sistema",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://htop.dev",
+   "summary": "Monitor interattivo dei processi",
+   "guide": "htop; in script usa ps aux --sort=-%mem | head.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "htop"
+   },
+   "binary": "htop",
+   "dependencies": []
+  },
+  {
+   "id": "hwinfo",
+   "name": "hwinfo",
+   "category": "sistema",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://github.com/openSUSE/hwinfo",
+   "summary": "Informazioni dettagliate sull'hardware",
+   "guide": "hwinfo --short.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "hwinfo"
+   },
+   "binary": "hwinfo",
+   "dependencies": []
+  },
+  {
+   "id": "inxi",
+   "name": "inxi",
+   "category": "sistema",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://smxi.org",
+   "summary": "Riepilogo del sistema",
+   "guide": "inxi -Fxz.",
+   "requires": {
+    "disk_mb": 50,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "inxi"
+   },
+   "binary": "inxi",
+   "dependencies": [
+    "perl"
+   ]
+  },
+  {
+   "id": "iotop",
+   "name": "iotop",
+   "category": "sistema",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://github.com/Tomas-M/iotop",
+   "summary": "Utilizzo del disco per processo",
+   "guide": "iotop -oPa.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "iotop"
+   },
+   "binary": "iotop",
+   "dependencies": []
+  },
+  {
+   "id": "lm_sensors",
+   "name": "lm-sensors",
+   "category": "sistema",
+   "license": "LGPL-2.1-or-later",
+   "homepage": "https://github.com/lm-sensors/lm-sensors",
+   "summary": "Temperature e ventole",
+   "guide": "sensors; sensors-detect per configurare.",
+   "requires": {
+    "disk_mb": 50,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "lm-sensors"
+   },
+   "binary": "sensors",
+   "dependencies": [
+    "perl"
+   ]
+  },
+  {
+   "id": "lynis",
+   "name": "Lynis",
+   "category": "sistema",
+   "license": "GPL-3.0-only",
+   "homepage": "https://cisofy.com/lynis",
+   "summary": "Audit di sicurezza del sistema",
+   "guide": "lynis audit system produce raccomandazioni di hardening.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "lynis"
+   },
+   "binary": "lynis",
+   "dependencies": []
+  },
+  {
+   "id": "memtester",
+   "name": "memtester",
+   "category": "sistema",
+   "license": "GPL-2.0-only",
+   "homepage": "https://pyropus.ca/software/memtester",
+   "summary": "Test della memoria RAM",
+   "guide": "memtester 512M 1.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "memtester"
+   },
+   "binary": "memtester",
+   "dependencies": []
+  },
+  {
+   "id": "ncdu",
+   "name": "ncdu",
+   "category": "sistema",
+   "license": "MIT",
+   "homepage": "https://dev.yorhel.nl/ncdu",
+   "summary": "Analisi dello spazio su disco",
+   "guide": "ncdu -x / per l'uso del disco; ncdu -o out.json per esportare.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "ncdu"
+   },
+   "binary": "ncdu",
+   "dependencies": []
+  },
+  {
+   "id": "nftables",
+   "name": "nftables",
+   "category": "sistema",
+   "license": "GPL-2.0-only",
+   "homepage": "https://netfilter.org/projects/nftables",
+   "summary": "Firewall moderno di Linux",
+   "guide": "nft list ruleset.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "nftables"
+   },
+   "binary": "nft",
+   "dependencies": []
+  },
+  {
+   "id": "p7zip_full",
+   "name": "7-Zip",
+   "category": "sistema",
+   "license": "LGPL-2.1-or-later",
+   "homepage": "https://www.7-zip.org",
+   "summary": "Archivi 7z, ZIP e molti altri formati",
+   "guide": "7z a out.7z cartella; 7z x archivio; -p per la password.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "p7zip-full"
+   },
+   "binary": "7z",
+   "dependencies": [
+    "7zip"
+   ]
+  },
+  {
+   "id": "parted",
+   "name": "GNU Parted",
+   "category": "sistema",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.gnu.org/software/parted",
+   "summary": "Partizionamento da riga di comando",
+   "guide": "parted -s /dev/sdX print. Operazioni distruttive richiedono conferma esplicita dell'utente.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "parted"
+   },
+   "binary": "parted",
+   "dependencies": []
+  },
+  {
+   "id": "restic",
+   "name": "restic",
+   "category": "sistema",
+   "license": "BSD-2-Clause",
+   "homepage": "https://restic.net",
+   "summary": "Backup cifrati e deduplicati",
+   "guide": "restic -r repo init; restic -r repo backup /dati; restic -r repo snapshots.",
+   "requires": {
+    "disk_mb": 20,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "restic"
+   },
+   "binary": "restic",
+   "dependencies": []
+  },
+  {
+   "id": "rkhunter",
+   "name": "Rootkit Hunter",
+   "category": "sistema",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://rkhunter.sourceforge.net",
+   "summary": "Ricerca di rootkit",
+   "guide": "rkhunter --check --sk.",
+   "requires": {
+    "disk_mb": 70,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "rkhunter"
+   },
+   "binary": "rkhunter",
+   "dependencies": [
+    "binutils",
+    "net-tools",
+    "perl"
+   ]
+  }
+ ]
+}

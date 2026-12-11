@@ -1,0 +1,29 @@
+{
+  "dictionary": {
+    "flow_title": "FULL COGNITIVE FLOW",
+    "flow_sub": "Path rebuilt from A to Z · decisions · jury · agents · loops · returns",
+    "flow_stop": "Stop",
+    "flow_stop_audio": "Stop audio",
+    "flow_stop_retry": "Retry",
+    "flow_state_cancelled": "cancelled",
+    "flow_running": "running",
+    "flow_badge_ok": "✓ SUCCESS",
+    "flow_badge_fail": "✕ FAILED / RETRY",
+    "flow_badge_running": "⌁ RUNNING",
+    "flow_badge_skip": "SKIPPED",
+    "flow_no_detail": "No further detail for this step.",
+    "flow_timing": "Start: {{start}} | End: {{end}}",
+    "flow_question": "Question",
+    "flow_empty_title": "No path recorded yet.",
+    "flow_empty_text": "Ask {{assistant}} a question from the dock: the graph builds in real time showing memory, laws, consensus verdicts, ReAct loops and returns.",
+    "flow_waiting": "Waiting for requests",
+    "flow_phase": "Phase {{n}}",
+    "flow_state": "State:",
+    "flow_state_running": "running",
+    "flow_state_failed": "failed",
+    "flow_state_done": "done",
+    "flow_agent": "Agent:",
+    "flow_steps": "Steps:",
+    "flow_time": "Time:"
+  }
+}

@@ -1,0 +1,29 @@
+[
+ {
+  "roots": [
+   "serpent*",
+   "snake*",
+   "biscia",
+   "bisce",
+   "vipera",
+   "viper*",
+   "cobra",
+   "pitone",
+   "python",
+   "anaconda",
+   "anguilla",
+   "eel",
+   "verme",
+   "vermi",
+   "worm*"
+  ],
+  "anatomy": {
+   "plan": "serpent",
+   "size": 3.0,
+   "build": 1.0,
+   "head": 1.0,
+   "tail_curl": 0.6,
+   "theme": "botanical"
+  }
+ }
+]

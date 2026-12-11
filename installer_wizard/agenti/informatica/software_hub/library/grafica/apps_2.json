@@ -1,0 +1,75 @@
+{
+ "category": "grafica",
+ "apps": [
+  {
+   "id": "rawtherapee",
+   "name": "RawTherapee",
+   "category": "grafica",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.rawtherapee.com",
+   "summary": "Sviluppo professionale di foto RAW",
+   "guide": "rawtherapee-cli -o out.jpg -c in.raw per convertire in batch.",
+   "requires": {
+    "disk_mb": 215,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "rawtherapee"
+   },
+   "binary": "rawtherapee-cli",
+   "dependencies": [
+    "rawtherapee-data"
+   ]
+  },
+  {
+   "id": "scribus",
+   "name": "Scribus",
+   "category": "grafica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.scribus.net",
+   "summary": "Impaginazione professionale per stampa e PDF",
+   "guide": "Script Python: scribus -g -ns -py script.py genera documenti e PDF senza interfaccia.",
+   "requires": {
+    "disk_mb": 435,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "scribus"
+   },
+   "binary": "scribus",
+   "dependencies": [
+    "ghostscript",
+    "scribus-data"
+   ]
+  },
+  {
+   "id": "shotwell",
+   "name": "Shotwell",
+   "category": "grafica",
+   "license": "LGPL-2.1-or-later",
+   "homepage": "https://wiki.gnome.org/Apps/Shotwell",
+   "summary": "Organizzatore di foto personale",
+   "guide": "Interattivo; importa dalla fotocamera e modifica base.",
+   "requires": {
+    "disk_mb": 145,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "shotwell"
+   },
+   "binary": "shotwell",
+   "dependencies": [
+    "shotwell-common",
+    "dconf-cli",
+    "default-dbus-session-bus",
+    "heif-gdk-pixbuf",
+    "heif-thumbnailer",
+    "webp-pixbuf-loader",
+    "xdg-desktop-portal-gnome"
+   ]
+  }
+ ]
+}

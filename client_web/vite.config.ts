@@ -8,7 +8,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          const language = id.match(/\/language\/(it|en|fr|es)\.json$/);
+          const language = id.match(/\/language\/(it|en|fr|es)(?:\/[A-Za-z0-9_-]+)?\.json$/);
           if (language) return `locale-${language[1]}`;
           if (id.includes('/node_modules/three/')) return 'graphics-three';
           if (id.includes('/node_modules/hls.js/')) return 'media-hls';

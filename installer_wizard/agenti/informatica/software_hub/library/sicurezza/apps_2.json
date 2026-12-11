@@ -1,0 +1,52 @@
+{
+ "category": "sicurezza",
+ "apps": [
+  {
+   "id": "wapiti",
+   "name": "Wapiti",
+   "category": "sicurezza",
+   "license": "GPL-2.0-only",
+   "homepage": "https://wapiti-scanner.github.io",
+   "summary": "Scanner di vulnerabilità per applicazioni web",
+   "guide": "Solo su siti propri o autorizzati: wapiti -u URL -f json -o out.json.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 256
+   },
+   "install": {
+    "method": "apt",
+    "package": "wapiti"
+   },
+   "binary": "wapiti",
+   "dependencies": [
+    "python3-bs4",
+    "python3-importlib-metadata",
+    "python3-mako",
+    "python3-markupsafe",
+    "python3-requests",
+    "python3-six",
+    "python3-socks",
+    "python3-tld"
+   ]
+  },
+  {
+   "id": "yara",
+   "name": "YARA",
+   "category": "sicurezza",
+   "license": "BSD-3-Clause",
+   "homepage": "https://virustotal.github.io/yara",
+   "summary": "Riconoscimento di malware tramite regole",
+   "guide": "yara -r regole.yar /cartella.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 256
+   },
+   "install": {
+    "method": "apt",
+    "package": "yara"
+   },
+   "binary": "yara",
+   "dependencies": []
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "mech_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Check a beam or a bolt group with real engineering calculations: stress, deflection, safety margin, always marked as calculated.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

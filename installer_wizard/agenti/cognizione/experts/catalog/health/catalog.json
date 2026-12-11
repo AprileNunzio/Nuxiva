@@ -1,0 +1,285 @@
+[
+  {
+    "id": "doctor",
+    "group": "professional",
+    "icon": "🩺",
+    "color": "#e5484d",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "medico",
+      "sintomi",
+      "febbre",
+      "dolore",
+      "farmaco",
+      "medicina",
+      "malattia",
+      "pressione arteriosa",
+      "visita",
+      "terapia",
+      "analisi del sangue",
+      "infezione",
+      "mal di",
+      "symptom",
+      "doctor",
+      "allergia"
+    ]
+  },
+  {
+    "id": "nutritionist",
+    "group": "professional",
+    "icon": "🥗",
+    "color": "#8bc34a",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "nutrizion",
+      "dieta",
+      "calorie",
+      "proteine",
+      "carboidrat",
+      "vitamin",
+      "alimentazione",
+      "perdere peso",
+      "dimagrire",
+      "integrator",
+      "macronutrient",
+      "nutrition",
+      "intolleranz",
+      "menu settimanale"
+    ]
+  },
+  {
+    "id": "trainer",
+    "group": "professional",
+    "icon": "🏋️",
+    "color": "#ff6b35",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "allenamento",
+      "palestra",
+      "esercizi",
+      "massa muscolare",
+      "cardio",
+      "scheda di allenamento",
+      "stretching",
+      "personal trainer",
+      "workout",
+      "corsa",
+      "ipertrofia",
+      "mobilit",
+      "squat",
+      "addominali"
+    ]
+  },
+  {
+    "id": "psychologist",
+    "group": "professional",
+    "icon": "🧠",
+    "color": "#a78bfa",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "psicolog",
+      "ansia",
+      "stress",
+      "autostima",
+      "relazione di coppia",
+      "motivazione",
+      "emozion",
+      "depressione",
+      "terapia psicolog",
+      "benessere mentale",
+      "mindfulness",
+      "burnout",
+      "anxiety",
+      "attacchi di panico"
+    ]
+  },
+  {
+    "id": "veterinarian",
+    "group": "professional",
+    "icon": "🐾",
+    "color": "#14b8a6",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "veterinari",
+      "cane",
+      "gatto",
+      "animale domestico",
+      "vaccino animale",
+      "cucciolo",
+      "pet ",
+      "pulci",
+      "addestramento",
+      "mangime",
+      "criceto",
+      "coniglio",
+      "pappagallo"
+    ]
+  },
+  {
+    "id": "dentist-info",
+    "group": "professional",
+    "icon": "🦷",
+    "color": "#4cc9f0",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "dent",
+      "denti",
+      "carie",
+      "gengiv",
+      "apparecchio",
+      "igiene orale",
+      "ortodonz",
+      "tooth",
+      "teeth",
+      "cavity",
+      "gum",
+      "braces"
+    ]
+  },
+  {
+    "id": "physiotherapist",
+    "group": "professional",
+    "icon": "🦴",
+    "color": "#7bd389",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "fisioterap",
+      "postura",
+      "schiena",
+      "cervicale",
+      "tendin",
+      "distorsion",
+      "riabilit",
+      "mal di schiena",
+      "physio",
+      "posture",
+      "back pain",
+      "rehab",
+      "sprain"
+    ]
+  },
+  {
+    "id": "pharmacy-info",
+    "group": "professional",
+    "icon": "💊",
+    "color": "#f06a6a",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "farmac",
+      "medicinal",
+      "foglietto",
+      "controindicazion",
+      "effetti collaterali",
+      "posologia",
+      "integrator",
+      "pharmacy",
+      "medicine",
+      "side effects",
+      "leaflet",
+      "supplement"
+    ]
+  },
+  {
+    "id": "pet-behaviorist",
+    "group": "professional",
+    "icon": "🐕",
+    "color": "#a5d6a7",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "cane",
+      "gatto",
+      "educazione cinofila",
+      "comportamento animale",
+      "cucciolo",
+      "guinzaglio",
+      "abbaia",
+      "graffia",
+      "pet",
+      "dog",
+      "cat",
+      "puppy",
+      "training",
+      "behavior"
+    ]
+  },
+  {
+    "id": "parenting",
+    "group": "professional",
+    "icon": "👶",
+    "color": "#f48fb1",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "figli",
+      "bambino",
+      "neonato",
+      "genitor",
+      "svezzamento",
+      "sonno del bambino",
+      "capricci",
+      "adolescent",
+      "scuola",
+      "children",
+      "baby",
+      "parenting",
+      "toddler",
+      "teenager",
+      "weaning"
+    ]
+  },
+  {
+    "id": "senior-care",
+    "group": "professional",
+    "icon": "👵",
+    "color": "#b0bec5",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "anziani",
+      "anziano",
+      "assistenza",
+      "badante",
+      "caduta",
+      "demenza",
+      "autonomia",
+      "pensione",
+      "invalidità",
+      "elderly",
+      "caregiver",
+      "dementia",
+      "senior",
+      "retirement"
+    ]
+  }
+]

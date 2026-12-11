@@ -38,6 +38,12 @@ impl Registry {
     }
 
     pub fn from_document(bytes: &[u8]) -> RegistryResult<Self> {
+        let mut registry = Self::new();
+        registry.merge_document(bytes)?;
+        Ok(registry)
+    }
+
+    pub fn merge_document(&mut self, bytes: &[u8]) -> RegistryResult<usize> {
         if bytes.len() > MAX_DOCUMENT_BYTES {
             return Err(RegistryError::TooLarge);
         }
@@ -45,11 +51,18 @@ impl Registry {
         if document.schema != DOCUMENT_SCHEMA || document.capabilities.len() > MAX_CAPABILITIES {
             return Err(RegistryError::Invalid("document"));
         }
-        let mut registry = Self::new();
-        for contract in document.capabilities {
-            registry.insert(contract)?;
+        if let Some(clash) = document
+            .capabilities
+            .iter()
+            .find(|c| self.contracts.contains_key(&c.id))
+        {
+            return Err(RegistryError::Duplicate(clash.id.clone()));
         }
-        Ok(registry)
+        let added = document.capabilities.len();
+        for contract in document.capabilities {
+            self.insert(contract)?;
+        }
+        Ok(added)
     }
 
     pub fn insert(&mut self, mut contract: Contract) -> RegistryResult<u64> {

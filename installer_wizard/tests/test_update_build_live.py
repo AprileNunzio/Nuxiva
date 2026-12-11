@@ -14,6 +14,7 @@ for p in (str(_ROOT), str(_ROOT / "installer_wizard"), str(_ROOT / "installer_wi
 
 from agenti.update_center.build_live import estimate, parse
 from agenti.update_center.build_live.tracker import FORGET_AFTER, BuildLive
+from tests.language_bundle import dictionary
 
 WEB = _ROOT / "installer_wizard" / "web"
 LIB_BUILD = _ROOT / "scripts" / "os" / "lib_build.sh"
@@ -175,7 +176,7 @@ class DisplayTests(unittest.TestCase):
         keys |= {"upl_pkg_" + p.replace("-", "_") for p in re.findall(r'"(nuxiva-[a-z]+)"', source)}
         self.assertGreater(len(keys), 20)
         for lang in ("it", "en", "fr", "es"):
-            data = json.loads((WEB / "display" / "language" / f"{lang}.json").read_text(encoding="utf-8"))["dictionary"]
+            data = dictionary(WEB / "display" / "language" / f"{lang}.json")
             self.assertFalse(keys - data.keys(), lang)
 
     def test_screen_loads_the_live_panel(self):

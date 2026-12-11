@@ -1,0 +1,67 @@
+{
+ "audit_seal": [
+  {
+   "args": [
+    "0000000000000000000000000000000000000000000000000000000000000000",
+    1,
+    101,
+    "admin",
+    "pc-1",
+    "pair.approve",
+    "ok"
+   ],
+   "expect": {
+    "action": "pair.approve",
+    "actor": "admin",
+    "detail": "ok",
+    "hash": "6b0f419d6fe48d134e1f1d299c07e9b5e58ddc29a4cf9ada8b6a9339b5f8e2df",
+    "node": "pc-1",
+    "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+    "seq": 1,
+    "ts": 101
+   }
+  },
+  {
+   "args": [
+    "6b0f419d6fe48d134e1f1d299c07e9b5e58ddc29a4cf9ada8b6a9339b5f8e2df",
+    2,
+    102,
+    "admin",
+    "pc-1",
+    "profile.set",
+    "second_server"
+   ],
+   "expect": {
+    "action": "profile.set",
+    "actor": "admin",
+    "detail": "second_server",
+    "hash": "53ee841b03a5e7c5d5cda05e74ecac8d81e3183c61f9ad5024d2be9544410151",
+    "node": "pc-1",
+    "prev": "6b0f419d6fe48d134e1f1d299c07e9b5e58ddc29a4cf9ada8b6a9339b5f8e2df",
+    "seq": 2,
+    "ts": 102
+   }
+  },
+  {
+   "args": [
+    "53ee841b03a5e7c5d5cda05e74ecac8d81e3183c61f9ad5024d2be9544410151",
+    3,
+    103,
+    "a\nb",
+    "n",
+    "x",
+    "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+   ],
+   "expect": {
+    "action": "x",
+    "actor": "ab",
+    "detail": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "hash": "8b97cf64cf72744e72505a4ec9522a607329e804c209e2ed29de27ffd956bbfb",
+    "node": "n",
+    "prev": "53ee841b03a5e7c5d5cda05e74ecac8d81e3183c61f9ad5024d2be9544410151",
+    "seq": 3,
+    "ts": 103
+   }
+  }
+ ]
+}

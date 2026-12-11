@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "camsense_list",
+   "version": 1,
+   "origin": "local",
+   "summary": "List virtual sensors based on cameras.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "camsense_state",
+   "version": 1,
+   "origin": "local",
+   "summary": "Tell the state of a camera based sensor such as an open door.",
+   "inputs": [
+    {
+     "name": "sensor",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "camsense_create",
+   "version": 1,
+   "origin": "local",
+   "summary": "Create a camera sensor over an image zone.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "camera",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "x",
+     "ty": "number",
+     "required": false
+    },
+    {
+     "name": "y",
+     "ty": "number",
+     "required": false
+    },
+    {
+     "name": "w",
+     "ty": "number",
+     "required": false
+    },
+    {
+     "name": "h",
+     "ty": "number",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "camsense_learn",
+   "version": 1,
+   "origin": "local",
+   "summary": "Teach a camera sensor what a state looks like from the current image.",
+   "inputs": [
+    {
+     "name": "sensor",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "label",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

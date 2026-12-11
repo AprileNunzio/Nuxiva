@@ -1,8 +1,6 @@
-import json
 import logging
 import re
 from functools import lru_cache
-from pathlib import Path
 
 from state import store
 
@@ -104,13 +102,8 @@ ROLE_EXPERTS: dict[str, tuple[str, ...]] = {
 
 @lru_cache(maxsize=1)
 def _expert_catalog() -> tuple[tuple[str, tuple[str, ...]], ...]:
-    path = Path(__file__).resolve().parents[1] / "experts" / "catalog.json"
-    if not path.is_file():
-        return ()
-    try:
-        items = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return ()
+    from agenti.experts import templates
+    items = templates.catalog_rows()
     entries: list[tuple[str, tuple[str, ...]]] = []
     for item in items if isinstance(items, list) else []:
         if not isinstance(item, dict):

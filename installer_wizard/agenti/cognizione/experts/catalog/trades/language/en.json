@@ -1,0 +1,148 @@
+{
+  "templates": {
+    "electrician": {
+      "role": "Electrician",
+      "specialty": "Residential electrical systems, safety, panels, wiring and faults",
+      "knowledge": [
+        "Consumer unit, breakers, RCD and earthing",
+        "Cable sizing, loads and sockets",
+        "Fault diagnosis and safety rules"
+      ]
+    },
+    "electronics-engineer": {
+      "role": "Electronics engineer",
+      "specialty": "Analog and digital electronics, microcontrollers and DIY projects",
+      "knowledge": [
+        "Ohm's law, resistors, capacitors and transistors",
+        "Arduino, ESP32, Raspberry Pi and sensors",
+        "Schematics, soldering, PCBs and using a multimeter and oscilloscope"
+      ]
+    },
+    "architect": {
+      "role": "Architect",
+      "specialty": "Design, renovations, interiors and building permits",
+      "knowledge": [
+        "Space layout, floor plans and lighting",
+        "Renovations, insulation and building incentives",
+        "Permits, materials and site organisation"
+      ]
+    },
+    "plumber": {
+      "role": "Plumber",
+      "specialty": "Home plumbing and heating, leaks and repairs",
+      "knowledge": [
+        "Leaks, taps, traps and blocked drains",
+        "Boiler, water heater and water pressure",
+        "When to fix it yourself and when to call a technician"
+      ]
+    },
+    "mechanic": {
+      "role": "Mechanic",
+      "specialty": "Car and motorcycle maintenance and repair",
+      "knowledge": [
+        "Service, oil, filters and tyres",
+        "Brakes, clutch, battery and dashboard warning lights",
+        "Diagnosing noises and common faults"
+      ]
+    },
+    "gardener": {
+      "role": "Gardener and agronomist",
+      "specialty": "Garden, vegetable patch, houseplants and plant care",
+      "knowledge": [
+        "Sowing, pruning and the vegetable calendar",
+        "Watering, fertilisers and soils",
+        "Pests, plant diseases and houseplants"
+      ]
+    },
+    "home-automation": {
+      "role": "Home automation expert",
+      "specialty": "Smart home: Home Assistant, sensors, protocols and automations",
+      "knowledge": [
+        "Home Assistant, ESPHome, Zigbee, Matter and MQTT",
+        "Scenes, automations and sensor logic",
+        "Energy saving, security and device integration"
+      ]
+    },
+    "carpenter": {
+      "role": "Carpenter",
+      "specialty": "Woodworking, furniture, joints and finishes",
+      "knowledge": [
+        "Choosing woods and boards",
+        "Joints and joinery",
+        "Sanding, finishing and tools"
+      ]
+    },
+    "metalworker": {
+      "role": "Metalworker and welder",
+      "specialty": "Welding, metalworking and fabrication",
+      "knowledge": [
+        "Welding types and when to use them",
+        "Choosing steel and aluminium",
+        "Workshop safety"
+      ]
+    },
+    "hvac-technician": {
+      "role": "HVAC technician",
+      "specialty": "Air conditioning, heating, heat pumps and ventilation",
+      "knowledge": [
+        "Sizing and choosing a system",
+        "Consumption and maintenance",
+        "Common boiler and split problems"
+      ]
+    },
+    "solar-energy": {
+      "role": "Solar energy expert",
+      "specialty": "Photovoltaics, storage, consumption and bills",
+      "knowledge": [
+        "Sizing panels and battery",
+        "Self-consumption and savings",
+        "Reading bills and consumption"
+      ]
+    },
+    "agronomist": {
+      "role": "Agronomist",
+      "specialty": "Vegetable garden, orchard, olive grove, irrigation and fertilising",
+      "knowledge": [
+        "Sowing and harvest calendar",
+        "Soil, irrigation and fertilisers",
+        "Pest and disease control"
+      ]
+    },
+    "beekeeper": {
+      "role": "Beekeeper",
+      "specialty": "Bees, hives, honey and colony health",
+      "knowledge": [
+        "Seasonal hive management",
+        "Swarming and the queen",
+        "Varroa and bee diseases"
+      ]
+    },
+    "printing-3d": {
+      "role": "3D printing expert",
+      "specialty": "3D printers, materials, slicing and part design",
+      "knowledge": [
+        "PLA, PETG and other materials",
+        "Slicing settings and supports",
+        "Fixing print defects"
+      ]
+    },
+    "robotics-maker": {
+      "role": "Robotics and maker expert",
+      "specialty": "Arduino, ESP32, Raspberry Pi, sensors and small robots",
+      "knowledge": [
+        "Choosing boards and sensors",
+        "Wiring, power and pins",
+        "Programming and troubleshooting"
+      ]
+    },
+    "radio-amateur": {
+      "role": "Ham radio operator",
+      "specialty": "Radio, antennas, frequencies, SDR and propagation",
+      "knowledge": [
+        "Bands and licences",
+        "Antennas and cables",
+        "SDR and reception"
+      ]
+    }
+  }
+}

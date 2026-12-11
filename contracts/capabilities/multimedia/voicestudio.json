@@ -1,0 +1,113 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "studio_voices",
+   "version": 1,
+   "origin": "local",
+   "summary": "List voices created in the voice studio.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "transcribe_audio",
+   "version": 1,
+   "origin": "local",
+   "summary": "Transcribe an audio or video file into text.",
+   "inputs": [
+    {
+     "name": "path",
+     "ty": "file",
+     "required": true
+    },
+    {
+     "name": "language",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read",
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "speak_to_file",
+   "version": 1,
+   "origin": "local",
+   "summary": "Read a text or document aloud with a studio voice and save the audio file.",
+   "inputs": [
+    {
+     "name": "text",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "path",
+     "ty": "file",
+     "required": false
+    },
+    {
+     "name": "voice",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "name",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "studio_design_voice",
+   "version": 1,
+   "origin": "local",
+   "summary": "Invent a new studio voice from a description.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "description",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

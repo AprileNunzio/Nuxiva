@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "fluid_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Check a hydraulic circuit with real calculations: cylinder force and speed, line velocity and pressure drop, pump power.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

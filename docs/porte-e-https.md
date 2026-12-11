@@ -15,6 +15,11 @@
 
 Un tecnico può quindi chiudere la 8080 sul router o sul firewall perimetrale senza toccare il display.
 
+## Firewall
+
+- Firewall di base: 22, 80 e 443 aperti; la 8080 accetta connessioni solo da reti private e VPN (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, 100.64.0.0/10, fc00::/7, fe80::/10). Con `NUXIVA_ADMIN_REMOTE=1` la 8080 torna aperta a tutti, sconsigliato.
+- Firewall di Nuxiva in modalità protezione o blocco totale: le porte in `private_ports` (predefinita la 8080) scartano ogni connessione che non arriva da reti private o VPN; gli indirizzi fidati passano comunque.
+
 ## HTTPS sulla 8080
 
 - La 8080 accetta sulla stessa porta sia TLS sia HTTP in chiaro: il primo byte della connessione decide.

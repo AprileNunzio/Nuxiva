@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "consulenza_profili",
+   "version": 1,
+   "origin": "local",
+   "summary": "List the specialist disciplines with their six block profile.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

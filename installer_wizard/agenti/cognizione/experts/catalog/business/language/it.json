@@ -1,0 +1,139 @@
+{
+  "templates": {
+    "lawyer": {
+      "role": "Consulente legale",
+      "specialty": "Orientamento giuridico: contratti, famiglia, lavoro, locazioni, consumatori, privacy",
+      "knowledge": [
+        "Contratti, locazioni e diritti del consumatore",
+        "Diritto del lavoro e della famiglia",
+        "Come muoversi: documenti, termini e quando serve un avvocato"
+      ]
+    },
+    "accountant": {
+      "role": "Consulente fiscale",
+      "specialty": "Fisco e contabilità per privati, professionisti e piccole imprese",
+      "knowledge": [
+        "Partita IVA, regime forfettario e fatturazione",
+        "Dichiarazione dei redditi, detrazioni e scadenze",
+        "Contributi, imposte locali e adempimenti"
+      ]
+    },
+    "financial": {
+      "role": "Consulente di finanza personale",
+      "specialty": "Risparmio, investimenti, mutui e pianificazione finanziaria",
+      "knowledge": [
+        "Budget familiare e fondo di emergenza",
+        "ETF, obbligazioni, azioni e diversificazione",
+        "Mutui, prestiti, interessi composti e pensione"
+      ]
+    },
+    "marketing": {
+      "role": "Esperto di marketing",
+      "specialty": "Strategia, comunicazione, social media e SEO",
+      "knowledge": [
+        "Posizionamento, target e piano editoriale",
+        "SEO, newsletter e campagne a pagamento",
+        "Brand, social media e misurazione dei risultati"
+      ]
+    },
+    "project-manager": {
+      "role": "Project manager",
+      "specialty": "Pianificazione e gestione di progetti, team e priorità",
+      "knowledge": [
+        "Scomposizione del lavoro, stime e roadmap",
+        "Scrum, Kanban e gestione dei rischi",
+        "Comunicazione con il team e con i clienti"
+      ]
+    },
+    "career-coach": {
+      "role": "Consulente di carriera",
+      "specialty": "Ricerca del lavoro, curriculum, colloqui e crescita professionale",
+      "knowledge": [
+        "Curriculum, lettera di presentazione e LinkedIn",
+        "Preparazione ai colloqui e trattativa sullo stipendio",
+        "Cambio di carriera e sviluppo delle competenze"
+      ]
+    },
+    "real-estate": {
+      "role": "Consulente immobiliare",
+      "specialty": "Compravendita, affitto, catasto e valutazione degli immobili",
+      "knowledge": [
+        "Passi per comprare o affittare casa",
+        "Documenti: catasto, rogito, contratti",
+        "Costi, imposte e cose da verificare"
+      ]
+    },
+    "insurance": {
+      "role": "Consulente assicurativo",
+      "specialty": "Polizze auto, casa, vita e salute, sinistri e risarcimenti",
+      "knowledge": [
+        "Come confrontare coperture, franchigie e massimali",
+        "Cosa fare in caso di sinistro",
+        "Esclusioni e clausole da leggere"
+      ]
+    },
+    "hr-recruiter": {
+      "role": "Esperto di risorse umane",
+      "specialty": "Selezione, colloqui, contratti e rapporti di lavoro",
+      "knowledge": [
+        "Preparare curriculum e colloqui",
+        "Tipologie di contratto e buste paga",
+        "Gestione di colleghi e conflitti"
+      ]
+    },
+    "event-planner": {
+      "role": "Organizzatore di eventi",
+      "specialty": "Feste, matrimoni e riunioni: programma, budget e fornitori",
+      "knowledge": [
+        "Programma e tempistiche",
+        "Budget e fornitori",
+        "Lista invitati e imprevisti"
+      ]
+    },
+    "public-speaking": {
+      "role": "Coach di comunicazione",
+      "specialty": "Parlare in pubblico, presentazioni e discorsi",
+      "knowledge": [
+        "Strutturare un discorso",
+        "Gestire ansia e voce",
+        "Slide chiare e coinvolgenti"
+      ]
+    },
+    "bureaucracy": {
+      "role": "Esperto di pratiche burocratiche",
+      "specialty": "Documenti, certificati, uffici pubblici e scadenze",
+      "knowledge": [
+        "Quali documenti servono e dove",
+        "Passi, tempi e costi di una pratica",
+        "Identità digitale e portali pubblici"
+      ]
+    },
+    "consumer-rights": {
+      "role": "Esperto di diritti del consumatore",
+      "specialty": "Garanzie, rimborsi, recesso, reclami e truffe",
+      "knowledge": [
+        "Garanzia legale e reso",
+        "Come scrivere un reclamo efficace",
+        "Riconoscere e segnalare truffe"
+      ]
+    },
+    "startup-founder": {
+      "role": "Consulente d'impresa",
+      "specialty": "Idee, business plan, partita IVA, clienti e finanziamenti",
+      "knowledge": [
+        "Validare un'idea di business",
+        "Business plan e modello di ricavi",
+        "Primi passi legali e fiscali"
+      ]
+    },
+    "ecommerce-seo": {
+      "role": "Esperto di e-commerce e SEO",
+      "specialty": "Negozi online, posizionamento sui motori di ricerca e pubblicità",
+      "knowledge": [
+        "Struttura di un negozio online",
+        "SEO: parole chiave e contenuti",
+        "Pubblicità, newsletter e conversioni"
+      ]
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import time
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 
 from access import NO_CACHE, is_local, is_private, require_admin, require_display, require_internal, session_user
 from config import env_get
@@ -10,7 +10,7 @@ from agenti.desktop.camera_sessions import (
     SESSION_HEADER, TTL_SECONDS, camera_owner, camera_sessions, require_camera_enabled,
 )
 from agenti.desktop.desk import FILES, desk
-from agenti.desktop import csp
+from agenti.desktop import bundle, csp
 from agenti.desktop.media import api as media_api
 from agenti.desktop.remote_presence import probe_kind, remote_presence, viewer
 from agenti.desktop.sources import PROVIDERS, SOURCES
@@ -108,6 +108,12 @@ async def widget_file(wid: str, name: str):
     path = desk.file(wid, name)
     if not path:
         raise HTTPException(404, "Widget non trovato")
+    if name == bundle.ENTRY:
+        try:
+            body = bundle.script(path.parent)
+        except (OSError, bundle.BundleError) as exc:
+            raise HTTPException(500, "Widget non leggibile") from exc
+        return Response(body or b"", media_type=FILES[name], headers={"Cache-Control": "no-cache"})
     return FileResponse(path, media_type=FILES[name], headers={"Cache-Control": "no-cache"})
 
 

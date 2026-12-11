@@ -1,0 +1,436 @@
+{
+ "category": "sviluppo",
+ "apps": [
+  {
+   "id": "jq",
+   "name": "jq",
+   "category": "sviluppo",
+   "license": "MIT",
+   "homepage": "https://jqlang.github.io/jq",
+   "summary": "Interrogazione e trasformazione di JSON",
+   "guide": "jq '.chiave[] | select(.x>1)' file.json.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "jq"
+   },
+   "binary": "jq",
+   "dependencies": []
+  },
+  {
+   "id": "kdevelop",
+   "name": "KDevelop",
+   "category": "sviluppo",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://kdevelop.org",
+   "summary": "IDE per C, C++, Python e PHP",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 805,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "kdevelop"
+   },
+   "binary": "kdevelop",
+   "dependencies": [
+    "kdevelop-data",
+    "kdevelop512-libs",
+    "kinit",
+    "qml-module-qtquick-controls",
+    "qml-module-qtquick-layouts",
+    "qml-module-qtquick-window2",
+    "qml-module-qtquick-xmllistmodel",
+    "qml-module-qtquick2"
+   ]
+  },
+  {
+   "id": "lua5_4",
+   "name": "Lua",
+   "category": "sviluppo",
+   "license": "MIT",
+   "homepage": "https://www.lua.org",
+   "summary": "Linguaggio leggero incorporabile",
+   "guide": "lua5.4 script.lua.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "lua5.4"
+   },
+   "binary": "lua5.4",
+   "dependencies": []
+  },
+  {
+   "id": "make",
+   "name": "GNU Make",
+   "category": "sviluppo",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.gnu.org/software/make",
+   "summary": "Automazione della compilazione",
+   "guide": "make; make -j$(nproc); make clean.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "make"
+   },
+   "binary": "make",
+   "dependencies": []
+  },
+  {
+   "id": "maven",
+   "name": "Apache Maven",
+   "category": "sviluppo",
+   "license": "Apache-2.0",
+   "homepage": "https://maven.apache.org",
+   "summary": "Build e dipendenze per progetti Java",
+   "guide": "mvn clean package; mvn test.",
+   "requires": {
+    "disk_mb": 210,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "maven"
+   },
+   "binary": "mvn",
+   "dependencies": [
+    "default-jre-headless"
+   ]
+  },
+  {
+   "id": "mercurial",
+   "name": "Mercurial",
+   "category": "sviluppo",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.mercurial-scm.org",
+   "summary": "Controllo di versione distribuito",
+   "guide": "hg init, add, commit, log.",
+   "requires": {
+    "disk_mb": 15,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "mercurial"
+   },
+   "binary": "hg",
+   "dependencies": [
+    "mercurial-common"
+   ]
+  },
+  {
+   "id": "meson",
+   "name": "Meson",
+   "category": "sviluppo",
+   "license": "Apache-2.0",
+   "homepage": "https://mesonbuild.com",
+   "summary": "Sistema di build moderno",
+   "guide": "meson setup build; meson compile -C build; meson test -C build.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "meson"
+   },
+   "binary": "meson",
+   "dependencies": [
+    "ninja-build",
+    "python3-setuptools"
+   ]
+  },
+  {
+   "id": "nano",
+   "name": "GNU nano",
+   "category": "sviluppo",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.nano-editor.org",
+   "summary": "Editor di testo semplice da terminale",
+   "guide": "Interattivo da terminale.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "nano"
+   },
+   "binary": "nano",
+   "dependencies": []
+  },
+  {
+   "id": "neovim",
+   "name": "Neovim",
+   "category": "sviluppo",
+   "license": "Apache-2.0",
+   "homepage": "https://neovim.io",
+   "summary": "Editor di testo modale estendibile",
+   "guide": "nvim -es -u NONE -c \"comandi\" file per modifiche in batch; nvim --headless.",
+   "requires": {
+    "disk_mb": 30,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "neovim"
+   },
+   "binary": "nvim",
+   "dependencies": [
+    "neovim-runtime",
+    "lua-luv"
+   ]
+  },
+  {
+   "id": "ninja_build",
+   "name": "Ninja",
+   "category": "sviluppo",
+   "license": "Apache-2.0",
+   "homepage": "https://ninja-build.org",
+   "summary": "Sistema di build veloce",
+   "guide": "ninja -C build.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "ninja-build"
+   },
+   "binary": "ninja",
+   "dependencies": []
+  },
+  {
+   "id": "nodejs",
+   "name": "Node.js",
+   "category": "sviluppo",
+   "license": "MIT",
+   "homepage": "https://nodejs.org",
+   "summary": "Esecuzione di JavaScript lato server",
+   "guide": "node script.js; npm init e npm install per i pacchetti.",
+   "requires": {
+    "disk_mb": 55,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "nodejs"
+   },
+   "binary": "node",
+   "dependencies": []
+  },
+  {
+   "id": "npm",
+   "name": "npm",
+   "category": "sviluppo",
+   "license": "Artistic-2.0",
+   "homepage": "https://www.npmjs.com",
+   "summary": "Gestore dei pacchetti JavaScript",
+   "guide": "npm install, npm run build, npm test.",
+   "requires": {
+    "disk_mb": 90,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "npm"
+   },
+   "binary": "npm",
+   "dependencies": [
+    "node-abbrev",
+    "node-agent-base",
+    "node-aproba",
+    "node-archy",
+    "node-base64-js",
+    "node-binary-extensions",
+    "node-cacache",
+    "node-chalk"
+   ]
+  },
+  {
+   "id": "perl",
+   "name": "Perl",
+   "category": "sviluppo",
+   "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+   "homepage": "https://www.perl.org",
+   "summary": "Linguaggio per elaborazione di testo",
+   "guide": "perl -ne 'print if /x/' file.",
+   "requires": {
+    "disk_mb": 50,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "perl"
+   },
+   "binary": "perl",
+   "dependencies": [
+    "perl-modules-5.38"
+   ]
+  },
+  {
+   "id": "php_cli",
+   "name": "PHP (CLI)",
+   "category": "sviluppo",
+   "license": "PHP-3.01",
+   "homepage": "https://www.php.net",
+   "summary": "Linguaggio per applicazioni web",
+   "guide": "php script.php; php -S 127.0.0.1:8000 per un server di prova.",
+   "requires": {
+    "disk_mb": 15,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "php-cli"
+   },
+   "binary": "php",
+   "dependencies": [
+    "php8.3-cli"
+   ]
+  },
+  {
+   "id": "pipx",
+   "name": "pipx",
+   "category": "sviluppo",
+   "license": "MIT",
+   "homepage": "https://pipx.pypa.io",
+   "summary": "Installazione isolata di applicazioni Python",
+   "guide": "pipx install pacchetto installa un programma Python nel suo ambiente.",
+   "requires": {
+    "disk_mb": 10,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "pipx"
+   },
+   "binary": "pipx",
+   "dependencies": [
+    "python3-venv",
+    "python3-argcomplete",
+    "python3-packaging",
+    "python3-platformdirs",
+    "python3-tomli",
+    "python3-userpath"
+   ]
+  },
+  {
+   "id": "podman",
+   "name": "Podman",
+   "category": "sviluppo",
+   "license": "Apache-2.0",
+   "homepage": "https://podman.io",
+   "summary": "Container senza demone e senza privilegi di root",
+   "guide": "podman run --rm immagine; compatibile con i comandi Docker.",
+   "requires": {
+    "disk_mb": 50,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "podman"
+   },
+   "binary": "podman",
+   "dependencies": [
+    "conmon",
+    "crun",
+    "golang-github-containers-common"
+   ]
+  },
+  {
+   "id": "python3",
+   "name": "Python 3",
+   "category": "sviluppo",
+   "license": "Python-2.0",
+   "homepage": "https://www.python.org",
+   "summary": "Linguaggio di programmazione generale",
+   "guide": "python3 script.py; python3 -m venv .venv per ambienti isolati; pip dentro il venv.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "python3"
+   },
+   "binary": "python3",
+   "dependencies": []
+  },
+  {
+   "id": "python3_pip",
+   "name": "pip",
+   "category": "sviluppo",
+   "license": "MIT",
+   "homepage": "https://pip.pypa.io",
+   "summary": "Gestore dei pacchetti Python",
+   "guide": "Usa un ambiente virtuale: python3 -m venv .venv && .venv/bin/pip install pacchetto.",
+   "requires": {
+    "disk_mb": 10,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "python3-pip"
+   },
+   "binary": "pip3",
+   "dependencies": [
+    "python3-setuptools",
+    "python3-wheel"
+   ]
+  },
+  {
+   "id": "qemu_system",
+   "name": "QEMU",
+   "category": "sviluppo",
+   "license": "GPL-2.0-only",
+   "homepage": "https://www.qemu.org",
+   "summary": "Emulazione e virtualizzazione di computer",
+   "guide": "qemu-system-x86_64 -m 2G -hda disco.img -cdrom iso; -nographic per terminale.",
+   "requires": {
+    "disk_mb": 85,
+    "ram_mb": 2048
+   },
+   "install": {
+    "method": "apt",
+    "package": "qemu-system-x86"
+   },
+   "binary": "qemu-system-x86_64",
+   "dependencies": [
+    "qemu-system-common",
+    "qemu-system-data",
+    "seabios",
+    "ipxe-qemu"
+   ]
+  },
+  {
+   "id": "ripgrep",
+   "name": "ripgrep",
+   "category": "sviluppo",
+   "license": "Unlicense",
+   "homepage": "https://github.com/BurntSushi/ripgrep",
+   "summary": "Ricerca veloce nel codice",
+   "guide": "rg \"testo\" cartella; -t py per tipo; --json per output strutturato.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "ripgrep"
+   },
+   "binary": "rg",
+   "dependencies": []
+  }
+ ]
+}

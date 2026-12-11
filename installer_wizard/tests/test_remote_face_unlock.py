@@ -1,5 +1,4 @@
 import importlib.util
-import json
 import re
 import unittest
 from pathlib import Path
@@ -14,6 +13,7 @@ from agenti.desktop.remote_presence import (
     liveness_for, probe_kind,
     OUTCOMES, TTL_SECONDS, RemotePresence, judge, probe_session, viewer,
 )
+from tests.language_bundle import dictionary
 
 ROOT = Path(__file__).resolve().parents[1]
 VISION = ROOT / "agenti" / "percezione" / "vision"
@@ -230,7 +230,7 @@ class ProbeTextsTest(unittest.TestCase):
         keys = set(re.findall(r'"(remote_media_probe_[a-z_]+)"', script + panel))
         keys |= {f"remote_media_probe_{outcome}" for outcome in OUTCOMES | {"unavailable"}}
         for language in ("it", "en", "fr", "es"):
-            texts = json.loads((DISPLAY / "language" / f"{language}.json").read_text(encoding="utf-8"))["dictionary"]
+            texts = dictionary(DISPLAY / "language" / f"{language}.json")
             self.assertEqual(sorted(keys - texts.keys()), [], language)
             self.assertIn("{{name}}", texts["remote_media_probe_matched"], language)
 

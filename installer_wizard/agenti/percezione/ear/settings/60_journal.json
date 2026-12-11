@@ -1,0 +1,87 @@
+[
+  {
+    "key": "NUXIVA_EAR_JOURNAL",
+    "label": "Registro di tutto ciò che sente",
+    "type": "select",
+    "default": "1",
+    "apply": [
+      "ear"
+    ],
+    "options": [
+      {
+        "value": "1",
+        "label": "Attivo (testo e voce cifrati)"
+      },
+      {
+        "value": "0",
+        "label": "Disattivato"
+      }
+    ],
+    "help": "Salva ogni frase capita con chi l'ha detta, così nell'app Registro ascolto puoi correggerla e migliorare il riconoscimento. Testo e audio sono cifrati sul dispositivo."
+  },
+  {
+    "key": "NUXIVA_EAR_JOURNAL_AUDIO",
+    "label": "Conserva anche l'audio delle frasi",
+    "type": "select",
+    "default": "1",
+    "apply": [
+      "ear"
+    ],
+    "options": [
+      {
+        "value": "1",
+        "label": "Sì (serve per riascoltare e correggere la voce)"
+      },
+      {
+        "value": "0",
+        "label": "No, solo testo"
+      }
+    ]
+  },
+  {
+    "key": "NUXIVA_EAR_JOURNAL_FULL",
+    "label": "Trascrivi per intero anche le frasi non rivolte all'assistente",
+    "type": "select",
+    "default": "1",
+    "apply": [
+      "ear"
+    ],
+    "options": [
+      {
+        "value": "1",
+        "label": "Sì (quando il PC è libero)"
+      },
+      {
+        "value": "0",
+        "label": "No, solo l'inizio"
+      }
+    ]
+  },
+  {
+    "key": "NUXIVA_EAR_JOURNAL_DAYS",
+    "label": "Giorni di conservazione del registro",
+    "type": "number",
+    "default": "14",
+    "apply": [
+      "ear"
+    ]
+  },
+  {
+    "key": "NUXIVA_EAR_JOURNAL_AUDIO_DAYS",
+    "label": "Giorni di conservazione dell'audio",
+    "type": "number",
+    "default": "3",
+    "apply": [
+      "ear"
+    ]
+  },
+  {
+    "key": "NUXIVA_EAR_JOURNAL_MAX_MB",
+    "label": "Spazio massimo per l'audio del registro (MB)",
+    "type": "number",
+    "default": "300",
+    "apply": [
+      "ear"
+    ]
+  }
+]

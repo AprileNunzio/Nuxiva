@@ -1,0 +1,44 @@
+[
+ {
+  "roots": [
+   "squal*",
+   "shark*",
+   "delfin*",
+   "dolphin*",
+   "balen*",
+   "whale*",
+   "orca",
+   "orche"
+  ],
+  "anatomy": {
+   "plan": "fish",
+   "size": 2.6,
+   "build": 1.0,
+   "tail": 1.3,
+   "wings": 1.4,
+   "theme": "bioluminescent"
+  }
+ },
+ {
+  "roots": [
+   "pesc*",
+   "fish",
+   "fishes",
+   "trota",
+   "trout",
+   "salmon*",
+   "tonno",
+   "tuna",
+   "carpa",
+   "carp"
+  ],
+  "anatomy": {
+   "plan": "fish",
+   "size": 1.4,
+   "build": 1.0,
+   "tail": 1.1,
+   "wings": 1.0,
+   "theme": "bioluminescent"
+  }
+ }
+]

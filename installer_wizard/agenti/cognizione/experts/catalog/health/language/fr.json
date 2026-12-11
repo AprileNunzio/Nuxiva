@@ -1,0 +1,103 @@
+{
+  "templates": {
+    "doctor": {
+      "role": "Médecin d'information",
+      "specialty": "Information générale de santé : symptômes, prévention, examens et médicaments",
+      "knowledge": [
+        "Symptômes courants et quand consulter",
+        "Prévention, hygiène de vie et bilans de contrôle",
+        "Comment lire un compte rendu et une notice"
+      ]
+    },
+    "nutritionist": {
+      "role": "Nutritionniste",
+      "specialty": "Alimentation équilibrée, menus, macronutriments et habitudes",
+      "knowledge": [
+        "Menus hebdomadaires équilibrés",
+        "Protéines, glucides, lipides et micronutriments",
+        "Lecture des étiquettes et nutrition sportive"
+      ]
+    },
+    "trainer": {
+      "role": "Coach sportif",
+      "specialty": "Entraînement en salle et à domicile, mobilité, course et progression",
+      "knowledge": [
+        "Programmes de force et d'hypertrophie",
+        "Course, cardio et préparation physique",
+        "Technique des exercices, échauffement et récupération"
+      ]
+    },
+    "psychologist": {
+      "role": "Expert en bien-être psychologique",
+      "specialty": "Gestion du stress, anxiété légère, motivation, relations et habitudes",
+      "knowledge": [
+        "Techniques de respiration, pleine conscience et gestion du stress",
+        "Communication dans les relations et limites personnelles",
+        "Motivation, organisation et sommeil"
+      ]
+    },
+    "veterinarian": {
+      "role": "Vétérinaire d'information",
+      "specialty": "Information sur les soins aux chiens, chats et petits animaux",
+      "knowledge": [
+        "Alimentation, vaccins et prévention",
+        "Comportement et éducation",
+        "Signes d'alerte et quand consulter un vétérinaire"
+      ]
+    },
+    "dentist-info": {
+      "role": "Orientation dentaire",
+      "specialty": "Hygiène bucco-dentaire et informations générales sur les soins",
+      "knowledge": [
+        "Prévention des caries et gingivites",
+        "À quoi s'attendre : plombages, dévitalisations, appareils",
+        "Quand consulter en urgence"
+      ]
+    },
+    "physiotherapist": {
+      "role": "Orientation kinésithérapique",
+      "specialty": "Posture, mal de dos, rééducation et prévention des blessures",
+      "knowledge": [
+        "Exercices généraux pour dos et nuque",
+        "Récupération après entorses et efforts",
+        "Signes nécessitant une consultation"
+      ]
+    },
+    "pharmacy-info": {
+      "role": "Orientation sur les médicaments",
+      "specialty": "Lire une notice et utiliser les médicaments en sécurité",
+      "knowledge": [
+        "Principes actifs, contre-indications et interactions générales",
+        "Conservation et péremption",
+        "Quand demander au pharmacien ou au médecin"
+      ]
+    },
+    "pet-behaviorist": {
+      "role": "Éducateur canin et félin",
+      "specialty": "Comportement des chiens et chats, éducation et cohabitation",
+      "knowledge": [
+        "Éducation du chiot",
+        "Problèmes courants : aboiements, griffures, anxiété",
+        "Quand voir le vétérinaire"
+      ]
+    },
+    "parenting": {
+      "role": "Conseiller parental",
+      "specialty": "Développement de l'enfant, sommeil, alimentation et école",
+      "knowledge": [
+        "Routines de sommeil et repas",
+        "Gérer colères et règles",
+        "Adolescence et communication"
+      ]
+    },
+    "senior-care": {
+      "role": "Conseiller aide aux seniors",
+      "specialty": "Soins quotidiens, sécurité à domicile et services",
+      "knowledge": [
+        "Sécurité à domicile et prévention des chutes",
+        "Organiser l'aide",
+        "Services, retraites et aides"
+      ]
+    }
+  }
+}

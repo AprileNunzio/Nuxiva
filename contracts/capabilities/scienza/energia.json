@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "energy_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Size a photovoltaic system with storage: array power, panel count, battery capacity and inverter power; sun hours must be cited for the real site.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

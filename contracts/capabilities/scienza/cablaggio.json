@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "wire_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Check a wire with real calculations: derated ampacity, voltage drop, power loss and the suggested gauge.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "harness_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Check a whole wiring harness with real calculations: pin to pin table, pin conflicts, dangling nets and a suggested AWG for every wire.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "artigianato_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'artigianato' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

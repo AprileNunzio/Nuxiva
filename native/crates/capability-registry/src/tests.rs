@@ -4,9 +4,8 @@ use std::path::Path;
 use crate::{Contract, Effect, Origin, Param, Registry, RegistryError, Role, State, ValueType};
 
 fn shipped() -> Registry {
-    let path =
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../contracts/capabilities/tools.json");
-    Registry::from_document(&std::fs::read(path).expect("read")).expect("load")
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../contracts/capabilities");
+    Registry::from_path(&path).expect("load")
 }
 
 fn contract(id: &str, origin: Origin) -> Contract {

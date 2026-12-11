@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Ogni file del progetto sotto le 500 righe: cataloghi, traduzioni e schermate divisi per funzionalità",
+    "en": "Every project file under 500 lines: catalogues, translations and screens split by feature",
+    "fr": "Chaque fichier du projet sous 500 lignes : catalogues, traductions et écrans répartis par fonctionnalité",
+    "es": "Cada archivo del proyecto por debajo de 500 líneas: catálogos, traducciones y pantallas divididos por función"
+  },
+  "features": [
+    {
+      "it": "I contratti degli strumenti, gli esperti, la libreria dei programmi, le impostazioni dell'ascolto e le traduzioni più lunghe sono ora divisi in file più piccoli per area: stesso comportamento, manutenzione più semplice e controlli più severi su chiavi duplicate.",
+      "en": "Tool contracts, experts, the software library, listening settings and the longest translations are now split into smaller files by area: same behaviour, easier upkeep and stricter checks against duplicate keys.",
+      "fr": "Les contrats d'outils, les experts, la bibliothèque de logiciels, les réglages d'écoute et les traductions les plus longues sont répartis en fichiers plus petits par domaine : même comportement, maintenance plus simple et contrôles plus stricts des clés en double.",
+      "es": "Los contratos de herramientas, los expertos, la biblioteca de programas, los ajustes de escucha y las traducciones más largas se dividen ahora en archivos más pequeños por área: mismo comportamiento, mantenimiento más sencillo y controles más estrictos de claves duplicadas."
+    },
+    {
+      "it": "Le schermate di musica, IPTV, casa, esplora file, sport e gestione attività sono divise in schede indipendenti con la stessa grafica; la lavagna e il pannello visione caricano i loro pezzi separati senza cambiare aspetto.",
+      "en": "The music, IPTV, home, file explorer, sport and task manager screens are split into independent tabs with the same look; the whiteboard and the vision panel load their separate pieces without changing appearance.",
+      "fr": "Les écrans musique, IPTV, maison, explorateur de fichiers, sport et gestionnaire de tâches sont divisés en onglets indépendants avec le même aspect ; le tableau blanc et le panneau vision chargent leurs morceaux séparés sans changer d'apparence.",
+      "es": "Las pantallas de música, IPTV, casa, explorador de archivos, deporte y gestor de tareas se dividen en pestañas independientes con el mismo aspecto; la pizarra y el panel de visión cargan sus piezas separadas sin cambiar de aspecto."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Il controllo delle 500 righe ora copre ogni file di testo, compresi JSON, dati, HTML e CSS; restano esclusi solo file generati, lockfile, l'installer in un solo file verificato e il catalogo stringhe di Xcode, ciascuno con il motivo scritto.",
+      "en": "The 500-line check now covers every text file, including JSON, data, HTML and CSS; only generated files, lockfiles, the verified single-file installer and the Xcode string catalogue are excluded, each with a written reason.",
+      "fr": "Le contrôle des 500 lignes couvre désormais chaque fichier texte, y compris JSON, données, HTML et CSS ; seuls les fichiers générés, les lockfiles, l'installateur vérifié en un seul fichier et le catalogue de chaînes Xcode sont exclus, chacun avec sa raison écrite.",
+      "es": "El control de las 500 líneas cubre ahora cada archivo de texto, incluidos JSON, datos, HTML y CSS; solo quedan excluidos los archivos generados, los lockfiles, el instalador verificado de un solo archivo y el catálogo de cadenas de Xcode, cada uno con su motivo escrito."
+    }
+  ]
+}

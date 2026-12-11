@@ -14,7 +14,28 @@ use nuxiva_node_core::profile::{Ceiling, Mode, Profile, resolve};
 use serde_json::Value;
 
 fn vectors() -> Value {
-    serde_json::from_str(include_str!("vectors.json")).expect("vectors")
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/vectors");
+    let mut files: Vec<_> = std::fs::read_dir(dir)
+        .expect("vectors dir")
+        .map(|entry| entry.expect("entry").path())
+        .filter(|path| path.extension().is_some_and(|e| e == "json"))
+        .collect();
+    files.sort();
+    let mut merged = serde_json::Map::new();
+    for file in files {
+        let part: serde_json::Map<String, Value> =
+            serde_json::from_str(&std::fs::read_to_string(&file).expect("read")).expect("json");
+        for (key, value) in part {
+            match (merged.get_mut(&key), value) {
+                (Some(Value::Array(list)), Value::Array(more)) => list.extend(more),
+                (None, value) => {
+                    merged.insert(key, value);
+                }
+                (Some(_), _) => panic!("duplicate vector section {key}"),
+            }
+        }
+    }
+    Value::Object(merged)
 }
 
 fn strings(value: &Value) -> Vec<String> {

@@ -1,0 +1,27 @@
+{
+  "dictionary": {
+    "section_identity": "Anagrafica",
+    "section_contacts": "Contatti",
+    "section_family": "Famiglia e relazioni",
+    "section_work": "Lavoro e studi",
+    "section_mobility": "Spostamenti",
+    "section_dates": "Date importanti",
+    "section_health": "Salute",
+    "section_preferences": "Gusti e preferenze",
+    "section_assets": "Documenti e beni",
+    "section_life": "Vita e carattere",
+    "section_notes": "Note e privacy",
+    "field_title": "Titolo",
+    "field_jobs": "Esperienze lavorative",
+    "section_routine": "Abitudini dichiarate",
+    "field_quiet_hours": "Quando non va disturbato",
+    "field_routines": "Routine",
+    "field_moment": "Momento",
+    "field_time": "Orario",
+    "field_habit": "Abitudine",
+    "field_daily_habits": "Abitudini ricorrenti",
+    "field_home_habits": "Come usa la casa",
+    "field_exercise": "Attività fisica",
+    "field_habit_notes": "Note sulle abitudini"
+  }
+}

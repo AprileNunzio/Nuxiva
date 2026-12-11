@@ -1,0 +1,194 @@
+{
+ "category": "scienza",
+ "apps": [
+  {
+   "id": "python3_scipy",
+   "name": "SciPy",
+   "category": "scienza",
+   "license": "BSD-3-Clause",
+   "homepage": "https://scipy.org",
+   "summary": "Algoritmi scientifici per Python",
+   "guide": "import scipy.optimize, integrate, stats, signal.",
+   "requires": {
+    "disk_mb": 90,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "python3-scipy"
+   },
+   "binary": "python3",
+   "dependencies": [
+    "python3-decorator",
+    "python3-numpy",
+    "python3-numpy-abi9"
+   ]
+  },
+  {
+   "id": "python3_sympy",
+   "name": "SymPy",
+   "category": "scienza",
+   "license": "BSD-3-Clause",
+   "homepage": "https://www.sympy.org",
+   "summary": "Calcolo simbolico in Python",
+   "guide": "from sympy import *; solve, diff, integrate, simplify.",
+   "requires": {
+    "disk_mb": 25,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "python3-sympy"
+   },
+   "binary": "python3",
+   "dependencies": [
+    "python3-mpmath"
+   ]
+  },
+  {
+   "id": "r_base",
+   "name": "R",
+   "category": "scienza",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.r-project.org",
+   "summary": "Linguaggio per statistica e grafici",
+   "guide": "Rscript script.R; install.packages dentro R; i grafici con png(\"out.png\") e dev.off().",
+   "requires": {
+    "disk_mb": 105,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "r-base"
+   },
+   "binary": "Rscript",
+   "dependencies": [
+    "r-base-core",
+    "r-recommended"
+   ],
+   "drive": {
+    "kind": "cli",
+    "input_ext": ".r",
+    "args": [
+     "--vanilla",
+     "{in}"
+    ],
+    "output_ext": ".png",
+    "env": {
+     "NUXIVA_OUT": "{out}"
+    }
+   },
+   "example": "png(Sys.getenv(\"NUXIVA_OUT\"))\nplot(cars)\ndev.off()\n",
+   "usage": "Con software_run passa il contenuto di un file .r (vedi l'esempio): ottieni un file .png. Linguaggio per statistica e grafici."
+  },
+  {
+   "id": "samtools",
+   "name": "SAMtools",
+   "category": "scienza",
+   "license": "MIT",
+   "homepage": "https://www.htslib.org",
+   "summary": "Elaborazione di allineamenti genomici",
+   "guide": "samtools view -b, sort, index, flagstat.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "samtools"
+   },
+   "binary": "samtools",
+   "dependencies": []
+  },
+  {
+   "id": "scikit_learn",
+   "name": "scikit-learn",
+   "category": "scienza",
+   "license": "BSD-3-Clause",
+   "homepage": "https://scikit-learn.org",
+   "summary": "Apprendimento automatico classico",
+   "guide": "from sklearn... fit/predict per classificazione, regressione, clustering.",
+   "requires": {
+    "disk_mb": 125,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "python3-sklearn"
+   },
+   "binary": "python3",
+   "dependencies": [
+    "python3-joblib",
+    "python3-numpy",
+    "python3-scipy",
+    "python3-threadpoolctl",
+    "python3-sklearn-lib"
+   ]
+  },
+  {
+   "id": "scilab",
+   "name": "Scilab",
+   "category": "scienza",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.scilab.org",
+   "summary": "Calcolo numerico e simulazione",
+   "guide": "scilab-cli -f script.sce -quit esegue da CLI.",
+   "requires": {
+    "disk_mb": 835,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "scilab"
+   },
+   "binary": "scilab-cli",
+   "dependencies": [
+    "scilab-cli",
+    "scilab-full-bin"
+   ]
+  },
+  {
+   "id": "siril",
+   "name": "Siril",
+   "category": "scienza",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://siril.org",
+   "summary": "Elaborazione di immagini astronomiche",
+   "guide": "siril-cli -s script.ssf per automatizzare.",
+   "requires": {
+    "disk_mb": 200,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "siril"
+   },
+   "binary": "siril-cli",
+   "dependencies": [
+    "siril-common"
+   ]
+  },
+  {
+   "id": "stellarium",
+   "name": "Stellarium",
+   "category": "scienza",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://stellarium.org",
+   "summary": "Planetario virtuale",
+   "guide": "Interattivo; scripting con file .ssc.",
+   "requires": {
+    "disk_mb": 775,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "stellarium"
+   },
+   "binary": "stellarium",
+   "dependencies": [
+    "stellarium-data",
+    "qtbase-abi-5-15-13"
+   ]
+  }
+ ]
+}

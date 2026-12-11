@@ -1,0 +1,54 @@
+{
+ "effective": [
+  {
+   "args": [
+    "second_server",
+    [
+     "BAD",
+     "a..b",
+     "x.y.z.w",
+     "audio.capture",
+     "audio.capture"
+    ],
+    [
+     "fs.write",
+     "process.exec",
+     "admin.users"
+    ]
+   ],
+   "expect": [
+    "audio.capture"
+   ]
+  },
+  {
+   "args": [
+    "second_server",
+    [],
+    []
+   ],
+   "expect": []
+  },
+  {
+   "args": [
+    "second_server",
+    [],
+    [
+     "fs.write"
+    ]
+   ],
+   "expect": []
+  },
+  {
+   "args": [
+    "second_server",
+    [],
+    [
+     "fs.write",
+     "process.exec",
+     "admin.users"
+    ]
+   ],
+   "expect": []
+  }
+ ]
+}

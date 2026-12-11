@@ -1,0 +1,267 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "serverops_api",
+   "version": 1,
+   "origin": "local",
+   "summary": "Call the HTTPS API of a device with a vault credential and a pinned certificate, with dry run and confirmation of DELETE.",
+   "inputs": [
+    {
+     "name": "credential",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "host",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "user",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "method",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "path",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "body",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "port",
+     "ty": "number",
+     "required": false
+    },
+    {
+     "name": "dry_run",
+     "ty": "bool",
+     "required": false
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "write",
+    "send_external"
+   ],
+   "reversible": false,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "serverops_runbook",
+   "version": 1,
+   "origin": "local",
+   "summary": "Run a multi-step procedure on a server, stopping at the first failure or confirmation, with a final verified outcome.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "steps",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "dry_run",
+     "ty": "bool",
+     "required": false
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "write",
+    "send_external"
+   ],
+   "reversible": false,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "serverops_runbook_status",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show the state of a multi-step procedure or list the recent ones.",
+   "inputs": [
+    {
+     "name": "run_id",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "serverops_dns",
+   "version": 1,
+   "origin": "local",
+   "summary": "Check the DNS records of a domain across several resolvers with real proofs and report propagation.",
+   "inputs": [
+    {
+     "name": "domain",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "expect",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "resolvers",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "serverops_cert",
+   "version": 1,
+   "origin": "local",
+   "summary": "Inspect the TLS certificate of a service: chain trust, name, expiry, key, signature and protocol.",
+   "inputs": [
+    {
+     "name": "host",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "port",
+     "ty": "number",
+     "required": false
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "serverops_tls_script",
+   "version": 1,
+   "origin": "local",
+   "summary": "Write and verify in isolation the script that obtains a certificate for a domain with certbot.",
+   "inputs": [
+    {
+     "name": "domain",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "email",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "webroot",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "serverops_backup",
+   "version": 1,
+   "origin": "local",
+   "summary": "Back up folders on a server with a checksum manifest and prove the restore by comparing every extracted file with the original.",
+   "inputs": [
+    {
+     "name": "credential",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "host",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "user",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "paths",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "dest",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "keep",
+     "ty": "number",
+     "required": false
+    },
+    {
+     "name": "port",
+     "ty": "number",
+     "required": false
+    },
+    {
+     "name": "dry_run",
+     "ty": "bool",
+     "required": false
+    }
+   ],
+   "output": "json",
+   "effects": [
+    "write",
+    "send_external"
+   ],
+   "reversible": false,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

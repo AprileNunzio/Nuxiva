@@ -1,0 +1,29 @@
+{
+  "dictionary": {
+    "flow_title": "FLUSSO COGNITIVO COMPLETO",
+    "flow_sub": "Percorso ricostruito dalla A alla Z · decisioni · giuria · agenti · cicli · ritorni",
+    "flow_stop": "Interrompi",
+    "flow_stop_audio": "Ferma audio",
+    "flow_stop_retry": "Riprova",
+    "flow_state_cancelled": "interrotto",
+    "flow_running": "in corso",
+    "flow_badge_ok": "✓ SUCCESSO",
+    "flow_badge_fail": "✕ FALLITO / RIPROVA",
+    "flow_badge_running": "⌁ IN CORSO",
+    "flow_badge_skip": "SALTATO",
+    "flow_no_detail": "Nessun dettaglio aggiuntivo per questo passaggio.",
+    "flow_timing": "Inizio: {{start}} | Fine: {{end}}",
+    "flow_question": "Domanda",
+    "flow_empty_title": "Nessun percorso registrato finora.",
+    "flow_empty_text": "Fai una domanda a {{assistant}} dal dock: il grafo si costruisce in tempo reale e mostra memoria, leggi, giudizi di consenso, cicli ReAct e ritorni.",
+    "flow_waiting": "In attesa di richieste",
+    "flow_phase": "Fase {{n}}",
+    "flow_state": "Stato:",
+    "flow_state_running": "in esecuzione",
+    "flow_state_failed": "fallito",
+    "flow_state_done": "concluso",
+    "flow_agent": "Agente:",
+    "flow_steps": "Passi:",
+    "flow_time": "Tempo:"
+  }
+}

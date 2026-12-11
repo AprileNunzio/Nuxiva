@@ -1,0 +1,443 @@
+{
+ "category": "didattica",
+ "apps": [
+  {
+   "id": "anki",
+   "name": "Anki",
+   "category": "didattica",
+   "license": "AGPL-3.0-or-later",
+   "homepage": "https://apps.ankiweb.net",
+   "summary": "Ripetizione spaziata con flashcard",
+   "guide": "Interattivo; mazzi .apkg importabili.",
+   "requires": {
+    "disk_mb": 470,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "anki"
+   },
+   "binary": "anki",
+   "dependencies": [
+    "python3-pyqt5",
+    "python3-pyqt5.qtwebengine",
+    "python3-pyqt5.qtwebchannel",
+    "python3-bs4",
+    "python3-pyaudio",
+    "python3-requests",
+    "python3-send2trash",
+    "python3-decorator"
+   ]
+  },
+  {
+   "id": "dia",
+   "name": "Dia",
+   "category": "didattica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "http://dia-installer.de",
+   "summary": "Diagrammi di flusso e schemi",
+   "guide": "dia -e out.png -t png in.dia converte da CLI.",
+   "requires": {
+    "disk_mb": 115,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "dia"
+   },
+   "binary": "dia",
+   "dependencies": [
+    "dia-common",
+    "gir1.2-gtk-3.0"
+   ]
+  },
+  {
+   "id": "freeplane",
+   "name": "Freeplane",
+   "category": "didattica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.freeplane.org",
+   "summary": "Mappe mentali per studiare e pianificare",
+   "guide": "Interattivo; file .mm esportabili in PDF e immagini.",
+   "requires": {
+    "disk_mb": 520,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "freeplane"
+   },
+   "binary": "freeplane",
+   "dependencies": [
+    "default-jre",
+    "javahelp2",
+    "groovy",
+    "simplyhtml",
+    "jmapviewer",
+    "ivy",
+    "darcula"
+   ]
+  },
+  {
+   "id": "gcompris",
+   "name": "GCompris",
+   "category": "didattica",
+   "license": "AGPL-3.0-or-later",
+   "homepage": "https://gcompris.net",
+   "summary": "Suite di giochi educativi per bambini",
+   "guide": "Interattivo; molte attività per età 2-10.",
+   "requires": {
+    "disk_mb": 320,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "gcompris-qt"
+   },
+   "binary": "gcompris-qt",
+   "dependencies": [
+    "gcompris-qt-data",
+    "qml-module-qtgraphicaleffects",
+    "qml-module-qtmultimedia",
+    "qml-module-qtquick-controls",
+    "qml-module-qtquick-controls2",
+    "qml-module-qtquick-particles2",
+    "qt5-image-formats-plugins"
+   ]
+  },
+  {
+   "id": "kalgebra",
+   "name": "KAlgebra",
+   "category": "didattica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://edu.kde.org/kalgebra",
+   "summary": "Calcolatrice grafica e algebrica",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 530,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "kalgebra"
+   },
+   "binary": "kalgebra",
+   "dependencies": [
+    "kalgebra-common",
+    "kio"
+   ]
+  },
+  {
+   "id": "kalzium",
+   "name": "Kalzium",
+   "category": "didattica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://edu.kde.org/kalzium",
+   "summary": "Tavola periodica e dati chimici",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 430,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "kalzium"
+   },
+   "binary": "kalzium",
+   "dependencies": [
+    "kalzium-data",
+    "kio"
+   ]
+  },
+  {
+   "id": "kanagram",
+   "name": "Kanagram",
+   "category": "didattica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://edu.kde.org/kanagram",
+   "summary": "Gioco di anagrammi",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 365,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "kanagram"
+   },
+   "binary": "kanagram",
+   "dependencies": [
+    "kdeedu-kvtml-data",
+    "qml-module-qtmultimedia",
+    "qml-module-qtquick-controls",
+    "qml-module-qtquick2"
+   ]
+  },
+  {
+   "id": "kgeography",
+   "name": "KGeography",
+   "category": "didattica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://edu.kde.org/kgeography",
+   "summary": "Gioco di geografia",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 320,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "kgeography"
+   },
+   "binary": "kgeography",
+   "dependencies": [
+    "kgeography-data"
+   ]
+  },
+  {
+   "id": "klavaro",
+   "name": "Klavaro",
+   "category": "didattica",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://klavaro.sourceforge.io",
+   "summary": "Corso di dattilografia",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 75,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "klavaro"
+   },
+   "binary": "klavaro",
+   "dependencies": []
+  },
+  {
+   "id": "kmplot",
+   "name": "KmPlot",
+   "category": "didattica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://edu.kde.org/kmplot",
+   "summary": "Grafico di funzioni matematiche",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 335,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "kmplot"
+   },
+   "binary": "kmplot",
+   "dependencies": [
+    "kdeedu-data",
+    "kio"
+   ]
+  },
+  {
+   "id": "ktechlab",
+   "name": "KTechLab",
+   "category": "didattica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://ktechlab.org",
+   "summary": "Simulatore di circuiti e microcontrollori",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 355,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "ktechlab"
+   },
+   "binary": "ktechlab",
+   "dependencies": [
+    "gpsim",
+    "kio"
+   ]
+  },
+  {
+   "id": "ktouch",
+   "name": "KTouch",
+   "category": "didattica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://edu.kde.org/ktouch",
+   "summary": "Corso di dattilografia",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 360,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "ktouch"
+   },
+   "binary": "ktouch",
+   "dependencies": [
+    "ktouch-data",
+    "qml-module-org-kde-charts",
+    "qml-module-org-kde-kcoreaddons",
+    "qml-module-org-kde-kquickcontrolsaddons",
+    "qml-module-qtgraphicaleffects",
+    "qml-module-qtquick-controls2",
+    "qml-module-qtquick-layouts",
+    "qml-module-qtquick-window2"
+   ]
+  },
+  {
+   "id": "kturtle",
+   "name": "KTurtle",
+   "category": "didattica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://edu.kde.org/kturtle",
+   "summary": "Programmazione per ragazzi con la tartaruga",
+   "guide": "Interattivo; linguaggio Logo.",
+   "requires": {
+    "disk_mb": 345,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "kturtle"
+   },
+   "binary": "kturtle",
+   "dependencies": [
+    "kio"
+   ]
+  },
+  {
+   "id": "kwordquiz",
+   "name": "KWordQuiz",
+   "category": "didattica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://edu.kde.org/kwordquiz",
+   "summary": "Schede per studiare vocaboli",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 350,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "kwordquiz"
+   },
+   "binary": "kwordquiz",
+   "dependencies": [
+    "kdeedu-kvtml-data"
+   ]
+  },
+  {
+   "id": "marble",
+   "name": "Marble",
+   "category": "didattica",
+   "license": "LGPL-2.1-or-later",
+   "homepage": "https://marble.kde.org",
+   "summary": "Globo virtuale e atlante",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 715,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "marble"
+   },
+   "binary": "marble",
+   "dependencies": [
+    "marble-data",
+    "marble-plugins",
+    "kio"
+   ]
+  },
+  {
+   "id": "parley",
+   "name": "Parley",
+   "category": "didattica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://edu.kde.org/parley",
+   "summary": "Allenamento sul vocabolario",
+   "guide": "Interattivo; formato KVTML.",
+   "requires": {
+    "disk_mb": 535,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "parley"
+   },
+   "binary": "parley",
+   "dependencies": [
+    "kdeedu-kvtml-data",
+    "kross",
+    "parley-data",
+    "kio"
+   ]
+  },
+  {
+   "id": "planner",
+   "name": "GNOME Planner",
+   "category": "didattica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://wiki.gnome.org/Apps/Planner",
+   "summary": "Gestione di progetti con diagrammi di Gantt",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 85,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "planner"
+   },
+   "binary": "planner",
+   "dependencies": [
+    "planner-data"
+   ]
+  },
+  {
+   "id": "step",
+   "name": "Step",
+   "category": "didattica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://edu.kde.org/step",
+   "summary": "Simulatore di fisica 2D",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 365,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "step"
+   },
+   "binary": "step",
+   "dependencies": [
+    "kio"
+   ]
+  },
+  {
+   "id": "tuxpaint",
+   "name": "Tux Paint",
+   "category": "didattica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://tuxpaint.org",
+   "summary": "Disegno per bambini",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 300,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "tuxpaint"
+   },
+   "binary": "tuxpaint",
+   "dependencies": [
+    "netpbm",
+    "tuxpaint-data",
+    "tuxpaint-plugins-default"
+   ]
+  }
+ ]
+}

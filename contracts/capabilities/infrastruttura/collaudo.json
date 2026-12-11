@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "collaudo_describe",
+   "version": 1,
+   "origin": "local",
+   "summary": "Describe the structured event stream of sentinel, hearing and vision.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

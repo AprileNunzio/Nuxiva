@@ -1,0 +1,95 @@
+[
+  {
+    "key": "NUXIVA_EAR_AUTOTUNE",
+    "label": "Regola da solo sensibilità e amplificazione dopo le analisi",
+    "type": "select",
+    "default": "1",
+    "apply": [
+      "ear"
+    ],
+    "options": [
+      {
+        "value": "1",
+        "label": "Sì (le modifiche restano nello storico e si azzerano dal pannello)"
+      },
+      {
+        "value": "0",
+        "label": "No: solo suggerimenti"
+      }
+    ]
+  },
+  {
+    "key": "NUXIVA_VOICE_AUTOIMPROVE",
+    "label": "Migliora da solo l'impronta vocale quando ti riconosce",
+    "type": "select",
+    "default": "1",
+    "apply": [
+      "ear"
+    ],
+    "options": [
+      {
+        "value": "1",
+        "label": "Sì: aggiunge campioni diversi, mai quelli dubbi"
+      },
+      {
+        "value": "0",
+        "label": "No: solo campioni dell'iscrizione"
+      }
+    ]
+  },
+  {
+    "key": "NUXIVA_VOICE_ADAPTIVE",
+    "label": "Soglia di riconoscimento calcolata per ogni persona",
+    "type": "select",
+    "default": "1",
+    "apply": [
+      "ear"
+    ],
+    "options": [
+      {
+        "value": "1",
+        "label": "Sì"
+      },
+      {
+        "value": "0",
+        "label": "No: soglia unica"
+      }
+    ]
+  },
+  {
+    "key": "NUXIVA_VOICEPRINT_MATCH",
+    "label": "Soglia di somiglianza della voce (0,3 - 0,95)",
+    "type": "number",
+    "default": "0.62",
+    "apply": [
+      "ear"
+    ]
+  },
+  {
+    "key": "NUXIVA_VOICE_MARGIN",
+    "label": "Distacco minimo dalla seconda voce più simile (0 - 0,5)",
+    "type": "number",
+    "default": "0.06",
+    "apply": [
+      "ear"
+    ]
+  },
+  {
+    "key": "NUXIVA_VOICE_TWIN_SIM",
+    "label": "Due voci sono «simili» oltre questa somiglianza (0,2 - 0,95)",
+    "type": "number",
+    "default": "0.5",
+    "apply": [
+      "ear"
+    ]
+  },
+  {
+    "key": "NUXIVA_VOICE_TWIN_MARGIN",
+    "label": "Distacco richiesto tra voci simili, per esempio gemelli (0 - 0,6)",
+    "type": "number",
+    "default": "0.12",
+    "apply": [
+      "ear"
+    ]
+  }
+]

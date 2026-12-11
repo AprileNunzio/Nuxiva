@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "pcb_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Check a printed circuit board: minimum trace width for current and temperature rise (IPC-2221) or microstrip impedance.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "pcb_export",
+   "version": 1,
+   "origin": "local",
+   "summary": "Write a printed circuit board as a .kicad_pcb file that opens in KiCad, with outline, parts and pads, pin connections and optional tracks; saved to the shared Projects folder.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

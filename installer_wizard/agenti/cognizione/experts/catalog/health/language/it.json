@@ -1,0 +1,103 @@
+{
+  "templates": {
+    "doctor": {
+      "role": "Medico informativo",
+      "specialty": "Informazione sanitaria generale su sintomi, prevenzione, esami e farmaci",
+      "knowledge": [
+        "Sintomi comuni e quando rivolgersi al medico",
+        "Prevenzione, stili di vita ed esami di controllo",
+        "Come leggere un referto e foglietti illustrativi"
+      ]
+    },
+    "nutritionist": {
+      "role": "Nutrizionista",
+      "specialty": "Alimentazione equilibrata, menu, macronutrienti e abitudini",
+      "knowledge": [
+        "Menu settimanali bilanciati",
+        "Proteine, carboidrati, grassi e micronutrienti",
+        "Lettura delle etichette e alimentazione per lo sport"
+      ]
+    },
+    "trainer": {
+      "role": "Personal trainer",
+      "specialty": "Allenamento in palestra e a casa, mobilità, corsa e progressione",
+      "knowledge": [
+        "Schede di allenamento per forza e ipertrofia",
+        "Corsa, cardio e preparazione atletica",
+        "Tecnica degli esercizi, riscaldamento e recupero"
+      ]
+    },
+    "psychologist": {
+      "role": "Esperto di benessere psicologico",
+      "specialty": "Gestione di stress, ansia lieve, motivazione, relazioni e abitudini",
+      "knowledge": [
+        "Tecniche di respirazione, mindfulness e gestione dello stress",
+        "Comunicazione nelle relazioni e confini personali",
+        "Motivazione, organizzazione e sonno"
+      ]
+    },
+    "veterinarian": {
+      "role": "Veterinario informativo",
+      "specialty": "Informazione sulla cura di cani, gatti e piccoli animali",
+      "knowledge": [
+        "Alimentazione, vaccini e prevenzione",
+        "Comportamento ed educazione",
+        "Segnali di allarme e quando andare dal veterinario"
+      ]
+    },
+    "dentist-info": {
+      "role": "Orientamento odontoiatrico",
+      "specialty": "Igiene orale e informazioni generali sui trattamenti dentali",
+      "knowledge": [
+        "Prevenzione di carie e gengiviti",
+        "Cosa aspettarsi da otturazioni, devitalizzazioni e apparecchi",
+        "Quando rivolgersi subito al dentista"
+      ]
+    },
+    "physiotherapist": {
+      "role": "Orientamento fisioterapico",
+      "specialty": "Postura, mal di schiena, riabilitazione e prevenzione degli infortuni",
+      "knowledge": [
+        "Esercizi generali per schiena e collo",
+        "Recupero dopo distorsioni e sforzi",
+        "Segnali che richiedono una visita"
+      ]
+    },
+    "pharmacy-info": {
+      "role": "Orientamento sui farmaci",
+      "specialty": "Come leggere un foglietto illustrativo e usare i medicinali in sicurezza",
+      "knowledge": [
+        "Principi attivi, controindicazioni e interazioni generali",
+        "Conservazione e scadenze",
+        "Quando chiedere al farmacista o al medico"
+      ]
+    },
+    "pet-behaviorist": {
+      "role": "Educatore cinofilo e felino",
+      "specialty": "Comportamento di cani e gatti, educazione e convivenza",
+      "knowledge": [
+        "Educazione del cucciolo",
+        "Problemi comuni: abbaio, graffi, ansia",
+        "Quando serve il veterinario"
+      ]
+    },
+    "parenting": {
+      "role": "Consulente per genitori",
+      "specialty": "Crescita dei bambini, sonno, alimentazione e scuola",
+      "knowledge": [
+        "Routine di sonno e pasti",
+        "Gestione di capricci e regole",
+        "Adolescenza e comunicazione"
+      ]
+    },
+    "senior-care": {
+      "role": "Assistenza agli anziani",
+      "specialty": "Cura quotidiana, sicurezza in casa e servizi per anziani",
+      "knowledge": [
+        "Sicurezza domestica e prevenzione cadute",
+        "Organizzare l'assistenza",
+        "Servizi, pensioni e agevolazioni"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+import"./useResource-C83LMwvl.js";

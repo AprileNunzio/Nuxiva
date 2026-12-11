@@ -1,0 +1,432 @@
+{
+ "category": "sviluppo",
+ "apps": [
+  {
+   "id": "ansible",
+   "name": "Ansible",
+   "category": "sviluppo",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.ansible.com",
+   "summary": "Automazione di configurazioni di server",
+   "guide": "ansible-playbook -i inventario playbook.yml --check per provare senza applicare.",
+   "requires": {
+    "disk_mb": 310,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "ansible"
+   },
+   "binary": "ansible",
+   "dependencies": [
+    "ansible-core",
+    "python3-dnspython",
+    "python3-httplib2",
+    "python3-jinja2",
+    "python3-netaddr"
+   ]
+  },
+  {
+   "id": "bat",
+   "name": "bat",
+   "category": "sviluppo",
+   "license": "MIT OR Apache-2.0",
+   "homepage": "https://github.com/sharkdp/bat",
+   "summary": "Visualizzazione di file con colori",
+   "guide": "batcat file.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "bat"
+   },
+   "binary": "batcat",
+   "dependencies": []
+  },
+  {
+   "id": "cargo",
+   "name": "Cargo",
+   "category": "sviluppo",
+   "license": "MIT OR Apache-2.0",
+   "homepage": "https://doc.rust-lang.org/cargo",
+   "summary": "Build e pacchetti per Rust",
+   "guide": "cargo new progetto; cargo build --release; cargo test.",
+   "requires": {
+    "disk_mb": 460,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "cargo"
+   },
+   "binary": "cargo",
+   "dependencies": [
+    "rustc",
+    "binutils",
+    "gcc"
+   ]
+  },
+  {
+   "id": "clang",
+   "name": "Clang",
+   "category": "sviluppo",
+   "license": "Apache-2.0",
+   "homepage": "https://clang.llvm.org",
+   "summary": "Compilatore C/C++ LLVM",
+   "guide": "clang -O2 -o prog prog.c; clang-format per formattare; clang-tidy per analisi statica.",
+   "requires": {
+    "disk_mb": 340,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "clang"
+   },
+   "binary": "clang",
+   "dependencies": [
+    "clang-18"
+   ]
+  },
+  {
+   "id": "cmake",
+   "name": "CMake",
+   "category": "sviluppo",
+   "license": "BSD-3-Clause",
+   "homepage": "https://cmake.org",
+   "summary": "Generatore di sistemi di compilazione",
+   "guide": "cmake -S . -B build; cmake --build build; ctest per i test.",
+   "requires": {
+    "disk_mb": 50,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "cmake"
+   },
+   "binary": "cmake",
+   "dependencies": [
+    "cmake-data"
+   ]
+  },
+  {
+   "id": "codeblocks",
+   "name": "Code::Blocks",
+   "category": "sviluppo",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.codeblocks.org",
+   "summary": "IDE per C e C++",
+   "guide": "Interattivo; compilazione da CLI: codeblocks --build progetto.cbp.",
+   "requires": {
+    "disk_mb": 130,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "codeblocks"
+   },
+   "binary": "codeblocks",
+   "dependencies": [
+    "codeblocks-common"
+   ]
+  },
+  {
+   "id": "default_jdk",
+   "name": "OpenJDK (JDK)",
+   "category": "sviluppo",
+   "license": "GPL-2.0-only",
+   "homepage": "https://openjdk.org",
+   "summary": "Piattaforma Java per sviluppo",
+   "guide": "javac Main.java; java Main; jar per creare archivi.",
+   "requires": {
+    "disk_mb": 520,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "default-jdk"
+   },
+   "binary": "javac",
+   "dependencies": [
+    "default-jre",
+    "default-jdk-headless",
+    "openjdk-21-jdk"
+   ]
+  },
+  {
+   "id": "docker",
+   "name": "Docker Engine",
+   "category": "sviluppo",
+   "license": "Apache-2.0",
+   "homepage": "https://www.docker.com",
+   "summary": "Esecuzione di applicazioni in container",
+   "guide": "docker run --rm immagine; docker ps; docker build -t nome .",
+   "requires": {
+    "disk_mb": 275,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "docker.io"
+   },
+   "binary": "docker",
+   "dependencies": [
+    "containerd"
+   ]
+  },
+  {
+   "id": "emacs",
+   "name": "GNU Emacs",
+   "category": "sviluppo",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.gnu.org/software/emacs",
+   "summary": "Editor estendibile",
+   "guide": "emacs --batch --eval '(...)' per script Elisp.",
+   "requires": {
+    "disk_mb": 280,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "emacs-nox"
+   },
+   "binary": "emacs",
+   "dependencies": [
+    "emacs-bin-common",
+    "emacs-common"
+   ]
+  },
+  {
+   "id": "fd",
+   "name": "fd",
+   "category": "sviluppo",
+   "license": "MIT OR Apache-2.0",
+   "homepage": "https://github.com/sharkdp/fd",
+   "summary": "Ricerca di file veloce",
+   "guide": "fdfind '\\.py$' cartella.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "fd-find"
+   },
+   "binary": "fdfind",
+   "dependencies": []
+  },
+  {
+   "id": "gcc",
+   "name": "GCC",
+   "category": "sviluppo",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://gcc.gnu.org",
+   "summary": "Compilatore C",
+   "guide": "gcc -O2 -Wall -o prog prog.c.",
+   "requires": {
+    "disk_mb": 175,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "gcc"
+   },
+   "binary": "gcc",
+   "dependencies": [
+    "cpp",
+    "cpp-x86-64-linux-gnu",
+    "gcc-13",
+    "gcc-x86-64-linux-gnu"
+   ]
+  },
+  {
+   "id": "gdb",
+   "name": "GDB",
+   "category": "sviluppo",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.sourceware.org/gdb",
+   "summary": "Debugger per C, C++ e altri",
+   "guide": "gdb -batch -ex run -ex bt ./prog per ottenere lo stack in caso di crash.",
+   "requires": {
+    "disk_mb": 30,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "gdb"
+   },
+   "binary": "gdb",
+   "dependencies": []
+  },
+  {
+   "id": "geany",
+   "name": "Geany",
+   "category": "sviluppo",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.geany.org",
+   "summary": "Editor di codice leggero con IDE di base",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 85,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "geany"
+   },
+   "binary": "geany",
+   "dependencies": [
+    "geany-common"
+   ]
+  },
+  {
+   "id": "gh",
+   "name": "GitHub CLI",
+   "category": "sviluppo",
+   "license": "MIT",
+   "homepage": "https://cli.github.com",
+   "summary": "Strumento ufficiale di GitHub da riga di comando",
+   "guide": "gh auth login; gh repo clone; gh api per le API REST.",
+   "requires": {
+    "disk_mb": 45,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "gh"
+   },
+   "binary": "gh",
+   "dependencies": []
+  },
+  {
+   "id": "git",
+   "name": "Git",
+   "category": "sviluppo",
+   "license": "GPL-2.0-only",
+   "homepage": "https://git-scm.com",
+   "summary": "Controllo di versione distribuito",
+   "guide": "git init, add, commit, log, diff, branch; git clone URL per copiare un repository.",
+   "requires": {
+    "disk_mb": 75,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "git"
+   },
+   "binary": "git",
+   "dependencies": [
+    "perl",
+    "git-man"
+   ]
+  },
+  {
+   "id": "godot3",
+   "name": "Godot Engine",
+   "category": "sviluppo",
+   "license": "MIT",
+   "homepage": "https://godotengine.org",
+   "summary": "Motore per giochi 2D e 3D",
+   "guide": "godot3 --path progetto --export \"Linux/X11\" out per esportare da CLI.",
+   "requires": {
+    "disk_mb": 245,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "godot3"
+   },
+   "binary": "godot3",
+   "dependencies": []
+  },
+  {
+   "id": "golang_go",
+   "name": "Go",
+   "category": "sviluppo",
+   "license": "BSD-3-Clause",
+   "homepage": "https://go.dev",
+   "summary": "Linguaggio compilato per servizi e strumenti",
+   "guide": "go run main.go; go build; go test ./...; go mod init.",
+   "requires": {
+    "disk_mb": 215,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "golang-go"
+   },
+   "binary": "go",
+   "dependencies": [
+    "golang-1.22-go",
+    "golang-src"
+   ]
+  },
+  {
+   "id": "golang_gopls",
+   "name": "gopls",
+   "category": "sviluppo",
+   "license": "BSD-3-Clause",
+   "homepage": "https://github.com/golang/tools/tree/master/gopls",
+   "summary": "Server di linguaggio per Go",
+   "guide": "Usato dagli editor; gopls check file.go.",
+   "requires": {
+    "disk_mb": 20,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "gopls"
+   },
+   "binary": "gopls",
+   "dependencies": []
+  },
+  {
+   "id": "gplusplus",
+   "name": "G++",
+   "category": "sviluppo",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://gcc.gnu.org",
+   "summary": "Compilatore C++",
+   "guide": "g++ -std=c++20 -O2 -o prog prog.cpp.",
+   "requires": {
+    "disk_mb": 255,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "g++"
+   },
+   "binary": "cpp",
+   "dependencies": [
+    "cpp",
+    "cpp-x86-64-linux-gnu",
+    "gcc",
+    "g++-13",
+    "g++-x86-64-linux-gnu",
+    "gcc-13"
+   ]
+  },
+  {
+   "id": "gradle",
+   "name": "Gradle",
+   "category": "sviluppo",
+   "license": "Apache-2.0",
+   "homepage": "https://gradle.org",
+   "summary": "Build automation per Java e Kotlin",
+   "guide": "gradle build; gradle test.",
+   "requires": {
+    "disk_mb": 310,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "gradle"
+   },
+   "binary": "gradle",
+   "dependencies": [
+    "default-jre-headless"
+   ]
+  }
+ ]
+}

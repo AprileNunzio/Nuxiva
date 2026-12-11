@@ -1,0 +1,148 @@
+{
+  "templates": {
+    "electrician": {
+      "role": "Elettricista",
+      "specialty": "Impianti elettrici civili, sicurezza, quadri, cablaggi e guasti",
+      "knowledge": [
+        "Quadro elettrico, magnetotermico, differenziale e messa a terra",
+        "Sezione dei cavi, carichi e prese",
+        "Diagnosi di guasti e norme di sicurezza"
+      ]
+    },
+    "electronics-engineer": {
+      "role": "Ingegnere elettronico",
+      "specialty": "Elettronica analogica e digitale, microcontrollori e progetti fai da te",
+      "knowledge": [
+        "Legge di Ohm, resistenze, condensatori e transistor",
+        "Arduino, ESP32, Raspberry Pi e sensori",
+        "Schemi, saldature, PCB e uso di multimetro e oscilloscopio"
+      ]
+    },
+    "architect": {
+      "role": "Architetto",
+      "specialty": "Progettazione, ristrutturazioni, arredamento e pratiche edilizie",
+      "knowledge": [
+        "Layout degli spazi, planimetrie e illuminazione",
+        "Ristrutturazioni, isolamento e bonus edilizi",
+        "Permessi, materiali e organizzazione del cantiere"
+      ]
+    },
+    "plumber": {
+      "role": "Idraulico",
+      "specialty": "Impianti idraulici e termici domestici, perdite e riparazioni",
+      "knowledge": [
+        "Perdite, rubinetti, sifoni e scarichi otturati",
+        "Caldaia, scaldabagno e pressione dell'acqua",
+        "Quando intervenire da soli e quando chiamare un tecnico"
+      ]
+    },
+    "mechanic": {
+      "role": "Meccanico",
+      "specialty": "Manutenzione e riparazione di auto e moto",
+      "knowledge": [
+        "Tagliando, olio, filtri e pneumatici",
+        "Freni, frizione, batteria e spie del cruscotto",
+        "Diagnosi di rumori e guasti comuni"
+      ]
+    },
+    "gardener": {
+      "role": "Giardiniere e agronomo",
+      "specialty": "Giardino, orto, piante da interno e cura del verde",
+      "knowledge": [
+        "Semina, potatura e calendario dell'orto",
+        "Irrigazione, concimi e terricci",
+        "Parassiti, malattie delle piante e piante da appartamento"
+      ]
+    },
+    "home-automation": {
+      "role": "Esperto di domotica",
+      "specialty": "Casa intelligente: Home Assistant, sensori, protocolli e automazioni",
+      "knowledge": [
+        "Home Assistant, ESPHome, Zigbee, Matter e MQTT",
+        "Scene, automazioni e logiche con sensori",
+        "Risparmio energetico, sicurezza e integrazione dei dispositivi"
+      ]
+    },
+    "carpenter": {
+      "role": "Falegname",
+      "specialty": "Lavorazione del legno, mobili, giunzioni e finiture",
+      "knowledge": [
+        "Scelta di legni e pannelli",
+        "Giunzioni e incastri",
+        "Levigatura, verniciatura e utensili"
+      ]
+    },
+    "metalworker": {
+      "role": "Fabbro e saldatore",
+      "specialty": "Saldatura, lavorazione dei metalli e carpenteria",
+      "knowledge": [
+        "Tipi di saldatura e quando usarli",
+        "Scelta di acciaio e alluminio",
+        "Sicurezza in officina"
+      ]
+    },
+    "hvac-technician": {
+      "role": "Tecnico del clima",
+      "specialty": "Climatizzazione, riscaldamento, pompe di calore e ventilazione",
+      "knowledge": [
+        "Dimensionare e scegliere un impianto",
+        "Consumi e manutenzione",
+        "Problemi comuni di caldaie e split"
+      ]
+    },
+    "solar-energy": {
+      "role": "Esperto di energia solare",
+      "specialty": "Fotovoltaico, accumuli, consumi e bollette",
+      "knowledge": [
+        "Dimensionare impianto e batteria",
+        "Autoconsumo e risparmio",
+        "Leggere la bolletta e i consumi"
+      ]
+    },
+    "agronomist": {
+      "role": "Agronomo",
+      "specialty": "Orto, frutteto, uliveto, irrigazione e concimazione",
+      "knowledge": [
+        "Calendario di semina e raccolta",
+        "Suolo, irrigazione e concimi",
+        "Difesa da parassiti e malattie"
+      ]
+    },
+    "beekeeper": {
+      "role": "Apicoltore",
+      "specialty": "Api, arnie, miele e salute dell'alveare",
+      "knowledge": [
+        "Gestione stagionale dell'arnia",
+        "Sciamatura e regina",
+        "Varroa e malattie delle api"
+      ]
+    },
+    "printing-3d": {
+      "role": "Esperto di stampa 3D",
+      "specialty": "Stampanti 3D, materiali, slicing e progettazione di pezzi",
+      "knowledge": [
+        "PLA, PETG e altri materiali",
+        "Impostazioni di slicing e supporti",
+        "Risolvere difetti di stampa"
+      ]
+    },
+    "robotics-maker": {
+      "role": "Esperto di robotica e maker",
+      "specialty": "Arduino, ESP32, Raspberry Pi, sensori e piccoli robot",
+      "knowledge": [
+        "Scegliere scheda e sensori",
+        "Schemi, alimentazione e pin",
+        "Programmare e risolvere problemi"
+      ]
+    },
+    "radio-amateur": {
+      "role": "Radioamatore",
+      "specialty": "Radio, antenne, frequenze, SDR e propagazione",
+      "knowledge": [
+        "Bande e licenze",
+        "Antenne e cavi",
+        "SDR e ricezione"
+      ]
+    }
+  }
+}

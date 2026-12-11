@@ -6,7 +6,8 @@ LANG_DIR = Path(__file__).resolve().parent / "language"
 LANGS = ("it", "en", "es", "fr")
 FALLBACK = "it"
 
-CATALOG_FILE = Path(__file__).resolve().parent / "catalog.json"
+CATALOG_DIR = Path(__file__).resolve().parent / "catalog"
+FAMILIES = ("teachers", "health", "business", "trades", "lifestyle", "engineering", "development", "servers")
 DEFAULT_SKILLS: list[str] = []
 DEFAULT_LIVE = "activity"
 
@@ -32,8 +33,16 @@ BUILTIN = {
 }
 
 
+def _read(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def catalog_rows() -> list[dict]:
+    return [row for family in FAMILIES for row in _read(CATALOG_DIR / family / "catalog.json")]
+
+
 def _catalog() -> dict:
-    rows = json.loads(CATALOG_FILE.read_text(encoding="utf-8"))
+    rows = catalog_rows()
     return {r["id"]: {"icon": r["icon"], "color": r["color"], "live": DEFAULT_LIVE, "skills": DEFAULT_SKILLS, "group": r["group"],
                       "tools": r["tools"], "keywords": r["keywords"]} for r in rows}
 
@@ -48,8 +57,14 @@ def lang_of(lang: str) -> str:
 
 @lru_cache(maxsize=8)
 def _texts(lang: str) -> dict:
-    data = json.loads((LANG_DIR / f"{lang}.json").read_text(encoding="utf-8"))
-    return data.get("templates") or {}
+    merged = dict(_read(LANG_DIR / f"{lang}.json").get("templates") or {})
+    for family in FAMILIES:
+        part = _read(CATALOG_DIR / family / "language" / f"{lang}.json").get("templates") or {}
+        clash = merged.keys() & part.keys()
+        if clash:
+            raise ValueError(f"experts.duplicate_template:{sorted(clash)[0]}")
+        merged.update(part)
+    return merged
 
 
 def text(template: str, lang: str) -> dict:
@@ -61,7 +76,7 @@ def text(template: str, lang: str) -> dict:
 
 @lru_cache(maxsize=8)
 def _groups(lang: str) -> dict:
-    return json.loads((LANG_DIR / f"{lang}.json").read_text(encoding="utf-8")).get("groups") or {}
+    return _read(LANG_DIR / f"{lang}.json").get("groups") or {}
 
 
 def group_rules(group: str, lang: str) -> str:

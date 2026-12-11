@@ -1,0 +1,364 @@
+{
+ "mode": [
+  {
+   "args": [
+    "auto",
+    3,
+    99999,
+    true,
+    true
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "auto",
+    3,
+    99999,
+    true,
+    false
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "auto",
+    3,
+    99999,
+    false,
+    true
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "auto",
+    3,
+    99999,
+    false,
+    false
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "root",
+    8,
+    16384,
+    true,
+    true
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "root",
+    8,
+    16384,
+    true,
+    false
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "root",
+    8,
+    16384,
+    false,
+    true
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "root",
+    8,
+    16384,
+    false,
+    false
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "root",
+    2,
+    2048,
+    true,
+    true
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "root",
+    2,
+    2048,
+    true,
+    false
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "root",
+    2,
+    2048,
+    false,
+    true
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "root",
+    2,
+    2048,
+    false,
+    false
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "root",
+    4,
+    8192,
+    true,
+    true
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "root",
+    4,
+    8192,
+    true,
+    false
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "root",
+    4,
+    8192,
+    false,
+    true
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "root",
+    4,
+    8192,
+    false,
+    false
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "root",
+    3,
+    99999,
+    true,
+    true
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "root",
+    3,
+    99999,
+    true,
+    false
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "root",
+    3,
+    99999,
+    false,
+    true
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "root",
+    3,
+    99999,
+    false,
+    false
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "",
+    8,
+    16384,
+    true,
+    true
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "",
+    8,
+    16384,
+    true,
+    false
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "",
+    8,
+    16384,
+    false,
+    true
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "",
+    8,
+    16384,
+    false,
+    false
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "",
+    2,
+    2048,
+    true,
+    true
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "",
+    2,
+    2048,
+    true,
+    false
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "",
+    2,
+    2048,
+    false,
+    true
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "",
+    2,
+    2048,
+    false,
+    false
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "",
+    4,
+    8192,
+    true,
+    true
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "",
+    4,
+    8192,
+    true,
+    false
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "",
+    4,
+    8192,
+    false,
+    true
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "",
+    4,
+    8192,
+    false,
+    false
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "",
+    3,
+    99999,
+    true,
+    true
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "",
+    3,
+    99999,
+    true,
+    false
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "",
+    3,
+    99999,
+    false,
+    true
+   ],
+   "expect": "satellite"
+  },
+  {
+   "args": [
+    "",
+    3,
+    99999,
+    false,
+    false
+   ],
+   "expect": "satellite"
+  }
+ ]
+}

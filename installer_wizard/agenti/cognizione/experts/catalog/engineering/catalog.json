@@ -1,0 +1,231 @@
+[
+  {
+    "id": "cybersecurity",
+    "group": "professional",
+    "icon": "🛡️",
+    "color": "#ef4444",
+    "tools": [
+      "now",
+      "http_get",
+      "web_research"
+    ],
+    "keywords": [
+      "sicurezza informatica",
+      "cybersecurity",
+      "phishing",
+      "malware",
+      "ransomware",
+      "vulnerabilit",
+      "password manager",
+      "crittograf",
+      "vpn",
+      "autenticazione a due",
+      "hacker",
+      "firewall",
+      "owasp",
+      "cve-",
+      "truffa online"
+    ]
+  },
+  {
+    "id": "software-engineer",
+    "group": "professional",
+    "icon": "🧑‍💻",
+    "color": "#6366f1",
+    "tools": [
+      "now",
+      "http_get",
+      "web_research",
+      "dev_new",
+      "dev_plan",
+      "dev_build",
+      "dev_status",
+      "dev_tree",
+      "dev_read",
+      "dev_write",
+      "dev_run"
+    ],
+    "keywords": [
+      "sviluppatore",
+      "software",
+      "bug",
+      "debug",
+      "refactor",
+      "architettura software",
+      "api rest",
+      "database",
+      "sql",
+      "docker",
+      "git ",
+      "framework",
+      "unit test",
+      "code review",
+      "typescript",
+      "rust ",
+      "deploy"
+    ]
+  },
+  {
+    "id": "data-analyst",
+    "group": "professional",
+    "icon": "📈",
+    "color": "#3ddc97",
+    "tools": [
+      "now",
+      "web_research",
+      "create_document"
+    ],
+    "keywords": [
+      "analisi dei dati",
+      "dati",
+      "excel",
+      "foglio di calcolo",
+      "tabella pivot",
+      "grafico",
+      "dashboard",
+      "sql",
+      "data analysis",
+      "spreadsheet",
+      "pivot",
+      "chart",
+      "dataset"
+    ]
+  },
+  {
+    "id": "devops-engineer",
+    "group": "professional",
+    "icon": "🚀",
+    "color": "#6c8cff",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "devops",
+      "docker",
+      "container",
+      "kubernetes",
+      "pipeline",
+      "deploy",
+      "ci/cd",
+      "github actions",
+      "nginx",
+      "terraform",
+      "ansible",
+      "continuous integration"
+    ]
+  },
+  {
+    "id": "network-engineer",
+    "group": "professional",
+    "icon": "🌐",
+    "color": "#29b6f6",
+    "tools": [
+      "now",
+      "web_research",
+      "vpn_status"
+    ],
+    "keywords": [
+      "router",
+      "wifi",
+      "rete domestica",
+      "switch",
+      "vlan",
+      "ip",
+      "dhcp",
+      "dns",
+      "firewall",
+      "modem",
+      "fibra",
+      "latenza",
+      "network",
+      "lan",
+      "bandwidth",
+      "port forwarding"
+    ]
+  },
+  {
+    "id": "database-engineer",
+    "group": "professional",
+    "icon": "🗄️",
+    "color": "#8d6e63",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "database",
+      "sql",
+      "postgres",
+      "mysql",
+      "sqlite",
+      "indice",
+      "query lenta",
+      "normalizzazione",
+      "migrazione",
+      "transazione",
+      "mongodb",
+      "redis"
+    ]
+  },
+  {
+    "id": "ai-engineer",
+    "group": "professional",
+    "icon": "🤖",
+    "color": "#ab47bc",
+    "tools": [
+      "now",
+      "web_research",
+      "list_models"
+    ],
+    "keywords": [
+      "intelligenza artificiale",
+      "machine learning",
+      "rete neurale",
+      "modello linguistico",
+      "llm",
+      "addestramento",
+      "fine tuning",
+      "embedding",
+      "prompt",
+      "artificial intelligence",
+      "neural network",
+      "training",
+      "inference"
+    ]
+  },
+  {
+    "id": "embedded-firmware",
+    "group": "professional",
+    "icon": "🔌",
+    "color": "#a3e635",
+    "tools": [
+      "now",
+      "web_research",
+      "dev_new",
+      "dev_plan",
+      "dev_build",
+      "dev_status",
+      "dev_tree",
+      "dev_read",
+      "dev_write",
+      "dev_run"
+    ],
+    "keywords": [
+      "firmware",
+      "microcontrollore",
+      "esp32",
+      "stm32",
+      "arduino ide",
+      "platformio",
+      "i2c",
+      "spi",
+      "uart",
+      "interrupt",
+      "rtos",
+      "embedded",
+      "bare metal",
+      "micropython"
+    ]
+  }
+]

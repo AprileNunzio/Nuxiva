@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "what_i_learned",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show what Nuxiva learned about habits and preferences.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

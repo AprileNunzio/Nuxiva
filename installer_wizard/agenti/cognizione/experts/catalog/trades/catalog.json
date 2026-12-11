@@ -1,0 +1,434 @@
+[
+  {
+    "id": "electrician",
+    "group": "professional",
+    "icon": "⚡",
+    "color": "#ffd43b",
+    "tools": [
+      "now",
+      "http_get",
+      "web_research"
+    ],
+    "keywords": [
+      "elettricista",
+      "impianto elettrico",
+      "interruttore",
+      "salvavita",
+      "differenziale",
+      "cavo elettrico",
+      "presa elettrica",
+      "quadro elettrico",
+      "magnetotermico",
+      "lampadina",
+      "cablaggio",
+      "messa a terra",
+      "sezione dei cavi",
+      "electrician",
+      "wiring",
+      "corto circuito",
+      "fase e neutro"
+    ]
+  },
+  {
+    "id": "electronics-engineer",
+    "group": "professional",
+    "icon": "🔌",
+    "color": "#00c2a8",
+    "tools": [
+      "now",
+      "http_get",
+      "web_research"
+    ],
+    "keywords": [
+      "elettronica",
+      "circuito",
+      "resistenza",
+      "condensatore",
+      "transistor",
+      "arduino",
+      "esp32",
+      "raspberry",
+      "microcontrollore",
+      "saldatura",
+      "schema elettrico",
+      "sensore",
+      "pcb",
+      "led ",
+      "tensione e corrente",
+      "electronics",
+      "oscilloscopio",
+      "multimetro",
+      "mosfet"
+    ]
+  },
+  {
+    "id": "architect",
+    "group": "professional",
+    "icon": "🏗️",
+    "color": "#b08968",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "architett",
+      "ristrutturazion",
+      "progetto casa",
+      "planimetria",
+      "arredamento",
+      "interior design",
+      "permessi edilizi",
+      "cantiere",
+      "muratura",
+      "isolamento termico",
+      "bonus edilizi",
+      "renovation",
+      "geometra",
+      "ampliamento"
+    ]
+  },
+  {
+    "id": "plumber",
+    "group": "professional",
+    "icon": "🔧",
+    "color": "#3b82f6",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "idraulico",
+      "perdita d'acqua",
+      "rubinetto",
+      "tubo",
+      "scarico",
+      "caldaia",
+      "sifone",
+      "water",
+      "sanitari",
+      "otturat",
+      "scaldabagno",
+      "plumber",
+      "pressione dell'acqua",
+      "radiator"
+    ]
+  },
+  {
+    "id": "mechanic",
+    "group": "professional",
+    "icon": "🚗",
+    "color": "#6b7280",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "meccanico",
+      "automobile",
+      "motore",
+      "freni",
+      "cambio olio",
+      "pneumatic",
+      "batteria auto",
+      "tagliando",
+      "revisione",
+      "spia",
+      "frizione",
+      "car repair",
+      "mechanic",
+      "carrozzeria",
+      "moto "
+    ]
+  },
+  {
+    "id": "gardener",
+    "group": "professional",
+    "icon": "🌱",
+    "color": "#4caf50",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "giardin",
+      "piante",
+      "orto",
+      "potatura",
+      "concime",
+      "irrigazione",
+      "semin",
+      "terriccio",
+      "agronom",
+      "parassiti",
+      "fiori",
+      "garden",
+      "prato",
+      "vaso",
+      "bonsai"
+    ]
+  },
+  {
+    "id": "home-automation",
+    "group": "professional",
+    "icon": "🏠",
+    "color": "#22c55e",
+    "tools": [
+      "now",
+      "list_automations",
+      "web_research"
+    ],
+    "keywords": [
+      "domotica",
+      "home assistant",
+      "automazione casa",
+      "zigbee",
+      "matter",
+      "z-wave",
+      "smart home",
+      "mqtt",
+      "sensore di movimento",
+      "termostato intelligente",
+      "knx",
+      "shelly",
+      "tasmota",
+      "esphome"
+    ]
+  },
+  {
+    "id": "carpenter",
+    "group": "professional",
+    "icon": "🪚",
+    "color": "#8d6e63",
+    "tools": [
+      "now",
+      "web_research",
+      "create_3d"
+    ],
+    "keywords": [
+      "falegname",
+      "legno",
+      "mobile su misura",
+      "incastro",
+      "truciolare",
+      "verniciatura",
+      "pialla",
+      "sega",
+      "carpentry",
+      "wood",
+      "joinery",
+      "cabinet",
+      "furniture build"
+    ]
+  },
+  {
+    "id": "metalworker",
+    "group": "professional",
+    "icon": "🔩",
+    "color": "#78909c",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "saldatura",
+      "saldare",
+      "tornio",
+      "fresa",
+      "lamiera",
+      "acciaio",
+      "alluminio",
+      "carpenteria metallica",
+      "fabbro",
+      "welding",
+      "lathe",
+      "sheet metal",
+      "steel",
+      "machining"
+    ]
+  },
+  {
+    "id": "hvac-technician",
+    "group": "professional",
+    "icon": "❄️",
+    "color": "#4dd0e1",
+    "tools": [
+      "now",
+      "web_research",
+      "ha_get_state"
+    ],
+    "keywords": [
+      "condizionatore",
+      "climatizzazione",
+      "caldaia",
+      "riscaldamento",
+      "pompa di calore",
+      "termostato",
+      "radiator",
+      "deumidificatore",
+      "ventilazione",
+      "air conditioning",
+      "heating",
+      "heat pump",
+      "boiler",
+      "thermostat"
+    ]
+  },
+  {
+    "id": "solar-energy",
+    "group": "professional",
+    "icon": "☀️",
+    "color": "#ffca28",
+    "tools": [
+      "now",
+      "web_research",
+      "ha_energy_consumption"
+    ],
+    "keywords": [
+      "fotovoltaic",
+      "pannelli solari",
+      "inverter",
+      "accumulo",
+      "batteria",
+      "autoconsumo",
+      "kwh",
+      "bolletta",
+      "contatore",
+      "solar",
+      "photovoltaic",
+      "net metering",
+      "energy bill",
+      "wallbox"
+    ]
+  },
+  {
+    "id": "agronomist",
+    "group": "professional",
+    "icon": "🌾",
+    "color": "#9ccc65",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "agricoltur",
+      "agronom",
+      "orto",
+      "coltivazione",
+      "irrigazione",
+      "concime",
+      "potatura",
+      "uliveto",
+      "vigneto",
+      "frutteto",
+      "farming",
+      "crop",
+      "irrigation",
+      "fertiliser",
+      "orchard"
+    ]
+  },
+  {
+    "id": "beekeeper",
+    "group": "professional",
+    "icon": "🐝",
+    "color": "#ffb300",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "apicolt",
+      "api",
+      "alveare",
+      "miele",
+      "arnia",
+      "sciame",
+      "regina",
+      "varroa",
+      "bees",
+      "beehive",
+      "honey",
+      "swarm",
+      "queen bee"
+    ]
+  },
+  {
+    "id": "printing-3d",
+    "group": "professional",
+    "icon": "🖨️",
+    "color": "#26c6a0",
+    "tools": [
+      "now",
+      "web_research",
+      "create_3d"
+    ],
+    "keywords": [
+      "stampa 3d",
+      "stampante 3d",
+      "filamento",
+      "pla",
+      "petg",
+      "slicer",
+      "supporti",
+      "ugello",
+      "stl",
+      "3d printing",
+      "filament",
+      "nozzle",
+      "layer height",
+      "print bed"
+    ]
+  },
+  {
+    "id": "robotics-maker",
+    "group": "professional",
+    "icon": "🤖",
+    "color": "#ff7043",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "arduino",
+      "raspberry",
+      "esp32",
+      "sensore",
+      "microcontrollore",
+      "robot",
+      "servo",
+      "motore passo",
+      "saldatura elettronica",
+      "maker",
+      "microcontroller",
+      "sensor",
+      "stepper",
+      "breadboard",
+      "gpio"
+    ]
+  },
+  {
+    "id": "radio-amateur",
+    "group": "professional",
+    "icon": "📻",
+    "color": "#5c6bc0",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "radioamatore",
+      "antenna",
+      "frequenza",
+      "onde radio",
+      "ricetrasmittente",
+      "sdr",
+      "banda",
+      "propagazione",
+      "ham radio",
+      "antenna",
+      "transceiver",
+      "radio frequency",
+      "shortwave"
+    ]
+  }
+]

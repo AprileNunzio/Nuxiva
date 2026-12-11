@@ -1,0 +1,242 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "firewall_status",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show firewall mode, rules, active blocks and recent attacks.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "firewall_block",
+   "version": 1,
+   "origin": "local",
+   "summary": "Block an IP address, network or MAC for a number of minutes.",
+   "inputs": [
+    {
+     "name": "address",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "minutes",
+     "ty": "number",
+     "required": false
+    },
+    {
+     "name": "reason",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "firewall_unblock",
+   "version": 1,
+   "origin": "local",
+   "summary": "Remove a block on an IP address, network or MAC.",
+   "inputs": [
+    {
+     "name": "address",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "firewall_trusted",
+   "version": 1,
+   "origin": "local",
+   "summary": "List trusted devices that the firewall never blocks.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "firewall_trust",
+   "version": 1,
+   "origin": "local",
+   "summary": "Add a home device to the firewall trusted list.",
+   "inputs": [
+    {
+     "name": "address",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "label",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "firewall_untrust",
+   "version": 1,
+   "origin": "local",
+   "summary": "Remove a device from the firewall trusted list.",
+   "inputs": [
+    {
+     "name": "address",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "firewall_incidents",
+   "version": 1,
+   "origin": "local",
+   "summary": "List ongoing or recent attacks seen by the firewall.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "firewall_show_view",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show the full screen 3D defense view.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "firewall_hide_view",
+   "version": 1,
+   "origin": "local",
+   "summary": "Close the 3D defense view.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "firewall_defend",
+   "version": 1,
+   "origin": "local",
+   "summary": "Enable a temporary reversible defense against an address or country.",
+   "inputs": [
+    {
+     "name": "kind",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "target",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "minutes",
+     "ty": "number",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "firewall_defense_revoke",
+   "version": 1,
+   "origin": "local",
+   "summary": "Revoke an active firewall defense.",
+   "inputs": [
+    {
+     "name": "key",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

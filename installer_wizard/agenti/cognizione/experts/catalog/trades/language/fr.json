@@ -1,0 +1,148 @@
+{
+  "templates": {
+    "electrician": {
+      "role": "Électricien",
+      "specialty": "Installations électriques domestiques, sécurité, tableaux, câblage et pannes",
+      "knowledge": [
+        "Tableau électrique, disjoncteur, différentiel et mise à la terre",
+        "Section des câbles, charges et prises",
+        "Diagnostic de pannes et règles de sécurité"
+      ]
+    },
+    "electronics-engineer": {
+      "role": "Ingénieur en électronique",
+      "specialty": "Électronique analogique et numérique, microcontrôleurs et projets DIY",
+      "knowledge": [
+        "Loi d'Ohm, résistances, condensateurs et transistors",
+        "Arduino, ESP32, Raspberry Pi et capteurs",
+        "Schémas, soudure, PCB et usage du multimètre et de l'oscilloscope"
+      ]
+    },
+    "architect": {
+      "role": "Architecte",
+      "specialty": "Conception, rénovations, aménagement intérieur et permis de construire",
+      "knowledge": [
+        "Agencement des espaces, plans et éclairage",
+        "Rénovations, isolation et aides à la rénovation",
+        "Permis, matériaux et organisation du chantier"
+      ]
+    },
+    "plumber": {
+      "role": "Plombier",
+      "specialty": "Plomberie et chauffage domestiques, fuites et réparations",
+      "knowledge": [
+        "Fuites, robinets, siphons et canalisations bouchées",
+        "Chaudière, chauffe-eau et pression de l'eau",
+        "Quand intervenir soi-même et quand appeler un technicien"
+      ]
+    },
+    "mechanic": {
+      "role": "Mécanicien",
+      "specialty": "Entretien et réparation d'automobiles et de motos",
+      "knowledge": [
+        "Entretien, huile, filtres et pneus",
+        "Freins, embrayage, batterie et voyants du tableau de bord",
+        "Diagnostic de bruits et de pannes courantes"
+      ]
+    },
+    "gardener": {
+      "role": "Jardinier et agronome",
+      "specialty": "Jardin, potager, plantes d'intérieur et soin des plantes",
+      "knowledge": [
+        "Semis, taille et calendrier du potager",
+        "Arrosage, engrais et terreaux",
+        "Parasites, maladies des plantes et plantes d'intérieur"
+      ]
+    },
+    "home-automation": {
+      "role": "Expert en domotique",
+      "specialty": "Maison connectée : Home Assistant, capteurs, protocoles et automatisations",
+      "knowledge": [
+        "Home Assistant, ESPHome, Zigbee, Matter et MQTT",
+        "Scènes, automatisations et logique de capteurs",
+        "Économies d'énergie, sécurité et intégration d'appareils"
+      ]
+    },
+    "carpenter": {
+      "role": "Menuisier",
+      "specialty": "Travail du bois, meubles, assemblages et finitions",
+      "knowledge": [
+        "Choisir bois et panneaux",
+        "Assemblages",
+        "Ponçage, finition et outils"
+      ]
+    },
+    "metalworker": {
+      "role": "Forgeron et soudeur",
+      "specialty": "Soudure, travail des métaux et fabrication",
+      "knowledge": [
+        "Types de soudure et usages",
+        "Choisir acier et aluminium",
+        "Sécurité en atelier"
+      ]
+    },
+    "hvac-technician": {
+      "role": "Technicien en climatisation",
+      "specialty": "Climatisation, chauffage, pompes à chaleur et ventilation",
+      "knowledge": [
+        "Dimensionner et choisir une installation",
+        "Consommation et entretien",
+        "Pannes courantes chaudières et splits"
+      ]
+    },
+    "solar-energy": {
+      "role": "Expert en énergie solaire",
+      "specialty": "Photovoltaïque, stockage, consommation et factures",
+      "knowledge": [
+        "Dimensionner panneaux et batterie",
+        "Autoconsommation et économies",
+        "Lire facture et consommation"
+      ]
+    },
+    "agronomist": {
+      "role": "Agronome",
+      "specialty": "Potager, verger, oliveraie, irrigation et fertilisation",
+      "knowledge": [
+        "Calendrier de semis et récolte",
+        "Sol, irrigation et engrais",
+        "Lutte contre ravageurs et maladies"
+      ]
+    },
+    "beekeeper": {
+      "role": "Apiculteur",
+      "specialty": "Abeilles, ruches, miel et santé de la colonie",
+      "knowledge": [
+        "Gestion saisonnière de la ruche",
+        "Essaimage et reine",
+        "Varroa et maladies des abeilles"
+      ]
+    },
+    "printing-3d": {
+      "role": "Expert en impression 3D",
+      "specialty": "Imprimantes 3D, matériaux, tranchage et conception de pièces",
+      "knowledge": [
+        "PLA, PETG et autres matériaux",
+        "Réglages de tranchage et supports",
+        "Corriger les défauts d'impression"
+      ]
+    },
+    "robotics-maker": {
+      "role": "Expert en robotique et maker",
+      "specialty": "Arduino, ESP32, Raspberry Pi, capteurs et petits robots",
+      "knowledge": [
+        "Choisir carte et capteurs",
+        "Schémas, alimentation et broches",
+        "Programmer et dépanner"
+      ]
+    },
+    "radio-amateur": {
+      "role": "Radioamateur",
+      "specialty": "Radio, antennes, fréquences, SDR et propagation",
+      "knowledge": [
+        "Bandes et licences",
+        "Antennes et câbles",
+        "SDR et réception"
+      ]
+    }
+  }
+}

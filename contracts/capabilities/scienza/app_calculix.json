@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "calculix_run",
+   "version": 1,
+   "origin": "local",
+   "summary": "Run CalculiX on an input file in an isolated folder with limits and preview the image result.",
+   "inputs": [
+    {
+     "name": "content",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "caption",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

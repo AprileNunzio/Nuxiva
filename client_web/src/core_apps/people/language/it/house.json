@@ -1,0 +1,25 @@
+{
+  "dictionary": {
+    "house_description": "Log cronologico e analisi predittiva delle abitudini",
+    "house_unreachable": "Server non raggiungibile",
+    "house_on": "Attivo",
+    "house_off": "Spento",
+    "house_analyse": "Analizza ora",
+    "house_found": "{n} nuove abitudini trovate",
+    "house_stat_state": "Apprendimento",
+    "house_stat_events": "Eventi osservati",
+    "house_stat_proposals": "Proposte aperte",
+    "house_stat_foresight_hits": "Previsioni azzeccate",
+    "house_proposals_title": "Automazioni proposte",
+    "house_proposals_empty": "Nessuna proposta: Nuxiva ne farà quando riconosce un'abitudine.",
+    "house_accept": "Crea l'automazione",
+    "house_snooze": "Più tardi",
+    "house_reject": "Non mi serve",
+    "house_evidence": "Osservata {support} volte su {observed} · affidabilità {confidence}%",
+    "house_closed": "{n} proposte già gestite",
+    "house_foresight_title": "Cosa si aspetta Nuxiva",
+    "house_foresight_empty": "Nessuna previsione al momento.",
+    "house_anomalies_title": "Situazioni insolite",
+    "house_anomalies_empty": "Nulla di strano è stato notato."
+  }
+}

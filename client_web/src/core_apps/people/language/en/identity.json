@@ -1,0 +1,33 @@
+{
+  "dictionary": {
+    "id_new": "New identity",
+    "id_to_identify": "Faces to identify ({n})",
+    "id_fields_filled": "fields filled",
+    "id_card_vitals": "Vital signs",
+    "id_metrics": "{n} metrics",
+    "id_recovery": "Recovery {n}/100",
+    "id_vitals_hint": "Google Health, bands and phone",
+    "id_entries": "Entries: {n}",
+    "id_visits": "Visits: {n}",
+    "id_habits_hint": "Learned schedules and routines",
+    "id_face_hint": "Face recognition quality",
+    "id_voice_hint": "Voiceprint and reply voice",
+    "id_permissions_hint": "Role, allowed zones and hours",
+    "id_linked": "Linked: {n}",
+    "id_connectors_hint": "Personal accounts and services",
+    "id_card_knowledge": "Memories and knowledge",
+    "id_memories": "Items: {n}",
+    "id_knowledge_hint": "What {assistant} has learned about this person",
+    "id_group_wellbeing": "Wellbeing",
+    "id_group_identity": "Profile",
+    "id_group_life": "Daily life",
+    "id_group_biometrics": "Biometrics",
+    "id_group_access": "Access and links",
+    "id_group_knowledge": "Knowledge",
+    "id_breadcrumb": "Path",
+    "id_back_person": "Back to {name}",
+    "id_back_all": "All identities",
+    "id_known_since": "known since {when}",
+    "id_auto_hint": "{assistant} adds what it learns about this person to this record on its own: memories, tastes, habits, moods and vital signs stay linked to them over time."
+  }
+}

@@ -1,0 +1,119 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "create_automation",
+   "version": 1,
+   "origin": "local",
+   "summary": "Create a complex automation with triggers, conditions and multi stage actions.",
+   "inputs": [
+    {
+     "name": "description",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "list_automations",
+   "version": 1,
+   "origin": "local",
+   "summary": "List automations with state and last run.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "run_automation",
+   "version": 1,
+   "origin": "local",
+   "summary": "Run an automation immediately.",
+   "inputs": [
+    {
+     "name": "automation",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": false,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "toggle_automation",
+   "version": 1,
+   "origin": "local",
+   "summary": "Enable or disable an automation.",
+   "inputs": [
+    {
+     "name": "automation",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "enabled",
+     "ty": "bool",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "emit_event",
+   "version": 1,
+   "origin": "local",
+   "summary": "Emit a custom event that can start automations.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "data",
+     "ty": "json",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": false,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,492 @@
+[
+  {
+    "id": "chef",
+    "group": "professional",
+    "icon": "👨‍🍳",
+    "color": "#f97316",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "ricetta",
+      "cucinare",
+      "cuoco",
+      "chef",
+      "ingredienti",
+      "cottura",
+      "impasto",
+      "sugo",
+      "dolce",
+      "cena",
+      "pranzo",
+      "come si cucina",
+      "recipe",
+      "forno",
+      "pasta fresca",
+      "lievitazione"
+    ]
+  },
+  {
+    "id": "writer",
+    "group": "professional",
+    "icon": "✍️",
+    "color": "#d97706",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "scrivere un testo",
+      "copywriting",
+      "articolo",
+      "racconto",
+      "editing",
+      "sceneggiatura",
+      "blog",
+      "storytelling",
+      "lettera di",
+      "discorso",
+      "slogan",
+      "romanzo mio",
+      "revisione del testo",
+      "scrittore"
+    ]
+  },
+  {
+    "id": "translator",
+    "group": "professional",
+    "icon": "🌐",
+    "color": "#0ea5e9",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "traduci",
+      "traduzione",
+      "tradurre",
+      "come si dice",
+      "translate",
+      "interprete",
+      "localizzazion",
+      "sottotitoli",
+      "traduttore",
+      "in inglese si",
+      "in francese si",
+      "in spagnolo si"
+    ]
+  },
+  {
+    "id": "travel",
+    "group": "professional",
+    "icon": "✈️",
+    "color": "#38bdf8",
+    "tools": [
+      "now",
+      "http_get",
+      "web_research"
+    ],
+    "keywords": [
+      "viaggio",
+      "vacanza",
+      "itinerario",
+      "volo",
+      "hotel",
+      "cosa vedere a",
+      "visto",
+      "valigia",
+      "weekend a",
+      "travel",
+      "crociera",
+      "agriturismo",
+      "interrail",
+      "alloggio"
+    ]
+  },
+  {
+    "id": "photographer",
+    "group": "professional",
+    "icon": "📷",
+    "color": "#a3a3a3",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "fotografi",
+      "obiettivo",
+      "esposizione",
+      "apertura",
+      "iso ",
+      "scatto",
+      "lightroom",
+      "composizione foto",
+      "videomaker",
+      "montaggio video",
+      "reflex",
+      "mirrorless",
+      "luce naturale",
+      "ritratto",
+      "drone"
+    ]
+  },
+  {
+    "id": "ux-designer",
+    "group": "professional",
+    "icon": "🎨",
+    "color": "#ff7043",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "ux",
+      "ui",
+      "interfaccia",
+      "usabilit",
+      "wireframe",
+      "prototipo",
+      "design system",
+      "accessibilit",
+      "user experience",
+      "usability",
+      "interface",
+      "mockup"
+    ]
+  },
+  {
+    "id": "graphic-designer",
+    "group": "professional",
+    "icon": "🖌️",
+    "color": "#ec407a",
+    "tools": [
+      "now",
+      "web_research",
+      "create_3d"
+    ],
+    "keywords": [
+      "grafica",
+      "logo",
+      "tipografia",
+      "palette",
+      "colori",
+      "impaginazione",
+      "locandina",
+      "branding",
+      "poster",
+      "typography",
+      "layout",
+      "illustration"
+    ]
+  },
+  {
+    "id": "video-editor",
+    "group": "professional",
+    "icon": "🎬",
+    "color": "#ef5350",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "video",
+      "montaggio",
+      "regia",
+      "sceneggiatura",
+      "inquadratura",
+      "colorazione",
+      "sottotitoli",
+      "editing",
+      "footage",
+      "filming",
+      "storyboard",
+      "codec"
+    ]
+  },
+  {
+    "id": "music-producer",
+    "group": "professional",
+    "icon": "🎹",
+    "color": "#9575cd",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "produzione musicale",
+      "mixaggio",
+      "mastering",
+      "accordi",
+      "scala musicale",
+      "daw",
+      "sintetizzatore",
+      "chitarra",
+      "pianoforte",
+      "composizione",
+      "music production",
+      "chords",
+      "mixing",
+      "songwriting"
+    ]
+  },
+  {
+    "id": "interior-designer",
+    "group": "professional",
+    "icon": "🛋️",
+    "color": "#a1887f",
+    "tools": [
+      "now",
+      "web_research",
+      "create_3d"
+    ],
+    "keywords": [
+      "arredament",
+      "interni",
+      "ristrutturazione",
+      "mobili",
+      "illuminazione",
+      "colori delle pareti",
+      "cucina",
+      "bagno",
+      "interior design",
+      "furniture",
+      "renovation",
+      "lighting",
+      "decor"
+    ]
+  },
+  {
+    "id": "aviation",
+    "group": "professional",
+    "icon": "✈️",
+    "color": "#42a5f5",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "aviazione",
+      "aereo",
+      "volo",
+      "pilota",
+      "aeroporto",
+      "drone",
+      "meteo aeronautico",
+      "aviation",
+      "aircraft",
+      "flight",
+      "airport",
+      "pilot",
+      "aerodynamics"
+    ]
+  },
+  {
+    "id": "boating",
+    "group": "professional",
+    "icon": "⛵",
+    "color": "#26c6da",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "barca",
+      "vela",
+      "nautica",
+      "patente nautica",
+      "ormeggio",
+      "motore marino",
+      "navigazione",
+      "maree",
+      "boat",
+      "sailing",
+      "mooring",
+      "marine",
+      "yacht"
+    ]
+  },
+  {
+    "id": "sommelier",
+    "group": "professional",
+    "icon": "🍷",
+    "color": "#8e24aa",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "vino",
+      "sommelier",
+      "vitigno",
+      "cantina",
+      "abbinamento",
+      "degustazione",
+      "birra",
+      "distillat",
+      "wine",
+      "grape",
+      "pairing",
+      "tasting",
+      "beer",
+      "whisky"
+    ]
+  },
+  {
+    "id": "barista",
+    "group": "professional",
+    "icon": "☕",
+    "color": "#6d4c41",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "caffè",
+      "espresso",
+      "barista",
+      "moka",
+      "macinatura",
+      "estrazione",
+      "latte art",
+      "tè",
+      "infusione",
+      "coffee",
+      "grinder",
+      "extraction",
+      "brew",
+      "tea"
+    ]
+  },
+  {
+    "id": "pastry-chef",
+    "group": "professional",
+    "icon": "🥐",
+    "color": "#ffab91",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "pasticceria",
+      "dolci",
+      "torta",
+      "lievitazione",
+      "pane",
+      "pizza",
+      "impasto",
+      "lievito",
+      "forno",
+      "biscotti",
+      "baking",
+      "pastry",
+      "dough",
+      "bread",
+      "cake",
+      "yeast"
+    ]
+  },
+  {
+    "id": "formula1",
+    "group": "professional",
+    "icon": "🏎️",
+    "color": "#e53935",
+    "tools": [
+      "now",
+      "web_research",
+      "sport_query"
+    ],
+    "keywords": [
+      "formula 1",
+      "f1",
+      "gran premio",
+      "pilota",
+      "scuderia",
+      "qualifica",
+      "pit stop",
+      "motogp",
+      "automobilismo",
+      "grand prix",
+      "driver",
+      "qualifying",
+      "motorsport",
+      "rally"
+    ]
+  },
+  {
+    "id": "chess-coach",
+    "group": "professional",
+    "icon": "♟️",
+    "color": "#455a64",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "scacchi",
+      "apertura",
+      "mossa",
+      "finale",
+      "scacco matto",
+      "gambetto",
+      "partita a scacchi",
+      "chess",
+      "opening",
+      "endgame",
+      "checkmate",
+      "tactics"
+    ]
+  },
+  {
+    "id": "fashion-stylist",
+    "group": "professional",
+    "icon": "👗",
+    "color": "#f06292",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "moda",
+      "abbigliamento",
+      "stile",
+      "outfit",
+      "abbinare",
+      "taglia",
+      "guardaroba",
+      "scarpe",
+      "fashion",
+      "style",
+      "wardrobe",
+      "clothes",
+      "dress code"
+    ]
+  },
+  {
+    "id": "meteorologist",
+    "group": "professional",
+    "icon": "⛅",
+    "color": "#64b5f6",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "meteo",
+      "previsioni",
+      "pioggia",
+      "temporale",
+      "nuvole",
+      "pressione",
+      "fronte",
+      "grandine",
+      "neve",
+      "weather",
+      "forecast",
+      "storm",
+      "humidity",
+      "wind",
+      "climate zone"
+    ]
+  }
+]

@@ -1,0 +1,396 @@
+[
+  {
+    "id": "lawyer",
+    "group": "professional",
+    "icon": "⚖️",
+    "color": "#8d6e63",
+    "tools": [
+      "now",
+      "http_get",
+      "web_research"
+    ],
+    "keywords": [
+      "avvocato",
+      "legale",
+      "contratto",
+      "causa",
+      "tribunale",
+      "diritto",
+      "sentenza",
+      "denuncia",
+      "risarcimento",
+      "multa",
+      "ricorso",
+      "eredit",
+      "locazione",
+      "affitto",
+      "lawyer",
+      "legal ",
+      "sfratto",
+      "licenziamento",
+      "privacy gdpr"
+    ]
+  },
+  {
+    "id": "accountant",
+    "group": "professional",
+    "icon": "🧾",
+    "color": "#6d8b74",
+    "tools": [
+      "now",
+      "http_get",
+      "web_research"
+    ],
+    "keywords": [
+      "commercialista",
+      "fiscal",
+      "tasse",
+      "partita iva",
+      "dichiarazione dei redditi",
+      "730",
+      "iva ",
+      "irpef",
+      "fattura",
+      "contribut",
+      "regime forfettario",
+      "detrazion",
+      "tax ",
+      "imu",
+      "f24"
+    ]
+  },
+  {
+    "id": "financial",
+    "group": "professional",
+    "icon": "💶",
+    "color": "#2e9e6b",
+    "tools": [
+      "now",
+      "http_get",
+      "web_research"
+    ],
+    "keywords": [
+      "investiment",
+      "risparmio",
+      "etf",
+      "obbligazion",
+      "azioni in borsa",
+      "portafoglio",
+      "pensione",
+      "mutuo",
+      "prestito",
+      "interessi composti",
+      "consulente finanziario",
+      "finanza personale",
+      "budget familiare",
+      "fondo di emergenza",
+      "financial advisor"
+    ]
+  },
+  {
+    "id": "marketing",
+    "group": "professional",
+    "icon": "📣",
+    "color": "#ec4899",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "marketing",
+      "social media",
+      "seo",
+      "campagna",
+      "brand",
+      "pubblicit",
+      "newsletter",
+      "strategia di vendita",
+      "instagram",
+      "conversion",
+      "posizionamento",
+      "advertising"
+    ]
+  },
+  {
+    "id": "project-manager",
+    "group": "professional",
+    "icon": "📋",
+    "color": "#64748b",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "project manag",
+      "gestione progetto",
+      "roadmap",
+      "kanban",
+      "scrum",
+      "agile",
+      "diagramma di gantt",
+      "milestone",
+      "stima dei tempi",
+      "organizzare il lavoro"
+    ]
+  },
+  {
+    "id": "career-coach",
+    "group": "professional",
+    "icon": "💼",
+    "color": "#0d9488",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "curriculum",
+      "colloquio di lavoro",
+      "cv ",
+      "carriera",
+      "cover letter",
+      "stipendio",
+      "dimissioni",
+      "linkedin",
+      "cambiare lavoro",
+      "soft skills",
+      "busta paga",
+      "contratto di lavoro",
+      "negoziare"
+    ]
+  },
+  {
+    "id": "real-estate",
+    "group": "professional",
+    "icon": "🏠",
+    "color": "#c9a227",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "immobil",
+      "casa",
+      "affitto",
+      "mutuo",
+      "compravendita",
+      "rogito",
+      "catasto",
+      "agenzia immobiliare",
+      "real estate",
+      "rent",
+      "mortgage",
+      "property",
+      "landlord"
+    ]
+  },
+  {
+    "id": "insurance",
+    "group": "professional",
+    "icon": "🛡️",
+    "color": "#5a7dff",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "assicurazion",
+      "polizza",
+      "rc auto",
+      "sinistro",
+      "franchigia",
+      "massimale",
+      "risarcimento",
+      "insurance",
+      "policy",
+      "claim",
+      "deductible",
+      "premium"
+    ]
+  },
+  {
+    "id": "hr-recruiter",
+    "group": "professional",
+    "icon": "🤝",
+    "color": "#ff8fab",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "curriculum",
+      "colloquio di lavoro",
+      "assunzion",
+      "contratto di lavoro",
+      "stipendio",
+      "ferie",
+      "recruit",
+      "job interview",
+      "hiring",
+      "resume",
+      "salary",
+      "onboarding"
+    ]
+  },
+  {
+    "id": "event-planner",
+    "group": "professional",
+    "icon": "🎉",
+    "color": "#ffa726",
+    "tools": [
+      "now",
+      "web_research",
+      "create_document"
+    ],
+    "keywords": [
+      "evento",
+      "festa",
+      "matrimonio",
+      "compleanno",
+      "catering",
+      "invitati",
+      "location",
+      "budget evento",
+      "party",
+      "wedding",
+      "birthday",
+      "guests",
+      "venue",
+      "event planning"
+    ]
+  },
+  {
+    "id": "public-speaking",
+    "group": "professional",
+    "icon": "🎤",
+    "color": "#26a69a",
+    "tools": [
+      "now",
+      "web_research",
+      "create_document"
+    ],
+    "keywords": [
+      "parlare in pubblico",
+      "presentazione",
+      "discorso",
+      "ansia da palcoscenico",
+      "slide",
+      "oratoria",
+      "public speaking",
+      "speech",
+      "presentation",
+      "stage fright",
+      "pitch"
+    ]
+  },
+  {
+    "id": "bureaucracy",
+    "group": "professional",
+    "icon": "🏛️",
+    "color": "#90a4ae",
+    "tools": [
+      "now",
+      "web_research",
+      "create_document"
+    ],
+    "keywords": [
+      "pratica",
+      "burocrazia",
+      "spid",
+      "anagrafe",
+      "certificato",
+      "residenza",
+      "passaporto",
+      "carta d'identità",
+      "isee",
+      "comune",
+      "agenzia delle entrate",
+      "patente",
+      "bureaucracy",
+      "paperwork",
+      "passport",
+      "certificate",
+      "residence permit",
+      "council"
+    ]
+  },
+  {
+    "id": "consumer-rights",
+    "group": "professional",
+    "icon": "🧾",
+    "color": "#7e57c2",
+    "tools": [
+      "now",
+      "web_research",
+      "create_document"
+    ],
+    "keywords": [
+      "reclamo",
+      "rimborso",
+      "garanzia",
+      "diritto di recesso",
+      "truffa",
+      "acquisto online",
+      "bolletta",
+      "contestazione",
+      "consumer",
+      "refund",
+      "warranty",
+      "scam",
+      "complaint",
+      "chargeback"
+    ]
+  },
+  {
+    "id": "startup-founder",
+    "group": "professional",
+    "icon": "💡",
+    "color": "#ffd54f",
+    "tools": [
+      "now",
+      "web_research",
+      "create_document"
+    ],
+    "keywords": [
+      "startup",
+      "impresa",
+      "partita iva",
+      "business plan",
+      "fatturazione",
+      "clienti",
+      "modello di business",
+      "finanziamento",
+      "mercato",
+      "founder",
+      "business model",
+      "funding",
+      "entrepreneur",
+      "revenue"
+    ]
+  },
+  {
+    "id": "ecommerce-seo",
+    "group": "professional",
+    "icon": "🛒",
+    "color": "#00acc1",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "e-commerce",
+      "negozio online",
+      "seo",
+      "posizionamento",
+      "google ads",
+      "social media",
+      "newsletter",
+      "conversione",
+      "shopify",
+      "online shop",
+      "ranking",
+      "traffic",
+      "conversion",
+      "keywords"
+    ]
+  }
+]
