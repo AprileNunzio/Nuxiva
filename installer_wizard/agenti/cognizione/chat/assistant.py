@@ -20,6 +20,7 @@ from agenti.chat.fastlane import lane as fast_lane
 from agenti.chat.skill_dispatch import run_skill
 from agenti.chat.skills.people import person_info_skill
 from agenti.locale.pivot import pivot
+from agenti.tasks import promises
 from agenti.chat.templates import remember_template
 from agenti.agent import grounding
 from agenti.understanding import router as understanding
@@ -123,8 +124,10 @@ async def _home(text: str, started: float) -> dict | None:
 async def handle(text: str, core_call, speech_lang: dict | None = None) -> dict:
     # Talking with the person comes first: background work on the brain waits meanwhile.
     from agenti.brain.priority import scheduler
+    since = time.time()
     async with scheduler.conversation():
-        return await _handle(text, core_call, speech_lang)
+        result = await _handle(text, core_call, speech_lang)
+    return result if result.get("intent") in CONNECTORS or result.get("exact_reply") else promises.honest(result, since)
 
 
 async def _handle(text: str, core_call, speech_lang: dict | None = None) -> dict:

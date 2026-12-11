@@ -26,12 +26,17 @@ EVENTS = [
     {"value": "mission_progress", "label": "Avanzamento del progetto o missione autonoma"},
     {"value": "mission_question", "label": "Domanda o richiesta di scelta su un progetto"},
     {"value": "task_completed", "label": "Singolo task di un progetto completato"},
+    {"value": "task_finished", "label": "Un lavoro in background termina (pronto, fallito o interrotto)"},
     {"value": "custom", "label": "Evento personalizzato (nome sotto)"},
 ]
 SUN = [{"value": "sunrise", "label": "Alba"}, {"value": "sunset", "label": "Tramonto"}]
 OPS = [{"value": v, "label": v} for v in ("==", "!=", ">", ">=", "<", "<=", "contiene", "in")]
 CHANNELS = [{"value": "display", "label": "Display"}, {"value": "voice", "label": "Voce"},
             {"value": "telegram", "label": "Telegram"}, {"value": "email", "label": "Email"}]
+
+KINDS = [{"value": "system", "label": "Fissa"}, {"value": "user", "label": "Creata da te"},
+         {"value": "temporary", "label": "Temporanea"}]
+TASK_RE = re.compile(r"^t[0-9a-f]{10}$")
 
 MISFIRE = [{"value": "run_once", "label": "Recupera una volta"}, {"value": "skip", "label": "Salta"},
            {"value": "run_all", "label": "Recupera tutte (con limite)"}]
@@ -151,6 +156,8 @@ ACTIONS = {
     "mission_watchdog": {"label": "Controllo avanzamento progetto", "icon": "🕵️", "fields": [
         F("mission_id", "ID progetto", required=True),
         F("channels", "Canali notifica", "multi", options=CHANNELS, default=["telegram", "display"])]},
+    "deliver": {"label": "Consegna il risultato di un lavoro in background", "icon": "📦", "fields": [
+        F("task", "Id del lavoro", required=True)]},
     "stop": {"label": "Ferma l'automazione", "icon": "⏹", "fields": [F("reason", "Motivo"), F("error", "Come errore", "bool")]},
 }
 
@@ -163,7 +170,7 @@ def new_id() -> str:
 
 
 def catalog() -> dict:
-    return {"triggers": TRIGGERS, "conditions": CONDITIONS, "actions": ACTIONS, "modes": MODES, "events": EVENTS}
+    return {"triggers": TRIGGERS, "conditions": CONDITIONS, "actions": ACTIONS, "modes": MODES, "events": EVENTS, "kinds": KINDS}
 
 
 def _check_list(items, kinds: dict, where: str, errors: list, depth: int) -> list:
@@ -232,4 +239,13 @@ def validate(a: dict) -> tuple[dict, list[str]]:
     a["description"] = str(a.get("description") or "")[:600]
     a["ephemeral"] = bool(a.get("ephemeral", False))
     a["mission_id"] = str(a.get("mission_id") or "").strip()[:64]
+    kinds = [k["value"] for k in KINDS]
+    a["kind"] = a.get("kind") if a.get("kind") in kinds else ("temporary" if a["ephemeral"] else "user")
+    a["once"] = bool(a.get("once", False)) and a["kind"] == "temporary"
+    try:
+        a["expires"] = max(0.0, float(a.get("expires") or 0)) if a["kind"] == "temporary" else 0.0
+    except (TypeError, ValueError):
+        a["expires"] = 0.0
+        errors.append("Scadenza non valida")
+    a["task"] = str(a.get("task") or "") if TASK_RE.fullmatch(str(a.get("task") or "")) else ""
     return a, errors

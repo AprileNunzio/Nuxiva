@@ -131,11 +131,15 @@ def remove(mid: str) -> None:
     shutil.rmtree(folder(mid), ignore_errors=True)
 
 
-def show(meta: dict, speak: str = "") -> None:
+def view(meta: dict) -> dict:
     main = meta.get("view") or meta.get("main")
-    data = {"id": meta["id"], "title": meta["title"], "main": main, "format": ext_of(main),
+    return {"id": meta["id"], "title": meta["title"], "main": main, "format": ext_of(main),
             "files": meta["files"], "parts": len(meta.get("parts", [])), "note": meta.get("note", ""),
             "url": f"/api/models3d/{meta['id']}/"}
+
+
+def show(meta: dict, speak: str = "") -> None:
+    data = view(meta)
     if speak:
         data.update({"announce": True, "speak": speak})
     desk.hide("viewer_3d")

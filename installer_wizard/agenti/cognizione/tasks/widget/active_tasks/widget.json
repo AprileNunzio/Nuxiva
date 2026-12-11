@@ -4,16 +4,17 @@
   "icon": "🤖",
   "priority": 40,
   "size": "l",
-  "ttl": 60,
+  "ttl": 0,
   "intents": [
     "active_tasks"
   ],
-  "description": "Coda di pensiero e azioni dell'agente.",
+  "description": "Lavori lunghi in background (modelli 3D, canzoni, documenti) con avanzamento in tempo reale; compare solo quando c'è qualcosa in corso o appena concluso.",
   "tone": "amber",
   "category": "work",
   "chrome": false,
   "simple": {
     "icon": "list",
     "mode": "collapse"
-  }
+  },
+  "refresh": 2
 }

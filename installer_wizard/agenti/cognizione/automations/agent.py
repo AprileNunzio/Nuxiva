@@ -22,7 +22,9 @@ class Agent:
 
     def describe(self) -> dict:
         m = self.manifest
-        return {"id": AGENT_ID, "name": m.get("name", AGENT_ID), "capabilities": list(m.get("capabilities", []))}
+        from agenti.automations.steward import steward
+        return {"id": AGENT_ID, "name": m.get("name", AGENT_ID), "capabilities": list(m.get("capabilities", [])),
+                "steward": steward.view()}
 
 
 agent = Agent()

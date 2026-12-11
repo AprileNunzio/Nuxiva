@@ -1,9 +1,10 @@
+import asyncio
 import re
 
 from agenti.desktop.desk import desk
 from agenti.models3d import generator, library, voice
+from agenti.tasks import commitments
 from state import store
-from tasks import background
 
 VERB = (r"(?!\w*at[oaie]\b)(?:cre[aiou]\w*|fa(?:i|mmi|resti|rebbe|re|rmi)|fammi|disegn\w*|modell\w*|gener\w*|progett\w*|costru\w*"
         r"|stamp\w*|realizz\w*|prepar\w*)")
@@ -30,17 +31,33 @@ UPGRADE_PBR = re.compile(r"\b(?:ora\s+)?(?:rendil[oa]|fall[oa]|trasformal[oa]|pa
 UPGRADE_3D = re.compile(r"\b(?:ora\s+)?(?:rendil[oa]|fall[oa]|trasformal[oa])\s+(?:in\s+)?(?:3\s*d|tridimensional[ei]|solid[oa])\b", re.I)
 
 
-async def _build(subject: str) -> None:
-    from agenti.brain.priority import ASSIST, scheduler
-    try:
+STAGES = {"design": "Progetto le forme", "geometry": "Costruisco la geometria", "export": "Esporto GLB, STL e OBJ"}
+
+
+def _work(subject: str, prompt: str):
+    async def work(progress) -> dict:
+        from agenti.brain.priority import ASSIST, scheduler
+        progress("design", 0.1)
         with scheduler.background(ASSIST):
-            meta = await generator.create(subject)
-    except Exception as exc:
-        store.event("WARN", f"Generazione 3D di «{subject}» non riuscita: {exc}", "models3d")
-        desk.show("notice", {"title": "Modello 3D", "text": f"Non sono riuscito a progettare «{subject}»."}, ttl=20)
-        return
-    store.event("INFO", f"Modello 3D creato: {meta['title']} ({len(meta.get('parts', []))} parti)", "models3d")
-    library.show(meta, f"Ecco {meta['title']} in 3D. Puoi ruotarlo e scaricarlo in GLB, STL o OBJ.")
+            title, parts, how = await generator.design(prompt)
+        progress("geometry", 0.6)
+        meta = library.create(title, "ai", {"parts": parts, "how": how, "prompt": prompt[:200]})
+        meta = await asyncio.to_thread(generator.render, meta)
+        progress("export", 0.9)
+        meta = await asyncio.to_thread(library.export, meta)
+        store.event("INFO", f"Modello 3D creato: {meta['title']} ({len(meta.get('parts', []))} parti)", "models3d")
+        text = f"Ecco {meta['title']} in 3D. Puoi ruotarlo e scaricarlo in GLB, STL o OBJ."
+        return {"summary": text,
+                "result": {"widget": "viewer_3d", "data": library.view(meta), "key": f"model:{meta['id']}",
+                           "app": "models3d", "payload": {"model": meta["id"]}},
+                "offer": {"question": f"{meta['title']} è pronto in 3D. Vuoi aprirlo, modificarlo o parlarne?",
+                          "actions": [{"id": "open", "label": "open"}, {"id": "talk", "label": "talk"}]}}
+    return work
+
+
+def _build(subject: str, details: str = "") -> str:
+    prompt = f"{subject} ({details})" if details else subject
+    return commitments.promise("model3d", subject[:80], "models3d", _work(subject, prompt), STAGES, detail=prompt)
 
 
 def recognizes(text: str) -> bool:
@@ -73,8 +90,9 @@ async def answer(text: str) -> tuple[str, dict]:
         raw_what = (m.groupdict().get("what") or m.groupdict().get("what_alt") or "").strip()
         subject = re.sub(r"[.?!]+$", "", raw_what).strip()
         if subject:
-            background(_build(subject))
-            return f"Sto progettando {subject} in 3D/CAD: te lo mostro appena è pronto.", {"mode": "face"}
+            _build(subject, re.sub(r"^(?:in\s+3\s*d|3\s*d)\s*", "", text[m.end():], flags=re.I).strip(" .?!,")[:120])
+            return (f"Ho avviato la progettazione di {subject} in 3D/CAD: segui l'avanzamento tra le attività in corso. "
+                    "Te lo mostro appena è pronto, anche se nel frattempo parliamo d'altro."), {"mode": "face"}
     if CLOSE.search(text):
         desk.hide("viewer_3d")
         return "Chiuso.", {"mode": "face"}

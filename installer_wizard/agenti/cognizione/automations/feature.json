@@ -10,8 +10,10 @@
     "env": "NUXIVA_AUTOMATIONS",
     "apply": []
   },
-  "description": "Motore di automazione a più stadi: inneschi multipli, condizioni annidate, azioni con rami, attese, ripetizioni, parallelo, conferme a voce, variabili e traccia passo per passo di ogni esecuzione.",
+  "description": "Motore di automazione a più stadi con tre livelli: automazioni fisse di sistema, automazioni create da te e automazioni temporanee che Nuxiva crea da sola per mantenere le promesse (per esempio consegnarti un modello 3D appena è pronto). Un agente custode le sorveglia, pulisce le scadute e disattiva quelle che falliscono di continuo.",
   "capabilities": [
+    "Tre livelli: fisse (di sistema, disattivabili ma non eliminabili), create da te, temporanee (si cancellano da sole dopo la consegna o alla scadenza)",
+    "Agente custode: registra le promesse di consegna, riprende quelle rimaste in sospeso dopo un riavvio, rimuove le temporanee scadute e disattiva le automazioni che falliscono 3 volte di fila",
     "Inneschi: orari e giorni, intervalli, alba e tramonto con spostamento, cambi di stato di dispositivi (anche soglie e durata), presenze, frasi dette ad Nuxiva, eventi (email, agenda, guasti, avvio), espressioni, webhook",
     "Condizioni annidate E/O/NON: fasce orarie, stati con durata, presenze, giorno/notte, orario di silenzio, espressioni",
     "Azioni: dispositivi Home Assistant, voce, notifiche (display, voce, Telegram, email), widget, ologramma, suoni, agente con strumenti, email, richieste web, eventi",

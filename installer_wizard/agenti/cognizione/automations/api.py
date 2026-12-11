@@ -9,6 +9,7 @@ from agenti.automations.engine import enabled, engine
 from agenti.automations.expr import ExprError, evaluate
 from agenti.automations.library import InvalidAutomation, library
 from agenti.automations.schema import catalog, validate
+from agenti.automations.steward import steward
 
 public_routes = APIRouter()
 admin_routes = APIRouter()
@@ -30,7 +31,7 @@ async def overview(_: str = Depends(require_admin)):
     active = [r.view() for r in engine.active.values()]
     return {"enabled": enabled(), "status": engine.status, "rev": engine.rev + library.rev,
             "automations": library.all(), "active": active, "recent": [{k: v for k, v in r.items() if k != "trace"} for r in engine.recent[:30]],
-            "waiting": [{"run": r.id, "name": r.name} for r, _ in engine.runner.asking]}
+            "waiting": [{"run": r.id, "name": r.name} for r, _ in engine.runner.asking], "steward": steward.view()}
 
 
 @admin_routes.get("/api/automations/catalog")
@@ -52,7 +53,7 @@ async def schema(_: str = Depends(require_admin)):
 @admin_routes.post("/api/automations")
 async def create(request: Request, user: str = Depends(require_admin)):
     try:
-        return library.add(await request.json(), origin=f"pannello ({user})")
+        return library.add({**await request.json(), "kind": "user"}, origin=f"pannello ({user})")
     except InvalidAutomation as exc:
         _bad(exc)
 
@@ -113,7 +114,7 @@ async def from_template(index: int, user: str = Depends(require_admin)):
     if not 0 <= index < len(templates.TEMPLATES):
         raise HTTPException(404, "Modello sconosciuto")
     spec = copy.deepcopy(templates.TEMPLATES[index])
-    spec["enabled"] = False
+    spec.update(enabled=False, kind="user")
     try:
         return library.add(spec, origin=f"modello ({user})")
     except InvalidAutomation as exc:
@@ -132,7 +133,7 @@ async def import_(request: Request, user: str = Depends(require_admin)):
     done, failed = [], []
     for spec in items or []:
         try:
-            done.append(library.add({**spec, "enabled": False}, origin=f"importata ({user})")["name"])
+            done.append(library.add({**spec, "enabled": False, "kind": "user"}, origin=f"importata ({user})")["name"])
         except InvalidAutomation as exc:
             failed.append({"name": (spec or {}).get("name"), "errors": exc.errors})
     return {"imported": done, "failed": failed}
@@ -154,7 +155,10 @@ async def update(aid: str, request: Request, _: str = Depends(require_admin)):
 
 @admin_routes.delete("/api/automations/{aid}")
 async def delete(aid: str, _: str = Depends(require_admin)):
-    library.remove(_find(aid)["id"])
+    a = _find(aid)
+    if a.get("kind") == "system":
+        raise HTTPException(403, "Le automazioni fisse si possono disattivare ma non eliminare")
+    library.remove(a["id"])
     return {"ok": True}
 
 

@@ -1,0 +1,1 @@
+import"./useResource-p0OEXfNw.js";

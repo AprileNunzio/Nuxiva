@@ -1,18 +1,23 @@
-import React from 'react';
-import { Copy, History, Play, Trash2, Workflow, Square } from 'lucide-react';
+import React, { useState } from 'react';
+import { History, Workflow, Square } from 'lucide-react';
 import { useScopedI18n } from '../../shared/i18n/useScopedI18n';
-import { AppFrame, Btn, Empty, List, Loading, Panel, Pill, Row, Stat, StatRow, Toggle, Unreachable, formatTime } from '../shared/kit';
+import { AppFrame, Btn, Empty, List, Loading, OSFilterTabs, Panel, Pill, Row, Stat, StatRow, Unreachable, formatTime } from '../shared/kit';
 import { asList } from '../shared/http';
 import { useAction, useResource } from '../shared/useResource';
-import { deleteAutomation, duplicateAutomation, fromTemplate, runAutomation, stopRun, toggleAutomation } from './api';
+import { fromTemplate, stopRun } from './api';
+import { AutomationList, kindOf } from './components/AutomationList';
 import { Composer } from './components/Composer';
-import { AutomationTemplate, AutomationsOverview } from './types';
+import { StewardPanel } from './components/StewardPanel';
+import { AutomationKind, AutomationTemplate, AutomationsOverview } from './types';
+
+const KINDS: readonly AutomationKind[] = ['user', 'temporary', 'system'];
 
 export const View: React.FC = () => {
   const { t, lang } = useScopedI18n('core_apps/automations');
   const { data, error, loading, reload } = useResource<AutomationsOverview>('/api/automations', 4000);
   const catalog = useResource<{ templates: AutomationTemplate[] }>('/api/automations/catalog');
   const { busy, run } = useAction(reload);
+  const [kind, setKind] = useState<AutomationKind>('user');
 
   if (loading && !data) {
     return <Loading label={t('loading')} />;
@@ -22,6 +27,7 @@ export const View: React.FC = () => {
   }
 
   const templates = asList<AutomationTemplate>(catalog.data?.templates);
+  const tabs = KINDS.map((id) => ({ id, label: t(`kind_${id}`), count: data.automations.filter((item) => kindOf(item) === id).length }));
 
   return (
     <AppFrame title={t('title')} description={t('description')} onReload={reload}>
@@ -33,41 +39,12 @@ export const View: React.FC = () => {
       </StatRow>
       <div className="grid gap-4 cq-lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <Panel title={t('list_title')} icon={<Workflow className="h-4 w-4 text-amber-500" aria-hidden="true" />}>
-          {data.automations.length === 0 ? (
-            <Empty>{t('list_empty')}</Empty>
-          ) : (
-            <List>
-              {data.automations.map((item) => (
-                <Row
-                  key={item.id}
-                  actions={
-                    <>
-                      <Toggle checked={item.enabled} disabled={busy} label={t('enabled')} onChange={(value) => void run(() => toggleAutomation(item.id, value), 'automations_toggle_failed')} />
-                      <Btn tone="emerald" busy={busy} onClick={() => void run(() => runAutomation(item.id), 'automations_run_failed')} title={t('run')}>
-                        <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Btn>
-                      <Btn tone="slate" busy={busy} onClick={() => void run(() => duplicateAutomation(item.id), 'automations_duplicate_failed')} title={t('duplicate')}>
-                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Btn>
-                      <Btn tone="rose" busy={busy} onClick={() => void run(() => deleteAutomation(item.id), 'automations_delete_failed')} title={t('delete')}>
-                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Btn>
-                    </>
-                  }
-                >
-                  <b className="text-foreground">{item.name}</b>
-                  {item.description ? <p className="text-xs text-muted-foreground">{item.description}</p> : null}
-                  <p className="mt-1 text-[11px] text-muted-foreground">
-                    {t('runs', { n: item.runs ?? 0 })}
-                    {item.last_run ? ` · ${formatTime(item.last_run, lang)} · ${item.last_status ?? ''}` : ''}
-                    {item.last_error ? ` · ${item.last_error}` : ''}
-                  </p>
-                </Row>
-              ))}
-            </List>
-          )}
+          <OSFilterTabs options={tabs} selected={kind} onSelect={(id) => setKind(id as AutomationKind)} ariaLabel={t('list_title')} />
+          <p className="mb-3 text-xs text-muted-foreground">{t(`about_${kind}`)}</p>
+          <AutomationList items={data.automations.filter((item) => kindOf(item) === kind)} kind={kind} busy={busy} lang={lang} t={t} run={run} />
         </Panel>
         <div className="flex min-w-0 flex-col gap-4">
+          <StewardPanel steward={data.steward} lang={lang} t={t} />
           <Composer busy={busy} t={t} run={run} />
           {templates.length > 0 ? (
             <Panel title={t('templates_title')}>

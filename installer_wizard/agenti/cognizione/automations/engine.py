@@ -13,6 +13,7 @@ from agenti.automations.conditions import compare
 from agenti.automations.expr import ExprError, evaluate, number, render, wrap
 from agenti.automations.library import library
 from agenti.automations.runner import Run, Runner, Stop
+from agenti.automations.steward import SWEEP_EVERY, steward
 from agenti.governor.service import governor
 from agenti.scheduler.clock import TriggerClock
 from agenti.scheduler.marks import Marks
@@ -123,6 +124,7 @@ class Engine:
             if run.status == "errore":
                 store.event("WARN", f"Automazione «{a['name']}»: {run.error}", "automazioni")
             bus.emit("automation_finished", {"automation": a["name"], "id": a["id"], "status": run.status})
+            steward.after_run(a, run.status)
             q = self.queues.get(a["id"])
             if q:
                 nxt = q.pop(0)
@@ -271,9 +273,12 @@ class Engine:
                         return a, t, {"frase": clean, "parole": [g.strip() for g in m.groups()]}
         return None
 
+    def sweep(self) -> None:
+        steward.sweep({r.automation for r in self.active.values()})
+
     async def run(self) -> None:
         await asyncio.sleep(20)
-        last_place, last_template = 0.0, 0.0
+        last_place, last_template, last_sweep = 0.0, 0.0, 0.0
         while True:
             try:
                 if enabled() and store.phase in ("READY", "DEGRADED"):
@@ -283,6 +288,9 @@ class Engine:
                         bus.emit("startup", {})
                     bus.tick()
                     self._clock()
+                    if time.time() - last_sweep > SWEEP_EVERY:
+                        last_sweep = time.time()
+                        self.sweep()
                     for key, comp in list((store.components or {}).items()):
                         bus.component(key, comp.get("label", key), comp.get("status") or "")
                     if time.time() - last_template > TEMPLATE_EVERY:

@@ -4,7 +4,7 @@
   },
   "dictionary": {
     "title": "Automazioni",
-    "description": "Motore eventi e scenari multi-stanza",
+    "description": "Automazioni fisse, create da te e temporanee, sorvegliate da un agente custode",
     "status": "Attivo",
     "open_app": "Apri",
     "loading": "Caricamento…",
@@ -20,7 +20,7 @@
     "stat_total": "Automazioni",
     "stat_enabled": "Attive",
     "stat_running": "In esecuzione",
-    "list_title": "Le tue automazioni",
+    "list_title": "Automazioni",
     "list_empty": "Nessuna automazione: descrivine una o parti da un modello.",
     "enabled": "Attiva",
     "run": "Esegui ora",
@@ -39,6 +39,20 @@
     "use": "Usa",
     "runs_title": "Esecuzioni recenti",
     "runs_empty": "Nessuna esecuzione ancora.",
-    "steps": "{n} passi"
+    "steps": "{n} passi",
+    "kind_system": "Fisse",
+    "kind_user": "Create da te",
+    "kind_temporary": "Temporanee",
+    "about_system": "Automazioni di sistema sempre presenti: puoi spegnerle ma non eliminarle.",
+    "about_user": "Le automazioni che hai creato tu, a parole, da un modello o importate.",
+    "about_temporary": "Create da Nuxiva per mantenere una promessa, per esempio mostrarti un modello 3D appena è pronto. Si cancellano da sole dopo la consegna o alla scadenza.",
+    "empty_system": "Nessuna automazione fissa.",
+    "empty_user": "Nessuna automazione: descrivine una o parti da un modello.",
+    "empty_temporary": "Nessuna promessa in sospeso.",
+    "expires": "scade {at}",
+    "steward_title": "Custode delle automazioni",
+    "steward_description": "Registra le promesse di consegna, riprende quelle rimaste in sospeso dopo un riavvio, rimuove le temporanee scadute e spegne le automazioni che falliscono tre volte di fila.",
+    "steward_last": "Ultimo controllo {at}",
+    "steward_idle": "Nessun intervento recente."
   }
 }

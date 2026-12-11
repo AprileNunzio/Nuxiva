@@ -48,11 +48,11 @@ class Library:
             raise KeyError(ref)
         return found[0]
 
-    def add(self, spec: dict, origin: str = "pannello") -> dict:
+    def add(self, spec: dict, origin: str = "pannello", aid: str = "") -> dict:
         a, errors = validate(spec)
         if errors:
             raise InvalidAutomation(errors)
-        a["id"] = new_id()
+        a["id"] = aid or new_id()
         a.update(created=time.time(), updated=time.time(), origin=origin, runs=0, last_run=0, last_status="", last_error="")
         self.items[a["id"]] = a
         self.save()
@@ -64,8 +64,8 @@ class Library:
         a, errors = validate(merged)
         if errors:
             raise InvalidAutomation(errors)
-        for k in ("id", "created", "origin", "runs", "last_run", "last_status", "last_error"):
-            a[k] = old.get(k)
+        for k in ("id", "created", "origin", "runs", "last_run", "last_status", "last_error", "kind", "task", "once", "expires"):
+            a[k] = old.get(k, a.get(k))
         a["updated"] = time.time()
         self.items[aid] = a
         self.save()
@@ -75,6 +75,9 @@ class Library:
         self.items[aid].update(fields)
         self.save()
         return self.items[aid]
+
+    def of_kind(self, kind: str) -> list[dict]:
+        return [a for a in self.all() if a.get("kind", "user") == kind]
 
     def remove(self, aid: str) -> None:
         self.items.pop(aid, None)
@@ -94,7 +97,7 @@ class Library:
     def duplicate(self, aid: str) -> dict:
         src = dict(self.items[aid])
         src["name"] = f"{src['name']} (copia)"
-        src["enabled"] = False
+        src.update(enabled=False, kind="user", task="", once=False, expires=0)
         return self.add(src, origin="copia")
 
     def record(self, run_view: dict) -> None:
