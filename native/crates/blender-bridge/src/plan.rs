@@ -57,6 +57,7 @@ pub fn argv(blender: &str, script: &str, scene: &str, out_dir: &str) -> Vec<Stri
 fn expected(scene: &Scene) -> Vec<String> {
     match scene.render.output {
         Output::Still => vec!["render.png".to_owned()],
+        Output::Video => vec!["video.mp4".to_owned()],
         Output::Frames => (scene.render.frame_start..=scene.render.frame_end)
             .map(|frame| format!("frame_{frame:04}.png"))
             .collect(),

@@ -1,3 +1,4 @@
+use std::path::PathBuf;
 use std::process::Command;
 
 use serde_json::{Value, json};
@@ -172,21 +173,22 @@ fn script_uses_no_dangerous_modules() {
     }
 }
 
-#[test]
-fn renders_with_real_blender_when_available() {
-    let Ok(blender) = std::env::var("NUXIVA_BLENDER_TEST_BIN") else {
-        return;
-    };
+fn animated(output: &str) -> Value {
     let mut value = sample();
-    value["render"]["output"] = json!("frames");
+    value["render"]["output"] = json!(output);
     value["render"]["frame_end"] = json!(2);
     value["objects"][1]["keyframes"] = json!([
         {"frame": 1, "location": [0.0, 0.0, 1.0], "rotation_deg": [0.0, 0.0, 0.0]},
         {"frame": 2, "location": [0.0, 0.0, 2.0], "scale": [1.5, 1.5, 1.5]}
     ]);
-    let scene = parse(&value).expect("valid");
+    value
+}
+
+fn run_blender(value: &Value, tag: &str) -> Option<(RenderPlan, PathBuf)> {
+    let blender = std::env::var("NUXIVA_BLENDER_TEST_BIN").ok()?;
+    let scene = parse(value).expect("valid");
     let plan = RenderPlan::new(&scene, Budget::default()).expect("plan");
-    let dir = std::env::temp_dir().join(format!("nuxiva-blender-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("nuxiva-blender-{tag}-{}", std::process::id()));
     let out = dir.join("out");
     std::fs::create_dir_all(&out).expect("dirs");
     let script = dir.join("main.py");
@@ -214,9 +216,28 @@ fn renders_with_real_blender_when_available() {
         .collect();
     let names: Vec<&str> = produced.iter().map(String::as_str).collect();
     assert!(plan.missing(&names).is_empty(), "{names:?}");
+    Some((plan, dir))
+}
+
+#[test]
+fn renders_frames_with_real_blender_when_available() {
+    let Some((plan, dir)) = run_blender(&animated("frames"), "frames") else {
+        return;
+    };
     for name in &plan.expected {
-        let bytes = std::fs::read(out.join(name)).expect("png");
+        let bytes = std::fs::read(dir.join("out").join(name)).expect("png");
         assert!(bytes.starts_with(b"\x89PNG\r\n\x1a\n"));
     }
+    std::fs::remove_dir_all(dir).expect("cleanup");
+}
+
+#[test]
+fn renders_video_with_real_blender_when_available() {
+    let Some((plan, dir)) = run_blender(&animated("video"), "video") else {
+        return;
+    };
+    assert_eq!(plan.expected, vec!["video.mp4"]);
+    let bytes = std::fs::read(dir.join("out").join("video.mp4")).expect("mp4");
+    assert_eq!(bytes.get(4..8), Some(&b"ftyp"[..]));
     std::fs::remove_dir_all(dir).expect("cleanup");
 }

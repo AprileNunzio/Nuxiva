@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Video MP4 dalle scene 3D di Blender",
+    "en": "MP4 videos from Blender 3D scenes",
+    "fr": "Vidéos MP4 à partir des scènes 3D Blender",
+    "es": "Vídeos MP4 a partir de escenas 3D de Blender"
+  },
+  "features": [
+    {
+      "it": "Le scene 3D animate possono essere esportate direttamente come video MP4. Un validatore controlla ogni scena prima del render e ne stima il costo.",
+      "en": "Animated 3D scenes can be exported directly as MP4 videos. A validator checks every scene before rendering and estimates its cost.",
+      "fr": "Les scènes 3D animées peuvent être exportées directement en vidéo MP4. Un validateur vérifie chaque scène avant le rendu et en estime le coût.",
+      "es": "Las escenas 3D animadas pueden exportarse directamente como vídeo MP4. Un validador comprueba cada escena antes del render y estima su coste."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Se il denoiser non è disponibile nella versione di Blender installata, il render continua senza invece di fallire.",
+      "en": "When the denoiser is missing from the installed Blender build, rendering continues without it instead of failing.",
+      "fr": "Si le débruiteur manque dans la version de Blender installée, le rendu continue sans lui au lieu d'échouer.",
+      "es": "Si el eliminador de ruido no está en la versión de Blender instalada, el render continúa sin él en lugar de fallar."
+    }
+  ]
+}

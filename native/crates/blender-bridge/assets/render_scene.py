@@ -95,6 +95,16 @@ def set_world(spec):
     bpy.context.scene.world = world
 
 
+def render(scene, **options):
+    try:
+        bpy.ops.render.render(**options)
+    except RuntimeError:
+        if not scene.cycles.use_denoising:
+            raise
+        scene.cycles.use_denoising = False
+        bpy.ops.render.render(**options)
+
+
 def configure(scene, spec, out_dir):
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
@@ -111,10 +121,18 @@ def configure(scene, spec, out_dir):
     if spec["output"] == "still":
         scene.frame_set(spec["frame_start"])
         scene.render.filepath = os.path.join(out_dir, "render")
-        bpy.ops.render.render(write_still=True)
+        render(scene, write_still=True)
+    elif spec["output"] == "video":
+        scene.render.image_settings.file_format = "FFMPEG"
+        scene.render.ffmpeg.format = "MPEG4"
+        scene.render.ffmpeg.codec = "H264"
+        scene.render.ffmpeg.constant_rate_factor = "HIGH"
+        scene.render.use_file_extension = False
+        scene.render.filepath = os.path.join(out_dir, "video.mp4")
+        render(scene, animation=True)
     else:
         scene.render.filepath = os.path.join(out_dir, "frame_")
-        bpy.ops.render.render(animation=True)
+        render(scene, animation=True)
 
 
 def main():
