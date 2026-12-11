@@ -201,3 +201,19 @@ export interface DnsLookup {
   readonly addresses: readonly string[];
   readonly blocked: boolean;
 }
+
+export interface ScanItem {
+  readonly id: string;
+  readonly name: string;
+  readonly size: number;
+  readonly at: number;
+  readonly source: string;
+  readonly verdict: string;
+  readonly findings: readonly string[];
+}
+
+export interface ScanStatus {
+  readonly engines: { readonly native: boolean; readonly clamav: boolean };
+  readonly stats: Readonly<Record<'scanned' | 'blocked' | 'suspicious' | 'oversize' | 'errors', number>>;
+  readonly quarantine: readonly ScanItem[];
+}

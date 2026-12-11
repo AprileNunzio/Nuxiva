@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Scansione dei file in ingresso con quarantena e antivirus opzionale",
+    "en": "Incoming file scanning with quarantine and optional antivirus",
+    "fr": "Analyse des fichiers entrants avec quarantaine et antivirus optionnel",
+    "es": "Análisis de archivos entrantes con cuarentena y antivirus opcional"
+  },
+  "features": [
+    {
+      "it": "Ogni file caricato viene analizzato da un motore Rust: eseguibili camuffati, macro, script nei PDF, archivi pericolosi e file di prova antivirus vengono bloccati e messi in quarantena.",
+      "en": "Every uploaded file is analysed by a Rust engine: disguised executables, macros, scripts in PDFs, dangerous archives and antivirus test files are blocked and quarantined.",
+      "fr": "Chaque fichier envoyé est analysé par un moteur Rust : exécutables déguisés, macros, scripts dans les PDF, archives dangereuses et fichiers de test antivirus sont bloqués et mis en quarantaine.",
+      "es": "Cada archivo subido lo analiza un motor Rust: ejecutables disfrazados, macros, scripts en PDF, archivos peligrosos y de prueba antivirus se bloquean y se ponen en cuarentena."
+    },
+    {
+      "it": "Nel Firewall c'è il nuovo pannello con file analizzati, bloccati e quarantena. L'antivirus ClamAV si installa da solo e affianca l'analisi nativa, disattivabile con NUXIVA_ANTIVIRUS=0.",
+      "en": "The Firewall has a new panel with scanned and blocked files and the quarantine. The ClamAV antivirus installs itself and works alongside the native analysis; set NUXIVA_ANTIVIRUS=0 to turn it off.",
+      "fr": "Le pare-feu a un nouveau panneau avec fichiers analysés, bloqués et quarantaine. L'antivirus ClamAV s'installe seul et complète l'analyse native ; NUXIVA_ANTIVIRUS=0 le désactive.",
+      "es": "El cortafuegos tiene un nuevo panel con archivos analizados, bloqueados y cuarentena. El antivirus ClamAV se instala solo y acompaña al análisis nativo; NUXIVA_ANTIVIRUS=0 lo desactiva."
+    }
+  ],
+  "fixes": []
+}

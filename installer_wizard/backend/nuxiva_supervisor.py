@@ -35,6 +35,7 @@ from agenti.update_center import api as update_center_api
 import updater
 from agenti.collaudo import service as collaudo_service
 from config import ADMIN_PORT, PUBLIC_PORT, VERSION, env_get
+from content_guard import ContentGuard
 from https_guard import HttpsGuard
 from origin_guard import OriginGuard
 from nuxiva_bus import nuxiva_bus
@@ -341,6 +342,7 @@ def build(admin: bool) -> FastAPI:
                 return FileResponse(str(client_web_dist / "index.html"), headers={"Cache-Control": "no-cache"})
 
     allowed = f'{env_get("NUXIVA_ALLOWED_HOSTS")},{os.environ.get("NUXIVA_ALLOWED_HOSTS", "")}'
+    app.add_middleware(ContentGuard)
     app.add_middleware(HttpsGuard, admin=admin)
     app.add_middleware(OriginGuard, extra_hosts=allowed.split(","), exact=admin)
     return app

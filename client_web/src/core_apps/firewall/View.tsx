@@ -10,6 +10,7 @@ import { DefensePanel } from './components/DefensePanel';
 import { JournalPanel } from './components/JournalPanel';
 import { TrustedPanel } from './components/TrustedPanel';
 import { DnsPanel } from './components/dns/DnsPanel';
+import { ScanPanel } from './components/ScanPanel';
 import { DefenseState, FirewallOverview, JournalState, TrustedDevice } from './types';
 
 const MODES = ['off', 'monitor', 'protect', 'lockdown'] as const;
@@ -122,6 +123,7 @@ export const View: React.FC = () => {
         <TrustedPanel devices={trusted.data?.devices ?? []} busy={busy} lang={lang} t={t} run={run} reload={everything} />
       </div>
       <DnsPanel lang={lang} t={t} />
+      <ScanPanel lang={lang} t={t} />
       <JournalPanel journal={journal.data} lang={lang} t={t} />
       <RulesPanel rules={data.rules} busy={busy} t={t} run={run} />
       <Panel title={t('alerts_title')} icon={<Radar className="h-4 w-4 text-amber-700" aria-hidden="true" />}>

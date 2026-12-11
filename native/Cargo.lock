@@ -2052,6 +2052,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-content-shield"
+version = "5.8.28"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-context-core"
 version = "5.8.28"
 dependencies = [

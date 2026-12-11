@@ -193,6 +193,17 @@
     "dns_rebinding_protection": "Proteger la red interna de sitios que apuntan a direcciones de casa",
     "dns_cname_inspection": "Desenmascarar rastreadores ocultos tras otros nombres",
     "dns_log_queries": "Registrar los nombres pedidos (apágalo para más privacidad)",
-    "dns_save": "Guardar ajustes"
+    "dns_save": "Guardar ajustes",
+    "scan_title": "Análisis de archivos entrantes",
+    "scan_subtitle": "Cada archivo subido se analiza antes de entrar: los virus se bloquean y se ponen en cuarentena, los sospechosos se señalan.",
+    "scan_engine_native": "Análisis nativo de Nuxiva",
+    "scan_engine_clamav": "Antivirus ClamAV",
+    "scan_scanned": "Analizados",
+    "scan_blocked": "Bloqueados",
+    "scan_suspicious": "Sospechosos",
+    "scan_oversize": "Demasiado grandes",
+    "scan_quarantine": "Cuarentena",
+    "scan_empty": "No hay archivos en cuarentena.",
+    "scan_delete": "Eliminar"
   }
 }

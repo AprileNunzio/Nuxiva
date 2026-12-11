@@ -1,5 +1,5 @@
 import { sendJson } from '../shared/http';
-import { DefenseState, DnsLookup, DnsStatus, FirewallRule, RuleDraft, TrustRequest } from './types';
+import { DefenseState, DnsLookup, DnsStatus, ScanStatus, FirewallRule, RuleDraft, TrustRequest } from './types';
 
 const BASE = '/api/firewall';
 
@@ -26,3 +26,4 @@ export const setDnsService = (run: boolean) => sendJson<DnsStatus>(`${BASE}/dns/
 export const addDnsList = (body: Readonly<Record<string, string>>) => sendJson(`${BASE}/dns/lists`, 'POST', body);
 export const removeDnsList = (id: string) => sendJson(`${BASE}/dns/lists/${encodeURIComponent(id)}`, 'DELETE');
 export const testDns = (name: string) => sendJson<DnsLookup>(`${BASE}/dns/test`, 'POST', { name });
+export const releaseScanItem = (id: string) => sendJson<ScanStatus>(`${BASE}/scan/quarantine/${encodeURIComponent(id)}`, 'DELETE');

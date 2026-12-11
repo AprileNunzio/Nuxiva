@@ -193,6 +193,17 @@
     "dns_rebinding_protection": "Protect the internal network from sites pointing at home addresses",
     "dns_cname_inspection": "Unmask trackers hidden behind other names",
     "dns_log_queries": "Log requested names (turn off for more privacy)",
-    "dns_save": "Save settings"
+    "dns_save": "Save settings",
+    "scan_title": "Incoming file scan",
+    "scan_subtitle": "Every uploaded file is analysed before it gets in: viruses are blocked and quarantined, suspicious ones are flagged.",
+    "scan_engine_native": "Nuxiva native analysis",
+    "scan_engine_clamav": "ClamAV antivirus",
+    "scan_scanned": "Scanned",
+    "scan_blocked": "Blocked",
+    "scan_suspicious": "Suspicious",
+    "scan_oversize": "Too large",
+    "scan_quarantine": "Quarantine",
+    "scan_empty": "No files in quarantine.",
+    "scan_delete": "Delete"
   }
 }

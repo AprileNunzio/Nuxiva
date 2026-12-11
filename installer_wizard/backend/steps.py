@@ -49,6 +49,8 @@ STEPS = [
          critical=False),
     Step("dns", "44-dns.sh", "Filtro DNS", "Filtro DNS proprietario in Rust contro pubblicità, tracker e domini pericolosi", 1,
          critical=False),
+    Step("antivirus", "45-antivirus.sh", "Antivirus", "Motore antivirus che affianca l'analisi nativa dei file in ingresso", 1,
+         critical=False),
     Step("vpn", "43-vpn.sh", "VPN", "WireGuard, OpenVPN e IPsec per entrare in casa da fuori e collegarsi ad altre reti", 1,
          critical=False),
     Step("ollama", "50-ollama.sh", "Motore neurale", "Runtime di inferenza locale Ollama", 8, critical=False),
