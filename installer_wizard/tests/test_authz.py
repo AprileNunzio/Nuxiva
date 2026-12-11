@@ -144,6 +144,13 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(self.policy.export()["ceiling"]["system"], "critical")
 
 
+def preloaded(request):
+    from agenti.agent.toolbox import Toolbox
+    box = Toolbox(request, registry.available("completo"))
+    box.base = list(box.rows)
+    return box
+
+
 class EnforcementTests(unittest.TestCase):
 
     def tearDown(self):
@@ -174,7 +181,8 @@ class EnforcementTests(unittest.TestCase):
         move = {"tool": "run_command", "args": {"command": "ls"}}
         with mock.patch.object(agent, "_decide", return_value=move), mock.patch.object(agent, "_execute") as execute, \
                 mock.patch.object(gate, "within_role", return_value=True), \
-                mock.patch.object(registry, "available", return_value=[{"name": "run_command"}]):
+                mock.patch.object(registry, "available", return_value=[{"name": "run_command"}]), \
+                mock.patch.object(agent, "toolbox", side_effect=preloaded):
             reply = self.run_as(Principal(slug="nunzio", role="owner", strength=Strength.SINGLE), lambda: agent.run("lista i file"))
         execute.assert_not_called()
         self.assertIn("volto e voce", reply)
@@ -184,7 +192,7 @@ class EnforcementTests(unittest.TestCase):
         agent = Agent()
         seen = []
 
-        async def decide(request, steps):
+        async def decide(request, steps, box):
             seen.append(current.get())
             return {"answer": "fatto"}
 

@@ -100,6 +100,7 @@ mod swarm;
 mod taskq;
 mod telemetry;
 mod token;
+mod tool_search;
 mod topics;
 mod transcript;
 mod update;
@@ -235,6 +236,7 @@ fn nuxiva_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     face_look::register(m)?;
     chat::register(m)?;
     llm::register(m)?;
+    tool_search::register(m)?;
     llm_http::register(m)?;
     dialog::register(m)?;
     dialogue::register(m)?;

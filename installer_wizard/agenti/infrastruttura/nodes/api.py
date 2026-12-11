@@ -269,9 +269,7 @@ async def nodes_code(user: str = Depends(require_admin)):
 
 @admin_routes.get("/api/nodes/connection")
 async def nodes_connection(request: Request, _: str = Depends(require_admin)):
-    url = request.url.replace(path="", query="")
-    if not request.scope.get("root_path", "").endswith("/admin"):
-        url = url.replace(scheme="http", port=PUBLIC_PORT)
+    url = request.url.replace(path="", query="").replace(scheme="http", port=PUBLIC_PORT)
     return {"server": str(url).rstrip("/")}
 
 

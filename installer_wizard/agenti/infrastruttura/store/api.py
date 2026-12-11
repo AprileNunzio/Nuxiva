@@ -16,7 +16,6 @@ from agenti.store.repositories import (
 from agenti.store.service import store_service
 from agenti.software_hub import catalog as app_catalog, manager as app_manager
 
-public_routes = APIRouter()
 admin_routes = APIRouter()
 
 
@@ -32,7 +31,6 @@ def _verify_origin_and_csrf(request: Request) -> None:
                 raise HTTPException(403, "Origine non autorizzata")
 
 
-@public_routes.get("/api/store/packages")
 @admin_routes.get("/api/store/packages")
 async def list_store_packages() -> JSONResponse:
     catalog = store_service.list_all()
@@ -52,14 +50,12 @@ async def list_store_packages() -> JSONResponse:
     )
 
 
-@public_routes.get("/api/store/repositories")
 @admin_routes.get("/api/store/repositories")
 async def list_store_repositories() -> JSONResponse:
     repos = load_repositories()
     return JSONResponse({"repositories": repos}, headers=NO_CACHE)
 
 
-@public_routes.post("/api/store/repositories")
 @admin_routes.post("/api/store/repositories")
 async def create_store_repository(
     request: Request,
@@ -85,7 +81,6 @@ async def create_store_repository(
         raise HTTPException(400, str(val_err))
 
 
-@public_routes.delete("/api/store/repositories/{repo_id}")
 @admin_routes.delete("/api/store/repositories/{repo_id}")
 async def delete_store_repository(
     repo_id: str,
@@ -101,7 +96,6 @@ async def delete_store_repository(
         raise HTTPException(400, str(val_err))
 
 
-@public_routes.get("/api/store/packages/{item_id}")
 @admin_routes.get("/api/store/packages/{item_id}")
 async def get_store_package(item_id: str) -> JSONResponse:
     item = find_item(item_id)
@@ -145,7 +139,6 @@ async def get_store_package(item_id: str) -> JSONResponse:
     )
 
 
-@public_routes.post("/api/store/packages/{item_id}/install")
 @admin_routes.post("/api/store/packages/{item_id}/install")
 async def install_store_package(
     item_id: str,
@@ -171,7 +164,6 @@ async def install_store_package(
     return JSONResponse(res, headers=NO_CACHE)
 
 
-@public_routes.post("/api/store/packages/{item_id}/uninstall")
 @admin_routes.post("/api/store/packages/{item_id}/uninstall")
 async def uninstall_store_package(
     item_id: str,
@@ -185,7 +177,6 @@ async def uninstall_store_package(
     return JSONResponse(res, headers=NO_CACHE)
 
 
-@public_routes.get("/api/store/apps")
 @admin_routes.get("/api/store/apps")
 async def list_store_apps(query: str = "", category: str = "", state: str = "", limit: int = 60, offset: int = 0) -> JSONResponse:
     if state not in ("", "installed", "available", "installing", "removing"):
@@ -195,13 +186,11 @@ async def list_store_apps(query: str = "", category: str = "", state: str = "", 
     return JSONResponse({**data, "disk_free_gb": disk_free_gb}, headers=NO_CACHE)
 
 
-@public_routes.get("/api/store/apps/history")
 @admin_routes.get("/api/store/apps/history")
 async def store_apps_history(_: str = Depends(require_admin)) -> JSONResponse:
     return JSONResponse({"intact": app_manager.verify_history(), "entries": app_manager.history(50)}, headers=NO_CACHE)
 
 
-@public_routes.get("/api/store/apps/{app_id}")
 @admin_routes.get("/api/store/apps/{app_id}")
 async def get_store_app(app_id: str) -> JSONResponse:
     try:
@@ -226,7 +215,6 @@ async def _app_job(op: str, app_id: str, request: Request) -> JSONResponse:
     return JSONResponse(res, status_code=202, headers=NO_CACHE)
 
 
-@public_routes.post("/api/store/apps/{app_id}/install")
 @admin_routes.post("/api/store/apps/{app_id}/install")
 async def install_store_app(
     app_id: str,
@@ -237,7 +225,6 @@ async def install_store_app(
     return await _app_job("install", app_id, request)
 
 
-@public_routes.post("/api/store/apps/{app_id}/uninstall")
 @admin_routes.post("/api/store/apps/{app_id}/uninstall")
 async def uninstall_store_app(
     app_id: str,

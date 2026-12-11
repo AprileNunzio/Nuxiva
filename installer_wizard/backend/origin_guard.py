@@ -46,10 +46,32 @@ def _machine_names() -> frozenset[str]:
     return frozenset({host, f"{host}.local"} if host else ())
 
 
+def _port(parts, scheme: str) -> int:
+    return parts.port or (443 if scheme == "https" else 80)
+
+
+def same_origin(scope: Scope) -> bool:
+    if scope.get("method", "GET").upper() not in UNSAFE:
+        return True
+    if _header(scope, b"sec-fetch-site").lower() in ("same-site", "cross-site"):
+        return False
+    origin = _header(scope, b"origin")
+    if not origin:
+        return True
+    scheme = str(scope.get("scheme") or "http")
+    try:
+        source, target = urlsplit(origin), urlsplit(f"//{_header(scope, b'host')}")
+        return (source.scheme == scheme and bool(source.hostname) and source.hostname == target.hostname
+                and _port(source, source.scheme) == _port(target, scheme))
+    except ValueError:
+        return False
+
+
 class OriginGuard:
 
-    def __init__(self, app, extra_hosts: Iterable[str] = ()) -> None:
+    def __init__(self, app, extra_hosts: Iterable[str] = (), exact: bool = False) -> None:
         self.app = app
+        self.exact = exact
         self.trusted = LOOPBACK_NAMES | _machine_names() | {h.lower() for h in extra_hosts if h}
         self._engines: tuple = (None, None)
 
@@ -100,6 +122,8 @@ class OriginGuard:
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         reason = self.verdict(scope)
+        if not reason and self.exact and scope.get("type") == "http" and not same_origin(scope):
+            reason = "foreign_port"
         if not reason:
             await self.app(scope, receive, send)
             return

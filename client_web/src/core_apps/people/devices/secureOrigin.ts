@@ -10,9 +10,7 @@ export function secureAdminUrl(location: Location = window.location): string | n
   if (location.protocol === 'https:' || LOOPBACK.has(location.hostname)) {
     return null;
   }
-  const mounted = location.pathname === '/admin' || location.pathname.startsWith('/admin/');
-  const path = mounted ? location.pathname : `/admin${location.pathname}`;
-  return `https://${location.hostname}${path}${location.search}`;
+  return `https://${location.host}${location.pathname}${location.search}`;
 }
 
 export function caDownloadUrl(location: Location = window.location): string {

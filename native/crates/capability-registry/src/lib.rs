@@ -2,6 +2,7 @@
 
 mod contract;
 mod error;
+mod lexical;
 mod registry;
 mod search;
 mod types;
@@ -11,6 +12,10 @@ pub use contract::{
     token_estimate,
 };
 pub use error::{RegistryError, RegistryResult};
+pub use lexical::{
+    Lexicon, MAX_LEXICAL_DOCS, MAX_LEXICAL_ID_BYTES, MAX_LEXICAL_QUERY_BYTES, MAX_LEXICAL_RESULTS,
+    MAX_LEXICAL_TEXT_BYTES, words,
+};
 pub use registry::{
     DOCUMENT_SCHEMA, Document, Hit, MAX_CAPABILITIES, MAX_DOCUMENT_BYTES, Registry,
 };
@@ -25,3 +30,12 @@ pub use types::{Effect, Origin, Role, State, ValueType};
     clippy::arithmetic_side_effects
 )]
 mod tests;
+
+#[cfg(test)]
+#[allow(
+    clippy::expect_used,
+    clippy::panic,
+    clippy::indexing_slicing,
+    clippy::arithmetic_side_effects
+)]
+mod lexical_tests;
