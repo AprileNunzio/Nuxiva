@@ -3,6 +3,7 @@ from typing import Callable, List, Optional, Sequence
 
 from sandbox_broker.backends import Backend
 from server.features.sandbox.domain.errors import SandboxUnavailableError
+from server.features.sandbox.domain.spec import Language
 from server.features.sandbox.domain.strength import Strength
 
 
@@ -11,11 +12,18 @@ class BackendRegistry:
         self._backends: List[Backend] = sorted(backends, key=lambda b: b.strength, reverse=True)
         self._stop = threading.Event()
 
-    def select(self, minimum: Strength, needs_egress: bool = False) -> Backend:
+    def select(self, minimum: Strength, needs_egress: bool = False, language: Language = Language.PYTHON) -> Backend:
         for backend in self._backends:
-            if backend.strength >= minimum and backend.available() and (backend.supports_egress() or not needs_egress):
+            if (
+                backend.strength >= minimum
+                and backend.available()
+                and (backend.supports_egress() or not needs_egress)
+                and backend.supports(language)
+            ):
                 return backend
-        raise SandboxUnavailableError(f"no isolation backend available with strength >= {int(minimum)}")
+        raise SandboxUnavailableError(
+            f"no isolation backend available with strength >= {int(minimum)} for {language.value}"
+        )
 
     def refresh(self) -> None:
         for backend in self._backends:

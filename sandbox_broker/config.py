@@ -10,6 +10,7 @@ class BrokerConfig:
     work_dir: str = "/var/lib/nuxiva/sandbox/work"
     env_file: str = "/etc/nuxiva/nuxiva.env"
     image: str = "nuxiva-sandbox:local"
+    blender_image: str = "nuxiva-sandbox-blender:local"
     docker_bin: str = "docker"
     max_concurrent: int = 2
     queue_wait_seconds: int = 10
@@ -36,6 +37,7 @@ class BrokerConfig:
             work_dir=os.environ.get("NUXIVA_SANDBOX_WORK", defaults.work_dir),
             env_file=os.environ.get("NUXIVA_ENV_FILE", defaults.env_file),
             image=os.environ.get("NUXIVA_SANDBOX_IMAGE", defaults.image),
+            blender_image=os.environ.get("NUXIVA_SANDBOX_BLENDER_IMAGE", defaults.blender_image),
             egress_bin=os.environ.get("NUXIVA_EGRESS_BIN", defaults.egress_bin),
             firecracker_bin=os.environ.get("NUXIVA_FIRECRACKER_BIN", defaults.firecracker_bin),
             firecracker_dir=os.environ.get("NUXIVA_FIRECRACKER_DIR", defaults.firecracker_dir),

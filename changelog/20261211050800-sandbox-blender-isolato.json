@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Blender nella sandbox isolata, senza rete",
+    "en": "Blender in the isolated sandbox, without network",
+    "fr": "Blender dans le bac à sable isolé, sans réseau",
+    "es": "Blender en el entorno aislado, sin red"
+  },
+  "features": [
+    {
+      "it": "La sandbox può eseguire render Blender in un contenitore dedicato, senza rete e con limiti di memoria e tempo. Si attiva con NUXIVA_SANDBOX_BLENDER=1 durante l'installazione.",
+      "en": "The sandbox can run Blender renders in a dedicated container, without network and with memory and time limits. Enable it with NUXIVA_SANDBOX_BLENDER=1 during installation.",
+      "fr": "Le bac à sable peut exécuter des rendus Blender dans un conteneur dédié, sans réseau et avec des limites de mémoire et de temps. Activez-le avec NUXIVA_SANDBOX_BLENDER=1 à l'installation.",
+      "es": "El entorno aislado puede ejecutar renders de Blender en un contenedor dedicado, sin red y con límites de memoria y tiempo. Se activa con NUXIVA_SANDBOX_BLENDER=1 durante la instalación."
+    }
+  ],
+  "fixes": []
+}
