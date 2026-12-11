@@ -10,5 +10,6 @@
   ],
   "settings": [],
   "icon3d": "./icon.png",
-  "widgets": []
+  "widgets": [],
+  "internal": true
 }

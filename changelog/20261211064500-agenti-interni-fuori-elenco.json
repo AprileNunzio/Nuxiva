@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Code amministrative fuori dall'elenco della squadra",
+    "en": "Admin queues kept out of the team list",
+    "fr": "Files d'administration hors de la liste de l'équipe",
+    "es": "Colas de administración fuera de la lista del equipo"
+  },
+  "fixes": [
+    {
+      "it": "Le funzionalità marcate come interne, come Taratura agenti e Approvazioni in uscita, non compaiono più nell'elenco della squadra letto dall'assistente: il prompt resta compatto e la conversazione non viene dirottata verso pannelli riservati agli amministratori.",
+      "en": "Features marked as internal, such as Agent tuning and Outbound approvals, no longer appear in the team list read by the assistant: the prompt stays compact and conversations are not diverted to admin-only panels.",
+      "fr": "Les fonctionnalités marquées comme internes, comme le Réglage des agents et les Approbations sortantes, n'apparaissent plus dans la liste de l'équipe lue par l'assistant : le prompt reste compact.",
+      "es": "Las funciones marcadas como internas, como el Ajuste de agentes y las Aprobaciones salientes, ya no aparecen en la lista del equipo que lee el asistente: el prompt sigue siendo compacto."
+    }
+  ]
+}
