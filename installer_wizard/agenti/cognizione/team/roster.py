@@ -6,6 +6,7 @@ from agenti.team.board import board
 from agenti.team.control import control
 
 SHORT = 110
+COMPACT_TOOLS = 6
 
 
 def ensure() -> None:
@@ -96,7 +97,9 @@ def find(text: str) -> str:
 
 def one_line(agent_id: str, compact: bool = False) -> str:
     p = profile(agent_id)
-    tool_names = ", ".join(t["name"] for t in p["tools"] if t["enabled"])
+    names = [t["name"] for t in p["tools"] if t["enabled"]]
+    shown = names[:COMPACT_TOOLS] if compact else names
+    tool_names = ", ".join(shown) + (f" (+{len(names) - len(shown)})" if len(names) > len(shown) else "")
     doing = f" [ora: {p['doing']}]" if p["doing"] else ""
     off = "" if p["enabled"] else " [SPENTO]"
     if compact and not p["enabled"]:

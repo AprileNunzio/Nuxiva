@@ -152,3 +152,4 @@ a chi installa e usa Nuxiva.
   volto di Lee Perry-Smith e «Built with Llama» per i modelli Llama.
 - **Marchi:** Nuxiva OS non è affiliata a nessuna delle aziende citate.
 - **Harness² (Google Research, Apache-2.0):** il crate harness-core reimplementa in Rust il metodo Propose–Probe–Compose descritto nel paper arXiv:2610.14224; non include codice né prompt del progetto originale.
+- **FSRS (open-spaced-repetition, MIT):** il crate tutor-core reimplementa in Rust le formule pubbliche dello scheduler FSRS a 19 parametri con i pesi predefiniti; non include codice del progetto originale.
