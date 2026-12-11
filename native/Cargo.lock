@@ -3062,6 +3062,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-site-forge"
+version = "5.8.28"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-spatial-core"
 version = "5.8.28"
 dependencies = [

@@ -53,6 +53,7 @@ class ServerSettings(BaseSettings):
     NUXIVA_STUDIO_IMAGE_MODEL: str = ""
     NUXIVA_STUDIO_TIMEOUT_SECONDS: float = 240.0
     NUXIVA_BLENDER_PLAN_BIN: str = "/opt/nuxiva-native/bin/nuxiva-blender-plan"
+    NUXIVA_SITE_BIN: str = "/opt/nuxiva-native/bin/nuxiva-site"
     HOME_ASSISTANT_URL: str = "http://127.0.0.1:8123"
 
     HOME_ASSISTANT_TOKEN: str = ""

@@ -15,6 +15,7 @@ NETGUARD_BIN="$NATIVE_HOME/bin/nuxiva-netguard"
 BENCH_BIN="$NATIVE_HOME/bin/nuxiva-bench"
 STUDIO_BIN="$NATIVE_HOME/bin/nuxiva-studio"
 BLENDER_PLAN_BIN="$NATIVE_HOME/bin/nuxiva-blender-plan"
+SITE_BIN="$NATIVE_HOME/bin/nuxiva-site"
 AGENCY_BIN="$NATIVE_HOME/bin/nuxiva-agency"
 AGENCY_UNIT_SRC="$NUXIVA_DIR/scripts/os/systemd/nuxiva-agency.service"
 AGENCY_UNIT_DST=/etc/systemd/system/nuxiva-agency.service
@@ -209,6 +210,14 @@ step_apply() {
     ) || fail "Compilazione del validatore delle scene 3D non riuscita"
     install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-blender-plan" "$BLENDER_PLAN_BIN.new"
     mv -f "$BLENDER_PLAN_BIN.new" "$BLENDER_PLAN_BIN"
+
+    BUILD_STAGE=site
+    (
+        cd "$NATIVE_SRC"
+        cargo_stream "Compilazione del costruttore di siti statici" 81 81 nuxiva-site cargo build --profile "$BUILD_PROFILE" --locked -p nuxiva-site-forge --bin nuxiva-site
+    ) || fail "Compilazione del costruttore di siti non riuscita"
+    install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-site" "$SITE_BIN.new"
+    mv -f "$SITE_BIN.new" "$SITE_BIN"
 
     BUILD_STAGE=agency
     (

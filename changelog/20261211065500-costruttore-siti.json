@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Costruttore di siti statici sicuri",
+    "en": "Secure static site builder",
+    "fr": "Générateur de sites statiques sécurisés",
+    "es": "Generador de sitios estáticos seguros"
+  },
+  "features": [
+    {
+      "it": "L'assistente può costruire un sito completo da una descrizione: pagine, sezioni di presentazione, servizi, galleria, prezzi, domande frequenti e contatti. Il sito è solo HTML e CSS, senza script, con regole di sicurezza rigide e testi sempre protetti. La pubblicazione online parte solo dopo il sì di un amministratore.",
+      "en": "The assistant can build a complete site from a description: pages, hero, services, gallery, pricing, FAQ and contacts. The site is plain HTML and CSS with no scripts, a strict security policy and always escaped text. Publishing online only starts after an administrator approves it.",
+      "fr": "L'assistant peut créer un site complet à partir d'une description : pages, présentation, services, galerie, tarifs, FAQ et contacts. Le site est en HTML et CSS seuls, sans script, avec une politique de sécurité stricte. La mise en ligne n'a lieu qu'après l'accord d'un administrateur.",
+      "es": "El asistente puede crear un sitio completo a partir de una descripción: páginas, portada, servicios, galería, precios, preguntas frecuentes y contactos. Solo HTML y CSS, sin scripts y con una política de seguridad estricta. La publicación solo empieza tras la aprobación de un administrador."
+    }
+  ]
+}
