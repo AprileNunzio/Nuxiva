@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Filtro DNS nel Firewall: pannello semplice con statistiche in tempo reale",
+    "en": "DNS filter in the Firewall: simple panel with live statistics",
+    "fr": "Filtre DNS dans le Pare-feu : panneau simple avec statistiques en direct",
+    "es": "Filtro DNS en el Cortafuegos: panel sencillo con estadísticas en vivo"
+  },
+  "features": [
+    {
+      "it": "Nell'app Sicurezza e Firewall c'è il nuovo pannello del filtro DNS: un interruttore per proteggere la rete, la percentuale di richieste bloccate, cosa è stato fermato per categoria, i domini più bloccati e le ultime richieste.",
+      "en": "The Security & Firewall app has the new DNS filter panel: a switch to protect the network, the share of blocked requests, what was stopped by category, the most blocked domains and the latest requests.",
+      "fr": "L'app Sécurité et pare-feu a le nouveau panneau du filtre DNS : un interrupteur pour protéger le réseau, la part de requêtes bloquées, ce qui a été arrêté par catégorie, les domaines les plus bloqués et les dernières requêtes.",
+      "es": "La app Seguridad y cortafuegos tiene el nuevo panel del filtro DNS: un interruptor para proteger la red, el porcentaje de peticiones bloqueadas, qué se detuvo por categoría, los dominios más bloqueados y las últimas peticiones."
+    },
+    {
+      "it": "Si attivano gli elenchi con un tocco, si prova subito se un indirizzo viene bloccato, e chi vuole può aprire le impostazioni per esperti: elenchi propri, domini sempre consentiti o bloccati, reti ammesse e limiti.",
+      "en": "Lists turn on with one tap, you can instantly test whether an address is blocked, and anyone who wants can open the expert settings: own lists, always-allowed or blocked domains, allowed networks and limits.",
+      "fr": "Les listes s'activent d'un geste, on teste tout de suite si une adresse est bloquée, et qui le souhaite ouvre les réglages pour experts : listes personnelles, domaines toujours autorisés ou bloqués, réseaux admis et limites.",
+      "es": "Las listas se activan con un toque, se prueba al instante si una dirección está bloqueada, y quien quiera abre los ajustes para expertos: listas propias, dominios siempre permitidos o bloqueados, redes admitidas y límites."
+    }
+  ],
+  "fixes": []
+}

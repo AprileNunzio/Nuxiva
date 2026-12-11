@@ -135,3 +135,69 @@ export interface JournalState {
   readonly entries: readonly JournalEntry[];
   readonly intact: boolean;
 }
+
+export interface DnsList {
+  readonly id: string;
+  readonly category: string;
+  readonly entries: number;
+  readonly url: string;
+}
+
+export interface DnsConfig {
+  readonly enabled: boolean;
+  readonly mode: string;
+  readonly upstreams: readonly string[];
+  readonly allow: readonly string[];
+  readonly deny: readonly string[];
+  readonly clients: readonly string[];
+  readonly rate_per_sec: number;
+  readonly rebinding_protection: boolean;
+  readonly cname_inspection: boolean;
+  readonly log_queries: boolean;
+  readonly lists: readonly DnsList[];
+}
+
+export interface DnsEntry {
+  readonly at: number;
+  readonly client: string;
+  readonly name: string;
+  readonly qtype: number;
+  readonly action: string;
+}
+
+export interface DnsStats {
+  readonly total: number;
+  readonly blocked: number;
+  readonly cached: number;
+  readonly forwarded: number;
+  readonly failed: number;
+  readonly limited: number;
+  readonly rebinding: number;
+  readonly listed_domains: number;
+  readonly categories: Readonly<Record<string, number>>;
+  readonly top_blocked: readonly { readonly name: string; readonly count: number }[];
+  readonly recent: readonly DnsEntry[];
+}
+
+export interface DnsPreset {
+  readonly id: string;
+  readonly title: string;
+  readonly url: string;
+  readonly category: string;
+}
+
+export interface DnsStatus {
+  readonly installed: boolean;
+  readonly running: boolean;
+  readonly config: DnsConfig;
+  readonly stats: Partial<DnsStats>;
+  readonly presets: readonly DnsPreset[];
+  readonly address: string;
+}
+
+export interface DnsLookup {
+  readonly name: string;
+  readonly rcode: number;
+  readonly addresses: readonly string[];
+  readonly blocked: boolean;
+}
