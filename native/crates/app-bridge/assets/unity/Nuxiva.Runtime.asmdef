@@ -1,0 +1,7 @@
+{
+    "name": "Nuxiva.Runtime",
+    "rootNamespace": "Nuxiva.Runtime",
+    "references": ["Unity.Entities", "Unity.Burst", "Unity.Mathematics", "Unity.Transforms", "Unity.Collections"],
+    "autoReferenced": true,
+    "versionDefines": [{ "name": "com.unity.entities", "expression": "1.0.0", "define": "NUXIVA_DOTS" }]
+}

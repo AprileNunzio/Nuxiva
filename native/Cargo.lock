@@ -1922,6 +1922,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-app-bridge"
+version = "5.8.28"
+dependencies = [
+ "nuxiva-blender-bridge",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-ask-core"
 version = "5.8.28"
 dependencies = [

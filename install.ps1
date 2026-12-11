@@ -187,6 +187,21 @@ if ($npmCmd -and (Test-Path $clientWebDir)) {
     Write-NuxSuccess "client_ready"
 }
 
+$cargoCmd = Get-Command "cargo" -ErrorAction SilentlyContinue
+$nativeDir = Join-Path $script:AppRoot "native"
+if ($cargoCmd -and (Test-Path $nativeDir)) {
+    Push-Location $nativeDir
+    & cargo build --release --locked -p nuxiva-app-bridge --bin nuxiva-app-bridge --quiet
+    Pop-Location
+    if ($LASTEXITCODE -eq 0) {
+        Write-NuxSuccess "bridge_ready"
+    } else {
+        Write-NuxError "bridge_skipped"
+    }
+} else {
+    Write-NuxError "bridge_skipped"
+}
+
 Write-Host "================================================================" -ForegroundColor Cyan
 Write-Host "   $((Get-T 'ready_banner'))" -ForegroundColor Green
 Write-Host "   $((Get-T 'powered_by'))" -ForegroundColor White

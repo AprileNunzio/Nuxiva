@@ -15,6 +15,7 @@ NETGUARD_BIN="$NATIVE_HOME/bin/nuxiva-netguard"
 BENCH_BIN="$NATIVE_HOME/bin/nuxiva-bench"
 STUDIO_BIN="$NATIVE_HOME/bin/nuxiva-studio"
 BLENDER_PLAN_BIN="$NATIVE_HOME/bin/nuxiva-blender-plan"
+APP_BRIDGE_BIN="$NATIVE_HOME/bin/nuxiva-app-bridge"
 AGENCY_BIN="$NATIVE_HOME/bin/nuxiva-agency"
 AGENCY_UNIT_SRC="$NUXIVA_DIR/scripts/os/systemd/nuxiva-agency.service"
 AGENCY_UNIT_DST=/etc/systemd/system/nuxiva-agency.service
@@ -50,7 +51,7 @@ step_check() {
         return
     fi
     [ -x "$VENV/bin/python" ] || return 0
-    native_loaded && [ -x "$EGRESS_BIN" ] && [ -x "$NETGUARD_BIN" ] && [ -x "$BENCH_BIN" ] && [ -x "$STUDIO_BIN" ] && [ -x "$BLENDER_PLAN_BIN" ] && [ -x "$AGENCY_BIN" ] && [ -x "$DISPLAY_BIN" ] && [ -x "$SHOT_BIN" ] \
+    native_loaded && [ -x "$EGRESS_BIN" ] && [ -x "$NETGUARD_BIN" ] && [ -x "$BENCH_BIN" ] && [ -x "$STUDIO_BIN" ] && [ -x "$BLENDER_PLAN_BIN" ] && [ -x "$APP_BRIDGE_BIN" ] && [ -x "$AGENCY_BIN" ] && [ -x "$DISPLAY_BIN" ] && [ -x "$SHOT_BIN" ] \
         && cmp -s "$AGENCY_UNIT_SRC" "$AGENCY_UNIT_DST" && cmp -s "$DISPLAY_UNIT_SRC" "$DISPLAY_UNIT_DST" && cmp -s "$SHOT_UNIT_SRC" "$SHOT_UNIT_DST" && [ -n "$(src_hash)" ] && [ "$(cat "$STAMP" 2>/dev/null)" = "$(src_hash)" ]
 }
 
@@ -141,7 +142,7 @@ step_apply() {
         systemctl disable --now nuxiva-agency >/dev/null 2>&1 || true
         systemctl disable --now nuxiva-display >/dev/null 2>&1 || true
         systemctl disable --now nuxiva-screenshot >/dev/null 2>&1 || true
-        rm -f "$STAMP" "$WHEEL_STATE" "$EGRESS_BIN" "$NETGUARD_BIN" "$BENCH_BIN" "$STUDIO_BIN" "$BLENDER_PLAN_BIN" "$AGENCY_BIN" "$AGENCY_UNIT_DST" "$DISPLAY_BIN" "$DISPLAY_UNIT_DST" "$SHOT_BIN" "$SHOT_UNIT_DST"
+        rm -f "$STAMP" "$WHEEL_STATE" "$EGRESS_BIN" "$NETGUARD_BIN" "$BENCH_BIN" "$STUDIO_BIN" "$BLENDER_PLAN_BIN" "$APP_BRIDGE_BIN" "$AGENCY_BIN" "$AGENCY_UNIT_DST" "$DISPLAY_BIN" "$DISPLAY_UNIT_DST" "$SHOT_BIN" "$SHOT_UNIT_DST"
         progress 100 "Core nativo disattivato"
         return 0
     fi
@@ -209,6 +210,14 @@ step_apply() {
     ) || fail "Compilazione del validatore delle scene 3D non riuscita"
     install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-blender-plan" "$BLENDER_PLAN_BIN.new"
     mv -f "$BLENDER_PLAN_BIN.new" "$BLENDER_PLAN_BIN"
+
+    BUILD_STAGE=app-bridge
+    (
+        cd "$NATIVE_SRC"
+        cargo_stream "Compilazione dei connettori verso i programmi professionali" 81 81 nuxiva-app-bridge cargo build --profile "$BUILD_PROFILE" --locked -p nuxiva-app-bridge --bin nuxiva-app-bridge
+    ) || fail "Compilazione dei connettori verso i programmi professionali non riuscita"
+    install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-app-bridge" "$APP_BRIDGE_BIN.new"
+    mv -f "$APP_BRIDGE_BIN.new" "$APP_BRIDGE_BIN"
 
     BUILD_STAGE=agency
     (

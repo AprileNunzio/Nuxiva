@@ -26,6 +26,8 @@
     "deps_retry": "Anomalía detectada en dependencias. Ejecutando autorreparación...",
     "deps_success": "Todas las dependencias del servidor verificadas e instaladas.",
     "client_ready": "Consola web compilada y lista.",
+    "bridge_ready": "Conectores para programas profesionales compilados.",
+    "bridge_skipped": "Rust no encontrado: conectores para programas profesionales no compilados.",
     "ready_banner": "NUXIVA LISTO PARA SU EJECUCIÓN EN LA MÁQUINA LOCAL",
     "powered_by": "NunzioTech Autonomous System 2026",
     "download_err": "Imposible descargar o ejecutar el bootstrap de Nuxiva (curl y wget ausentes o fallidos)."
