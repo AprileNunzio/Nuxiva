@@ -1,4 +1,6 @@
 import re
+import tempfile
+from pathlib import Path
 from typing import Any, Dict
 
 from server.features.outbound_approvals import executors
@@ -37,12 +39,22 @@ async def deliver_telegram(target: str, payload: Dict[str, Any]) -> Dict[str, An
 async def deliver_email(target: str, payload: Dict[str, Any]) -> Dict[str, Any]:
     from agenti.agent.mailer import MailUnavailable, send
 
-    try:
-        how = await send([target], str(payload.get("subject", ""))[:300], str(payload.get("body_text", "")), [])
-    except MailUnavailable:
-        return _missing("email_not_configured")
-    except ValueError:
-        return {"status": "error", "performed": False, "reason": "invalid_address"}
+    invite = str(payload.get("ics", ""))
+    if invite and not invite.startswith("BEGIN:VCALENDAR"):
+        return {"status": "error", "performed": False, "reason": "invalid_invite"}
+    with tempfile.TemporaryDirectory(prefix="nuxiva-mail-") as folder:
+        files = []
+        if invite:
+            path = Path(folder) / "invito.ics"
+            path.write_text(invite, encoding="utf-8")
+            path.chmod(0o600)
+            files.append(path)
+        try:
+            how = await send([target], str(payload.get("subject", ""))[:300], str(payload.get("body_text", "")), files)
+        except MailUnavailable:
+            return _missing("email_not_configured")
+        except ValueError:
+            return {"status": "error", "performed": False, "reason": "invalid_address"}
     return {"status": "success", "performed": True, "channel": "email", "via": how[:120]}
 
 

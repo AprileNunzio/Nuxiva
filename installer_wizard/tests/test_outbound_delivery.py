@@ -57,3 +57,23 @@ class EmailDeliveryTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class InviteDeliveryTest(unittest.TestCase):
+    def test_invite_is_attached_then_removed(self):
+        seen = {}
+
+        async def fake_send(to, subject, body, files):
+            seen["name"] = files[0].name
+            seen["text"] = files[0].read_text()
+            seen["path"] = files[0]
+            return "via smtp"
+
+        with mock.patch("agenti.agent.mailer.send", fake_send):
+            ok = asyncio.run(delivery.deliver_email("anna@example.com", {"subject": "Invito", "body_text": "ciao", "ics": "BEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n"}))
+            bad = asyncio.run(delivery.deliver_email("anna@example.com", {"subject": "x", "body_text": "y", "ics": "<html>"}))
+        self.assertEqual(ok["status"], "success")
+        self.assertEqual(seen["name"], "invito.ics")
+        self.assertTrue(seen["text"].startswith("BEGIN:VCALENDAR"))
+        self.assertFalse(seen["path"].exists())
+        self.assertEqual(bad["reason"], "invalid_invite")

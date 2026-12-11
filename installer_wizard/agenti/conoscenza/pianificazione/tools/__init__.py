@@ -1,3 +1,3 @@
-from agenti.pianificazione.tools import pianificazione_tools
+from agenti.pianificazione.tools import agenda_tools, pianificazione_tools
 
-__all__ = ["pianificazione_tools"]
+__all__ = ["agenda_tools", "pianificazione_tools"]

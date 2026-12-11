@@ -6329,6 +6329,139 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "agenda_add_calendar",
+   "version": 1,
+   "origin": "local",
+   "summary": "Link one of the person's calendars through its private iCal https or webcal address.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "url",
+     "ty": "url",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "agenda_list",
+   "version": 1,
+   "origin": "local",
+   "summary": "List the person's upcoming events from every linked calendar and point out overlaps.",
+   "inputs": [
+    {
+     "name": "days",
+     "ty": "number",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "agenda_free_slots",
+   "version": 1,
+   "origin": "local",
+   "summary": "Find free time slots inside working hours across the person's linked calendars.",
+   "inputs": [
+    {
+     "name": "days",
+     "ty": "number",
+     "required": false
+    },
+    {
+     "name": "start",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "end",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "min_minutes",
+     "ty": "number",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "agenda_invite",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare a calendar invitation as an .ics file and queue one email per attendee for administrator approval.",
+   "inputs": [
+    {
+     "name": "title",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "start",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "end",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "attendees",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "location",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "description",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

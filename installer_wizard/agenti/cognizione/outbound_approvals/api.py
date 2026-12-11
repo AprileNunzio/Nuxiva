@@ -5,11 +5,12 @@ from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Path as PathParam, Query
 from fastapi.responses import JSONResponse
+from pydantic import ValidationError
 
 from access import NO_CACHE, require_admin
 from config import STATE_DIR, env_get
 from agenti.outbound_approvals import delivery
-from server.features.outbound_approvals.models import Decision, Status
+from server.features.outbound_approvals.models import Channel, Decision, OutboundRequest, Status
 from server.features.outbound_approvals.service import execute_approved
 from server.features.outbound_approvals.store import (
     InvalidTransitionError,
@@ -32,6 +33,16 @@ def _root() -> Path:
 @lru_cache(maxsize=1)
 def _queue() -> OutboundQueue:
     return OutboundQueue(str(_root() / "queue.json"), lambda: env_get("NUXIVA_SECRET_KEY", ""))
+
+
+def submit(channel: Channel, target: str, summary: str, payload: dict, requested_by: str = "assistant") -> dict:
+    try:
+        item = _queue().submit(OutboundRequest(channel=channel, target=target, summary=summary, payload=payload, requested_by=requested_by))
+    except ValidationError:
+        return {"status": "error", "performed": False, "reason": "invalid_request"}
+    except QueueError:
+        return {"status": "not_configured", "performed": False, "reason": "approval_queue_unavailable"}
+    return {"status": "pending_approval", "performed": False, "approval_id": item.id, "expires_at": item.expires_at.isoformat()}
 
 
 def _public(item) -> dict:

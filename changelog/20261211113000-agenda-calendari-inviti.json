@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Agenda personale da qualsiasi calendario e inviti con approvazione",
+    "en": "Personal agenda from any calendar and invitations with approval",
+    "fr": "Agenda personnel depuis n'importe quel calendrier et invitations avec approbation",
+    "es": "Agenda personal desde cualquier calendario e invitaciones con aprobación"
+  },
+  "features": [
+    {
+      "it": "L'assistente collega i calendari della persona tramite l'indirizzo iCal privato (Google, Outlook, Apple, Nextcloud), elenca gli impegni con ricorrenze ed eccezioni, segnala le sovrapposizioni e trova le fasce libere. Gli inviti .ics partono per email solo dopo l'approvazione di un amministratore.",
+      "en": "The assistant links the person's calendars through their private iCal address (Google, Outlook, Apple, Nextcloud), lists events with recurrences and exceptions, flags overlaps and finds free slots. .ics invitations are emailed only after an administrator approves them.",
+      "fr": "L'assistant relie les calendriers de la personne via leur adresse iCal privée, liste les rendez-vous avec récurrences et exceptions, signale les chevauchements et trouve les créneaux libres. Les invitations .ics partent seulement après l'accord d'un administrateur.",
+      "es": "El asistente conecta los calendarios de la persona mediante su dirección iCal privada, lista las citas con recurrencias y excepciones, señala solapamientos y encuentra huecos libres. Las invitaciones .ics salen solo tras la aprobación de un administrador."
+    }
+  ]
+}

@@ -1913,6 +1913,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-agenda-core"
+version = "5.8.28"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-agent-core"
 version = "5.8.28"
 dependencies = [
