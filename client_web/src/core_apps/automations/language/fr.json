@@ -4,7 +4,7 @@
   },
   "dictionary": {
     "title": "Automatisations",
-    "description": "Moteur de scénarios domotiques",
+    "description": "Automatisations fixes, créées par vous et temporaires, surveillées par un agent gardien",
     "status": "Actif",
     "open_app": "Ouvrir",
     "loading": "Chargement…",
@@ -20,7 +20,7 @@
     "stat_total": "Automatisations",
     "stat_enabled": "Actives",
     "stat_running": "En cours",
-    "list_title": "Vos automatisations",
+    "list_title": "Automatisations",
     "list_empty": "Aucune automatisation : décrivez-en une ou partez d'un modèle.",
     "enabled": "Activée",
     "run": "Exécuter maintenant",
@@ -39,6 +39,20 @@
     "use": "Utiliser",
     "runs_title": "Exécutions récentes",
     "runs_empty": "Aucune exécution pour l'instant.",
-    "steps": "{n} étapes"
+    "steps": "{n} étapes",
+    "kind_system": "Fixes",
+    "kind_user": "Créées par vous",
+    "kind_temporary": "Temporaires",
+    "about_system": "Automatisations système toujours présentes : vous pouvez les désactiver mais pas les supprimer.",
+    "about_user": "Les automatisations que vous avez créées, en mots, depuis un modèle ou importées.",
+    "about_temporary": "Créées par Nuxiva pour tenir une promesse, par exemple vous montrer un modèle 3D dès qu'il est prêt. Elles s'effacent seules après la livraison ou à expiration.",
+    "empty_system": "Aucune automatisation fixe.",
+    "empty_user": "Aucune automatisation : décrivez-en une ou partez d'un modèle.",
+    "empty_temporary": "Aucune promesse en attente.",
+    "expires": "expire {at}",
+    "steward_title": "Gardien des automatisations",
+    "steward_description": "Enregistre les promesses de livraison, reprend celles restées en suspens après un redémarrage, supprime les temporaires expirées et désactive les automatisations qui échouent trois fois de suite.",
+    "steward_last": "Dernier contrôle {at}",
+    "steward_idle": "Aucune intervention récente."
   }
 }

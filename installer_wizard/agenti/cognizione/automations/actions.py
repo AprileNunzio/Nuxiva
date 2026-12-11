@@ -265,6 +265,14 @@ async def mission_watchdog(a: dict, run) -> str:
     return "; ".join(done) or status_msg
 
 
+async def deliver(a: dict, run) -> str:
+    from agenti.tasks import commitments
+    try:
+        return commitments.deliver(str(a.get("task") or ""), run.vars, quiet=bus.states.quiet())
+    except LookupError as exc:
+        raise ActionError(str(exc))
+
+
 LEAF = {"ha": ha, "speak": speak, "notify": notify, "widget": widget, "tv": tv, "holo": holo, "sound": sound, "agent": agent,
         "email": email, "http": http, "event": event, "log": log, "flash_light": flash_light, "telegram": telegram,
-        "mission_watchdog": mission_watchdog}
+        "mission_watchdog": mission_watchdog, "deliver": deliver}

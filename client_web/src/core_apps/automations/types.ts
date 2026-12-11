@@ -8,6 +8,24 @@ export interface Automation {
   readonly last_status?: string;
   readonly last_error?: string;
   readonly origin?: string;
+  readonly kind?: AutomationKind;
+  readonly expires?: number;
+  readonly task?: string;
+}
+
+export type AutomationKind = 'system' | 'user' | 'temporary';
+
+export interface StewardJournalEntry {
+  readonly at: number;
+  readonly action: string;
+  readonly name: string;
+}
+
+export interface StewardView {
+  readonly name: string;
+  readonly last_sweep: number;
+  readonly counts: Readonly<Record<AutomationKind, number>>;
+  readonly journal: readonly StewardJournalEntry[];
 }
 
 export interface AutomationRun {
@@ -29,6 +47,7 @@ export interface AutomationsOverview {
   readonly active: readonly AutomationRun[];
   readonly recent: readonly AutomationRun[];
   readonly waiting: readonly { readonly run: string; readonly name: string }[];
+  readonly steward?: StewardView;
 }
 
 export interface AutomationTemplate {

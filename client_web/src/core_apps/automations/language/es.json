@@ -4,7 +4,7 @@
   },
   "dictionary": {
     "title": "Automatizaciones",
-    "description": "Motor de escenarios domóticos",
+    "description": "Automatizaciones fijas, creadas por ti y temporales, vigiladas por un agente custodio",
     "status": "Activo",
     "open_app": "Abrir",
     "loading": "Cargando…",
@@ -20,7 +20,7 @@
     "stat_total": "Automatizaciones",
     "stat_enabled": "Activas",
     "stat_running": "En ejecución",
-    "list_title": "Tus automatizaciones",
+    "list_title": "Automatizaciones",
     "list_empty": "Aún no hay automatizaciones: describe una o empieza con una plantilla.",
     "enabled": "Activa",
     "run": "Ejecutar ahora",
@@ -39,6 +39,20 @@
     "use": "Usar",
     "runs_title": "Ejecuciones recientes",
     "runs_empty": "Aún no hay ejecuciones.",
-    "steps": "{n} pasos"
+    "steps": "{n} pasos",
+    "kind_system": "Fijas",
+    "kind_user": "Creadas por ti",
+    "kind_temporary": "Temporales",
+    "about_system": "Automatizaciones del sistema siempre presentes: puedes apagarlas pero no eliminarlas.",
+    "about_user": "Las automatizaciones que creaste tú, con palabras, desde una plantilla o importadas.",
+    "about_temporary": "Creadas por Nuxiva para cumplir una promesa, por ejemplo mostrarte un modelo 3D en cuanto esté listo. Se borran solas tras la entrega o al caducar.",
+    "empty_system": "Ninguna automatización fija.",
+    "empty_user": "Ninguna automatización: describe una o parte de una plantilla.",
+    "empty_temporary": "Ninguna promesa pendiente.",
+    "expires": "caduca {at}",
+    "steward_title": "Custodio de automatizaciones",
+    "steward_description": "Registra las promesas de entrega, retoma las pendientes tras un reinicio, elimina las temporales caducadas y apaga las automatizaciones que fallan tres veces seguidas.",
+    "steward_last": "Último control {at}",
+    "steward_idle": "Ninguna intervención reciente."
   }
 }

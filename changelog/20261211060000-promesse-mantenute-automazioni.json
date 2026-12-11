@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Promesse mantenute: lavori lunghi con avanzamento e consegna automatica",
+    "en": "Promises kept: long jobs with progress and automatic delivery",
+    "fr": "Promesses tenues : longs travaux avec avancement et livraison automatique",
+    "es": "Promesas cumplidas: trabajos largos con progreso y entrega automática"
+  },
+  "features": [
+    {
+      "it": "Quando chiedi un modello 3D, l'avanzamento compare nel widget delle attività e il risultato ti viene mostrato con l'anteprima appena è pronto, anche se nel frattempo parli d'altro o Nuxiva si riavvia.",
+      "en": "When you ask for a 3D model, progress appears in the activity widget and the result is shown to you with a preview as soon as it is ready, even if you talk about something else meanwhile or Nuxiva restarts.",
+      "fr": "Quand vous demandez un modèle 3D, l'avancement apparaît dans le widget des activités et le résultat vous est montré avec un aperçu dès qu'il est prêt, même si vous parlez d'autre chose entre-temps ou si Nuxiva redémarre.",
+      "es": "Cuando pides un modelo 3D, el progreso aparece en el widget de actividades y el resultado se te muestra con vista previa en cuanto está listo, aunque mientras hables de otra cosa o Nuxiva se reinicie."
+    },
+    {
+      "it": "L'app Automazioni ora distingue automazioni fisse, create da te e temporanee. Un agente custode registra le promesse di consegna, rimuove le temporanee scadute e spegne le automazioni che falliscono tre volte di fila.",
+      "en": "The Automations app now separates fixed, user-made and temporary automations. A steward agent records delivery promises, removes expired temporary ones and switches off automations that fail three times in a row.",
+      "fr": "L'app Automatisations distingue désormais les automatisations fixes, créées par vous et temporaires. Un agent gardien enregistre les promesses de livraison, supprime les temporaires expirées et désactive celles qui échouent trois fois de suite.",
+      "es": "La app Automatizaciones ahora distingue automatizaciones fijas, creadas por ti y temporales. Un agente custodio registra las promesas de entrega, elimina las temporales caducadas y apaga las que fallan tres veces seguidas."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Nuxiva non promette più di mostrarti qualcosa \"appena è pronto\" se non ha davvero avviato il lavoro: in quel caso te lo dice chiaramente.",
+      "en": "Nuxiva no longer promises to show you something \"as soon as it is ready\" unless it really started the job: otherwise it tells you clearly.",
+      "fr": "Nuxiva ne promet plus de vous montrer quelque chose « dès que c'est prêt » sans avoir réellement lancé le travail : sinon elle vous le dit clairement.",
+      "es": "Nuxiva ya no promete mostrarte algo \"en cuanto esté listo\" si no ha iniciado realmente el trabajo: en ese caso te lo dice claramente."
+    }
+  ]
+}

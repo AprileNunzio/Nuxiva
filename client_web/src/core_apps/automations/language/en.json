@@ -4,7 +4,7 @@
   },
   "dictionary": {
     "title": "Automations",
-    "description": "Multi-room scenario and event engine",
+    "description": "Fixed, user-made and temporary automations, watched over by a steward agent",
     "status": "Active",
     "open_app": "Open",
     "loading": "Loading…",
@@ -20,7 +20,7 @@
     "stat_total": "Automations",
     "stat_enabled": "Enabled",
     "stat_running": "Running",
-    "list_title": "Your automations",
+    "list_title": "Automations",
     "list_empty": "No automations yet: describe one or start from a template.",
     "enabled": "Enabled",
     "run": "Run now",
@@ -39,6 +39,20 @@
     "use": "Use",
     "runs_title": "Recent runs",
     "runs_empty": "No runs yet.",
-    "steps": "{n} steps"
+    "steps": "{n} steps",
+    "kind_system": "Fixed",
+    "kind_user": "Made by you",
+    "kind_temporary": "Temporary",
+    "about_system": "Built-in system automations: you can switch them off but not delete them.",
+    "about_user": "Automations you created, in words, from a template or by import.",
+    "about_temporary": "Created by Nuxiva to keep a promise, such as showing you a 3D model as soon as it is ready. They remove themselves after delivery or when they expire.",
+    "empty_system": "No fixed automations.",
+    "empty_user": "No automations yet: describe one or start from a template.",
+    "empty_temporary": "No pending promises.",
+    "expires": "expires {at}",
+    "steward_title": "Automation steward",
+    "steward_description": "Records delivery promises, resumes those left pending after a restart, removes expired temporary automations and switches off automations that fail three times in a row.",
+    "steward_last": "Last check {at}",
+    "steward_idle": "No recent actions."
   }
 }
