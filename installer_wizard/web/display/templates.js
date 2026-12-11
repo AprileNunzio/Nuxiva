@@ -3,7 +3,7 @@
   const ID = /^[a-z][a-z0-9_]{1,31}$/;
   const registry = new Map();
   const manifests = new Map();
-  let index = { default: "jarvis", templates: [] };
+  let index = { default: "futuristico", templates: [] };
   let current = "";
   let ticket = 0;
   let assets = [];

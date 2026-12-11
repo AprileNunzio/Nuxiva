@@ -1,8 +1,8 @@
 {
-  "default": "jarvis",
+  "default": "futuristico",
   "templates": [
     "classico",
-    "jarvis",
+    "futuristico",
     "essenziale",
     "personale"
   ]

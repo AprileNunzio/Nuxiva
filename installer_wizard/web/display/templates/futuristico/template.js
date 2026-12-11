@@ -1,5 +1,5 @@
 (() => {
-  const ID = "jarvis";
+  const ID = "futuristico";
   const KEY = "nuxiva.display.focus";
   const CHOICES = Object.freeze(["auto", "lavoro", "casa", "salute", "off"]);
   const DOMAINS = Object.freeze([

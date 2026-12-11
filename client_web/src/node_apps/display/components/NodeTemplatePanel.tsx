@@ -30,7 +30,7 @@ export const NodeTemplatePanel: React.FC<Props> = ({ nodeId, scope, t }) => {
   const names = useMemo(() => new Map((library?.custom ?? []).map((c) => [`${CUSTOM}${c.id}`, c.name])), [library]);
   const specs = useMemo<readonly SettingSpec[]>(() => {
     const builtin = (library?.builtin ?? []).filter((b) => b !== 'personale');
-    const fallback = library?.default || builtin[0] || 'jarvis';
+    const fallback = library?.default || builtin[0] || 'futuristico';
     return [{ key: KEY, kind: 'choice', options: [...builtin, ...names.keys()], fallback }];
   }, [library, names]);
   const state = useNodeSettings(nodeId, scope, specs);

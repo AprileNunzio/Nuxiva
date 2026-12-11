@@ -8,7 +8,7 @@ from agenti.chat.multitask import service as multitask_service
 from agenti.chat.skills import weather
 
 
-class JarvisRoutingFixesTest(unittest.TestCase):
+class RoutingFixesTest(unittest.TestCase):
     def test_timer_with_expert_keyword_uses_tool_agent_before_expert(self):
         called = {"agent": False, "expert": False}
 

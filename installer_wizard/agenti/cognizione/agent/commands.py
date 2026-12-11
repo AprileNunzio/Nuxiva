@@ -22,9 +22,9 @@ STRONG = re.compile(
     r"|\b(programmami|pianifica\w*|automatizza\w*)\b|\bprogramma\s+(un|una|ogni|di|che|per)\b"
     r"|\b(compiti|routine|attivit[àa]) programmat\w*"
     r"|\b(cancella|elimina|togli|ferma)\b.*\b(compito|routine|programmazione)\b", re.I)
-APPROVE = re.compile(r"^\s*((?:ehi[, ]+)?(?:nuxiva|jarvis)[, ]+)?(approva|approvo|autorizz\w+|via libera)\b", re.I)
+APPROVE = re.compile(r"^\s*((?:ehi[, ]+)?nuxiva[, ]+)?(approva|approvo|autorizz\w+|via libera)\b", re.I)
 ALWAYS = re.compile(r"\b(sempre|d'ora in poi|ogni volta)\b", re.I)
-REJECT = re.compile(r"^\s*((?:ehi[, ]+)?(?:nuxiva|jarvis)[, ]+)?(rifiuta|rifiuto|non approv\w+|nega)\b", re.I)
+REJECT = re.compile(r"^\s*((?:ehi[, ]+)?nuxiva[, ]+)?(rifiuta|rifiuto|non approv\w+|nega)\b", re.I)
 CREATE_WIDGET = re.compile(r"\b(?:crea|creami|aggiungi|genera|create|add|build)\b.{0,28}\bwidget\b", re.I)
 CREATE_TOOL = re.compile(r"\b(?:crea|creami|aggiungi|forgia|create|add|forge)\b.{0,28}\b(?:strument[oi]|tool)\b", re.I)
 CREATE_FEATURE = re.compile(r"\b(?:crea|creami|aggiungi|create|add)\b.{0,28}\b(?:funzionalit[àa]|feature)\b", re.I)
@@ -34,7 +34,7 @@ FORGE_GUARDS = (
     (CREATE_FEATURE, "create_feature"),
 )
 WEAK = re.compile(
-    rf"^\s*((?:ehi[, ]+)?(?:nuxiva|jarvis)[, ]+)?(per favore\s+)?{VERB}\w*\b.*\b(file|cartell\w*|directory|documento|progetto|widget|schermo"
+    rf"^\s*((?:ehi[, ]+)?nuxiva[, ]+)?(per favore\s+)?{VERB}\w*\b.*\b(file|cartell\w*|directory|documento|progetto|widget|schermo"
     r"|strument\w*|tool\w*|funzionalit[àa]|modello|ologramma|avatar|comando|archivio|pagina|percorso|server|scambio|condivis\w*|pdf|docx|xlsx|pptx|excel"
     r"|word|foglio|timer|cronometr\w*|sveglia|promemoria|mappa|cartina|cad|freecad|openscad|kicad|software|pacchett\w*)\b", re.I)
 
