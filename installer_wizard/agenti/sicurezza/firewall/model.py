@@ -161,7 +161,7 @@ class Policy:
     allow_lan: bool = False
     allow_ping: bool = True
     admin_ports: list[str] = field(default_factory=lambda: ["22", "80", "443", "8080"])
-    private_ports: list[str] = field(default_factory=lambda: ["8080"])
+    private_ports: list[str] = field(default_factory=lambda: ["8080", "53"])
     trusted: list[Address] = field(default_factory=list)
     auto_block: bool = True
     auto_block_severity: str = "high"

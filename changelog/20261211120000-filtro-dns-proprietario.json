@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Filtro DNS proprietario contro pubblicità, tracker e siti pericolosi",
+    "en": "Built-in DNS filter against ads, trackers and dangerous sites",
+    "fr": "Filtre DNS intégré contre les publicités, les traqueurs et les sites dangereux",
+    "es": "Filtro DNS propio contra publicidad, rastreadores y sitios peligrosos"
+  },
+  "features": [
+    {
+      "it": "Nuxiva può filtrare il DNS della rete: blocca pubblicità, tracker, phishing e siti che diffondono virus per tutti i dispositivi che lo usano, anche quando il tracker si nasconde dietro un altro nome.",
+      "en": "Nuxiva can filter the network's DNS: it blocks ads, trackers, phishing and virus-spreading sites for every device using it, even when a tracker hides behind another name.",
+      "fr": "Nuxiva peut filtrer le DNS du réseau : il bloque publicités, traqueurs, phishing et sites qui diffusent des virus pour tous les appareils qui l'utilisent, même quand un traqueur se cache derrière un autre nom.",
+      "es": "Nuxiva puede filtrar el DNS de la red: bloquea publicidad, rastreadores, phishing y sitios que difunden virus para todos los dispositivos que lo usan, incluso cuando un rastreador se esconde tras otro nombre."
+    },
+    {
+      "it": "Dalla sezione Firewall si scelgono gli elenchi, si aggiungono domini sempre consentiti o bloccati, si prova un indirizzo e si vedono statistiche e ultime richieste; risponde solo alla rete locale e alle VPN e rifiuta i siti che puntano a indirizzi di casa.",
+      "en": "In the Firewall section you pick the lists, add always-allowed or always-blocked domains, test an address and see statistics and recent requests; it answers only the local network and VPNs and refuses sites pointing at home addresses.",
+      "fr": "Dans la section Pare-feu, on choisit les listes, ajoute des domaines toujours autorisés ou bloqués, teste une adresse et voit statistiques et dernières requêtes ; il ne répond qu'au réseau local et aux VPN et refuse les sites qui pointent vers des adresses de la maison.",
+      "es": "En la sección Cortafuegos se eligen las listas, se añaden dominios siempre permitidos o bloqueados, se prueba una dirección y se ven estadísticas y últimas peticiones; solo responde a la red local y a las VPN y rechaza los sitios que apuntan a direcciones de casa."
+    }
+  ],
+  "fixes": []
+}

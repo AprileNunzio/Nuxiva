@@ -3,7 +3,7 @@
 
 SYSCTL_FILE=/etc/sysctl.d/99-nuxiva-hardening.conf
 PORTS_TCP=(22 80 443)
-PRIVATE_TCP=(8080)
+PRIVATE_PORTS=(8080/tcp 53/tcp 53/udp)
 PRIVATE_NETS=(10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 169.254.0.0/16 100.64.0.0/10 fc00::/7 fe80::/10)
 CLOSED_TCP=(8443)
 PORTS_UDP=(51820 50505)
@@ -45,30 +45,34 @@ step_check() {
 }
 
 private_check() {
-    local status="$1" p net
-    for p in "${PRIVATE_TCP[@]}"; do
+    local status="$1" entry p proto net
+    for entry in "${PRIVATE_PORTS[@]}"; do
+        p=${entry%/*}
+        proto=${entry#*/}
         if admin_remote; then
-            echo "$status" | grep -qE "^${p}/tcp +ALLOW +Anywhere" || return 1
+            echo "$status" | grep -qE "^${p}/${proto} +ALLOW +Anywhere" || return 1
             continue
         fi
-        echo "$status" | grep -qE "^${p}/tcp( \(v6\))? +ALLOW +Anywhere" && return 1
+        echo "$status" | grep -qE "^${p}/${proto}( \(v6\))? +ALLOW +Anywhere" && return 1
         for net in "${PRIVATE_NETS[@]}"; do
-            echo "$status" | grep -qE "^${p}/tcp +ALLOW +${net//./\\.}( |$)" || return 1
+            echo "$status" | grep -qE "^${p}/${proto} +ALLOW +${net//./\\.}( |$)" || return 1
         done
     done
     return 0
 }
 
 private_apply() {
-    local p net
-    for p in "${PRIVATE_TCP[@]}"; do
+    local entry p proto net
+    for entry in "${PRIVATE_PORTS[@]}"; do
+        p=${entry%/*}
+        proto=${entry#*/}
         if admin_remote; then
-            ufw allow "${p}/tcp" >/dev/null
+            ufw allow "${p}/${proto}" >/dev/null
             continue
         fi
-        ufw --force delete allow "${p}/tcp" >/dev/null 2>&1 || true
+        ufw --force delete allow "${p}/${proto}" >/dev/null 2>&1 || true
         for net in "${PRIVATE_NETS[@]}"; do
-            ufw allow from "$net" to any port "$p" proto tcp >/dev/null
+            ufw allow from "$net" to any port "$p" proto "$proto" >/dev/null
         done
     done
 }
@@ -89,7 +93,7 @@ step_apply() {
     private_apply
     progress 80 "Attivazione firewall"
     ufw --force enable >/dev/null
-    info "Porte aperte: TCP ${PORTS_TCP[*]} — UDP ${PORTS_UDP[*]} — solo rete locale e VPN: TCP ${PRIVATE_TCP[*]}"
+    info "Porte aperte: TCP ${PORTS_TCP[*]} — UDP ${PORTS_UDP[*]} — solo rete locale e VPN: ${PRIVATE_PORTS[*]}"
     progress 100 "Sistema protetto"
 }
 

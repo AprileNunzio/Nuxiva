@@ -160,10 +160,16 @@ def _private_only(policy: Policy) -> list[str]:
     if not policy.private_ports:
         return []
     ports = _elements(policy.private_ports)
-    return [
+    lines = [
         f"        ip saddr != {_elements(list(PRIVATE4))} tcp dport {ports} counter drop",
         f"        ip6 saddr != {_elements(list(LAN6))} tcp dport {ports} counter drop",
     ]
+    if "53" in policy.private_ports:
+        lines += [
+            f"        ip saddr != {_elements(list(PRIVATE4))} udp dport 53 counter drop",
+            f"        ip6 saddr != {_elements(list(LAN6))} udp dport 53 counter drop",
+        ]
+    return lines
 
 
 def _admin_access(policy: Policy) -> list[str]:
@@ -173,6 +179,8 @@ def _admin_access(policy: Policy) -> list[str]:
     return [
         f"        ip saddr {_elements(list(LAN4))} tcp dport {ports} accept",
         f"        ip6 saddr {_elements(list(LAN6))} tcp dport {ports} accept",
+        f"        ip saddr {_elements(list(LAN4))} meta l4proto {{ tcp, udp }} th dport 53 accept",
+        f"        ip6 saddr {_elements(list(LAN6))} meta l4proto {{ tcp, udp }} th dport 53 accept",
     ]
 
 

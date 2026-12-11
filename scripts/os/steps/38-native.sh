@@ -21,6 +21,7 @@ WEBAPP_BIN="$NATIVE_HOME/bin/nuxiva-webapp"
 AGENDA_BIN="$NATIVE_HOME/bin/nuxiva-agenda"
 SOCIAL_BIN="$NATIVE_HOME/bin/nuxiva-social"
 MISSION_BIN="$NATIVE_HOME/bin/nuxiva-mission"
+DNS_BIN="$NATIVE_HOME/bin/nuxiva-dns"
 APP_BRIDGE_BIN="$NATIVE_HOME/bin/nuxiva-app-bridge"
 AGENCY_BIN="$NATIVE_HOME/bin/nuxiva-agency"
 AGENCY_UNIT_SRC="$NUXIVA_DIR/scripts/os/systemd/nuxiva-agency.service"
@@ -57,7 +58,7 @@ step_check() {
         return
     fi
     [ -x "$VENV/bin/python" ] || return 0
-    native_loaded && [ -x "$EGRESS_BIN" ] && [ -x "$NETGUARD_BIN" ] && [ -x "$BENCH_BIN" ] && [ -x "$STUDIO_BIN" ] && [ -x "$BLENDER_PLAN_BIN" ] && [ -x "$APP_BRIDGE_BIN" ] && [ -x "$AGENCY_BIN" ] && [ -x "$DISPLAY_BIN" ] && [ -x "$SHOT_BIN" ] \
+    native_loaded && [ -x "$EGRESS_BIN" ] && [ -x "$NETGUARD_BIN" ] && [ -x "$DNS_BIN" ] && [ -x "$BENCH_BIN" ] && [ -x "$STUDIO_BIN" ] && [ -x "$BLENDER_PLAN_BIN" ] && [ -x "$APP_BRIDGE_BIN" ] && [ -x "$AGENCY_BIN" ] && [ -x "$DISPLAY_BIN" ] && [ -x "$SHOT_BIN" ] \
         && cmp -s "$AGENCY_UNIT_SRC" "$AGENCY_UNIT_DST" && cmp -s "$DISPLAY_UNIT_SRC" "$DISPLAY_UNIT_DST" && cmp -s "$SHOT_UNIT_SRC" "$SHOT_UNIT_DST" && [ -n "$(src_hash)" ] && [ "$(cat "$STAMP" 2>/dev/null)" = "$(src_hash)" ]
 }
 
@@ -264,6 +265,14 @@ step_apply() {
     ) || fail "Compilazione del motore delle missioni lunghe non riuscita"
     install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-mission" "$MISSION_BIN.new"
     mv -f "$MISSION_BIN.new" "$MISSION_BIN"
+
+    BUILD_STAGE=dns
+    (
+        cd "$NATIVE_SRC"
+        cargo_stream "Compilazione del filtro DNS" 81 81 nuxiva-dns cargo build --profile "$BUILD_PROFILE" --locked -p nuxiva-dns-shield --bin nuxiva-dns
+    ) || fail "Compilazione del filtro DNS non riuscita"
+    install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-dns" "$DNS_BIN.new"
+    mv -f "$DNS_BIN.new" "$DNS_BIN"
 
     BUILD_STAGE=app-bridge
     (

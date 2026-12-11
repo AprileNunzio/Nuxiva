@@ -18,10 +18,12 @@ from agenti.firewall.events import monitor
 from agenti.firewall.nft import Block
 from agenti.firewall import events as firewall_events
 from agenti.firewall.store import store
+from agenti.firewall import dns_api
 
 admin_routes = APIRouter()
 admin_routes.include_router(defense_routes.router)
 admin_routes.include_router(defense_external.router)
+admin_routes.include_router(dns_api.router)
 CONFIRM_SECONDS = 90
 _changes = asyncio.Lock()
 

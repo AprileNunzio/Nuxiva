@@ -72,11 +72,14 @@ class CompilerTests(unittest.TestCase):
     def test_admin_port_is_reachable_only_from_private_networks(self):
         for mode in ("protect", "lockdown"):
             script = _compile(mode, trusted=["203.0.113.7"])
-            drop4 = "ip saddr != { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, 100.64.0.0/10 } tcp dport { 8080 } counter drop"
+            drop4 = "ip saddr != { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, 100.64.0.0/10 } tcp dport { 8080, 53 } counter drop"
             self.assertIn(drop4, script)
-            self.assertIn("ip6 saddr != { fc00::/7, fe80::/10 } tcp dport { 8080 } counter drop", script)
+            self.assertIn("ip6 saddr != { fc00::/7, fe80::/10 } tcp dport { 8080, 53 } counter drop", script)
             self.assertLess(script.index("ip saddr @trusted_4 accept"), script.index(drop4))
-        self.assertNotIn("tcp dport { 8080 } counter drop", _compile("protect", private_ports=[]))
+            self.assertIn("udp dport 53 counter drop", script)
+            self.assertIn("meta l4proto { tcp, udp } th dport 53 accept", script)
+        self.assertNotIn("counter drop\n        ip6 saddr != { fc00::/7, fe80::/10 } tcp dport", _compile("protect", private_ports=[]))
+        self.assertNotIn("udp dport 53 counter drop", _compile("protect", private_ports=[]))
 
     def test_only_selected_devices_reach_a_service(self):
         script = _compile("lockdown", rules=[{"action": "accept", "protocol": "tcp", "ports": ["8123"],

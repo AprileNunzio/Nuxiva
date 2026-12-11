@@ -153,3 +153,4 @@ a chi installa e usa Nuxiva.
 - **Marchi:** Nuxiva OS non è affiliata a nessuna delle aziende citate.
 - **Harness² (Google Research, Apache-2.0):** il crate harness-core reimplementa in Rust il metodo Propose–Probe–Compose descritto nel paper arXiv:2610.14224; non include codice né prompt del progetto originale.
 - **FSRS (open-spaced-repetition, MIT):** il crate tutor-core reimplementa in Rust le formule pubbliche dello scheduler FSRS a 19 parametri con i pesi predefiniti; non include codice del progetto originale.
+- **Elenchi di domini del filtro DNS:** il filtro DNS non include elenchi di terzi. Quando l'amministratore li scarica scarica i file direttamente dai loro autori: «elenco unificato» (MIT) e l'elenco dei siti che diffondono malware di abuse.ch (CC0). La responsabilità del rispetto delle licenze di elenchi aggiunti a mano resta a chi li aggiunge.

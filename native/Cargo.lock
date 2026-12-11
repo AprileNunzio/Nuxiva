@@ -2216,6 +2216,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-dns-shield"
+version = "5.8.28"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "nuxiva-dossier-core"
 version = "5.8.28"
 dependencies = [
