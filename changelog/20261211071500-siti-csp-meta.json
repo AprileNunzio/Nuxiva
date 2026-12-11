@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Siti generati senza avvisi di sicurezza nel browser",
+    "en": "Generated sites without browser security warnings",
+    "fr": "Sites générés sans avertissements de sécurité du navigateur",
+    "es": "Sitios generados sin avisos de seguridad del navegador"
+  },
+  "fixes": [
+    {
+      "it": "La regola di sicurezza delle pagine non contiene più una direttiva che i browser ignorano quando è scritta dentro la pagina: niente più errori nella console.",
+      "en": "The page security policy no longer contains a directive that browsers ignore when written inside the page: no more console errors.",
+      "fr": "La politique de sécurité des pages ne contient plus une directive que les navigateurs ignorent dans la page : plus d'erreurs dans la console.",
+      "es": "La política de seguridad de las páginas ya no contiene una directiva que los navegadores ignoran dentro de la página: sin errores en la consola."
+    }
+  ]
+}

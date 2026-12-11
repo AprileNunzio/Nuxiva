@@ -4,7 +4,7 @@ use crate::error::ForgeResult;
 use crate::escape::{self, html};
 use crate::spec::{Action, Block, Item, Page, Site};
 
-pub const CSP: &str = "default-src 'none'; style-src 'self'; img-src 'self' https:; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+pub const CSP: &str = "default-src 'none'; style-src 'self'; img-src 'self' https:; font-src 'self'; base-uri 'none'; form-action 'none'";
 
 fn heading(out: &mut String, text: &str) {
     if !text.is_empty() {
