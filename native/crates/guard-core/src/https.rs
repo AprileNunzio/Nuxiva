@@ -131,7 +131,7 @@ fn navigation(request: &RedirectRequest<'_>) -> bool {
 }
 
 #[must_use]
-pub fn redirect_target(request: &RedirectRequest<'_>, admin: bool, port: i64) -> String {
+pub fn redirect_target(request: &RedirectRequest<'_>, port: i64) -> String {
     if request.scheme != "http" || port <= 0 || port > 65535 {
         return String::new();
     }
@@ -155,8 +155,7 @@ pub fn redirect_target(request: &RedirectRequest<'_>, admin: bool, port: i64) ->
     } else {
         format!("{host}:{port}")
     };
-    let prefix = if admin { "/admin" } else { "" };
-    let target = format!("https://{authority}{prefix}{}", quote(path, PATH_SAFE));
+    let target = format!("https://{authority}{}", quote(path, PATH_SAFE));
     if request.query.is_empty() {
         target
     } else {

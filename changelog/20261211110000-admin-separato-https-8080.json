@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Amministrazione solo sulla porta 8080, in HTTPS automatico",
+    "en": "Administration only on port 8080, with automatic HTTPS",
+    "fr": "Administration uniquement sur le port 8080, en HTTPS automatique",
+    "es": "Administración solo en el puerto 8080, con HTTPS automático"
+  },
+  "features": [
+    {
+      "it": "La pagina pubblica sulle porte 80 e 443 è separata del tutto dall'amministrazione: /admin non esiste più sulla porta pubblica, così chi gestisce la rete può chiudere la 8080 verso l'esterno.",
+      "en": "The public page on ports 80 and 443 is fully separated from administration: /admin no longer exists on the public port, so whoever runs the network can close 8080 to the outside.",
+      "fr": "La page publique sur les ports 80 et 443 est entièrement séparée de l'administration : /admin n'existe plus sur le port public, l'administrateur réseau peut donc fermer le 8080 vers l'extérieur.",
+      "es": "La página pública en los puertos 80 y 443 está totalmente separada de la administración: /admin ya no existe en el puerto público, así quien gestiona la red puede cerrar el 8080 hacia fuera."
+    },
+    {
+      "it": "La porta 8080 parla HTTPS con un certificato creato da solo al primo avvio e rinnovato quando cambia l'indirizzo o si avvicina la scadenza; chi apre la 8080 in chiaro dalla rete viene portato in HTTPS.",
+      "en": "Port 8080 speaks HTTPS with a certificate created on its own at first start and renewed when the address changes or expiry approaches; opening 8080 in plain text from the network leads to HTTPS.",
+      "fr": "Le port 8080 parle HTTPS avec un certificat créé tout seul au premier démarrage et renouvelé quand l'adresse change ou que l'échéance approche ; ouvrir le 8080 en clair depuis le réseau mène en HTTPS.",
+      "es": "El puerto 8080 habla HTTPS con un certificado creado solo en el primer arranque y renovado cuando cambia la dirección o se acerca la caducidad; abrir el 8080 sin cifrar desde la red lleva a HTTPS."
+    },
+    {
+      "it": "Connessioni cifrate più robuste su 443 e 8080: solo TLS 1.2 e 1.3 con cifrari moderni, e una pagina pubblica non può più inviare comandi al pannello di amministrazione.",
+      "en": "Stronger encrypted connections on 443 and 8080: only TLS 1.2 and 1.3 with modern ciphers, and a public page can no longer send commands to the admin panel.",
+      "fr": "Connexions chiffrées plus robustes sur 443 et 8080 : uniquement TLS 1.2 et 1.3 avec des chiffrements modernes, et une page publique ne peut plus envoyer de commandes au panneau d'administration.",
+      "es": "Conexiones cifradas más robustas en 443 y 8080: solo TLS 1.2 y 1.3 con cifrados modernos, y una página pública ya no puede enviar órdenes al panel de administración."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Le installazioni e rimozioni dello store non sono più raggiungibili dalla porta pubblica.",
+      "en": "Store installs and removals are no longer reachable from the public port.",
+      "fr": "Les installations et suppressions du magasin ne sont plus accessibles depuis le port public.",
+      "es": "Las instalaciones y eliminaciones de la tienda ya no son accesibles desde el puerto público."
+    }
+  ]
+}

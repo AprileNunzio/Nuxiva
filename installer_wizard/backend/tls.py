@@ -133,3 +133,8 @@ def ensure_certificates(directory: Path, names: List[str], addresses: List[str])
         _make_leaf(directory, ca_cert, ca_private, names, addresses)
         _write(directory / "san.json", json.dumps({"names": sorted(names), "addresses": sorted(addresses)}).encode("utf-8"), 0o644)
     return Material(ca_pem, directory / "server.pem", directory / "server.key")
+
+
+def fingerprint(cert_path: Path) -> str:
+    cert = x509.load_pem_x509_certificate(cert_path.read_bytes())
+    return cert.fingerprint(hashes.SHA256()).hex(":").upper()
