@@ -9,6 +9,10 @@ MAGIC = {
     "image/png": (b"\x89PNG\r\n\x1a\n",),
     "image/jpeg": (b"\xff\xd8\xff",),
     "image/webp": (b"RIFF",),
+    "audio/wav": (b"RIFF",),
+    "audio/mpeg": (b"ID3", b"\xff\xfb", b"\xff\xf3", b"\xff\xf2"),
+    "audio/flac": (b"fLaC",),
+    "audio/ogg": (b"OggS",),
 }
 
 
@@ -30,6 +34,8 @@ def _verified(entry: Any, out_dir: Path) -> Dict[str, Any]:
     if not any(head.startswith(sig) for sig in MAGIC[mime]):
         raise StudioFailure("studio.reply.bad_media")
     if mime == "image/webp" and head[8:12] != b"WEBP":
+        raise StudioFailure("studio.reply.bad_media")
+    if mime == "audio/wav" and head[8:12] != b"WAVE":
         raise StudioFailure("studio.reply.bad_media")
     return {"path": str(path), "mime": mime, "bytes": path.stat().st_size}
 

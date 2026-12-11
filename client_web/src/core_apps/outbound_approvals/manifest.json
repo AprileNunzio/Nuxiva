@@ -1,0 +1,37 @@
+{
+  "id": "outbound_approvals",
+  "tone": "light",
+  "name": "Approvals",
+  "icon": "ShieldCheck",
+  "version": "1.0.0",
+  "description": "Human approval of posts, emails, invitations and site publications prepared by the assistant",
+  "scope": "core_apps/outbound_approvals",
+  "target": "global",
+  "window": {
+    "defaultWidth": 65,
+    "defaultHeight": 75,
+    "minWidth": 25,
+    "resizable": true
+  },
+  "toolbars": [
+    {
+      "id": "system",
+      "items": [
+        {
+          "type": "action",
+          "id": "refresh",
+          "labelKey": "os_refresh",
+          "shortcut": "F5"
+        }
+      ]
+    }
+  ],
+  "icon3d": "./icon.png",
+  "icon3dSource": {
+    "provider": "Nuxiva",
+    "technique": "3d",
+    "id": "outbound_approvals",
+    "url": "https://github.com/AprileNunzio/Nuxiva"
+  },
+  "category": "intelligence"
+}

@@ -81,7 +81,20 @@ async def deliver_social(target: str, payload: Dict[str, Any]) -> Dict[str, Any]
     return {"status": "success", "performed": True, "channel": target, "links": links[:25]}
 
 
+async def deliver_site(target: str, payload: Dict[str, Any]) -> Dict[str, Any]:
+    import asyncio
+
+    from agenti.outbound_approvals import publish
+
+    try:
+        done = await asyncio.to_thread(publish.run, payload)
+    except publish.PublishError as exc:
+        return {"status": "error", "performed": False, "reason": f"site_{exc}"}
+    return {"status": "success", "performed": True, "channel": "site_publish", "target": target[:200], **done}
+
+
 def install() -> None:
     executors.register(Channel.TELEGRAM, deliver_telegram)
     executors.register(Channel.EMAIL, deliver_email)
     executors.register(Channel.SOCIAL_POST, deliver_social)
+    executors.register(Channel.SITE_PUBLISH, deliver_site)

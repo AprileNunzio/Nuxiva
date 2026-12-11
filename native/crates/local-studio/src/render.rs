@@ -41,7 +41,7 @@ pub struct Saved {
     pub bytes: usize,
 }
 
-fn valid_stem(stem: &str) -> bool {
+pub(crate) fn valid_stem(stem: &str) -> bool {
     !stem.is_empty()
         && stem.len() <= MAX_STEM
         && stem
@@ -49,7 +49,7 @@ fn valid_stem(stem: &str) -> bool {
             .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'_' | b'-'))
 }
 
-fn safe_dir(raw: &str) -> StudioResult<PathBuf> {
+pub(crate) fn safe_dir(raw: &str) -> StudioResult<PathBuf> {
     let path = PathBuf::from(raw);
     let plain = path.is_absolute()
         && path.components().all(|c| {
@@ -91,7 +91,7 @@ pub fn parse_job(raw: &[u8]) -> StudioResult<Job> {
     })
 }
 
-const fn extension(kind: MediaKind) -> &'static str {
+pub(crate) const fn extension(kind: MediaKind) -> &'static str {
     match kind {
         MediaKind::Png => "png",
         MediaKind::Jpeg => "jpg",
@@ -114,7 +114,7 @@ fn create(path: &Path) -> std::io::Result<fs::File> {
     options.open(path)
 }
 
-fn write_one(dir: &Path, name: &str, media: &Media) -> StudioResult<Saved> {
+pub(crate) fn write_one(dir: &Path, name: &str, media: &Media) -> StudioResult<Saved> {
     let path = dir.join(name);
     let mut file = create(&path).map_err(|_| StudioError::Invalid("out_file"))?;
     let written = file.write_all(&media.bytes).and_then(|()| file.sync_all());

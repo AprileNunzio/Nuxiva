@@ -88,6 +88,7 @@ const CORE_APPS_LIST: CoreAppDef[] = [
   { id: 'agents', iconName: 'Users', category: 'ai', accent: 'purple' },
   { id: 'hippocampus_router', iconName: 'Brain', category: 'ai', accent: 'purple' },
   { id: 'harness_tuning', iconName: 'Brain', category: 'ai', accent: 'purple' },
+  { id: 'outbound_approvals', iconName: 'ShieldCheck', category: 'ai', accent: 'emerald' },
   { id: 'algorithms', iconName: 'Binary', category: 'ai', accent: 'purple' },
   { id: 'ear_log', iconName: 'Mic', category: 'ai', accent: 'purple' },
   { id: 'study', iconName: 'BookOpen', category: 'ai', accent: 'purple' },

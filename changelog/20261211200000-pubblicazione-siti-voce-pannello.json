@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Pubblicazione siti approvata, voce sintetica e pannello Approvazioni",
+    "en": "Approved site publishing, speech synthesis and Approvals panel",
+    "fr": "Mise en ligne approuvée, synthèse vocale et panneau Approbations",
+    "es": "Publicación de sitios aprobada, síntesis de voz y panel Aprobaciones"
+  },
+  "features": [
+    {
+      "it": "Dopo l'approvazione di un amministratore i siti e le applicazioni preparati vanno online con una nuova versione e un cambio atomico, conservando le ultime cinque versioni. Controlli su nomi, link simbolici e dimensioni prima della copia.",
+      "en": "After an administrator approves, prepared sites and apps go live as a new release with an atomic switch, keeping the last five releases. Names, symbolic links and sizes are checked before copying.",
+      "fr": "Après l'accord d'un administrateur, les sites et applications préparés sont mis en ligne en nouvelle version avec bascule atomique, en gardant les cinq dernières. Noms, liens symboliques et tailles sont contrôlés avant la copie.",
+      "es": "Tras la aprobación de un administrador, los sitios y aplicaciones preparados se publican como nueva versión con cambio atómico, conservando las últimas cinco. Se comprueban nombres, enlaces simbólicos y tamaños antes de copiar."
+    },
+    {
+      "it": "Nuovo pannello Approvazioni: mostra post, email, inviti e pubblicazioni in attesa con anteprima, scadenza ed esito, e permette di approvare o rifiutare. L'assistente può anche trasformare un testo in voce con il motore vocale locale.",
+      "en": "New Approvals panel: shows pending posts, emails, invitations and publications with preview, expiry and outcome, and lets you approve or reject. The assistant can also turn text into speech with the local voice engine.",
+      "fr": "Nouveau panneau Approbations : il affiche publications, e-mails, invitations et mises en ligne en attente avec aperçu, échéance et résultat, et permet d'approuver ou de refuser. L'assistant peut aussi transformer un texte en voix avec le moteur vocal local.",
+      "es": "Nuevo panel Aprobaciones: muestra publicaciones, correos, invitaciones y publicaciones de sitios pendientes con vista previa, caducidad y resultado, y permite aprobar o rechazar. El asistente también puede convertir texto en voz con el motor de voz local."
+    }
+  ]
+}

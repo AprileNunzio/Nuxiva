@@ -11,6 +11,7 @@ mod reply;
 mod request;
 mod sanitize;
 mod secret;
+mod speech;
 
 pub use capability::{Capabilities, Capability, MAX_SCHEMA_BYTES};
 pub use client::{Limits, StudioClient};
@@ -25,6 +26,7 @@ pub use request::{
 };
 pub use sanitize::{MAX_PROMPT_CHARS, clean_text, valid_id};
 pub use secret::ApiKey;
+pub use speech::{SpeechJob, is_speech, parse_speech_job, save_speech};
 
 #[cfg(test)]
 #[allow(
@@ -52,3 +54,12 @@ mod http_tests;
     clippy::arithmetic_side_effects
 )]
 mod render_tests;
+
+#[cfg(test)]
+#[allow(
+    clippy::expect_used,
+    clippy::panic,
+    clippy::indexing_slicing,
+    clippy::arithmetic_side_effects
+)]
+mod speech_tests;

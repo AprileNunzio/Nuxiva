@@ -11,6 +11,7 @@ import { View as FlowsView } from '../core_apps/flows/View';
 import { View as GoogleView } from '../core_apps/google/View';
 import { View as HandsView } from '../core_apps/hands/View';
 import { View as HarnessTuningView } from '../core_apps/harness_tuning/View';
+import { View as OutboundApprovalsView } from '../core_apps/outbound_approvals/View';
 import { View as McpView } from '../core_apps/mcp/View';
 import { View as HippocampusRouterView } from '../core_apps/hippocampus_router/View';
 import { View as HomeAssistantView } from '../apps/home_assistant/View';
@@ -50,6 +51,7 @@ const CORE_APP_COMPONENTS: Readonly<Record<string, React.FC>> = {
   google: GoogleView,
   hands: HandsView,
   harness_tuning: HarnessTuningView,
+  outbound_approvals: OutboundApprovalsView,
   mcp: McpView,
   hippocampus_router: HippocampusRouterView,
   home_assistant: HomeAssistantView,

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "locale": "en"
+  },
+  "dictionary": {
+    "title": "Approvals",
+    "description": "Review and approve posts, emails, invitations and site publications prepared by the assistant before they go out",
+    "loading": "Loading…",
+    "unreachable": "Server unreachable",
+    "filter_pending": "Pending",
+    "filter_done": "Approved",
+    "filter_closed": "Closed",
+    "filter_all": "All",
+    "list_title": "Requests",
+    "empty": "No requests in this view",
+    "approve": "Approve and send",
+    "reject": "Reject",
+    "channel_telegram": "Telegram",
+    "channel_email": "Email",
+    "channel_calendar": "Calendar",
+    "channel_sheets": "Sheets",
+    "channel_social_post": "Social",
+    "channel_site_publish": "Site",
+    "status_pending": "Pending",
+    "status_approved": "Approved",
+    "status_rejected": "Rejected",
+    "status_executing": "Sending",
+    "status_executed": "Done",
+    "status_failed": "Failed",
+    "status_expired": "Expired",
+    "expires": "Expires {time}",
+    "reason": "Reason: {code}",
+    "decided_by": "Decided by {name}"
+  }
+}

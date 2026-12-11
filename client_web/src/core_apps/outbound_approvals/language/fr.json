@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "locale": "fr"
+  },
+  "dictionary": {
+    "title": "Approbations",
+    "description": "Vérifiez et approuvez les publications, e-mails, invitations et mises en ligne préparés par l'assistant avant leur envoi",
+    "loading": "Chargement…",
+    "unreachable": "Serveur injoignable",
+    "filter_pending": "En attente",
+    "filter_done": "Approuvées",
+    "filter_closed": "Closes",
+    "filter_all": "Toutes",
+    "list_title": "Demandes",
+    "empty": "Aucune demande dans cette vue",
+    "approve": "Approuver et envoyer",
+    "reject": "Refuser",
+    "channel_telegram": "Telegram",
+    "channel_email": "E-mail",
+    "channel_calendar": "Calendrier",
+    "channel_sheets": "Feuilles",
+    "channel_social_post": "Réseaux",
+    "channel_site_publish": "Site",
+    "status_pending": "En attente",
+    "status_approved": "Approuvée",
+    "status_rejected": "Refusée",
+    "status_executing": "Envoi",
+    "status_executed": "Exécutée",
+    "status_failed": "Échec",
+    "status_expired": "Expirée",
+    "expires": "Expire {time}",
+    "reason": "Motif : {code}",
+    "decided_by": "Décidé par {name}"
+  }
+}

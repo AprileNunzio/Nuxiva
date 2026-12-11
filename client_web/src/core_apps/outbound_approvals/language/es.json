@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "locale": "es"
+  },
+  "dictionary": {
+    "title": "Aprobaciones",
+    "description": "Revisa y aprueba publicaciones, correos, invitaciones y publicaciones de sitios preparados por el asistente antes de enviarlos",
+    "loading": "Cargando…",
+    "unreachable": "Servidor inaccesible",
+    "filter_pending": "Pendientes",
+    "filter_done": "Aprobadas",
+    "filter_closed": "Cerradas",
+    "filter_all": "Todas",
+    "list_title": "Solicitudes",
+    "empty": "Ninguna solicitud en esta vista",
+    "approve": "Aprobar y enviar",
+    "reject": "Rechazar",
+    "channel_telegram": "Telegram",
+    "channel_email": "Correo",
+    "channel_calendar": "Calendario",
+    "channel_sheets": "Hojas",
+    "channel_social_post": "Redes",
+    "channel_site_publish": "Sitio",
+    "status_pending": "Pendiente",
+    "status_approved": "Aprobada",
+    "status_rejected": "Rechazada",
+    "status_executing": "Enviando",
+    "status_executed": "Ejecutada",
+    "status_failed": "Fallida",
+    "status_expired": "Caducada",
+    "expires": "Caduca {time}",
+    "reason": "Motivo: {code}",
+    "decided_by": "Decidido por {name}"
+  }
+}

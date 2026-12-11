@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "locale": "it"
+  },
+  "dictionary": {
+    "title": "Approvazioni",
+    "description": "Rivedi e approva post, email, inviti e pubblicazioni di siti preparati dall'assistente prima che partano",
+    "loading": "Caricamento…",
+    "unreachable": "Server non raggiungibile",
+    "filter_pending": "In attesa",
+    "filter_done": "Approvate",
+    "filter_closed": "Chiuse",
+    "filter_all": "Tutte",
+    "list_title": "Richieste",
+    "empty": "Nessuna richiesta in questa vista",
+    "approve": "Approva e invia",
+    "reject": "Rifiuta",
+    "channel_telegram": "Telegram",
+    "channel_email": "Email",
+    "channel_calendar": "Calendario",
+    "channel_sheets": "Fogli",
+    "channel_social_post": "Social",
+    "channel_site_publish": "Sito",
+    "status_pending": "In attesa",
+    "status_approved": "Approvata",
+    "status_rejected": "Rifiutata",
+    "status_executing": "In invio",
+    "status_executed": "Eseguita",
+    "status_failed": "Non riuscita",
+    "status_expired": "Scaduta",
+    "expires": "Scade {time}",
+    "reason": "Motivo: {code}",
+    "decided_by": "Deciso da {name}"
+  }
+}

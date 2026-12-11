@@ -51,6 +51,8 @@ class ServerSettings(BaseSettings):
     NUXIVA_STUDIO_ENDPOINT: str = ""
     NUXIVA_STUDIO_KEY: str = ""
     NUXIVA_STUDIO_IMAGE_MODEL: str = ""
+    NUXIVA_STUDIO_SPEECH_MODEL: str = ""
+    NUXIVA_STUDIO_SPEECH_VOICE: str = "if_sara"
     NUXIVA_STUDIO_TIMEOUT_SECONDS: float = 240.0
     NUXIVA_BLENDER_PLAN_BIN: str = "/opt/nuxiva-native/bin/nuxiva-blender-plan"
     NUXIVA_SITE_BIN: str = "/opt/nuxiva-native/bin/nuxiva-site"

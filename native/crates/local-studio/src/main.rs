@@ -5,7 +5,7 @@ use std::process::ExitCode;
 
 use local_studio::{
     ApiKey, Capability, Endpoint, Limits, MAX_JOB_BYTES, Saved, StudioClient, StudioError,
-    StudioResult, parse_job, save_images,
+    StudioResult, is_speech, parse_job, parse_speech_job, save_images, save_speech,
 };
 use serde_json::json;
 
@@ -32,8 +32,22 @@ fn client() -> StudioResult<StudioClient> {
     )
 }
 
+async fn speak(raw: &[u8]) -> StudioResult<Vec<Saved>> {
+    let job = parse_speech_job(raw)?;
+    let mut studio = client()?;
+    if !studio.discover().await?.has(Capability::Speech) {
+        return Err(StudioError::Unsupported("speech"));
+    }
+    let audio = studio.speech(&job.request).await?;
+    save_speech(&job, &audio)
+}
+
 async fn generate() -> StudioResult<Vec<Saved>> {
-    let job = parse_job(&read_job()?)?;
+    let raw = read_job()?;
+    if is_speech(&raw) {
+        return speak(&raw).await;
+    }
+    let job = parse_job(&raw)?;
     let mut studio = client()?;
     if !studio.discover().await?.has(Capability::Image) {
         return Err(StudioError::Unsupported("image"));
