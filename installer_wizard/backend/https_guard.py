@@ -38,7 +38,7 @@ def _header(scope: Scope, name: bytes) -> str:
     return ""
 
 
-def _safe_host(authority: str) -> str:
+def safe_host(authority: str) -> str:
     native = native_core.symbol("guard_safe_host")
     if native is not None:
         return native(authority)
@@ -67,21 +67,21 @@ def _navigation(scope: Scope) -> bool:
     return "text/html" in _header(scope, b"accept").lower()
 
 
-def redirect_target(scope: Scope, admin: bool, port: int) -> str:
+def redirect_target(scope: Scope, port: int) -> str:
     if scope.get("type") != "http":
         return ""
-    native = native_core.symbol("guard_redirect_target")
+    native = native_core.symbol("guard_https_target")
     if native is None:
         native_core.python_fallback("https")
-        return _py_redirect_target(scope, admin, port)
+        return _py_redirect_target(scope, port)
     client = scope.get("client") or ("", 0)
     return native(str(scope.get("scheme") or ""), str(client[0] or ""), str(scope.get("path") or "/"),
                   str(scope.get("method") or "GET"), _header(scope, b"sec-fetch-mode"),
                   _header(scope, b"accept"), _header(scope, b"host"),
-                  bytes(scope.get("query_string") or b""), admin, int(port))
+                  bytes(scope.get("query_string") or b""), int(port))
 
 
-def _py_redirect_target(scope: Scope, admin: bool, port: int) -> str:
+def _py_redirect_target(scope: Scope, port: int) -> str:
     if scope.get("type") != "http" or scope.get("scheme") != "http" or port <= 0:
         return ""
     client = scope.get("client") or ("", 0)
@@ -94,9 +94,8 @@ def _py_redirect_target(scope: Scope, admin: bool, port: int) -> str:
     if not host:
         return ""
     authority = host if port == 443 else f"{host}:{port}"
-    prefix = "/admin" if admin else ""
     query = scope.get("query_string", b"").decode("latin-1")
-    target = f"https://{authority}{prefix}{quote(path, safe='/-._~')}"
+    target = f"https://{authority}{quote(path, safe='/-._~')}"
     return f"{target}?{quote(query, safe='=&-._~%+')}" if query else target
 
 
@@ -110,7 +109,7 @@ class HttpsGuard:
         if scope.get("type") != "http":
             await self.app(scope, receive, send)
             return
-        target = redirect_target(scope, self.admin, tls_port()) if enforced() else ""
+        target = redirect_target(scope, tls_port()) if enforced() and not self.admin else ""
         if target:
             await send({"type": "http.response.start", "status": 308,
                         "headers": [(b"location", target.encode("latin-1")), (b"content-length", b"0"),

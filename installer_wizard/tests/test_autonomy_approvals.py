@@ -13,6 +13,12 @@ RPA_LS = {"node": "localhost", "steps": [{"do": "ls", "target": "/sys/class/soun
 MAIL = {"to": "a@b.c", "subject": "x", "body": "y"}
 
 
+def preloaded(_agent, request):
+    box = agent_module.Toolbox(request, [registry.TOOLS[n] for n in ("send_email", "rpa_run") if n in registry.TOOLS])
+    box.base = list(box.rows)
+    return box
+
+
 class Harness:
     def __init__(self, moves: list[dict]) -> None:
         self.root = tempfile.TemporaryDirectory()
@@ -25,6 +31,7 @@ class Harness:
             mock.patch.object(agent_module.gate, "within_role", return_value=True),
             mock.patch.object(agent_module.gate, "tool", return_value=mock.Mock(allowed=True)),
             mock.patch.object(agent_module, "level", return_value="completo"),
+            mock.patch.object(agent_module.Agent, "toolbox", preloaded),
         ]
 
     def __enter__(self):

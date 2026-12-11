@@ -118,8 +118,8 @@ fn guard_safe_host(authority: &str) -> String {
 
 #[pyfunction]
 #[allow(clippy::too_many_arguments)]
-#[pyo3(signature = (scheme, client, path, method, fetch_mode, accept, host, query, admin, port))]
-fn guard_redirect_target(
+#[pyo3(signature = (scheme, client, path, method, fetch_mode, accept, host, query, port))]
+fn guard_https_target(
     scheme: &str,
     client: &str,
     path: &str,
@@ -128,7 +128,6 @@ fn guard_redirect_target(
     accept: &str,
     host: &str,
     query: &[u8],
-    admin: bool,
     port: i64,
 ) -> String {
     let request = RedirectRequest {
@@ -141,7 +140,7 @@ fn guard_redirect_target(
         host,
         query,
     };
-    redirect_target(&request, admin, port)
+    redirect_target(&request, port)
 }
 
 #[pyfunction]
@@ -174,7 +173,7 @@ pub fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<RustLoginLimiter>()?;
     m.add_class::<RustOriginGuard>()?;
     m.add_function(wrap_pyfunction!(guard_safe_host, m)?)?;
-    m.add_function(wrap_pyfunction!(guard_redirect_target, m)?)?;
+    m.add_function(wrap_pyfunction!(guard_https_target, m)?)?;
     m.add_function(wrap_pyfunction!(env_decode_value, m)?)?;
     m.add_function(wrap_pyfunction!(env_format_line, m)?)?;
     m.add_function(wrap_pyfunction!(env_entries, m)?)?;

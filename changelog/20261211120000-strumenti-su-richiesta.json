@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "L'assistente carica solo gli strumenti che servono: risposte più rapide e circa 4/5 di token in meno",
+    "en": "The assistant loads only the tools it needs: faster replies and about 4/5 fewer tokens",
+    "fr": "L'assistant ne charge que les outils utiles : réponses plus rapides et environ 4/5 de jetons en moins",
+    "es": "El asistente carga solo las herramientas necesarias: respuestas más rápidas y unos 4/5 menos de tokens"
+  },
+  "features": [
+    {
+      "it": "A ogni passo il modello vede un indice dei nomi e pochi strumenti pronti; chiede gli altri con una ricerca e li usa al giro successivo, invece di ricevere tutti gli strumenti insieme.",
+      "en": "At every step the model sees an index of names and a few ready tools; it asks for the others with a search and uses them on the next turn, instead of receiving every tool at once.",
+      "fr": "À chaque étape le modèle voit un index des noms et quelques outils prêts ; il demande les autres par une recherche et les utilise au tour suivant, au lieu de tout recevoir d'un coup.",
+      "es": "En cada paso el modelo ve un índice de nombres y pocas herramientas listas; pide las demás con una búsqueda y las usa en el siguiente turno, en lugar de recibirlas todas a la vez."
+    },
+    {
+      "it": "Controlli di sicurezza nel ciclo: solo strumenti consentiti al ruolo, limite di ricerche e di strumenti caricati, nessuno strumento eseguito senza schema, stop dopo tre tentativi falliti e avviso sui risultati vuoti.",
+      "en": "Safety checks in the loop: only tools allowed for the role, limits on searches and loaded tools, no tool run without its schema, a stop after three failed attempts and a warning on empty results.",
+      "fr": "Contrôles de sécurité dans la boucle : seuls les outils permis au rôle, limites de recherches et d'outils chargés, aucun outil exécuté sans schéma, arrêt après trois échecs et alerte sur les résultats vides.",
+      "es": "Controles de seguridad en el ciclo: solo herramientas permitidas al rol, límite de búsquedas y de herramientas cargadas, ninguna ejecutada sin esquema, parada tras tres fallos y aviso de resultados vacíos."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Se la selezione degli strumenti non riusciva, il modello riceveva tutti gli strumenti in un colpo solo: questo ripiego costoso è stato tolto.",
+      "en": "When tool selection failed the model received every tool at once: this costly fallback has been removed.",
+      "fr": "Quand la sélection des outils échouait, le modèle recevait tous les outils d'un coup : ce repli coûteux a été supprimé.",
+      "es": "Si la selección de herramientas fallaba, el modelo recibía todas a la vez: se ha eliminado esta alternativa costosa."
+    }
+  ]
+}

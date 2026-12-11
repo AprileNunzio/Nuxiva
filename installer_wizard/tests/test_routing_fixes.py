@@ -47,7 +47,7 @@ class RoutingFixesTest(unittest.TestCase):
             {"answer": "Fatto, signore."},
         ])
 
-        async def fake_decide(_req, _steps):
+        async def fake_decide(_req, _steps, _box):
             return next(moves)
 
         fake_tools = [{"name": "freecad_run", "agent": "app_freecad", "description": "CAD FreeCAD", "args": {}, "full_only": False}]
