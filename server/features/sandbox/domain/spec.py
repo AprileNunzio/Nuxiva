@@ -24,6 +24,10 @@ HOST_PATTERN = re.compile(r"^(\*\.)?([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]
 class Language(str, Enum):
     PYTHON = "python"
     BASH = "bash"
+    BLENDER = "blender"
+
+
+BLENDER_SCENE = "scene.json"
 
 
 class NetworkPolicy(str, Enum):
@@ -88,6 +92,15 @@ class ExecutionSpec:
         if total > MAX_INPUT_BYTES:
             raise SpecError("inputs too large")
         self._validate_network()
+        self._validate_language()
+
+    def _validate_language(self) -> None:
+        if self.language is not Language.BLENDER:
+            return
+        if self.network is not NetworkPolicy.NONE:
+            raise SpecError("blender runs without network")
+        if BLENDER_SCENE not in self.inputs:
+            raise SpecError("blender needs a scene.json input")
 
     def _validate_network(self) -> None:
         if self.network is NetworkPolicy.NONE and self.egress_hosts:

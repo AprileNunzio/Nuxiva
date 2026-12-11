@@ -41,6 +41,9 @@ class Backend(ABC):
     def supports_egress(self) -> bool:
         return False
 
+    def supports(self, language: Language) -> bool:
+        return language in (Language.PYTHON, Language.BASH)
+
     @abstractmethod
     def available(self) -> bool: ...
 
@@ -61,17 +64,26 @@ class DockerBackend(Backend):
         self._config = config
         self._runtime = runtime
         self._ready = False
+        self._blender = False
 
     def available(self) -> bool:
         return self._ready
 
     def refresh(self) -> None:
         self._ready = self._runtime_registered() and self._smoke_test()
+        self._blender = self._ready and self._image_present(self._config.blender_image)
 
     def supports_egress(self) -> bool:
         return self._network is not None and self._network.ready
 
+    def supports(self, language: Language) -> bool:
+        if language is Language.BLENDER:
+            return self._blender
+        return super().supports(language)
+
     def run(self, spec: ExecutionSpec, workspace: Workspace) -> RawResult:
+        if not self.supports(spec.language):
+            raise SandboxUnavailableError(f"language {spec.language.value} is not available on {self.name}")
         if spec.network is NetworkPolicy.ALLOWLIST:
             if not self.supports_egress():
                 raise SandboxUnavailableError("the egress network is not available")
@@ -84,8 +96,9 @@ class DockerBackend(Backend):
 
     def _execute(self, spec: ExecutionSpec, workspace: Workspace, proxy_url: str, proxy: Optional[AnyEgressProxy]) -> RawResult:
         container = f"{self._config.container_prefix}{uuid.uuid4().hex[:16]}"
+        image = self._config.blender_image if spec.language is Language.BLENDER else self._config.image
         argv = build_run_argv(
-            self._config.docker_bin, container, self._config.image, spec,
+            self._config.docker_bin, container, image, spec,
             workspace.in_dir, workspace.out_dir, self._config.sandbox_uid, self._runtime,
             self._config.egress_network, proxy_url,
         )
@@ -105,6 +118,16 @@ class DockerBackend(Backend):
 
     def _kill(self, container: str) -> None:
         subprocess.run([self._config.docker_bin, "kill", container], capture_output=True, timeout=15, check=False)
+
+    def _image_present(self, image: str) -> bool:
+        try:
+            probe = subprocess.run(
+                [self._config.docker_bin, "image", "inspect", image],
+                capture_output=True, timeout=20, check=False,
+            )
+        except (OSError, subprocess.SubprocessError):
+            return False
+        return probe.returncode == 0
 
     def _runtime_registered(self) -> bool:
         if not self._runtime:

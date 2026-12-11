@@ -5,6 +5,11 @@ from server.features.sandbox.domain.spec import ExecutionSpec, Language, Network
 _ENTRYPOINTS = {
     Language.PYTHON: ("main.py", ["python", "-I", "-B", "/in/main.py"]),
     Language.BASH: ("main.sh", ["bash", "--noprofile", "--norc", "/in/main.sh"]),
+    Language.BLENDER: ("main.py", [
+        "blender", "--background", "--factory-startup", "--disable-autoexec", "-noaudio",
+        "--threads", "2", "--python-exit-code", "1", "--python", "/in/main.py",
+        "--", "/in/scene.json", "/out",
+    ]),
 }
 _TMPFS_MB = 16
 _NOFILE = 256
