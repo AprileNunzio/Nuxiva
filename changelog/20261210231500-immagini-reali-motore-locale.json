@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "title": {
+    "it": "Generazione di immagini reale con un motore locale",
+    "en": "Real image generation with a local engine",
+    "fr": "Génération d'images réelle avec un moteur local",
+    "es": "Generación de imágenes real con un motor local"
+  },
+  "features": [
+    {
+      "it": "Nuxiva crea immagini vere tramite un motore locale compatibile (ad esempio con modelli FLUX.2 klein 4B o Z-Image). I file sono controllati nel formato e salvati in privato, senza dati che lasciano la casa.",
+      "en": "Nuxiva creates real images through a compatible local engine (for example with FLUX.2 klein 4B or Z-Image models). Files are format-checked and stored privately, with no data leaving the home.",
+      "fr": "Nuxiva crée de vraies images via un moteur local compatible (par exemple avec les modèles FLUX.2 klein 4B ou Z-Image). Les fichiers sont vérifiés et enregistrés en privé, sans données qui quittent la maison.",
+      "es": "Nuxiva crea imágenes reales mediante un motor local compatible (por ejemplo con modelos FLUX.2 klein 4B o Z-Image). Los archivos se verifican y se guardan en privado, sin datos que salgan de casa."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Se nessun motore di immagini è configurato, l'assistente lo dice chiaramente invece di indicare un file che non esiste.",
+      "en": "When no image engine is configured, the assistant says so clearly instead of pointing to a file that does not exist.",
+      "fr": "Si aucun moteur d'images n'est configuré, l'assistant le dit clairement au lieu d'indiquer un fichier inexistant.",
+      "es": "Si no hay ningún motor de imágenes configurado, el asistente lo dice claramente en lugar de señalar un archivo que no existe."
+    }
+  ]
+}
