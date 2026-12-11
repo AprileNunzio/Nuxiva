@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Le quattro leggi immutabili nei README",
+    "en": "The four immutable laws in the READMEs",
+    "fr": "Les quatre lois immuables dans les README",
+    "es": "Las cuatro leyes inmutables en los README"
+  },
+  "features": [
+    {
+      "it": "I README ora riportano le quattro leggi immutabili che l'assistente, ogni agente e ogni nodo rispettano sempre, per mostrare quanto Nuxiva tiene all'utente.",
+      "en": "The READMEs now list the four immutable laws that the assistant, every agent and every node always follow, showing how much Nuxiva cares about the user.",
+      "fr": "Les README présentent désormais les quatre lois immuables que l'assistant, chaque agent et chaque nœud respectent toujours, pour montrer l'attention de Nuxiva envers l'utilisateur.",
+      "es": "Los README muestran ahora las cuatro leyes inmutables que el asistente, cada agente y cada nodo cumplen siempre, para mostrar cuánto se preocupa Nuxiva por el usuario."
+    }
+  ]
+}
