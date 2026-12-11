@@ -5,13 +5,14 @@ from typing import Any, Dict, Mapping, Optional
 
 from server.features.agent_tools.native_bin import NativeFailure, run_json_binary
 
-APPS = ("godot", "unity", "unreal", "blender", "autocad", "archicad")
-OPS = ("probe", "create_project", "build_scene", "inspect", "import", "export", "render", "drawing", "query")
+APPS = ("godot", "unity", "unreal", "blender", "autocad", "archicad", "freecad", "krita", "ffmpeg")
+OPS = ("probe", "create_project", "build_scene", "inspect", "import", "export", "render", "drawing", "query", "convert", "media", "model")
 MODES = ("plan", "run")
 MAX_REQUEST_BYTES = 512 * 1024
 ENV_KEEP = (
     "SYSTEMROOT", "WINDIR", "SYSTEMDRIVE", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "PROGRAMDATA",
     "PROGRAMFILES", "COMPUTERNAME", "USERNAME", "HOME", "LANG", "PATH", "XDG_RUNTIME_DIR", "TEMP", "TMP",
+    "DISPLAY", "WAYLAND_DISPLAY", "XAUTHORITY",
 )
 REPO_ROOT = Path(__file__).resolve().parents[4]
 

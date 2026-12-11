@@ -252,6 +252,9 @@ pub fn execute(plan: &Plan) -> LinkResult<Value> {
     for write in &plan.writes {
         write_atomic(&write.path, &write.bytes)?;
     }
+    for dir in &plan.dirs {
+        fs::create_dir_all(dir).map_err(|_| LinkError::Io)?;
+    }
     for (from, to) in &plan.copies {
         copy(from, to)?;
     }
@@ -299,11 +302,20 @@ pub fn execute(plan: &Plan) -> LinkResult<Value> {
         if let Some(result) = result {
             report.insert("result".into(), result);
         }
-        if outcome.code != 0 {
+        let refused = report
+            .get("result")
+            .and_then(|r| r.get("ok"))
+            .and_then(Value::as_bool)
+            == Some(false);
+        if outcome.code != 0 || refused {
             report.insert("status".into(), json!("error"));
             report.insert(
                 "error".into(),
-                json!(LinkError::Failed(outcome.code).to_string()),
+                json!(if refused {
+                    "app.error.refused".to_owned()
+                } else {
+                    LinkError::Failed(outcome.code).to_string()
+                }),
             );
         }
     }

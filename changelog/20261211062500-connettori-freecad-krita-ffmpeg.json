@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Nuxiva usa anche FreeCAD, Krita e FFmpeg",
+    "en": "Nuxiva also works with FreeCAD, Krita and FFmpeg",
+    "fr": "Nuxiva travaille aussi avec FreeCAD, Krita et FFmpeg",
+    "es": "Nuxiva también trabaja con FreeCAD, Krita y FFmpeg"
+  },
+  "features": [
+    {
+      "it": "Nuxiva modella pezzi meccanici in FreeCAD (solidi, fori e unioni in millimetri) e li esporta in STEP e STL, converte disegni con Krita e trasforma video e audio con FFmpeg in MP4, WebM, GIF, MP3, WAV o miniature.",
+      "en": "Nuxiva models mechanical parts in FreeCAD (solids, holes and unions in millimeters) and exports them as STEP and STL, converts artwork with Krita and turns video and audio into MP4, WebM, GIF, MP3, WAV or thumbnails with FFmpeg.",
+      "fr": "Nuxiva modélise des pièces mécaniques dans FreeCAD (solides, perçages et unions en millimètres) et les exporte en STEP et STL, convertit des dessins avec Krita et transforme vidéo et audio en MP4, WebM, GIF, MP3, WAV ou miniatures avec FFmpeg.",
+      "es": "Nuxiva modela piezas mecánicas en FreeCAD (sólidos, agujeros y uniones en milímetros) y las exporta en STEP y STL, convierte dibujos con Krita y transforma vídeo y audio en MP4, WebM, GIF, MP3, WAV o miniaturas con FFmpeg."
+    }
+  ],
+  "fixes": []
+}

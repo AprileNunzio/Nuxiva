@@ -32,6 +32,7 @@ class RequestValidationTest(unittest.TestCase):
             build_request("godot", {"grant": "games", "path": "demo", "root": "C:/"}, {"op": "probe"}, "plan")
         with self.assertRaises(BridgeFailure):
             build_request("godot", project, {"op": "probe"}, "execute")
+        self.assertEqual(build_request("ffmpeg", project, {"op": "media"}, "plan")["app"], "ffmpeg")
         self.assertEqual(build_request("godot", project, {"op": "probe"}, "run")["mode"], "run")
 
     def test_child_env_is_filtered(self):

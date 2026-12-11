@@ -43,6 +43,7 @@ pub struct FileWrite {
 pub struct Plan {
     pub writes: Vec<FileWrite>,
     pub copies: Vec<(PathBuf, PathBuf)>,
+    pub dirs: Vec<PathBuf>,
     pub run: Option<Invocation>,
     pub call: Option<LocalCall>,
     pub expect: Vec<PathBuf>,

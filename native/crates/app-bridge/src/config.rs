@@ -66,6 +66,9 @@ fn stems(app: App) -> &'static [&'static str] {
         App::Blender => &["blender"],
         App::Autocad => &["accoreconsole"],
         App::Archicad => &[],
+        App::Freecad => &["freecadcmd"],
+        App::Krita => &["krita"],
+        App::Ffmpeg => &["ffmpeg"],
     }
 }
 

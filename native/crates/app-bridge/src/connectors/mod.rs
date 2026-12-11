@@ -1,9 +1,12 @@
 pub mod archicad;
 pub mod autocad;
 pub mod blender;
+pub mod ffmpeg;
+pub mod freecad;
 pub mod godot;
 mod godot_scene;
 pub mod job;
+pub mod krita;
 pub mod unity;
 pub mod unreal;
 
@@ -18,7 +21,7 @@ use crate::request::{App, Op, OpKind, Request};
 use crate::workspace::{Location, Need, Workspace, extension, split_relative};
 
 pub const MAX_IMPORT_BYTES: u64 = 2 << 30;
-const ENV_KEEP: [&str; 16] = [
+const ENV_KEEP: [&str; 19] = [
     "SYSTEMROOT",
     "WINDIR",
     "SYSTEMDRIVE",
@@ -35,6 +38,9 @@ const ENV_KEEP: [&str; 16] = [
     "XDG_RUNTIME_DIR",
     "TEMP",
     "TMP",
+    "DISPLAY",
+    "WAYLAND_DISPLAY",
+    "XAUTHORITY",
 ];
 
 pub trait Connector: Sync {
@@ -62,6 +68,9 @@ pub fn connector(app: App) -> &'static dyn Connector {
         App::Blender => &blender::Blender,
         App::Autocad => &autocad::Autocad,
         App::Archicad => &archicad::Archicad,
+        App::Freecad => &freecad::Freecad,
+        App::Krita => &krita::Krita,
+        App::Ffmpeg => &ffmpeg::Ffmpeg,
     }
 }
 

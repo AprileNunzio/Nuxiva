@@ -5,6 +5,8 @@ pub mod config;
 pub mod connectors;
 mod error;
 pub mod geometry;
+pub mod media;
+pub mod part;
 pub mod plan;
 pub mod request;
 pub mod runner;

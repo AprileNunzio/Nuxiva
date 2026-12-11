@@ -22,7 +22,9 @@ DESCRIPTION = (
     "godot (create_project, build_scene .tscn, inspect, import, export), unity (create_project, build_scene "
     "Assets/....unity con dots per ECS e Burst, inspect, import, export con preset windows64|linux64|macos|webgl|android), "
     "unreal (build_scene Content/....umap, inspect, import in Content/...), blender (render), autocad (drawing DXF, "
-    "dwg opzionale), archicad (query: is_alive|product_info|all_elements|elements_by_type, drawing DXF). "
+    "dwg opzionale), archicad (query: is_alive|product_info|all_elements|elements_by_type, drawing DXF), "
+    "freecad (model: solidi box|cylinder|sphere|cone|torus in mm con booleans fuse|cut|common, salva .FCStd ed esporta step|stl|obj; inspect), "
+    "krita (convert tra kra|ora|psd|png|jpg|tif|webp), ffmpeg (media con clip.preset mp4_h264|webm_vp9|gif|mp3|wav|thumbnail, start_seconds, duration_seconds, width). "
     "Lavora solo nelle cartelle autorizzate dall'utente (project.grant + project.path relativo). "
     "Le scene usano lo stesso JSON dello strumento render_3d. Usa mode=plan per vedere cosa succederebbe, mode=run per eseguire."
 )

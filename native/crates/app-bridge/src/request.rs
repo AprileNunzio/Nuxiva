@@ -3,6 +3,8 @@ use serde::{Deserialize, Serialize};
 
 use crate::cad::Drawing;
 use crate::connectors::archicad::Query;
+use crate::media::Clip;
+use crate::part::Part;
 use crate::workspace::Location;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -14,16 +16,22 @@ pub enum App {
     Blender,
     Autocad,
     Archicad,
+    Freecad,
+    Krita,
+    Ffmpeg,
 }
 
 impl App {
-    pub const ALL: [Self; 6] = [
+    pub const ALL: [Self; 9] = [
         Self::Godot,
         Self::Unity,
         Self::Unreal,
         Self::Blender,
         Self::Autocad,
         Self::Archicad,
+        Self::Freecad,
+        Self::Krita,
+        Self::Ffmpeg,
     ];
 
     #[must_use]
@@ -35,6 +43,9 @@ impl App {
             Self::Blender => "blender",
             Self::Autocad => "autocad",
             Self::Archicad => "archicad",
+            Self::Freecad => "freecad",
+            Self::Krita => "krita",
+            Self::Ffmpeg => "ffmpeg",
         }
     }
 }
@@ -83,6 +94,21 @@ pub enum Op {
     Query {
         query: Query,
     },
+    Convert {
+        source: Location,
+        output: String,
+    },
+    Media {
+        source: Location,
+        output: String,
+        clip: Clip,
+    },
+    Model {
+        path: String,
+        part: Part,
+        #[serde(default)]
+        exports: Vec<String>,
+    },
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -97,6 +123,9 @@ pub enum OpKind {
     Render,
     Drawing,
     Query,
+    Convert,
+    Media,
+    Model,
 }
 
 impl Op {
@@ -112,6 +141,9 @@ impl Op {
             Self::Render { .. } => OpKind::Render,
             Self::Drawing { .. } => OpKind::Drawing,
             Self::Query { .. } => OpKind::Query,
+            Self::Convert { .. } => OpKind::Convert,
+            Self::Media { .. } => OpKind::Media,
+            Self::Model { .. } => OpKind::Model,
         }
     }
 }
