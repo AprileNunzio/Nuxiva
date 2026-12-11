@@ -47,9 +47,12 @@ pub fn document(contract: &Contract) -> Vec<String> {
 
 impl Index {
     pub fn build<'a>(contracts: impl Iterator<Item = &'a Contract>) -> Self {
+        Self::from_words(contracts.map(|contract| (contract.id.clone(), document(contract))))
+    }
+
+    pub fn from_words(entries: impl Iterator<Item = (String, Vec<String>)>) -> Self {
         let mut index = Self::default();
-        for contract in contracts {
-            let words = document(contract);
+        for (id, words) in entries {
             let mut counts: BTreeMap<String, u32> = BTreeMap::new();
             for word in &words {
                 let slot = counts.entry(word.clone()).or_default();
@@ -60,13 +63,25 @@ impl Index {
                 *slot = slot.saturating_add(1);
             }
             index.total_len = index.total_len.saturating_add(words.len());
-            index.docs.push((contract.id.clone(), counts, words.len()));
+            index.docs.push((id, counts, words.len()));
         }
         index
     }
 
+    pub fn ids(&self) -> impl Iterator<Item = &str> {
+        self.docs.iter().map(|(id, _, _)| id.as_str())
+    }
+
     pub fn score(&self, query: &str, allowed: &BTreeSet<&str>) -> Vec<(String, f64)> {
         let terms: BTreeSet<String> = tokenize(query).into_iter().collect();
+        self.score_terms(&terms, allowed)
+    }
+
+    pub fn score_terms(
+        &self,
+        terms: &BTreeSet<String>,
+        allowed: &BTreeSet<&str>,
+    ) -> Vec<(String, f64)> {
         let n = count(self.docs.len());
         let average = if self.docs.is_empty() {
             1.0
@@ -79,7 +94,7 @@ impl Index {
                 continue;
             }
             let mut score = 0.0;
-            for term in &terms {
+            for term in terms {
                 let tf = f64::from(counts.get(term).copied().unwrap_or(0));
                 if tf == 0.0 {
                     continue;
