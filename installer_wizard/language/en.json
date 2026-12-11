@@ -26,6 +26,8 @@
     "deps_retry": "Dependency fault detected. Executing self-healing clean reinstallation...",
     "deps_success": "All server dependencies verified and installed.",
     "client_ready": "Web console compiled and ready.",
+    "bridge_ready": "Professional software connectors compiled.",
+    "bridge_skipped": "Rust not found: professional software connectors not compiled.",
     "ready_banner": "NUXIVA READY FOR EXECUTION ON LOCAL SYSTEM",
     "powered_by": "NunzioTech Autonomous System 2026",
     "download_err": "Unable to download or execute Nuxiva bootstrap (curl and wget missing or failed)."
