@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Approvazioni in uscita nel server principale, con invio reale su Telegram ed email",
+    "en": "Outgoing approvals in the main server, with real Telegram and email delivery",
+    "fr": "Approbations sortantes dans le serveur principal, avec envoi réel sur Telegram et par e-mail",
+    "es": "Aprobaciones salientes en el servidor principal, con envío real por Telegram y correo"
+  },
+  "features": [
+    {
+      "it": "La nuova funzione Approvazioni in uscita mostra agli amministratori ciò che l'assistente vuole inviare. Dopo il sì, i messaggi Telegram partono con il bot configurato e le email con Google o SMTP, una sola volta.",
+      "en": "The new Outgoing approvals feature shows administrators what the assistant wants to send. After the yes, Telegram messages go out through the configured bot and emails through Google or SMTP, only once.",
+      "fr": "La nouvelle fonction Approbations sortantes montre aux administrateurs ce que l'assistant veut envoyer. Après le oui, les messages Telegram partent via le bot configuré et les e-mails via Google ou SMTP, une seule fois.",
+      "es": "La nueva función Aprobaciones salientes muestra a los administradores lo que el asistente quiere enviar. Tras el sí, los mensajes de Telegram salen con el bot configurado y los correos con Google o SMTP, una sola vez."
+    }
+  ],
+  "fixes": []
+}

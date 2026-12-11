@@ -1,0 +1,9 @@
+{
+  "name": "Approbations sortantes",
+  "description": "File où l'assistant place messages, e-mails, événements et publications avant qu'ils quittent la maison : rien ne part sans le oui d'un administrateur.",
+  "capabilities": [
+    "Liste des actions en attente avec destinataire et résumé",
+    "Approbation ou refus réservés aux administrateurs",
+    "Exécution unique de ce qui a été approuvé"
+  ]
+}

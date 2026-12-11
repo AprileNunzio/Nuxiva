@@ -13,12 +13,14 @@ from server.features.outbound_approvals.store import OutboundQueue, QueueError
 logger = logging.getLogger("nuxiva.outbound_approvals")
 
 
+def queue_root() -> str:
+    override = os.environ.get("NUXIVA_OUTBOUND_DATA", "").strip()
+    return override if override and os.path.isabs(override) else os.path.join(settings.DATA_DIR, "outbound_approvals")
+
+
 @lru_cache(maxsize=1)
 def get_outbound_queue() -> OutboundQueue:
-    return OutboundQueue(
-        os.path.join(settings.DATA_DIR, "outbound_approvals", "queue.json"),
-        lambda: settings.NUXIVA_SECRET_KEY,
-    )
+    return OutboundQueue(os.path.join(queue_root(), "queue.json"), lambda: settings.NUXIVA_SECRET_KEY)
 
 
 def request_approval(channel: Channel, target: str, summary: str, payload: Dict[str, Any]) -> Dict[str, Any]:

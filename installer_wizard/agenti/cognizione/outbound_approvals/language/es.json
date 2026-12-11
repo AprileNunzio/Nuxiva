@@ -1,0 +1,9 @@
+{
+  "name": "Aprobaciones salientes",
+  "description": "Cola donde el asistente deja mensajes, correos, eventos y publicaciones antes de que salgan de casa: nada se envía sin el sí de un administrador.",
+  "capabilities": [
+    "Lista de acciones pendientes con destinatario y resumen",
+    "Aprobación o rechazo reservados a los administradores",
+    "Ejecución única de lo aprobado"
+  ]
+}

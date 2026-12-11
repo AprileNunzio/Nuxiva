@@ -1,0 +1,16 @@
+{
+  "id": "outbound_approvals",
+  "api": "api.py",
+  "name": "Approvazioni in uscita",
+  "category": "assistente",
+  "description": "Coda in cui l'assistente mette messaggi, email, eventi e pubblicazioni prima che lascino la casa: niente parte senza il sì di un amministratore.",
+  "capabilities": [
+    "Elenco delle azioni in attesa con destinatario e riepilogo",
+    "Approvazione o rifiuto riservati agli amministratori",
+    "Esecuzione una sola volta di ciò che è stato approvato"
+  ],
+  "settings": [],
+  "icon3d": "./icon.png",
+  "widgets": [],
+  "internal": true
+}

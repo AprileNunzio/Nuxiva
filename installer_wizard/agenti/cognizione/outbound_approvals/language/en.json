@@ -1,0 +1,9 @@
+{
+  "name": "Outgoing approvals",
+  "description": "Queue where the assistant places messages, emails, events and publications before they leave the home: nothing is sent without an administrator's yes.",
+  "capabilities": [
+    "List of pending actions with recipient and summary",
+    "Approve or reject, restricted to administrators",
+    "Single execution of what was approved"
+  ]
+}
