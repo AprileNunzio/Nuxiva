@@ -18,7 +18,7 @@ from origin_guard import OriginGuard
 
 NATIVE = native_core.load()
 GUARD_SYMBOLS = ("RustSessionCodec", "RustLoginLimiter", "RustOriginGuard", "guard_safe_host",
-                 "guard_redirect_target", "env_decode_value", "env_format_line", "env_entries",
+                 "guard_https_target", "env_decode_value", "env_format_line", "env_entries",
                  "env_normalize", "identity_normalize_name")
 READY = NATIVE is not None and all(hasattr(NATIVE, name) for name in GUARD_SYMBOLS)
 
@@ -105,19 +105,19 @@ class GuardParityTest(unittest.TestCase):
     def test_safe_hosts_match(self):
         for host in HOSTS:
             with self.subTest(host=host):
-                self.assertEqual(https_guard._safe_host(host), https_guard._py_safe_host(host))
+                self.assertEqual(https_guard.safe_host(host), https_guard._py_safe_host(host))
 
     def test_redirect_targets_match(self):
         paths = ["/", "/apps/people", "/a b/é", "/healthz", "/api/health/x", "/nuxiva-ca.crt", "/%2e%2e"]
         queries = [b"", b"a=1&b=2", b"x=\xe9", b"q=a+b%20c", b"k=<script>"]
         variants = [dict(), dict(client="127.0.0.1"), dict(scheme="https"), dict(method="POST"),
                     dict(mode="cors"), dict(mode="", accept="text/html"), dict(mode="", accept="")]
-        for path, query, extra, host, admin, port in itertools.product(
-                paths, queries, variants, HOSTS[:12], (False, True), (0, 443, 8444)):
+        for path, query, extra, host, port in itertools.product(
+                paths, queries, variants, HOSTS[:12], (0, 443, 8444)):
             s = scope(path=path, query=query, host=host, **extra)
-            with self.subTest(path=path, query=query, extra=extra, host=host, admin=admin, port=port):
-                self.assertEqual(https_guard.redirect_target(s, admin, port),
-                                 https_guard._py_redirect_target(s, admin, port))
+            with self.subTest(path=path, query=query, extra=extra, host=host, port=port):
+                self.assertEqual(https_guard.redirect_target(s, port),
+                                 https_guard._py_redirect_target(s, port))
 
     def test_env_values_match(self):
         for value in ENV_VALUES:
@@ -151,7 +151,7 @@ class GuardFallbackTest(unittest.TestCase):
                 mock.patch("native_module.feature", return_value=None):
             self.assertEqual(identity.normalize_name("hey Luna"), "Luna")
             self.assertEqual(env_format.decode_value("'x'"), "x")
-            self.assertEqual(https_guard._safe_host("Box.Local:80"), "box.local")
+            self.assertEqual(https_guard.safe_host("Box.Local:80"), "box.local")
             with tempfile.TemporaryDirectory() as tmp, \
                     mock.patch.object(auth, "_SECRET_FILE", Path(tmp) / "session.key"):
                 self.assertEqual(auth.verify(auth.issue("admin")), "admin")

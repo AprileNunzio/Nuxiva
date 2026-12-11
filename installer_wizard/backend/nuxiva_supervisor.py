@@ -342,41 +342,34 @@ def build(admin: bool) -> FastAPI:
 
     allowed = f'{env_get("NUXIVA_ALLOWED_HOSTS")},{os.environ.get("NUXIVA_ALLOWED_HOSTS", "")}'
     app.add_middleware(HttpsGuard, admin=admin)
-    app.add_middleware(OriginGuard, extra_hosts=allowed.split(","))
+    app.add_middleware(OriginGuard, extra_hosts=allowed.split(","), exact=admin)
     return app
 
 
 public = build(admin=False)
 admin = build(admin=True)
-from remote_admin import RemoteAdmin
-public.mount("/admin", RemoteAdmin(admin), name="remote-admin")
 
 
 def secure_server():
-    import tls
+    import secure_listener
     from config import STATE_DIR
 
     port = int(os.environ.get("NUXIVA_TLS_PORT", 443))
-    try:
-        material = tls.ensure_certificates(
-            STATE_DIR / "tls", tls.local_names(), tls.local_addresses()
-        )
-        server = uvicorn.Server(
-            uvicorn.Config(
-                public,
-                host="0.0.0.0",
-                port=port,
-                log_level="warning",
-                ssl_certfile=str(material.cert),
-                ssl_keyfile=str(material.key),
-                timeout_graceful_shutdown=3,
-            )
-        )
-    except Exception as exc:
-        log.warning("HTTPS non disponibile: %s", exc)
-        return None
-    secure_api.announce(port)
+    server = secure_listener.server(public, port, STATE_DIR / "tls")
+    if server is not None:
+        secure_api.announce(port)
     return server
+
+
+def admin_server():
+    import secure_listener
+    from config import STATE_DIR
+
+    server = secure_listener.server(admin, ADMIN_PORT, STATE_DIR / "tls")
+    if server is not None:
+        return server
+    return uvicorn.Server(uvicorn.Config(admin, host="0.0.0.0", port=ADMIN_PORT, log_level="warning",
+                                         timeout_graceful_shutdown=3, server_header=False))
 
 
 async def serve_optional(server) -> None:
@@ -474,10 +467,10 @@ async def main() -> None:
                 port=PUBLIC_PORT,
                 log_level="warning",
                 timeout_graceful_shutdown=3,
+                server_header=False,
             )
         ),
-        uvicorn.Server(uvicorn.Config(admin, host="0.0.0.0", port=ADMIN_PORT, log_level="warning",
-                                      timeout_graceful_shutdown=3)),
+        admin_server(),
     ]
     https = secure_server()
     log.info("Nuxiva OS Supervisor v%s — utente :%d — admin :%d", VERSION, PUBLIC_PORT, ADMIN_PORT)

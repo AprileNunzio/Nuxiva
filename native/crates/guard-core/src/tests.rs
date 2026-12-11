@@ -140,11 +140,11 @@ fn redirect_targets() {
         query: b"x=1&y=\xe9",
     };
     assert_eq!(
-        redirect_target(&base, true, 8443),
-        "https://nuxiva.local:8443/admin/a%20b/%C3%A9?x=1&y=%C3%A9"
+        redirect_target(&base, 8443),
+        "https://nuxiva.local:8443/a%20b/%C3%A9?x=1&y=%C3%A9"
     );
     assert_eq!(
-        redirect_target(&RedirectRequest { query: b"", ..base }, false, 443),
+        redirect_target(&RedirectRequest { query: b"", ..base }, 443),
         "https://nuxiva.local/a%20b/%C3%A9"
     );
     assert_eq!(
@@ -153,7 +153,6 @@ fn redirect_targets() {
                 client: "::1",
                 ..base
             },
-            false,
             443
         ),
         ""
@@ -164,7 +163,6 @@ fn redirect_targets() {
                 path: "/healthz",
                 ..base
             },
-            false,
             443
         ),
         ""
@@ -175,18 +173,17 @@ fn redirect_targets() {
                 method: "POST",
                 ..base
             },
-            false,
             443
         ),
         ""
     );
-    assert_eq!(redirect_target(&base, false, 0), "");
+    assert_eq!(redirect_target(&base, 0), "");
     let html = RedirectRequest {
         fetch_mode: "",
         accept: "text/HTML",
         ..base
     };
-    assert_ne!(redirect_target(&html, false, 443), "");
+    assert_ne!(redirect_target(&html, 443), "");
 }
 
 #[test]

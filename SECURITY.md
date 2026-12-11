@@ -106,8 +106,11 @@ Out of scope (unless you can show a concrete security impact):
 
 ## Hardening guidance for operators
 
-- Keep ports 80 and 8080 on your **local network**. Do not expose them to the Internet; for remote access use a
-  VPN or an HTTPS reverse proxy with its own authentication. The MCP endpoint uses plain HTTP on the LAN.
+- Ports are fully separated: 80 and 443 serve only the public display, the admin desktop lives **only** on 8080
+  and is never reachable through a path of the public port. Port 8080 speaks HTTPS with a certificate generated
+  and renewed automatically by the local Nuxiva authority; plain HTTP from the network is redirected to HTTPS.
+  Block 8080 at the edge (router or perimeter firewall) and keep 80, 443 and 8080 on your **local network**; for
+  remote access use a VPN. MCP clients connect to `https://<host>:8080/mcp` trusting `/nuxiva-ca.crt`.
 - Use strong passwords for the system users in the `nuxiva-admin` group and for the shared folder user.
 - Create **standard** MCP tokens by default. Give **full access** tokens only to clients you trust, name them,
   review the audit log (`/api/mcp/audit`) and revoke tokens you no longer use.
@@ -142,6 +145,7 @@ codice**, non solo dal prompt (sintesi nel [README, §5](README_IT.md#5-modello-
 - **Ambito**: supervisore, pannello, server e client MCP, strumenti e fucina, nodi, Core e sandbox, musica,
   lavagna e telecamere, installatore e aggiornamenti, gestione dei segreti. **Fuori ambito**: ingegneria sociale,
   accesso fisico, DoS volumetrico, dipendenze senza exploit dimostrato, comportamenti dovuti a protezioni abbassate di proposito dall'amministratore.
-- **Consigli a chi installa**: porte 80 e 8080 solo in rete locale (VPN o proxy HTTPS per l'accesso esterno),
+- **Consigli a chi installa**: l'amministrazione vive solo sulla 8080 in HTTPS con certificato automatico e non è
+  raggiungibile dalla 80 o dalla 443; blocca la 8080 sul perimetro e tieni 80, 443 e 8080 solo in rete locale (VPN per l'accesso esterno),
   password robuste, token MCP standard per default e accesso completo solo a client fidati con revoca e controllo
   del registro, aggiornamenti automatici e collaudo attivi, telecamere solo con il consenso delle persone.

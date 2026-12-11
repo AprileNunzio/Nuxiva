@@ -66,7 +66,7 @@ curl -fsSL https://raw.githubusercontent.com/AprileNunzio/Nuxiva/main/install.sh
 
 > [!TIP]
 > **Want to verify your hardware without installing anything first?**
-> Download `install.sh`, inspect it, and run `sudo bash install.sh --check`. Once installed, open `http://<host>/` for the live display & setup wizard and `http://<host>:8080/` for the admin desktop. Full requirements and uninstall instructions are in [Section 6: Installation](#6-installation).
+> Download `install.sh`, inspect it, and run `sudo bash install.sh --check`. Once installed, open `http://<host>/` for the live display & setup wizard and `https://<host>:8080/` for the admin desktop. Full requirements and uninstall instructions are in [Section 6: Installation](#6-installation).
 
 ---
 
@@ -349,7 +349,7 @@ Ollama, Docker and system packages stay installed, because other programs may us
 
 1. Open `http://<host>/` on any device in the local network. The display shows installation progress and becomes the assistant once ready; no reboot is required.
 2. Complete the optional first-run wizard at `http://<host>/setup`: language, network, components, AI engine (local, remote or cloud), assistant name, microphone and voice. Installation choices are persisted atomically and survive power loss.
-3. Open the admin desktop at `http://<host>:8080/` and sign in with a Linux administrator account.
+3. Open the admin desktop at `https://<host>:8080/` and sign in with a Linux administrator account.
 
 ---
 

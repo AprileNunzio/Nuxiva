@@ -66,7 +66,7 @@ curl -fsSL https://raw.githubusercontent.com/AprileNunzio/Nuxiva/main/install.sh
 
 > [!TIP]
 > **Vous souhaitez vérifier votre matériel avant d'installer quoi que ce soit ?**
-> Téléchargez `install.sh`, inspectez-le et exécutez `sudo bash install.sh --check`. Après installation, ouvrez `http://<host>/` pour l'écran principal et `http://<host>:8080/` pour le bureau d'administration. Tous les détails sont dans la [Section 6 : Installation](#6-installation).
+> Téléchargez `install.sh`, inspectez-le et exécutez `sudo bash install.sh --check`. Après installation, ouvrez `http://<host>/` pour l'écran principal et `https://<host>:8080/` pour le bureau d'administration. Tous les détails sont dans la [Section 6 : Installation](#6-installation).
 
 ---
 
@@ -349,7 +349,7 @@ Ollama, Docker et les paquets système restent installés, car d'autres programm
 
 1. Ouvrez `http://<hôte>/` depuis n'importe quel appareil du réseau local. L'écran affiche la progression de l'installation et devient l'assistant dès qu'il est prêt ; aucun redémarrage n'est nécessaire.
 2. Complétez l'assistant facultatif sur `http://<hôte>/setup` : langue, réseau, composants, moteur d'intelligence artificielle (local, distant ou cloud), nom de l'assistant, microphone et voix. Les choix sont enregistrés de manière atomique et survivent aux coupures de courant.
-3. Ouvrez le bureau d'administration sur `http://<hôte>:8080/` et connectez-vous avec un compte administrateur Linux.
+3. Ouvrez le bureau d'administration sur `https://<hôte>:8080/` et connectez-vous avec un compte administrateur Linux.
 
 ---
 
