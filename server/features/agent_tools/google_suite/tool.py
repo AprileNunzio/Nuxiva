@@ -1,16 +1,20 @@
 from typing import Dict, Any, List, Optional
 from server.core.scanner.base import DiscoveryManifest
 from server.features.agent_tools.base import BaseAgentTool
-from server.features.agent_tools.outcome import APPROVAL_QUEUE_MISSING, INTEGRATION_MISSING, not_configured
+from server.features.agent_tools.outcome import INTEGRATION_MISSING, not_configured
+from server.features.outbound_approvals.models import Channel
+from server.features.outbound_approvals.service import request_approval
 
 def google_gmail_send(to: str, subject: str, body_text: str, is_draft: bool = True) -> Dict[str, Any]:
-    return not_configured(
-        "google_suite",
-        "gmail_draft" if is_draft else "gmail_send",
-        INTEGRATION_MISSING if is_draft else APPROVAL_QUEUE_MISSING,
-        to=to,
-        subject=subject,
-        body_preview=body_text[:120],
+    if is_draft:
+        return not_configured(
+            "google_suite", "gmail_draft", INTEGRATION_MISSING, to=to, subject=subject, body_preview=body_text[:120]
+        )
+    return request_approval(
+        Channel.EMAIL,
+        to,
+        f"Email a {to}: {subject[:120]}",
+        {"subject": subject, "body_text": body_text},
     )
 
 def google_calendar_schedule(
@@ -20,15 +24,17 @@ def google_calendar_schedule(
     attendees: Optional[List[str]] = None,
     location: str = "Google Meet",
 ) -> Dict[str, Any]:
-    return not_configured(
-        "google_suite",
-        "calendar_schedule",
-        INTEGRATION_MISSING,
-        summary=summary,
-        start_time=start_time_iso,
-        duration_minutes=duration_minutes,
-        attendees=list(attendees or []),
-        location=location,
+    return request_approval(
+        Channel.CALENDAR,
+        ",".join(attendees or []) or "calendario",
+        f"Evento '{summary[:100]}' il {start_time_iso}",
+        {
+            "summary": summary,
+            "start_time": start_time_iso,
+            "duration_minutes": duration_minutes,
+            "attendees": list(attendees or []),
+            "location": location,
+        },
     )
 
 def google_sheets_sync(
@@ -37,14 +43,11 @@ def google_sheets_sync(
     action: str = "append",
     rows: Optional[List[List[Any]]] = None,
 ) -> Dict[str, Any]:
-    return not_configured(
-        "google_suite",
-        "sheets_sync",
-        INTEGRATION_MISSING,
-        spreadsheet_id=spreadsheet_id,
-        sheet_name=sheet_name,
-        sheet_action=action,
-        rows_pending=len(rows) if rows else 0,
+    return request_approval(
+        Channel.SHEETS,
+        f"{spreadsheet_id}/{sheet_name}",
+        f"Foglio {sheet_name}: {action} di {len(rows) if rows else 0} righe",
+        {"spreadsheet_id": spreadsheet_id, "sheet_name": sheet_name, "action": action, "rows": rows or []},
     )
 
 class GoogleSuiteTool(BaseAgentTool):

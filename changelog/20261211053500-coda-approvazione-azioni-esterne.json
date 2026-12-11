@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Coda di approvazione per messaggi, email ed eventi verso l'esterno",
+    "en": "Approval queue for outgoing messages, emails and events",
+    "fr": "File d'approbation pour les messages, e-mails et événements sortants",
+    "es": "Cola de aprobación para mensajes, correos y eventos salientes"
+  },
+  "features": [
+    {
+      "it": "Ogni messaggio Telegram, email, evento di calendario o modifica a un foglio preparato dall'assistente aspetta l'approvazione di un amministratore. Ciò che viene approvato è esattamente ciò che parte, una sola volta, e le richieste scadono dopo 24 ore.",
+      "en": "Every Telegram message, email, calendar event or sheet change prepared by the assistant waits for an administrator's approval. What is approved is exactly what is sent, only once, and requests expire after 24 hours.",
+      "fr": "Chaque message Telegram, e-mail, événement d'agenda ou modification de feuille préparé par l'assistant attend l'approbation d'un administrateur. Ce qui est approuvé est exactement ce qui part, une seule fois, et les demandes expirent après 24 heures.",
+      "es": "Cada mensaje de Telegram, correo, evento de calendario o cambio en una hoja preparado por el asistente espera la aprobación de un administrador. Lo aprobado es exactamente lo que se envía, una sola vez, y las solicitudes caducan a las 24 horas."
+    }
+  ],
+  "fixes": []
+}

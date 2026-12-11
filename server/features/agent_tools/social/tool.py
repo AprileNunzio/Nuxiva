@@ -1,7 +1,8 @@
 from typing import Dict, Any, List
 from server.core.scanner.base import DiscoveryManifest
 from server.features.agent_tools.base import BaseAgentTool
-from server.features.agent_tools.outcome import APPROVAL_QUEUE_MISSING, not_configured
+from server.features.outbound_approvals.models import Channel
+from server.features.outbound_approvals.service import request_approval
 
 def instagram_generate_copy(topic: str, tone: str = "engaging", target_audience: str = "professionals") -> Dict[str, Any]:
     hashtags = [
@@ -35,23 +36,19 @@ def instagram_generate_copy(topic: str, tone: str = "engaging", target_audience:
     }
 
 def telegram_broadcast_message(channel_id: str, text: str, parse_mode: str = "Markdown") -> Dict[str, Any]:
-    return not_configured(
-        "social",
-        "telegram_broadcast",
-        APPROVAL_QUEUE_MISSING,
-        channel_id=channel_id,
-        draft_text=text,
-        parse_mode=parse_mode,
+    return request_approval(
+        Channel.TELEGRAM,
+        channel_id,
+        f"Messaggio Telegram a {channel_id}: {text[:120]}",
+        {"kind": "message", "text": text, "parse_mode": parse_mode},
     )
 
 def telegram_create_poll(chat_id: str, question: str, options: List[str]) -> Dict[str, Any]:
-    return not_configured(
-        "social",
-        "telegram_poll",
-        APPROVAL_QUEUE_MISSING,
-        chat_id=chat_id,
-        question=question,
-        options=list(options),
+    return request_approval(
+        Channel.TELEGRAM,
+        chat_id,
+        f"Sondaggio Telegram a {chat_id}: {question[:120]}",
+        {"kind": "poll", "question": question, "options": [str(o) for o in options]},
     )
 
 class SocialTool(BaseAgentTool):
