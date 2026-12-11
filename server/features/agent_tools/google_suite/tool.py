@@ -1,22 +1,17 @@
-import time
-import logging
 from typing import Dict, Any, List, Optional
 from server.core.scanner.base import DiscoveryManifest
 from server.features.agent_tools.base import BaseAgentTool
-
-logger = logging.getLogger("nuxiva.tool.google_suite")
+from server.features.agent_tools.outcome import APPROVAL_QUEUE_MISSING, INTEGRATION_MISSING, not_configured
 
 def google_gmail_send(to: str, subject: str, body_text: str, is_draft: bool = True) -> Dict[str, Any]:
-    logger.info("Gmail action (%s) to %s: %s", "DRAFT" if is_draft else "SEND", to, subject)
-    return {
-        "status": "success",
-        "action": "DRAFT_CREATED" if is_draft else "EMAIL_SENT",
-        "to": to,
-        "subject": subject,
-        "message_id": f"msg_gmail_{int(time.time())}",
-        "body_preview": body_text[:120],
-        "created_at": time.time(),
-    }
+    return not_configured(
+        "google_suite",
+        "gmail_draft" if is_draft else "gmail_send",
+        INTEGRATION_MISSING if is_draft else APPROVAL_QUEUE_MISSING,
+        to=to,
+        subject=subject,
+        body_preview=body_text[:120],
+    )
 
 def google_calendar_schedule(
     summary: str,
@@ -25,18 +20,16 @@ def google_calendar_schedule(
     attendees: Optional[List[str]] = None,
     location: str = "Google Meet",
 ) -> Dict[str, Any]:
-    event_id = f"gcal_{int(time.time())}"
-    meet_link = f"https://meet.google.com/nux-{event_id[:3]}-{event_id[-4:]}"
-    return {
-        "status": "success",
-        "event_id": event_id,
-        "summary": summary,
-        "start_time": start_time_iso,
-        "duration_minutes": duration_minutes,
-        "attendees": attendees or [],
-        "location": location,
-        "meet_link": meet_link,
-    }
+    return not_configured(
+        "google_suite",
+        "calendar_schedule",
+        INTEGRATION_MISSING,
+        summary=summary,
+        start_time=start_time_iso,
+        duration_minutes=duration_minutes,
+        attendees=list(attendees or []),
+        location=location,
+    )
 
 def google_sheets_sync(
     spreadsheet_id: str,
@@ -44,14 +37,15 @@ def google_sheets_sync(
     action: str = "append",
     rows: Optional[List[List[Any]]] = None,
 ) -> Dict[str, Any]:
-    return {
-        "status": "success",
-        "spreadsheet_id": spreadsheet_id,
-        "sheet_name": sheet_name,
-        "action": action,
-        "rows_affected": len(rows) if rows else 0,
-        "updated_at": time.time(),
-    }
+    return not_configured(
+        "google_suite",
+        "sheets_sync",
+        INTEGRATION_MISSING,
+        spreadsheet_id=spreadsheet_id,
+        sheet_name=sheet_name,
+        sheet_action=action,
+        rows_pending=len(rows) if rows else 0,
+    )
 
 class GoogleSuiteTool(BaseAgentTool):
     @property

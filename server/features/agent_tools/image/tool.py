@@ -1,45 +1,81 @@
-import os
-import time
 import logging
+import os
+import secrets
+import time
 from typing import Dict, Any, Optional
 from server.config.env import settings
 from server.core.scanner.base import DiscoveryManifest
 from server.features.agent_tools.base import BaseAgentTool
+from server.features.agent_tools.image.studio import StudioFailure, run_studio, studio_ready
+from server.features.agent_tools.outcome import INTEGRATION_MISSING, not_configured
 
 logger = logging.getLogger("nuxiva.tool.image")
 
-def generate_image_with_text(
+ASPECTS = {"1:1", "16:9", "9:16"}
+
+
+def build_image_prompt(
+    visual_description: str,
+    text_inscription: Optional[str],
+    language: str,
+    aspect_ratio: str,
+    style: str,
+) -> str:
+    prompt = f"{visual_description}. Style: {style}, aspect ratio: {aspect_ratio}. "
+    if text_inscription:
+        prompt += f"Featuring visible textual typography clearly written: '{text_inscription}' (in {language} language)."
+    return prompt
+
+
+async def generate_image_with_text(
     visual_description: str,
     text_inscription: Optional[str] = None,
     language: Optional[str] = None,
     aspect_ratio: str = "1:1",
     style: str = "cinematic",
 ) -> Dict[str, Any]:
-    user_default_lang = getattr(settings, "NUXIVA_DEFAULT_LANGUAGE", "it") or "it"
-    resolved_lang = (language or user_default_lang).lower()
-
-    output_dir = os.path.join(settings.DATA_DIR, "generated_images")
-    os.makedirs(output_dir, exist_ok=True)
-    filename = f"image_{int(time.time())}.png"
-    filepath = os.path.join(output_dir, filename)
-
-    final_inscription = text_inscription
-    engineered_prompt = f"{visual_description}. Style: {style}, aspect ratio: {aspect_ratio}. "
-    if final_inscription:
-        engineered_prompt += f"Featuring visible textual typography clearly written: '{final_inscription}' (in {resolved_lang} language)."
-
-    artifact_meta = {
-        "status": "success",
-        "filename": filename,
-        "filepath": filepath,
-        "prompt": engineered_prompt,
-        "text_inscription": final_inscription,
+    resolved_lang = (language or getattr(settings, "NUXIVA_DEFAULT_LANGUAGE", "it") or "it").lower()
+    aspect = aspect_ratio if aspect_ratio in ASPECTS else "1:1"
+    prompt = build_image_prompt(visual_description, text_inscription, resolved_lang, aspect, style)
+    context = {
+        "prompt": prompt,
+        "text_inscription": text_inscription,
         "language_used": resolved_lang,
-        "aspect_ratio": aspect_ratio,
+        "aspect_ratio": aspect,
         "style": style,
+    }
+    endpoint = settings.NUXIVA_STUDIO_ENDPOINT
+    key = settings.NUXIVA_STUDIO_KEY
+    model = settings.NUXIVA_STUDIO_IMAGE_MODEL
+    if not studio_ready(endpoint, key, model):
+        return not_configured("generate_image", "image_generate", INTEGRATION_MISSING, **context)
+    out_dir = os.path.join(os.path.abspath(settings.DATA_DIR), "generated_images")
+    os.makedirs(out_dir, mode=0o700, exist_ok=True)
+    job = {
+        "model": model,
+        "prompt": prompt,
+        "size": aspect,
+        "count": 1,
+        "out_dir": out_dir,
+        "stem": f"image_{time.time_ns()}_{secrets.token_hex(4)}",
+    }
+    try:
+        files = await run_studio(settings.NUXIVA_STUDIO_BIN, endpoint, key, job, settings.NUXIVA_STUDIO_TIMEOUT_SECONDS)
+    except StudioFailure as failure:
+        logger.warning("Image generation failed: %s", failure.code)
+        return {**context, "status": "error", "performed": False, "reason": failure.code}
+    first = files[0]
+    return {
+        **context,
+        "status": "success",
+        "performed": True,
+        "filename": os.path.basename(first["path"]),
+        "filepath": first["path"],
+        "mime": first["mime"],
+        "bytes": first["bytes"],
+        "model": model,
         "created_at": time.time(),
     }
-    return artifact_meta
 
 class ImageTool(BaseAgentTool):
     @property
@@ -64,7 +100,7 @@ class ImageTool(BaseAgentTool):
         )
 
     async def execute(self, visual_description: str, text_inscription: Optional[str] = None, aspect_ratio: str = "1:1", style: str = "cinematic", **kwargs: Any) -> Dict[str, Any]:
-        return generate_image_with_text(
+        return await generate_image_with_text(
             visual_description=visual_description,
             text_inscription=text_inscription,
             aspect_ratio=aspect_ratio,

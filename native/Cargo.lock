@@ -1956,6 +1956,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-blender-bridge"
+version = "5.8.28"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-bus-core"
 version = "5.8.28"
 

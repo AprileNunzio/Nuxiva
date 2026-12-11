@@ -16,6 +16,7 @@ from server.features.chatbot_mesh.user_agent_customization_service import user_a
 from server.features.agent_tools.cad_tools import cad_generate_dxf
 from server.features.agent_tools.social_tools import instagram_generate_copy
 from server.features.agent_tools.google_suite_tools import google_calendar_schedule
+from server.features.agent_tools.outcome import performed
 from server.features.voice_engine.vocal_profiles.registry import vocal_profile_registry
 from server.features.voice_engine.reactions.reaction_service import emoticon_reaction_service
 from server.features.human_affective_engine.interfaces import VoiceAcousticBiomarkers
@@ -173,7 +174,7 @@ class ConversationalBotEngine:
                     title="Bozza Post Instagram",
                     data=res,
                 ))
-            reply_parts.append(f"Ho preparato la bozza per Instagram con hashtag ottimizzati:\n\n{res.get('post_content', '')}")
+            reply_parts.append(f"Ho preparato la bozza per Instagram con hashtag ottimizzati (non pubblicata):\n\n{res.get('full_caption', '')}")
 
         elif ("calendario" in lower_query or "appuntamento" in lower_query or "meet" in lower_query) and "google_calendar" in custom.allowed_tools:
             res = google_calendar_schedule(
@@ -183,14 +184,17 @@ class ConversationalBotEngine:
                 attendees=[f"{user_id}@nuxiva.local"],
             )
             tools_invoked.append({"tool": "google_calendar", "result": res})
-            if "calendar_card" in custom.enabled_widgets or "quick_actions" in custom.enabled_widgets:
+            if performed(res) and ("calendar_card" in custom.enabled_widgets or "quick_actions" in custom.enabled_widgets):
                 active_widgets.append(ChatbotWidgetSpec(
                     widget_id=f"cal_{int(time.time())}",
                     widget_type="calendar_card",
                     title="Evento Google Calendar",
                     data=res,
                 ))
-            reply_parts.append(f"Evento calendarizzato con link Google Meet: {res.get('meet_link', '')}")
+            if performed(res):
+                reply_parts.append(f"Evento calendarizzato con link Google Meet: {res.get('meet_link', '')}")
+            else:
+                reply_parts.append("Non ho creato l'evento: il calendario non è ancora collegato a Nuxiva.")
 
         elif ("luce" in lower_query or "accendi" in lower_query or "spegni" in lower_query or "temperatura" in lower_query) and "smart_home_control" in custom.allowed_tools:
             active_widgets.append(ChatbotWidgetSpec(

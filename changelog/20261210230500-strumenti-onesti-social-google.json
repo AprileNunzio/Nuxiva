@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "title": {
+    "it": "Gli strumenti social e Google non dichiarano più azioni mai eseguite",
+    "en": "Social and Google tools no longer report actions they never performed",
+    "fr": "Les outils sociaux et Google ne signalent plus des actions jamais effectuées",
+    "es": "Las herramientas sociales y de Google ya no informan acciones nunca realizadas"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Invio Telegram, email, calendario e fogli Google ora rispondono \"non configurato\" con il motivo invece di un falso successo. Gli assistenti e i progetti autonomi riferiscono cosa è stato fatto davvero.",
+      "en": "Telegram, email, calendar and Google Sheets actions now answer \"not configured\" with the reason instead of a false success. Assistants and autonomous projects report what was actually done.",
+      "fr": "Telegram, e-mail, agenda et Google Sheets répondent désormais « non configuré » avec la raison au lieu d'un faux succès. Les assistants et projets autonomes indiquent ce qui a réellement été fait.",
+      "es": "Telegram, correo, calendario y Hojas de Google ahora responden \"no configurado\" con el motivo en lugar de un éxito falso. Los asistentes y proyectos autónomos informan lo que realmente se hizo."
+    },
+    {
+      "it": "Le bozze Instagram sono indicate come non pubblicate e non contengono più statistiche inventate.",
+      "en": "Instagram drafts are marked as unpublished and no longer contain made-up statistics.",
+      "fr": "Les brouillons Instagram sont marqués comme non publiés et ne contiennent plus de statistiques inventées.",
+      "es": "Los borradores de Instagram se marcan como no publicados y ya no contienen estadísticas inventadas."
+    }
+  ]
+}
