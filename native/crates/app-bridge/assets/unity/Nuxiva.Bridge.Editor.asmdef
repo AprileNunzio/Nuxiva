@@ -1,0 +1,8 @@
+{
+    "name": "Nuxiva.Bridge.Editor",
+    "rootNamespace": "Nuxiva.Bridge",
+    "references": ["Nuxiva.Runtime", "Unity.Scenes", "Unity.Entities"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": false,
+    "versionDefines": [{ "name": "com.unity.entities", "expression": "1.0.0", "define": "NUXIVA_DOTS" }]
+}

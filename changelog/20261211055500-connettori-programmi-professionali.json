@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Nuxiva collabora con Godot, Unity, Unreal, Blender, AutoCAD e ArchiCAD",
+    "en": "Nuxiva works with Godot, Unity, Unreal, Blender, AutoCAD and ArchiCAD",
+    "fr": "Nuxiva travaille avec Godot, Unity, Unreal, Blender, AutoCAD et ArchiCAD",
+    "es": "Nuxiva trabaja con Godot, Unity, Unreal, Blender, AutoCAD y ArchiCAD"
+  },
+  "features": [
+    {
+      "it": "Nuxiva può creare progetti e scene Godot 4, costruire scene Unity 6 (anche con entità ECS e Burst) e livelli Unreal Engine 5, importare asset e leggere le scene, solo nelle cartelle che autorizzi tu.",
+      "en": "Nuxiva can create Godot 4 projects and scenes, build Unity 6 scenes (including ECS entities with Burst) and Unreal Engine 5 levels, import assets and read scenes, only inside folders you authorize.",
+      "fr": "Nuxiva peut créer des projets et scènes Godot 4, construire des scènes Unity 6 (y compris entités ECS avec Burst) et des niveaux Unreal Engine 5, importer des ressources et lire les scènes, uniquement dans les dossiers que vous autorisez.",
+      "es": "Nuxiva puede crear proyectos y escenas de Godot 4, construir escenas de Unity 6 (incluidas entidades ECS con Burst) y niveles de Unreal Engine 5, importar recursos y leer escenas, solo en las carpetas que autorices."
+    },
+    {
+      "it": "Disegni tecnici in DXF apribili in AutoCAD e ArchiCAD, conversione in DWG con AutoCAD, letture dal progetto ArchiCAD aperto e render Blender locali su Windows.",
+      "en": "Technical drawings in DXF that open in AutoCAD and ArchiCAD, DWG conversion through AutoCAD, reads from the open ArchiCAD project and local Blender renders on Windows.",
+      "fr": "Dessins techniques en DXF ouvrables dans AutoCAD et ArchiCAD, conversion DWG via AutoCAD, lectures du projet ArchiCAD ouvert et rendus Blender locaux sous Windows.",
+      "es": "Planos técnicos en DXF que se abren en AutoCAD y ArchiCAD, conversión a DWG con AutoCAD, lecturas del proyecto ArchiCAD abierto y renders locales de Blender en Windows."
+    }
+  ],
+  "fixes": []
+}
