@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Taratura agenti: instradamento delle richieste corretto",
+    "en": "Agent tuning: request routing fixed",
+    "fr": "Réglage des agents : routage des requêtes corrigé",
+    "es": "Ajuste de agentes: enrutamiento de peticiones corregido"
+  },
+  "features": [
+    {
+      "it": "La funzione Taratura agenti non intercetta più per errore richieste generiche come 'raccontami qualcosa': la sua descrizione è ora più specifica e le richieste vanno all'assistente.",
+      "en": "Agent tuning no longer wrongly catches generic requests like 'tell me something': its description is now more specific and such requests go to the assistant.",
+      "fr": "Le réglage des agents n'intercepte plus par erreur les demandes génériques : sa description est plus précise et ces demandes vont à l'assistant.",
+      "es": "El ajuste de agentes ya no intercepta por error peticiones genéricas: su descripción es más específica y esas peticiones van al asistente."
+    }
+  ]
+}

@@ -3,7 +3,6 @@
   "description": "Human approval queue for the improvements the system proposes for its own agents during nightly tuning.",
   "capabilities": [
     "List of proposed changes with reason and preview",
-    "Approve or reject, restricted to administrators",
-    "Collection of the proposals delivered by the nightly job"
+    "Approve or reject, restricted to administrators"
   ]
 }

@@ -3,7 +3,6 @@
   "description": "Cola de aprobación humana para las mejoras que el sistema propone a sus propios agentes durante el ajuste nocturno.",
   "capabilities": [
     "Lista de cambios propuestos con motivo y vista previa",
-    "Aprobar o rechazar, reservado a los administradores",
-    "Recogida de las propuestas entregadas por el trabajo nocturno"
+    "Aprobar o rechazar, reservado a los administradores"
   ]
 }
