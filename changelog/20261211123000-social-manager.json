@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Social manager con adattamento per ogni rete e pubblicazione approvata",
+    "en": "Social manager with per-network adaptation and approved publishing",
+    "fr": "Gestionnaire social avec adaptation par réseau et publication approuvée",
+    "es": "Gestor social con adaptación por red y publicación aprobada"
+  },
+  "features": [
+    {
+      "it": "L'assistente adatta un testo a X, Bluesky, Mastodon, Threads, LinkedIn, Instagram, Facebook e Telegram rispettando limiti e hashtag, divide i thread, prepara piani editoriali e pubblica su Mastodon e Bluesky solo dopo l'approvazione di un amministratore.",
+      "en": "The assistant adapts text for X, Bluesky, Mastodon, Threads, LinkedIn, Instagram, Facebook and Telegram within limits and hashtag rules, splits threads, builds editorial plans and posts to Mastodon and Bluesky only after an administrator approves.",
+      "fr": "L'assistant adapte un texte à X, Bluesky, Mastodon, Threads, LinkedIn, Instagram, Facebook et Telegram selon limites et hashtags, découpe les fils, prépare des plans éditoriaux et publie sur Mastodon et Bluesky seulement après l'accord d'un administrateur.",
+      "es": "El asistente adapta un texto a X, Bluesky, Mastodon, Threads, LinkedIn, Instagram, Facebook y Telegram según límites y hashtags, divide hilos, prepara planes editoriales y publica en Mastodon y Bluesky solo tras la aprobación de un administrador."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Firewall: pannello di amministrazione raggiungibile solo dalla rete locale",
+    "en": "Firewall: admin panel reachable only from the local network",
+    "fr": "Pare-feu : panneau d'administration accessible uniquement depuis le réseau local",
+    "es": "Cortafuegos: panel de administración accesible solo desde la red local"
+  },
+  "features": [
+    {
+      "it": "La porta 8080 accetta connessioni solo dalla rete di casa e dalle VPN, sia nel firewall di base sia in quello di Nuxiva; i dispositivi fidati passano sempre.",
+      "en": "Port 8080 accepts connections only from the home network and VPNs, in both the base firewall and Nuxiva's own; trusted devices always get through.",
+      "fr": "Le port 8080 n'accepte que les connexions du réseau domestique et des VPN, dans le pare-feu de base comme dans celui de Nuxiva ; les appareils de confiance passent toujours.",
+      "es": "El puerto 8080 solo acepta conexiones de la red de casa y de las VPN, tanto en el cortafuegos base como en el de Nuxiva; los dispositivos de confianza siempre pasan."
+    }
+  ],
+  "fixes": []
+}

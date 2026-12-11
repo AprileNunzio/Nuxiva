@@ -58,6 +58,30 @@ async def deliver_email(target: str, payload: Dict[str, Any]) -> Dict[str, Any]:
     return {"status": "success", "performed": True, "channel": "email", "via": how[:120]}
 
 
+async def deliver_social(target: str, payload: Dict[str, Any]) -> Dict[str, Any]:
+    import httpx
+
+    from agenti.marketing import networks
+    from agenti.research.safeweb import WebError
+
+    posts = payload.get("posts")
+    if not isinstance(posts, list) or not 1 <= len(posts) <= 25 or not all(isinstance(p, str) and 0 < len(p) <= MAX_TEXT for p in posts):
+        return {"status": "error", "performed": False, "reason": "invalid_posts"}
+    publisher = networks.PUBLISHERS.get(target)
+    if publisher is None:
+        return _missing(f"{target}_publishing_not_available")
+    try:
+        links = await publisher(posts)
+    except networks.NotConfigured:
+        return _missing(f"{target}_not_configured")
+    except WebError:
+        return {"status": "error", "performed": False, "reason": "instance_blocked"}
+    except (httpx.HTTPError, KeyError, ValueError):
+        return {"status": "error", "performed": False, "reason": f"{target}_rejected"}
+    return {"status": "success", "performed": True, "channel": target, "links": links[:25]}
+
+
 def install() -> None:
     executors.register(Channel.TELEGRAM, deliver_telegram)
     executors.register(Channel.EMAIL, deliver_email)
+    executors.register(Channel.SOCIAL_POST, deliver_social)

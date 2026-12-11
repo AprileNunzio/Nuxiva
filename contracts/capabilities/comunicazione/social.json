@@ -1,0 +1,106 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "social_prepare",
+   "version": 1,
+   "origin": "local",
+   "summary": "Adapt a text to each chosen social network with exact length limits, numbered threads and normalized hashtags.",
+   "inputs": [
+    {
+     "name": "text",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "platforms",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "hashtags",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "social_plan",
+   "version": 1,
+   "origin": "local",
+   "summary": "Build an editorial calendar that spreads topics across the chosen social networks at their best times.",
+   "inputs": [
+    {
+     "name": "start",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "days",
+     "ty": "number",
+     "required": true
+    },
+    {
+     "name": "cadence",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "items",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "social_publish",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare a social media post and queue it for administrator approval before it is published.",
+   "inputs": [
+    {
+     "name": "text",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "platform",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "hashtags",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

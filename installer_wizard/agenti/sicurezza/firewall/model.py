@@ -161,6 +161,7 @@ class Policy:
     allow_lan: bool = False
     allow_ping: bool = True
     admin_ports: list[str] = field(default_factory=lambda: ["22", "80", "443", "8080"])
+    private_ports: list[str] = field(default_factory=lambda: ["8080"])
     trusted: list[Address] = field(default_factory=list)
     auto_block: bool = True
     auto_block_severity: str = "high"
@@ -212,6 +213,7 @@ def policy(data: dict, base: Policy | None = None) -> Policy:
         allow_lan=bool(merged.get("allow_lan")),
         allow_ping=bool(merged.get("allow_ping")),
         admin_ports=_list(merged.get("admin_ports"), port, 32),
+        private_ports=_list(merged.get("private_ports"), port, 32),
         trusted=trusted,
         auto_block=bool(merged.get("auto_block")),
         auto_block_severity=_choice(merged.get("auto_block_severity"), SEVERITIES, "gravità"),
