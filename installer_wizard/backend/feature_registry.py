@@ -13,6 +13,7 @@ import psutil
 
 from agenti._registry import AgentRegistry, root
 from backend import install_profile
+from backend.feature_settings_parts import read_manifest, stamp
 from config import AGENTS_DIR, EDITABLE_KEYS, STATE_DIR, is_secret, read_env, write_env
 from state import store
 
@@ -86,7 +87,7 @@ class Registry:
         from backend.app_scanner import APPS_DIR, is_application
         apps_paths = glob.glob(str(APPS_DIR / "*" / "feature.json")) if APPS_DIR.exists() else []
         paths = sorted(apps_paths) + [str(p) for p in self.agents.manifest_paths()]
-        sig = "|".join(f"{p}:{os.path.getmtime(p)}" for p in paths if os.path.exists(p))
+        sig = "|".join(stamp(Path(p)) for p in paths if os.path.exists(p))
         if sig == self.signature:
             return False
         first = not self.signature
@@ -95,7 +96,7 @@ class Registry:
         for p in paths:
             source = "system" if _is_system(Path(p)) or (APPS_DIR.exists() and Path(p).is_relative_to(APPS_DIR)) else "user"
             try:
-                manifest = self._validate(json.loads(Path(p).read_text(encoding="utf-8")), Path(p).parent.name)
+                manifest = self._validate(read_manifest(Path(p)), Path(p).parent.name)
             except (OSError, ValueError, TypeError) as exc:
                 errors.append({"path": p, "error": str(exc)[:200]})
                 continue

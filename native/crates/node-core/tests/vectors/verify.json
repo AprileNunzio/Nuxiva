@@ -1,0 +1,310 @@
+{
+ "verify": [
+  {
+   "args": [
+    "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "d882b34f8c90fd5c68e6434fb855c0f20a5e0fd4da1cd191f76aea9a1f52fa0aa3b7d8a9c6bf0372d794eab9f60816416f6aa521f98a92e2527133f4eb1d230c",
+    "pc-uno",
+    "POST",
+    "/api/nodes/heartbeat",
+    1800000000,
+    "0123456789abcdef0123",
+    "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    1800000005
+   ],
+   "expect": {
+    "ok": true
+   },
+   "name": "valid"
+  },
+  {
+   "args": [
+    "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "e6ad390b4a28e99f299390893f20ab490c7eb0dfb8eb152ec461a93adf53ff36df1a9e91b7233e59bc3fce93e54491a21b05136c9fcc2e0f546b7a45fa459e01",
+    "pc-uno",
+    "POST",
+    "/p",
+    1800000000,
+    "0123456789abcdef0123",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    1799999940
+   ],
+   "expect": {
+    "ok": true
+   },
+   "name": "future_edge"
+  },
+  {
+   "args": [
+    "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "e6ad390b4a28e99f299390893f20ab490c7eb0dfb8eb152ec461a93adf53ff36df1a9e91b7233e59bc3fce93e54491a21b05136c9fcc2e0f546b7a45fa459e01",
+    "pc-uno",
+    "POST",
+    "/p",
+    1800000000,
+    "0123456789abcdef0123",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    1800000060
+   ],
+   "expect": {
+    "ok": true
+   },
+   "name": "past_edge"
+  },
+  {
+   "args": [
+    "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "e6ad390b4a28e99f299390893f20ab490c7eb0dfb8eb152ec461a93adf53ff36df1a9e91b7233e59bc3fce93e54491a21b05136c9fcc2e0f546b7a45fa459e01",
+    "pc-uno",
+    "POST",
+    "/p",
+    1800000000,
+    "0123456789abcdef0123",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    1799999939
+   ],
+   "expect": {
+    "error": "node.error.clock"
+   },
+   "name": "future_skew"
+  },
+  {
+   "args": [
+    "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "e6ad390b4a28e99f299390893f20ab490c7eb0dfb8eb152ec461a93adf53ff36df1a9e91b7233e59bc3fce93e54491a21b05136c9fcc2e0f546b7a45fa459e01",
+    "pc-uno",
+    "POST",
+    "/p",
+    1800000000,
+    "0123456789abcdef0123",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    1800000061
+   ],
+   "expect": {
+    "error": "node.error.clock"
+   },
+   "name": "past_skew"
+  },
+  {
+   "args": [
+    "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "6a54812ef0b0ffa6e8c804b8d87509d3c530873b7e6fcb3bc8e4c09ac658acac9133c8411f1f1561ac84f7996ffe3603a5ea35fd6aab34118d2f4d13c22fe604",
+    "pc-uno",
+    "POST",
+    "/p",
+    1800000000,
+    "0123456789abcdef0123",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    1800000000
+   ],
+   "expect": {
+    "error": "node.error.signature"
+   },
+   "name": "wrong_node"
+  },
+  {
+   "args": [
+    "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "b2e86ba0dac4ad2dc2f6d725a78ea5507943381d46aec5842ade924cf68b53c4df7a12158f194313a5c1c5bf9640011a79c855a562f0f0a3fb3fb21aebf5fa0f",
+    "pc-uno",
+    "POST",
+    "/p",
+    1800000000,
+    "0123456789abcdef0123",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    1800000000
+   ],
+   "expect": {
+    "error": "node.error.signature"
+   },
+   "name": "wrong_path"
+  },
+  {
+   "args": [
+    "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "d1e63d026b64b580968420b60d762ec3e18a0f8f255016358ef84474a4702f1d81fbf49316520577fb76f5dcab0e7673e15f44cbe8aed92f90a3256f26657f02",
+    "pc-uno",
+    "POST",
+    "/p",
+    1800000000,
+    "0123456789abcdef0123",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    1800000000
+   ],
+   "expect": {
+    "error": "node.error.signature"
+   },
+   "name": "wrong_method"
+  },
+  {
+   "args": [
+    "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "75df195ebf6d8e12055c8f7c3599b75c6f4c258d42b9af53822089625fa6c1f94f156a8cc3bc72debee3a2849fec1f0e92e665bdf25a3fde0be09da12bf48905",
+    "pc-uno",
+    "POST",
+    "/p",
+    1800000000,
+    "0123456789abcdef0123",
+    "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+    1800000000
+   ],
+   "expect": {
+    "error": "node.error.signature"
+   },
+   "name": "wrong_body"
+  },
+  {
+   "args": [
+    "fd1724385aa0c75b64fb78cd602fa1d991fdebf76b13c58ed702eac835e9f618",
+    "e6ad390b4a28e99f299390893f20ab490c7eb0dfb8eb152ec461a93adf53ff36df1a9e91b7233e59bc3fce93e54491a21b05136c9fcc2e0f546b7a45fa459e01",
+    "pc-uno",
+    "POST",
+    "/p",
+    1800000000,
+    "0123456789abcdef0123",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    1800000000
+   ],
+   "expect": {
+    "error": "node.error.signature"
+   },
+   "name": "wrong_key"
+  },
+  {
+   "args": [
+    "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "abcd",
+    "pc-uno",
+    "POST",
+    "/p",
+    1800000000,
+    "0123456789abcdef0123",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    1800000000
+   ],
+   "expect": {
+    "error": "node.error.signature"
+   },
+   "name": "short_sig"
+  },
+  {
+   "args": [
+    "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+    "pc-uno",
+    "POST",
+    "/p",
+    1800000000,
+    "0123456789abcdef0123",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    1800000000
+   ],
+   "expect": {
+    "error": "node.error.hex"
+   },
+   "name": "nonhex_sig"
+  },
+  {
+   "args": [
+    "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "E6AD390B4A28E99F299390893F20AB490C7EB0DFB8EB152EC461A93ADF53FF36DF1A9E91B7233E59BC3FCE93E54491A21B05136C9FCC2E0F546B7A45FA459E01",
+    "pc-uno",
+    "POST",
+    "/p",
+    1800000000,
+    "0123456789abcdef0123",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    1800000000
+   ],
+   "expect": {
+    "error": "node.error.hex"
+   },
+   "name": "upper_sig"
+  },
+  {
+   "args": [
+    "zz",
+    "e6ad390b4a28e99f299390893f20ab490c7eb0dfb8eb152ec461a93adf53ff36df1a9e91b7233e59bc3fce93e54491a21b05136c9fcc2e0f546b7a45fa459e01",
+    "pc-uno",
+    "POST",
+    "/p",
+    1800000000,
+    "0123456789abcdef0123",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    1800000000
+   ],
+   "expect": {
+    "error": "node.error.hex"
+   },
+   "name": "bad_key_hex"
+  },
+  {
+   "args": [
+    "0000000000000000000000000000000000000000000000000000000000000000",
+    "e6ad390b4a28e99f299390893f20ab490c7eb0dfb8eb152ec461a93adf53ff36df1a9e91b7233e59bc3fce93e54491a21b05136c9fcc2e0f546b7a45fa459e01",
+    "pc-uno",
+    "POST",
+    "/p",
+    1800000000,
+    "0123456789abcdef0123",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    1800000000
+   ],
+   "expect": {
+    "error": "node.error.key"
+   },
+   "name": "zero_key"
+  },
+  {
+   "args": [
+    "0100000000000000000000000000000000000000000000000000000000000000",
+    "e6ad390b4a28e99f299390893f20ab490c7eb0dfb8eb152ec461a93adf53ff36df1a9e91b7233e59bc3fce93e54491a21b05136c9fcc2e0f546b7a45fa459e01",
+    "pc-uno",
+    "POST",
+    "/p",
+    1800000000,
+    "0123456789abcdef0123",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    1800000000
+   ],
+   "expect": {
+    "error": "node.error.key"
+   },
+   "name": "identity_point"
+  },
+  {
+   "args": [
+    "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "e6ad390b4a28e99f299390893f20ab490c7eb0dfb8eb152ec461a93adf53ff36df1a9e91b7233e59bc3fce93e54491a21b05136c9fcc2e0f546b7a45fa459e01",
+    "pc-uno",
+    "post",
+    "/p",
+    1800000000,
+    "0123456789abcdef0123",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    1800000000
+   ],
+   "expect": {
+    "error": "node.error.field"
+   },
+   "name": "lowercase_method"
+  },
+  {
+   "args": [
+    "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+    "e6ad390b4a28e99f299390893f20ab490c7eb0dfb8eb152ec461a93adf53ff36df1a9e91b7233e59bc3fce93e54491a21b05136c9fcc2e0f546b7a45fa459e01",
+    "pc-uno",
+    "POST",
+    "/p\nx",
+    1800000000,
+    "0123456789abcdef0123",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    1800000000
+   ],
+   "expect": {
+    "error": "node.error.field"
+   },
+   "name": "newline_path"
+  }
+ ]
+}

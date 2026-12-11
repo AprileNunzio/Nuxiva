@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 AGENTI = ROOT / "installer_wizard" / "agenti"
-SAMPLES = ROOT / "scripts" / "dev" / "widget_shots" / "samples_family.json"
+SAMPLES = ROOT / "scripts" / "dev" / "widget_shots" / "samples" / "family.json"
 LANGS = ("it", "en", "fr", "es")
 EPOCH = 1763000000
 GENERIC = {

@@ -1,0 +1,284 @@
+{
+ "authorize": [
+  {
+   "args": [
+    [
+     "audio.capture"
+    ],
+    "audio.capture"
+   ],
+   "expect": [
+    true,
+    ""
+   ]
+  },
+  {
+   "args": [
+    [
+     "audio.capture"
+    ],
+    "compute.lease"
+   ],
+   "expect": [
+    false,
+    "node.error.scope_not_granted"
+   ]
+  },
+  {
+   "args": [
+    [
+     "audio.capture"
+    ],
+    "admin.users"
+   ],
+   "expect": [
+    false,
+    "node.error.scope_forbidden"
+   ]
+  },
+  {
+   "args": [
+    [
+     "audio.capture"
+    ],
+    "BAD"
+   ],
+   "expect": [
+    false,
+    "node.error.scope_invalid"
+   ]
+  },
+  {
+   "args": [
+    [
+     "audio.capture"
+    ],
+    "fs.read"
+   ],
+   "expect": [
+    false,
+    "node.error.scope_not_granted"
+   ]
+  },
+  {
+   "args": [
+    [
+     "audio.capture"
+    ],
+    ""
+   ],
+   "expect": [
+    false,
+    "node.error.scope_invalid"
+   ]
+  },
+  {
+   "args": [
+    [
+     "audio.capture"
+    ],
+    "a.b.c.d"
+   ],
+   "expect": [
+    false,
+    "node.error.scope_invalid"
+   ]
+  },
+  {
+   "args": [
+    [
+     "audio.capture"
+    ],
+    "audio.capture\n"
+   ],
+   "expect": [
+    false,
+    "node.error.scope_invalid"
+   ]
+  },
+  {
+   "args": [
+    [],
+    "audio.capture"
+   ],
+   "expect": [
+    false,
+    "node.error.scope_not_granted"
+   ]
+  },
+  {
+   "args": [
+    [],
+    "compute.lease"
+   ],
+   "expect": [
+    false,
+    "node.error.scope_not_granted"
+   ]
+  },
+  {
+   "args": [
+    [],
+    "admin.users"
+   ],
+   "expect": [
+    false,
+    "node.error.scope_forbidden"
+   ]
+  },
+  {
+   "args": [
+    [],
+    "BAD"
+   ],
+   "expect": [
+    false,
+    "node.error.scope_invalid"
+   ]
+  },
+  {
+   "args": [
+    [],
+    "fs.read"
+   ],
+   "expect": [
+    false,
+    "node.error.scope_not_granted"
+   ]
+  },
+  {
+   "args": [
+    [],
+    ""
+   ],
+   "expect": [
+    false,
+    "node.error.scope_invalid"
+   ]
+  },
+  {
+   "args": [
+    [],
+    "a.b.c.d"
+   ],
+   "expect": [
+    false,
+    "node.error.scope_invalid"
+   ]
+  },
+  {
+   "args": [
+    [],
+    "audio.capture\n"
+   ],
+   "expect": [
+    false,
+    "node.error.scope_invalid"
+   ]
+  },
+  {
+   "args": [
+    [
+     "compute.lease",
+     "fs.read"
+    ],
+    "audio.capture"
+   ],
+   "expect": [
+    false,
+    "node.error.scope_not_granted"
+   ]
+  },
+  {
+   "args": [
+    [
+     "compute.lease",
+     "fs.read"
+    ],
+    "compute.lease"
+   ],
+   "expect": [
+    true,
+    ""
+   ]
+  },
+  {
+   "args": [
+    [
+     "compute.lease",
+     "fs.read"
+    ],
+    "admin.users"
+   ],
+   "expect": [
+    false,
+    "node.error.scope_forbidden"
+   ]
+  },
+  {
+   "args": [
+    [
+     "compute.lease",
+     "fs.read"
+    ],
+    "BAD"
+   ],
+   "expect": [
+    false,
+    "node.error.scope_invalid"
+   ]
+  },
+  {
+   "args": [
+    [
+     "compute.lease",
+     "fs.read"
+    ],
+    "fs.read"
+   ],
+   "expect": [
+    true,
+    ""
+   ]
+  },
+  {
+   "args": [
+    [
+     "compute.lease",
+     "fs.read"
+    ],
+    ""
+   ],
+   "expect": [
+    false,
+    "node.error.scope_invalid"
+   ]
+  },
+  {
+   "args": [
+    [
+     "compute.lease",
+     "fs.read"
+    ],
+    "a.b.c.d"
+   ],
+   "expect": [
+    false,
+    "node.error.scope_invalid"
+   ]
+  },
+  {
+   "args": [
+    [
+     "compute.lease",
+     "fs.read"
+    ],
+    "audio.capture\n"
+   ],
+   "expect": [
+    false,
+    "node.error.scope_invalid"
+   ]
+  }
+ ]
+}

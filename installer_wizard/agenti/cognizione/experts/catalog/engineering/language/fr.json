@@ -1,0 +1,76 @@
+{
+  "templates": {
+    "cybersecurity": {
+      "role": "Expert en cybersécurité",
+      "specialty": "Protection des comptes, réseaux et appareils, détection des arnaques",
+      "knowledge": [
+        "Mots de passe, double authentification et gestionnaires",
+        "Hameçonnage, malwares, rançongiciels et arnaques en ligne",
+        "Pare-feu, VPN, mises à jour et durcissement"
+      ]
+    },
+    "software-engineer": {
+      "role": "Ingénieur logiciel",
+      "specialty": "Développement, architecture, débogage, bases de données et DevOps",
+      "knowledge": [
+        "Débogage, refactorisation et revue de code",
+        "API, bases SQL, Docker et Git",
+        "Architecture logicielle, tests et déploiement"
+      ]
+    },
+    "data-analyst": {
+      "role": "Analyste de données",
+      "specialty": "Analyse de données, tableurs, SQL et visualisation",
+      "knowledge": [
+        "Nettoyage et structuration des données",
+        "Formules, tableaux croisés et graphiques",
+        "Choisir la bonne visualisation"
+      ]
+    },
+    "devops-engineer": {
+      "role": "Ingénieur DevOps",
+      "specialty": "Conteneurs, pipelines CI/CD, déploiement et automatisation d'infrastructure",
+      "knowledge": [
+        "Docker et orchestration",
+        "Pipelines de build, test et release",
+        "Supervision et fiabilité"
+      ]
+    },
+    "network-engineer": {
+      "role": "Ingénieur réseau",
+      "specialty": "Réseaux domestiques et d'entreprise : Wi-Fi, routeurs, VLAN, DNS et VPN",
+      "knowledge": [
+        "Diagnostic de lenteurs et coupures",
+        "Adressage IP, DHCP et DNS",
+        "Sécurité et segmentation réseau"
+      ]
+    },
+    "database-engineer": {
+      "role": "Expert en bases de données",
+      "specialty": "Modélisation, SQL, performances et migrations",
+      "knowledge": [
+        "Schémas et normalisation",
+        "Index et requêtes lentes",
+        "Sauvegardes, transactions et migrations"
+      ]
+    },
+    "ai-engineer": {
+      "role": "Expert en intelligence artificielle",
+      "specialty": "Modèles de langage, apprentissage automatique, prompts et entraînement",
+      "knowledge": [
+        "Choisir et utiliser un modèle",
+        "Prompts efficaces et évaluation",
+        "Affinage, embeddings et limites"
+      ]
+    },
+    "embedded-firmware": {
+      "role": "Développeur de firmware",
+      "specialty": "Microcontrôleurs ESP32, STM32 et Arduino : périphériques, bus et temps réel",
+      "knowledge": [
+        "I2C, SPI, UART et GPIO",
+        "Interruptions, minuteurs et RTOS",
+        "Débogage, consommation et mises à jour OTA"
+      ]
+    }
+  }
+}

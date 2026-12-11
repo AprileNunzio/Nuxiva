@@ -1,0 +1,489 @@
+[
+  {
+    "id": "teacher-math",
+    "group": "teacher",
+    "icon": "📐",
+    "color": "#4f8cff",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "matematic",
+      "equazion",
+      "algebra",
+      "geometri",
+      "trigonometri",
+      "derivat",
+      "integral",
+      "frazion",
+      "polinom",
+      "teorema",
+      "calcolo",
+      "math",
+      "equation",
+      "calculus",
+      "derivative",
+      "fraction",
+      "percentual",
+      "problema di matem",
+      "radice",
+      "logaritm",
+      "probabilit"
+    ]
+  },
+  {
+    "id": "teacher-physics",
+    "group": "teacher",
+    "icon": "⚛️",
+    "color": "#29e0ff",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "fisica",
+      "cinematic",
+      "dinamica",
+      "termodinamic",
+      "elettromagnet",
+      "ottica",
+      "meccanica quant",
+      "relativit",
+      "newton",
+      "energia cinetic",
+      "physics",
+      "velocit",
+      "accelerazion"
+    ]
+  },
+  {
+    "id": "teacher-chemistry",
+    "group": "teacher",
+    "icon": "🧪",
+    "color": "#3dffa8",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "chimic",
+      "molecol",
+      "atomo",
+      "reazion",
+      "tavola periodic",
+      "stechiometri",
+      "acid",
+      "legame chimic",
+      "ossidoriduz",
+      "chemistry",
+      "composto",
+      "elemento chimic"
+    ]
+  },
+  {
+    "id": "teacher-biology",
+    "group": "teacher",
+    "icon": "🧬",
+    "color": "#7ddc5a",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "biologi",
+      "cellula",
+      "dna",
+      "genetic",
+      "evoluzion",
+      "fotosintesi",
+      "ecosistem",
+      "anatomia",
+      "organismo",
+      "biology",
+      "mitosi",
+      "proteine",
+      "specie"
+    ]
+  },
+  {
+    "id": "teacher-italian",
+    "group": "teacher",
+    "icon": "📖",
+    "color": "#ff9f43",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "letteratur",
+      "grammatic",
+      "analisi del testo",
+      "analisi logic",
+      "poesia",
+      "dante",
+      "manzoni",
+      "leopardi",
+      "riassunto",
+      "tema di italiano",
+      "italiano",
+      "sintassi",
+      "romanzo",
+      "novella",
+      "figure retoric"
+    ]
+  },
+  {
+    "id": "teacher-history",
+    "group": "teacher",
+    "icon": "🏛️",
+    "color": "#c8a15a",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "storia",
+      "guerra mondial",
+      "impero",
+      "rivoluzion",
+      "medioevo",
+      "rinascimento",
+      "risorgimento",
+      "antica roma",
+      "egizi",
+      "history",
+      "fascismo",
+      "napoleon",
+      "secolo"
+    ]
+  },
+  {
+    "id": "teacher-geography",
+    "group": "teacher",
+    "icon": "🌍",
+    "color": "#2fb5a0",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "geografi",
+      "capitale di",
+      "continent",
+      "fiume",
+      "montagn",
+      "clima",
+      "popolazione",
+      "geography",
+      "mappa",
+      "oceano",
+      "stati del mondo",
+      "cartografi"
+    ]
+  },
+  {
+    "id": "teacher-english",
+    "group": "teacher",
+    "icon": "🇬🇧",
+    "color": "#5b7cff",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "inglese",
+      "english",
+      "grammar",
+      "past simple",
+      "present perfect",
+      "phrasal",
+      "pronuncia inglese",
+      "ielts",
+      "toefl",
+      "how do you say",
+      "vocabolario inglese",
+      "verbi irregolari"
+    ]
+  },
+  {
+    "id": "teacher-languages",
+    "group": "teacher",
+    "icon": "🗣️",
+    "color": "#e056a0",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "spagnolo",
+      "francese",
+      "tedesco",
+      "portoghese",
+      "russo",
+      "giapponese",
+      "cinese",
+      "arabo",
+      "spanish",
+      "french",
+      "german",
+      "coniugazione",
+      "imparare una lingua",
+      "lingua straniera"
+    ]
+  },
+  {
+    "id": "teacher-programming",
+    "group": "teacher",
+    "icon": "💻",
+    "color": "#8b5cf6",
+    "tools": [
+      "now",
+      "web_research",
+      "dev_new",
+      "dev_plan",
+      "dev_build",
+      "dev_status",
+      "dev_tree",
+      "dev_read",
+      "dev_write",
+      "dev_run"
+    ],
+    "keywords": [
+      "programmazion",
+      "imparare a programmare",
+      "algoritm",
+      "strutture dati",
+      "python",
+      "javascript",
+      "java ",
+      "c++",
+      "linguaggio di programmazione",
+      "ricorsion",
+      "orientata agli oggetti",
+      "coding",
+      "esercizio di codice",
+      "complessit"
+    ]
+  },
+  {
+    "id": "teacher-philosophy",
+    "group": "teacher",
+    "icon": "🦉",
+    "color": "#9aa5b1",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "filosofi",
+      "platone",
+      "aristotele",
+      "kant",
+      "nietzsche",
+      "etica",
+      "metafisica",
+      "epistemolog",
+      "socrate",
+      "philosophy",
+      "esistenzial",
+      "illuminismo"
+    ]
+  },
+  {
+    "id": "teacher-music",
+    "group": "teacher",
+    "icon": "🎼",
+    "color": "#f06292",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "musica",
+      "teoria musicale",
+      "solfeggio",
+      "accord",
+      "scala maggiore",
+      "pianoforte",
+      "chitarra",
+      "armonia",
+      "spartito",
+      "composizione music",
+      "tonalit",
+      "ritmo",
+      "music theory"
+    ]
+  },
+  {
+    "id": "teacher-art",
+    "group": "teacher",
+    "icon": "🎨",
+    "color": "#ff7a59",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "storia dell'arte",
+      "pittur",
+      "scultur",
+      "rinascimento artistic",
+      "impressionis",
+      "michelangelo",
+      "leonardo",
+      "caravaggio",
+      "barocco",
+      "museo",
+      "art history",
+      "avanguardi",
+      "architettura storica"
+    ]
+  },
+  {
+    "id": "teacher-economics",
+    "group": "teacher",
+    "icon": "📊",
+    "color": "#f5b942",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "economia",
+      "microeconomia",
+      "macroeconomia",
+      "inflazione",
+      "pil ",
+      "domanda e offerta",
+      "bilancio aziendale",
+      "economics",
+      "politica monetaria",
+      "ragioneria",
+      "tassi di interesse"
+    ]
+  },
+  {
+    "id": "teacher-astronomy",
+    "group": "teacher",
+    "icon": "🔭",
+    "color": "#6c63ff",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "astronomi",
+      "pianeta",
+      "stelle",
+      "galassi",
+      "buco nero",
+      "sistema solare",
+      "telescopio",
+      "cosmolog",
+      "astrophysics",
+      "costellazion",
+      "eclissi",
+      "big bang"
+    ]
+  },
+  {
+    "id": "teacher-statistics",
+    "group": "teacher",
+    "icon": "📊",
+    "color": "#5b8def",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "statistic",
+      "media",
+      "mediana",
+      "varianza",
+      "deviazione",
+      "campione",
+      "regressione",
+      "correlazion",
+      "probabilit",
+      "statistics",
+      "mean",
+      "variance",
+      "regression",
+      "sampling"
+    ]
+  },
+  {
+    "id": "teacher-psychology",
+    "group": "teacher",
+    "icon": "🧠",
+    "color": "#b36bff",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "psicologi",
+      "comportament",
+      "cognitiv",
+      "emozion",
+      "apprendiment",
+      "memoria",
+      "sviluppo",
+      "personalit",
+      "psychology",
+      "cognitive",
+      "emotion",
+      "behavior"
+    ]
+  },
+  {
+    "id": "teacher-engineering",
+    "group": "teacher",
+    "icon": "⚙️",
+    "color": "#e08a2e",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "ingegneri",
+      "meccanic",
+      "statica",
+      "dinamica",
+      "termodinamic",
+      "circuiti",
+      "resistenz materiali",
+      "engineering",
+      "mechanics",
+      "thermodynamics",
+      "statics",
+      "materials"
+    ]
+  },
+  {
+    "id": "teacher-environment",
+    "group": "teacher",
+    "icon": "🌍",
+    "color": "#2fa36b",
+    "tools": [
+      "now",
+      "web_research"
+    ],
+    "keywords": [
+      "ambient",
+      "ecolog",
+      "clima",
+      "riscaldamento globale",
+      "riciclo",
+      "biodiversit",
+      "energie rinnovabili",
+      "sostenibil",
+      "environment",
+      "climate",
+      "recycling",
+      "sustainab",
+      "biodiversity"
+    ]
+  }
+]

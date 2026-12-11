@@ -67,12 +67,13 @@ def _read(folder: Path, strict: bool) -> dict[str, dict]:
 
 def _library() -> dict[str, dict]:
     found = {}
-    for path in sorted(LIBRARY.glob("*.json")):
-        if path.stem == "categories":
-            continue
+    for path in sorted(LIBRARY.glob("*/*.json")):
+        category = path.parent.name
         group = json.loads(path.read_text(encoding="utf-8"))
+        if group.get("category") != category:
+            raise CatalogError("app_invalid")
         for app in group["apps"]:
-            if not IDENT.fullmatch(str(app.get("id", ""))) or app.get("category") != path.stem or app["id"] in found:
+            if not IDENT.fullmatch(str(app.get("id", ""))) or app.get("category") != category or app["id"] in found:
                 raise CatalogError("app_invalid")
             found[app["id"]] = _valid(app)
     return found

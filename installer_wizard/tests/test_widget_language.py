@@ -6,6 +6,7 @@ from pathlib import Path
 from agenti._widgets import manifests
 from agenti.desktop.desk import desk
 from agenti.desktop.manifest import REFRESH_MAX, REFRESH_MIN, clamp_refresh
+from agenti.desktop import bundle
 
 WIDGETS = Path(__file__).resolve().parent.parent / "widgets"
 LANGS = ("it", "en", "es", "fr")
@@ -38,7 +39,7 @@ class WidgetLanguageTest(unittest.TestCase):
     def test_used_keys_exist(self):
         common = set(dictionary("common", "it"))
         for folder in widget_dirs():
-            source = (folder / "widget.js").read_text(encoding="utf-8")
+            source = bundle.text(folder)
             keys = set(LITERAL.findall(source))
             for expr in TERNARY.findall(source):
                 keys.update(QUOTED.findall(expr.split("?", 1)[1]))

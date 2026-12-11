@@ -64,8 +64,9 @@ class CatalogTest(unittest.TestCase):
     def test_every_language_has_templates_and_skills(self):
         for lang in templates.LANGS:
             data = json.loads((templates.LANG_DIR / f"{lang}.json").read_text(encoding="utf-8"))
+            texts = templates._texts(lang)
             for tid in templates.SPECS:
-                block = data["templates"][tid]
+                block = texts[tid]
                 self.assertNotIn("name", block)
                 self.assertTrue(block["role"] and block["specialty"] and block["knowledge"], (lang, tid))
             for sid in skills.SKILLS:

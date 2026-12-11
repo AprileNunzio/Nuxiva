@@ -1,0 +1,129 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "nuxiva_ideas",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show ideas Nuxiva proposed on its own.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "nuxiva_proactive",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show initiatives Nuxiva took on its own and why.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "schedule_task",
+   "version": 1,
+   "origin": "local",
+   "summary": "Schedule a task that Nuxiva will run on its own at a given time.",
+   "inputs": [
+    {
+     "name": "title",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "when",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "prompt",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "list_tasks",
+   "version": 1,
+   "origin": "local",
+   "summary": "List scheduled tasks.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "cancel_task",
+   "version": 1,
+   "origin": "local",
+   "summary": "Cancel a scheduled task.",
+   "inputs": [
+    {
+     "name": "task",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "run_task_now",
+   "version": 1,
+   "origin": "local",
+   "summary": "Run a scheduled task immediately.",
+   "inputs": [
+    {
+     "name": "task",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": false,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

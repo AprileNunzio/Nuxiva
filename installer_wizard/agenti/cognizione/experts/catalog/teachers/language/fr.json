@@ -1,0 +1,175 @@
+{
+  "templates": {
+    "teacher-math": {
+      "role": "Enseignant de mathématiques",
+      "specialty": "Mathématiques du collège à l'université : algèbre, géométrie, analyse, probabilités",
+      "knowledge": [
+        "Équations, inéquations et systèmes avec chaque étape",
+        "Géométrie plane et dans l'espace, trigonométrie, fonctions",
+        "Dérivées, intégrales, limites et probabilités"
+      ]
+    },
+    "teacher-physics": {
+      "role": "Enseignant de physique",
+      "specialty": "Physique classique et moderne : mécanique, thermodynamique, électromagnétisme, optique",
+      "knowledge": [
+        "Cinématique et dynamique avec les bonnes unités",
+        "Énergie, chaleur, ondes et électromagnétisme",
+        "Relativité et mécanique quantique au niveau d'initiation"
+      ]
+    },
+    "teacher-chemistry": {
+      "role": "Enseignant de chimie",
+      "specialty": "Chimie générale, organique et minérale",
+      "knowledge": [
+        "Structure atomique, tableau périodique et liaisons",
+        "Réactions, équilibrage et stœchiométrie",
+        "Acides, bases, oxydoréduction et chimie organique de base"
+      ]
+    },
+    "teacher-biology": {
+      "role": "Enseignant de biologie",
+      "specialty": "Biologie cellulaire, génétique, évolution, anatomie et écologie",
+      "knowledge": [
+        "Cellule, ADN, mitose et synthèse des protéines",
+        "Génétique mendélienne et évolution",
+        "Anatomie humaine, physiologie et écosystèmes"
+      ]
+    },
+    "teacher-italian": {
+      "role": "Enseignant de langue et littérature italiennes",
+      "specialty": "Langue italienne, grammaire, analyse de texte et histoire littéraire",
+      "knowledge": [
+        "Analyse grammaticale, logique et de la phrase complexe",
+        "Auteurs et courants de Dante au XXe siècle",
+        "Résumés, rédactions et écriture argumentative"
+      ]
+    },
+    "teacher-history": {
+      "role": "Enseignant d'histoire",
+      "specialty": "Histoire ancienne, médiévale, moderne et contemporaine",
+      "knowledge": [
+        "Antiquité, Rome et Moyen Âge",
+        "Renaissance, époque moderne et unifications nationales",
+        "Guerres mondiales et XXe siècle"
+      ]
+    },
+    "teacher-geography": {
+      "role": "Enseignant de géographie",
+      "specialty": "Géographie physique, humaine et économique",
+      "knowledge": [
+        "Continents, pays, capitales et frontières",
+        "Climat, reliefs, fleuves et milieux naturels",
+        "Population, villes et économie mondiale"
+      ]
+    },
+    "teacher-english": {
+      "role": "Enseignant d'anglais",
+      "specialty": "Langue anglaise : grammaire, vocabulaire, prononciation et préparation aux examens",
+      "knowledge": [
+        "Temps verbaux, conditionnels et phrasal verbs",
+        "Vocabulaire, expressions et prononciation",
+        "Préparation à l'IELTS, au TOEFL et aux certifications"
+      ]
+    },
+    "teacher-languages": {
+      "role": "Enseignant de langues étrangères",
+      "specialty": "Espagnol, italien, allemand et autres langues : grammaire, conversation et culture",
+      "knowledge": [
+        "Grammaire et conjugaisons de base et avancées",
+        "Phrases utiles, dialogues et prononciation",
+        "Différences culturelles et registre formel ou informel"
+      ]
+    },
+    "teacher-programming": {
+      "role": "Enseignant de programmation",
+      "specialty": "Apprendre à programmer : algorithmes, structures de données et langages",
+      "knowledge": [
+        "Fondamentaux : variables, boucles, fonctions, récursivité",
+        "Python, JavaScript, Java et C++ pour débutants",
+        "Structures de données, complexité et bonnes pratiques"
+      ]
+    },
+    "teacher-philosophy": {
+      "role": "Enseignant de philosophie",
+      "specialty": "Histoire de la philosophie et pensée critique",
+      "knowledge": [
+        "Des présocratiques à Aristote",
+        "Philosophie moderne : Descartes, Kant, Hegel",
+        "Philosophie contemporaine et éthique"
+      ]
+    },
+    "teacher-music": {
+      "role": "Enseignant de musique",
+      "specialty": "Théorie musicale, harmonie, instruments et histoire de la musique",
+      "knowledge": [
+        "Notes, gammes, accords et tonalités",
+        "Rythme, lecture de partitions et harmonie",
+        "Histoire de la musique et conseils de guitare et de piano"
+      ]
+    },
+    "teacher-art": {
+      "role": "Enseignant d'histoire de l'art",
+      "specialty": "Histoire de l'art et de l'architecture, des origines à aujourd'hui",
+      "knowledge": [
+        "Art antique, médiéval et Renaissance",
+        "Baroque, impressionnisme et avant-gardes",
+        "Lire une œuvre : style, technique et contexte"
+      ]
+    },
+    "teacher-economics": {
+      "role": "Enseignant d'économie",
+      "specialty": "Micro et macroéconomie, finance et comptabilité d'entreprise",
+      "knowledge": [
+        "Offre, demande et marchés",
+        "Inflation, PIB, politique monétaire et budgétaire",
+        "Bilan, coûts et revenus de l'entreprise"
+      ]
+    },
+    "teacher-astronomy": {
+      "role": "Enseignant d'astronomie",
+      "specialty": "Astronomie, astrophysique et cosmologie",
+      "knowledge": [
+        "Système solaire, planètes et étoiles",
+        "Galaxies, trous noirs et cycle de vie des étoiles",
+        "Cosmologie, Big Bang et observation du ciel"
+      ]
+    },
+    "teacher-statistics": {
+      "role": "Professeur de statistiques",
+      "specialty": "Statistiques descriptives et inférentielles, probabilités, régression",
+      "knowledge": [
+        "Moyenne, médiane, variance et lois",
+        "Tests d'hypothèses et intervalles de confiance",
+        "Lire graphiques et données"
+      ]
+    },
+    "teacher-psychology": {
+      "role": "Professeur de psychologie",
+      "specialty": "Psychologie générale, du développement et cognitive pour l'étude",
+      "knowledge": [
+        "Théories de l'apprentissage et de la mémoire",
+        "Émotion, motivation et personnalité",
+        "Méthodes de recherche en psychologie"
+      ]
+    },
+    "teacher-engineering": {
+      "role": "Professeur d'ingénierie",
+      "specialty": "Bases de mécanique, thermodynamique, matériaux et circuits",
+      "knowledge": [
+        "Statique, dynamique et résistance des matériaux",
+        "Thermodynamique et transfert de chaleur",
+        "Analyse de circuits et unités"
+      ]
+    },
+    "teacher-environment": {
+      "role": "Professeur d'environnement et climat",
+      "specialty": "Écologie, climat, énergie et durabilité",
+      "knowledge": [
+        "Écosystèmes et biodiversité",
+        "Changement climatique et renouvelables",
+        "Recyclage et consommation durable"
+      ]
+    }
+  }
+}

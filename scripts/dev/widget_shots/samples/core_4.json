@@ -1,0 +1,212 @@
+{
+ "weather_warning": {
+  "level": "orange",
+  "place": "Napoli",
+  "items": [
+   {
+    "event": "Temporali",
+    "headline": "Allerta arancione per temporali forti",
+    "description": "Temporali intensi con grandine e forti raffiche di vento, possibili allagamenti locali nelle zone basse.",
+    "area": "Campania",
+    "onset": 1796303148,
+    "expires": 1796407548,
+    "rank": 2,
+    "color": "orange"
+   },
+   {
+    "event": "Vento",
+    "headline": "",
+    "description": "",
+    "area": "Campania",
+    "onset": 1796299548,
+    "expires": 1796342748,
+    "rank": 1,
+    "color": "yellow"
+   }
+  ]
+ },
+ "rain_soon": {
+  "level": "starts",
+  "minutes": 30,
+  "peak": 2.4,
+  "slots": [
+   0,
+   0.05,
+   1.2,
+   2.4,
+   1.8,
+   0.6,
+   0.2,
+   0
+  ],
+  "place": "Napoli",
+  "at": 1796299548
+ },
+ "charging_now": {
+  "level": "charging",
+  "items": [
+   {
+    "id": "binary_sensor.auto_charging",
+    "name": "Auto elettrica",
+    "pct": 64,
+    "since": 1796294323
+   },
+   {
+    "id": "binary_sensor.tel_charging",
+    "name": "Telefono",
+    "pct": 100,
+    "since": 1796292523
+   }
+  ]
+ },
+ "plant_care": {
+  "level": "thirsty",
+  "items": [
+   {
+    "id": "plant.basilico",
+    "name": "Basilico",
+    "issues": [
+     {
+      "kind": "moisture",
+      "way": "low"
+     }
+    ],
+    "moisture": 12,
+    "since": 1796279723
+   },
+   {
+    "id": "plant.ficus",
+    "name": "Ficus",
+    "issues": [
+     {
+      "kind": "brightness",
+      "way": "low"
+     },
+     {
+      "kind": "conductivity",
+      "way": "low"
+     }
+    ],
+    "moisture": 44,
+    "since": 1796209723
+   }
+  ]
+ },
+ "device_updates": {
+  "items": [
+   {
+    "id": "update.router",
+    "name": "Router di casa",
+    "installed": "7.57",
+    "latest": "7.62",
+    "progress": false,
+    "since": 1796290723
+   },
+   {
+    "id": "update.lampada",
+    "name": "Lampada salotto",
+    "installed": "1.2.0",
+    "latest": "1.3.1",
+    "progress": true,
+    "since": 1796259723
+   }
+  ],
+  "more": 0,
+  "older": 2
+ },
+ "moon_tonight": {
+  "level": "full",
+  "illumination": 99,
+  "age": 14.6,
+  "clear": true,
+  "next": "2026-12-19",
+  "place": "Napoli"
+ },
+ "water_flow": {
+  "level": "leak",
+  "night": true,
+  "items": [
+   {
+    "id": "sensor.acqua_flow",
+    "name": "Contatore acqua",
+    "flow": 0.8,
+    "running": 1500,
+    "litres": 20
+   }
+  ]
+ },
+ "devices_offline": {
+  "level": "critical",
+  "items": [
+   {
+    "id": "binary_sensor.fumo_cucina",
+    "name": "Rilevatore fumo cucina",
+    "domain": "binary_sensor",
+    "class": "smoke",
+    "critical": true,
+    "since": 1796296484
+   },
+   {
+    "id": "camera.giardino",
+    "name": "Telecamera giardino",
+    "domain": "camera",
+    "class": "",
+    "critical": false,
+    "since": 1796298584
+   }
+  ],
+  "more": 0
+ },
+ "awning_weather": {
+  "level": "rain",
+  "items": [
+   {
+    "id": "cover.tenda_terrazzo",
+    "name": "Tenda terrazzo",
+    "can_close": true
+   }
+  ]
+ },
+ "room_temperature": {
+  "level": "cold",
+  "rooms": [
+   {
+    "area": "Studio",
+    "temp": 15.8,
+    "state": "cold",
+    "climate": "climate.studio"
+   },
+   {
+    "area": "Mansarda",
+    "temp": 29.1,
+    "state": "hot",
+    "climate": ""
+   }
+  ]
+ },
+ "left_on": {
+  "level": "away",
+  "left": 1796301304,
+  "items": [
+   {
+    "id": "light.cucina",
+    "name": "Cucina",
+    "kind": "light",
+    "can_off": true
+   },
+   {
+    "id": "light.bagno",
+    "name": "Bagno",
+    "kind": "light",
+    "can_off": true
+   },
+   {
+    "id": "media_player.tv",
+    "name": "TV salotto",
+    "kind": "media_player",
+    "can_off": true
+   }
+  ],
+  "more": 0
+ }
+}

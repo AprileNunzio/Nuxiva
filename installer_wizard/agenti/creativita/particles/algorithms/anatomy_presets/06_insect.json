@@ -1,0 +1,89 @@
+[
+ {
+  "roots": [
+   "ragno",
+   "ragni",
+   "spider*",
+   "scorpion*",
+   "granchio",
+   "granchi",
+   "crab*",
+   "aragosta",
+   "lobster"
+  ],
+  "anatomy": {
+   "plan": "insect",
+   "size": 1.0,
+   "build": 1.2,
+   "head": 0.7,
+   "pairs": 4,
+   "legs": 1.3,
+   "leg_thick": 1.4,
+   "wings": 0.0,
+   "theme": "microscopic"
+  }
+ },
+ {
+  "roots": [
+   "farfall*",
+   "butterfl*",
+   "falena",
+   "moth*",
+   "libellula",
+   "dragonfl*"
+  ],
+  "anatomy": {
+   "plan": "insect",
+   "size": 1.0,
+   "build": 0.5,
+   "head": 0.7,
+   "pairs": 3,
+   "legs": 0.6,
+   "wings": 2.4,
+   "horns": 1.0,
+   "theme": "celestial"
+  }
+ },
+ {
+  "roots": [
+   "ape",
+   "api",
+   "bee",
+   "bees",
+   "vespa",
+   "vespe",
+   "wasp*",
+   "mosca",
+   "mosche",
+   "fly",
+   "flies",
+   "zanzara",
+   "mosquito*",
+   "insett*",
+   "insect*",
+   "formica",
+   "formiche",
+   "ant",
+   "ants",
+   "coccinella",
+   "ladybug*",
+   "scarabeo",
+   "beetle*",
+   "grillo",
+   "cricket*",
+   "cavalletta",
+   "grasshopper*"
+  ],
+  "anatomy": {
+   "plan": "insect",
+   "size": 1.0,
+   "build": 1.0,
+   "head": 0.8,
+   "pairs": 3,
+   "legs": 1.0,
+   "wings": 1.2,
+   "horns": 0.8,
+   "theme": "fauna"
+  }
+ }
+]

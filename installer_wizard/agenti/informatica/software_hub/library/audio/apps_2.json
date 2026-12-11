@@ -1,0 +1,88 @@
+{
+ "category": "audio",
+ "apps": [
+  {
+   "id": "qtractor",
+   "name": "Qtractor",
+   "category": "audio",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://qtractor.org",
+   "summary": "Sequencer audio e MIDI multitraccia",
+   "guide": "Interattivo; plugin LV2, LADSPA, VST.",
+   "requires": {
+    "disk_mb": 315,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "qtractor"
+   },
+   "binary": "qtractor",
+   "dependencies": [
+    "jackd"
+   ]
+  },
+  {
+   "id": "rosegarden",
+   "name": "Rosegarden",
+   "category": "audio",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.rosegardenmusic.com",
+   "summary": "Sequencer MIDI e notazione",
+   "guide": "Interattivo; MIDI e audio.",
+   "requires": {
+    "disk_mb": 285,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "rosegarden"
+   },
+   "binary": "rosegarden",
+   "dependencies": [
+    "flac",
+    "sndfile-programs"
+   ]
+  },
+  {
+   "id": "sox",
+   "name": "SoX",
+   "category": "audio",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://sox.sourceforge.net",
+   "summary": "Conversione ed effetti audio da riga di comando",
+   "guide": "sox in.wav out.mp3 gain -n -3 reverb; sox in.wav -n stat per statistiche; spectrogram -o s.png.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "sox"
+   },
+   "binary": "sox",
+   "dependencies": []
+  },
+  {
+   "id": "timidity",
+   "name": "TiMidity++",
+   "category": "audio",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://timidity.sourceforge.net",
+   "summary": "Sintetizzatore MIDI software",
+   "guide": "timidity brano.mid -Ow -o out.wav.",
+   "requires": {
+    "disk_mb": 10,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "timidity"
+   },
+   "binary": "timidity",
+   "dependencies": [
+    "lsb-base"
+   ]
+  }
+ ]
+}

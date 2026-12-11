@@ -1,0 +1,33 @@
+{
+  "dictionary": {
+    "id_new": "Nouvelle identité",
+    "id_to_identify": "Visages à identifier ({n})",
+    "id_fields_filled": "champs remplis",
+    "id_card_vitals": "Signes vitaux",
+    "id_metrics": "{n} paramètres",
+    "id_recovery": "Récupération {n}/100",
+    "id_vitals_hint": "Google Health, bracelets et téléphone",
+    "id_entries": "Relevés : {n}",
+    "id_visits": "Visites : {n}",
+    "id_habits_hint": "Horaires et routines appris",
+    "id_face_hint": "Qualité de la reconnaissance du visage",
+    "id_voice_hint": "Empreinte vocale et voix de réponse",
+    "id_permissions_hint": "Rôle, zones et horaires autorisés",
+    "id_linked": "Liés : {n}",
+    "id_connectors_hint": "Comptes et services personnels",
+    "id_card_knowledge": "Souvenirs et connaissances",
+    "id_memories": "Éléments : {n}",
+    "id_knowledge_hint": "Ce que {assistant} a appris sur cette personne",
+    "id_group_wellbeing": "Bien-être",
+    "id_group_identity": "Profil",
+    "id_group_life": "Vie quotidienne",
+    "id_group_biometrics": "Biométrie",
+    "id_group_access": "Accès et liaisons",
+    "id_group_knowledge": "Connaissances",
+    "id_breadcrumb": "Chemin",
+    "id_back_person": "Retour à {name}",
+    "id_back_all": "Toutes les identités",
+    "id_known_since": "connue depuis {when}",
+    "id_auto_hint": "{assistant} ajoute de lui-même à cette fiche ce qu'il apprend sur cette personne : souvenirs, goûts, habitudes, humeurs et signes vitaux lui restent associés dans le temps."
+  }
+}

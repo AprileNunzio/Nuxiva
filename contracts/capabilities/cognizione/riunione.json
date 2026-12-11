@@ -1,0 +1,170 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "agent_nuovo",
+   "version": 1,
+   "origin": "local",
+   "summary": "Create a new agent with the standard structure.",
+   "inputs": [
+    {
+     "name": "id",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "category",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "description",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "capabilities",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "nouns",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "phrases",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "motive",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "meeting_run",
+   "version": 1,
+   "origin": "local",
+   "summary": "Run a meeting of expert agents chaired by the CEO: positions, reasoning, calculations, objections and a decision backed by evidence.",
+   "inputs": [
+    {
+     "name": "topic",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "experts",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "rounds",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "meeting_hold",
+   "version": 1,
+   "origin": "local",
+   "summary": "The CEO picks the experts a project needs and holds a meeting with them: reasoning, calculations, objections, answers and a decision with evidence.",
+   "inputs": [
+    {
+     "name": "topic",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "rounds",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "meeting_minutes",
+   "version": 1,
+   "origin": "local",
+   "summary": "Read the minutes of a past meeting or list the most recent ones.",
+   "inputs": [
+    {
+     "name": "meeting_id",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "project_build",
+   "version": 1,
+   "origin": "local",
+   "summary": "The CEO breaks a complex project into subsystems, picks the experts for each, holds a meeting with calculations and a decision, then summarises decisions, interfaces, open issues and missing disciplines.",
+   "inputs": [
+    {
+     "name": "topic",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "rounds",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

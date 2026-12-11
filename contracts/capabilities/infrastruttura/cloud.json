@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "cloud_catalog",
+   "version": 1,
+   "origin": "local",
+   "summary": "List cloud language model providers and available models.",
+   "inputs": [
+    {
+     "name": "provider",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

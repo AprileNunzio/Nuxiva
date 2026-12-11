@@ -1,0 +1,48 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "red_alert",
+   "version": 1,
+   "origin": "local",
+   "summary": "Flash every home light red and repeat an urgent spoken alert.",
+   "inputs": [
+    {
+     "name": "message",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "seconds",
+     "ty": "number",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "stop_red_alert",
+   "version": 1,
+   "origin": "local",
+   "summary": "Stop the red alert and restore the previous light state.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

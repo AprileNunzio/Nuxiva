@@ -10,6 +10,7 @@ from agenti.desktop import sources
 from agenti.desktop.manifest import TONES
 from agenti.desktop.desk import Desk
 from state import store
+from agenti.desktop import bundle
 
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u26FF]")
 REGEX_LINE = re.compile(r"/u\b")
@@ -23,13 +24,13 @@ class ManifestTest(unittest.TestCase):
                 data = json.loads(path.read_text(encoding="utf-8"))
                 self.assertIn(data.get("tone", "cyan"), TONES)
                 self.assertIsInstance(data.get("essential", False), bool)
-                script = (path.parent / "widget.js").read_text(encoding="utf-8")
+                script = bundle.text(path.parent)
                 self.assertNotIn(OLD_NAME, script.lower())
                 self.assertNotIn("#0f172a", script)
 
     def test_widget_scripts_use_vector_icons_not_emoji(self):
-        offenders = [p.parent.name for p in (m.parent / "widget.js" for m, _ in manifests(WIDGETS_DIR))
-                     if any(EMOJI.search(line) and not REGEX_LINE.search(line) for line in p.read_text(encoding="utf-8").splitlines())]
+        offenders = [m.parent.name for m, _ in manifests(WIDGETS_DIR)
+                     if any(EMOJI.search(line) and not REGEX_LINE.search(line) for line in bundle.text(m.parent).splitlines())]
         self.assertEqual(offenders, [])
 
     def test_desk_publishes_tone_and_essential(self):

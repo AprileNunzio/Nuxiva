@@ -1,0 +1,29 @@
+{
+  "dictionary": {
+    "flow_title": "FLUX COGNITIF COMPLET",
+    "flow_sub": "Parcours reconstruit de A à Z · décisions · jury · agents · boucles · retours",
+    "flow_stop": "Interrompre",
+    "flow_stop_audio": "Arrêter l’audio",
+    "flow_stop_retry": "Réessayer",
+    "flow_state_cancelled": "interrompu",
+    "flow_running": "en cours",
+    "flow_badge_ok": "✓ SUCCÈS",
+    "flow_badge_fail": "✕ ÉCHEC / NOUVEL ESSAI",
+    "flow_badge_running": "⌁ EN COURS",
+    "flow_badge_skip": "IGNORÉ",
+    "flow_no_detail": "Aucun détail supplémentaire pour cette étape.",
+    "flow_timing": "Début : {{start}} | Fin : {{end}}",
+    "flow_question": "Question",
+    "flow_empty_title": "Aucun parcours enregistré pour l'instant.",
+    "flow_empty_text": "Posez une question à {{assistant}} depuis le dock : le graphe se construit en temps réel et montre mémoire, lois, verdicts de consensus, boucles ReAct et retours.",
+    "flow_waiting": "En attente de demandes",
+    "flow_phase": "Phase {{n}}",
+    "flow_state": "État :",
+    "flow_state_running": "en cours",
+    "flow_state_failed": "échoué",
+    "flow_state_done": "terminé",
+    "flow_agent": "Agent :",
+    "flow_steps": "Étapes :",
+    "flow_time": "Durée :"
+  }
+}

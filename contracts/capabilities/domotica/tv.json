@@ -1,0 +1,188 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "tv_list_channels",
+   "version": 1,
+   "origin": "local",
+   "summary": "List or search available TV and IPTV channels.",
+   "inputs": [
+    {
+     "name": "query",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "group",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "favorite_only",
+     "ty": "bool",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "tv_play_channel",
+   "version": 1,
+   "origin": "local",
+   "summary": "Play a TV or IPTV channel on a screen or device.",
+   "inputs": [
+    {
+     "name": "channel",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "target",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "tv_get_epg",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show the program guide for a TV channel.",
+   "inputs": [
+    {
+     "name": "channel",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "tv_list_tuners",
+   "version": 1,
+   "origin": "local",
+   "summary": "List detected and configured TV tuners.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "tv_add_tuner",
+   "version": 1,
+   "origin": "local",
+   "summary": "Add a TV tuner or source.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "tuner_type",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "device",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "frequency_band",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "tv_scan_tuner",
+   "version": 1,
+   "origin": "local",
+   "summary": "Scan frequencies on a TV tuner to find channels.",
+   "inputs": [
+    {
+     "name": "tuner_id",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "tv_set_vpn_policy",
+   "version": 1,
+   "origin": "local",
+   "summary": "Require a VPN for all IPTV streams.",
+   "inputs": [
+    {
+     "name": "vpn_required",
+     "ty": "bool",
+     "required": true
+    },
+    {
+     "name": "vpn_profile",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

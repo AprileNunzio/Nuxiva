@@ -1,0 +1,344 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "spatial_hud_status",
+   "version": 1,
+   "origin": "local",
+   "summary": "Read the state of the 3D spatial gesture display.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "spatial_hud_set_mode",
+   "version": 1,
+   "origin": "local",
+   "summary": "Turn the 3D spatial gesture display on or off.",
+   "inputs": [
+    {
+     "name": "enabled",
+     "ty": "bool",
+     "required": false
+    },
+    {
+     "name": "auto_close_s",
+     "ty": "number",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "spatial_hud_set_shape",
+   "version": 1,
+   "origin": "local",
+   "summary": "Set the holographic 3D shape of the gesture display.",
+   "inputs": [
+    {
+     "name": "shape",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "spatial_hud_generate_object",
+   "version": 1,
+   "origin": "local",
+   "summary": "Generate any requested 3D object in real time.",
+   "inputs": [
+    {
+     "name": "subject",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "fidelity",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical",
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "spatial_hud_set_fidelity",
+   "version": 1,
+   "origin": "local",
+   "summary": "Change the render quality of the current 3D object.",
+   "inputs": [
+    {
+     "name": "fidelity",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "spatial_hud_bind_gesture_action",
+   "version": 1,
+   "origin": "local",
+   "summary": "Bind a spatial gesture to an action.",
+   "inputs": [
+    {
+     "name": "gesture",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "action",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "holo_bom",
+   "version": 1,
+   "origin": "local",
+   "summary": "List the parts of the shown holographic object as a bill of materials: group, shape, quantity and estimated size in millimetres, never engineering data.",
+   "inputs": [
+    {
+     "name": "extent_mm",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "holo_look",
+   "version": 1,
+   "origin": "local",
+   "summary": "Look through the webcam at the object the person holds and say what it is with a confidence level and what is unclear; the image is never stored.",
+   "inputs": [
+    {
+     "name": "lang",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read",
+    "send_external"
+   ],
+   "reversible": false,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "holo_recreate",
+   "version": 1,
+   "origin": "local",
+   "summary": "Recreate as a holographic prototype the last object recognised by holo_look: exterior faithful to what was seen, interiors as declared hypotheses.",
+   "inputs": [
+    {
+     "name": "lang",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "holo_export_3mf",
+   "version": 1,
+   "origin": "local",
+   "summary": "Export the shown holographic object as a coloured 3MF file in millimetres for a slicer; hypothesis-only parts are left out unless asked; it never prints.",
+   "inputs": [
+    {
+     "name": "extent_mm",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "include_hypothesis",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "holo_export_step",
+   "version": 1,
+   "origin": "local",
+   "summary": "Export the shown holographic object as a STEP file of closed solids in millimetres for CAD programs; hypothesis-only parts are left out unless asked.",
+   "inputs": [
+    {
+     "name": "extent_mm",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "include_hypothesis",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "holo_show",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show the requested object or concept on the display as an interactive 3D hologram, choosing between a ready model, an exact scene or a fresh design.",
+   "inputs": [
+    {
+     "name": "subject",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "mode",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "lang",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "holo_view",
+   "version": 1,
+   "origin": "local",
+   "summary": "Move the view of the shown hologram: zoom, rotate, explode, collapse, animate, freeze or reset.",
+   "inputs": [
+    {
+     "name": "command",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "holo_mode",
+   "version": 1,
+   "origin": "local",
+   "summary": "Change the mode of the shown hologram: particles, realistic or anatomy with inner layers.",
+   "inputs": [
+    {
+     "name": "mode",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

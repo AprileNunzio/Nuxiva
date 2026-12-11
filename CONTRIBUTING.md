@@ -63,7 +63,7 @@ These rules are enforced in review and, where possible, by CI.
 | :--- | :--- |
 | **Clean architecture** | Business logic is isolated from frameworks, transport and infrastructure. One module, one responsibility: `api.py` holds routes only, logic lives in dedicated modules. |
 | **No comments, no docstrings** | The code must explain itself through expressive names, small functions and type hints. |
-| **500 lines at most per file** | Applies to every code file; split by responsibility. The README is the only exception. |
+| **500 lines at most per file** | Applies to every tracked text file: code, JSON, data, translations, HTML, CSS and scripts. Split by feature (catalogues become folders of fragments). Only generated files, lockfiles, the single-file installer and tool-managed catalogues listed with a reason in `scripts/ci/line_limit_exempt.txt` are exempt. |
 | **Feature-based layout** | Everything about a capability lives in `features/<id>/`. Shared code goes in `backend/` only if the supervisor needs it. |
 | **Zero trust** | Every endpoint, RPC call, tool argument and file path is authenticated and validated: types, ranges, sizes, allowed values, path containment. Prevent the OWASP Top 10 classes (injection, broken access control, cryptographic failures, SSRF, unsafe deserialization). |
 | **Errors** | Fail loudly with a clear message; never silence exceptions. User-facing messages are in Italian. |

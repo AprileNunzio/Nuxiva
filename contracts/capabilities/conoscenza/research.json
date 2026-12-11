@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "web_research",
+   "version": 1,
+   "origin": "local",
+   "summary": "Search the internet for recent facts from reliable sources.",
+   "inputs": [
+    {
+     "name": "question",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "days",
+     "ty": "number",
+     "required": false
+    },
+    {
+     "name": "limit",
+     "ty": "number",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

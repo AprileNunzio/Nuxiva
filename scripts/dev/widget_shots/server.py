@@ -12,16 +12,25 @@ WIZARD = ROOT / "installer_wizard"
 sys.path[:0] = [str(WIZARD), str(WIZARD / "backend")]
 
 from agenti._widgets import manifests
+from agenti.desktop import bundle
 from agenti.desktop.manifest import normalize, TONES
 from agenti.locale.colocated.api import resolver
 from agenti.locale.colocated.domain import Locale, Scope
 from config import UI_LANGUAGES, WIDGETS_DIR
 
 WEB = WIZARD / "web"
-SAMPLES = json.loads((HERE / "samples.json").read_text(encoding="utf-8"))
-_FAMILY = HERE / "samples_family.json"
-if _FAMILY.exists():
-    SAMPLES.update(json.loads(_FAMILY.read_text(encoding="utf-8")))
+def _samples() -> dict:
+    merged: dict = {}
+    for path in sorted((HERE / "samples").glob("*.json")):
+        part = json.loads(path.read_text(encoding="utf-8"))
+        clash = merged.keys() & part.keys()
+        if clash:
+            raise ValueError(f"duplicate widget sample {sorted(clash)[0]} in {path.name}")
+        merged.update(part)
+    return merged
+
+
+SAMPLES = _samples()
 EPOCH = 1763000000
 
 
@@ -97,7 +106,12 @@ class Handler(BaseHTTPRequestHandler):
             self.file(WEB.joinpath(*parts[1:]))
         elif len(parts) == 3 and parts[0] == "widgets" and parts[2] in FILES:
             found = {p.parent.name: p.parent for p, _ in manifests(WIDGETS_DIR)}
-            self.file(found[parts[1]] / parts[2]) if parts[1] in found else self.send(404, b"nf", "text/plain")
+            if parts[1] not in found:
+                self.send(404, b"nf", "text/plain")
+            elif parts[2] == bundle.ENTRY:
+                self.send(200, bundle.script(found[parts[1]]) or b"", "application/javascript")
+            else:
+                self.file(found[parts[1]] / parts[2])
         elif url.path == "/api/i18n/bundle":
             try:
                 result = resolver.resolve(Scope.parse(q["scope"][0]), Locale.parse(q["locale"][0], frozenset(UI_LANGUAGES)))

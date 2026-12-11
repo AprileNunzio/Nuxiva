@@ -1,0 +1,12 @@
+{
+ "identity": {
+  "code": "493670",
+  "code_two": "380443",
+  "fingerprint": "FE81-2C12-F3AB",
+  "fingerprint_two": "DBC2-9825-1C51"
+ },
+ "keys": {
+  "one": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+  "two": "fd1724385aa0c75b64fb78cd602fa1d991fdebf76b13c58ed702eac835e9f618"
+ }
+}

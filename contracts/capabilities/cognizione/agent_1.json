@@ -1,0 +1,471 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "send_email",
+   "version": 1,
+   "origin": "local",
+   "summary": "Send an email with optional file attachments.",
+   "inputs": [
+    {
+     "name": "to",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "subject",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "body",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "attachments",
+     "ty": "json",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "send_external"
+   ],
+   "reversible": false,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "share_folder",
+   "version": 1,
+   "origin": "local",
+   "summary": "Create or verify an SMB shared folder on the home network.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "create_site",
+   "version": 1,
+   "origin": "local",
+   "summary": "Create and publish a complete website on the home network.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write",
+    "send_external"
+   ],
+   "reversible": false,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "copy_to_share",
+   "version": 1,
+   "origin": "local",
+   "summary": "Copy a file or folder into an SMB share.",
+   "inputs": [
+    {
+     "name": "path",
+     "ty": "file",
+     "required": true
+    },
+    {
+     "name": "share",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "find_contact",
+   "version": 1,
+   "origin": "local",
+   "summary": "Look up a person in the contact book and return their addresses.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "list_widgets",
+   "version": 1,
+   "origin": "local",
+   "summary": "List available and open widgets with their screens.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "show_widget",
+   "version": 1,
+   "origin": "local",
+   "summary": "Open a widget on the display.",
+   "inputs": [
+    {
+     "name": "id",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "data",
+     "ty": "json",
+     "required": false
+    },
+    {
+     "name": "seconds",
+     "ty": "number",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "show_image",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show an image or photo from an https address on the display, sanitized by the server.",
+   "inputs": [
+    {
+     "name": "url",
+     "ty": "url",
+     "required": true
+    },
+    {
+     "name": "caption",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "show_gallery",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show a gallery of photos from https addresses on the display.",
+   "inputs": [
+    {
+     "name": "urls",
+     "ty": "json",
+     "required": true
+    },
+    {
+     "name": "caption",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "show_web",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show a web page in reading view on the display, text only without scripts.",
+   "inputs": [
+    {
+     "name": "url",
+     "ty": "url",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "show_feed",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show the latest headlines of an RSS or Atom feed on the display.",
+   "inputs": [
+    {
+     "name": "url",
+     "ty": "url",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "hide_widget",
+   "version": 1,
+   "origin": "local",
+   "summary": "Close a widget.",
+   "inputs": [
+    {
+     "name": "id",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "move_widget",
+   "version": 1,
+   "origin": "local",
+   "summary": "Move a widget to another screen.",
+   "inputs": [
+    {
+     "name": "id",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "screen",
+     "ty": "number",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "avatar",
+   "version": 1,
+   "origin": "local",
+   "summary": "Command the 3D avatar actions, expressions and accessories.",
+   "inputs": [
+    {
+     "name": "action",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "express",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "shot",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "accessory",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "state",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "color",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "avatar_catalog",
+   "version": 1,
+   "origin": "local",
+   "summary": "List avatar actions, expressions, shots and accessories.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "create_3d",
+   "version": 1,
+   "origin": "local",
+   "summary": "Design a 3D object and show it.",
+   "inputs": [
+    {
+     "name": "subject",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write",
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "list_models",
+   "version": 1,
+   "origin": "local",
+   "summary": "List saved 3D models.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "show_model",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show a saved 3D model.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "now",
+   "version": 1,
+   "origin": "local",
+   "summary": "Give the current date and time.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

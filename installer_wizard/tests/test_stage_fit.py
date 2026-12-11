@@ -1,6 +1,7 @@
 import re
 import unittest
 from pathlib import Path
+from tests.language_bundle import dictionary
 
 WEB = Path(__file__).resolve().parents[1] / "web" / "display"
 
@@ -44,13 +45,12 @@ class StageFitTest(unittest.TestCase):
 
 class WeatherWidgetsTest(unittest.TestCase):
     def test_every_weather_text_key_exists_in_four_languages(self):
-        import json
         used = set()
         for name in ("weather.js", "weather_hourly.js", "weather_widgets.js"):
             used |= set(re.findall(r'\bt\("(wx_[a-z0-9_]+)"', (WEB / name).read_text(encoding="utf-8")))
         self.assertGreater(len(used), 30)
         for code in ("it", "en", "fr", "es"):
-            words = json.loads((WEB / "language" / f"{code}.json").read_text(encoding="utf-8"))["dictionary"]
+            words = dictionary(WEB / "language" / f"{code}.json")
             missing = sorted(k for k in used if k not in words)
             self.assertEqual(missing, [], code)
             for kind in ("storm", "snow", "umbrella", "wind", "heat", "frost", "uv", "fog", "warmer", "colder", "same", "rain_soon", "rain_stops", "raining"):

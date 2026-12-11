@@ -1,0 +1,25 @@
+{
+  "dictionary": {
+    "house_description": "Chronological log and predictive habit foresight",
+    "house_unreachable": "Server unreachable",
+    "house_on": "On",
+    "house_off": "Off",
+    "house_analyse": "Analyse now",
+    "house_found": "{n} new habits found",
+    "house_stat_state": "Learning",
+    "house_stat_events": "Events observed",
+    "house_stat_proposals": "Open proposals",
+    "house_stat_foresight_hits": "Correct predictions",
+    "house_proposals_title": "Suggested automations",
+    "house_proposals_empty": "No proposals: Nuxiva makes one when it spots a habit.",
+    "house_accept": "Create the automation",
+    "house_snooze": "Later",
+    "house_reject": "Not for me",
+    "house_evidence": "Seen {support} of {observed} times · confidence {confidence}%",
+    "house_closed": "{n} proposals already handled",
+    "house_foresight_title": "What Nuxiva expects",
+    "house_foresight_empty": "No predictions right now.",
+    "house_anomalies_title": "Unusual situations",
+    "house_anomalies_empty": "Nothing unusual has been noticed."
+  }
+}

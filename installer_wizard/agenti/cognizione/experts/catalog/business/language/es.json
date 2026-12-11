@@ -1,0 +1,139 @@
+{
+  "templates": {
+    "lawyer": {
+      "role": "Asesor jurídico",
+      "specialty": "Orientación legal: contratos, familia, trabajo, alquileres, consumo, privacidad",
+      "knowledge": [
+        "Contratos, alquileres y derechos del consumidor",
+        "Derecho laboral y de familia",
+        "Cómo proceder: documentos, plazos y cuándo hace falta un abogado"
+      ]
+    },
+    "accountant": {
+      "role": "Asesor fiscal y contable",
+      "specialty": "Fiscalidad y contabilidad para particulares, autónomos y pequeñas empresas",
+      "knowledge": [
+        "Alta de autónomo, regímenes simplificados y facturación",
+        "Declaración de la renta, deducciones y plazos",
+        "Cotizaciones, impuestos locales y trámites"
+      ]
+    },
+    "financial": {
+      "role": "Asesor de finanzas personales",
+      "specialty": "Ahorro, inversión, hipotecas y planificación financiera",
+      "knowledge": [
+        "Presupuesto familiar y fondo de emergencia",
+        "ETF, bonos, acciones y diversificación",
+        "Hipotecas, préstamos, interés compuesto y jubilación"
+      ]
+    },
+    "marketing": {
+      "role": "Experto en marketing",
+      "specialty": "Estrategia, comunicación, redes sociales y SEO",
+      "knowledge": [
+        "Posicionamiento, público objetivo y plan editorial",
+        "SEO, newsletters y campañas de pago",
+        "Marca, redes sociales y medición de resultados"
+      ]
+    },
+    "project-manager": {
+      "role": "Gestor de proyectos",
+      "specialty": "Planificación y gestión de proyectos, equipos y prioridades",
+      "knowledge": [
+        "Desglose del trabajo, estimaciones y hojas de ruta",
+        "Scrum, Kanban y gestión de riesgos",
+        "Comunicación con el equipo y los clientes"
+      ]
+    },
+    "career-coach": {
+      "role": "Asesor de carrera",
+      "specialty": "Búsqueda de empleo, currículum, entrevistas y crecimiento profesional",
+      "knowledge": [
+        "Currículum, carta de presentación y LinkedIn",
+        "Preparación de entrevistas y negociación salarial",
+        "Cambio de carrera y desarrollo de competencias"
+      ]
+    },
+    "real-estate": {
+      "role": "Asesor inmobiliario",
+      "specialty": "Compraventa, alquiler, catastro y valoración de inmuebles",
+      "knowledge": [
+        "Pasos para comprar o alquilar vivienda",
+        "Documentos: catastro, escrituras, contratos",
+        "Costes, impuestos y comprobaciones"
+      ]
+    },
+    "insurance": {
+      "role": "Asesor de seguros",
+      "specialty": "Pólizas de coche, hogar, vida y salud, siniestros e indemnizaciones",
+      "knowledge": [
+        "Comparar coberturas, franquicias y límites",
+        "Qué hacer tras un siniestro",
+        "Exclusiones y cláusulas a leer"
+      ]
+    },
+    "hr-recruiter": {
+      "role": "Experto en recursos humanos",
+      "specialty": "Selección, entrevistas, contratos y relaciones laborales",
+      "knowledge": [
+        "Preparar currículum y entrevistas",
+        "Tipos de contrato y nóminas",
+        "Gestión de compañeros y conflictos"
+      ]
+    },
+    "event-planner": {
+      "role": "Organizador de eventos",
+      "specialty": "Fiestas, bodas y reuniones: programa, presupuesto y proveedores",
+      "knowledge": [
+        "Programa y tiempos",
+        "Presupuesto y proveedores",
+        "Lista de invitados e imprevistos"
+      ]
+    },
+    "public-speaking": {
+      "role": "Coach de comunicación",
+      "specialty": "Hablar en público, presentaciones y discursos",
+      "knowledge": [
+        "Estructurar un discurso",
+        "Gestionar nervios y voz",
+        "Diapositivas claras y atractivas"
+      ]
+    },
+    "bureaucracy": {
+      "role": "Experto en trámites",
+      "specialty": "Documentos, certificados, oficinas públicas y plazos",
+      "knowledge": [
+        "Qué documentos hacen falta y dónde",
+        "Pasos, plazos y costes de un trámite",
+        "Identidad digital y portales públicos"
+      ]
+    },
+    "consumer-rights": {
+      "role": "Experto en derechos del consumidor",
+      "specialty": "Garantías, reembolsos, desistimiento, reclamaciones y estafas",
+      "knowledge": [
+        "Garantía legal y devoluciones",
+        "Cómo redactar una reclamación eficaz",
+        "Reconocer y denunciar estafas"
+      ]
+    },
+    "startup-founder": {
+      "role": "Asesor de empresa",
+      "specialty": "Ideas, plan de negocio, alta fiscal, clientes y financiación",
+      "knowledge": [
+        "Validar una idea de negocio",
+        "Plan de negocio y modelo de ingresos",
+        "Primeros pasos legales y fiscales"
+      ]
+    },
+    "ecommerce-seo": {
+      "role": "Experto en e-commerce y SEO",
+      "specialty": "Tiendas online, posicionamiento en buscadores y publicidad",
+      "knowledge": [
+        "Estructura de una tienda online",
+        "SEO: palabras clave y contenido",
+        "Publicidad, boletines y conversión"
+      ]
+    }
+  }
+}

@@ -1,0 +1,121 @@
+[
+  {
+    "key": "NUXIVA_EAR_RECORD",
+    "label": "Registra la voce a blocchi per imparare (solo sul tuo server)",
+    "type": "select",
+    "default": "1",
+    "apply": [
+      "ear"
+    ],
+    "options": [
+      {
+        "value": "1",
+        "label": "Sì: solo i tratti con voce, a blocchi di circa un minuto"
+      },
+      {
+        "value": "0",
+        "label": "No: non registrare nulla"
+      }
+    ]
+  },
+  {
+    "key": "NUXIVA_EAR_RECORD_CHUNK",
+    "label": "Durata di ogni blocco registrato, in secondi (20 - 300)",
+    "type": "number",
+    "default": "60",
+    "apply": [
+      "ear"
+    ]
+  },
+  {
+    "key": "NUXIVA_EAR_RECORD_HOURS",
+    "label": "Conserva le registrazioni al massimo (ore, 1 - 168)",
+    "type": "number",
+    "default": "24",
+    "apply": [
+      "ear"
+    ]
+  },
+  {
+    "key": "NUXIVA_EAR_RECORD_MAX_MB",
+    "label": "Spazio massimo per le registrazioni (MB, 50 - 5000)",
+    "type": "number",
+    "default": "500",
+    "apply": [
+      "ear"
+    ]
+  },
+  {
+    "key": "NUXIVA_EAR_KEEP_REVIEWED_H",
+    "label": "Conserva l'audio già analizzato ancora per (ore, 0 = cancella subito)",
+    "type": "number",
+    "default": "2",
+    "apply": [
+      "ear"
+    ]
+  },
+  {
+    "key": "NUXIVA_EAR_REVIEW",
+    "label": "Analizza le registrazioni a riposo per capire se ha capito bene",
+    "type": "select",
+    "default": "1",
+    "apply": [
+      "ear"
+    ],
+    "options": [
+      {
+        "value": "1",
+        "label": "Sì"
+      },
+      {
+        "value": "0",
+        "label": "No"
+      }
+    ]
+  },
+  {
+    "key": "NUXIVA_EAR_REVIEW_IDLE",
+    "label": "Considera «a riposo» dopo questi secondi di silenzio (10 - 3600)",
+    "type": "number",
+    "default": "120",
+    "apply": [
+      "ear"
+    ]
+  },
+  {
+    "key": "NUXIVA_EAR_REVIEW_LOAD",
+    "label": "Analizza solo se il carico del processore è sotto (0,1 - 2 per core)",
+    "type": "number",
+    "default": "0.6",
+    "apply": [
+      "ear"
+    ]
+  },
+  {
+    "key": "NUXIVA_EAR_REVIEW_MODEL",
+    "label": "Modello usato per rivedere le registrazioni",
+    "type": "select",
+    "default": "same",
+    "apply": [
+      "ear"
+    ],
+    "options": [
+      {
+        "value": "same",
+        "label": "Lo stesso dell'ascolto"
+      },
+      {
+        "value": "base",
+        "label": "base"
+      },
+      {
+        "value": "small",
+        "label": "small (più preciso, più lento)"
+      },
+      {
+        "value": "medium",
+        "label": "medium (molto preciso, molto lento)"
+      }
+    ]
+  }
+]

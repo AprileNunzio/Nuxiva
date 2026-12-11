@@ -1,0 +1,185 @@
+[
+  {
+    "key": "NUXIVA_EAR_MODE",
+    "label": "Modalità di ascolto e riconoscimento",
+    "type": "select",
+    "default": "offline",
+    "apply": [
+      "ear"
+    ],
+    "options": [
+      {
+        "value": "offline",
+        "label": "Offline locale (100% privato, nessun costo, zero connessioni esterne)"
+      },
+      {
+        "value": "online",
+        "label": "Online cloud (Deepgram, Groq, OpenAI o Gemini ad altissima precisione)"
+      },
+      {
+        "value": "hybrid",
+        "label": "Ibrido (prova online, fallback automatico offline se manca connessione)"
+      }
+    ]
+  },
+  {
+    "key": "NUXIVA_ONLINE_STT_PROVIDER",
+    "label": "Fornitore STT online (se attivo Online o Ibrido)",
+    "type": "select",
+    "default": "deepgram",
+    "apply": [
+      "ear"
+    ],
+    "options": [
+      {
+        "value": "deepgram",
+        "label": "Deepgram Nova-2/Nova-3 (streaming ultra-veloce, keyphrase boosting)"
+      },
+      {
+        "value": "groq",
+        "label": "Groq Whisper (whisper-large-v3-turbo, latenza ~150ms)"
+      },
+      {
+        "value": "openai",
+        "label": "OpenAI Whisper (whisper-1)"
+      },
+      {
+        "value": "gemini",
+        "label": "Google Gemini (gemini-2.5-flash audio nativo)"
+      },
+      {
+        "value": "custom",
+        "label": "Server personalizzato compatibile OpenAI (es. Gemma o Whisper su vLLM, LocalAI, anche locale)"
+      }
+    ]
+  },
+  {
+    "key": "NUXIVA_ONLINE_STT_URL",
+    "label": "Server personalizzato: indirizzo (es. http://192.168.1.50:8000)",
+    "type": "text",
+    "default": "",
+    "apply": [
+      "ear"
+    ],
+    "help": "Qualsiasi server con l'API di trascrizione compatibile OpenAI (/v1/audio/transcriptions). La chiave API è facoltativa."
+  },
+  {
+    "key": "NUXIVA_ONLINE_STT_MODEL",
+    "label": "Server personalizzato: nome del modello (es. google/gemma-3n-E4B-it o whisper-large-v3)",
+    "type": "text",
+    "default": "",
+    "apply": [
+      "ear"
+    ]
+  },
+  {
+    "key": "NUXIVA_ONLINE_STT_KEY",
+    "label": "Chiave API per STT online (Deepgram, Groq, OpenAI o Gemini)",
+    "type": "secret",
+    "default": "",
+    "apply": [
+      "ear"
+    ]
+  },
+  {
+    "key": "NUXIVA_EAR_AUTO_FOLLOWUP",
+    "label": "Finestra di ascolto continuo dopo una risposta (secondi, 0 = disattivo)",
+    "type": "number",
+    "default": "8",
+    "apply": [
+      "ear"
+    ]
+  },
+  {
+    "key": "NUXIVA_VOICEPRINT_ENFORCE",
+    "label": "Filtro anti-TV ed estranei (rispondi solo alle voci registrate)",
+    "type": "select",
+    "default": "0",
+    "apply": [
+      "ear"
+    ],
+    "options": [
+      {
+        "value": "0",
+        "label": "No (ascolta chiunque dica Nuxiva)"
+      },
+      {
+        "value": "1",
+        "label": "Sì (ignora frasi da voci sconosciute se ci sono voci registrate)"
+      }
+    ]
+  },
+  {
+    "key": "NUXIVA_EAR_ENHANCE_ENGINE",
+    "label": "Pulizia audio e dereverberazione da lontano",
+    "type": "select",
+    "default": "auto",
+    "apply": [
+      "ear"
+    ],
+    "options": [
+      {
+        "value": "auto",
+        "label": "Automatico (DeepFilterNet 3 se presente, altrimenti filtri spettrali)"
+      },
+      {
+        "value": "deepfilternet",
+        "label": "DeepFilterNet (deep learning dereverberation per stanze grandi)"
+      },
+      {
+        "value": "spectral",
+        "label": "Filtro spettrale adattivo standard"
+      }
+    ]
+  },
+  {
+    "key": "NUXIVA_STT_MODEL",
+    "label": "Modello di ascolto offline",
+    "type": "select",
+    "default": "",
+    "apply": [
+      "ear"
+    ],
+    "options": [
+      {
+        "value": "",
+        "label": "Automatico (in base al processore)"
+      },
+      {
+        "value": "base",
+        "label": "base (veloce)"
+      },
+      {
+        "value": "small",
+        "label": "small (bilanciato)"
+      },
+      {
+        "value": "medium",
+        "label": "medium (preciso, lento)"
+      },
+      {
+        "value": "large-v3-turbo",
+        "label": "large-v3-turbo (massima precisione, ottimizzato)"
+      }
+    ]
+  },
+  {
+    "key": "NUXIVA_EAR_MULTILANG",
+    "label": "Riconosci la lingua parlata",
+    "type": "select",
+    "default": "1",
+    "apply": [
+      "ear"
+    ],
+    "options": [
+      {
+        "value": "1",
+        "label": "Sì (Nuxiva risponde nella tua lingua)"
+      },
+      {
+        "value": "0",
+        "label": "No, solo italiano"
+      }
+    ]
+  }
+]

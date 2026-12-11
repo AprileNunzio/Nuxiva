@@ -1,0 +1,135 @@
+{
+ "category": "ufficio",
+ "apps": [
+  {
+   "id": "texlive",
+   "name": "TeX Live (LaTeX)",
+   "category": "ufficio",
+   "license": "LPPL-1.3c",
+   "homepage": "https://tug.org/texlive",
+   "summary": "Composizione tipografica di documenti scientifici",
+   "guide": "pdflatex -interaction=nonstopmode doc.tex; latexmk -pdf per ricompilare automaticamente.",
+   "requires": {
+    "disk_mb": 190,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "texlive-latex-recommended"
+   },
+   "binary": "pdflatex",
+   "dependencies": [
+    "tex-common",
+    "texlive-base",
+    "texlive-binaries",
+    "texlive-latex-base"
+   ],
+   "drive": {
+    "kind": "cli",
+    "input_ext": ".tex",
+    "args": [
+     "-interaction=nonstopmode",
+     "-no-shell-escape",
+     "-output-directory={outdir}",
+     "-jobname=result",
+     "{in}"
+    ],
+    "output_ext": ".pdf",
+    "env": {}
+   },
+   "example": "\\documentclass{article}\n\\begin{document}\nCiao, \\LaTeX!\n\\end{document}\n",
+   "usage": "Con software_run passa il contenuto di un file .tex (vedi l'esempio): ottieni un file .pdf. Composizione tipografica di documenti scientifici."
+  },
+  {
+   "id": "texstudio",
+   "name": "TeXstudio",
+   "category": "ufficio",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.texstudio.org",
+   "summary": "Editor LaTeX integrato",
+   "guide": "Interattivo; compilazione e anteprima PDF.",
+   "requires": {
+    "disk_mb": 245,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "texstudio"
+   },
+   "binary": "texstudio",
+   "dependencies": []
+  },
+  {
+   "id": "thunderbird",
+   "name": "Thunderbird",
+   "category": "ufficio",
+   "license": "MPL-2.0",
+   "homepage": "https://www.thunderbird.net",
+   "summary": "Client di posta, calendario e contatti",
+   "guide": "Interattivo; account IMAP, SMTP e CalDAV.",
+   "requires": {
+    "disk_mb": 105,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "thunderbird"
+   },
+   "binary": "thunderbird",
+   "dependencies": [
+    "snapd"
+   ]
+  },
+  {
+   "id": "typst",
+   "name": "Typst",
+   "category": "ufficio",
+   "license": "Apache-2.0",
+   "homepage": "https://typst.app",
+   "summary": "Composizione di documenti moderna alternativa a LaTeX",
+   "guide": "typst compile doc.typ out.pdf; sintassi più semplice di LaTeX.",
+   "requires": {
+    "disk_mb": 40,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "typst"
+   },
+   "binary": "typst",
+   "dependencies": [],
+   "drive": {
+    "kind": "cli",
+    "input_ext": ".typ",
+    "args": [
+     "compile",
+     "{in}",
+     "{out}"
+    ],
+    "output_ext": ".pdf",
+    "env": {}
+   },
+   "example": "= Titolo\n\nTesto con $x^2 + y^2 = z^2$.\n",
+   "usage": "Con software_run passa il contenuto di un file .typ (vedi l'esempio): ottieni un file .pdf. Composizione di documenti moderna alternativa a LaTeX."
+  },
+  {
+   "id": "xournalpp",
+   "name": "Xournal++",
+   "category": "ufficio",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://xournalpp.github.io",
+   "summary": "Appunti scritti a mano e annotazione di PDF",
+   "guide": "xournalpp -p out.pdf file.xopp esporta da CLI.",
+   "requires": {
+    "disk_mb": 105,
+    "ram_mb": 768
+   },
+   "install": {
+    "method": "apt",
+    "package": "xournalpp"
+   },
+   "binary": "xournalpp",
+   "dependencies": []
+  }
+ ]
+}

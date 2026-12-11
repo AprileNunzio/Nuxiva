@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "hvac_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Compute the steady state heat load of a room: surface and ventilation losses, required power with margin and comparison with installed power.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

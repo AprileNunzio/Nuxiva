@@ -1,12 +1,13 @@
+import fnmatch
 import subprocess
 import sys
 from pathlib import Path
 
 LIMIT = 500
 ROOT = Path(__file__).resolve().parents[2]
-ALLOW_FILE = Path(__file__).with_name("line_limit_allow.txt")
-SUFFIXES = {".rs", ".py", ".js", ".mjs", ".ts", ".tsx", ".jsx", ".css"}
-SKIP_PARTS = {"dist", "node_modules", "assets", "vendor", "target"}
+EXEMPT_FILE = Path(__file__).with_name("line_limit_exempt.txt")
+REASONS = {"generated", "lockfile", "vendored", "single-file-installer", "tool-managed"}
+SNIFF_BYTES = 8192
 
 
 def tracked() -> list[Path]:
@@ -14,8 +15,16 @@ def tracked() -> list[Path]:
     return [Path(p) for p in out.decode("utf-8").split("\0") if p]
 
 
-def eligible(path: Path) -> bool:
-    return path.suffix in SUFFIXES and not SKIP_PARTS.intersection(path.parts) and not path.name.endswith(".min.js")
+def is_text(path: Path) -> bool:
+    with (ROOT / path).open("rb") as handle:
+        head = handle.read(SNIFF_BYTES)
+    if b"\0" in head:
+        return False
+    try:
+        head.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        return exc.start >= len(head) - 3
+    return True
 
 
 def count(path: Path) -> int:
@@ -23,35 +32,38 @@ def count(path: Path) -> int:
         return sum(1 for _ in handle)
 
 
-def allowances() -> dict[str, int]:
-    rows: dict[str, int] = {}
-    for raw in ALLOW_FILE.read_text(encoding="utf-8").splitlines():
+def exemptions() -> tuple[dict[str, str], list[str]]:
+    rules: dict[str, str] = {}
+    problems: list[str] = []
+    for number, raw in enumerate(EXEMPT_FILE.read_text(encoding="utf-8").splitlines(), 1):
         line = raw.strip()
         if not line:
             continue
-        name, _, value = line.rpartition(" ")
-        rows[name] = int(value)
-    return rows
+        pattern, _, reason = line.partition(" ")
+        if reason.strip() not in REASONS:
+            problems.append(f"{EXEMPT_FILE.name}:{number}: reason must be one of {sorted(REASONS)}")
+            continue
+        rules[pattern] = reason.strip()
+    return rules, problems
 
 
 def main() -> int:
-    allowed = allowances()
-    problems: list[str] = []
-    seen: set[str] = set()
+    rules, problems = exemptions()
+    used: set[str] = set()
     for path in tracked():
-        if not eligible(path) or not (ROOT / path).is_file():
+        if not (ROOT / path).is_file() or (ROOT / path).is_symlink():
             continue
         key = path.as_posix()
+        matched = [pattern for pattern in rules if fnmatch.fnmatchcase(key, pattern)]
+        if matched:
+            used.update(matched)
+            continue
+        if not is_text(path):
+            continue
         lines = count(path)
-        if key in allowed:
-            seen.add(key)
-            if lines > allowed[key]:
-                problems.append(f"{key}: {lines} lines, frozen at {allowed[key]}: split it instead of growing it")
-            elif lines <= LIMIT:
-                problems.append(f"{key}: now {lines} lines, remove it from {ALLOW_FILE.name}")
-        elif lines > LIMIT:
-            problems.append(f"{key}: {lines} lines, limit is {LIMIT}")
-    problems.extend(f"{key}: listed in {ALLOW_FILE.name} but no longer tracked" for key in sorted(set(allowed) - seen))
+        if lines > LIMIT:
+            problems.append(f"{key}: {lines} lines, limit is {LIMIT}: split it by feature")
+    problems.extend(f"{EXEMPT_FILE.name}: '{pattern}' matches no tracked file" for pattern in sorted(set(rules) - used))
     for problem in problems:
         print(problem, file=sys.stderr)
     return 1 if problems else 0

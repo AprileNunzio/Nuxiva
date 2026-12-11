@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "civil_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Check a column (Euler load, slenderness, safety factor) or a footing (soil pressure and sliding); the allowable soil pressure must come from a geotechnical report.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

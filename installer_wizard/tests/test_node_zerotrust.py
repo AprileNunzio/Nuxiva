@@ -10,7 +10,17 @@ import native_core
 from agenti.nodes import audit as audit_module
 from agenti.nodes import trustpolicy, zerotrust, zt_engine
 
-VECTORS = json.loads((Path(__file__).resolve().parents[2] / "native/crates/node-core/tests/vectors.json").read_text(encoding="utf-8"))
+def _vectors() -> dict:
+    merged: dict = {}
+    for path in sorted((Path(__file__).resolve().parents[2] / "native/crates/node-core/tests/vectors").glob("*.json")):
+        for key, value in json.loads(path.read_text(encoding="utf-8")).items():
+            if key in merged and not (isinstance(merged[key], list) and isinstance(value, list)):
+                raise ValueError(f"duplicate vector section {key}")
+            merged[key] = [*merged[key], *value] if key in merged else value
+    return merged
+
+
+VECTORS = _vectors()
 NATIVE = native_core.symbol("node_authorize") is not None
 
 

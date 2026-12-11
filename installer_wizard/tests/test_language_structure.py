@@ -11,6 +11,16 @@ TRACKED = ("vitals_", "gg_", "tg_", "training_", "condition_", "open_control_pan
 KEY = re.compile(r"""\bt\(\s*['"]([a-z0-9_]+)['"]""")
 
 
+def merged(path: Path) -> dict:
+    data = dict(json.loads(path.read_text(encoding="utf-8"))["dictionary"])
+    for part in sorted(path.with_suffix("").glob("*.json")):
+        fragment = json.loads(part.read_text(encoding="utf-8"))
+        if set(fragment) != {"dictionary"} or data.keys() & fragment["dictionary"].keys():
+            raise AssertionError(f"fragment {part} must hold only new dictionary keys")
+        data.update(fragment["dictionary"])
+    return data
+
+
 class LanguageStructureTest(unittest.TestCase):
     def test_every_key_lives_inside_the_dictionary(self):
         for folder in SCOPES:
@@ -21,7 +31,7 @@ class LanguageStructureTest(unittest.TestCase):
 
     def test_languages_have_the_same_keys(self):
         for folder in SCOPES:
-            sets = {p.stem: {k for k in json.loads(p.read_text(encoding="utf-8"))["dictionary"] if folder != SCOPES[0] or k.startswith(TRACKED)}
+            sets = {p.stem: {k for k in merged(p) if folder != SCOPES[0] or k.startswith(TRACKED)}
                     for p in folder.glob("*.json")}
             base = sets["it"]
             for lang, keys in sets.items():
@@ -29,10 +39,16 @@ class LanguageStructureTest(unittest.TestCase):
                     self.assertEqual(base ^ keys, set())
 
     def test_people_components_only_use_defined_keys(self):
-        defined = set(json.loads((SCOPES[0] / "it.json").read_text(encoding="utf-8"))["dictionary"])
+        defined = set(merged(SCOPES[0] / "it.json"))
         missing = set()
         for path in CODE[0].glob("*.tsx"):
             for key in KEY.findall(path.read_text(encoding="utf-8")):
                 if key not in defined:
                     missing.add((path.name, key))
         self.assertEqual(missing, set())
+
+    def test_fragments_mirror_their_base_file(self):
+        for folder in SCOPES:
+            shapes = {p.stem: sorted(q.name for q in p.with_suffix("").glob("*.json")) for p in folder.glob("*.json")}
+            with self.subTest(folder=str(folder.relative_to(ROOT))):
+                self.assertEqual(len({tuple(v) for v in shapes.values()}), 1)

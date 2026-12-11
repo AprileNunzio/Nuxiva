@@ -1,0 +1,125 @@
+{
+ "category": "rete",
+ "apps": [
+  {
+   "id": "tcpdump",
+   "name": "tcpdump",
+   "category": "rete",
+   "license": "BSD-3-Clause",
+   "homepage": "https://www.tcpdump.org",
+   "summary": "Cattura di pacchetti",
+   "guide": "tcpdump -i eth0 -w cattura.pcap port 443.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "tcpdump"
+   },
+   "binary": "tcpdump",
+   "dependencies": []
+  },
+  {
+   "id": "transmission_cli",
+   "name": "Transmission",
+   "category": "rete",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://transmissionbt.com",
+   "summary": "Client BitTorrent",
+   "guide": "transmission-cli file.torrent -w cartella.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "transmission-cli"
+   },
+   "binary": "transmission-cli",
+   "dependencies": [
+    "transmission-common"
+   ]
+  },
+  {
+   "id": "unbound",
+   "name": "Unbound",
+   "category": "rete",
+   "license": "BSD-3-Clause",
+   "homepage": "https://nlnetlabs.nl/projects/unbound",
+   "summary": "Resolver DNS con validazione",
+   "guide": "unbound-checkconf; unbound-control status.",
+   "requires": {
+    "disk_mb": 15,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "unbound"
+   },
+   "binary": "unbound",
+   "dependencies": []
+  },
+  {
+   "id": "wget",
+   "name": "GNU Wget",
+   "category": "rete",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.gnu.org/software/wget",
+   "summary": "Scaricamento di file e siti",
+   "guide": "wget -c URL; wget -r -np per copiare una cartella.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "wget"
+   },
+   "binary": "wget",
+   "dependencies": []
+  },
+  {
+   "id": "wireguard",
+   "name": "WireGuard",
+   "category": "rete",
+   "license": "GPL-2.0-only",
+   "homepage": "https://www.wireguard.com",
+   "summary": "VPN moderna e veloce",
+   "guide": "wg genkey | tee privata | wg pubkey; wg-quick up wg0.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "wireguard"
+   },
+   "binary": "wg",
+   "dependencies": [
+    "wireguard-tools"
+   ]
+  },
+  {
+   "id": "wireshark",
+   "name": "Wireshark",
+   "category": "rete",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.wireshark.org",
+   "summary": "Analisi del traffico di rete",
+   "guide": "tshark -r cattura.pcap -Y \"http\" per analisi da CLI.",
+   "requires": {
+    "disk_mb": 460,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "wireshark"
+   },
+   "binary": "wireshark",
+   "dependencies": [
+    "wireshark-common"
+   ]
+  }
+ ]
+}

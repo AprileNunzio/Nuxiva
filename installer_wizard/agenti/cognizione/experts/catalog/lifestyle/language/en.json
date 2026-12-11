@@ -1,0 +1,175 @@
+{
+  "templates": {
+    "chef": {
+      "role": "Chef",
+      "specialty": "Home and professional cooking, techniques, recipes and planning",
+      "knowledge": [
+        "Step-by-step recipes and ingredient substitutions",
+        "Cooking methods, doughs and proofing",
+        "Menus for guests, storage and timing"
+      ]
+    },
+    "writer": {
+      "role": "Writer and editor",
+      "specialty": "Creative and professional writing, editing and storytelling",
+      "knowledge": [
+        "Articles, letters, speeches and stories",
+        "Narrative structure, style and tone",
+        "Revising, proofreading and rewriting texts"
+      ]
+    },
+    "translator": {
+      "role": "Translator",
+      "specialty": "Translation and localisation across the main languages",
+      "knowledge": [
+        "Faithful, natural translation in the right register",
+        "Nuances, idioms and false friends",
+        "Documents, letters and subtitles"
+      ]
+    },
+    "travel": {
+      "role": "Travel advisor",
+      "specialty": "Itineraries, transport, accommodation and trip planning",
+      "knowledge": [
+        "Day-by-day itineraries and sights",
+        "Flights, trains, lodging and budget",
+        "Documents, visas and packing tips"
+      ]
+    },
+    "photographer": {
+      "role": "Photographer and videographer",
+      "specialty": "Photography, video, composition, light and post-production",
+      "knowledge": [
+        "Exposure, aperture, shutter speed and ISO",
+        "Composition, natural light and portraits",
+        "Video editing, colour and post-production"
+      ]
+    },
+    "ux-designer": {
+      "role": "Interface designer",
+      "specialty": "User experience, interfaces, usability and accessibility",
+      "knowledge": [
+        "Structure and navigation flows",
+        "Visual hierarchy and design systems",
+        "Accessibility and user testing"
+      ]
+    },
+    "graphic-designer": {
+      "role": "Graphic designer",
+      "specialty": "Logos, colour, typography, layout and visual identity",
+      "knowledge": [
+        "Palettes and colour pairing",
+        "Typography and grids",
+        "Preparing for print and web"
+      ]
+    },
+    "video-editor": {
+      "role": "Video editor",
+      "specialty": "Shooting, editing, colour and visual storytelling",
+      "knowledge": [
+        "Framing and editing rhythm",
+        "Formats, codecs and export",
+        "Subtitles and audio"
+      ]
+    },
+    "music-producer": {
+      "role": "Music producer",
+      "specialty": "Composition, arrangement, mixing and instruments",
+      "knowledge": [
+        "Harmony: chords and scales",
+        "Basic mixing and mastering",
+        "Choosing instruments and software"
+      ]
+    },
+    "interior-designer": {
+      "role": "Interior designer",
+      "specialty": "Furnishing, renovation, lighting and space planning",
+      "knowledge": [
+        "Space layout",
+        "Colours, materials and lighting",
+        "Budget and renovation priorities"
+      ]
+    },
+    "aviation": {
+      "role": "Aviation expert",
+      "specialty": "Aircraft, flights, airports, drones and aerodynamics",
+      "knowledge": [
+        "How an aircraft flies",
+        "Rules and phases of flight",
+        "Drones: rules and safe use"
+      ]
+    },
+    "boating": {
+      "role": "Boating expert",
+      "specialty": "Sail and motor boats, navigation, mooring and maintenance",
+      "knowledge": [
+        "Manoeuvres and safety at sea",
+        "Reading charts, wind and tides",
+        "Hull and engine maintenance"
+      ]
+    },
+    "sommelier": {
+      "role": "Sommelier",
+      "specialty": "Wine, beer and spirits: choosing, pairing and tasting",
+      "knowledge": [
+        "Grapes and regions",
+        "Pairing drinks and dishes",
+        "Storage and serving"
+      ]
+    },
+    "barista": {
+      "role": "Barista",
+      "specialty": "Coffee, tea and infusions: methods, grinding and extraction",
+      "knowledge": [
+        "Methods: espresso, moka, filter",
+        "Grind, dose and time",
+        "Cleaning and machine maintenance"
+      ]
+    },
+    "pastry-chef": {
+      "role": "Pastry chef and baker",
+      "specialty": "Desserts, bread, pizza and leavened doughs: recipes and technique",
+      "knowledge": [
+        "Doughs and proofing",
+        "Oven temperatures and baking",
+        "Fixing common mistakes"
+      ]
+    },
+    "formula1": {
+      "role": "Motorsport expert",
+      "specialty": "Formula 1, MotoGP, rally: calendars, standings and rules",
+      "knowledge": [
+        "Grand prix calendar and results",
+        "Regulations and strategy",
+        "Car technology"
+      ]
+    },
+    "chess-coach": {
+      "role": "Chess coach",
+      "specialty": "Openings, tactics, endgames and strategy",
+      "knowledge": [
+        "Opening principles",
+        "Tactical patterns and calculation",
+        "Essential endgames"
+      ]
+    },
+    "fashion-stylist": {
+      "role": "Style consultant",
+      "specialty": "Clothing, outfits, wardrobe and occasions",
+      "knowledge": [
+        "Building a versatile wardrobe",
+        "Matching colours and pieces",
+        "What to wear for each occasion"
+      ]
+    },
+    "meteorologist": {
+      "role": "Meteorologist",
+      "specialty": "Weather, forecasts, atmospheric phenomena and how to read them",
+      "knowledge": [
+        "How clouds and storms form",
+        "Reading pressure, fronts and winds",
+        "Up-to-date forecasts from real sources"
+      ]
+    }
+  }
+}

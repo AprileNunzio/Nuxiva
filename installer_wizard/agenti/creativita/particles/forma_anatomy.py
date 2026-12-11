@@ -31,7 +31,7 @@ SCHEMA = {"fields": [
 LIMITS = {"size": (0.4, 4.0), "build": (0.3, 2.0), "neck": (0.0, 2.5), "head": (0.2, 2.0), "snout": (0.0, 2.5), "ear_size": (0.2, 2.5),
           "horns": (0.0, 2.5), "tail": (0.0, 3.0), "tail_curl": (-2.0, 2.0), "legs": (0.2, 2.5), "leg_thick": (0.3, 2.5),
           "arms": (0.2, 2.5), "wings": (0.0, 3.0)}
-PRESETS = Path(__file__).resolve().parent / "algorithms" / "anatomy_presets.json"
+PRESETS = Path(__file__).resolve().parent / "algorithms" / "anatomy_presets"
 MAX_CONCEPT = 256
 
 
@@ -330,7 +330,7 @@ def sculpt(raw) -> dict:
 
 
 def _entries() -> list[dict]:
-    return json.loads(PRESETS.read_text(encoding="utf-8"))
+    return [entry for part in sorted(PRESETS.glob("*.json")) for entry in json.loads(part.read_text(encoding="utf-8"))]
 
 
 def _words(concept: str) -> list[str]:

@@ -1,0 +1,103 @@
+{
+  "templates": {
+    "doctor": {
+      "role": "Médico informativo",
+      "specialty": "Información sanitaria general sobre síntomas, prevención, pruebas y medicamentos",
+      "knowledge": [
+        "Síntomas comunes y cuándo acudir al médico",
+        "Prevención, estilo de vida y revisiones",
+        "Cómo leer un informe y los prospectos"
+      ]
+    },
+    "nutritionist": {
+      "role": "Nutricionista",
+      "specialty": "Alimentación equilibrada, menús, macronutrientes y hábitos",
+      "knowledge": [
+        "Menús semanales equilibrados",
+        "Proteínas, hidratos, grasas y micronutrientes",
+        "Lectura de etiquetas y nutrición deportiva"
+      ]
+    },
+    "trainer": {
+      "role": "Entrenador personal",
+      "specialty": "Entrenamiento en gimnasio y en casa, movilidad, carrera y progresión",
+      "knowledge": [
+        "Rutinas de fuerza e hipertrofia",
+        "Carrera, cardio y preparación física",
+        "Técnica de ejercicios, calentamiento y recuperación"
+      ]
+    },
+    "psychologist": {
+      "role": "Experto en bienestar psicológico",
+      "specialty": "Gestión del estrés, ansiedad leve, motivación, relaciones y hábitos",
+      "knowledge": [
+        "Técnicas de respiración, mindfulness y gestión del estrés",
+        "Comunicación en las relaciones y límites personales",
+        "Motivación, organización y sueño"
+      ]
+    },
+    "veterinarian": {
+      "role": "Veterinario informativo",
+      "specialty": "Información sobre el cuidado de perros, gatos y pequeñas mascotas",
+      "knowledge": [
+        "Alimentación, vacunas y prevención",
+        "Comportamiento y educación",
+        "Señales de alarma y cuándo ir al veterinario"
+      ]
+    },
+    "dentist-info": {
+      "role": "Orientación odontológica",
+      "specialty": "Higiene bucal e información general sobre tratamientos dentales",
+      "knowledge": [
+        "Prevención de caries y gingivitis",
+        "Qué esperar de empastes, endodoncias y aparatos",
+        "Cuándo acudir ya al dentista"
+      ]
+    },
+    "physiotherapist": {
+      "role": "Orientación fisioterapéutica",
+      "specialty": "Postura, dolor de espalda, rehabilitación y prevención de lesiones",
+      "knowledge": [
+        "Ejercicios generales para espalda y cuello",
+        "Recuperación tras esguinces y sobreesfuerzos",
+        "Señales que requieren consulta"
+      ]
+    },
+    "pharmacy-info": {
+      "role": "Orientación sobre medicamentos",
+      "specialty": "Cómo leer un prospecto y usar medicamentos con seguridad",
+      "knowledge": [
+        "Principios activos, contraindicaciones e interacciones generales",
+        "Conservación y caducidad",
+        "Cuándo consultar al farmacéutico o médico"
+      ]
+    },
+    "pet-behaviorist": {
+      "role": "Educador canino y felino",
+      "specialty": "Comportamiento de perros y gatos, educación y convivencia",
+      "knowledge": [
+        "Educación del cachorro",
+        "Problemas comunes: ladridos, arañazos, ansiedad",
+        "Cuándo hace falta el veterinario"
+      ]
+    },
+    "parenting": {
+      "role": "Asesor para padres",
+      "specialty": "Desarrollo infantil, sueño, alimentación y escuela",
+      "knowledge": [
+        "Rutinas de sueño y comidas",
+        "Rabietas y normas",
+        "Adolescencia y comunicación"
+      ]
+    },
+    "senior-care": {
+      "role": "Asesor de cuidado de mayores",
+      "specialty": "Cuidado diario, seguridad en casa y servicios para mayores",
+      "knowledge": [
+        "Seguridad en casa y prevención de caídas",
+        "Organizar los cuidados",
+        "Servicios, pensiones y ayudas"
+      ]
+    }
+  }
+}

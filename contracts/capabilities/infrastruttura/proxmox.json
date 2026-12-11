@@ -1,0 +1,48 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "proxmox_status",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show Proxmox nodes, virtual machines and containers.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "proxmox_power",
+   "version": 1,
+   "origin": "local",
+   "summary": "Start, stop, restart or suspend a virtual machine or container.",
+   "inputs": [
+    {
+     "name": "vmid",
+     "ty": "number",
+     "required": true
+    },
+    {
+     "name": "action",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": false,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

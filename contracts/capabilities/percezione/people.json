@@ -1,0 +1,91 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "person_learn",
+   "version": 1,
+   "origin": "local",
+   "summary": "Remember a stable fact learned about a household member.",
+   "inputs": [
+    {
+     "name": "person",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "fact",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "person_mood",
+   "version": 1,
+   "origin": "local",
+   "summary": "Note the mood a person expressed.",
+   "inputs": [
+    {
+     "name": "person",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "mood",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "intensity",
+     "ty": "number",
+     "required": false
+    },
+    {
+     "name": "note",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "person_profile",
+   "version": 1,
+   "origin": "local",
+   "summary": "Summarize what is known about a household member.",
+   "inputs": [
+    {
+     "name": "person",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

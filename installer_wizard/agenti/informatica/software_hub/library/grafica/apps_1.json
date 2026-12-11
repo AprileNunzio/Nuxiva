@@ -1,0 +1,435 @@
+{
+ "category": "grafica",
+ "apps": [
+  {
+   "id": "darktable",
+   "name": "darktable",
+   "category": "grafica",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.darktable.org",
+   "summary": "Sviluppo di foto RAW non distruttivo",
+   "guide": "darktable-cli in.raw out.jpg per lo sviluppo da CLI con stile salvato.",
+   "requires": {
+    "disk_mb": 170,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "darktable"
+   },
+   "binary": "darktable-cli",
+   "dependencies": []
+  },
+  {
+   "id": "digikam",
+   "name": "digiKam",
+   "category": "grafica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.digikam.org",
+   "summary": "Gestione e catalogazione di fototeche",
+   "guide": "Interattivo; catalogo con tag, geolocalizzazione e riconoscimento volti.",
+   "requires": {
+    "disk_mb": 1025,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "digikam"
+   },
+   "binary": "digikam",
+   "dependencies": [
+    "digikam-private-libs",
+    "perl",
+    "digikam-data"
+   ]
+  },
+  {
+   "id": "drawing",
+   "name": "Drawing",
+   "category": "grafica",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://github.com/maoschanz/drawing",
+   "summary": "Disegno semplice per il desktop",
+   "guide": "Interattivo; ritaglio, matite e testo.",
+   "requires": {
+    "disk_mb": 75,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "drawing"
+   },
+   "binary": "drawing",
+   "dependencies": [
+    "gir1.2-gtk-3.0",
+    "python3-gi-cairo",
+    "dconf-gsettings-backend"
+   ]
+  },
+  {
+   "id": "exiftool",
+   "name": "ExifTool",
+   "category": "grafica",
+   "license": "GPL-1.0-or-later",
+   "homepage": "https://exiftool.org",
+   "summary": "Lettura e scrittura di metadati di immagini e media",
+   "guide": "exiftool file.jpg per leggere; exiftool -all= file.jpg per rimuovere i metadati; -json per output strutturato.",
+   "requires": {
+    "disk_mb": 70,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "libimage-exiftool-perl"
+   },
+   "binary": "exiftool",
+   "dependencies": [
+    "perl"
+   ]
+  },
+  {
+   "id": "fontforge",
+   "name": "FontForge",
+   "category": "grafica",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://fontforge.org",
+   "summary": "Creazione e modifica di font",
+   "guide": "Script: fontforge -lang=py -script script.py per convertire e modificare font (TTF, OTF, SFD).",
+   "requires": {
+    "disk_mb": 95,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "fontforge"
+   },
+   "binary": "fontforge",
+   "dependencies": [
+    "fontforge-common"
+   ]
+  },
+  {
+   "id": "gimp",
+   "name": "GIMP",
+   "category": "grafica",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://www.gimp.org",
+   "summary": "Ritocco e creazione di immagini raster",
+   "guide": "Batch: gimp -i -b '(script-fu...)' -b '(gimp-quit 0)' oppure script Python-Fu; per operazioni semplici usa ImageMagick.",
+   "requires": {
+    "disk_mb": 305,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "gimp"
+   },
+   "binary": "gimp",
+   "dependencies": [
+    "gimp-data",
+    "graphviz",
+    "xdg-utils"
+   ]
+  },
+  {
+   "id": "gmic",
+   "name": "G'MIC",
+   "category": "grafica",
+   "license": "CECILL-2.1",
+   "homepage": "https://gmic.eu",
+   "summary": "Framework di elaborazione immagini con centinaia di filtri",
+   "guide": "gmic in.png blur 2 sharpen 100 output out.png; linguaggio di script compatto.",
+   "requires": {
+    "disk_mb": 435,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "gmic"
+   },
+   "binary": "gmic",
+   "dependencies": []
+  },
+  {
+   "id": "gnuplot",
+   "name": "gnuplot",
+   "category": "grafica",
+   "license": "gnuplot",
+   "homepage": "https://www.gnuplot.info",
+   "summary": "Grafici scientifici da riga di comando",
+   "guide": "gnuplot -e \"set terminal png; set output 'g.png'; plot sin(x)\"; legge anche dati da file.",
+   "requires": {
+    "disk_mb": 25,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "gnuplot-nox"
+   },
+   "binary": "gnuplot",
+   "dependencies": [
+    "gnuplot-data"
+   ],
+   "drive": {
+    "kind": "cli",
+    "input_ext": ".gp",
+    "args": [
+     "{in}"
+    ],
+    "output_ext": ".png",
+    "env": {
+     "NUXIVA_OUT": "{out}"
+    }
+   },
+   "example": "set terminal png size 800,500\nset output system(\"printenv NUXIVA_OUT\")\nplot sin(x) title \"seno\"\n",
+   "usage": "Con software_run passa il contenuto di un file .gp (vedi l'esempio): ottieni un file .png. Grafici scientifici da riga di comando."
+  },
+  {
+   "id": "graphicsmagick",
+   "name": "GraphicsMagick",
+   "category": "grafica",
+   "license": "MIT",
+   "homepage": "https://www.graphicsmagick.org",
+   "summary": "Elaborazione di immagini veloce e stabile",
+   "guide": "gm convert in.png -resize 50% out.jpg; gm identify file.",
+   "requires": {
+    "disk_mb": 25,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "graphicsmagick"
+   },
+   "binary": "gm",
+   "dependencies": []
+  },
+  {
+   "id": "hugin",
+   "name": "Hugin",
+   "category": "grafica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://hugin.sourceforge.io",
+   "summary": "Panorami e cucitura di foto",
+   "guide": "Pipeline CLI: pto_gen, cpfind, autooptimiser, nona, enblend per creare panorami.",
+   "requires": {
+    "disk_mb": 390,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "hugin"
+   },
+   "binary": "hugin",
+   "dependencies": [
+    "enblend",
+    "enfuse",
+    "hugin-tools",
+    "make"
+   ]
+  },
+  {
+   "id": "imagemagick",
+   "name": "ImageMagick",
+   "category": "grafica",
+   "license": "Apache-2.0",
+   "homepage": "https://imagemagick.org",
+   "summary": "Conversione e modifica di immagini da riga di comando",
+   "guide": "convert in.png -resize 800x out.jpg; magick montage, mogrify per batch, identify per i metadati.",
+   "requires": {
+    "disk_mb": 30,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "imagemagick"
+   },
+   "binary": "convert",
+   "dependencies": [
+    "imagemagick-6.q16"
+   ]
+  },
+  {
+   "id": "jpegoptim",
+   "name": "jpegoptim",
+   "category": "grafica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://github.com/tjko/jpegoptim",
+   "summary": "Ottimizzazione di JPEG",
+   "guide": "jpegoptim --max=85 --strip-all file.jpg.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "jpegoptim"
+   },
+   "binary": "jpegoptim",
+   "dependencies": []
+  },
+  {
+   "id": "krita",
+   "name": "Krita",
+   "category": "grafica",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://krita.org",
+   "summary": "Pittura digitale e illustrazione",
+   "guide": "Interattivo; esporta da CLI: krita --export --export-filename out.png file.kra.",
+   "requires": {
+    "disk_mb": 765,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "krita"
+   },
+   "binary": "krita",
+   "dependencies": [
+    "krita-data",
+    "qtbase-abi-5-15-13"
+   ]
+  },
+  {
+   "id": "librsvg",
+   "name": "librsvg (rsvg-convert)",
+   "category": "grafica",
+   "license": "LGPL-2.1-or-later",
+   "homepage": "https://wiki.gnome.org/Projects/LibRsvg",
+   "summary": "Conversione SVG in PNG/PDF",
+   "guide": "rsvg-convert -w 1024 in.svg -o out.png.",
+   "requires": {
+    "disk_mb": 30,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "librsvg2-bin"
+   },
+   "binary": "rsvg-convert",
+   "dependencies": []
+  },
+  {
+   "id": "luminance_hdr",
+   "name": "Luminance HDR",
+   "category": "grafica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://qtpfsgui.sourceforge.net",
+   "summary": "Fotografia HDR e tone mapping",
+   "guide": "luminance-hdr-cli -e 0.5,1,2 --tmo mantiuk08 foto1.jpg foto2.jpg foto3.jpg.",
+   "requires": {
+    "disk_mb": 430,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "luminance-hdr"
+   },
+   "binary": "luminance-hdr-cli",
+   "dependencies": [
+    "dcraw",
+    "hugin-tools"
+   ]
+  },
+  {
+   "id": "mypaint",
+   "name": "MyPaint",
+   "category": "grafica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://mypaint.app",
+   "summary": "Pittura digitale con pennelli naturali",
+   "guide": "Interattivo; ottimo con tavolette grafiche.",
+   "requires": {
+    "disk_mb": 135,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "mypaint"
+   },
+   "binary": "mypaint",
+   "dependencies": [
+    "gir1.2-gtk-3.0",
+    "mypaint-data",
+    "mypaint-brushes",
+    "python3-gi-cairo",
+    "python3-numpy"
+   ]
+  },
+  {
+   "id": "optipng",
+   "name": "OptiPNG",
+   "category": "grafica",
+   "license": "Zlib",
+   "homepage": "https://optipng.sourceforge.net",
+   "summary": "Ottimizzazione di PNG senza perdita",
+   "guide": "optipng -o7 file.png riduce la dimensione senza perdere qualità.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "optipng"
+   },
+   "binary": "optipng",
+   "dependencies": []
+  },
+  {
+   "id": "pinta",
+   "name": "Pinta",
+   "category": "grafica",
+   "license": "MIT",
+   "homepage": "https://www.pinta-project.com",
+   "summary": "Editor di immagini semplice",
+   "guide": "Interattivo; livelli, filtri e ritaglio.",
+   "requires": {
+    "disk_mb": 70,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "pinta"
+   },
+   "binary": "pinta",
+   "dependencies": []
+  },
+  {
+   "id": "pngquant",
+   "name": "pngquant",
+   "category": "grafica",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://pngquant.org",
+   "summary": "Compressione PNG con perdita minima",
+   "guide": "pngquant --quality=65-80 --output out.png in.png.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "pngquant"
+   },
+   "binary": "pngquant",
+   "dependencies": []
+  },
+  {
+   "id": "potrace",
+   "name": "Potrace",
+   "category": "grafica",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://potrace.sourceforge.net",
+   "summary": "Vettorizzazione di bitmap in SVG",
+   "guide": "potrace -s in.pbm -o out.svg (converti prima in PBM con ImageMagick).",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 1024
+   },
+   "install": {
+    "method": "apt",
+    "package": "potrace"
+   },
+   "binary": "potrace",
+   "dependencies": []
+  }
+ ]
+}

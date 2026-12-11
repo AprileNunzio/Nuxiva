@@ -1,0 +1,180 @@
+{
+ "category": "sistema",
+ "apps": [
+  {
+   "id": "rsync",
+   "name": "rsync",
+   "category": "sistema",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://rsync.samba.org",
+   "summary": "Sincronizzazione e copie di backup",
+   "guide": "rsync -aHAX --delete origine/ destinazione/; --dry-run per provare.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "rsync"
+   },
+   "binary": "rsync",
+   "dependencies": [
+    "lsb-base"
+   ]
+  },
+  {
+   "id": "smartmontools",
+   "name": "smartmontools",
+   "category": "sistema",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.smartmontools.org",
+   "summary": "Stato di salute dei dischi (S.M.A.R.T.)",
+   "guide": "smartctl -a /dev/sda; smartctl -H per l'esito sintetico.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "smartmontools"
+   },
+   "binary": "smartctl",
+   "dependencies": []
+  },
+  {
+   "id": "stress_ng",
+   "name": "stress-ng",
+   "category": "sistema",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://github.com/ColinIanKing/stress-ng",
+   "summary": "Test di carico del sistema",
+   "guide": "stress-ng --cpu 4 --timeout 60s --metrics.",
+   "requires": {
+    "disk_mb": 25,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "stress-ng"
+   },
+   "binary": "stress-ng",
+   "dependencies": []
+  },
+  {
+   "id": "sysstat",
+   "name": "sysstat",
+   "category": "sistema",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://github.com/sysstat/sysstat",
+   "summary": "Statistiche di CPU, disco e rete",
+   "guide": "iostat -x 1 5; sar -u 1 5; mpstat.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "sysstat"
+   },
+   "binary": "iostat",
+   "dependencies": []
+  },
+  {
+   "id": "testdisk",
+   "name": "TestDisk e PhotoRec",
+   "category": "sistema",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://www.cgsecurity.org",
+   "summary": "Recupero di partizioni e file cancellati",
+   "guide": "testdisk /list; photorec per recuperare file da un disco.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "testdisk"
+   },
+   "binary": "testdisk",
+   "dependencies": []
+  },
+  {
+   "id": "timeshift",
+   "name": "Timeshift",
+   "category": "sistema",
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://github.com/linuxmint/timeshift",
+   "summary": "Istantanee di sistema per il ripristino",
+   "guide": "timeshift --create --comments \"prima\"; timeshift --restore.",
+   "requires": {
+    "disk_mb": 80,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "timeshift"
+   },
+   "binary": "timeshift",
+   "dependencies": [
+    "cron-daemon"
+   ]
+  },
+  {
+   "id": "ufw",
+   "name": "UFW",
+   "category": "sistema",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://launchpad.net/ufw",
+   "summary": "Firewall semplice",
+   "guide": "ufw status verbose; ufw allow 22/tcp; ufw enable (attenzione a non bloccare SSH).",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "ufw"
+   },
+   "binary": "ufw",
+   "dependencies": []
+  },
+  {
+   "id": "zip",
+   "name": "Zip",
+   "category": "sistema",
+   "license": "BSD-3-Clause",
+   "homepage": "https://infozip.sourceforge.net",
+   "summary": "Creazione di archivi ZIP",
+   "guide": "zip -r out.zip cartella; unzip -l per elencare.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "zip"
+   },
+   "binary": "zip",
+   "dependencies": []
+  },
+  {
+   "id": "zstd",
+   "name": "Zstandard",
+   "category": "sistema",
+   "license": "BSD-3-Clause",
+   "homepage": "https://facebook.github.io/zstd",
+   "summary": "Compressione veloce",
+   "guide": "zstd -19 file; zstd -d file.zst.",
+   "requires": {
+    "disk_mb": 5,
+    "ram_mb": 128
+   },
+   "install": {
+    "method": "apt",
+    "package": "zstd"
+   },
+   "binary": "zstd",
+   "dependencies": []
+  }
+ ]
+}

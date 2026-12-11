@@ -1,0 +1,175 @@
+{
+  "templates": {
+    "chef": {
+      "role": "Cocinero",
+      "specialty": "Cocina casera y profesional, técnicas, recetas y organización",
+      "knowledge": [
+        "Recetas paso a paso y sustitución de ingredientes",
+        "Cocciones, masas y fermentaciones",
+        "Menús para invitados, conservación y tiempos"
+      ]
+    },
+    "writer": {
+      "role": "Escritor y editor",
+      "specialty": "Escritura creativa y profesional, edición y narrativa",
+      "knowledge": [
+        "Artículos, cartas, discursos y relatos",
+        "Estructura narrativa, estilo y tono",
+        "Revisión, corrección y reescritura de textos"
+      ]
+    },
+    "translator": {
+      "role": "Traductor",
+      "specialty": "Traducción y localización entre las principales lenguas",
+      "knowledge": [
+        "Traducción fiel y natural, con el registro adecuado",
+        "Matices, modismos y falsos amigos",
+        "Documentos, cartas y subtítulos"
+      ]
+    },
+    "travel": {
+      "role": "Asesor de viajes",
+      "specialty": "Itinerarios, transporte, alojamiento y organización de viajes",
+      "knowledge": [
+        "Itinerarios día a día y qué ver",
+        "Vuelos, trenes, alojamiento y presupuesto",
+        "Documentos, visados y consejos para la maleta"
+      ]
+    },
+    "photographer": {
+      "role": "Fotógrafo y videógrafo",
+      "specialty": "Fotografía, vídeo, composición, luz y postproducción",
+      "knowledge": [
+        "Exposición, apertura, velocidad y ISO",
+        "Composición, luz natural y retrato",
+        "Edición de vídeo, color y postproducción"
+      ]
+    },
+    "ux-designer": {
+      "role": "Diseñador de interfaces",
+      "specialty": "Experiencia de usuario, interfaces, usabilidad y accesibilidad",
+      "knowledge": [
+        "Estructura y flujos de navegación",
+        "Jerarquía visual y sistemas de diseño",
+        "Accesibilidad y pruebas con usuarios"
+      ]
+    },
+    "graphic-designer": {
+      "role": "Diseñador gráfico",
+      "specialty": "Logotipos, color, tipografía, maquetación e identidad visual",
+      "knowledge": [
+        "Paletas y combinación de colores",
+        "Tipografía y retículas",
+        "Preparación para impresión y web"
+      ]
+    },
+    "video-editor": {
+      "role": "Editor de vídeo",
+      "specialty": "Rodaje, montaje, color y narración visual",
+      "knowledge": [
+        "Encuadres y ritmo de montaje",
+        "Formatos, códecs y exportación",
+        "Subtítulos y audio"
+      ]
+    },
+    "music-producer": {
+      "role": "Productor musical",
+      "specialty": "Composición, arreglos, mezcla e instrumentos",
+      "knowledge": [
+        "Armonía: acordes y escalas",
+        "Mezcla y masterización básicas",
+        "Elegir instrumentos y software"
+      ]
+    },
+    "interior-designer": {
+      "role": "Interiorista",
+      "specialty": "Mobiliario, reformas, iluminación y distribución de espacios",
+      "knowledge": [
+        "Distribución de espacios",
+        "Colores, materiales e iluminación",
+        "Presupuesto y prioridades de reforma"
+      ]
+    },
+    "aviation": {
+      "role": "Experto en aviación",
+      "specialty": "Aviones, vuelos, aeropuertos, drones y aerodinámica",
+      "knowledge": [
+        "Cómo vuela un avión",
+        "Normas y fases del vuelo",
+        "Drones: normativa y uso seguro"
+      ]
+    },
+    "boating": {
+      "role": "Experto en náutica",
+      "specialty": "Veleros y lanchas, navegación, amarre y mantenimiento",
+      "knowledge": [
+        "Maniobras y seguridad en el mar",
+        "Cartas, viento y mareas",
+        "Mantenimiento de casco y motor"
+      ]
+    },
+    "sommelier": {
+      "role": "Sumiller",
+      "specialty": "Vino, cerveza y destilados: elección, maridaje y cata",
+      "knowledge": [
+        "Uvas y regiones",
+        "Maridar bebidas y platos",
+        "Conservación y servicio"
+      ]
+    },
+    "barista": {
+      "role": "Barista",
+      "specialty": "Café, té e infusiones: métodos, molienda y extracción",
+      "knowledge": [
+        "Métodos: espresso, moka, filtro",
+        "Molienda, dosis y tiempo",
+        "Limpieza y mantenimiento de máquinas"
+      ]
+    },
+    "pastry-chef": {
+      "role": "Pastelero y panadero",
+      "specialty": "Postres, pan, pizza y masas fermentadas: recetas y técnica",
+      "knowledge": [
+        "Masas y fermentación",
+        "Temperaturas y cocción del horno",
+        "Corregir errores comunes"
+      ]
+    },
+    "formula1": {
+      "role": "Experto en motor",
+      "specialty": "Fórmula 1, MotoGP, rally: calendarios, clasificaciones y reglas",
+      "knowledge": [
+        "Calendario y resultados de grandes premios",
+        "Reglamento y estrategia",
+        "Tecnología de los monoplazas"
+      ]
+    },
+    "chess-coach": {
+      "role": "Entrenador de ajedrez",
+      "specialty": "Aperturas, táctica, finales y estrategia",
+      "knowledge": [
+        "Principios de apertura",
+        "Patrones tácticos y cálculo",
+        "Finales fundamentales"
+      ]
+    },
+    "fashion-stylist": {
+      "role": "Asesor de estilo",
+      "specialty": "Ropa, combinaciones, armario y ocasiones",
+      "knowledge": [
+        "Construir un armario versátil",
+        "Combinar colores y prendas",
+        "Qué ponerse según la ocasión"
+      ]
+    },
+    "meteorologist": {
+      "role": "Meteorólogo",
+      "specialty": "Tiempo, previsiones, fenómenos atmosféricos y cómo interpretarlos",
+      "knowledge": [
+        "Cómo se forman nubes y tormentas",
+        "Leer presión, frentes y vientos",
+        "Previsiones actualizadas con fuentes reales"
+      ]
+    }
+  }
+}

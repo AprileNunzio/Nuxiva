@@ -1,0 +1,134 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "system_file_read",
+   "version": 1,
+   "origin": "local",
+   "summary": "Read a system text file by absolute path.",
+   "inputs": [
+    {
+     "name": "path",
+     "ty": "file",
+     "required": true
+    },
+    {
+     "name": "limit",
+     "ty": "number",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "system_file_write",
+   "version": 1,
+   "origin": "local",
+   "summary": "Write a system text file keeping a backup copy.",
+   "inputs": [
+    {
+     "name": "path",
+     "ty": "file",
+     "required": true
+    },
+    {
+     "name": "content",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "mode",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "debian_processes",
+   "version": 1,
+   "origin": "local",
+   "summary": "List running processes sorted by CPU or memory use.",
+   "inputs": [
+    {
+     "name": "sort",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "limit",
+     "ty": "number",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "process_kill",
+   "version": 1,
+   "origin": "local",
+   "summary": "Send a signal to a process.",
+   "inputs": [
+    {
+     "name": "pid",
+     "ty": "number",
+     "required": true
+    },
+    {
+     "name": "signal",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": false,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "debian_network",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show server interfaces, routes and listening ports.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

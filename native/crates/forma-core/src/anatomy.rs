@@ -4,9 +4,26 @@ use crate::anatomy_plans::{biped, bird, fish, insect, quadruped, serpent};
 use crate::compose::clean;
 use crate::plan::{FormaError, Plan};
 
-const PRESETS: &str = include_str!(
-    "../../../../installer_wizard/agenti/creativita/particles/algorithms/anatomy_presets.json"
-);
+const PRESETS: [&str; 6] = [
+    include_str!(
+        "../../../../installer_wizard/agenti/creativita/particles/algorithms/anatomy_presets/01_quadruped.json"
+    ),
+    include_str!(
+        "../../../../installer_wizard/agenti/creativita/particles/algorithms/anatomy_presets/02_biped.json"
+    ),
+    include_str!(
+        "../../../../installer_wizard/agenti/creativita/particles/algorithms/anatomy_presets/03_bird.json"
+    ),
+    include_str!(
+        "../../../../installer_wizard/agenti/creativita/particles/algorithms/anatomy_presets/04_fish.json"
+    ),
+    include_str!(
+        "../../../../installer_wizard/agenti/creativita/particles/algorithms/anatomy_presets/05_serpent.json"
+    ),
+    include_str!(
+        "../../../../installer_wizard/agenti/creativita/particles/algorithms/anatomy_presets/06_insect.json"
+    ),
+];
 const MAX_CONCEPT: usize = 256;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -168,8 +185,12 @@ pub(crate) fn matches_root(token: &str, root: &str) -> bool {
 }
 
 pub fn preset(concept: &str) -> Result<Option<Anatomy>, FormaError> {
-    let entries: Vec<Entry> =
-        serde_json::from_str(PRESETS).map_err(|_| FormaError("bad_presets"))?;
+    let mut entries: Vec<Entry> = Vec::new();
+    for part in PRESETS {
+        let mut chunk: Vec<Entry> =
+            serde_json::from_str(part).map_err(|_| FormaError("bad_presets"))?;
+        entries.append(&mut chunk);
+    }
     let tokens = words(concept);
     Ok(entries
         .into_iter()

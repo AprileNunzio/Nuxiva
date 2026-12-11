@@ -5,6 +5,7 @@ import { useI18n } from './I18nContext';
 import { useAssistantIdentity } from '../identity/IdentityContext';
 import { dictionaryText } from './dictionaryText';
 import { baseOf } from './resolveLanguage';
+import { withFragments } from './languageFragments';
 
 const colocatedModules = (import.meta as any).glob(
   '/src/**/language/*.json',
@@ -33,7 +34,7 @@ for (const [path, mod] of Object.entries(colocatedModules as Record<string, any>
     exactScopes.add(rawScope);
     const lang = match[2].toLowerCase();
     const data = ((mod as any) && (mod as any).default) ? (mod as any).default : mod;
-    const dict = (data && data.dictionary) ? data.dictionary : data;
+    const dict = withFragments(rawScope, lang, (data && data.dictionary) ? data.dictionary : data);
     registerScopeDict(rawScope, lang, dict);
   }
 }
@@ -45,7 +46,7 @@ for (const [path, mod] of Object.entries(colocatedModules as Record<string, any>
     const rawScope = match[1];
     const lang = match[2].toLowerCase();
     const data = ((mod as any) && (mod as any).default) ? (mod as any).default : mod;
-    const dict = (data && data.dictionary) ? data.dictionary : data;
+    const dict = withFragments(rawScope, lang, (data && data.dictionary) ? data.dictionary : data);
 
     const baseScope = rawScope.split('/').pop();
     if (baseScope) {

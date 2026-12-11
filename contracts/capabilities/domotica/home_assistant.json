@@ -1,0 +1,150 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "ha_get_state",
+   "version": 1,
+   "origin": "local",
+   "summary": "Read the current state and attributes of a Home Assistant entity.",
+   "inputs": [
+    {
+     "name": "entity_id",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "ha_call_service",
+   "version": 1,
+   "origin": "local",
+   "summary": "Run a Home Assistant service such as turning on a light or setting a thermostat.",
+   "inputs": [
+    {
+     "name": "domain",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "service",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "entity_id",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "service_data",
+     "ty": "json",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": false,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "ha_list_entities",
+   "version": 1,
+   "origin": "local",
+   "summary": "List Home Assistant entities filtered by domain or area.",
+   "inputs": [
+    {
+     "name": "domain",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "area_id",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "ha_ask_assist",
+   "version": 1,
+   "origin": "local",
+   "summary": "Send a sentence to Home Assistant Assist.",
+   "inputs": [
+    {
+     "name": "text",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "language",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": false,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "ha_energy_consumption",
+   "version": 1,
+   "origin": "local",
+   "summary": "Read instant power use, solar production and grid exchange.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "ha_devices_by_room",
+   "version": 1,
+   "origin": "local",
+   "summary": "List all home devices grouped by floor and room.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

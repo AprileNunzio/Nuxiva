@@ -1,0 +1,151 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "didattica_advise",
+   "version": 1,
+   "origin": "local",
+   "summary": "Prepare the concrete deliverable of the 'didattica' specialist with sourced claims, assumptions, missing data and mandatory human review.",
+   "inputs": [
+    {
+     "name": "brief",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "tutor_add_cards",
+   "version": 1,
+   "origin": "local",
+   "summary": "Add question and answer cards on a topic to the person's private spaced repetition notebook.",
+   "inputs": [
+    {
+     "name": "topic",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "cards",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "tutor_next",
+   "version": 1,
+   "origin": "local",
+   "summary": "List the questions the person should review today, optionally for one topic.",
+   "inputs": [
+    {
+     "name": "topic",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "limit",
+     "ty": "number",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "tutor_answer",
+   "version": 1,
+   "origin": "local",
+   "summary": "Check the person's answer to a card, show the expected answer and schedule the next review with FSRS.",
+   "inputs": [
+    {
+     "name": "id",
+     "ty": "number",
+     "required": true
+    },
+    {
+     "name": "answer",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "tutor_rate",
+   "version": 1,
+   "origin": "local",
+   "summary": "Record the person's self assessment of a card and schedule the next review with FSRS.",
+   "inputs": [
+    {
+     "name": "id",
+     "ty": "number",
+     "required": true
+    },
+    {
+     "name": "rating",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "tutor_progress",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show the person's study progress per topic: cards, learned, due today and average recall.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

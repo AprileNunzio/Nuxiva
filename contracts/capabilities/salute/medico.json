@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "medico_parametri",
+   "version": 1,
+   "origin": "local",
+   "summary": "Read recent health parameters of a household member.",
+   "inputs": [
+    {
+     "name": "person",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

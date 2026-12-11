@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "who_is",
+   "version": 1,
+   "origin": "local",
+   "summary": "Identify an IP or MAC address on the home network.",
+   "inputs": [
+    {
+     "name": "address",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

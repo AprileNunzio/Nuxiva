@@ -1,0 +1,354 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "rpa_run",
+   "version": 1,
+   "origin": "local",
+   "summary": "Control a connected computer like a person: find on-screen elements, click and type.",
+   "inputs": [
+    {
+     "name": "node",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "steps",
+     "ty": "json",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical",
+    "write"
+   ],
+   "reversible": false,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "run_command",
+   "version": 1,
+   "origin": "local",
+   "summary": "Run a terminal command in a sandbox with a two minute limit.",
+   "inputs": [
+    {
+     "name": "command",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": false,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "http_get",
+   "version": 1,
+   "origin": "local",
+   "summary": "Download the text of a web page or public API.",
+   "inputs": [
+    {
+     "name": "url",
+     "ty": "url",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "list_dir",
+   "version": 1,
+   "origin": "local",
+   "summary": "List the contents of a folder.",
+   "inputs": [
+    {
+     "name": "path",
+     "ty": "file",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "read_file",
+   "version": 1,
+   "origin": "local",
+   "summary": "Read a text, Word, Excel or PowerPoint file.",
+   "inputs": [
+    {
+     "name": "path",
+     "ty": "file",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "write_file",
+   "version": 1,
+   "origin": "local",
+   "summary": "Create or overwrite a text file.",
+   "inputs": [
+    {
+     "name": "path",
+     "ty": "file",
+     "required": true
+    },
+    {
+     "name": "content",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "append",
+     "ty": "bool",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": false,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "make_dir",
+   "version": 1,
+   "origin": "local",
+   "summary": "Create a folder, including nested ones.",
+   "inputs": [
+    {
+     "name": "path",
+     "ty": "file",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "copy",
+   "version": 1,
+   "origin": "local",
+   "summary": "Copy a file or folder.",
+   "inputs": [
+    {
+     "name": "src",
+     "ty": "file",
+     "required": true
+    },
+    {
+     "name": "dst",
+     "ty": "file",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "move",
+   "version": 1,
+   "origin": "local",
+   "summary": "Move or rename a file or folder.",
+   "inputs": [
+    {
+     "name": "src",
+     "ty": "file",
+     "required": true
+    },
+    {
+     "name": "dst",
+     "ty": "file",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "delete",
+   "version": 1,
+   "origin": "local",
+   "summary": "Move a file or folder to the recoverable trash.",
+   "inputs": [
+    {
+     "name": "path",
+     "ty": "file",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "zip",
+   "version": 1,
+   "origin": "local",
+   "summary": "Compress a file or folder into a zip archive.",
+   "inputs": [
+    {
+     "name": "path",
+     "ty": "file",
+     "required": true
+    },
+    {
+     "name": "dst",
+     "ty": "file",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "find_files",
+   "version": 1,
+   "origin": "local",
+   "summary": "Search files and folders by name.",
+   "inputs": [
+    {
+     "name": "pattern",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "root",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "file_info",
+   "version": 1,
+   "origin": "local",
+   "summary": "Give the size and date of a file.",
+   "inputs": [
+    {
+     "name": "path",
+     "ty": "file",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "packages",
+   "version": 1,
+   "origin": "local",
+   "summary": "List, install or remove Nuxiva packages.",
+   "inputs": [
+    {
+     "name": "action",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "package",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

@@ -2,6 +2,7 @@ import re
 from pathlib import Path
 
 from agenti.desktop.curator import clean_dwell, clean_hours
+from agenti.desktop.bundle import latest_mtime
 
 SIZES = ("s", "m", "l", "full")
 TONES = ("cyan", "green", "blue", "violet", "amber", "red")
@@ -100,4 +101,4 @@ def normalize(m: dict, folder: Path, system_dirs: tuple[Path, ...]) -> None:
     m["source"] = "system" if any(folder.is_relative_to(d) for d in system_dirs) else (m.get("source") if m.get("source") in ("ai", "user") else "user")
     m["dir"] = str(folder)
     m["has_css"] = (folder / "widget.css").exists()
-    m["rev"] = str(int(max(p.stat().st_mtime for p in folder.glob("widget.*"))))
+    m["rev"] = str(int(latest_mtime(folder)))

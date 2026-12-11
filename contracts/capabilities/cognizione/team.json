@@ -1,0 +1,262 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "team_health",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show the health of the agent team and its memory.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "team_roster",
+   "version": 1,
+   "origin": "local",
+   "summary": "List all agents with priority, tools and current activity.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "agent_info",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show the full profile of an agent.",
+   "inputs": [
+    {
+     "name": "agent",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "agent_tell",
+   "version": 1,
+   "origin": "local",
+   "summary": "Leave a message for another agent.",
+   "inputs": [
+    {
+     "name": "to",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "text",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "agent_inbox",
+   "version": 1,
+   "origin": "local",
+   "summary": "Read and empty the messages received by an agent.",
+   "inputs": [
+    {
+     "name": "agent",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": false,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "agent_ask",
+   "version": 1,
+   "origin": "local",
+   "summary": "Ask an agent to run one of its own tools.",
+   "inputs": [
+    {
+     "name": "agent",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "tool",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "args",
+     "ty": "json",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": false,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "agent_set",
+   "version": 1,
+   "origin": "local",
+   "summary": "Change a setting declared by an agent.",
+   "inputs": [
+    {
+     "name": "agent",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "key",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "value",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "ceo_overview",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show the CEO overview of the scanned agent team.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "ceo_delegate",
+   "version": 1,
+   "origin": "local",
+   "summary": "Assign an explicit task to an agent of the team.",
+   "inputs": [
+    {
+     "name": "agent",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "task",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": false,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "agent_valuta",
+   "version": 1,
+   "origin": "local",
+   "summary": "Check whether an agent already exists before creating a new one.",
+   "inputs": [
+    {
+     "name": "id",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "category",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "description",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "capabilities",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "nouns",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

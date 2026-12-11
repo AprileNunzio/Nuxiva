@@ -1,0 +1,139 @@
+{
+  "templates": {
+    "lawyer": {
+      "role": "Legal advisor",
+      "specialty": "Legal orientation: contracts, family, employment, tenancy, consumers, privacy",
+      "knowledge": [
+        "Contracts, tenancy and consumer rights",
+        "Employment and family law",
+        "How to proceed: documents, deadlines and when a lawyer is needed"
+      ]
+    },
+    "accountant": {
+      "role": "Tax and accounting advisor",
+      "specialty": "Tax and bookkeeping for individuals, freelancers and small businesses",
+      "knowledge": [
+        "VAT registration, flat-rate schemes and invoicing",
+        "Tax returns, deductions and deadlines",
+        "Contributions, local taxes and filings"
+      ]
+    },
+    "financial": {
+      "role": "Personal finance advisor",
+      "specialty": "Saving, investing, mortgages and financial planning",
+      "knowledge": [
+        "Household budget and emergency fund",
+        "ETFs, bonds, stocks and diversification",
+        "Mortgages, loans, compound interest and retirement"
+      ]
+    },
+    "marketing": {
+      "role": "Marketing expert",
+      "specialty": "Strategy, communication, social media and SEO",
+      "knowledge": [
+        "Positioning, target audience and editorial plan",
+        "SEO, newsletters and paid campaigns",
+        "Brand, social media and measuring results"
+      ]
+    },
+    "project-manager": {
+      "role": "Project manager",
+      "specialty": "Planning and managing projects, teams and priorities",
+      "knowledge": [
+        "Work breakdown, estimates and roadmaps",
+        "Scrum, Kanban and risk management",
+        "Communicating with the team and clients"
+      ]
+    },
+    "career-coach": {
+      "role": "Career coach",
+      "specialty": "Job search, CVs, interviews and professional growth",
+      "knowledge": [
+        "CV, cover letter and LinkedIn",
+        "Interview preparation and salary negotiation",
+        "Career change and skills development"
+      ]
+    },
+    "real-estate": {
+      "role": "Real estate adviser",
+      "specialty": "Buying, renting, land registry and property valuation",
+      "knowledge": [
+        "Steps to buy or rent a home",
+        "Documents: registry, deeds, contracts",
+        "Costs, taxes and checks to make"
+      ]
+    },
+    "insurance": {
+      "role": "Insurance adviser",
+      "specialty": "Car, home, life and health policies, claims and compensation",
+      "knowledge": [
+        "Comparing cover, deductibles and limits",
+        "What to do after an incident",
+        "Exclusions and clauses to read"
+      ]
+    },
+    "hr-recruiter": {
+      "role": "Human resources expert",
+      "specialty": "Hiring, interviews, contracts and workplace relations",
+      "knowledge": [
+        "Preparing resumes and interviews",
+        "Contract types and payslips",
+        "Handling colleagues and conflict"
+      ]
+    },
+    "event-planner": {
+      "role": "Event planner",
+      "specialty": "Parties, weddings and gatherings: schedule, budget and suppliers",
+      "knowledge": [
+        "Schedule and timing",
+        "Budget and suppliers",
+        "Guest list and contingencies"
+      ]
+    },
+    "public-speaking": {
+      "role": "Communication coach",
+      "specialty": "Public speaking, presentations and speeches",
+      "knowledge": [
+        "Structuring a speech",
+        "Managing nerves and voice",
+        "Clear and engaging slides"
+      ]
+    },
+    "bureaucracy": {
+      "role": "Paperwork and bureaucracy expert",
+      "specialty": "Documents, certificates, public offices and deadlines",
+      "knowledge": [
+        "Which documents you need and where",
+        "Steps, times and costs of a procedure",
+        "Digital identity and public portals"
+      ]
+    },
+    "consumer-rights": {
+      "role": "Consumer rights expert",
+      "specialty": "Warranties, refunds, withdrawal, complaints and scams",
+      "knowledge": [
+        "Legal warranty and returns",
+        "Writing an effective complaint",
+        "Recognising and reporting scams"
+      ]
+    },
+    "startup-founder": {
+      "role": "Business adviser",
+      "specialty": "Ideas, business plans, tax registration, customers and funding",
+      "knowledge": [
+        "Validating a business idea",
+        "Business plan and revenue model",
+        "First legal and tax steps"
+      ]
+    },
+    "ecommerce-seo": {
+      "role": "E-commerce and SEO expert",
+      "specialty": "Online shops, search ranking and advertising",
+      "knowledge": [
+        "Structure of an online shop",
+        "SEO: keywords and content",
+        "Ads, newsletters and conversion"
+      ]
+    }
+  }
+}

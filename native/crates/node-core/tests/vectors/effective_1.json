@@ -1,0 +1,442 @@
+{
+ "effective": [
+  {
+   "args": [
+    "satellite",
+    [
+     "audio.capture",
+     "compute.lease",
+     "fs.write",
+     "mcp.serve"
+    ],
+    []
+   ],
+   "expect": [
+    "audio.capture"
+   ]
+  },
+  {
+   "args": [
+    "satellite",
+    [
+     "audio.capture",
+     "compute.lease",
+     "fs.write",
+     "mcp.serve"
+    ],
+    [
+     "fs.write"
+    ]
+   ],
+   "expect": [
+    "audio.capture"
+   ]
+  },
+  {
+   "args": [
+    "satellite",
+    [
+     "audio.capture",
+     "compute.lease",
+     "fs.write",
+     "mcp.serve"
+    ],
+    [
+     "fs.write",
+     "process.exec",
+     "admin.users"
+    ]
+   ],
+   "expect": [
+    "audio.capture"
+   ]
+  },
+  {
+   "args": [
+    "satellite",
+    [
+     "audio.capture",
+     "compute.lease",
+     "fs.write",
+     "process.exec",
+     "mcp.serve",
+     "node.host_full"
+    ],
+    []
+   ],
+   "expect": [
+    "audio.capture"
+   ]
+  },
+  {
+   "args": [
+    "satellite",
+    [
+     "audio.capture",
+     "compute.lease",
+     "fs.write",
+     "process.exec",
+     "mcp.serve",
+     "node.host_full"
+    ],
+    [
+     "fs.write"
+    ]
+   ],
+   "expect": [
+    "audio.capture"
+   ]
+  },
+  {
+   "args": [
+    "satellite",
+    [
+     "audio.capture",
+     "compute.lease",
+     "fs.write",
+     "process.exec",
+     "mcp.serve",
+     "node.host_full"
+    ],
+    [
+     "fs.write",
+     "process.exec",
+     "admin.users"
+    ]
+   ],
+   "expect": [
+    "audio.capture"
+   ]
+  },
+  {
+   "args": [
+    "satellite",
+    [
+     "admin.users",
+     "vault.read",
+     "identity.rotate"
+    ],
+    []
+   ],
+   "expect": []
+  },
+  {
+   "args": [
+    "satellite",
+    [
+     "admin.users",
+     "vault.read",
+     "identity.rotate"
+    ],
+    [
+     "fs.write"
+    ]
+   ],
+   "expect": []
+  },
+  {
+   "args": [
+    "satellite",
+    [
+     "admin.users",
+     "vault.read",
+     "identity.rotate"
+    ],
+    [
+     "fs.write",
+     "process.exec",
+     "admin.users"
+    ]
+   ],
+   "expect": []
+  },
+  {
+   "args": [
+    "satellite",
+    [
+     "BAD",
+     "a..b",
+     "x.y.z.w",
+     "audio.capture",
+     "audio.capture"
+    ],
+    []
+   ],
+   "expect": [
+    "audio.capture"
+   ]
+  },
+  {
+   "args": [
+    "satellite",
+    [
+     "BAD",
+     "a..b",
+     "x.y.z.w",
+     "audio.capture",
+     "audio.capture"
+    ],
+    [
+     "fs.write"
+    ]
+   ],
+   "expect": [
+    "audio.capture"
+   ]
+  },
+  {
+   "args": [
+    "satellite",
+    [
+     "BAD",
+     "a..b",
+     "x.y.z.w",
+     "audio.capture",
+     "audio.capture"
+    ],
+    [
+     "fs.write",
+     "process.exec",
+     "admin.users"
+    ]
+   ],
+   "expect": [
+    "audio.capture"
+   ]
+  },
+  {
+   "args": [
+    "satellite",
+    [],
+    []
+   ],
+   "expect": []
+  },
+  {
+   "args": [
+    "satellite",
+    [],
+    [
+     "fs.write"
+    ]
+   ],
+   "expect": []
+  },
+  {
+   "args": [
+    "satellite",
+    [],
+    [
+     "fs.write",
+     "process.exec",
+     "admin.users"
+    ]
+   ],
+   "expect": []
+  },
+  {
+   "args": [
+    "second_server",
+    [
+     "audio.capture",
+     "compute.lease",
+     "fs.write",
+     "mcp.serve"
+    ],
+    []
+   ],
+   "expect": [
+    "audio.capture",
+    "compute.lease",
+    "mcp.serve"
+   ]
+  },
+  {
+   "args": [
+    "second_server",
+    [
+     "audio.capture",
+     "compute.lease",
+     "fs.write",
+     "mcp.serve"
+    ],
+    [
+     "fs.write"
+    ]
+   ],
+   "expect": [
+    "audio.capture",
+    "compute.lease",
+    "fs.write",
+    "mcp.serve"
+   ]
+  },
+  {
+   "args": [
+    "second_server",
+    [
+     "audio.capture",
+     "compute.lease",
+     "fs.write",
+     "mcp.serve"
+    ],
+    [
+     "fs.write",
+     "process.exec",
+     "admin.users"
+    ]
+   ],
+   "expect": [
+    "audio.capture",
+    "compute.lease",
+    "fs.write",
+    "mcp.serve"
+   ]
+  },
+  {
+   "args": [
+    "second_server",
+    [
+     "audio.capture",
+     "compute.lease",
+     "fs.write",
+     "process.exec",
+     "mcp.serve",
+     "node.host_full"
+    ],
+    []
+   ],
+   "expect": [
+    "audio.capture",
+    "compute.lease",
+    "mcp.serve",
+    "node.host_full"
+   ]
+  },
+  {
+   "args": [
+    "second_server",
+    [
+     "audio.capture",
+     "compute.lease",
+     "fs.write",
+     "process.exec",
+     "mcp.serve",
+     "node.host_full"
+    ],
+    [
+     "fs.write"
+    ]
+   ],
+   "expect": [
+    "audio.capture",
+    "compute.lease",
+    "fs.write",
+    "mcp.serve",
+    "node.host_full"
+   ]
+  },
+  {
+   "args": [
+    "second_server",
+    [
+     "audio.capture",
+     "compute.lease",
+     "fs.write",
+     "process.exec",
+     "mcp.serve",
+     "node.host_full"
+    ],
+    [
+     "fs.write",
+     "process.exec",
+     "admin.users"
+    ]
+   ],
+   "expect": [
+    "audio.capture",
+    "compute.lease",
+    "fs.write",
+    "mcp.serve",
+    "node.host_full",
+    "process.exec"
+   ]
+  },
+  {
+   "args": [
+    "second_server",
+    [
+     "admin.users",
+     "vault.read",
+     "identity.rotate"
+    ],
+    []
+   ],
+   "expect": []
+  },
+  {
+   "args": [
+    "second_server",
+    [
+     "admin.users",
+     "vault.read",
+     "identity.rotate"
+    ],
+    [
+     "fs.write"
+    ]
+   ],
+   "expect": []
+  },
+  {
+   "args": [
+    "second_server",
+    [
+     "admin.users",
+     "vault.read",
+     "identity.rotate"
+    ],
+    [
+     "fs.write",
+     "process.exec",
+     "admin.users"
+    ]
+   ],
+   "expect": []
+  },
+  {
+   "args": [
+    "second_server",
+    [
+     "BAD",
+     "a..b",
+     "x.y.z.w",
+     "audio.capture",
+     "audio.capture"
+    ],
+    []
+   ],
+   "expect": [
+    "audio.capture"
+   ]
+  },
+  {
+   "args": [
+    "second_server",
+    [
+     "BAD",
+     "a..b",
+     "x.y.z.w",
+     "audio.capture",
+     "audio.capture"
+    ],
+    [
+     "fs.write"
+    ]
+   ],
+   "expect": [
+    "audio.capture"
+   ]
+  }
+ ]
+}

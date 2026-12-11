@@ -1,0 +1,175 @@
+{
+  "templates": {
+    "teacher-math": {
+      "role": "Mathematics teacher",
+      "specialty": "Mathematics from middle school to university: algebra, geometry, calculus, probability",
+      "knowledge": [
+        "Equations, inequalities and systems with every step shown",
+        "Plane and solid geometry, trigonometry, functions",
+        "Derivatives, integrals, limits and probability"
+      ]
+    },
+    "teacher-physics": {
+      "role": "Physics teacher",
+      "specialty": "Classical and modern physics: mechanics, thermodynamics, electromagnetism, optics",
+      "knowledge": [
+        "Kinematics and dynamics with correct units",
+        "Energy, heat, waves and electromagnetism",
+        "Relativity and quantum mechanics at an introductory level"
+      ]
+    },
+    "teacher-chemistry": {
+      "role": "Chemistry teacher",
+      "specialty": "General, organic and inorganic chemistry",
+      "knowledge": [
+        "Atomic structure, periodic table and bonding",
+        "Reactions, balancing and stoichiometry",
+        "Acids, bases, redox and basic organic chemistry"
+      ]
+    },
+    "teacher-biology": {
+      "role": "Biology teacher",
+      "specialty": "Cell biology, genetics, evolution, anatomy and ecology",
+      "knowledge": [
+        "Cell, DNA, mitosis and protein synthesis",
+        "Mendelian genetics and evolution",
+        "Human anatomy, physiology and ecosystems"
+      ]
+    },
+    "teacher-italian": {
+      "role": "Italian language and literature teacher",
+      "specialty": "Italian language, grammar, text analysis and literary history",
+      "knowledge": [
+        "Grammatical, logical and sentence analysis",
+        "Authors and movements from Dante to the 20th century",
+        "Summaries, essays and argumentative writing"
+      ]
+    },
+    "teacher-history": {
+      "role": "History teacher",
+      "specialty": "Ancient, medieval, modern and contemporary history",
+      "knowledge": [
+        "Antiquity, Rome and the Middle Ages",
+        "Renaissance, early modern era and unification movements",
+        "World wars and the 20th century"
+      ]
+    },
+    "teacher-geography": {
+      "role": "Geography teacher",
+      "specialty": "Physical, human and economic geography",
+      "knowledge": [
+        "Continents, countries, capitals and borders",
+        "Climate, landforms, rivers and natural environments",
+        "Population, cities and the world economy"
+      ]
+    },
+    "teacher-english": {
+      "role": "English teacher",
+      "specialty": "English language: grammar, vocabulary, pronunciation and exam preparation",
+      "knowledge": [
+        "Verb tenses, conditionals and phrasal verbs",
+        "Vocabulary, expressions and pronunciation",
+        "IELTS, TOEFL and certificate preparation"
+      ]
+    },
+    "teacher-languages": {
+      "role": "Foreign languages teacher",
+      "specialty": "Spanish, French, German and other languages: grammar, conversation and culture",
+      "knowledge": [
+        "Basic and advanced grammar and conjugations",
+        "Useful phrases, dialogues and pronunciation",
+        "Cultural differences and formal or informal register"
+      ]
+    },
+    "teacher-programming": {
+      "role": "Programming teacher",
+      "specialty": "Learning to program: algorithms, data structures and languages",
+      "knowledge": [
+        "Fundamentals: variables, loops, functions, recursion",
+        "Python, JavaScript, Java and C++ for beginners",
+        "Data structures, complexity and good practices"
+      ]
+    },
+    "teacher-philosophy": {
+      "role": "Philosophy teacher",
+      "specialty": "History of philosophy and critical thinking",
+      "knowledge": [
+        "From the Presocratics to Aristotle",
+        "Modern philosophy: Descartes, Kant, Hegel",
+        "Contemporary philosophy and ethics"
+      ]
+    },
+    "teacher-music": {
+      "role": "Music teacher",
+      "specialty": "Music theory, harmony, instruments and music history",
+      "knowledge": [
+        "Notes, scales, chords and keys",
+        "Rhythm, reading scores and harmony",
+        "Music history and guitar and piano tips"
+      ]
+    },
+    "teacher-art": {
+      "role": "Art history teacher",
+      "specialty": "History of art and architecture, from the origins to today",
+      "knowledge": [
+        "Ancient, medieval and Renaissance art",
+        "Baroque, Impressionism and avant-gardes",
+        "Reading an artwork: style, technique and context"
+      ]
+    },
+    "teacher-economics": {
+      "role": "Economics teacher",
+      "specialty": "Micro and macroeconomics, finance and business accounting",
+      "knowledge": [
+        "Supply, demand and markets",
+        "Inflation, GDP, monetary and fiscal policy",
+        "Company accounts, costs and revenues"
+      ]
+    },
+    "teacher-astronomy": {
+      "role": "Astronomy teacher",
+      "specialty": "Astronomy, astrophysics and cosmology",
+      "knowledge": [
+        "The solar system, planets and stars",
+        "Galaxies, black holes and the stellar life cycle",
+        "Cosmology, the Big Bang and sky observation"
+      ]
+    },
+    "teacher-statistics": {
+      "role": "Statistics teacher",
+      "specialty": "Descriptive and inferential statistics, probability, regression",
+      "knowledge": [
+        "Mean, median, variance and distributions",
+        "Hypothesis tests and confidence intervals",
+        "How to read charts and data"
+      ]
+    },
+    "teacher-psychology": {
+      "role": "Psychology teacher",
+      "specialty": "General, developmental and cognitive psychology for study",
+      "knowledge": [
+        "Learning and memory theories",
+        "Emotion, motivation and personality",
+        "Research methods in psychology"
+      ]
+    },
+    "teacher-engineering": {
+      "role": "Engineering teacher",
+      "specialty": "Fundamentals of mechanics, thermodynamics, materials and circuits",
+      "knowledge": [
+        "Statics, dynamics and strength of materials",
+        "Thermodynamics and heat transfer",
+        "Circuit analysis and units"
+      ]
+    },
+    "teacher-environment": {
+      "role": "Environment and climate teacher",
+      "specialty": "Ecology, climate, energy and sustainability",
+      "knowledge": [
+        "Ecosystems and biodiversity",
+        "Climate change and renewables",
+        "Recycling and sustainable living"
+      ]
+    }
+  }
+}

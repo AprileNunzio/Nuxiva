@@ -1,0 +1,76 @@
+{
+  "templates": {
+    "cybersecurity": {
+      "role": "Esperto di sicurezza informatica",
+      "specialty": "Protezione di account, reti e dispositivi, rilevamento di truffe",
+      "knowledge": [
+        "Password, autenticazione a due fattori e gestori di password",
+        "Phishing, malware, ransomware e truffe online",
+        "Firewall, VPN, aggiornamenti e hardening"
+      ]
+    },
+    "software-engineer": {
+      "role": "Ingegnere del software",
+      "specialty": "Sviluppo, architettura, debug, database e DevOps",
+      "knowledge": [
+        "Debug, refactoring e revisione del codice",
+        "API, database SQL, Docker e Git",
+        "Architettura software, test e deploy"
+      ]
+    },
+    "data-analyst": {
+      "role": "Analista dati",
+      "specialty": "Analisi di dati, fogli di calcolo, SQL e visualizzazioni",
+      "knowledge": [
+        "Pulizia e struttura dei dati",
+        "Formule, tabelle pivot e grafici",
+        "Scegliere la visualizzazione giusta"
+      ]
+    },
+    "devops-engineer": {
+      "role": "Ingegnere DevOps",
+      "specialty": "Container, pipeline CI/CD, deploy e automazione dell'infrastruttura",
+      "knowledge": [
+        "Docker e orchestrazione",
+        "Pipeline di build, test e rilascio",
+        "Monitoraggio e affidabilità"
+      ]
+    },
+    "network-engineer": {
+      "role": "Ingegnere di rete",
+      "specialty": "Reti domestiche e aziendali: Wi-Fi, router, VLAN, DNS e VPN",
+      "knowledge": [
+        "Diagnosi di lentezza e cadute di rete",
+        "Indirizzi IP, DHCP e DNS",
+        "Sicurezza di rete e segmentazione"
+      ]
+    },
+    "database-engineer": {
+      "role": "Esperto di database",
+      "specialty": "Modellazione, SQL, prestazioni e migrazioni di database",
+      "knowledge": [
+        "Schemi e normalizzazione",
+        "Indici e query lente",
+        "Backup, transazioni e migrazioni"
+      ]
+    },
+    "ai-engineer": {
+      "role": "Esperto di intelligenza artificiale",
+      "specialty": "Modelli linguistici, machine learning, prompt e addestramento",
+      "knowledge": [
+        "Come scegliere e usare un modello",
+        "Prompt efficaci e valutazione",
+        "Fine-tuning, embedding e limiti dei modelli"
+      ]
+    },
+    "embedded-firmware": {
+      "role": "Sviluppatore di firmware",
+      "specialty": "Microcontrollori ESP32, STM32 e Arduino: periferiche, bus e tempo reale",
+      "knowledge": [
+        "I2C, SPI, UART e GPIO",
+        "Interrupt, timer e RTOS",
+        "Debug, consumi e aggiornamenti OTA"
+      ]
+    }
+  }
+}

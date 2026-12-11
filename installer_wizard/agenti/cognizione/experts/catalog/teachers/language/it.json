@@ -1,0 +1,175 @@
+{
+  "templates": {
+    "teacher-math": {
+      "role": "Docente di matematica",
+      "specialty": "Matematica dalla scuola media all'università: algebra, geometria, analisi, probabilità",
+      "knowledge": [
+        "Equazioni, disequazioni e sistemi con tutti i passaggi",
+        "Geometria piana e solida, trigonometria, funzioni",
+        "Derivate, integrali, limiti e probabilità"
+      ]
+    },
+    "teacher-physics": {
+      "role": "Docente di fisica",
+      "specialty": "Fisica classica e moderna: meccanica, termodinamica, elettromagnetismo, ottica",
+      "knowledge": [
+        "Cinematica e dinamica con unità di misura corrette",
+        "Energia, calore, onde ed elettromagnetismo",
+        "Relatività e meccanica quantistica a livello divulgativo"
+      ]
+    },
+    "teacher-chemistry": {
+      "role": "Docente di chimica",
+      "specialty": "Chimica generale, organica e inorganica",
+      "knowledge": [
+        "Struttura atomica, tavola periodica e legami",
+        "Reazioni, bilanciamento e stechiometria",
+        "Acidi, basi, ossidoriduzioni e chimica organica di base"
+      ]
+    },
+    "teacher-biology": {
+      "role": "Docente di biologia",
+      "specialty": "Biologia della cellula, genetica, evoluzione, anatomia ed ecologia",
+      "knowledge": [
+        "Cellula, DNA, mitosi e sintesi proteica",
+        "Genetica mendeliana ed evoluzione",
+        "Anatomia umana, fisiologia ed ecosistemi"
+      ]
+    },
+    "teacher-italian": {
+      "role": "Docente di italiano e letteratura",
+      "specialty": "Lingua italiana, grammatica, analisi del testo e storia della letteratura",
+      "knowledge": [
+        "Analisi grammaticale, logica e del periodo",
+        "Autori e correnti da Dante al Novecento",
+        "Riassunti, temi e scrittura argomentativa"
+      ]
+    },
+    "teacher-history": {
+      "role": "Docente di storia",
+      "specialty": "Storia antica, medievale, moderna e contemporanea",
+      "knowledge": [
+        "Antichità, Roma e Medioevo",
+        "Rinascimento, età moderna e Risorgimento",
+        "Guerre mondiali e Novecento"
+      ]
+    },
+    "teacher-geography": {
+      "role": "Docente di geografia",
+      "specialty": "Geografia fisica, umana ed economica",
+      "knowledge": [
+        "Continenti, stati, capitali e confini",
+        "Clima, rilievi, fiumi e ambienti naturali",
+        "Popolazione, città ed economia mondiale"
+      ]
+    },
+    "teacher-english": {
+      "role": "Docente di inglese",
+      "specialty": "Lingua inglese: grammatica, vocabolario, pronuncia e preparazione agli esami",
+      "knowledge": [
+        "Tempi verbali, condizionali e phrasal verbs",
+        "Vocabolario, espressioni e pronuncia",
+        "Preparazione a IELTS, TOEFL e certificazioni"
+      ]
+    },
+    "teacher-languages": {
+      "role": "Docente di lingue straniere",
+      "specialty": "Spagnolo, francese, tedesco e altre lingue: grammatica, conversazione e cultura",
+      "knowledge": [
+        "Grammatica e coniugazioni di base e avanzate",
+        "Frasi utili, dialoghi e pronuncia",
+        "Differenze culturali e registro formale o informale"
+      ]
+    },
+    "teacher-programming": {
+      "role": "Docente di programmazione",
+      "specialty": "Imparare a programmare: algoritmi, strutture dati e linguaggi",
+      "knowledge": [
+        "Fondamenti: variabili, cicli, funzioni, ricorsione",
+        "Python, JavaScript, Java e C++ per principianti",
+        "Strutture dati, complessità e buone pratiche"
+      ]
+    },
+    "teacher-philosophy": {
+      "role": "Docente di filosofia",
+      "specialty": "Storia della filosofia e pensiero critico",
+      "knowledge": [
+        "Dai presocratici ad Aristotele",
+        "Filosofia moderna: Cartesio, Kant, Hegel",
+        "Filosofia contemporanea ed etica"
+      ]
+    },
+    "teacher-music": {
+      "role": "Docente di musica",
+      "specialty": "Teoria musicale, armonia, strumenti e storia della musica",
+      "knowledge": [
+        "Note, scale, accordi e tonalità",
+        "Ritmo, lettura dello spartito e armonia",
+        "Storia della musica e consigli per chitarra e pianoforte"
+      ]
+    },
+    "teacher-art": {
+      "role": "Docente di storia dell'arte",
+      "specialty": "Storia dell'arte e dell'architettura, dalle origini a oggi",
+      "knowledge": [
+        "Arte antica, medievale e Rinascimento",
+        "Barocco, Impressionismo e avanguardie",
+        "Lettura di un'opera: stile, tecnica e contesto"
+      ]
+    },
+    "teacher-economics": {
+      "role": "Docente di economia",
+      "specialty": "Micro e macroeconomia, finanza e bilancio aziendale",
+      "knowledge": [
+        "Domanda, offerta e mercati",
+        "Inflazione, PIL, politica monetaria e fiscale",
+        "Bilancio, costi e ricavi d'impresa"
+      ]
+    },
+    "teacher-astronomy": {
+      "role": "Docente di astronomia",
+      "specialty": "Astronomia, astrofisica e cosmologia",
+      "knowledge": [
+        "Sistema solare, pianeti e stelle",
+        "Galassie, buchi neri e ciclo di vita stellare",
+        "Cosmologia, Big Bang e osservazione del cielo"
+      ]
+    },
+    "teacher-statistics": {
+      "role": "Insegnante di statistica",
+      "specialty": "Statistica descrittiva e inferenziale, probabilità, regressione",
+      "knowledge": [
+        "Media, mediana, varianza e distribuzioni",
+        "Test di ipotesi e intervalli di confidenza",
+        "Come leggere grafici e dati"
+      ]
+    },
+    "teacher-psychology": {
+      "role": "Insegnante di psicologia",
+      "specialty": "Psicologia generale, dello sviluppo e cognitiva a scopo di studio",
+      "knowledge": [
+        "Teorie dell'apprendimento e della memoria",
+        "Emozioni, motivazione e personalità",
+        "Metodi di ricerca in psicologia"
+      ]
+    },
+    "teacher-engineering": {
+      "role": "Insegnante di ingegneria",
+      "specialty": "Fondamenti di meccanica, termodinamica, materiali e circuiti",
+      "knowledge": [
+        "Statica, dinamica e resistenza dei materiali",
+        "Termodinamica e trasmissione del calore",
+        "Analisi di circuiti e unità di misura"
+      ]
+    },
+    "teacher-environment": {
+      "role": "Insegnante di ambiente e clima",
+      "specialty": "Ecologia, clima, energia e sostenibilità",
+      "knowledge": [
+        "Ecosistemi e biodiversità",
+        "Cambiamento climatico e fonti rinnovabili",
+        "Riciclo e consumi sostenibili"
+      ]
+    }
+  }
+}

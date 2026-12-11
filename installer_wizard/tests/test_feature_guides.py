@@ -1,4 +1,3 @@
-import json
 import sys
 import unittest
 from pathlib import Path
@@ -7,11 +6,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
 from feature_localization import localize_feature
+from feature_settings_parts import read_manifest
 from tests.agent_tree import AGENTS
 
 
 def manifest(feature: str) -> dict:
-    data = json.loads((AGENTS / feature / "feature.json").read_text(encoding="utf-8"))
+    data = read_manifest(AGENTS / feature / "feature.json")
     return {**data, "dir": str(AGENTS / feature), "source": "system"}
 
 

@@ -1,0 +1,27 @@
+{
+ "category": "didattica",
+ "apps": [
+  {
+   "id": "tuxtype",
+   "name": "Tux Typing",
+   "category": "didattica",
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://github.com/tux4kids/tuxtype",
+   "summary": "Gioco per imparare a scrivere con la tastiera",
+   "guide": "Interattivo.",
+   "requires": {
+    "disk_mb": 65,
+    "ram_mb": 512
+   },
+   "install": {
+    "method": "apt",
+    "package": "tuxtype"
+   },
+   "binary": "tuxtype",
+   "dependencies": [
+    "fonts-sil-andika",
+    "tuxtype-data"
+   ]
+  }
+ ]
+}

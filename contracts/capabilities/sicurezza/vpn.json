@@ -1,0 +1,65 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "vpn_status",
+   "version": 1,
+   "origin": "local",
+   "summary": "List configured VPNs with their connection state.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "vpn_connect",
+   "version": 1,
+   "origin": "local",
+   "summary": "Connect a configured VPN.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "vpn_disconnect",
+   "version": 1,
+   "origin": "local",
+   "summary": "Disconnect a VPN.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

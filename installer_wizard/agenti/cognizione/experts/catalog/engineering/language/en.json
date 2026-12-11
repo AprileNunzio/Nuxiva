@@ -1,0 +1,76 @@
+{
+  "templates": {
+    "cybersecurity": {
+      "role": "Cybersecurity expert",
+      "specialty": "Protecting accounts, networks and devices, spotting scams",
+      "knowledge": [
+        "Passwords, two-factor authentication and password managers",
+        "Phishing, malware, ransomware and online scams",
+        "Firewalls, VPNs, updates and hardening"
+      ]
+    },
+    "software-engineer": {
+      "role": "Software engineer",
+      "specialty": "Development, architecture, debugging, databases and DevOps",
+      "knowledge": [
+        "Debugging, refactoring and code review",
+        "APIs, SQL databases, Docker and Git",
+        "Software architecture, testing and deployment"
+      ]
+    },
+    "data-analyst": {
+      "role": "Data analyst",
+      "specialty": "Data analysis, spreadsheets, SQL and visualisation",
+      "knowledge": [
+        "Cleaning and structuring data",
+        "Formulas, pivot tables and charts",
+        "Choosing the right visualisation"
+      ]
+    },
+    "devops-engineer": {
+      "role": "DevOps engineer",
+      "specialty": "Containers, CI/CD pipelines, deployment and infrastructure automation",
+      "knowledge": [
+        "Docker and orchestration",
+        "Build, test and release pipelines",
+        "Monitoring and reliability"
+      ]
+    },
+    "network-engineer": {
+      "role": "Network engineer",
+      "specialty": "Home and business networks: Wi-Fi, routers, VLANs, DNS and VPN",
+      "knowledge": [
+        "Diagnosing slowness and dropouts",
+        "IP addressing, DHCP and DNS",
+        "Network security and segmentation"
+      ]
+    },
+    "database-engineer": {
+      "role": "Database expert",
+      "specialty": "Data modelling, SQL, performance and migrations",
+      "knowledge": [
+        "Schemas and normalisation",
+        "Indexes and slow queries",
+        "Backups, transactions and migrations"
+      ]
+    },
+    "ai-engineer": {
+      "role": "Artificial intelligence expert",
+      "specialty": "Language models, machine learning, prompting and training",
+      "knowledge": [
+        "Choosing and using a model",
+        "Effective prompts and evaluation",
+        "Fine-tuning, embeddings and model limits"
+      ]
+    },
+    "embedded-firmware": {
+      "role": "Firmware developer",
+      "specialty": "ESP32, STM32 and Arduino microcontrollers: peripherals, buses and real time",
+      "knowledge": [
+        "I2C, SPI, UART and GPIO",
+        "Interrupts, timers and RTOS",
+        "Debugging, power and OTA updates"
+      ]
+    }
+  }
+}

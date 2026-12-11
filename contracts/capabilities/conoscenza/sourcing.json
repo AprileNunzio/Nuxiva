@@ -1,0 +1,91 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "part_sourcing",
+   "version": 1,
+   "origin": "local",
+   "summary": "Search online for the best component or material for a part: economy and professional candidates with price, supplier, wiring and alternatives, every fact cited to a source.",
+   "inputs": [
+    {
+     "name": "part",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "need",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "profile",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "cost_check",
+   "version": 1,
+   "origin": "local",
+   "summary": "Roll a bill of materials up into a quote: line totals, shares, contingency, budget check and longest lead time.",
+   "inputs": [
+    {
+     "name": "request",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "bom_quote",
+   "version": 1,
+   "origin": "local",
+   "summary": "Quote a bill of materials: for each line search online for the best component in the chosen profile, use only prices found in the sources and compute the quote.",
+   "inputs": [
+    {
+     "name": "items",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "profile",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "budget",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}
