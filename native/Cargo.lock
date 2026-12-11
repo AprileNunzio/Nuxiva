@@ -3159,6 +3159,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-tutor-core"
+version = "5.8.28"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-update-core"
 version = "5.8.28"
 dependencies = [

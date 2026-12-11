@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Docente con ripasso dilazionato e correzione delle risposte",
+    "en": "Teacher with spaced review and answer checking",
+    "fr": "Enseignant avec révision espacée et correction des réponses",
+    "es": "Docente con repaso espaciado y corrección de respuestas"
+  },
+  "features": [
+    {
+      "it": "L'assistente fa da docente: crea schede domanda e risposta, ogni giorno propone le domande da ripassare, corregge le risposte tollerando piccoli errori e programma il ripasso successivo con l'algoritmo FSRS riscritto in Rust. Mostra anche i progressi per argomento. Ogni persona ha il suo quaderno privato.",
+      "en": "The assistant acts as a teacher: it creates question and answer cards, proposes the day's reviews, checks answers while tolerating small typos and schedules the next review with the FSRS algorithm rewritten in Rust. It also shows progress per topic. Each person has a private notebook.",
+      "fr": "L'assistant devient enseignant : il crée des fiches question-réponse, propose les révisions du jour, corrige les réponses en tolérant les petites fautes et planifie la révision suivante avec l'algorithme FSRS réécrit en Rust. Chaque personne a son carnet privé.",
+      "es": "El asistente hace de docente: crea tarjetas de pregunta y respuesta, propone los repasos del día, corrige las respuestas tolerando pequeños errores y programa el siguiente repaso con el algoritmo FSRS reescrito en Rust. Cada persona tiene su cuaderno privado."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "L'elenco della squadra letto dall'assistente mostra al massimo sei strumenti per agente, così resta compatto anche quando si aggiungono nuove capacità.",
+      "en": "The team list read by the assistant shows at most six tools per agent, so it stays compact as new capabilities are added.",
+      "fr": "La liste de l'équipe lue par l'assistant affiche au plus six outils par agent et reste compacte.",
+      "es": "La lista del equipo que lee el asistente muestra como máximo seis herramientas por agente y sigue siendo compacta."
+    }
+  ]
+}

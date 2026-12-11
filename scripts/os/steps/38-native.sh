@@ -16,6 +16,7 @@ BENCH_BIN="$NATIVE_HOME/bin/nuxiva-bench"
 STUDIO_BIN="$NATIVE_HOME/bin/nuxiva-studio"
 BLENDER_PLAN_BIN="$NATIVE_HOME/bin/nuxiva-blender-plan"
 SITE_BIN="$NATIVE_HOME/bin/nuxiva-site"
+TUTOR_BIN="$NATIVE_HOME/bin/nuxiva-tutor"
 APP_BRIDGE_BIN="$NATIVE_HOME/bin/nuxiva-app-bridge"
 AGENCY_BIN="$NATIVE_HOME/bin/nuxiva-agency"
 AGENCY_UNIT_SRC="$NUXIVA_DIR/scripts/os/systemd/nuxiva-agency.service"
@@ -219,6 +220,14 @@ step_apply() {
     ) || fail "Compilazione del costruttore di siti non riuscita"
     install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-site" "$SITE_BIN.new"
     mv -f "$SITE_BIN.new" "$SITE_BIN"
+
+    BUILD_STAGE=tutor
+    (
+        cd "$NATIVE_SRC"
+        cargo_stream "Compilazione del docente con ripetizione dilazionata" 81 81 nuxiva-tutor cargo build --profile "$BUILD_PROFILE" --locked -p nuxiva-tutor-core --bin nuxiva-tutor
+    ) || fail "Compilazione del docente non riuscita"
+    install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-tutor" "$TUTOR_BIN.new"
+    mv -f "$TUTOR_BIN.new" "$TUTOR_BIN"
 
     BUILD_STAGE=app-bridge
     (
