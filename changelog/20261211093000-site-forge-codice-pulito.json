@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Costruttore di siti: controlli di qualità superati",
+    "en": "Site builder: quality checks passing",
+    "fr": "Constructeur de sites : contrôles de qualité réussis",
+    "es": "Constructor de sitios: controles de calidad superados"
+  },
+  "features": [
+    {
+      "it": "Il generatore di pagine dei siti statici è stato riorganizzato in parti più piccole senza cambiare il risultato, così i controlli automatici di qualità del codice passano di nuovo.",
+      "en": "The static site page generator was split into smaller parts without changing its output, so the automatic code quality checks pass again.",
+      "fr": "Le générateur de pages des sites statiques a été découpé en parties plus petites sans changer son résultat, afin que les contrôles automatiques de qualité du code passent de nouveau.",
+      "es": "El generador de páginas de los sitios estáticos se dividió en partes más pequeñas sin cambiar su resultado, para que los controles automáticos de calidad del código vuelvan a pasar."
+    }
+  ]
+}

@@ -2,7 +2,7 @@ use std::fmt::Write as _;
 
 use crate::error::ForgeResult;
 use crate::escape::{self, html};
-use crate::spec::{Action, Block, Item, Page, Site};
+use crate::spec::{Action, Block, Item, Page, Picture, Plan, Site};
 
 pub const CSP: &str = "default-src 'none'; style-src 'self'; img-src 'self' https:; font-src 'self'; base-uri 'none'; form-action 'none'";
 
@@ -58,6 +58,64 @@ fn dial(phone: &str) -> String {
         .collect()
 }
 
+fn gallery(out: &mut String, h: &str, images: &[Picture]) -> ForgeResult<()> {
+    heading(out, h);
+    out.push_str("<div class=\"grid\">");
+    for picture in images {
+        let src = escape::image(&picture.src)?;
+        let _ = write!(
+            out,
+            "<figure><img src=\"{}\" alt=\"{}\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\"><figcaption>{}</figcaption></figure>",
+            html(&src),
+            html(&picture.alt),
+            html(&picture.alt)
+        );
+    }
+    out.push_str("</div>");
+    Ok(())
+}
+
+fn pricing(out: &mut String, h: &str, plans: &[Plan], slugs: &[String]) -> ForgeResult<()> {
+    heading(out, h);
+    out.push_str("<div class=\"grid\">");
+    for plan in plans {
+        let _ = write!(
+            out,
+            "<article class=\"card plan\"><h3>{}</h3><p class=\"price\">{}</p><ul>",
+            html(&plan.name),
+            html(&plan.price)
+        );
+        for feature in &plan.features {
+            let _ = write!(out, "<li>{}</li>", html(feature));
+        }
+        out.push_str("</ul>");
+        action(out, plan.action.as_ref(), slugs)?;
+        out.push_str("</article>");
+    }
+    out.push_str("</div>");
+    Ok(())
+}
+
+fn contact(out: &mut String, h: &str, email: &str, phone: &str, address: &str) {
+    heading(out, h);
+    out.push_str("<address>");
+    if !email.is_empty() {
+        let _ = write!(out, "<p><a href=\"mailto:{0}\">{0}</a></p>", html(email));
+    }
+    if !phone.is_empty() {
+        let _ = write!(
+            out,
+            "<p><a href=\"tel:{}\">{}</a></p>",
+            html(&dial(phone)),
+            html(phone)
+        );
+    }
+    if !address.is_empty() {
+        let _ = write!(out, "<p>{}</p>", html(address));
+    }
+    out.push_str("</address>");
+}
+
 pub fn block(out: &mut String, index: usize, b: &Block, slugs: &[String]) -> ForgeResult<()> {
     let class = match b {
         Block::Hero { .. } => "hero",
@@ -93,21 +151,7 @@ pub fn block(out: &mut String, index: usize, b: &Block, slugs: &[String]) -> For
             heading(out, h);
             cards(out, items);
         }
-        Block::Gallery { heading: h, images } => {
-            heading(out, h);
-            out.push_str("<div class=\"grid\">");
-            for picture in images {
-                let src = escape::image(&picture.src)?;
-                let _ = write!(
-                    out,
-                    "<figure><img src=\"{}\" alt=\"{}\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\"><figcaption>{}</figcaption></figure>",
-                    html(&src),
-                    html(&picture.alt),
-                    html(&picture.alt)
-                );
-            }
-            out.push_str("</div>");
-        }
+        Block::Gallery { heading: h, images } => gallery(out, h, images)?,
         Block::Faq { heading: h, items } => {
             heading(out, h);
             for item in items {
@@ -116,25 +160,7 @@ pub fn block(out: &mut String, index: usize, b: &Block, slugs: &[String]) -> For
                 out.push_str("</details>");
             }
         }
-        Block::Pricing { heading: h, plans } => {
-            heading(out, h);
-            out.push_str("<div class=\"grid\">");
-            for plan in plans {
-                let _ = write!(
-                    out,
-                    "<article class=\"card plan\"><h3>{}</h3><p class=\"price\">{}</p><ul>",
-                    html(&plan.name),
-                    html(&plan.price)
-                );
-                for feature in &plan.features {
-                    let _ = write!(out, "<li>{}</li>", html(feature));
-                }
-                out.push_str("</ul>");
-                action(out, plan.action.as_ref(), slugs)?;
-                out.push_str("</article>");
-            }
-            out.push_str("</div>");
-        }
+        Block::Pricing { heading: h, plans } => pricing(out, h, plans, slugs)?,
         Block::Quote { text, author } => {
             out.push_str("<blockquote>");
             paragraphs(out, text);
@@ -148,25 +174,7 @@ pub fn block(out: &mut String, index: usize, b: &Block, slugs: &[String]) -> For
             email,
             phone,
             address,
-        } => {
-            heading(out, h);
-            out.push_str("<address>");
-            if !email.is_empty() {
-                let _ = write!(out, "<p><a href=\"mailto:{0}\">{0}</a></p>", html(email));
-            }
-            if !phone.is_empty() {
-                let _ = write!(
-                    out,
-                    "<p><a href=\"tel:{}\">{}</a></p>",
-                    html(&dial(phone)),
-                    html(phone)
-                );
-            }
-            if !address.is_empty() {
-                let _ = write!(out, "<p>{}</p>", html(address));
-            }
-            out.push_str("</address>");
-        }
+        } => contact(out, h, email, phone, address),
     }
     out.push_str("</section>");
     Ok(())
