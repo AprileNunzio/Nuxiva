@@ -1,0 +1,9 @@
+{
+  "name": "Taratura agenti",
+  "description": "Coda di approvazione umana per i miglioramenti che il sistema propone ai propri agenti durante la taratura notturna.",
+  "capabilities": [
+    "Elenco delle modifiche proposte con motivo e anteprima",
+    "Approvazione o rifiuto riservati agli amministratori",
+    "Raccolta delle proposte consegnate dal job notturno"
+  ]
+}
