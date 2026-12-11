@@ -19,7 +19,7 @@ class Engine:
 
     def execute(self, spec: ExecutionSpec) -> ExecutionReport:
         spec.validate()
-        backend = self._registry.select(spec.min_strength, spec.network is NetworkPolicy.ALLOWLIST)
+        backend = self._registry.select(spec.min_strength, spec.network is NetworkPolicy.ALLOWLIST, spec.language)
         if not self._slots.acquire(timeout=self._config.queue_wait_seconds):
             raise SandboxUnavailableError("sandbox is busy")
         try:

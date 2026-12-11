@@ -3,7 +3,7 @@ import unittest
 from server.features.sandbox import wire
 from server.features.sandbox.domain.errors import SpecError
 from server.features.sandbox.domain.report import Artifact, ExecutionReport
-from server.features.sandbox.domain.spec import ExecutionSpec, Language, ResourceLimits
+from server.features.sandbox.domain.spec import ExecutionSpec, Language, NetworkPolicy, ResourceLimits
 from server.features.sandbox.domain.strength import Strength
 
 
@@ -16,6 +16,18 @@ def make_spec(**overrides):
 class SpecValidationTest(unittest.TestCase):
     def test_valid_spec_passes(self):
         make_spec(inputs={"data.csv": b"a,b"}).validate()
+
+    def test_blender_requires_scene_and_no_network(self):
+        make_spec(language=Language.BLENDER, inputs={"scene.json": b"{}"}).validate()
+        with self.assertRaises(SpecError):
+            make_spec(language=Language.BLENDER).validate()
+        with self.assertRaises(SpecError):
+            make_spec(
+                language=Language.BLENDER,
+                inputs={"scene.json": b"{}"},
+                network=NetworkPolicy.ALLOWLIST,
+                egress_hosts=("example.com",),
+            ).validate()
 
     def test_rejects_empty_source(self):
         with self.assertRaises(SpecError):

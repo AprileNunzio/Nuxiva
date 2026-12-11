@@ -193,6 +193,8 @@ class ConversationalBotEngine:
                 ))
             if performed(res):
                 reply_parts.append(f"Evento calendarizzato con link Google Meet: {res.get('meet_link', '')}")
+            elif res.get("status") == "pending_approval":
+                reply_parts.append("Ho preparato l'evento: parte solo dopo la tua approvazione nel pannello delle approvazioni.")
             else:
                 reply_parts.append("Non ho creato l'evento: il calendario non è ancora collegato a Nuxiva.")
 

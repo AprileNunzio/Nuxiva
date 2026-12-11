@@ -60,6 +60,8 @@ class MicroVmBackend(Backend):
     def run(self, spec: ExecutionSpec, workspace: Workspace) -> RawResult:
         if spec.network is not NetworkPolicy.NONE:
             raise SandboxUnavailableError("the micro-VM backend has no network")
+        if not self.supports(spec.language):
+            raise SandboxUnavailableError(f"language {spec.language.value} is not available in the micro-VM")
         images = self._write_images(spec, workspace)
         argv = self._launch_argv(spec, workspace, images)
         cap = (spec.limits.output_bytes * 2 + 4096) * _CONSOLE_FACTOR

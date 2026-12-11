@@ -65,15 +65,15 @@ class HoloAssetAndSatelliteIsolationTests(unittest.TestCase):
 
     def test_multi_satellite_holo_isolation(self):
         sess = Session()
-        sid_studio = sess.begin("Armatura Iron Man", "realistic", device="kiosk")
-        sess.scene_ready(sid_studio, {"title": "Armatura Iron Man", "parts": []}, "exact")
+        sid_studio = sess.begin("Armatura Robotica", "realistic", device="kiosk")
+        sess.scene_ready(sid_studio, {"title": "Armatura Robotica", "parts": []}, "exact")
         sid_luca = sess.begin("Sistema Solare", "anatomy", device="camera_luca")
         sess.scene_ready(sid_luca, {"title": "Sistema Solare", "parts": []}, "designed")
         studio = sess.snapshot(device="kiosk")
         luca = sess.snapshot(device="camera_luca")
         cucina = sess.snapshot(device="cucina")
         self.assertTrue(studio["active"])
-        self.assertEqual(studio["subject"], "Armatura Iron Man")
+        self.assertEqual(studio["subject"], "Armatura Robotica")
         self.assertTrue(luca["active"])
         self.assertEqual(luca["subject"], "Sistema Solare")
         self.assertFalse(cucina["active"])
@@ -115,22 +115,22 @@ class HoloAssetAndSatelliteIsolationTests(unittest.TestCase):
             glb = cad_dir / "armatura.glb"
             glb.write_bytes(b"glTF" + b"\x00" * 256)
             with patch("agenti.agency.workspace.folder", return_value=root), patch("agenti.hands.holo.session.session", sess):
-                enriched = cad_pipeline.attach_project_asset("proj", "cad/armatura.glb", "Armatura Iron Man", {"title": "Armatura", "parts": []}, engine="blender_forge")
+                enriched = cad_pipeline.attach_project_asset("proj", "cad/armatura.glb", "Armatura Robotica", {"title": "Armatura", "parts": []}, engine="blender_forge")
             self.assertIn("asset", enriched)
             self.assertEqual(enriched["asset"]["score"], 96)
             self.assertIn("/api/hands/display/holo/project_asset/", enriched["asset"]["url"])
 
     def test_explain_command_supports_apri_e_spiegami_and_cad_subject_guard(self):
-        found_it = agency_commands.detect("Apri e spiegami il progetto Armatura Robotica Iron Man Mark")
+        found_it = agency_commands.detect("Apri e spiegami il progetto Armatura Robotica Mark")
         self.assertIsNotNone(found_it)
         self.assertEqual(found_it[1], "explain")
-        self.assertIn("Armatura Robotica Iron Man Mark", agency_commands._query_name(found_it[2]))
-        found_en = agency_commands.detect("Open and explain the project Iron Man Armor")
+        self.assertIn("Armatura Robotica Mark", agency_commands._query_name(found_it[2]))
+        found_en = agency_commands.detect("Open and explain the project Robot Armor")
         self.assertIsNotNone(found_en)
         self.assertEqual(found_en[1], "explain")
-        ctx = agency_tools.Context(project_id="p1", folder="Armatura Robotica Iron Man Mark bf32a7", task="create-3d-cad")
+        ctx = agency_tools.Context(project_id="p1", folder="Armatura Robotica Mark bf32a7", task="create-3d-cad")
         resolved = agency_tools._resolve_cad_subject("detailed 3D assembly description with dimensions", ctx)
-        self.assertIn("Armatura Robotica Iron Man Mark", resolved)
+        self.assertIn("Armatura Robotica Mark", resolved)
 
 
 if __name__ == "__main__":

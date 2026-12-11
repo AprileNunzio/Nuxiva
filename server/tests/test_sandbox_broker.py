@@ -16,8 +16,9 @@ from server.features.sandbox.domain.strength import Strength
 
 
 class FakeBackend(Backend):
-    def __init__(self, name, strength, ready=True, result=None, writes=None):
+    def __init__(self, name, strength, ready=True, result=None, writes=None, blender=False):
         self.name = name
+        self._blender = blender
         self.strength = strength
         self._ready = ready
         self._result = result or RawResult(0, b"ok", b"", False, False, 5)
@@ -26,6 +27,9 @@ class FakeBackend(Backend):
 
     def available(self):
         return self._ready
+
+    def supports(self, language):
+        return super().supports(language) or (self._blender and language is Language.BLENDER)
 
     def refresh(self):
         return None
@@ -79,6 +83,16 @@ class DockerCommandTest(unittest.TestCase):
 
     def test_bash_entrypoint(self):
         self.assertEqual(self.argv(language=Language.BASH)[-4:], ["bash", "--noprofile", "--norc", "/in/main.sh"])
+
+    def test_blender_entrypoint_is_hardened(self):
+        argv = self.argv(language=Language.BLENDER, inputs={"scene.json": b"{}"})
+        start = argv.index("img") + 1
+        tail = argv[start:]
+        self.assertEqual(tail[0], "blender")
+        for flag in ("--background", "--factory-startup", "--disable-autoexec", "--python-exit-code"):
+            self.assertIn(flag, tail)
+        self.assertEqual(tail[-3:], ["--", "/in/scene.json", "/out"])
+        self.assertIn("none", argv)
 
 
 class WorkspaceTest(unittest.TestCase):
@@ -171,6 +185,16 @@ class RegistryTest(unittest.TestCase):
         with self.assertRaises(SandboxUnavailableError):
             registry.select(Strength.USERSPACE_KERNEL)
 
+    def test_selects_only_backends_supporting_the_language(self):
+        registry = BackendRegistry([
+            FakeBackend("g", Strength.USERSPACE_KERNEL),
+            FakeBackend("c", Strength.CONTAINER, blender=True),
+        ])
+        self.assertEqual(registry.select(Strength.CONTAINER).name, "g")
+        self.assertEqual(registry.select(Strength.CONTAINER, language=Language.BLENDER).name, "c")
+        with self.assertRaises(SandboxUnavailableError):
+            registry.select(Strength.USERSPACE_KERNEL, language=Language.BLENDER)
+
     def test_describe_and_readiness(self):
         registry = BackendRegistry([FakeBackend("c", Strength.CONTAINER, ready=False)])
         self.assertFalse(registry.any_available())
@@ -210,6 +234,14 @@ class EngineTest(unittest.TestCase):
             backend = FakeBackend("c", Strength.CONTAINER)
             with self.assertRaises(SandboxUnavailableError):
                 self.engine(backend, root).execute(spec(min_strength=Strength.MICROVM))
+            self.assertEqual(backend.calls, 0)
+
+    def test_blender_without_capable_backend_never_runs(self):
+        with tempfile.TemporaryDirectory() as root:
+            backend = FakeBackend("c", Strength.CONTAINER)
+            blender = spec(language=Language.BLENDER, inputs={"scene.json": b"{}"})
+            with self.assertRaises(SandboxUnavailableError):
+                self.engine(backend, root).execute(blender)
             self.assertEqual(backend.calls, 0)
 
     def test_busy_engine_rejects_instead_of_queueing_forever(self):

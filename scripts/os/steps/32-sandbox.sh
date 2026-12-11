@@ -2,6 +2,7 @@
 . "$(dirname "$0")/../lib.sh"
 
 IMAGE=nuxiva-sandbox:local
+BLENDER_IMAGE=nuxiva-sandbox-blender:local
 BASE_IMAGE=python:3.11-slim-bookworm
 UNIT_SRC="$NUXIVA_DIR/scripts/os/systemd/nuxiva-sandbox.service"
 UNIT_DST=/etc/systemd/system/nuxiva-sandbox.service
@@ -15,7 +16,12 @@ sources() {
     echo "$UNIT_SRC"
     echo "$NUXIVA_DIR/scripts/os/steps/32-sandbox.sh"
     echo "$NUXIVA_DIR/docker/sandbox/Dockerfile"
+    echo "$NUXIVA_DIR/docker/sandbox-blender/Dockerfile"
 }
+
+blender_wanted() { [ "${NUXIVA_SANDBOX_BLENDER:-0}" = "1" ]; }
+
+blender_ready() { ! blender_wanted || docker image inspect "$BLENDER_IMAGE" >/dev/null 2>&1; }
 
 service_active() { systemctl is-active --quiet nuxiva-sandbox; }
 
@@ -31,6 +37,7 @@ open_egress_proxy_ports() {
 step_check() {
     code_current sandbox $(sources) \
         && docker image inspect "$IMAGE" >/dev/null 2>&1 \
+        && blender_ready \
         && service_active \
         && firewall_ready \
         && [ -S "$SOCKET" ]
@@ -46,6 +53,12 @@ step_apply() {
 
     progress 50 "Immagine della sandbox"
     docker build --quiet -t "$IMAGE" "$NUXIVA_DIR/docker/sandbox" >/dev/null || fail "Build dell'immagine sandbox non riuscita"
+
+    if blender_wanted; then
+        progress 60 "Immagine della sandbox per Blender"
+        docker build --quiet -t "$BLENDER_IMAGE" "$NUXIVA_DIR/docker/sandbox-blender" >/dev/null \
+            || warn "Build dell'immagine Blender non riuscita: il render 3D resta disattivato"
+    fi
 
     progress 70 "Uscita controllata verso le API"
     open_egress_proxy_ports || warn "Regola del firewall per il proxy di uscita non applicata: gli script senza rete funzionano comunque"

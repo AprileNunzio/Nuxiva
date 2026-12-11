@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Dati di prova senza nomi di personaggi di terzi",
+    "en": "Test data without third-party character names",
+    "fr": "Données de test sans noms de personnages tiers",
+    "es": "Datos de prueba sin nombres de personajes de terceros"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "I progetti di esempio usati nei test del modellatore 3D hanno nomi neutri.",
+      "en": "The sample projects used in the 3D modeller tests have neutral names.",
+      "fr": "Les projets d'exemple utilisés dans les tests du modeleur 3D ont des noms neutres.",
+      "es": "Los proyectos de ejemplo usados en las pruebas del modelador 3D tienen nombres neutros."
+    }
+  ]
+}

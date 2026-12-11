@@ -1,5 +1,10 @@
 import asyncio
+import tempfile
 import unittest
+from unittest import mock
+
+from server.config.env import settings
+from server.features.outbound_approvals import service as outbound
 
 from server.features.agent_tools.google_suite.tool import (
     GoogleSuiteTool,
@@ -17,13 +22,25 @@ from server.features.agent_tools.social.tool import (
 
 
 class TestHonestOutcomes(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        patch = mock.patch.multiple(settings, DATA_DIR=self.dir.name, NUXIVA_SECRET_KEY="s" * 64)
+        patch.start()
+        self.addCleanup(patch.stop)
+        outbound.get_outbound_queue.cache_clear()
+        self.addCleanup(outbound.get_outbound_queue.cache_clear)
+
     def assert_not_performed(self, result):
-        self.assertEqual(result["status"], NOT_CONFIGURED)
+        self.assertIn(result["status"], (NOT_CONFIGURED, "pending_approval"))
         self.assertIs(result["performed"], False)
         self.assertFalse(performed(result))
         self.assertNotIn("delivered", result)
         self.assertNotIn("message_id", result)
-        self.assertTrue(result["reason"])
+        if result["status"] == "pending_approval":
+            self.assertRegex(result["approval_id"], r"^[0-9a-f]{32}$")
+        else:
+            self.assertTrue(result["reason"])
 
     def test_telegram_never_claims_delivery(self):
         self.assert_not_performed(telegram_broadcast_message("@canale", "ciao"))
@@ -37,8 +54,8 @@ class TestHonestOutcomes(unittest.TestCase):
         self.assertNotIn("meet_link", calendar)
         sheets = google_sheets_sync("id", "Foglio", rows=[[1], [2]])
         self.assert_not_performed(sheets)
-        self.assertEqual(sheets["rows_pending"], 2)
-        self.assertEqual(sheets["action"], "sheets_sync")
+        self.assertEqual(sheets["channel"], "sheets")
+        self.assertEqual(len(outbound.get_outbound_queue().list()), 3)
 
     def test_instagram_copy_is_unpublished_draft(self):
         draft = instagram_generate_copy("Robotica")

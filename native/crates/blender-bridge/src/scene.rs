@@ -38,6 +38,7 @@ pub enum LightKind {
 pub enum Output {
     Still,
     Frames,
+    Video,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -224,7 +225,7 @@ impl Render {
         )?;
         check(self.frames() <= MAX_FRAMES, "render.frames")?;
         check(
-            self.output == Output::Frames || self.frame_end == self.frame_start,
+            self.output != Output::Still || self.frame_end == self.frame_start,
             "render.output",
         )
     }

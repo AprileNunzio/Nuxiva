@@ -10,6 +10,10 @@ publish.workspace = true
 name = "blender_bridge"
 path = "src/lib.rs"
 
+[[bin]]
+name = "nuxiva-blender-plan"
+path = "src/main.rs"
+
 [lints]
 workspace = true
 

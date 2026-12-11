@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "L'assistente crea immagini e video 3D con Blender",
+    "en": "The assistant creates 3D images and videos with Blender",
+    "fr": "L'assistant crée des images et vidéos 3D avec Blender",
+    "es": "El asistente crea imágenes y vídeos 3D con Blender"
+  },
+  "features": [
+    {
+      "it": "Nuovo strumento \"render 3D\": l'assistente descrive una scena e Blender produce un'immagine, una serie di fotogrammi o un video MP4 dentro la sandbox senza rete. I file vengono controllati e salvati in privato.",
+      "en": "New \"3D render\" tool: the assistant describes a scene and Blender produces an image, a frame series or an MP4 video inside the network-free sandbox. Files are checked and stored privately.",
+      "fr": "Nouvel outil « rendu 3D » : l'assistant décrit une scène et Blender produit une image, une série d'images ou une vidéo MP4 dans le bac à sable sans réseau. Les fichiers sont vérifiés et enregistrés en privé.",
+      "es": "Nueva herramienta \"render 3D\": el asistente describe una escena y Blender produce una imagen, una serie de fotogramas o un vídeo MP4 dentro del entorno aislado sin red. Los archivos se verifican y se guardan en privado."
+    }
+  ],
+  "fixes": []
+}

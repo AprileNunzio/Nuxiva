@@ -114,6 +114,8 @@ class AutonomousProjectRunner:
             res = google_gmail_send(to="team@nuxiva.local", subject=f"Avanzamento: {project.name}", body_text="Report generato automaticamente")
             if performed(res):
                 action_text = f"Creata bozza Gmail di coordinamento per '{project.name}'."
+            elif res.get("status") == "pending_approval":
+                action_text = f"Email di coordinamento per '{project.name}' in attesa di approvazione."
             else:
                 action_text = f"Bozza Gmail per '{project.name}' non creata: integrazione non configurata ({res.get('reason', '')})."
             deliverable_data = res
