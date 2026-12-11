@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Contratti di capacità per gli strumenti del docente",
+    "en": "Capability contracts for the teacher tools",
+    "fr": "Contrats de capacité pour les outils de l'enseignant",
+    "es": "Contratos de capacidad para las herramientas del docente"
+  },
+  "fixes": [
+    {
+      "it": "I cinque strumenti del docente hanno ora il loro contratto nel registro delle capacità, con ingressi, effetti e ruolo minimo: il controllo automatico che ogni strumento sia descritto torna verde.",
+      "en": "The five teacher tools now have their contract in the capability registry, with inputs, effects and minimum role: the automatic check that every tool is described is green again.",
+      "fr": "Les cinq outils de l'enseignant ont maintenant leur contrat dans le registre des capacités : le contrôle automatique redevient vert.",
+      "es": "Las cinco herramientas del docente tienen ahora su contrato en el registro de capacidades: el control automático vuelve a estar en verde."
+    }
+  ]
+}
