@@ -8,6 +8,7 @@ from agenti.firewall.model import Address, Policy, Rule
 TABLE = "nuxiva_guard"
 LAN4 = ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "169.254.0.0/16")
 LAN6 = ("fc00::/7", "fe80::/10")
+PRIVATE4 = (*LAN4, "100.64.0.0/10")
 FAMILIES = {"ip4": ("ip", "ipv4_addr"), "ip6": ("ip6", "ipv6_addr"), "mac": ("ether", "ether_addr")}
 
 
@@ -155,6 +156,16 @@ def _hardening() -> list[str]:
     ]
 
 
+def _private_only(policy: Policy) -> list[str]:
+    if not policy.private_ports:
+        return []
+    ports = _elements(policy.private_ports)
+    return [
+        f"        ip saddr != {_elements(list(PRIVATE4))} tcp dport {ports} counter drop",
+        f"        ip6 saddr != {_elements(list(LAN6))} tcp dport {ports} counter drop",
+    ]
+
+
 def _admin_access(policy: Policy) -> list[str]:
     if not policy.admin_ports:
         return []
@@ -202,7 +213,7 @@ def compile_script(policy: Policy, rules: list[Rule], sets: dict[str, list[Addre
             guards = _guards()
             body += guards[:1] + nft_rules.input_guard()[:2] + guards[1:7] + nft_rules.input_guard()[2:] + guards[7:8]
             body += nft_rules.input_throttle() + guards[8:]
-            body += _hardening()
+            body += _hardening() + _private_only(policy)
         else:
             side = "d" if chain == "output" else "s"
             body.append(f"        ip {side}addr @blocked_4 counter drop")
