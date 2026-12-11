@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "title": {
+    "it": "Missioni lunghe autonome con budget e giudice",
+    "en": "Long autonomous missions with budget and judge",
+    "fr": "Missions longues autonomes avec budget et juge",
+    "es": "Misiones largas autónomas con presupuesto y juez"
+  },
+  "features": [
+    {
+      "it": "L'assistente porta avanti missioni lunghe da solo: divide l'obiettivo in tappe con criteri, esegue ogni tappa, la fa valutare da un giudice severo e riprova con le sue osservazioni. Si ferma a budget di tempo ed esecuzioni esaurito o quando serve una tua decisione, e ti avvisa a ogni conclusione.",
+      "en": "The assistant carries long missions on its own: it splits the goal into milestones with criteria, works each one, has a strict judge score it and retries with the feedback. It stops when the time or run budget ends or when your decision is needed, and tells you each outcome.",
+      "fr": "L'assistant mène seul de longues missions : il découpe l'objectif en étapes avec critères, réalise chaque étape, la fait évaluer par un juge sévère et réessaie avec ses remarques. Il s'arrête à la fin du budget ou quand votre décision est nécessaire, et vous prévient.",
+      "es": "El asistente lleva solo misiones largas: divide el objetivo en etapas con criterios, ejecuta cada una, un juez estricto la evalúa y reintenta con sus observaciones. Se detiene al agotar el presupuesto de tiempo o ejecuciones, o cuando hace falta tu decisión, y te avisa."
+    }
+  ]
+}

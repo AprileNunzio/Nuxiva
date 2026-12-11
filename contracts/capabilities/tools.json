@@ -6563,6 +6563,97 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "mission_start",
+   "version": 1,
+   "origin": "local",
+   "summary": "Start a long autonomous mission split into judged milestones under a time and execution budget.",
+   "inputs": [
+    {
+     "name": "goal",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "hints",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "hours",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "runs",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "mission_status",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show long mission progress, judge scores and budget usage.",
+   "inputs": [
+    {
+     "name": "mission",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "mission_control",
+   "version": 1,
+   "origin": "local",
+   "summary": "Stop or resume a long mission.",
+   "inputs": [
+    {
+     "name": "mission",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "action",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "reason",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

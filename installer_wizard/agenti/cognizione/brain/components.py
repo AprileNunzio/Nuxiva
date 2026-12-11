@@ -28,6 +28,8 @@ COMPONENTS: tuple[Component, ...] = (
     Component("projects", "Progetti", "Servizi", "deep", "Pianificazione e avanzamento dei progetti di lavoro."),
     Component("agency_director", "Direttore dei progetti", "Agenzia di progetti", "deep", "Pensa la soluzione, l'architettura e la squadra di ogni progetto."),
     Component("agency_critic", "Critico dei progetti", "Agenzia di progetti", "deep", "Si fa domande sul piano e rivede ogni compito consegnato."),
+    Component("mission_planner", "Pianificatore delle missioni", "Missioni lunghe", "deep", "Divide un obiettivo lungo in tappe con criteri verificabili."),
+    Component("mission_judge", "Giudice delle missioni", "Missioni lunghe", "deep", "Valuta ogni tappa sulle prove e decide se proseguire o riprovare."),
     Component("agency_worker", "Agenti esecutori", "Agenzia di progetti", "deep", "Svolgono i compiti dei progetti in parallelo."),
     Component("agency_forge", "Fabbro degli strumenti", "Agenzia di progetti", "deep", "Crea e collauda i nuovi strumenti richiesti dagli agenti."),
     Component("agency_foresight", "Architetto delle previsioni", "Agenzia di progetti", "deep", "Ricava entità, relazioni e popolazione simulata dai documenti e dà voce agli agenti."),

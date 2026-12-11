@@ -20,6 +20,7 @@ TUTOR_BIN="$NATIVE_HOME/bin/nuxiva-tutor"
 WEBAPP_BIN="$NATIVE_HOME/bin/nuxiva-webapp"
 AGENDA_BIN="$NATIVE_HOME/bin/nuxiva-agenda"
 SOCIAL_BIN="$NATIVE_HOME/bin/nuxiva-social"
+MISSION_BIN="$NATIVE_HOME/bin/nuxiva-mission"
 APP_BRIDGE_BIN="$NATIVE_HOME/bin/nuxiva-app-bridge"
 AGENCY_BIN="$NATIVE_HOME/bin/nuxiva-agency"
 AGENCY_UNIT_SRC="$NUXIVA_DIR/scripts/os/systemd/nuxiva-agency.service"
@@ -255,6 +256,14 @@ step_apply() {
     ) || fail "Compilazione del motore social non riuscita"
     install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-social" "$SOCIAL_BIN.new"
     mv -f "$SOCIAL_BIN.new" "$SOCIAL_BIN"
+
+    BUILD_STAGE=mission
+    (
+        cd "$NATIVE_SRC"
+        cargo_stream "Compilazione del motore delle missioni lunghe" 81 81 nuxiva-mission cargo build --profile "$BUILD_PROFILE" --locked -p nuxiva-mission-ledger --bin nuxiva-mission
+    ) || fail "Compilazione del motore delle missioni lunghe non riuscita"
+    install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-mission" "$MISSION_BIN.new"
+    mv -f "$MISSION_BIN.new" "$MISSION_BIN"
 
     BUILD_STAGE=app-bridge
     (

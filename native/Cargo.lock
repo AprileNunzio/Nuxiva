@@ -2566,6 +2566,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-mission-ledger"
+version = "5.8.28"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-mobile-ffi"
 version = "5.8.28"
 dependencies = [
