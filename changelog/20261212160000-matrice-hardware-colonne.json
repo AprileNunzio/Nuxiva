@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "title": {
+    "it": "Matrice hardware: colonne suggerite e profili comuni",
+    "en": "Hardware matrix: suggested columns and common profiles",
+    "fr": "Matrice matérielle : colonnes suggérées et profils courants",
+    "es": "Matriz de hardware: columnas sugeridas y perfiles comunes"
+  },
+  "features": [
+    {
+      "it": "La matrice elenca i profili comuni della issue (Intel N100, Raspberry Pi 5, ThinkCentre Tiny, Jetson, RTX 3060, RTX 4090, Proxmox VM) con le colonne suggerite e il collegamento da README.",
+      "en": "The matrix lists the common profiles from the issue (Intel N100, Raspberry Pi 5, ThinkCentre Tiny, Jetson, RTX 3060, RTX 4090, Proxmox VM) with the suggested columns and the README link.",
+      "fr": "La matrice liste les profils courants de l'issue (Intel N100, Raspberry Pi 5, ThinkCentre Tiny, Jetson, RTX 3060, RTX 4090, Proxmox VM) avec les colonnes suggérées et le lien README.",
+      "es": "La matriz lista los perfiles comunes del issue (Intel N100, Raspberry Pi 5, ThinkCentre Tiny, Jetson, RTX 3060, RTX 4090, Proxmox VM) con las columnas sugeridas y el enlace README."
+    }
+  ]
+}
