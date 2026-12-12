@@ -1,4 +1,4 @@
-import { AlertTriangle, Mic } from 'lucide-react';
+import { AlertTriangle, Lightbulb, Mic } from 'lucide-react';
 import type { WizardApi } from './useWizard';
 import { warningKey } from './errors';
 import { PRIMARY, SECONDARY } from './fieldClass';
@@ -14,6 +14,8 @@ export function StepStreams({ w, t }: Props) {
     return null;
   }
   const { selection, setSelection } = w;
+  const advice = result.advice ?? [];
+  const nameOf = (token: string) => result.streams.find((s) => s.token === token)?.name || token;
   return (
     <div className="flex flex-col gap-4">
       <div className="rounded-xl border border-outline-variant/60 bg-surface-container-high p-3">
@@ -32,6 +34,21 @@ export function StepStreams({ w, t }: Props) {
             </li>
           ))}
         </ul>
+      )}
+      {advice.length > 0 && (
+        <div className="rounded-xl border border-primary/30 bg-primary/5 p-3">
+          <div className="mb-1 flex items-center gap-2 text-xs font-bold text-on-surface">
+            <Lightbulb className="h-3.5 w-3.5 text-primary" />
+            <span>{t('advice_title')}</span>
+          </div>
+          <ul className="flex flex-col gap-1">
+            {advice.map((a) => (
+              <li key={`${a.stream}-${a.topic}`} className="text-xs text-on-surface-variant">
+                {t(`advice_${a.topic}`, { name: nameOf(a.stream), current: a.current, wanted: a.wanted })}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-1 text-xs font-bold text-on-surface">{t('streams_pick')}</legend>

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "title": {
+    "it": "Telecamere: regole di allarme, avvisi e modalità fuori casa",
+    "en": "Cameras: alarm rules, alerts and away mode",
+    "fr": "Caméras : règles d'alarme, alertes et mode absent",
+    "es": "Cámaras: reglas de alarma, avisos y modo ausente"
+  },
+  "features": [
+    {
+      "it": "Modalità di allarme (spento, in casa, fuori casa, notte) e regole che reagiscono a persone, pacchi, veicoli, animali, rumori e movimento, con orari e pausa tra un avviso e l'altro.",
+      "en": "Alarm modes (off, home, away, night) and rules that react to people, packages, vehicles, animals, sounds and motion, with schedules and a pause between alerts.",
+      "fr": "Modes d'alarme (arrêt, maison, absent, nuit) et règles qui réagissent aux personnes, colis, véhicules, animaux, sons et mouvements, avec horaires et pause entre alertes.",
+      "es": "Modos de alarma (apagado, en casa, ausente, noche) y reglas que reaccionan a personas, paquetes, vehículos, animales, sonidos y movimiento, con horarios y pausa entre avisos."
+    },
+    {
+      "it": "Le regole possono agire solo a casa vuota, avvisare sul display, avviare un'automazione, chiamare un agente o portare la telecamera su una posizione salvata.",
+      "en": "Rules can act only when the house is empty, notify on the display, start an automation, call an agent or move the camera to a saved position.",
+      "fr": "Les règles peuvent agir seulement maison vide, notifier à l'écran, lancer une automatisation, appeler un agent ou amener la caméra à une position enregistrée.",
+      "es": "Las reglas pueden actuar solo con la casa vacía, avisar en la pantalla, iniciar una automatización, llamar a un agente o llevar la cámara a una posición guardada."
+    },
+    {
+      "it": "Con la voce o la chat: «avvisami se arriva un pacco» e «attiva l'allarme fuori casa».",
+      "en": "With voice or chat: \"alert me if a package arrives\" and \"arm the away alarm\".",
+      "fr": "Par la voix ou le chat : « préviens-moi si un colis arrive » et « active l'alarme absent ».",
+      "es": "Con la voz o el chat: «avísame si llega un paquete» y «activa la alarma de ausencia»."
+    }
+  ]
+}

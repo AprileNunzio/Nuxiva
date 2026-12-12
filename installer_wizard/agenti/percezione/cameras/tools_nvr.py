@@ -3,7 +3,7 @@ from functools import partial
 from agenti.agent.registry import tool
 from agenti.brain import sight
 from agenti.brain.llm import BrainUnavailable
-from agenti.cameras import live, nvr_engine, options
+from agenti.cameras import live, nvr_engine, options, ptz_native, scene
 from agenti.cameras.ptz import ptz
 from agenti.cameras.cameras import cameras
 from agenti.agent.tools_cameras import pick
@@ -80,7 +80,7 @@ async def camera_retention(name: str = "", minutes: int = 15) -> str:
     return f"{cam['name']}: conservazione {int(minutes)} minuti"
 
 
-@nvr("camera_look", "guarda adesso cosa vede una telecamera e lo racconta, per rispondere a domande come c'è un pacco, c'è qualcuno in giardino",
+@nvr("camera_look", "guarda adesso cosa vede una telecamera e lo descrive, per rispondere a domande come c'è un pacco o c'è qualcuno in giardino",
      {"name": "nome della telecamera", "question": "cosa vuoi sapere (facoltativo)"})
 async def camera_look(name: str = "", question: str = "") -> str:
     row = pick(name, live.listing())
@@ -101,3 +101,64 @@ async def camera_privacy(name: str = "", hidden="true") -> str:
     flag = str(hidden).lower() != "false"
     options.put(row["id"], {"hidden": flag})
     return f"{row['name']}: {'nascosta' if flag else 'visibile'}"
+
+
+@nvr("camera_arm", "imposta la modalità di allarme delle telecamere: disarmed (spento), home (in casa), away (fuori casa), night (notte)", {"mode": "disarmed, home, away o night"})
+async def camera_arm(mode: str = "away") -> str:
+    word = mode.strip().lower()
+    try:
+        scene.set_mode(word)
+    except scene.SceneError:
+        raise ValueError("modalità non valida: " + ", ".join(scene.MODES))
+    return f"allarme telecamere: {word}"
+
+
+@nvr("camera_alert", "crea un avviso: quando una telecamera vede una persona, un pacco, un veicolo, un animale, un movimento o un rumore ti avvisa; con empty_only solo se la casa è vuota",
+     {"kind": "person, package, vehicle, animal, motion, face, plate, sound o object", "name": "telecamera (vuoto = tutte)", "text": "testo dell'avviso, può usare {camera} {label} {room}",
+      "empty_only": "true per avvisare solo se non c'è nessuno in casa", "cooldown_s": "secondi minimi tra due avvisi"})
+async def camera_alert(kind: str = "person", name: str = "", text: str = "", empty_only="false", cooldown_s: int = 60) -> str:
+    word = kind.strip().lower()
+    if word not in scene.KINDS:
+        raise ValueError("tipo non valido: " + ", ".join(scene.KINDS))
+    row = pick(name, live.listing()) if name.strip() else None
+    camera = scene.slug(row["id"]) if row else ""
+    rule_id = scene.slug(f"{word}-{camera or 'tutte'}")
+    empty = str(empty_only).lower() == "true"
+    rule = {"id": rule_id, "name": f"{word} {row['name'] if row else 'tutte le telecamere'}"[:80], "enabled": True, "kinds": [word],
+            "cameras": [camera] if camera else [], "rooms": [], "zones": [], "labels": [], "min_confidence": 0.5, "modes": [],
+            "occupancy": "empty" if empty else "any", "window": None, "cooldown_s": max(0, min(86400, int(cooldown_s))),
+            "actions": [{"type": "notify", "text": (text.strip() or "{label} su {camera}")[:400]}]}
+    rules = [r for r in scene.load()["rules"] if r.get("id") != rule_id] + [rule]
+    try:
+        scene.set_rules(rules)
+    except scene.SceneError as exc:
+        raise ValueError(f"avviso non creato: {exc.code}")
+    mode = scene.load()["mode"]
+    hint = " L'allarme è disarmato: attivalo con camera_arm." if mode == "disarmed" else ""
+    return f"avviso creato: {rule['name']}.{hint}"
+
+
+@nvr("camera_preset", "gestisce le posizioni salvate di una telecamera orientabile: elenca, salva la posizione attuale con un nome, oppure ci va",
+     {"name": "nome della telecamera", "action": "list, save o goto", "preset": "nome della posizione (per save e goto)"})
+async def camera_preset(name: str = "", action: str = "list", preset: str = "") -> str:
+    cam = registered(name)
+    if not ptz_native.available():
+        raise ValueError("il controllo avanzato delle telecamere non è installato")
+    word = action.strip().lower()
+    if word == "list":
+        rows = ptz_native.presets(cam)
+        return "\n".join(f"- {r['name']}" for r in rows) or f"{cam['name']}: nessuna posizione salvata"
+    if word == "save":
+        result = ptz_native.run(cam, {"op": "set_preset", "name": preset.strip()})
+        if not result["ok"]:
+            raise ValueError(f"posizione non salvata: {result['error']}")
+        return f"{cam['name']}: posizione «{preset.strip()}» salvata"
+    if word == "goto":
+        token = ptz_native.resolve_preset(cam, preset)
+        if not token:
+            raise ValueError("posizione sconosciuta: usa action list per vedere quelle salvate")
+        result = ptz_native.run(cam, {"op": "goto", "preset": token})
+        if not result["ok"]:
+            raise ValueError(f"movimento non riuscito: {result['error']}")
+        return f"{cam['name']}: vado a «{preset.strip()}»"
+    raise ValueError("azione non valida: list, save, goto")

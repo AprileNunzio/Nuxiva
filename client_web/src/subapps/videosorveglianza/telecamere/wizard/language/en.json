@@ -75,6 +75,12 @@
     "warn_onvif_absent": "ONVIF unavailable: streams found by trying known paths.",
     "warn_rtsp_auth_failed": "A stream rejected the credentials.",
     "warn_stream_unverified": "Some streams could not be verified.",
-    "warn_uri_host_rewritten": "The stream address was corrected."
+    "warn_uri_host_rewritten": "The stream address was corrected.",
+    "advice_title": "Tips for better results",
+    "advice_bitrate": "\"{name}\" uses {current} kbps: about {wanted} kbps is enough and takes less space.",
+    "advice_fps": "\"{name}\" runs at {current} fps: {wanted} is enough and lightens the system.",
+    "advice_resolution": "\"{name}\" is {current} px wide: {wanted} is enough for the preview.",
+    "advice_codec": "\"{name}\" uses an old format: if the camera allows it switch to H.264 or H.265.",
+    "advice_sub_missing": "\"{name}\" is very large and there is no light stream: enable one in the camera settings."
   }
 }

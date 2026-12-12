@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "title": {
+    "it": "Telecamere: posizioni salvate reali, consigli di configurazione e correzione dei comandi vocali",
+    "en": "Cameras: real saved positions, setup tips and voice command fix",
+    "fr": "Caméras : vraies positions enregistrées, conseils de réglage et correction des commandes vocales",
+    "es": "Cámaras: posiciones guardadas reales, consejos de configuración y corrección de comandos de voz"
+  },
+  "features": [
+    {
+      "it": "Le telecamere orientabili ora usano le vere posizioni salvate: puoi elencarle, salvarne di nuove e andarci a voce («vai alla posizione porta»).",
+      "en": "Pan-tilt cameras now use their real saved positions: you can list them, save new ones and go to them by voice.",
+      "fr": "Les caméras orientables utilisent leurs vraies positions enregistrées : liste, enregistrement et déplacement à la voix.",
+      "es": "Las cámaras orientables usan sus posiciones guardadas reales: puedes listarlas, guardar nuevas e ir a ellas por voz."
+    },
+    {
+      "it": "Alla fine della procedura guidata Nuxiva suggerisce come alleggerire flussi troppo pesanti (qualità, fotogrammi, risoluzione, flusso leggero mancante).",
+      "en": "At the end of the wizard Nuxiva suggests how to lighten streams that are too heavy (quality, frame rate, resolution, missing light stream).",
+      "fr": "À la fin de l'assistant Nuxiva suggère comment alléger les flux trop lourds.",
+      "es": "Al final del asistente Nuxiva sugiere cómo aligerar flujos demasiado pesados."
+    },
+    {
+      "it": "Nuovo pannello Allarme e avvisi nella pagina Telecamere.",
+      "en": "New Alarm and alerts panel on the Cameras page.",
+      "fr": "Nouveau panneau Alarme et alertes dans la page Caméras.",
+      "es": "Nuevo panel de Alarma y avisos en la página de Cámaras."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Corretto l'instradamento di alcune richieste generiche che finivano per errore alle telecamere.",
+      "en": "Fixed the routing of some generic requests that wrongly ended up with the cameras.",
+      "fr": "Correction du routage de certaines demandes génériques qui arrivaient par erreur aux caméras.",
+      "es": "Corregido el enrutamiento de algunas peticiones genéricas que acababan por error en las cámaras."
+    }
+  ]
+}

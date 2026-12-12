@@ -75,6 +75,12 @@
     "warn_onvif_absent": "ONVIF non disponibile: flussi trovati provando i percorsi noti.",
     "warn_rtsp_auth_failed": "Un flusso ha rifiutato le credenziali.",
     "warn_stream_unverified": "Alcuni flussi non sono stati verificati.",
-    "warn_uri_host_rewritten": "L'indirizzo del flusso è stato corretto."
+    "warn_uri_host_rewritten": "L'indirizzo del flusso è stato corretto.",
+    "advice_title": "Consigli per una resa migliore",
+    "advice_bitrate": "«{name}» usa {current} kbps: ne bastano circa {wanted} kbps e occupa meno spazio.",
+    "advice_fps": "«{name}» va a {current} fps: {wanted} bastano e alleggeriscono il sistema.",
+    "advice_resolution": "«{name}» è larga {current} px: per l'anteprima ne bastano {wanted}.",
+    "advice_codec": "«{name}» usa un formato datato: se la telecamera lo permette passa a H.264 o H.265.",
+    "advice_sub_missing": "«{name}» è molto grande e manca un flusso leggero: attivane uno nelle impostazioni della telecamera."
   }
 }

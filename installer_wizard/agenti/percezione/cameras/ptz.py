@@ -5,7 +5,7 @@ import urllib.request
 from urllib.parse import unquote
 
 from agenti.cameras.cameras import cameras
-from agenti.cameras import controls, netguard, ptz_auth
+from agenti.cameras import controls, netguard, ptz_auth, ptz_native
 
 log = logging.getLogger("nuxiva.cameras.ptz")
 ONVIF_PTZ_ACTION = "http://www.onvif.org/ver20/ptz/wsdl"
@@ -93,6 +93,9 @@ class PtzController:
         return self._send_network_ptz(cam, pan, tilt, zoom, speed)
 
     def _send_network_ptz(self, cam: dict, pan: float, tilt: float, zoom: float, speed: float) -> dict:
+        if ptz_native.available():
+            command = {"op": "stop"} if not (pan or tilt or zoom) else {"op": "move", "pan": pan, "tilt": tilt, "zoom": zoom}
+            return ptz_native.run(cam, command)
         url = str(cam.get("url") or "")
         m = re.match(r"^(?:rtsp|rtsps|http|https)://(?:([^:@]+):([^@]+)@)?([^:/]+)(?::(\d+))?", url)
         if not m or not netguard.lan_url(url):
@@ -130,6 +133,12 @@ class PtzController:
         caps = self.capabilities(cam_id)
         if not caps["has_ptz"]:
             return {"ok": False, "error": "ptz_unsupported"}
+        cam = self.get_camera(cam_id)
+        if cam and caps.get("type") == "network" and ptz_native.available():
+            token = ptz_native.resolve_preset(cam, str(preset))
+            if not token:
+                return {"ok": False, "error": "preset_unknown"}
+            return ptz_native.run(cam, {"op": "goto", "preset": token})
         preset_angles = {
             "0": (0.0, 0.0),
             "90": (0.5, 0.0),

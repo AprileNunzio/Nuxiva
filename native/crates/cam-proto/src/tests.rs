@@ -82,3 +82,52 @@ fn debug_never_prints_password() {
     let text = format!("{:?}", request("10.0.0.1"));
     assert!(!text.contains("secret"));
 }
+
+fn stream(
+    role: crate::StreamRole,
+    token: &str,
+    w: u32,
+    h: u32,
+    fps: u32,
+    kbps: u32,
+) -> crate::StreamProfile {
+    crate::StreamProfile {
+        token: token.into(),
+        name: token.into(),
+        role,
+        uri: String::new(),
+        codec: crate::Codec::H264,
+        width: w,
+        height: h,
+        fps,
+        bitrate_kbps: kbps,
+        audio: false,
+        verified: true,
+    }
+}
+
+#[test]
+fn advice_flags_heavy_streams() {
+    use crate::{StreamRole, Topic, advise};
+    let streams = [
+        stream(StreamRole::Main, "m", 2560, 1440, 30, 16384),
+        stream(StreamRole::Sub, "s", 1280, 720, 25, 2048),
+    ];
+    let topics: Vec<Topic> = advise(&streams).iter().map(|a| a.topic).collect();
+    assert!(
+        topics.contains(&Topic::Bitrate)
+            && topics.contains(&Topic::Fps)
+            && topics.contains(&Topic::Resolution)
+    );
+    let fine = [
+        stream(StreamRole::Main, "m", 1920, 1080, 20, 2048),
+        stream(StreamRole::Sub, "s", 640, 360, 10, 512),
+    ];
+    assert!(advise(&fine).is_empty());
+    let only_main = [stream(StreamRole::Main, "m", 3840, 2160, 20, 4096)];
+    assert!(
+        advise(&only_main)
+            .iter()
+            .any(|a| a.topic == Topic::SubMissing)
+    );
+}

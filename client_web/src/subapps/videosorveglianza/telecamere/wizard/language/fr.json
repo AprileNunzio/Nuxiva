@@ -75,6 +75,12 @@
     "warn_onvif_absent": "ONVIF indisponible : flux trouvés en essayant les chemins connus.",
     "warn_rtsp_auth_failed": "Un flux a refusé les identifiants.",
     "warn_stream_unverified": "Certains flux n'ont pas pu être vérifiés.",
-    "warn_uri_host_rewritten": "L'adresse du flux a été corrigée."
+    "warn_uri_host_rewritten": "L'adresse du flux a été corrigée.",
+    "advice_title": "Conseils pour un meilleur résultat",
+    "advice_bitrate": "« {name} » utilise {current} kbps : environ {wanted} kbps suffisent et prennent moins de place.",
+    "advice_fps": "« {name} » tourne à {current} fps : {wanted} suffisent et allègent le système.",
+    "advice_resolution": "« {name} » fait {current} px de large : {wanted} suffisent pour l'aperçu.",
+    "advice_codec": "« {name} » utilise un format ancien : si la caméra le permet passez à H.264 ou H.265.",
+    "advice_sub_missing": "« {name} » est très grand et il manque un flux léger : activez-en un dans les réglages de la caméra."
   }
 }

@@ -156,6 +156,102 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "camera_arm",
+   "version": 1,
+   "origin": "local",
+   "summary": "Set the alarm mode of the cameras: disarmed, home, away or night.",
+   "inputs": [
+    {
+     "name": "mode",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "camera_alert",
+   "version": 1,
+   "origin": "local",
+   "summary": "Create an alert when a camera sees something such as a person or a package, optionally only when the house is empty.",
+   "inputs": [
+    {
+     "name": "kind",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "name",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "text",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "empty_only",
+     "ty": "bool",
+     "required": false
+    },
+    {
+     "name": "cooldown_s",
+     "ty": "number",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "camera_preset",
+   "version": 1,
+   "origin": "local",
+   "summary": "List, save or go to the saved positions of a pan tilt zoom camera.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "action",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "preset",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

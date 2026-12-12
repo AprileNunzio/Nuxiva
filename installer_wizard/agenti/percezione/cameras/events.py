@@ -13,6 +13,8 @@ def add(kind: str, source: str, name: str, text: str) -> dict:
         nuxiva_bus.publish(f"camera.event.{kind if kind.isalnum() else 'other'}", entry, origin="cameras")
     except (ImportError, BusError):
         pass
+    from agenti.cameras import scene
+    scene.ingest_async(entry)
     return entry
 
 

@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "locale": "es"
+  },
+  "dictionary": {
+    "title": "Alarma y avisos",
+    "mode": "Modo de alarma",
+    "mode_disarmed": "Apagado",
+    "mode_home": "En casa",
+    "mode_away": "Ausente",
+    "mode_night": "Noche",
+    "kind_person": "Persona",
+    "kind_package": "Paquete",
+    "kind_vehicle": "Vehículo",
+    "kind_animal": "Animal",
+    "kind_motion": "Movimiento",
+    "kind_face": "Rostro",
+    "kind_plate": "Matrícula",
+    "kind_sound": "Sonido",
+    "kind_object": "Objeto",
+    "no_rules": "Ningún aviso configurado.",
+    "remove": "Eliminar",
+    "field_kind": "Qué debe ver",
+    "field_camera": "Cámara",
+    "all_cameras": "Todas las cámaras",
+    "field_text": "Texto del aviso",
+    "text_hint": "{label} en {camera}",
+    "field_cooldown": "Pausa entre avisos (segundos)",
+    "empty_only": "Avisar solo si no hay nadie en casa",
+    "add": "Añadir aviso",
+    "err_rule_input_invalid": "Datos no válidos.",
+    "err_rule_action_invalid": "Acción no válida.",
+    "err_rule_id_duplicate": "Ya existe un aviso igual.",
+    "err_rule_limits_exceeded": "Demasiadas reglas o acciones.",
+    "err_cam_engine_missing": "El motor de reglas no está instalado.",
+    "err_cam_net_unreachable": "Servidor inaccesible.",
+    "err_generic": "Operación fallida."
+  }
+}

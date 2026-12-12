@@ -2066,10 +2066,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-cam-ptz"
+version = "5.8.28"
+dependencies = [
+ "nuxiva-cam-discover",
+ "nuxiva-cam-net",
+ "nuxiva-cam-onvif",
+ "nuxiva-cam-proto",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-cam-record"
 version = "5.8.28"
 dependencies = [
  "nuxiva-nvr-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "nuxiva-cam-rules"
+version = "5.8.28"
+dependencies = [
+ "nuxiva-cam-event",
  "serde",
  "serde_json",
 ]
@@ -2081,6 +2102,13 @@ dependencies = [
  "base64 0.22.1",
  "md-5",
  "sha1 0.10.7",
+]
+
+[[package]]
+name = "nuxiva-cam-zone"
+version = "5.8.28"
+dependencies = [
+ "serde",
 ]
 
 [[package]]

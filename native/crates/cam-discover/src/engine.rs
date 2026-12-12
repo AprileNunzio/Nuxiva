@@ -74,6 +74,7 @@ impl<H: Http, R: Rtsp, S: Sink> Engine<'_, H, R, S> {
         if discovery.streams.is_empty() {
             return Err(CamError::NoStream);
         }
+        discovery.advice = nuxiva_cam_proto::advise(&discovery.streams);
         self.stage(Stage::Done, 100);
         Ok(discovery)
     }
@@ -135,6 +136,7 @@ impl<H: Http, R: Rtsp, S: Sink> Engine<'_, H, R, S> {
             capabilities: outcome.capabilities,
             clock_skew_s: outcome.skew,
             warnings: outcome.warnings,
+            advice: Vec::new(),
         }
     }
 
@@ -190,6 +192,7 @@ impl<H: Http, R: Rtsp, S: Sink> Engine<'_, H, R, S> {
             capabilities: Capabilities::default(),
             clock_skew_s: 0,
             warnings,
+            advice: Vec::new(),
         })
     }
 

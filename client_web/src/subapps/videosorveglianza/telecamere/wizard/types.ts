@@ -15,6 +15,13 @@ export interface WizardStream {
   readonly verified: boolean;
 }
 
+export interface WizardAdvice {
+  readonly stream: string;
+  readonly topic: 'bitrate' | 'fps' | 'resolution' | 'codec' | 'sub_missing';
+  readonly current: number;
+  readonly wanted: number;
+}
+
 export interface WizardResult {
   readonly host: string;
   readonly method: 'onvif' | 'rtsp_probe' | 'manual';
@@ -28,6 +35,7 @@ export interface WizardResult {
   readonly streams: readonly WizardStream[];
   readonly capabilities: readonly string[];
   readonly warnings: readonly { readonly code: string }[];
+  readonly advice?: readonly WizardAdvice[];
 }
 
 export interface WizardStatus {

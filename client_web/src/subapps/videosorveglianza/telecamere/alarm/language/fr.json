@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "locale": "fr"
+  },
+  "dictionary": {
+    "title": "Alarme et alertes",
+    "mode": "Mode d'alarme",
+    "mode_disarmed": "Arrêt",
+    "mode_home": "Maison",
+    "mode_away": "Absent",
+    "mode_night": "Nuit",
+    "kind_person": "Personne",
+    "kind_package": "Colis",
+    "kind_vehicle": "Véhicule",
+    "kind_animal": "Animal",
+    "kind_motion": "Mouvement",
+    "kind_face": "Visage",
+    "kind_plate": "Plaque",
+    "kind_sound": "Son",
+    "kind_object": "Objet",
+    "no_rules": "Aucune alerte configurée.",
+    "remove": "Supprimer",
+    "field_kind": "Ce qu'elle doit voir",
+    "field_camera": "Caméra",
+    "all_cameras": "Toutes les caméras",
+    "field_text": "Texte de l'alerte",
+    "text_hint": "{label} sur {camera}",
+    "field_cooldown": "Pause entre alertes (secondes)",
+    "empty_only": "Alerter seulement si personne n'est à la maison",
+    "add": "Ajouter l'alerte",
+    "err_rule_input_invalid": "Données invalides.",
+    "err_rule_action_invalid": "Action invalide.",
+    "err_rule_id_duplicate": "Une alerte identique existe déjà.",
+    "err_rule_limits_exceeded": "Trop de règles ou d'actions.",
+    "err_cam_engine_missing": "Le moteur de règles n'est pas installé.",
+    "err_cam_net_unreachable": "Serveur injoignable.",
+    "err_generic": "Opération échouée."
+  }
+}

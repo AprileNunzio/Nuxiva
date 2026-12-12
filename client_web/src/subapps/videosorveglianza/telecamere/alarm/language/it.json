@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "locale": "it"
+  },
+  "dictionary": {
+    "title": "Allarme e avvisi",
+    "mode": "Modalità di allarme",
+    "mode_disarmed": "Spento",
+    "mode_home": "In casa",
+    "mode_away": "Fuori casa",
+    "mode_night": "Notte",
+    "kind_person": "Persona",
+    "kind_package": "Pacco",
+    "kind_vehicle": "Veicolo",
+    "kind_animal": "Animale",
+    "kind_motion": "Movimento",
+    "kind_face": "Volto",
+    "kind_plate": "Targa",
+    "kind_sound": "Rumore",
+    "kind_object": "Oggetto",
+    "no_rules": "Nessun avviso configurato.",
+    "remove": "Elimina",
+    "field_kind": "Cosa deve vedere",
+    "field_camera": "Telecamera",
+    "all_cameras": "Tutte le telecamere",
+    "field_text": "Testo dell'avviso",
+    "text_hint": "{label} su {camera}",
+    "field_cooldown": "Pausa tra due avvisi (secondi)",
+    "empty_only": "Avvisa solo se in casa non c'è nessuno",
+    "add": "Aggiungi avviso",
+    "err_rule_input_invalid": "Dati non validi.",
+    "err_rule_action_invalid": "Azione non valida.",
+    "err_rule_id_duplicate": "Esiste già un avviso uguale.",
+    "err_rule_limits_exceeded": "Troppe regole o azioni.",
+    "err_cam_engine_missing": "Il motore delle regole non è installato.",
+    "err_cam_net_unreachable": "Server non raggiungibile.",
+    "err_generic": "Operazione non riuscita."
+  }
+}

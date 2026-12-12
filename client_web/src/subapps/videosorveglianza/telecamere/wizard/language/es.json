@@ -75,6 +75,12 @@
     "warn_onvif_absent": "ONVIF no disponible: flujos hallados probando rutas conocidas.",
     "warn_rtsp_auth_failed": "Un flujo rechazó las credenciales.",
     "warn_stream_unverified": "Algunos flujos no se pudieron verificar.",
-    "warn_uri_host_rewritten": "La dirección del flujo se corrigió."
+    "warn_uri_host_rewritten": "La dirección del flujo se corrigió.",
+    "advice_title": "Consejos para un mejor resultado",
+    "advice_bitrate": "«{name}» usa {current} kbps: bastan unos {wanted} kbps y ocupa menos espacio.",
+    "advice_fps": "«{name}» va a {current} fps: bastan {wanted} y aligera el sistema.",
+    "advice_resolution": "«{name}» tiene {current} px de ancho: para la vista previa bastan {wanted}.",
+    "advice_codec": "«{name}» usa un formato antiguo: si la cámara lo permite cambia a H.264 o H.265.",
+    "advice_sub_missing": "«{name}» es muy grande y falta un flujo ligero: activa uno en los ajustes de la cámara."
   }
 }

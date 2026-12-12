@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "locale": "en"
+  },
+  "dictionary": {
+    "title": "Alarm and alerts",
+    "mode": "Alarm mode",
+    "mode_disarmed": "Off",
+    "mode_home": "Home",
+    "mode_away": "Away",
+    "mode_night": "Night",
+    "kind_person": "Person",
+    "kind_package": "Package",
+    "kind_vehicle": "Vehicle",
+    "kind_animal": "Animal",
+    "kind_motion": "Motion",
+    "kind_face": "Face",
+    "kind_plate": "Plate",
+    "kind_sound": "Sound",
+    "kind_object": "Object",
+    "no_rules": "No alerts configured.",
+    "remove": "Remove",
+    "field_kind": "What it must see",
+    "field_camera": "Camera",
+    "all_cameras": "All cameras",
+    "field_text": "Alert text",
+    "text_hint": "{label} on {camera}",
+    "field_cooldown": "Pause between alerts (seconds)",
+    "empty_only": "Alert only when nobody is home",
+    "add": "Add alert",
+    "err_rule_input_invalid": "Invalid data.",
+    "err_rule_action_invalid": "Invalid action.",
+    "err_rule_id_duplicate": "An identical alert already exists.",
+    "err_rule_limits_exceeded": "Too many rules or actions.",
+    "err_cam_engine_missing": "The rules engine is not installed.",
+    "err_cam_net_unreachable": "Server unreachable.",
+    "err_generic": "Operation failed."
+  }
+}

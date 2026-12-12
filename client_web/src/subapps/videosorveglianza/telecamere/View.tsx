@@ -3,6 +3,7 @@ import { Video, Plus, Trash2, Radio, RefreshCw, Shield, Camera } from 'lucide-re
 import { useScopedI18n } from '../../../shared/i18n/useScopedI18n';
 import { fetchCameras, fetchSources, patchCamera, deleteCamera } from './api';
 import { AddCameraWizard } from './wizard/AddCameraWizard';
+import { AlarmPanel } from './alarm/AlarmPanel';
 import { Snapshot } from './components/Snapshot';
 import type { CameraRow, CameraSource } from './types';
 
@@ -163,6 +164,8 @@ export function View() {
           }}
         />
       )}
+
+      <AlarmPanel cameras={cameras} />
 
       <section className="mb-8 flex flex-col gap-3">
         <div className="flex items-center gap-2">

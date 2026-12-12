@@ -43,4 +43,6 @@ pub struct Discovery {
     pub capabilities: Capabilities,
     pub clock_skew_s: i64,
     pub warnings: Vec<Warning>,
+    #[serde(default)]
+    pub advice: Vec<crate::advice::Advice>,
 }

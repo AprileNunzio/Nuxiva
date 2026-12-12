@@ -26,6 +26,8 @@ SCAN_BIN="$NATIVE_HOME/bin/nuxiva-scan"
 CAM_DISCOVER_BIN="$NATIVE_HOME/bin/nuxiva-cam-discover"
 CAM_HWSCAN_BIN="$NATIVE_HOME/bin/nuxiva-cam-hwscan"
 NVRD_BIN="$NATIVE_HOME/bin/nuxiva-nvrd"
+CAM_RULES_BIN="$NATIVE_HOME/bin/nuxiva-cam-rules"
+CAM_PTZ_BIN="$NATIVE_HOME/bin/nuxiva-cam-ptz"
 APP_BRIDGE_BIN="$NATIVE_HOME/bin/nuxiva-app-bridge"
 AGENCY_BIN="$NATIVE_HOME/bin/nuxiva-agency"
 AGENCY_UNIT_SRC="$NUXIVA_DIR/scripts/os/systemd/nuxiva-agency.service"
@@ -62,7 +64,7 @@ step_check() {
         return
     fi
     [ -x "$VENV/bin/python" ] || return 0
-    native_loaded && [ -x "$EGRESS_BIN" ] && [ -x "$NETGUARD_BIN" ] && [ -x "$DNS_BIN" ] && [ -x "$SCAN_BIN" ] && [ -x "$CAM_DISCOVER_BIN" ] && [ -x "$CAM_HWSCAN_BIN" ] && [ -x "$NVRD_BIN" ] && [ -x "$BENCH_BIN" ] && [ -x "$STUDIO_BIN" ] && [ -x "$BLENDER_PLAN_BIN" ] && [ -x "$APP_BRIDGE_BIN" ] && [ -x "$AGENCY_BIN" ] && [ -x "$DISPLAY_BIN" ] && [ -x "$SHOT_BIN" ] \
+    native_loaded && [ -x "$EGRESS_BIN" ] && [ -x "$NETGUARD_BIN" ] && [ -x "$DNS_BIN" ] && [ -x "$SCAN_BIN" ] && [ -x "$CAM_DISCOVER_BIN" ] && [ -x "$CAM_HWSCAN_BIN" ] && [ -x "$NVRD_BIN" ] && [ -x "$CAM_RULES_BIN" ] && [ -x "$CAM_PTZ_BIN" ] && [ -x "$BENCH_BIN" ] && [ -x "$STUDIO_BIN" ] && [ -x "$BLENDER_PLAN_BIN" ] && [ -x "$APP_BRIDGE_BIN" ] && [ -x "$AGENCY_BIN" ] && [ -x "$DISPLAY_BIN" ] && [ -x "$SHOT_BIN" ] \
         && cmp -s "$AGENCY_UNIT_SRC" "$AGENCY_UNIT_DST" && cmp -s "$DISPLAY_UNIT_SRC" "$DISPLAY_UNIT_DST" && cmp -s "$SHOT_UNIT_SRC" "$SHOT_UNIT_DST" && [ -n "$(src_hash)" ] && [ "$(cat "$STAMP" 2>/dev/null)" = "$(src_hash)" ]
 }
 
@@ -297,12 +299,16 @@ step_apply() {
     BUILD_STAGE=cam-engine
     (
         cd "$NATIVE_SRC"
-        cargo_stream "Compilazione del motore di registrazione delle telecamere" 81 81 nuxiva-nvrd cargo build --profile "$BUILD_PROFILE" --locked -p nuxiva-cam-hwscan --bin nuxiva-cam-hwscan -p nuxiva-cam-record --bin nuxiva-nvrd
+        cargo_stream "Compilazione del motore di registrazione delle telecamere" 81 81 nuxiva-nvrd cargo build --profile "$BUILD_PROFILE" --locked -p nuxiva-cam-hwscan --bin nuxiva-cam-hwscan -p nuxiva-cam-record --bin nuxiva-nvrd -p nuxiva-cam-rules --bin nuxiva-cam-rules -p nuxiva-cam-ptz --bin nuxiva-cam-ptz
     ) || fail "Compilazione del motore di registrazione delle telecamere non riuscita"
     install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-cam-hwscan" "$CAM_HWSCAN_BIN.new"
     mv -f "$CAM_HWSCAN_BIN.new" "$CAM_HWSCAN_BIN"
     install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-nvrd" "$NVRD_BIN.new"
     mv -f "$NVRD_BIN.new" "$NVRD_BIN"
+    install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-cam-rules" "$CAM_RULES_BIN.new"
+    mv -f "$CAM_RULES_BIN.new" "$CAM_RULES_BIN"
+    install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-cam-ptz" "$CAM_PTZ_BIN.new"
+    mv -f "$CAM_PTZ_BIN.new" "$CAM_PTZ_BIN"
 
     BUILD_STAGE=app-bridge
     (
