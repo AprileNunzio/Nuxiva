@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/appliance_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Elettrodomestico",
+    "washer": "Lavatrice",
+    "state_idle": "Ferma",
+    "state_running": "In funzione",
+    "state_spin": "In centrifuga",
+    "state_blocked": "Bloccata: serve un intervento",
+    "state_done": "Ciclo finito",
+    "minutes_left_one": "1 minuto alla fine",
+    "minutes_left_other": "{{n}} minuti alla fine",
+    "simple_title": "Come sta la lavatrice?",
+    "say_blocked": "La lavatrice si è bloccata",
+    "say_done": "La lavatrice ha finito"
+  }
+}

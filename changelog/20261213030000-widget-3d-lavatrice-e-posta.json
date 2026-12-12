@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "title": {
+    "it": "Widget 3D animati secondo lo stato: lavatrice e posta",
+    "en": "3D widgets animated by state: washing machine and mail",
+    "fr": "Widgets 3D animés selon l'état : lave-linge et courrier",
+    "es": "Widgets 3D animados según el estado: lavadora y correo"
+  },
+  "features": [
+    {
+      "it": "La lavatrice appare in 3D e cambia con il suo stato: il cestello gira piano in funzione, veloce in centrifuga con vibrazione, resta fermo e lampeggia in rosso se è bloccata, saltella a fine ciclo.",
+      "en": "The washing machine appears in 3D and follows its state: the drum turns slowly when running, fast with vibration when spinning, stops and flashes red when blocked, and hops when the cycle ends.",
+      "fr": "Le lave-linge apparaît en 3D et suit son état : le tambour tourne lentement en marche, vite avec vibration en essorage, reste immobile et clignote en rouge s'il est bloqué, et sautille en fin de cycle.",
+      "es": "La lavadora aparece en 3D y sigue su estado: el tambor gira despacio en marcha, rápido y con vibración al centrifugar, se detiene y parpadea en rojo si está bloqueada, y da saltitos al terminar el ciclo."
+    },
+    {
+      "it": "La posta è una busta 3D che entra in scena con un rimbalzo e mostra quanti messaggi arrivano: resta chiusa finché non chiedi di leggerla e si apre mentre viene letta.",
+      "en": "Mail is a 3D envelope that bounces into view and shows how many messages arrive: it stays closed until you ask to read it and opens while it is being read.",
+      "fr": "Le courrier est une enveloppe 3D qui entre en scène avec un rebond et montre le nombre de messages : elle reste fermée tant que vous ne demandez pas à la lire et s'ouvre pendant la lecture.",
+      "es": "El correo es un sobre 3D que entra con un rebote y muestra cuántos mensajes llegan: queda cerrado hasta que pidas leerlo y se abre mientras se lee."
+    },
+    {
+      "it": "I modelli sono costruiti dal codice, senza scaricare nulla: leggeri, senza licenze da rispettare, disegnati solo quando il widget è visibile e con una scheda piatta sui dispositivi meno potenti.",
+      "en": "The models are built from code with nothing to download: light, with no licences to honour, drawn only while the widget is visible, with a flat card on less powerful devices.",
+      "fr": "Les modèles sont construits par le code, sans rien télécharger : légers, sans licence à respecter, dessinés seulement quand le widget est visible, avec une carte plate sur les appareils moins puissants.",
+      "es": "Los modelos se construyen desde el código, sin descargar nada: ligeros, sin licencias que respetar, dibujados solo cuando el widget es visible y con una tarjeta plana en dispositivos menos potentes."
+    }
+  ],
+  "fixes": []
+}

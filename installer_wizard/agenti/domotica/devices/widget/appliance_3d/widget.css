@@ -1,0 +1,8 @@
+.w-appliance_3d .a3d-stage { position: relative; height: clamp(150px, 26vh, 240px); display: grid; place-items: center; font-size: 4rem; }
+.w-appliance_3d .a3d-stage canvas.w3d { position: absolute; inset: 0; width: 100%; height: 100%; }
+.w-appliance_3d .a3d-state { text-align: center; font-weight: 600; letter-spacing: 0.02em; padding-top: 0.25rem; transition: color 0.4s var(--wg-ease); }
+.w-appliance_3d[data-a3d="blocked"] .a3d-state { color: #f87171; }
+.w-appliance_3d[data-a3d="done"] .a3d-state { color: #34d399; }
+.w-appliance_3d[data-a3d="spin"] .a3d-state { color: #a78bfa; }
+.w-appliance_3d[data-a3d="running"] .a3d-state { color: #38bdf8; }
+.widget[data-density="min"].w-appliance_3d .a3d-stage { height: clamp(90px, 14vh, 130px); }

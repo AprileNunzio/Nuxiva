@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/appliance_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Appliance",
+    "washer": "Washing machine",
+    "state_idle": "Idle",
+    "state_running": "Running",
+    "state_spin": "Spinning",
+    "state_blocked": "Blocked: needs attention",
+    "state_done": "Cycle finished",
+    "minutes_left_one": "1 minute left",
+    "minutes_left_other": "{{n}} minutes left",
+    "simple_title": "How is the washing machine?",
+    "say_blocked": "The washing machine is blocked",
+    "say_done": "The washing machine has finished"
+  }
+}

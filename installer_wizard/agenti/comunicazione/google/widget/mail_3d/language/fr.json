@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/mail_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Courrier",
+    "title": "Messages",
+    "none": "Aucun nouveau message",
+    "unread_one": "1 message à lire",
+    "unread_other": "{{n}} messages à lire",
+    "simple_title": "Y a-t-il de nouveaux e-mails ?",
+    "say_unread_one": "Vous avez un nouveau message",
+    "say_unread_other": "Vous avez {{n}} nouveaux messages"
+  }
+}

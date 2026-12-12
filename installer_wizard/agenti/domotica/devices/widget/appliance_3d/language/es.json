@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/appliance_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Electrodoméstico",
+    "washer": "Lavadora",
+    "state_idle": "Parada",
+    "state_running": "En marcha",
+    "state_spin": "Centrifugando",
+    "state_blocked": "Bloqueada: requiere atención",
+    "state_done": "Ciclo terminado",
+    "minutes_left_one": "1 minuto restante",
+    "minutes_left_other": "{{n}} minutos restantes",
+    "simple_title": "¿Cómo está la lavadora?",
+    "say_blocked": "La lavadora está bloqueada",
+    "say_done": "La lavadora ha terminado"
+  }
+}

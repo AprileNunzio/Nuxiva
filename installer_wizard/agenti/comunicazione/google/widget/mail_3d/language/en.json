@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/mail_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Mail",
+    "title": "Messages",
+    "none": "No new messages",
+    "unread_one": "1 message to read",
+    "unread_other": "{{n}} messages to read",
+    "simple_title": "Is there new email?",
+    "say_unread_one": "You have a new message",
+    "say_unread_other": "You have {{n}} new messages"
+  }
+}

@@ -1,0 +1,7 @@
+.w-mail_3d .m3d-stage { position: relative; height: clamp(140px, 24vh, 220px); display: grid; place-items: center; }
+.w-mail_3d .m3d-stage canvas.w3d { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.w-mail_3d .m3d-badge { position: absolute; top: 6%; right: 12%; z-index: 2; min-width: 1.7rem; padding: 0.1rem 0.45rem; border-radius: 999px; background: #e11d48; color: #fff; font-weight: 700; font-size: 0.85rem; text-align: center; box-shadow: 0 4px 12px rgba(225, 29, 72, 0.45); animation: m3d-pop 0.5s var(--wg-ease); }
+.w-mail_3d .m3d-line { text-align: center; padding-top: 0.25rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes m3d-pop { from { transform: scale(0); } 60% { transform: scale(1.25); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .w-mail_3d .m3d-badge { animation: none; } }

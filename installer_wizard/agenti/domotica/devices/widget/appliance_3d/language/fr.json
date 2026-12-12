@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/appliance_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Électroménager",
+    "washer": "Lave-linge",
+    "state_idle": "À l'arrêt",
+    "state_running": "En marche",
+    "state_spin": "En essorage",
+    "state_blocked": "Bloqué : intervention nécessaire",
+    "state_done": "Cycle terminé",
+    "minutes_left_one": "1 minute restante",
+    "minutes_left_other": "{{n}} minutes restantes",
+    "simple_title": "Comment va le lave-linge ?",
+    "say_blocked": "Le lave-linge est bloqué",
+    "say_done": "Le lave-linge a terminé"
+  }
+}
