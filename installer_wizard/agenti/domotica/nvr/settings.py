@@ -14,7 +14,7 @@ DEFAULTS = {"enabled": False, "mqtt_host": "", "mqtt_port": 1883, "mqtt_topic": 
             "mqtt_tls": False, "retention_days": 30, "min_score": 0.6, "labels": list(LABELS[:4]) + ["dog", "cat", "package"],
             "notify_labels": ["person"], "storage_percent": 20, "storage_max_gb": 0, "record_mode": "hybrid",
             "ai_analysis": True, "ai_audio_transcription": True, "ptz_auto_tracking": True, "ptz_auto_patrol": False,
-            "ptz_patrol_interval_s": 60, "continuous_hours": 48, "audio_cameras": [], "notice_enabled": False,
+            "ptz_patrol_interval_s": 60, "continuous_hours": 2, "audio_cameras": [], "notice_enabled": False,
             "notice_repeat_hours": 12, "private_rooms": []}
 CAMERA_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 MAX_AUDIO_CAMERAS = 64

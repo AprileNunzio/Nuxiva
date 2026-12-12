@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "title": {
+    "it": "Telecamere: registrazione su evento, diario e visitatori",
+    "en": "Cameras: event recording, diary and visitors",
+    "fr": "Caméras : enregistrement sur événement, journal et visiteurs",
+    "es": "Cámaras: grabación por evento, diario y visitantes"
+  },
+  "features": [
+    {
+      "it": "Ogni nuova telecamera e webcam entra subito nel sistema di registrazione, con avviso di movimento acceso; la registrazione continua si tiene 2 ore e gli eventi 30 giorni.",
+      "en": "Every new camera and webcam joins the recording system right away with motion alerts on; continuous footage is kept for 2 hours and events for 30 days.",
+      "fr": "Chaque nouvelle caméra et webcam rejoint tout de suite l'enregistrement avec alerte de mouvement ; l'enregistrement continu est gardé 2 heures et les événements 30 jours.",
+      "es": "Cada nueva cámara y webcam entra enseguida en el sistema de grabación con aviso de movimiento; lo continuo se guarda 2 horas y los eventos 30 días."
+    },
+    {
+      "it": "A ogni evento un agente descrive ciò che la telecamera vede (persone, vestiti, auto, targhe italiane, pacchi, cadute, volti coperti) e lo annota nel diario di Sentinella, consultabile da voce o chat.",
+      "en": "At every event an agent describes what the camera sees (people, clothes, cars, Italian plates, packages, falls, covered faces) and notes it in the Sentinel diary, searchable by voice or chat.",
+      "fr": "À chaque événement un agent décrit ce que la caméra voit et le note dans le journal de Sentinelle, consultable à la voix ou par chat.",
+      "es": "En cada evento un agente describe lo que ve la cámara y lo anota en el diario de Centinela, consultable por voz o chat."
+    },
+    {
+      "it": "Indicando dove sta il campanello o il cancello, quando qualcuno si avvicina o un'auto si ferma si apre da solo il widget con la telecamera.",
+      "en": "By saying where the doorbell or the gate is, the camera widget opens by itself when someone approaches or a car stops.",
+      "fr": "En indiquant où se trouvent la sonnette ou le portail, le widget de la caméra s'ouvre tout seul quand quelqu'un s'approche ou qu'une voiture s'arrête.",
+      "es": "Indicando dónde está el timbre o la puerta, el widget de la cámara se abre solo cuando alguien se acerca o un coche se detiene."
+    },
+    {
+      "it": "Nuovi rilevatori nativi: targa italiana (con correzione degli errori di lettura), colori di vestiti e auto, caduta, pianto, volto coperto, avvicinamento e auto ferma.",
+      "en": "New native detectors: Italian plate (with reading-error correction), clothing and car colours, fall, crying, covered face, approach and parked car.",
+      "fr": "Nouveaux détecteurs natifs : plaque italienne, couleurs des vêtements et voitures, chute, pleurs, visage couvert, approche et voiture arrêtée.",
+      "es": "Nuevos detectores nativos: matrícula italiana, colores de ropa y coches, caída, llanto, rostro cubierto, aproximación y coche parado."
+    }
+  ]
+}

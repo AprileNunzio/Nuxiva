@@ -252,6 +252,75 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "camera_zone",
+   "version": 1,
+   "origin": "local",
+   "summary": "Say where the doorbell or the gate is in a camera image so the visitor widget opens by itself.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "target",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "area",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "auto_widget",
+     "ty": "bool",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "camera_diary",
+   "version": 1,
+   "origin": "local",
+   "summary": "Search the diary of what the cameras saw, transcribed at every event.",
+   "inputs": [
+    {
+     "name": "question",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "name",
+     "ty": "text",
+     "required": false
+    },
+    {
+     "name": "hours",
+     "ty": "number",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

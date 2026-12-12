@@ -212,10 +212,10 @@ export const View: React.FC = () => {
     setTilt(newTilt);
     setZoom(newZoom);
     const bridgeCam = bridgeEndpoints.find(
-      (e) => e.device_type === 0x0500 || (e.entity_id && e.entity_id.startsWith('camera.'))
+      (e) => e.device_type === 0x0142 || (e.entity_id && e.entity_id.startsWith('camera.'))
     );
     if (bridgeCam) {
-      invokeCommand(0, bridgeCam.id, 0x0552, 0x0001, {
+      invokeCommand(0, bridgeCam.id, 0x0552, 0x0000, {
         pan: newPan,
         tilt: newTilt,
         zoom: newZoom,
@@ -223,10 +223,10 @@ export const View: React.FC = () => {
       return;
     }
     const camNode = nodes.find((n) =>
-      n.endpoints.some((e) => e.device_type === 0x0500 || e.clusters.includes(0x0552))
+      n.endpoints.some((e) => e.device_type === 0x0142 || e.clusters.includes(0x0552))
     );
     if (camNode) {
-      invokeCommand(camNode.node_id, 1, 0x0552, 0x0001, {
+      invokeCommand(camNode.node_id, 1, 0x0552, 0x0000, {
         pan: newPan,
         tilt: newTilt,
         zoom: newZoom,
@@ -236,10 +236,10 @@ export const View: React.FC = () => {
 
   const hasPtzCam =
     bridgeEndpoints.some(
-      (e) => e.device_type === 0x0500 || (e.entity_id && e.entity_id.startsWith('camera.'))
+      (e) => e.device_type === 0x0142 || (e.entity_id && e.entity_id.startsWith('camera.'))
     ) ||
     nodes.some((n) =>
-      n.endpoints.some((e) => e.device_type === 0x0500 || e.clusters.includes(0x0552))
+      n.endpoints.some((e) => e.device_type === 0x0142 || e.clusters.includes(0x0552))
     );
 
   const realBridgeEndpoints = bridgeEndpoints.filter((e) => e.id !== 0);
@@ -406,7 +406,7 @@ export const View: React.FC = () => {
                       <option value={0x0100}>Luce On/Off</option>
                       <option value={0x0101}>Luce Dimmabile</option>
                       <option value={0x0301}>Termostato / HVAC</option>
-                      <option value={0x0500}>Telecamera PTZ 360°</option>
+                      <option value={0x0142}>Telecamera PTZ 360°</option>
                       <option value={0x0510}>Smart Energy Meter</option>
                     </select>
 

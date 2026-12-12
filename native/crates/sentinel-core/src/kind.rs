@@ -52,6 +52,8 @@ pub enum Kind {
     SystemRecovered,
     #[serde(rename = "sentinel.read")]
     SentinelRead,
+    #[serde(rename = "camera.scene")]
+    CameraScene,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -71,7 +73,7 @@ pub enum Group {
     Audit,
 }
 
-pub const ALL: [Kind; 25] = [
+pub const ALL: [Kind; 26] = [
     Kind::PresenceArrived,
     Kind::PresenceLeft,
     Kind::PresenceNearScreen,
@@ -97,6 +99,7 @@ pub const ALL: [Kind; 25] = [
     Kind::SystemAlert,
     Kind::SystemRecovered,
     Kind::SentinelRead,
+    Kind::CameraScene,
 ];
 
 impl Kind {
@@ -106,7 +109,7 @@ impl Kind {
             Self::PresenceArrived | Self::PresenceLeft | Self::PresenceNearScreen => {
                 Group::Presence
             }
-            Self::AppearanceNoted => Group::Appearance,
+            Self::AppearanceNoted | Self::CameraScene => Group::Appearance,
             Self::GuestArrived | Self::GuestLeft => Group::Guests,
             Self::GuestAppearance => Group::GuestAppearance,
             Self::VoiceRecognized | Self::VoiceUnknown => Group::Voice,

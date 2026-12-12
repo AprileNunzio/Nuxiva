@@ -41,9 +41,12 @@ pub const CLUSTER_AUDIO_OUTPUT: u32 = 0x050B;
 pub const CLUSTER_KEYPAD_INPUT: u32 = 0x0509;
 pub const CLUSTER_CONTENT_LAUNCHER: u32 = 0x050A;
 
-pub const CLUSTER_CAMERA_VIDEO_STREAM: u32 = 0x0550;
-pub const CLUSTER_PUSH_TO_TALK_AUDIO: u32 = 0x0551;
-pub const CLUSTER_PAN_TILT_ZOOM_CONTROL: u32 = 0x0552;
+pub const CLUSTER_ZONE_MANAGEMENT: u32 = 0x0550;
+pub const CLUSTER_CAMERA_AV_STREAM_MANAGEMENT: u32 = 0x0551;
+pub const CLUSTER_CAMERA_AV_SETTINGS_USER_LEVEL: u32 = 0x0552;
+pub const CLUSTER_WEBRTC_TRANSPORT_PROVIDER: u32 = 0x0553;
+pub const CLUSTER_WEBRTC_TRANSPORT_REQUESTOR: u32 = 0x0554;
+pub const CLUSTER_PUSH_AV_STREAM_TRANSPORT: u32 = 0x0555;
 
 pub const ATTR_ON_OFF: u32 = 0x0000;
 pub const ATTR_CURRENT_LEVEL: u32 = 0x0000;
@@ -55,9 +58,15 @@ pub const ATTR_LOCK_STATE: u32 = 0x0000;
 pub const ATTR_ACTIVE_POWER: u32 = 0x0000;
 pub const ATTR_CUMULATIVE_ENERGY: u32 = 0x0001;
 pub const ATTR_ALARM_STATE: u32 = 0x0000;
-pub const ATTR_PTZ_PAN: u32 = 0x0001;
-pub const ATTR_PTZ_TILT: u32 = 0x0002;
-pub const ATTR_PTZ_ZOOM: u32 = 0x0003;
+pub const ATTR_MPTZ_POSITION: u32 = 0x0000;
+pub const ATTR_MPTZ_MAX_PRESETS: u32 = 0x0001;
+pub const ATTR_MPTZ_PRESETS: u32 = 0x0002;
+pub const ATTR_ZOOM_MAX: u32 = 0x0004;
+pub const ATTR_TILT_MIN: u32 = 0x0005;
+pub const ATTR_TILT_MAX: u32 = 0x0006;
+pub const ATTR_PAN_MIN: u32 = 0x0007;
+pub const ATTR_PAN_MAX: u32 = 0x0008;
+pub const ATTR_MOVEMENT_STATE: u32 = 0x0009;
 
 pub const CMD_OFF: u32 = 0x0000;
 pub const CMD_ON: u32 = 0x0001;
@@ -65,8 +74,11 @@ pub const CMD_TOGGLE: u32 = 0x0002;
 pub const CMD_MOVE_TO_LEVEL: u32 = 0x0000;
 pub const CMD_LOCK_DOOR: u32 = 0x0000;
 pub const CMD_UNLOCK_DOOR: u32 = 0x0001;
-pub const CMD_PTZ_MOVE: u32 = 0x0001;
-pub const CMD_PTZ_STOP: u32 = 0x0002;
+pub const CMD_MPTZ_SET_POSITION: u32 = 0x0000;
+pub const CMD_MPTZ_RELATIVE_MOVE: u32 = 0x0001;
+pub const CMD_MPTZ_MOVE_TO_PRESET: u32 = 0x0002;
+pub const CMD_MPTZ_SAVE_PRESET: u32 = 0x0003;
+pub const CMD_MPTZ_REMOVE_PRESET: u32 = 0x0004;
 pub const CMD_EMERGENCY_ALARM: u32 = 0x0010;
 pub const CMD_SILENCE_ALARM: u32 = 0x0011;
 
@@ -81,7 +93,8 @@ pub const DEVICE_TYPE_TEMPERATURE_SENSOR: u32 = 0x0302;
 pub const DEVICE_TYPE_OCCUPANCY_SENSOR: u32 = 0x0107;
 pub const DEVICE_TYPE_CONTACT_SENSOR: u32 = 0x0015;
 pub const DEVICE_TYPE_SMOKE_CO_ALARM: u32 = 0x0076;
-pub const DEVICE_TYPE_SECURITY_CAMERA: u32 = 0x0500;
+pub const DEVICE_TYPE_CAMERA: u32 = 0x0142;
+pub const DEVICE_TYPE_CAMERA_CONTROLLER: u32 = 0x0147;
 pub const DEVICE_TYPE_SMART_METER: u32 = 0x0510;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
@@ -133,9 +146,12 @@ pub fn cluster_name(cluster_id: u32) -> &'static str {
         CLUSTER_AUDIO_OUTPUT => "AudioOutput",
         CLUSTER_KEYPAD_INPUT => "KeypadInput",
         CLUSTER_CONTENT_LAUNCHER => "ContentLauncher",
-        CLUSTER_CAMERA_VIDEO_STREAM => "CameraVideoStream",
-        CLUSTER_PUSH_TO_TALK_AUDIO => "PushToTalkAudio",
-        CLUSTER_PAN_TILT_ZOOM_CONTROL => "PanTiltZoomControl",
+        CLUSTER_ZONE_MANAGEMENT => "ZoneManagement",
+        CLUSTER_CAMERA_AV_STREAM_MANAGEMENT => "CameraAvStreamManagement",
+        CLUSTER_CAMERA_AV_SETTINGS_USER_LEVEL => "CameraAvSettingsUserLevelManagement",
+        CLUSTER_WEBRTC_TRANSPORT_PROVIDER => "WebRtcTransportProvider",
+        CLUSTER_WEBRTC_TRANSPORT_REQUESTOR => "WebRtcTransportRequestor",
+        CLUSTER_PUSH_AV_STREAM_TRANSPORT => "PushAvStreamTransport",
         _ => "UnknownCluster",
     }
 }

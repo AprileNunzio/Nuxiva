@@ -69,6 +69,7 @@
     "sentinel.rescue.need_help": "Solicitud urgente de ayuda confirmada por la persona",
     "sentinel.rescue.delivery": "Aviso de socorro confirmado por Telegram para {delivered} de {total} contactos (nivel {tier})",
     "sentinel.rescue.unreachable": "Ningún contacto disponible para la alarma de socorro ({hazard}): aviso difundido en casa",
-    "sentinel.rescue.acknowledged": "Alarma de socorro asumida por {name}"
+    "sentinel.rescue.acknowledged": "Alarma de socorro asumida por {name}",
+    "sentinel.camera.scene": "{camera}: {text}"
   }
 }

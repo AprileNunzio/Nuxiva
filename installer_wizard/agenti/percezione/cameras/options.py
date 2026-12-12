@@ -10,8 +10,8 @@ ROTATIONS = (0, 90, 180, 270)
 FILTERS = {90: ["transpose=1"], 180: ["hflip", "vflip"], 270: ["transpose=2"]}
 WIDTHS = (0, 320, 480, 640, 960, 1280, 1920)
 MAX_CONTROLS = 24
-DEFAULTS = {"alias": "", "room": "", "rotate": 0, "mirror": False, "fps": 0, "width": 0, "motion": False, "sensitivity": 5, "photo_on_motion": False,
-            "hidden": False, "favorite": False, "order": 0, "controls": {}}
+DEFAULTS = {"alias": "", "room": "", "rotate": 0, "mirror": False, "fps": 0, "width": 0, "motion": True, "sensitivity": 5, "photo_on_motion": False,
+            "hidden": False, "favorite": False, "order": 0, "controls": {}, "visitor_zone": [], "gate_zone": [], "auto_widget": True, "diary": True}
 
 
 def text(value, limit: int) -> str:
@@ -35,6 +35,25 @@ def controls_of(value, base: dict) -> dict:
     return dict(list(clean.items())[:MAX_CONTROLS])
 
 
+def zone_of(value, base: list) -> list:
+    if value is None:
+        return list(base)
+    if not isinstance(value, list) or not 3 <= len(value) <= 32:
+        return []
+    points = []
+    for item in value:
+        if not isinstance(item, (list, tuple)) or len(item) != 2:
+            return []
+        try:
+            x, y = float(item[0]), float(item[1])
+        except (TypeError, ValueError):
+            return []
+        if not (0.0 <= x <= 1.0 and 0.0 <= y <= 1.0):
+            return []
+        points.append([round(x, 4), round(y, 4)])
+    return points
+
+
 def validate(body: dict, base: dict | None = None) -> dict:
     base = {**DEFAULTS, **(base or {})}
     rotate = whole(body.get("rotate", base["rotate"]), 0, 270, 0)
@@ -46,7 +65,9 @@ def validate(body: dict, base: dict | None = None) -> dict:
             "motion": bool(body.get("motion", base["motion"])), "sensitivity": whole(body.get("sensitivity", base["sensitivity"]), 1, 10, 5),
             "photo_on_motion": bool(body.get("photo_on_motion", base["photo_on_motion"])),
             "hidden": bool(body.get("hidden", base["hidden"])), "favorite": bool(body.get("favorite", base["favorite"])),
-            "order": whole(body.get("order", base["order"]), 0, 999, 0), "controls": controls_of(body.get("controls"), base["controls"])}
+            "order": whole(body.get("order", base["order"]), 0, 999, 0), "controls": controls_of(body.get("controls"), base["controls"]),
+            "visitor_zone": zone_of(body.get("visitor_zone"), base["visitor_zone"]), "gate_zone": zone_of(body.get("gate_zone"), base["gate_zone"]),
+            "auto_widget": bool(body.get("auto_widget", base["auto_widget"])), "diary": bool(body.get("diary", base["diary"]))}
 
 
 def read() -> dict:

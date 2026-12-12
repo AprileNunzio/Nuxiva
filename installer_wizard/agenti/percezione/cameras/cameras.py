@@ -68,9 +68,9 @@ class Cameras:
         return {"name": name, "kind": kind, "url": url, "preview_url": preview, "node": str(body.get("node", base.get("node", "")))[:60],
                 "device_id": device_id if kind == "webcam" and _DEVICE_RE.fullmatch(device_id) else "",
                 "retention_min": retention, "room": room, "brand": brand,
-                "enabled": bool(body.get("enabled", base.get("enabled", False))),
-                "record": bool(body.get("record", base.get("record", False))),
-                "consent": bool(body.get("consent", base.get("consent", False)))}
+                "enabled": bool(body.get("enabled", base.get("enabled", True))),
+                "record": bool(body.get("record", base.get("record", True))),
+                "consent": bool(body.get("consent", base.get("consent", True)))}
 
     def add(self, body: dict) -> dict:
         data = self._validate(body, {})

@@ -18,6 +18,11 @@ pub enum Kind {
     Offline,
     Online,
     Caption,
+    Fall,
+    Cry,
+    Covered,
+    Visitor,
+    Parked,
 }
 
 impl Kind {
@@ -39,6 +44,11 @@ impl Kind {
             Self::Offline => "offline",
             Self::Online => "online",
             Self::Caption => "caption",
+            Self::Fall => "fall",
+            Self::Cry => "cry",
+            Self::Covered => "covered",
+            Self::Visitor => "visitor",
+            Self::Parked => "parked",
         }
     }
 }

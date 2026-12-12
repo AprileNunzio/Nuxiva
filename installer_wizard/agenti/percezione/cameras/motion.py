@@ -7,7 +7,7 @@ import time
 import numpy as np
 
 from config import env_get
-from agenti.cameras import captures, events, live, options
+from agenti.cameras import captures, events, live, options, tracks
 from agenti.desktop.desk import desk
 from state import store
 
@@ -44,6 +44,15 @@ def changed(previous: np.ndarray, current: np.ndarray) -> float:
     return float((np.abs(previous - current) > PIXEL_DELTA).mean())
 
 
+def blob(previous: np.ndarray, current: np.ndarray) -> tuple[float, float, float, float] | None:
+    mask = np.abs(previous - current) > PIXEL_DELTA
+    if mask.mean() < 0.004:
+        return None
+    ys, xs = np.nonzero(mask)
+    x0, x1, y0, y1 = int(xs.min()), int(xs.max()) + 1, int(ys.min()), int(ys.max()) + 1
+    return x0 / WIDTH, y0 / HEIGHT, (x1 - x0) / WIDTH, (y1 - y0) / HEIGHT
+
+
 def threshold(sensitivity: int) -> float:
     return max(0.008, 0.22 - 0.021 * max(1, min(10, sensitivity)))
 
@@ -70,6 +79,10 @@ async def check(row: dict, opts: dict, cooldown: int) -> None:
         return
     previous = FRAMES.get(row["id"])
     FRAMES[row["id"]] = gray
+    box = blob(previous, gray) if previous is not None else None
+    if box:
+        tracks.feed(row["id"], "motion", box)
+        await asyncio.to_thread(tracks.evaluate, row, opts)
     if moved(previous, gray, opts["sensitivity"]) and time.time() - LAST_ALERT.get(row["id"], 0) >= cooldown:
         LAST_ALERT[row["id"]] = time.time()
         await alert(row, opts)

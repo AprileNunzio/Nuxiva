@@ -40,25 +40,25 @@ class MatterIntegrationTest(unittest.IsolatedAsyncioTestCase):
 
     def test_matter_controller_commission_and_ptz_invoke(self):
         controller = MatterController()
-        res = controller.commission("1234-5678", name="Salotto PTZ", device_type=MatterDeviceType.SECURITY_CAMERA.value)
+        res = controller.commission("1234-5678", name="Salotto PTZ", device_type=MatterDeviceType.CAMERA.value)
         self.assertEqual(res["status"], "commissioned")
         node_id = res["node_id"]
 
         move_res = controller.invoke_command(
             node_id=node_id,
             endpoint_id=1,
-            cluster_id=MatterClusterId.PAN_TILT_ZOOM_CONTROL.value,
-            command_id=MatterCommandId.PTZ_MOVE.value,
+            cluster_id=MatterClusterId.CAMERA_AV_SETTINGS_USER_LEVEL.value,
+            command_id=MatterCommandId.MPTZ_SET_POSITION.value,
             payload={"pan": 180.0, "tilt": 45.0, "zoom": 2.5},
         )
         self.assertEqual(move_res["status"], "success")
 
         node = controller.get_node(node_id)
         self.assertIsNotNone(node)
-        ptz_cl = node.endpoints[1].clusters[MatterClusterId.PAN_TILT_ZOOM_CONTROL.value]
-        self.assertEqual(ptz_cl.attributes[0x0001].value, 180.0)
-        self.assertEqual(ptz_cl.attributes[0x0002].value, 45.0)
-        self.assertEqual(ptz_cl.attributes[0x0003].value, 2.5)
+        ptz_cl = node.endpoints[1].clusters[MatterClusterId.CAMERA_AV_SETTINGS_USER_LEVEL.value]
+        self.assertEqual(ptz_cl.attributes[0x0000].value, {"pan": 180.0, "tilt": 45.0, "zoom": 2.5})
+        self.assertEqual(node.endpoints[1].device_type, 0x0142)
+        self.assertIn(MatterClusterId.WEBRTC_TRANSPORT_PROVIDER.value, node.endpoints[1].clusters)
 
     def test_matter_coordinator_status_and_defaults(self):
         coordinator = MatterCoordinator.instance()

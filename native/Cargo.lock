@@ -1995,6 +1995,15 @@ name = "nuxiva-bus-core"
 version = "5.8.28"
 
 [[package]]
+name = "nuxiva-cam-detect"
+version = "5.8.28"
+dependencies = [
+ "nuxiva-cam-zone",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-cam-discover"
 version = "5.8.28"
 dependencies = [

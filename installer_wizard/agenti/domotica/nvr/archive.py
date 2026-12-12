@@ -76,7 +76,7 @@ class NvrArchive:
             minutes = int(cam.get("retention_min") or 0)
             if minutes > 0:
                 overrides[cid] = minutes * 60_000
-        return {"continuous_ms": int(cfg.get("continuous_hours", 48)) * 3_600_000,
+        return {"continuous_ms": int(cfg.get("continuous_hours", 2)) * 3_600_000,
                 "event_ms": int(cfg.get("retention_days", 30)) * 86_400_000,
                 "quota_bytes": self.vault.quota_bytes(cfg.get("storage_percent", 20), cfg.get("storage_max_gb", 0)),
                 "event_pad_ms": EVENT_PAD_MS, "continuous_overrides": overrides}

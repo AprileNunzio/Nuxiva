@@ -120,17 +120,36 @@ class MatterBridge:
                 "commands": [MatterCommandId.EMERGENCY_ALARM.value, MatterCommandId.SILENCE_ALARM.value],
             }
         elif kind in ("security_camera_ptz", "camera"):
-            dev_type = MatterDeviceType.SECURITY_CAMERA.value
-            clusters[MatterClusterId.CAMERA_VIDEO_STREAM.value] = {
-                "id": MatterClusterId.CAMERA_VIDEO_STREAM.value,
-                "name": "CameraVideoStream",
-                "attributes": {0x0001: True},
+            dev_type = MatterDeviceType.CAMERA.value
+            clusters[MatterClusterId.CAMERA_AV_STREAM_MANAGEMENT.value] = {
+                "id": MatterClusterId.CAMERA_AV_STREAM_MANAGEMENT.value,
+                "name": "CameraAvStreamManagement",
+                "attributes": {0x0000: 1},
             }
-            clusters[MatterClusterId.PAN_TILT_ZOOM_CONTROL.value] = {
-                "id": MatterClusterId.PAN_TILT_ZOOM_CONTROL.value,
-                "name": "PanTiltZoomControl",
-                "attributes": {0x0001: 0.0, 0x0002: 0.0, 0x0003: 1.0},
-                "commands": [MatterCommandId.PTZ_MOVE.value, MatterCommandId.PTZ_STOP.value],
+            clusters[MatterClusterId.WEBRTC_TRANSPORT_PROVIDER.value] = {
+                "id": MatterClusterId.WEBRTC_TRANSPORT_PROVIDER.value,
+                "name": "WebRtcTransportProvider",
+                "attributes": {0x0000: 0},
+            }
+            clusters[MatterClusterId.CAMERA_AV_SETTINGS_USER_LEVEL.value] = {
+                "id": MatterClusterId.CAMERA_AV_SETTINGS_USER_LEVEL.value,
+                "name": "CameraAvSettingsUserLevelManagement",
+                "attributes": {
+                    0x0000: {"pan": 0.0, "tilt": 0.0, "zoom": 1.0},
+                    0x0001: 16,
+                    0x0004: 10,
+                    0x0005: -90,
+                    0x0006: 90,
+                    0x0007: -180,
+                    0x0008: 180,
+                },
+                "commands": [
+                    MatterCommandId.MPTZ_SET_POSITION.value,
+                    MatterCommandId.MPTZ_RELATIVE_MOVE.value,
+                    MatterCommandId.MPTZ_MOVE_TO_PRESET.value,
+                    MatterCommandId.MPTZ_SAVE_PRESET.value,
+                    MatterCommandId.MPTZ_REMOVE_PRESET.value,
+                ],
             }
         elif kind in ("smart_energy_meter", "energy"):
             dev_type = MatterDeviceType.SMART_METER.value
@@ -189,29 +208,19 @@ class MatterBridge:
         if cl is None:
             return {"status": "error", "message": "ClusterNotFound"}
 
-        if cluster_id == MatterClusterId.PAN_TILT_ZOOM_CONTROL.value:
+        if cluster_id == MatterClusterId.CAMERA_AV_SETTINGS_USER_LEVEL.value:
             cam_id = entity_id.replace("camera.", "")
             params = payload or {}
-            pan = float(params.get("pan", 0.0))
-            tilt = float(params.get("tilt", 0.0))
-            zoom = float(params.get("zoom", 0.0))
-            if command_id == MatterCommandId.PTZ_MOVE.value:
+            if command_id == MatterCommandId.MPTZ_SET_POSITION.value:
+                position = {axis: float(params.get(axis, default)) for axis, default in (("pan", 0.0), ("tilt", 0.0), ("zoom", 1.0))}
                 try:
-                    from agenti.cameras.ptz import PtzController
-                    PtzController().move(cam_id, pan, tilt, zoom)
+                    from agenti.cameras.ptz import ptz
+                    ptz.move(cam_id, position["pan"], position["tilt"], position["zoom"])
                 except Exception:
                     pass
-                self.update_state(entity_id, cluster_id, 0x0001, pan)
-                self.update_state(entity_id, cluster_id, 0x0002, tilt)
-                self.update_state(entity_id, cluster_id, 0x0003, zoom)
-                return {"status": "success", "cluster": "PanTiltZoomControl", "pan": pan, "tilt": tilt, "zoom": zoom}
-            elif command_id == MatterCommandId.PTZ_STOP.value:
-                try:
-                    from agenti.cameras.ptz import PtzController
-                    PtzController().move(cam_id, 0.0, 0.0, 0.0)
-                except Exception:
-                    pass
-                return {"status": "success", "cluster": "PanTiltZoomControl", "action": "stopped"}
+                self.update_state(entity_id, cluster_id, 0x0000, position)
+                return {"status": "success", "cluster": "CameraAvSettingsUserLevelManagement", **position}
+            return {"status": "error", "message": "CommandNotSupported"}
 
         if cluster_id == MatterClusterId.ON_OFF.value:
             current = bool(cl.get("attributes", {}).get(0x0000, False))

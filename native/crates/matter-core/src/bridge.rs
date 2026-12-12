@@ -189,38 +189,77 @@ impl MatterBridge {
                 )
             }
             BridgedDeviceKind::SecurityCameraPtz => {
-                MatterEndpoint::new(ep_id, DEVICE_TYPE_SECURITY_CAMERA, &label_str)
+                MatterEndpoint::new(ep_id, DEVICE_TYPE_CAMERA, &label_str)
                     .with_cluster(
-                        MatterCluster::new(CLUSTER_CAMERA_VIDEO_STREAM, "CameraVideoStream")
-                            .with_attribute(
-                                0x0001,
-                                "StreamActive",
-                                MatterAttributeValue::Bool(true),
-                                false,
-                            ),
+                        MatterCluster::new(
+                            CLUSTER_CAMERA_AV_STREAM_MANAGEMENT,
+                            "CameraAvStreamManagement",
+                        )
+                        .with_attribute(
+                            0x0000,
+                            "MaxConcurrentEncoders",
+                            MatterAttributeValue::Uint(1),
+                            false,
+                        ),
                     )
                     .with_cluster(
-                        MatterCluster::new(CLUSTER_PAN_TILT_ZOOM_CONTROL, "PanTiltZoomControl")
-                            .with_attribute(
-                                ATTR_PTZ_PAN,
-                                "Pan",
-                                MatterAttributeValue::Float(0.0),
-                                true,
-                            )
-                            .with_attribute(
-                                ATTR_PTZ_TILT,
-                                "Tilt",
-                                MatterAttributeValue::Float(0.0),
-                                true,
-                            )
-                            .with_attribute(
-                                ATTR_PTZ_ZOOM,
-                                "Zoom",
-                                MatterAttributeValue::Float(1.0),
-                                true,
-                            )
-                            .with_command(CMD_PTZ_MOVE)
-                            .with_command(CMD_PTZ_STOP),
+                        MatterCluster::new(
+                            CLUSTER_WEBRTC_TRANSPORT_PROVIDER,
+                            "WebRtcTransportProvider",
+                        )
+                        .with_attribute(
+                            0x0000,
+                            "CurrentSessions",
+                            MatterAttributeValue::Uint(0),
+                            false,
+                        ),
+                    )
+                    .with_cluster(
+                        MatterCluster::new(
+                            CLUSTER_CAMERA_AV_SETTINGS_USER_LEVEL,
+                            "CameraAvSettingsUserLevelManagement",
+                        )
+                        .with_attribute(
+                            ATTR_MPTZ_MAX_PRESETS,
+                            "MaxPresets",
+                            MatterAttributeValue::Uint(16),
+                            false,
+                        )
+                        .with_attribute(
+                            ATTR_PAN_MIN,
+                            "PanMin",
+                            MatterAttributeValue::Int(-180),
+                            false,
+                        )
+                        .with_attribute(
+                            ATTR_PAN_MAX,
+                            "PanMax",
+                            MatterAttributeValue::Int(180),
+                            false,
+                        )
+                        .with_attribute(
+                            ATTR_TILT_MIN,
+                            "TiltMin",
+                            MatterAttributeValue::Int(-90),
+                            false,
+                        )
+                        .with_attribute(
+                            ATTR_TILT_MAX,
+                            "TiltMax",
+                            MatterAttributeValue::Int(90),
+                            false,
+                        )
+                        .with_attribute(
+                            ATTR_ZOOM_MAX,
+                            "ZoomMax",
+                            MatterAttributeValue::Uint(10),
+                            false,
+                        )
+                        .with_command(CMD_MPTZ_SET_POSITION)
+                        .with_command(CMD_MPTZ_RELATIVE_MOVE)
+                        .with_command(CMD_MPTZ_MOVE_TO_PRESET)
+                        .with_command(CMD_MPTZ_SAVE_PRESET)
+                        .with_command(CMD_MPTZ_REMOVE_PRESET),
                     )
             }
             BridgedDeviceKind::SmartEnergyMeter => {
@@ -295,6 +334,26 @@ impl MatterBridge {
 #[allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn camera_endpoint_uses_spec_identifiers() {
+        let mut bridge = MatterBridge::default();
+        let ep = bridge.bridge_entity(
+            "camera.garden_ptz",
+            BridgedDeviceKind::SecurityCameraPtz,
+            "Giardino",
+        );
+        let value = bridge
+            .node
+            .read_attribute(ep, CLUSTER_CAMERA_AV_SETTINGS_USER_LEVEL, ATTR_PAN_MAX)
+            .unwrap();
+        assert_eq!(value, MatterAttributeValue::Int(180));
+        assert_eq!(DEVICE_TYPE_CAMERA, 0x0142);
+        assert_eq!(
+            cluster_name(CLUSTER_WEBRTC_TRANSPORT_PROVIDER),
+            "WebRtcTransportProvider"
+        );
+    }
 
     #[test]
     fn test_matter_bridge_entity_lifecycle() {

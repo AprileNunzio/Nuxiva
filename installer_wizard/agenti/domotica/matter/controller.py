@@ -86,22 +86,38 @@ class MatterController:
                 attributes={0x0000: MatterAttributeModel(0x0000, "LocalTemperature", 2150, writable=False)},
                 supported_commands=[],
             )
-        elif dev_type == MatterDeviceType.SECURITY_CAMERA.value:
-            ep1.clusters[MatterClusterId.CAMERA_VIDEO_STREAM.value] = MatterClusterModel(
-                id=MatterClusterId.CAMERA_VIDEO_STREAM.value,
-                name="CameraVideoStream",
-                attributes={0x0001: MatterAttributeModel(0x0001, "StreamActive", True, writable=False)},
+        elif dev_type == MatterDeviceType.CAMERA.value:
+            ep1.clusters[MatterClusterId.CAMERA_AV_STREAM_MANAGEMENT.value] = MatterClusterModel(
+                id=MatterClusterId.CAMERA_AV_STREAM_MANAGEMENT.value,
+                name="CameraAvStreamManagement",
+                attributes={0x0000: MatterAttributeModel(0x0000, "MaxConcurrentEncoders", 1, writable=False)},
                 supported_commands=[],
             )
-            ep1.clusters[MatterClusterId.PAN_TILT_ZOOM_CONTROL.value] = MatterClusterModel(
-                id=MatterClusterId.PAN_TILT_ZOOM_CONTROL.value,
-                name="PanTiltZoomControl",
+            ep1.clusters[MatterClusterId.WEBRTC_TRANSPORT_PROVIDER.value] = MatterClusterModel(
+                id=MatterClusterId.WEBRTC_TRANSPORT_PROVIDER.value,
+                name="WebRtcTransportProvider",
+                attributes={0x0000: MatterAttributeModel(0x0000, "CurrentSessions", 0, writable=False)},
+                supported_commands=[],
+            )
+            ep1.clusters[MatterClusterId.CAMERA_AV_SETTINGS_USER_LEVEL.value] = MatterClusterModel(
+                id=MatterClusterId.CAMERA_AV_SETTINGS_USER_LEVEL.value,
+                name="CameraAvSettingsUserLevelManagement",
                 attributes={
-                    0x0001: MatterAttributeModel(0x0001, "Pan", 0.0, writable=True),
-                    0x0002: MatterAttributeModel(0x0002, "Tilt", 0.0, writable=True),
-                    0x0003: MatterAttributeModel(0x0003, "Zoom", 1.0, writable=True),
+                    0x0000: MatterAttributeModel(0x0000, "MPTZPosition", {"pan": 0, "tilt": 0, "zoom": 1}, writable=False),
+                    0x0001: MatterAttributeModel(0x0001, "MaxPresets", 16, writable=False),
+                    0x0004: MatterAttributeModel(0x0004, "ZoomMax", 10, writable=False),
+                    0x0005: MatterAttributeModel(0x0005, "TiltMin", -90, writable=False),
+                    0x0006: MatterAttributeModel(0x0006, "TiltMax", 90, writable=False),
+                    0x0007: MatterAttributeModel(0x0007, "PanMin", -180, writable=False),
+                    0x0008: MatterAttributeModel(0x0008, "PanMax", 180, writable=False),
                 },
-                supported_commands=[MatterCommandId.PTZ_MOVE.value, MatterCommandId.PTZ_STOP.value],
+                supported_commands=[
+                    MatterCommandId.MPTZ_SET_POSITION.value,
+                    MatterCommandId.MPTZ_RELATIVE_MOVE.value,
+                    MatterCommandId.MPTZ_MOVE_TO_PRESET.value,
+                    MatterCommandId.MPTZ_SAVE_PRESET.value,
+                    MatterCommandId.MPTZ_REMOVE_PRESET.value,
+                ],
             )
         elif dev_type == MatterDeviceType.SMART_METER.value:
             ep1.clusters[MatterClusterId.ELECTRICAL_POWER_MEASUREMENT.value] = MatterClusterModel(
@@ -169,14 +185,14 @@ class MatterController:
             attr = cl.attributes.get(0x0000)
             if attr is not None and "level" in payload:
                 attr.value = int(payload["level"])
-        elif cluster_id == MatterClusterId.PAN_TILT_ZOOM_CONTROL.value:
-            if command_id == MatterCommandId.PTZ_MOVE.value:
-                if "pan" in payload and 0x0001 in cl.attributes:
-                    cl.attributes[0x0001].value = float(payload["pan"])
-                if "tilt" in payload and 0x0002 in cl.attributes:
-                    cl.attributes[0x0002].value = float(payload["tilt"])
-                if "zoom" in payload and 0x0003 in cl.attributes:
-                    cl.attributes[0x0003].value = float(payload["zoom"])
+        elif cluster_id == MatterClusterId.CAMERA_AV_SETTINGS_USER_LEVEL.value:
+            attr = cl.attributes.get(0x0000)
+            if attr is not None and command_id == MatterCommandId.MPTZ_SET_POSITION.value:
+                current = dict(attr.value) if isinstance(attr.value, dict) else {}
+                for axis in ("pan", "tilt", "zoom"):
+                    if axis in payload:
+                        current[axis] = float(payload[axis])
+                attr.value = current
 
         return {
             "status": "success",

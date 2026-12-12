@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "title": {
+    "it": "Matter: telecamere con gli identificatori ufficiali",
+    "en": "Matter: cameras with the official identifiers",
+    "fr": "Matter : caméras avec les identifiants officiels",
+    "es": "Matter: cámaras con los identificadores oficiales"
+  },
+  "fixes": [
+    {
+      "it": "Le telecamere esposte via Matter usano ora il tipo dispositivo Camera e i cluster ufficiali (flussi audio/video, WebRTC, impostazioni pan/tilt/zoom con preset) al posto di valori errati.",
+      "en": "Cameras exposed via Matter now use the Camera device type and the official clusters (audio/video streams, WebRTC, pan/tilt/zoom settings with presets) instead of wrong values.",
+      "fr": "Les caméras exposées via Matter utilisent maintenant le type Camera et les clusters officiels (flux audio/vidéo, WebRTC, réglages pan/tilt/zoom avec préréglages) au lieu de valeurs erronées.",
+      "es": "Las cámaras expuestas vía Matter usan ahora el tipo Camera y los clusters oficiales (flujos de audio/vídeo, WebRTC, ajustes pan/tilt/zoom con preajustes) en lugar de valores erróneos."
+    }
+  ]
+}

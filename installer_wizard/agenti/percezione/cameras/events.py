@@ -15,6 +15,8 @@ def add(kind: str, source: str, name: str, text: str) -> dict:
         pass
     from agenti.cameras import scene
     scene.ingest_async(entry)
+    from agenti.cameras import diary
+    diary.schedule(entry)
     return entry
 
 

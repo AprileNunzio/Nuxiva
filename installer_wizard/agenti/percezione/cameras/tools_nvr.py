@@ -3,7 +3,7 @@ from functools import partial
 from agenti.agent.registry import tool
 from agenti.brain import sight
 from agenti.brain.llm import BrainUnavailable
-from agenti.cameras import live, nvr_engine, options, ptz_native, scene
+from agenti.cameras import diary, live, nvr_engine, options, ptz_native, scene
 from agenti.cameras.ptz import ptz
 from agenti.cameras.cameras import cameras
 from agenti.agent.tools_cameras import pick
@@ -162,3 +162,38 @@ async def camera_preset(name: str = "", action: str = "list", preset: str = "") 
             raise ValueError(f"movimento non riuscito: {result['error']}")
         return f"{cam['name']}: vado a «{preset.strip()}»"
     raise ValueError("azione non valida: list, save, goto")
+
+
+AREAS = {
+    "tutta": [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]],
+    "sinistra": [[0.0, 0.0], [0.5, 0.0], [0.5, 1.0], [0.0, 1.0]],
+    "destra": [[0.5, 0.0], [1.0, 0.0], [1.0, 1.0], [0.5, 1.0]],
+    "centro": [[0.25, 0.0], [0.75, 0.0], [0.75, 1.0], [0.25, 1.0]],
+    "basso": [[0.0, 0.5], [1.0, 0.5], [1.0, 1.0], [0.0, 1.0]],
+}
+
+
+@nvr("camera_zone", "indica dove sta il campanello o il cancello nell'immagine di una telecamera: quando qualcuno si avvicina o un'auto si ferma Nuxiva apre da solo il widget; area: tutta, sinistra, destra, centro, basso, oppure nessuna per toglierla",
+     {"name": "nome della telecamera", "target": "campanello o cancello", "area": "tutta, sinistra, destra, centro, basso o nessuna", "auto_widget": "true per aprire da solo il widget"})
+async def camera_zone(name: str = "", target: str = "campanello", area: str = "tutta", auto_widget="true") -> str:
+    row = pick(name, live.listing())
+    word = area.strip().lower()
+    key = "gate_zone" if target.strip().lower() in ("cancello", "gate", "auto") else "visitor_zone"
+    if word == "nessuna":
+        polygon = []
+    elif word in AREAS:
+        polygon = AREAS[word]
+    else:
+        raise ValueError("area non valida: " + ", ".join(AREAS) + ", nessuna")
+    options.put(row["id"], {key: polygon, "auto_widget": str(auto_widget).lower() != "false"})
+    return f"{row['name']}: {'campanello' if key == 'visitor_zone' else 'cancello'} {'rimosso' if not polygon else 'impostato (' + word + ')'}"
+
+
+@nvr("camera_diary", "cerca nel diario di ciò che le telecamere hanno visto, trascritto a ogni evento (per esempio chi è passato, quali auto, che targa, un pacco)",
+     {"question": "parole da cercare, per esempio targa o pacco o persona con giacca rossa", "name": "telecamera (vuoto = tutte)", "hours": "quante ore indietro guardare (default 24)"})
+async def camera_diary(question: str = "", name: str = "", hours: float = 24) -> str:
+    rows = diary.search(question, float(hours or 24), name.strip())
+    if not rows:
+        return "nessuna annotazione trovata nel diario delle telecamere"
+    import time
+    return "\n".join(f"- {time.strftime('%d/%m %H:%M', time.localtime(r['at']))} {r['camera']}: {r['text']}" for r in rows)
