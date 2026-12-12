@@ -4,7 +4,7 @@ import time
 import unicodedata
 from datetime import datetime, timedelta, timezone
 
-from agenti.sports import football, spotlight, understand
+from agenti.sports import football, pitch3d, spotlight, understand
 from agenti.sports.catalog import BY_CODE, F1_LABELS, INDEXED, LEAGUES, TEAM_ALIASES, League
 from agenti.sports.fetch import SportsUnavailable
 from agenti.sports.prefs import prefs
@@ -109,6 +109,7 @@ async def _team(team: dict, focus: str) -> tuple[str, dict]:
             card = {"kind": "next", "match": fixtures[0], "team": team}
     _desk().show("sport_match", {"kind": card["kind"], "match": card["match"], "team": team}, key=f"sport:{card['match']['id']}",
                  ttl=120, intent=True)
+    pitch3d.show(_desk(), card["kind"], card["match"])
     return match_speech(card, team, datetime.now().astimezone()), FACE
 
 

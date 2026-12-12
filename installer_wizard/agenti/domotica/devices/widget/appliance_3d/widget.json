@@ -4,11 +4,9 @@
   "icon": "🧺",
   "priority": 55,
   "size": "m",
-  "ttl": 3600,
+  "ttl": 0,
   "intents": [
-    "appliance_3d",
-    "lavatrice",
-    "elettrodomestico"
+    "appliance_3d"
   ],
   "description": "Un elettrodomestico (per ora la lavatrice) mostrato in 3D e animato secondo il suo stato: in funzione, in centrifuga, bloccato, finito o fermo. Sul dispositivo meno potente resta una scheda piatta.",
   "tone": "cyan",
@@ -16,11 +14,16 @@
   "sensitivity": "household",
   "chrome": false,
   "levels": {
-    "blocked": { "priority": 95 },
-    "done": { "priority": 70 }
+    "blocked": {
+      "priority": 95
+    },
+    "done": {
+      "priority": 70
+    }
   },
   "simple": {
     "icon": "home",
     "mode": "open"
-  }
+  },
+  "refresh": 10
 }

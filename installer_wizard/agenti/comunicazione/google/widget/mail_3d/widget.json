@@ -6,9 +6,7 @@
   "size": "m",
   "ttl": 1800,
   "intents": [
-    "mail_3d",
-    "email",
-    "posta"
+    "mail_3d"
   ],
   "description": "Una busta in 3D che entra in scena: chiusa finché non chiedi di leggerla, aperta mentre te la leggo, con il numero dei messaggi in arrivo. Sul dispositivo meno potente resta una scheda piatta.",
   "tone": "violet",
@@ -16,7 +14,9 @@
   "sensitivity": "personal",
   "chrome": false,
   "levels": {
-    "many": { "priority": 80 }
+    "many": {
+      "priority": 80
+    }
   },
   "simple": {
     "icon": "mail",

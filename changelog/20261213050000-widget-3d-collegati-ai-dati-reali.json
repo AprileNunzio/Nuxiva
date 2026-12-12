@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "title": {
+    "it": "I widget 3D si accendono da soli con i dati reali di casa, posta e partite",
+    "en": "3D widgets appear on their own with real home, mail and match data",
+    "fr": "Les widgets 3D apparaissent seuls avec les vraies données de la maison, du courrier et des matchs",
+    "es": "Los widgets 3D aparecen solos con los datos reales de la casa, el correo y los partidos"
+  },
+  "features": [
+    {
+      "it": "Lavatrice, condizionatore e luci compaiono in 3D quando i sensori della casa li vedono attivi, con stato, modalità, temperatura, colore e intensità reali, e spariscono quando si fermano.",
+      "en": "Washing machine, air conditioner and lights appear in 3D when the home sensors see them active, with real state, mode, temperature, colour and brightness, and disappear when they stop.",
+      "fr": "Lave-linge, climatiseur et lumières apparaissent en 3D quand les capteurs de la maison les voient actifs, avec l'état, le mode, la température, la couleur et l'intensité réels, et disparaissent à l'arrêt.",
+      "es": "Lavadora, aire acondicionado y luces aparecen en 3D cuando los sensores de la casa los ven activos, con estado, modo, temperatura, color e intensidad reales, y desaparecen al detenerse."
+    },
+    {
+      "it": "La busta 3D si mostra con il numero di email quando chiedi la posta e si apre quando te ne leggo una; il pallone 3D accompagna le partite di calcio in diretta, a ogni gol e a fine gara.",
+      "en": "The 3D envelope shows with the number of emails when you ask for your mail and opens when one is read to you; the 3D ball follows live football matches, every goal and the final whistle.",
+      "fr": "L'enveloppe 3D s'affiche avec le nombre d'e-mails quand vous demandez votre courrier et s'ouvre quand on vous en lit un ; le ballon 3D accompagne les matchs de football en direct, chaque but et le coup de sifflet final.",
+      "es": "El sobre 3D se muestra con el número de correos cuando pides tu correo y se abre cuando te leo uno; el balón 3D acompaña los partidos de fútbol en directo, cada gol y el final."
+    },
+    {
+      "it": "L'assistente sa che per lavatrice, luci, clima, posta e calcio può mostrare il widget 3D con lo stato reale.",
+      "en": "The assistant knows that for washer, lights, climate, mail and football it can show the 3D widget with the real state.",
+      "fr": "L'assistant sait que pour le lave-linge, les lumières, le climat, le courrier et le football il peut afficher le widget 3D avec l'état réel.",
+      "es": "El asistente sabe que para lavadora, luces, clima, correo y fútbol puede mostrar el widget 3D con el estado real."
+    }
+  ],
+  "fixes": []
+}

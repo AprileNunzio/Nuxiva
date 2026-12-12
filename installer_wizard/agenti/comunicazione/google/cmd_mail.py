@@ -6,6 +6,7 @@ from config import STATE_DIR
 from agenti.google import panels
 from agenti.google.commands import Ctx
 from agenti.desktop import all_clear
+from agenti.desktop.desk import desk
 from agenti.desktop.media import service as media
 
 _SENDER = re.compile(r"\b(?:da|di)\s+([A-Za-zÀ-ÿ'][\wÀ-ÿ'. -]{1,40})$", re.I)
@@ -38,6 +39,8 @@ async def inbox(text: str, ctx: Ctx) -> tuple[str, dict]:
         ctx.session.unread = total
     if not ctx.private:
         return _private_reply(ctx, total if not label else len(mails))
+    if not label:
+        desk.show("mail_3d", {"count": total, "state": "closed"}, key="mail3d", ttl=600)
     if not mails:
         if not label:
             all_clear.confirm("mail")
@@ -68,6 +71,7 @@ async def read(text: str, ctx: Ctx) -> tuple[str, dict]:
     m = mails[0]
     body = await ctx.session.mail_text(m["id"], 6000)
     media.show(media.mail_card(m, body, account=ctx.email))
+    desk.show("mail_3d", {"count": 1, "state": "open", "from": m["from"], "subject": m["subject"]}, key="mail3d", ttl=300)
     speech = f"Email di {m['from']}, oggetto «{m['subject']}». {body[:600]}"
     return speech, {"mode": "focus", "title": m["subject"], "subtitle": f"{m['from']} · {ctx.email}",
                     "panels": [panels.mail_body(m, body)]}

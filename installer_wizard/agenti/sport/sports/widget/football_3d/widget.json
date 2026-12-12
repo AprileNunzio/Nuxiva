@@ -7,9 +7,7 @@
   "agent": "sports",
   "ttl": 300,
   "intents": [
-    "football_3d",
-    "calcio",
-    "partita"
+    "football_3d"
   ],
   "description": "Il pallone in un campo 3D: rotola e rimbalza durante la partita, vola in rete a ogni gol con un lampo, e riposa a fine gara; mostra sempre il risultato. Sul dispositivo meno potente resta una scheda piatta.",
   "tone": "green",

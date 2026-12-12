@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 from config import env_get
 from state import store
 
-from agenti.sports import commands, digest, events, football, spotlight
+from agenti.sports import commands, digest, events, football, pitch3d, spotlight
 from agenti.sports.catalog import LIVE, POST
 from agenti.sports.fetch import SportsUnavailable
 from agenti.sports.prefs import prefs
@@ -69,6 +69,7 @@ class SportsWatcher:
         desk = self._desk()
         desk.show("sport_match", {"kind": event["kind"], "match": event["match"], "highlight": event["text"]},
                   key=f"sport:{event['match']['id']}", ttl=WIDGET_TTL[event["kind"]], priority=WIDGET_PRIORITY[event["kind"]])
+        pitch3d.show(desk, event["kind"], event["match"])
         if voice and event["kind"] in ("goal", "final", "kickoff") and self._someone_home():
             desk.show("notice", {"icon": "⚽", "title": event["match"]["league_name"], "text": event["text"],
                                  "announce": True, "speak": event["text"]}, key=f"sport-voice:{event['key']}", ttl=15)
@@ -97,6 +98,7 @@ class SportsWatcher:
             if m["state"] == LIVE:
                 self._desk().show("sport_match", {"kind": "live", "match": m}, key=f"sport:{mid}", ttl=90,
                                   priority=WIDGET_PRIORITY["kickoff"] - 15)
+                pitch3d.show(self._desk(), "live", m)
         self.snapshot = fresh
         cutoff = time.time() - 3 * 86400
         self.announced = {k: v for k, v in self.announced.items() if v > cutoff}
