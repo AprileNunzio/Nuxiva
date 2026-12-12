@@ -1,0 +1,1 @@
+import"./rolldown-runtime-XKyaHtl9.js";import{c as e,r as t}from"./I18nContext-BKhHJNMd.js";import{View as n}from"./View-Du4X2kKo.js";e();var r=t(),i=()=>(0,r.jsx)(n,{});export{i as View,i as default};
