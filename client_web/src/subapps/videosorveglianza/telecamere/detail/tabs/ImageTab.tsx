@@ -8,7 +8,7 @@ const WIDTHS = [0, 320, 480, 640, 960, 1280, 1920] as const;
 export function ImageTab({ draft, t, setOption }: TabProps) {
   const { options } = draft;
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="os-tiles [--tile-min:20rem] [--tile-gap:1rem]">
       <Card title={t('image_orientation')}>
         <Select label={t('rotate')} value={options.rotate} onChange={(v) => setOption('rotate', v)} options={ROTATIONS.map((v) => ({ value: v, label: `${v}°` }))} />
         <Toggle label={t('mirror')} hint={t('mirror_hint')} checked={options.mirror} onChange={(v) => setOption('mirror', v)} />

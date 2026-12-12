@@ -88,7 +88,7 @@ export function TextField({ label, value, max, onChange }: { readonly label: str
 
 export function Choice<T extends string>({ value, options, onChange }: { readonly value: T; readonly options: readonly { readonly value: T; readonly title: string; readonly text: string }[]; readonly onChange: (v: T) => void }) {
   return (
-    <div role="radiogroup" className="grid gap-2 sm:grid-cols-2">
+    <div role="radiogroup" className="os-tiles [--tile-min:14rem] [--tile-gap:0.5rem]">
       {options.map((o) => (
         <button
           key={o.value}

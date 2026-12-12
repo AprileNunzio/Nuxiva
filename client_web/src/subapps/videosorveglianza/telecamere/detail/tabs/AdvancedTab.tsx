@@ -8,7 +8,7 @@ function kindLabel(t: TabProps['t'], kind: string): string {
 
 export function AdvancedTab({ profile, t }: TabProps) {
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="os-tiles [--tile-min:20rem] [--tile-gap:1rem]">
       <Card title={t('adv_info')}>
         <dl className="grid grid-cols-[auto,1fr] gap-x-4 gap-y-1 text-xs">
           <dt className="text-on-surface-variant">{t('adv_id')}</dt>

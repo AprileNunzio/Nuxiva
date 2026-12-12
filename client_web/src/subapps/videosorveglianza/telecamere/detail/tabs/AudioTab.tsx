@@ -5,7 +5,7 @@ export function AudioTab({ draft, profile, t, setOption, setAudio }: TabProps) {
   const { options, audioRecord } = draft;
   const audio = profile.audio;
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="os-tiles [--tile-min:20rem] [--tile-gap:1rem]">
       <Card title={t('audio_record_title')} hint={audio.available ? undefined : t('audio_unavailable')}>
         <div className="flex flex-wrap gap-2">
           <Badge tone={audio.allowed ? 'ok' : 'off'}>{audio.allowed ? t('audio_active') : t('audio_inactive')}</Badge>

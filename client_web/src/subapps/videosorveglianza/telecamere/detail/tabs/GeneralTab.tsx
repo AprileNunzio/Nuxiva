@@ -4,7 +4,7 @@ import type { TabProps } from './shared';
 export function GeneralTab({ draft, profile, t, setOption, setRecord }: TabProps) {
   const { options, record } = draft;
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="os-tiles [--tile-min:20rem] [--tile-gap:1rem]">
       <Card title={t('general_identity')}>
         <TextField label={t('alias')} value={options.alias} max={40} onChange={(v) => setOption('alias', v)} />
         <TextField label={t('room')} value={options.room} max={40} onChange={(v) => setOption('room', v)} />

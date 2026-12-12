@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "title": {
+    "it": "Telecamere: la scheda delle impostazioni ora è visibile",
+    "en": "Cameras: the settings panel is now visible",
+    "fr": "Caméras : la fiche de réglages est maintenant visible",
+    "es": "Cámaras: la ficha de ajustes ya es visible"
+  },
+  "fixes": [
+    {
+      "it": "La scheda con tutte le impostazioni di ogni telecamera non arrivava nella pagina per un errore di impaginazione: ora si adatta a ogni schermo e si apre toccando la telecamera.",
+      "en": "The panel with every camera setting did not reach the page because of a layout error: it now adapts to any screen and opens by tapping the camera.",
+      "fr": "La fiche avec tous les réglages de chaque caméra n'arrivait pas dans la page à cause d'une erreur de mise en page : elle s'adapte maintenant à chaque écran et s'ouvre en touchant la caméra.",
+      "es": "La ficha con todos los ajustes de cada cámara no llegaba a la página por un error de maquetación: ahora se adapta a cada pantalla y se abre al tocar la cámara."
+    }
+  ]
+}

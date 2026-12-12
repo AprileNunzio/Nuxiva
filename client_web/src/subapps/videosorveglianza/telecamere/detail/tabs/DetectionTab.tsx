@@ -32,7 +32,7 @@ export function DetectionTab({ draft, profile, t, setOption }: TabProps) {
         </label>
       </Card>
       <Card title={t('detectors_title')} hint={t('detectors_hint')}>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="os-tiles [--tile-min:8rem] [--tile-gap:0.5rem]">
           {profile.choices.detectors.map((kind) => (
             <button
               key={kind}
