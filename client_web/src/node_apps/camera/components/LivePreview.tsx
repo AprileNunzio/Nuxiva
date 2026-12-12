@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Camera, Loader2, VideoOff } from 'lucide-react';
 import { reportError } from '../../../shared/errors/errorBus';
+import { LiveImage } from '../../../shared/live/LiveImage';
+import { safeFrameInterval } from '../../../shared/live/frameRate';
 import { CameraSource, liveUrl, takePhoto } from '../data/camerasApi';
 import { useCameraI18n } from '../scope';
 
-const STILL_REFRESH_MS = 2000;
+const STILL_REFRESH_MS = safeFrameInterval(2000);
 
 interface LivePreviewProps {
   readonly source: CameraSource;
@@ -52,14 +54,25 @@ export const LivePreview: React.FC<LivePreviewProps> = ({ source, onPhoto }) => 
             {t('live_failed')}
           </div>
         ) : (
-          <img
-            key={source.id}
-            src={src}
-            alt={t('live_alt', { name: source.name })}
-            onError={() => setFailed(true)}
-            className="absolute inset-0 h-full w-full object-contain"
-            style={{ transform }}
-          />
+          source.stream ? (
+            <img
+              key={source.id}
+              src={src}
+              alt={t('live_alt', { name: source.name })}
+              onError={() => setFailed(true)}
+              className="absolute inset-0 h-full w-full object-contain"
+              style={{ transform }}
+            />
+          ) : (
+            <LiveImage
+              key={source.id}
+              src={src}
+              alt={t('live_alt', { name: source.name })}
+              onError={() => setFailed(true)}
+              className="absolute inset-0 h-full w-full object-contain"
+              style={{ transform }}
+            />
+          )
         )}
         <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">
           <span className={`h-2 w-2 rounded-full ${failed ? 'bg-slate-500' : 'animate-pulse bg-rose-500'}`} aria-hidden="true" />

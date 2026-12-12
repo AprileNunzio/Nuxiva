@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { reportError } from '../../shared/errors/errorBus';
 import { onServerRestored } from '../../shared/errors/connectivity/connectivity';
 import { getJson } from './http';
+import { stabilize } from '../../shared/live/stable';
 import { useWindowToolbar } from '../../app_shell/window_manager/WindowContext';
 
 export interface Resource<T> {
@@ -19,19 +20,23 @@ export function useResource<T>(url: string, intervalMs = 0): Resource<T> {
   const [loading, setLoading] = useState(true);
   const [tick, setTick] = useState(0);
   const alive = useRef(true);
+  const dataRef = useRef<T | null>(null);
+  const dataUrlRef = useRef<string | null>(null);
+  dataRef.current = data;
+  dataUrlRef.current = dataUrl;
 
   useEffect(() => {
     alive.current = true;
     const controller = new AbortController();
     let inFlight = false;
-    setLoading(true);
+    setLoading(dataRef.current === null || dataUrlRef.current !== url);
     const load = async () => {
       if (inFlight) return;
       inFlight = true;
       try {
         const next = await getJson<T>(url, controller.signal);
         if (alive.current && !controller.signal.aborted) {
-          setData(next);
+          setData((previous) => stabilize(previous, next));
           setDataUrl(url);
           setError(false);
         }

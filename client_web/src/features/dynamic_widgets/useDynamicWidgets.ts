@@ -1,5 +1,6 @@
 import { adminPath } from '../../shared/http/basePath';
 import { useState, useEffect, useCallback, useRef } from "react";
+import { stabilize } from "../../shared/live/stable";
 import { WidgetItem, WidgetActionPayload } from "./types";
 
 export function useDynamicWidgets() {
@@ -11,14 +12,13 @@ export function useDynamicWidgets() {
 
   const fetchWidgets = useCallback(async () => {
     try {
-      setIsLoading(true);
       const res = await fetch("/api/v2/widgets");
       if (!res.ok) {
         throw new Error(`HTTP ${res.status}`);
       }
       const data: WidgetItem[] = await res.json();
-      setWidgets(data);
-      setError(null);
+      setWidgets((prev) => stabilize(prev, data));
+      setError((prev) => (prev === null ? prev : null));
     } catch (err: any) {
       setError(err?.message || "Failed to load widgets");
     } finally {
@@ -40,7 +40,7 @@ export function useDynamicWidgets() {
       setWidgets((prev) =>
         prev.map((w) => {
           if (w.id === widgetId && outcome.result) {
-            return { ...w, state: { ...w.state, ...outcome.result } };
+            return { ...w, state: stabilize(w.state, { ...w.state, ...outcome.result }) };
           }
           return w;
         })
@@ -78,7 +78,7 @@ export function useDynamicWidgets() {
         try {
           const payload = JSON.parse(event.data);
           if (payload.type === "WIDGETS_SNAPSHOT" && Array.isArray(payload.widgets)) {
-            setWidgets(payload.widgets);
+            setWidgets((prev) => stabilize(prev, payload.widgets as WidgetItem[]));
           } else if (payload.type === "WIDGET_REGISTRY_EVENT") {
             fetchWidgets();
           }

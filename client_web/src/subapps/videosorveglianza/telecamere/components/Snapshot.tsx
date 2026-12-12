@@ -1,6 +1,8 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { VideoOff, Radio, RefreshCw } from 'lucide-react';
 import { adminPath } from '../../../../shared/http/basePath';
+import { LiveImage } from '../../../../shared/live/LiveImage';
+import { safeFrameInterval } from '../../../../shared/live/frameRate';
 
 interface SnapshotProps {
   readonly sourceId: string;
@@ -33,7 +35,7 @@ export const Snapshot: React.FC<SnapshotProps> = ({
     if (useMjpeg) {
       return;
     }
-    const timer = window.setInterval(refreshSnapshot, 3000);
+    const timer = window.setInterval(refreshSnapshot, safeFrameInterval(3000));
     return () => window.clearInterval(timer);
   }, [refreshSnapshot, useMjpeg]);
 
@@ -47,7 +49,7 @@ export const Snapshot: React.FC<SnapshotProps> = ({
     : adminPath(`/api/cameras/live/${encodeURIComponent(sourceId)}.jpg?t=${stamp}`);
 
   return (
-    <figure className="relative aspect-video w-full overflow-hidden rounded-2xl border border-outline-variant/60 bg-black shadow-sm transition-all hover:border-primary/50">
+    <figure className="relative aspect-video w-full overflow-hidden rounded-2xl border border-outline-variant/60 bg-black shadow-sm transition-colors hover:border-primary/50">
       {failed ? (
         <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center text-outline">
           <VideoOff className="h-8 w-8 stroke-[1.5] text-error/80" />
@@ -62,14 +64,23 @@ export const Snapshot: React.FC<SnapshotProps> = ({
           </button>
         </div>
       ) : (
-        <img
-          key={useMjpeg ? 'mjpeg' : stamp}
-          src={imageSrc}
-          alt={name}
-          onError={() => setFailed(true)}
-          onLoad={() => setFailed(false)}
-          className="h-full w-full object-cover"
-        />
+        useMjpeg ? (
+          <img
+            src={imageSrc}
+            alt={name}
+            onError={() => setFailed(true)}
+            onLoad={() => setFailed(false)}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <LiveImage
+            src={imageSrc}
+            alt={name}
+            onError={() => setFailed(true)}
+            onReady={() => setFailed(false)}
+            className="h-full w-full object-cover"
+          />
+        )
       )}
 
       <div className="absolute top-2 left-2 flex items-center gap-1.5 pointer-events-none">

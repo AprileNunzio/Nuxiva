@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "title": {
+    "it": "Widget e telecamere live senza lampeggi",
+    "en": "Live widgets and cameras without flicker",
+    "fr": "Widgets et caméras en direct sans clignotement",
+    "es": "Widgets y cámaras en vivo sin parpadeos"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "I widget si aggiornano sul posto, senza ridisegni né stati di caricamento a ogni refresh; le immagini delle telecamere cambiano fotogramma solo quando il nuovo è pronto, mai più di 3 volte al secondo, e le pulsazioni rispettano la riduzione del movimento.",
+      "en": "Widgets update in place with no redraws or loading states on each refresh; camera images swap frames only when the new one is ready, never more than 3 times per second, and pulsing respects reduced motion.",
+      "fr": "Les widgets se mettent à jour sur place, sans redessin ni état de chargement à chaque actualisation ; les images des caméras changent d'image seulement quand la nouvelle est prête, jamais plus de 3 fois par seconde, et les pulsations respectent la réduction des animations.",
+      "es": "Los widgets se actualizan en el sitio, sin redibujados ni estados de carga en cada refresco; las imágenes de las cámaras cambian de fotograma solo cuando el nuevo está listo, nunca más de 3 veces por segundo, y los pulsos respetan la reducción de movimiento."
+    }
+  ]
+}

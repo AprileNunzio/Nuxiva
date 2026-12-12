@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { reportError } from '../../../shared/errors/errorBus';
+import { stabilize } from '../../../shared/live/stable';
 
 export interface ActionHandle {
   readonly busy: string | null;
@@ -28,7 +29,8 @@ export function useAction(onDone?: () => void): ActionHandle {
 }
 
 export function usePolled<T>(load: (signal: AbortSignal) => Promise<T>, errorCode: string, enabled: boolean, intervalMs = 0) {
-  const [data, setData] = useState<T | null>(null);
+  const [data, setRaw] = useState<T | null>(null);
+  const setData = useCallback((value: T) => setRaw((previous) => stabilize(previous, value)), []);
   const [tick, setTick] = useState(0);
   const refresh = useCallback(() => setTick((value) => value + 1), []);
   usePollEffect(load, errorCode, enabled, intervalMs, tick, setData, refresh);
