@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "title": {
+    "it": "Controllo qualità sulla procedura guidata telecamere",
+    "en": "Quality check on the camera wizard",
+    "fr": "Contrôle qualité de l'assistant caméra",
+    "es": "Control de calidad del asistente de cámaras"
+  },
+  "fixes": [
+    {
+      "it": "Pulizia interna dei test della procedura guidata delle telecamere.",
+      "en": "Internal cleanup of the camera wizard tests.",
+      "fr": "Nettoyage interne des tests de l'assistant caméra.",
+      "es": "Limpieza interna de las pruebas del asistente de cámaras."
+    }
+  ]
+}
