@@ -19,7 +19,7 @@
   }));
 
   // build(THREE, scene) returns { tick(t, state, dt), dispose() }. The result tells the caller whether 3D is on.
-  async function mount(host, build, { fps = 30, camera = [0, 0.4, 4.2] } = {}) {
+  async function mount(host, build, { fps = 30, camera = [0, 0.5, 6.4] } = {}) {
     if (!capable()) return null;
     let T;
     try { T = await three(); } catch { return null; }
@@ -30,9 +30,12 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     const scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, 0.1, 50);
     cam.position.set(...camera);
-    scene.add(new T.HemisphereLight(0xdfeaff, 0x1a2233, 1.1));
-    const key = new T.DirectionalLight(0xffffff, 1.6);
-    key.position.set(2.5, 3, 4);
+    scene.add(new T.HemisphereLight(0xcfe0ff, 0x1b2438, 0.75));
+    const key = new T.DirectionalLight(0xfff3e0, 2.1);
+    key.position.set(2.5, 3.5, 4.5);
+    const rim = new T.DirectionalLight(0x7aa8ff, 0.9);
+    rim.position.set(-3, 1.5, -2);
+    scene.add(rim);
     scene.add(key);
     const model = build(T, scene);
     let state = {}, visible = true, last = 0, raf = 0, stopped = false;
@@ -64,6 +67,19 @@
     };
   }
 
+  // Soft light without a hard edge: a radial gradient sprite, blended additively.
+  function glow(T, hex, size) {
+    const c = document.createElement("canvas");
+    c.width = c.height = 128;
+    const x = c.getContext("2d"), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+    g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.35, "rgba(255,255,255,0.35)"); g.addColorStop(1, "rgba(255,255,255,0)");
+    x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+    const m = new T.SpriteMaterial({ map: new T.CanvasTexture(c), color: hex, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending });
+    const sprite = new T.Sprite(m);
+    sprite.scale.set(size, size, 1);
+    return sprite;
+  }
+
   const ease = (a, b, k) => a + (b - a) * k;
-  window.NuxivaWidget3D = Object.freeze({ mount, capable, ease });
+  window.NuxivaWidget3D = Object.freeze({ mount, capable, ease, glow });
 })();

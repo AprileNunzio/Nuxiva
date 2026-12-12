@@ -1,8 +1,8 @@
 (() => {
   function build(T, scene) {
     const g = new T.Group();
-    const paper = new T.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.7 });
-    const shade = new T.MeshStandardMaterial({ color: 0xe2ddd0, roughness: 0.75, side: T.DoubleSide });
+    const paper = new T.MeshStandardMaterial({ color: 0xfaf6ea, emissive: 0x3a3426, roughness: 0.8 });
+    const shade = new T.MeshStandardMaterial({ color: 0xe9dfc8, emissive: 0x2c2618, roughness: 0.8, side: T.DoubleSide });
     const back = new T.Mesh(new T.BoxGeometry(2.4, 1.5, 0.08), paper);
     const letter = new T.Mesh(new T.BoxGeometry(2.0, 1.2, 0.02), new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 }));
     letter.position.set(0, 0, 0.06);

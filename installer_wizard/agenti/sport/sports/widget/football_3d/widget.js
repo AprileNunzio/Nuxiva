@@ -4,7 +4,7 @@
 
   function build(T, scene) {
     const g = new T.Group();
-    const pitch = new T.Mesh(new T.PlaneGeometry(7, 4), new T.MeshStandardMaterial({ color: 0x15803d, roughness: 0.95 }));
+    const pitch = new T.Mesh(new T.PlaneGeometry(8, 5), new T.MeshStandardMaterial({ color: 0x15803d, roughness: 0.95 }));
     pitch.rotation.x = -Math.PI / 2; pitch.position.y = -0.75;
     const post = new T.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.3, roughness: 0.4 });
     const bar = (x, y, w, h) => { const m = new T.Mesh(new T.BoxGeometry(w, h, 0.07), post); m.position.set(x, y, -1.1); return m; };
@@ -15,7 +15,7 @@
     const dark = new T.MeshStandardMaterial({ color: 0x111827, roughness: 0.6, flatShading: true });
     const dirs = [[1, 1, 1], [-1, 1, 1], [1, -1, 1], [-1, -1, 1], [1, 1, -1], [-1, 1, -1], [1, -1, -1], [-1, -1, -1], [0, 1.6, 0], [0, -1.6, 0]];
     dirs.forEach((v) => { const s = new T.Mesh(new T.IcosahedronGeometry(0.075, 0), dark); const n = new T.Vector3(...v).normalize().multiplyScalar(0.285); s.position.copy(n); ball.add(s); });
-    const flash = new T.Mesh(new T.SphereGeometry(0.9, 18, 12), new T.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0 }));
+    const flash = window.NuxivaWidget3D.glow(T, 0xfde047, 3);
     g.add(pitch, bar(-1.2, -0.15, 0.07, 1.2), bar(1.2, -0.15, 0.07, 1.2), bar(0, 0.45, 2.45, 0.07), net, ball, flash);
     g.rotation.x = 0.28;
     scene.add(g);
@@ -40,7 +40,7 @@
           glow = 0;
         }
         flash.position.copy(ball.position);
-        flash.material.opacity = s === "goal" ? glow * 0.4 : 0;
+        flash.material.opacity = s === "goal" ? glow * 0.35 : 0;
         g.rotation.y = Math.sin(t * 0.3) * 0.15;
       },
     };

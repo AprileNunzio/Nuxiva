@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "title": {
+    "it": "Widget 3D piu leggibili: inquadratura piu ampia e bagliori morbidi",
+    "en": "More readable 3D widgets: wider framing and soft glows",
+    "fr": "Widgets 3D plus lisibles : cadrage plus large et lueurs douces",
+    "es": "Widgets 3D mas legibles: encuadre mas amplio y brillos suaves"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Lavatrice, busta, lampadina e porta da calcio non sono piu tagliate, le luci hanno un alone sfumato senza bordo duro e la busta e piu luminosa.",
+      "en": "Washer, envelope, bulb and goal are no longer cropped, lights have a soft glow without a hard edge and the envelope is brighter.",
+      "fr": "Lave-linge, enveloppe, ampoule et but ne sont plus coupes, les lumieres ont un halo doux sans bord dur et l'enveloppe est plus lumineuse.",
+      "es": "Lavadora, sobre, bombilla y porteria ya no se recortan, las luces tienen un halo suave sin borde duro y el sobre es mas luminoso."
+    }
+  ]
+}

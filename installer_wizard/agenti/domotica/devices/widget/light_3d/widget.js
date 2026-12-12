@@ -11,7 +11,7 @@
     neck.position.y = -0.1;
     const screwMat = new T.MeshStandardMaterial({ color: 0x8b95a5, metalness: 0.8, roughness: 0.35 });
     for (let i = 0; i < 3; i++) { const s = new T.Mesh(new T.TorusGeometry(0.34, 0.03, 8, 20), screwMat); s.rotation.x = Math.PI / 2; s.position.y = -0.2 - i * 0.1; g.add(s); }
-    const halo = new T.Mesh(new T.SphereGeometry(1.3, 24, 16), new T.MeshBasicMaterial({ color: 0xffc857, transparent: true, opacity: 0, depthWrite: false }));
+    const halo = window.NuxivaWidget3D.glow(T, 0xffc857, 4.2);
     halo.position.y = 0.55;
     const light = new T.PointLight(0xffc857, 0, 8);
     light.position.set(0, 0.55, 0.8);
@@ -26,7 +26,7 @@
         const want = new T.Color(st.color || 0xffc857);
         tint.lerp(want, Math.min(1, dt * 5));
         glass.emissive.copy(tint); glass.emissiveIntensity = lit * 1.6;
-        halo.material.color.copy(tint); halo.material.opacity = lit * 0.18;
+        halo.material.color.copy(tint); halo.material.opacity = lit * 0.22;
         light.color.copy(tint); light.intensity = lit * 4;
         g.rotation.y = Math.sin(t * 0.5) * 0.3;
         g.position.y = -0.15 + Math.sin(t * 1.2) * 0.03;
