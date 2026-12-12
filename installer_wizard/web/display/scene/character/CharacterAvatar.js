@@ -183,6 +183,10 @@
     play(name) {
       const k = C.Actions.key(name), act = C.Actions.ACTIONS[k];
       if (act && this.ready) { act(this); return true; }
+      if (C.Clips && this.ready) {
+        if (C.Clips.known(name)) { C.Clips.play(this, name); return true; }
+        C.Clips.warm();
+      }
       return this.animator.play(name);
     }
 

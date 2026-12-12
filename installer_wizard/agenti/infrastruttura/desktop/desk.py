@@ -9,7 +9,7 @@ from pathlib import Path
 
 from config import STATE_DIR, WIDGETS_DIR
 from agenti._widgets import manifests as widget_manifests, system_dirs as widget_system_dirs
-from agenti.desktop import manifest, ownership, presence_bridge
+from agenti.desktop import lifetime as lifetime_policy, manifest, ownership, presence_bridge
 from agenti.desktop.manifest import clamp_refresh, level_look, level_of
 from agenti.desktop.widget_catalog import install_catalog, item_fields, report_conformance
 from agenti.desktop.curator import Curator, audience
@@ -169,7 +169,7 @@ class Desk:
         if self.snoozed(key, data):
             return
         level, spec = level_of(m, data)
-        ttl = ttl if ttl is not None else spec.get("ttl", m.get("ttl"))
+        ttl = lifetime_policy.lifetime(ttl, spec, m)
         priority = priority if priority is not None else spec.get("priority")
         if data and not key.startswith(("test:", "recall:")):
             self.last[wid] = data

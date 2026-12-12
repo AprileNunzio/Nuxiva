@@ -27,3 +27,15 @@ class MovementLibraryTest(unittest.TestCase):
 
     def test_characters_come_from_folders_and_share_clips(self):
         self.assertEqual(set(movements.characters()), {"eve", "leonard"})
+
+
+class WidgetLifetimeTest(unittest.TestCase):
+    def test_default_lifetimes(self):
+        from agenti.desktop.lifetime import BUILT_IN, GENERATED, lifetime
+        self.assertEqual(lifetime(30, {}, {}), 30)
+        self.assertEqual(lifetime(0, {}, {}), 0)
+        self.assertEqual(lifetime(None, {"ttl": 60}, {}), 60)
+        self.assertIsNone(lifetime(None, {}, {"sticky": True}))
+        self.assertIsNone(lifetime(None, {}, {"refresh": 30}))
+        self.assertEqual(lifetime(None, {}, {"source": "ai"}), GENERATED)
+        self.assertEqual(lifetime(None, {}, {"source": "system"}), BUILT_IN)

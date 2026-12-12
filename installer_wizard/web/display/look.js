@@ -21,7 +21,7 @@
       "accessories/Accessory", "accessories/Hat", "accessories/Glasses", "accessories/Headphones",
       "Director", "HoloAvatar",
     ].map((m) => `/static/display/scene/holo/${m}.js`),
-    ...["Bones", "Retarget", "Motion", "Poses", "Gestures", "Umbrella", "Rain", "Life", "Actions", "CharacterAvatar"]
+    ...["Bones", "Retarget", "Motion", "Poses", "Gestures", "Umbrella", "Rain", "Life", "Actions", "Clips", "CharacterAvatar"]
       .map((m) => `/static/display/scene/character/` + m + ".js"),
     "/static/display/scene/scene.js"
   ];

@@ -102,7 +102,9 @@ async def avatar(action: str = "", express: str = "", shot: str = "", accessory:
 
 @tool("avatar_catalog", "elenca azioni, espressioni, inquadrature e accessori dell'ologramma", {})
 async def avatar_catalog() -> str:
-    return "\n".join(f"{k}: {', '.join(v)}" for k, v in AVATAR.items())
+    from agenti.avatars import movements
+    listing = dict(AVATAR, movimenti=[a["azione"] for a in movements.actions(movements.profile())])
+    return "\n".join(f"{k}: {', '.join(v)}" for k, v in listing.items())
 
 
 @tool("create_3d", "progetta un oggetto 3D e lo mostra; restituisce la cartella con GLB, STL e OBJ",

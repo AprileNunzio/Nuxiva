@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "title": {
+    "it": "Il personaggio esegue i movimenti della libreria e i widget scadono da soli",
+    "en": "The character performs the library movements and widgets expire on their own",
+    "fr": "Le personnage exécute les mouvements de la bibliothèque et les widgets expirent d'eux-mêmes",
+    "es": "El personaje ejecuta los movimientos de la biblioteca y los widgets caducan solos"
+  },
+  "features": [
+    {
+      "it": "Il personaggio sulla pagina principale esegue qualsiasi movimento della libreria condivisa (498 clip), adattandolo al modello mostrato; l'assistente vede l'elenco dei movimenti disponibili per il dispositivo.",
+      "en": "The character on the main page performs any movement from the shared library (498 clips), fitted to the model on screen; the assistant sees the list of movements available for the device.",
+      "fr": "Le personnage de la page principale exécute n'importe quel mouvement de la bibliothèque partagée (498 clips), adapté au modèle affiché ; l'assistant voit la liste des mouvements disponibles pour l'appareil.",
+      "es": "El personaje de la página principal ejecuta cualquier movimiento de la biblioteca compartida (498 clips), adaptado al modelo mostrado; el asistente ve la lista de movimientos disponibles para el dispositivo."
+    },
+    {
+      "it": "I widget richiamati da una richiesta svaniscono dopo un po' se non servono più; restano quelli fissati, essenziali, in aggiornamento continuo o con una durata propria.",
+      "en": "Widgets summoned by a request fade after a while if no longer needed; pinned, essential, live-updating ones or those with their own duration stay.",
+      "fr": "Les widgets appelés par une demande s'effacent après un moment s'ils ne servent plus ; ceux épinglés, essentiels, en mise à jour continue ou avec leur propre durée restent.",
+      "es": "Los widgets invocados por una petición se desvanecen pasado un tiempo si ya no hacen falta; permanecen los fijados, esenciales, en actualización continua o con duración propia."
+    }
+  ],
+  "fixes": []
+}
