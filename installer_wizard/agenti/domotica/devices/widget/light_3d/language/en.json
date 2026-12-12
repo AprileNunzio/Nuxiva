@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/light_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Light",
+    "light": "Light",
+    "on": "On",
+    "off": "Off",
+    "simple_title": "Is the light on?"
+  }
+}

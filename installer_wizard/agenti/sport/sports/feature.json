@@ -29,6 +29,7 @@
   },
   "widgets": [
     "f1_race",
+    "football_3d",
     "sport_match",
     "sport_table"
   ]

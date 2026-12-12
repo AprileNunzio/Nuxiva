@@ -20,6 +20,8 @@
   },
   "surface": "hidden",
   "widgets": [
-    "appliance_3d"
+    "ac_3d",
+    "appliance_3d",
+    "light_3d"
   ]
 }

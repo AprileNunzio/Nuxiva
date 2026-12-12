@@ -1,0 +1,22 @@
+{
+  "id": "ac_3d",
+  "name": "Condizionatore in 3D",
+  "icon": "❄️",
+  "priority": 50,
+  "size": "m",
+  "ttl": 3600,
+  "intents": [
+    "ac_3d",
+    "condizionatore",
+    "clima"
+  ],
+  "description": "Il condizionatore mostrato in 3D: le alette si inclinano e l'aria esce fredda, calda o solo ventilata secondo la modalità; spento resta fermo. Sul dispositivo meno potente resta una scheda piatta.",
+  "tone": "cyan",
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "simple": {
+    "icon": "home",
+    "mode": "open"
+  }
+}

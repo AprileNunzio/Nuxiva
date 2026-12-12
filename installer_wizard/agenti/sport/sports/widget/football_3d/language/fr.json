@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/football_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Football",
+    "match": "Match",
+    "state_next": "Prochain match",
+    "state_live": "En direct",
+    "state_goal": "But !",
+    "state_final": "Terminé",
+    "simple_title": "Comment va le match ?"
+  }
+}

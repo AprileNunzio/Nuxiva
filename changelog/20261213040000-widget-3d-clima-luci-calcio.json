@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "title": {
+    "it": "Widget 3D per condizionatore, luci e calcio",
+    "en": "3D widgets for air conditioner, lights and football",
+    "fr": "Widgets 3D pour climatiseur, lumières et football",
+    "es": "Widgets 3D para aire acondicionado, luces y fútbol"
+  },
+  "features": [
+    {
+      "it": "Il condizionatore si vede in 3D: le alette si inclinano e l'aria esce fredda, calda o solo ventilata secondo la modalità; da spento resta fermo.",
+      "en": "The air conditioner is shown in 3D: the louvres tilt and the air comes out cool, warm or just fanned by mode; when off it stays still.",
+      "fr": "Le climatiseur s'affiche en 3D : les ailettes s'inclinent et l'air sort frais, chaud ou simplement ventilé selon le mode ; éteint, il reste immobile.",
+      "es": "El aire acondicionado se ve en 3D: las lamas se inclinan y el aire sale frío, caliente o solo ventilado según el modo; apagado, queda quieto."
+    },
+    {
+      "it": "La luce è una lampadina 3D che si accende e si spegne con dolcezza, con il colore e l'intensità reali.",
+      "en": "The light is a 3D bulb that fades on and off gently, with its real colour and brightness.",
+      "fr": "La lumière est une ampoule 3D qui s'allume et s'éteint en douceur, avec sa vraie couleur et son intensité.",
+      "es": "La luz es una bombilla 3D que se enciende y apaga con suavidad, con su color e intensidad reales."
+    },
+    {
+      "it": "La partita di calcio mostra un pallone in un campo 3D: rotola e rimbalza in diretta, vola in rete a ogni gol con un lampo, e riposa a fine gara, con il risultato sempre visibile.",
+      "en": "The football match shows a ball on a 3D pitch: it rolls and bounces live, flies into the net on every goal with a flash, and rests at full time, with the score always visible.",
+      "fr": "Le match de football montre un ballon sur un terrain 3D : il roule et rebondit en direct, file au fond des filets à chaque but avec un éclair, et se repose à la fin, avec le score toujours visible.",
+      "es": "El partido de fútbol muestra un balón en un campo 3D: rueda y bota en directo, vuela a la red en cada gol con un destello y descansa al final, con el marcador siempre visible."
+    }
+  ],
+  "fixes": []
+}

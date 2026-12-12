@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/light_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Luce",
+    "light": "Luce",
+    "on": "Accesa",
+    "off": "Spenta",
+    "simple_title": "La luce è accesa?"
+  }
+}

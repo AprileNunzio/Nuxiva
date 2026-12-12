@@ -1,0 +1,22 @@
+{
+  "id": "light_3d",
+  "name": "Luce in 3D",
+  "icon": "💡",
+  "priority": 48,
+  "size": "m",
+  "ttl": 1800,
+  "intents": [
+    "light_3d",
+    "luce",
+    "lampadina"
+  ],
+  "description": "Una lampadina in 3D che si accende e si spegne con dolcezza, con il colore e l'intensità reali della luce. Sul dispositivo meno potente resta una scheda piatta.",
+  "tone": "amber",
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "simple": {
+    "icon": "light",
+    "mode": "open"
+  }
+}

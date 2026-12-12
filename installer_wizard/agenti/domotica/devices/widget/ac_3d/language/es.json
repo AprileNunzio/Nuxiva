@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/ac_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Clima",
+    "ac": "Aire acondicionado",
+    "mode_off": "Apagado",
+    "mode_cool": "Enfría",
+    "mode_heat": "Calienta",
+    "mode_fan": "Ventila",
+    "simple_title": "¿Cómo está el aire acondicionado?"
+  }
+}

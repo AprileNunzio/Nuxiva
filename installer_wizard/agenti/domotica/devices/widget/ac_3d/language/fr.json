@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/ac_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Climat",
+    "ac": "Climatiseur",
+    "mode_off": "Éteint",
+    "mode_cool": "Refroidit",
+    "mode_heat": "Chauffe",
+    "mode_fan": "Ventile",
+    "simple_title": "Comment va le climatiseur ?"
+  }
+}

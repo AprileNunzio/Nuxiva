@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/light_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Lumière",
+    "light": "Lumière",
+    "on": "Allumée",
+    "off": "Éteinte",
+    "simple_title": "La lumière est-elle allumée ?"
+  }
+}

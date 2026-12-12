@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/football_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Calcio",
+    "match": "Partita",
+    "state_next": "Prossimo incontro",
+    "state_live": "In diretta",
+    "state_goal": "Gol!",
+    "state_final": "Finale",
+    "simple_title": "Com'è la partita?"
+  }
+}

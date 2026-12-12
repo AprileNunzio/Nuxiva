@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/football_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Football",
+    "match": "Match",
+    "state_next": "Next match",
+    "state_live": "Live",
+    "state_goal": "Goal!",
+    "state_final": "Full time",
+    "simple_title": "How is the match?"
+  }
+}

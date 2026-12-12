@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/ac_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Climate",
+    "ac": "Air conditioner",
+    "mode_off": "Off",
+    "mode_cool": "Cooling",
+    "mode_heat": "Heating",
+    "mode_fan": "Fan only",
+    "simple_title": "How is the air conditioner?"
+  }
+}

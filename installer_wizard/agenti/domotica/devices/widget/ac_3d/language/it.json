@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/ac_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Clima",
+    "ac": "Condizionatore",
+    "mode_off": "Spento",
+    "mode_cool": "Raffredda",
+    "mode_heat": "Riscalda",
+    "mode_fan": "Ventila",
+    "simple_title": "Com'è il condizionatore?"
+  }
+}
