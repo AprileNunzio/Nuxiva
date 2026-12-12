@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "title": {
+    "it": "Cinque nuovi widget 3D: meteo, serratura, termometro, musica e clessidra",
+    "en": "Five new 3D widgets: weather, lock, thermometer, music and hourglass",
+    "fr": "Cinq nouveaux widgets 3D : meteo, serrure, thermometre, musique et sablier",
+    "es": "Cinco nuevos widgets 3D: tiempo, cerradura, termometro, musica y reloj de arena"
+  },
+  "features": [
+    {
+      "it": "Il meteo mostra sole, luna, nuvole, pioggia, neve o temporale in 3D; la serratura si apre e si chiude; il termometro sale e cambia colore; l'altoparlante pulsa a tempo mentre suona un brano; la clessidra fa scendere la sabbia per timer e conti alla rovescia.",
+      "en": "Weather shows sun, moon, clouds, rain, snow or storm in 3D; the lock opens and closes; the thermometer rises and changes colour; the speaker pulses to the beat while a track plays; the hourglass lets sand fall for timers and countdowns.",
+      "fr": "La meteo montre soleil, lune, nuages, pluie, neige ou orage en 3D ; la serrure s'ouvre et se ferme ; le thermometre monte et change de couleur ; l'enceinte pulse au rythme du morceau ; le sablier fait couler le sable pour les minuteurs.",
+      "es": "El tiempo muestra sol, luna, nubes, lluvia, nieve o tormenta en 3D; la cerradura se abre y se cierra; el termometro sube y cambia de color; el altavoz late al ritmo de la pista; el reloj de arena hace caer la arena en temporizadores."
+    },
+    {
+      "it": "Meteo, serratura, termometro e musica compaiono da soli con i dati reali; la clessidra la mostra l'assistente quando imposta un timer.",
+      "en": "Weather, lock, thermometer and music appear on their own with real data; the assistant shows the hourglass when it sets a timer.",
+      "fr": "Meteo, serrure, thermometre et musique apparaissent seuls avec les vraies donnees ; l'assistant montre le sablier quand il lance un minuteur.",
+      "es": "Tiempo, cerradura, termometro y musica aparecen solos con datos reales; el asistente muestra el reloj de arena al poner un temporizador."
+    }
+  ],
+  "fixes": []
+}

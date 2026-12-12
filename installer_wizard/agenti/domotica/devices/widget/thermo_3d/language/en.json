@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/thermo_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Temperature",
+    "room": "Room",
+    "unknown": "Unavailable",
+    "simple_title": "What is the temperature?"
+  }
+}

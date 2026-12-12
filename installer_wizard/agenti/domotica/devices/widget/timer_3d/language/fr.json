@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/timer_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Minuteur",
+    "timer": "Compte à rebours",
+    "done": "Temps écoulé",
+    "simple_title": "Combien de temps reste-t-il ?"
+  }
+}

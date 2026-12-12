@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/weather_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Tiempo",
+    "sun": "Despejado",
+    "moon": "Noche despejada",
+    "cloud": "Nublado",
+    "rain": "Lluvia",
+    "snow": "Nieve",
+    "storm": "Tormenta",
+    "simple_title": "¿Qué tiempo hace?"
+  }
+}

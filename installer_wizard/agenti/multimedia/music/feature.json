@@ -380,6 +380,7 @@
   "widgets": [
     "audio_spectrum",
     "karaoke",
-    "music"
+    "music",
+    "music_3d"
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "id": "music_3d",
+  "name": "Altoparlante in 3D",
+  "icon": "🔊",
+  "priority": 47,
+  "size": "m",
+  "ttl": 0,
+  "intents": [
+    "music_3d"
+  ],
+  "description": "Un altoparlante in 3D che pulsa a tempo mentre suona un brano, con titolo e artista. Sul dispositivo meno potente resta una scheda piatta.",
+  "tone": "violet",
+  "category": "media",
+  "sensitivity": "household",
+  "chrome": false,
+  "simple": {
+    "icon": "music",
+    "mode": "open"
+  },
+  "refresh": 5
+}

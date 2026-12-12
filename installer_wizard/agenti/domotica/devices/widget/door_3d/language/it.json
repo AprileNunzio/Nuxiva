@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/door_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Serratura",
+    "door": "Porta",
+    "locked": "Chiusa a chiave",
+    "unlocked": "Aperta",
+    "simple_title": "La porta è chiusa?"
+  }
+}

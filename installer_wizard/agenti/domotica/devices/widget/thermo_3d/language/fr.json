@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/thermo_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Température",
+    "room": "Pièce",
+    "unknown": "Indisponible",
+    "simple_title": "Quelle température fait-il ?"
+  }
+}

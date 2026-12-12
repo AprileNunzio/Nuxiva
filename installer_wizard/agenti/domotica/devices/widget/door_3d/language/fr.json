@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/door_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Serrure",
+    "door": "Porte",
+    "locked": "Verrouillée",
+    "unlocked": "Déverrouillée",
+    "simple_title": "La porte est-elle fermée ?"
+  }
+}

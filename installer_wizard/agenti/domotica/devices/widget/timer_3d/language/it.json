@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/timer_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Timer",
+    "timer": "Conto alla rovescia",
+    "done": "Tempo scaduto",
+    "simple_title": "Quanto manca?"
+  }
+}

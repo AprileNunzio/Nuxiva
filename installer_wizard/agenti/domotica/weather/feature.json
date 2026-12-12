@@ -193,10 +193,11 @@
     ]
   },
   "widgets": [
-    "weather",
-    "weather_tomorrow",
-    "weather_warning",
+    "moon_tonight",
     "rain_soon",
-    "moon_tonight"
+    "weather",
+    "weather_3d",
+    "weather_tomorrow",
+    "weather_warning"
   ]
 }

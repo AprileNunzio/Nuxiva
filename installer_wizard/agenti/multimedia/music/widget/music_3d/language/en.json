@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/music_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Music",
+    "idle": "Silence",
+    "simple_title": "What is playing?"
+  }
+}

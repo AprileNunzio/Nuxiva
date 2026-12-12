@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/timer_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Timer",
+    "timer": "Countdown",
+    "done": "Time is up",
+    "simple_title": "How long is left?"
+  }
+}

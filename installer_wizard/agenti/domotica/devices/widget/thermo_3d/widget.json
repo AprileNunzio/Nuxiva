@@ -1,0 +1,21 @@
+{
+  "id": "thermo_3d",
+  "name": "Termometro in 3D",
+  "icon": "🌡️",
+  "priority": 44,
+  "size": "m",
+  "ttl": 0,
+  "intents": [
+    "thermo_3d"
+  ],
+  "description": "Un termometro in 3D con il liquido che sale e cambia colore secondo la temperatura reale di una stanza. Sul dispositivo meno potente resta una scheda piatta.",
+  "tone": "red",
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "simple": {
+    "icon": "thermo",
+    "mode": "open"
+  },
+  "refresh": 30
+}

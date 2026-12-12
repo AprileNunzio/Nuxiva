@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/thermo_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Temperatura",
+    "room": "Habitación",
+    "unknown": "No disponible",
+    "simple_title": "¿Qué temperatura hay?"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/thermo_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Temperatura",
+    "room": "Stanza",
+    "unknown": "Non disponibile",
+    "simple_title": "Quanti gradi ci sono?"
+  }
+}

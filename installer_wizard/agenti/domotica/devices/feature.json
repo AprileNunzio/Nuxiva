@@ -22,6 +22,9 @@
   "widgets": [
     "ac_3d",
     "appliance_3d",
-    "light_3d"
+    "door_3d",
+    "light_3d",
+    "thermo_3d",
+    "timer_3d"
   ]
 }

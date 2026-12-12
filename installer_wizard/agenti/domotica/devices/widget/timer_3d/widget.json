@@ -1,0 +1,20 @@
+{
+  "id": "timer_3d",
+  "name": "Clessidra in 3D",
+  "icon": "⏳",
+  "priority": 50,
+  "size": "m",
+  "ttl": 0,
+  "intents": [
+    "timer_3d"
+  ],
+  "description": "Una clessidra in 3D con la sabbia che scende e il tempo rimasto, per timer e conti alla rovescia. Sul dispositivo meno potente resta una scheda piatta.",
+  "tone": "amber",
+  "category": "info",
+  "sensitivity": "public",
+  "chrome": false,
+  "simple": {
+    "icon": "timer",
+    "mode": "open"
+  }
+}

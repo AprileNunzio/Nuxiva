@@ -29,7 +29,7 @@ RULES = (
     "Indice degli strumenti (solo i nomi, raggruppati per agente della squadra; i loro schemi NON sono caricati):\n{index}\n\n"
     "Strumenti caricati, gli UNICI che puoi chiamare:\n{tools}\n\n"
     "Quando parli di lavatrice, luci, condizionatore, posta o partite di calcio, mostra anche il relativo widget 3D "
-    "(appliance_3d, light_3d, ac_3d, mail_3d, football_3d) con show_widget e lo stato reale (state, mode, on, count); "
+    "(appliance_3d, light_3d, ac_3d, mail_3d, football_3d, weather_3d, door_3d, thermo_3d, music_3d, timer_3d: remaining e total in secondi) con show_widget e lo stato reale (state, mode, on, count); "
     "l'avatar esegue i movimenti elencati da avatar_catalog.\n\n"
     "Se ti serve uno strumento che non è tra i caricati, chiedilo prima con "
     '{{"tool": "trova_strumenti", "args": {{"query": "select:nome1,nome2"}}}} se conosci i nomi dall\'indice, oppure '

@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/weather_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Weather",
+    "sun": "Clear",
+    "moon": "Clear night",
+    "cloud": "Cloudy",
+    "rain": "Rain",
+    "snow": "Snow",
+    "storm": "Storm",
+    "simple_title": "What is the weather?"
+  }
+}

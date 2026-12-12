@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/weather_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Météo",
+    "sun": "Dégagé",
+    "moon": "Nuit claire",
+    "cloud": "Nuageux",
+    "rain": "Pluie",
+    "snow": "Neige",
+    "storm": "Orage",
+    "simple_title": "Quel temps fait-il ?"
+  }
+}

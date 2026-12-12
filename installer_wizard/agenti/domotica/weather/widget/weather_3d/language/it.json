@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/weather_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Meteo",
+    "sun": "Sereno",
+    "moon": "Notte serena",
+    "cloud": "Nuvoloso",
+    "rain": "Pioggia",
+    "snow": "Neve",
+    "storm": "Temporale",
+    "simple_title": "Che tempo fa?"
+  }
+}

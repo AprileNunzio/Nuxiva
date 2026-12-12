@@ -1,0 +1,21 @@
+{
+  "id": "door_3d",
+  "name": "Serratura in 3D",
+  "icon": "🔒",
+  "priority": 52,
+  "size": "m",
+  "ttl": 0,
+  "intents": [
+    "door_3d"
+  ],
+  "description": "Un lucchetto in 3D che si apre o si chiude secondo lo stato reale della serratura o della porta. Sul dispositivo meno potente resta una scheda piatta.",
+  "tone": "green",
+  "category": "home",
+  "sensitivity": "household",
+  "chrome": false,
+  "simple": {
+    "icon": "door",
+    "mode": "open"
+  },
+  "refresh": 10
+}

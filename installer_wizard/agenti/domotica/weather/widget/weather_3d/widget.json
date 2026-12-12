@@ -1,0 +1,21 @@
+{
+  "id": "weather_3d",
+  "name": "Meteo in 3D",
+  "icon": "🌤️",
+  "priority": 46,
+  "size": "m",
+  "ttl": 0,
+  "intents": [
+    "weather_3d"
+  ],
+  "description": "Sole, nuvole, pioggia, neve o temporale in 3D secondo il meteo reale. Sul dispositivo meno potente resta una scheda piatta.",
+  "tone": "blue",
+  "category": "info",
+  "sensitivity": "public",
+  "chrome": false,
+  "simple": {
+    "icon": "weather",
+    "mode": "open"
+  },
+  "refresh": 300
+}

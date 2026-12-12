@@ -1,0 +1,5 @@
+.w-timer_3d .x3d-stage { position: relative; height: clamp(140px, 24vh, 220px); display: grid; place-items: center; }
+.w-timer_3d .x3d-stage canvas.w3d { position: absolute; inset: 0; width: 100%; height: 100%; }
+.w-timer_3d .x3d-line { text-align: center; padding-top: 0.25rem; font-weight: 600; transition: color 0.4s var(--wg-ease); }
+.widget[data-density="min"].w-timer_3d .x3d-stage { height: clamp(90px, 14vh, 130px); }
+.w-timer_3d[data-x3d="on"] .x3d-line { color: #fbbf24; }

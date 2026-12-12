@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/music_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Musica",
+    "idle": "Silenzio",
+    "simple_title": "Cosa sta suonando?"
+  }
+}

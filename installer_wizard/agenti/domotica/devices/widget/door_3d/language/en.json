@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/door_3d",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Lock",
+    "door": "Door",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "simple_title": "Is the door locked?"
+  }
+}
