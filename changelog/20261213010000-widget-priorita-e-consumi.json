@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "title": {
+    "it": "Widget più ordinati: restano grandi i più importanti, gli altri si riducono e consumano meno",
+    "en": "Tidier widgets: the most important stay large, the others shrink and use less power",
+    "fr": "Widgets plus ordonnés : les plus importants restent grands, les autres se réduisent et consomment moins",
+    "es": "Widgets más ordenados: los más importantes siguen grandes, los demás se reducen y consumen menos"
+  },
+  "features": [
+    {
+      "it": "Quando i widget sono troppi, restano a dimensione piena quelli con priorità più alta e quelli essenziali; gli altri si riducono, e il numero si adatta alla potenza del dispositivo.",
+      "en": "When there are too many widgets, those with the highest priority and the essential ones stay full size; the others shrink, and the number adapts to the device's power.",
+      "fr": "Quand il y a trop de widgets, ceux de plus haute priorité et les essentiels gardent leur taille ; les autres se réduisent, et le nombre s'adapte à la puissance de l'appareil.",
+      "es": "Cuando hay demasiados widgets, los de mayor prioridad y los esenciales mantienen su tamaño; los demás se reducen, y el número se adapta a la potencia del dispositivo."
+    },
+    {
+      "it": "I widget ridotti sospendono le animazioni per risparmiare energia e riprendono al passaggio del mouse o al tocco; le transizioni sono più fluide e rispettano la riduzione del movimento.",
+      "en": "Reduced widgets pause their animations to save power and resume on hover or touch; transitions are smoother and respect reduced motion.",
+      "fr": "Les widgets réduits mettent leurs animations en pause pour économiser l'énergie et reprennent au survol ou au toucher ; les transitions sont plus fluides et respectent la réduction des animations.",
+      "es": "Los widgets reducidos pausan sus animaciones para ahorrar energía y se reanudan al pasar el ratón o tocar; las transiciones son más fluidas y respetan la reducción de movimiento."
+    }
+  ],
+  "fixes": []
+}
