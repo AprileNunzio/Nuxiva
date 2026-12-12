@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "title": {
+    "it": "Cataloghi dei movimenti 3D più compatti",
+    "en": "More compact 3D movement catalogues",
+    "fr": "Catalogues de mouvements 3D plus compacts",
+    "es": "Catálogos de movimientos 3D más compactos"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "I cataloghi dei movimenti sono salvati in forma compatta, con lo stesso contenuto, così gli aggiornamenti rispettano i controlli di qualità.",
+      "en": "The movement catalogues are stored in compact form with the same content, so updates pass the quality checks.",
+      "fr": "Les catalogues de mouvements sont stockés sous forme compacte, avec le même contenu, afin que les mises à jour respectent les contrôles de qualité.",
+      "es": "Los catálogos de movimientos se guardan en forma compacta, con el mismo contenido, para que las actualizaciones superen los controles de calidad."
+    }
+  ]
+}
