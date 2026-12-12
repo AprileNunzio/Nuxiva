@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "locale": "en"
+  },
+  "dictionary": {
+    "title": "Zones and masks: {name}",
+    "targets": "What to draw",
+    "target_visitor_zone": "Doorbell",
+    "target_gate_zone": "Gate",
+    "target_privacy_masks": "Masks",
+    "hint_visitor_zone": "Drag on the image to mark the doorbell: when someone approaches, the widget opens.",
+    "hint_gate_zone": "Drag on the image to mark the gate: when a car stops, the widget opens.",
+    "hint_privacy_masks": "Drag to black out part of the image in recordings. You can add up to 16.",
+    "offline": "Camera unreachable",
+    "live": "Live",
+    "remove_mask": "Remove {n}",
+    "auto_widget": "Open the widget by itself when needed",
+    "clear": "Clear",
+    "save": "Save",
+    "saved": "Saved",
+    "err_generic": "Operation failed",
+    "err_cam_net_unreachable": "Server unreachable",
+    "err_cam_options_invalid": "Invalid values",
+    "camera": "Camera"
+  }
+}

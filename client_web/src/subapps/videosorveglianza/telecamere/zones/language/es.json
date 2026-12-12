@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "locale": "es"
+  },
+  "dictionary": {
+    "title": "Zonas y máscaras: {name}",
+    "targets": "Qué dibujar",
+    "target_visitor_zone": "Timbre",
+    "target_gate_zone": "Puerta",
+    "target_privacy_masks": "Máscaras",
+    "hint_visitor_zone": "Arrastra sobre la imagen para marcar el timbre: cuando alguien se acerca se abre el widget.",
+    "hint_gate_zone": "Arrastra sobre la imagen para marcar la puerta: cuando un coche se detiene se abre el widget.",
+    "hint_privacy_masks": "Arrastra para ocultar una parte de la imagen en las grabaciones. Hasta 16.",
+    "offline": "Cámara inaccesible",
+    "live": "En directo",
+    "remove_mask": "Quitar {n}",
+    "auto_widget": "Abrir el widget solo cuando haga falta",
+    "clear": "Borrar",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "err_generic": "Operación fallida",
+    "err_cam_net_unreachable": "Servidor inaccesible",
+    "err_cam_options_invalid": "Valores no válidos",
+    "camera": "Cámara"
+  }
+}

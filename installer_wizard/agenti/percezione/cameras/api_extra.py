@@ -69,6 +69,12 @@ async def event_clear(_: str = Depends(require_admin)):
     return {"ok": True}
 
 
+@router.get("/api/cameras/source/{source_id}/options")
+async def get_options(source_id: str, _: str = Depends(require_admin)):
+    source_of(source_id)
+    return options.get(source_id)
+
+
 @router.put("/api/cameras/source/{source_id}/options")
 async def put_options(source_id: str, request: Request, _: str = Depends(require_admin)):
     source_of(source_id)

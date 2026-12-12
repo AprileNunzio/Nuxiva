@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "locale": "it"
+  },
+  "dictionary": {
+    "title": "Zone e oscuramenti: {name}",
+    "targets": "Cosa disegnare",
+    "target_visitor_zone": "Campanello",
+    "target_gate_zone": "Cancello",
+    "target_privacy_masks": "Oscuramenti",
+    "hint_visitor_zone": "Trascina sull'immagine per indicare dove sta il campanello: quando qualcuno si avvicina si apre il widget.",
+    "hint_gate_zone": "Trascina sull'immagine per indicare il cancello: quando un'auto si ferma si apre il widget.",
+    "hint_privacy_masks": "Trascina per oscurare una parte dell'immagine nelle registrazioni. Puoi aggiungerne fino a 16.",
+    "offline": "Telecamera non raggiungibile",
+    "live": "In diretta",
+    "remove_mask": "Rimuovi {n}",
+    "auto_widget": "Apri da solo il widget quando serve",
+    "clear": "Cancella",
+    "save": "Salva",
+    "saved": "Salvato",
+    "err_generic": "Operazione non riuscita",
+    "err_cam_net_unreachable": "Server non raggiungibile",
+    "err_cam_options_invalid": "Valori non validi",
+    "camera": "Telecamera"
+  }
+}

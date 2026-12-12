@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "title": {
+    "it": "Telecamere: disegna campanello, cancello e oscuramenti sull'immagine",
+    "en": "Cameras: draw the doorbell, gate and masks on the image",
+    "fr": "Caméras : dessinez sonnette, portail et masques sur l'image",
+    "es": "Cámaras: dibuja timbre, puerta y máscaras sobre la imagen"
+  },
+  "features": [
+    {
+      "it": "Nella pagina Telecamere si traccia con il dito o il mouse dove sta il campanello, il cancello e quali parti oscurare nelle registrazioni.",
+      "en": "In the Cameras page you draw with a finger or the mouse where the doorbell and gate are, and which parts to black out in recordings.",
+      "fr": "Dans la page Caméras, on trace au doigt ou à la souris la sonnette, le portail et les parties à masquer dans les enregistrements.",
+      "es": "En la página Cámaras se traza con el dedo o el ratón dónde están el timbre y la puerta y qué partes ocultar en las grabaciones."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Gli errori delle telecamere esposte via Matter vengono ora registrati invece di essere ignorati.",
+      "en": "Errors from cameras exposed via Matter are now logged instead of being ignored.",
+      "fr": "Les erreurs des caméras exposées via Matter sont désormais journalisées au lieu d'être ignorées.",
+      "es": "Los errores de las cámaras expuestas vía Matter ahora se registran en lugar de ignorarse."
+    }
+  ]
+}

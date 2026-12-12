@@ -4,6 +4,7 @@ import { useScopedI18n } from '../../../shared/i18n/useScopedI18n';
 import { fetchCameras, fetchSources, patchCamera, deleteCamera } from './api';
 import { AddCameraWizard } from './wizard/AddCameraWizard';
 import { AlarmPanel } from './alarm/AlarmPanel';
+import { ZonesSection } from './zones/ZonesSection';
 import { Snapshot } from './components/Snapshot';
 import type { CameraRow, CameraSource } from './types';
 
@@ -166,6 +167,8 @@ export function View() {
       )}
 
       <AlarmPanel cameras={cameras} />
+
+      <ZonesSection feeds={liveFeeds} />
 
       <section className="mb-8 flex flex-col gap-3">
         <div className="flex items-center gap-2">

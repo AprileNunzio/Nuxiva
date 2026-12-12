@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "locale": "fr"
+  },
+  "dictionary": {
+    "title": "Zones et masques : {name}",
+    "targets": "Que dessiner",
+    "target_visitor_zone": "Sonnette",
+    "target_gate_zone": "Portail",
+    "target_privacy_masks": "Masques",
+    "hint_visitor_zone": "Glissez sur l'image pour marquer la sonnette : quand quelqu'un s'approche, le widget s'ouvre.",
+    "hint_gate_zone": "Glissez sur l'image pour marquer le portail : quand une voiture s'arrête, le widget s'ouvre.",
+    "hint_privacy_masks": "Glissez pour masquer une partie de l'image dans les enregistrements. Jusqu'à 16.",
+    "offline": "Caméra injoignable",
+    "live": "En direct",
+    "remove_mask": "Retirer {n}",
+    "auto_widget": "Ouvrir le widget tout seul si besoin",
+    "clear": "Effacer",
+    "save": "Enregistrer",
+    "saved": "Enregistré",
+    "err_generic": "Opération échouée",
+    "err_cam_net_unreachable": "Serveur injoignable",
+    "err_cam_options_invalid": "Valeurs non valides",
+    "camera": "Caméra"
+  }
+}

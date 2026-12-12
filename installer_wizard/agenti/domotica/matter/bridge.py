@@ -1,3 +1,4 @@
+import logging
 import json
 from typing import Any, Dict, List, Optional
 from agenti.matter.model import (
@@ -5,6 +6,9 @@ from agenti.matter.model import (
     MatterCommandId,
     MatterDeviceType,
 )
+
+log = logging.getLogger("nuxiva.matter")
+
 
 class MatterBridge:
     def __init__(self, node_id: int = 0x1122334455667788, vendor_id: int = 0xFFF1, product_id: int = 0x8001):
@@ -216,8 +220,8 @@ class MatterBridge:
                 try:
                     from agenti.cameras.ptz import ptz
                     ptz.move(cam_id, position["pan"], position["tilt"], position["zoom"])
-                except Exception:
-                    pass
+                except (ImportError, OSError, ValueError, KeyError):
+                    log.exception("Movimento PTZ via Matter non riuscito: %s", cam_id)
                 self.update_state(entity_id, cluster_id, 0x0000, position)
                 return {"status": "success", "cluster": "CameraAvSettingsUserLevelManagement", **position}
             return {"status": "error", "message": "CommandNotSupported"}
@@ -238,8 +242,8 @@ class MatterBridge:
                 cam_name = cam.get("name") or f"Camera {cid}"
                 self.bridge_entity(f"camera.{cid}", "security_camera_ptz", cam_name)
                 count += 1
-        except Exception:
-            pass
+        except (ImportError, AttributeError, KeyError, TypeError):
+            log.exception("Telecamere non esposte via Matter")
 
         try:
             from agenti.home_assistant.home import HomeBrain
