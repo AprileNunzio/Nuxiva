@@ -9,11 +9,12 @@ use nuxiva_nvr_core::{Catalog, Policy};
 
 use crate::config::{CameraConfig, Config};
 use crate::status::Shared;
-use crate::{reaper, scan, seal, worker};
+use crate::{events, mark, reaper, scan, seal, worker};
 
 const TICK: Duration = Duration::from_secs(2);
 const REAP_EVERY_MS: u64 = 60_000;
 const SEAL_EVERY_MS: u64 = 10_000;
+const EVENT_PAD_MS: u64 = 30_000;
 
 struct Running {
     camera: CameraConfig,
@@ -39,14 +40,25 @@ fn reap(config: &Config, shared: &Mutex<Shared>) {
             let _ = catalog.insert(segment);
         }
     }
+    let overrides: BTreeMap<String, u64> = config
+        .cameras
+        .iter()
+        .filter_map(|c| c.continuous_ms.map(|ms| (c.camera.clone(), ms)))
+        .collect();
     let policy = Policy {
         continuous_ms: config.continuous_ms,
-        event_ms: config.continuous_ms,
+        event_ms: config.event_ms,
         quota_bytes: config.quota_bytes,
-        event_pad_ms: 0,
-        continuous_overrides: BTreeMap::new(),
+        event_pad_ms: EVENT_PAD_MS,
+        continuous_overrides: overrides,
     };
-    let plan = nuxiva_nvr_core::plan(&catalog, &policy, &[], now);
+    let times = config
+        .events_file
+        .as_deref()
+        .map(|p| events::load(Path::new(p)))
+        .unwrap_or_default();
+    let plan = nuxiva_nvr_core::plan(&catalog, &policy, &times, now);
+    let _ = mark::promote(root, &plan.promote);
     let victims: Vec<(String, String)> = plan
         .expire
         .iter()

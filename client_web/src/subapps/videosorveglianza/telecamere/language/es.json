@@ -35,6 +35,7 @@
     "delete_confirm": "¿Seguro que desea eliminar esta cámara?",
     "refresh": "Actualizar Flujos",
     "empty": "No hay cámaras configuradas.",
-    "empty_sources": "No se detectaron fuentes de video en vivo."
+    "empty_sources": "No se detectaron fuentes de video en vivo.",
+    "open_settings": "Abrir ajustes de {name}"
   }
 }

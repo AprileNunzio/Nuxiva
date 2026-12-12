@@ -35,6 +35,7 @@
     "delete_confirm": "Voulez-vous vraiment supprimer cette caméra ?",
     "refresh": "Actualiser les Flux",
     "empty": "Aucune caméra configurée.",
-    "empty_sources": "Aucune source vidéo en direct détectée."
+    "empty_sources": "Aucune source vidéo en direct détectée.",
+    "open_settings": "Ouvrir les réglages de {name}"
   }
 }

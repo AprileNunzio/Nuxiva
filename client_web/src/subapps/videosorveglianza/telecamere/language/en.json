@@ -35,6 +35,7 @@
     "delete_confirm": "Are you sure you want to remove this camera?",
     "refresh": "Refresh Feeds",
     "empty": "No cameras configured.",
-    "empty_sources": "No live camera feeds detected."
+    "empty_sources": "No live camera feeds detected.",
+    "open_settings": "Open settings of {name}"
   }
 }

@@ -4,7 +4,7 @@ import { useScopedI18n } from '../../../shared/i18n/useScopedI18n';
 import { fetchCameras, fetchSources, patchCamera, deleteCamera } from './api';
 import { AddCameraWizard } from './wizard/AddCameraWizard';
 import { AlarmPanel } from './alarm/AlarmPanel';
-import { ZonesSection } from './zones/ZonesSection';
+import { CameraDetail } from './detail/CameraDetail';
 import { Snapshot } from './components/Snapshot';
 import type { CameraRow, CameraSource } from './types';
 
@@ -15,6 +15,7 @@ export function View() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [showAdd, setShowAdd] = useState(false);
+  const [openId, setOpenId] = useState('');
 
   const loadData = useCallback(async () => {
     const [camerasData, sourcesData] = await Promise.all([
@@ -168,7 +169,6 @@ export function View() {
 
       <AlarmPanel cameras={cameras} />
 
-      <ZonesSection feeds={liveFeeds} />
 
       <section className="mb-8 flex flex-col gap-3">
         <div className="flex items-center gap-2">
@@ -184,14 +184,21 @@ export function View() {
         ) : (
           <div className="os-tiles [--tile-min:16rem]">
             {liveFeeds.map((feed) => (
-              <Snapshot
+              <button
                 key={feed.id}
-                sourceId={feed.id}
-                name={feed.name}
-                offlineLabel={t('offline')}
-                liveLabel={t('live_label')}
-                isRecording={feed.isRecording}
-              />
+                type="button"
+                onClick={() => setOpenId(feed.id)}
+                aria-label={t('open_settings', { name: feed.name })}
+                className="block rounded-2xl text-left outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <Snapshot
+                  sourceId={feed.id}
+                  name={feed.name}
+                  offlineLabel={t('offline')}
+                  liveLabel={t('live_label')}
+                  isRecording={feed.isRecording}
+                />
+              </button>
             ))}
           </div>
         )}
@@ -277,6 +284,14 @@ export function View() {
           </div>
         )}
       </section>
+
+      {openId && (
+        <CameraDetail
+          sourceId={openId}
+          name={liveFeeds.find((f) => f.id === openId)?.name ?? openId}
+          onClose={() => setOpenId('')}
+        />
+      )}
     </div>
   );
 }

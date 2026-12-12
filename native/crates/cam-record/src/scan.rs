@@ -25,18 +25,22 @@ pub fn camera_segments(
         Err(_) => return Err(RecordError::Io),
     };
     let duration_ms = u64::from(segment_s).saturating_mul(1000);
+    let names: Vec<String> = entries
+        .take(MAX_FILES)
+        .filter_map(Result::ok)
+        .filter_map(|e| e.file_name().into_string().ok())
+        .collect();
+    let marked: std::collections::BTreeSet<&str> =
+        names.iter().filter_map(|n| n.strip_suffix(".ev")).collect();
     let mut out = Vec::new();
-    for entry in entries.take(MAX_FILES).filter_map(Result::ok) {
-        let Ok(meta) = fs::symlink_metadata(entry.path()) else {
+    for name in &names {
+        let entry = dir.join(name);
+        let Ok(meta) = fs::symlink_metadata(&entry) else {
             continue;
         };
         if !meta.is_file() {
             continue;
         }
-        let name = entry.file_name();
-        let Some(name) = name.to_str() else {
-            continue;
-        };
         let Some(stem) = name
             .strip_suffix(".mp4")
             .or_else(|| name.strip_suffix(".nvx"))
@@ -55,7 +59,11 @@ pub fn camera_segments(
             start_ms,
             duration_ms: u32::try_from(duration_ms).unwrap_or(u32::MAX),
             bytes: meta.len(),
-            tier: Tier::Continuous,
+            tier: if marked.contains(stem) {
+                Tier::Event
+            } else {
+                Tier::Continuous
+            },
             audio,
             video: true,
         });

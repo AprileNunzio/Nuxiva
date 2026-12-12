@@ -1,10 +1,12 @@
+import asyncio
+
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import FileResponse
 
 from access import require_admin
 from state import store
 
-from agenti.cameras import captures, controls, discovery, events, options, presets, probe, unified
+from agenti.cameras import captures, controls, discovery, events, options, presets, probe, profile, unified
 from agenti.cameras.api_shared import source_of
 
 router = APIRouter()
@@ -67,6 +69,23 @@ async def event_list(source: str = "", _: str = Depends(require_admin)):
 async def event_clear(_: str = Depends(require_admin)):
     events.clear()
     return {"ok": True}
+
+
+@router.get("/api/cameras/source/{source_id}/profile")
+async def get_profile(source_id: str, _: str = Depends(require_admin)):
+    source_of(source_id)
+    return await asyncio.to_thread(guard, lambda: profile.read(source_id))
+
+
+@router.put("/api/cameras/source/{source_id}/profile")
+async def put_profile(source_id: str, request: Request, user: str = Depends(require_admin)):
+    source_of(source_id)
+    body = await request.json()
+    if not isinstance(body, dict):
+        raise HTTPException(400, "cam.profile.invalid")
+    result = await asyncio.to_thread(guard, lambda: profile.write(source_id, body))
+    store.event("INFO", f"Impostazioni di {source_id} aggiornate da {user}", "cameras")
+    return result
 
 
 @router.get("/api/cameras/source/{source_id}/options")

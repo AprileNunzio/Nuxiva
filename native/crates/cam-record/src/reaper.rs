@@ -20,6 +20,7 @@ pub fn remove(root: &Path, camera: &str, id: &str) -> Result<bool, RecordError> 
             return Err(RecordError::Path);
         }
         fs::remove_file(&path).map_err(|_| RecordError::Io)?;
+        let _ = fs::remove_file(root.join(camera).join(format!("{id}.ev")));
         return Ok(true);
     }
     Ok(false)

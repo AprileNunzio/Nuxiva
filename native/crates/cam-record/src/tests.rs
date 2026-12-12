@@ -211,3 +211,57 @@ fn masks_force_reencode_and_are_validated() {
     s.masks = vec![[0, 0, 0, 10]];
     assert_eq!(s.validate(), Err(RecordError::Camera));
 }
+
+#[test]
+fn events_promote_marked_segments_and_survive_continuous_expiry() {
+    let dir = temp("events");
+    let camera_dir = dir.join("cam1");
+    fs::create_dir_all(&camera_dir).unwrap_or_default();
+    for stem in ["20260101-000000", "20260101-000100", "20260101-000200"] {
+        fs::write(camera_dir.join(format!("{stem}.mp4")), [1u8; 64]).unwrap_or_default();
+    }
+    let base = stamp::parse("20260101-000000").unwrap_or(0);
+    let now = base + 3_600_000;
+    let mut catalog = Catalog::new();
+    for s in scan::camera_segments(&dir, "cam1", 60, false, now).unwrap_or_default() {
+        let _ = catalog.insert(s);
+    }
+    let policy = Policy {
+        continuous_ms: 600_000,
+        event_ms: 86_400_000,
+        quota_bytes: 0,
+        event_pad_ms: 5_000,
+        continuous_overrides: std::collections::BTreeMap::new(),
+    };
+    let times = vec![("cam1".to_owned(), base + 70_000)];
+    let plan = nuxiva_nvr_core::plan(&catalog, &policy, &times, now);
+    assert_eq!(plan.promote.len(), 1);
+    assert_eq!(crate::mark::promote(&dir, &plan.promote), 1);
+    let again = scan::camera_segments(&dir, "cam1", 60, false, now).unwrap_or_default();
+    assert_eq!(
+        again
+            .iter()
+            .filter(|s| s.tier == nuxiva_nvr_core::Tier::Event)
+            .count(),
+        1
+    );
+    let mut catalog = Catalog::new();
+    for s in again {
+        let _ = catalog.insert(s);
+    }
+    let second = nuxiva_nvr_core::plan(&catalog, &policy, &[], now);
+    assert_eq!(second.expire.len(), 2);
+    assert_eq!(reaper::apply(&dir, &second.expire), 2);
+    assert!(camera_dir.join("20260101-000100.mp4").exists());
+}
+
+#[test]
+fn events_file_is_validated() {
+    let dir = temp("evfile");
+    let path = dir.join("events.json");
+    fs::write(&path, r#"{"cam1":[1,2],"../x":[3]}"#).unwrap_or_default();
+    let loaded = crate::events::load(&path);
+    assert_eq!(loaded.len(), 2);
+    fs::write(&path, "nope").unwrap_or_default();
+    assert!(crate::events::load(&path).is_empty());
+}

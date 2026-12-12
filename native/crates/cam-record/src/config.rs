@@ -8,6 +8,11 @@ use crate::error::RecordError;
 
 const MAX_CONFIG: u64 = 1_048_576;
 const MAX_CAMERAS: usize = 128;
+const DEFAULT_EVENT_MS: u64 = 30 * 24 * 3_600_000;
+
+const fn default_event_ms() -> u64 {
+    DEFAULT_EVENT_MS
+}
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -18,6 +23,8 @@ pub struct CameraConfig {
     pub audio: bool,
     #[serde(default)]
     pub masks: Vec<[u16; 4]>,
+    #[serde(default)]
+    pub continuous_ms: Option<u64>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -29,6 +36,10 @@ pub struct Config {
     pub segment_s: u32,
     #[serde(default)]
     pub key_file: Option<String>,
+    #[serde(default)]
+    pub events_file: Option<String>,
+    #[serde(default = "default_event_ms")]
+    pub event_ms: u64,
     pub quota_bytes: u64,
     pub continuous_ms: u64,
     pub cameras: Vec<CameraConfig>,
@@ -56,10 +67,10 @@ impl Config {
         {
             return Err(RecordError::Path);
         }
-        if self
-            .key_file
-            .as_ref()
-            .is_some_and(|k| !k.starts_with('/') || k.contains(".."))
+        if [&self.key_file, &self.events_file]
+            .into_iter()
+            .flatten()
+            .any(|k| !k.starts_with('/') || k.contains(".."))
         {
             return Err(RecordError::Path);
         }

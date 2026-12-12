@@ -35,6 +35,7 @@
     "delete_confirm": "Sei sicuro di voler rimuovere questa telecamera?",
     "refresh": "Aggiorna Flussi",
     "empty": "Nessuna telecamera configurata.",
-    "empty_sources": "Nessuna sorgente video live rilevata."
+    "empty_sources": "Nessuna sorgente video live rilevata.",
+    "open_settings": "Apri le impostazioni di {name}"
   }
 }

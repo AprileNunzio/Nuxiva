@@ -9,7 +9,7 @@ from state import store
 CAM_DIR = STATE_DIR / "cameras"
 REGISTRY = SealedFile(CAM_DIR / "registry.vault", ETC_DIR / "cameras.key")
 KINDS = ("webcam", "rtsp", "rtsps", "onvif", "hikvision")
-RETENTIONS = (5, 15, 60)
+RETENTIONS = (5, 15, 60, 240, 1440, 4320, 10080, 43200)
 _URL_RE = re.compile(r"^(?:rtsp|rtsps|http|https)://[^\s]{3,300}$", re.I)
 _DEV_RE = re.compile(r"^(?:/dev/video\d+|\d+)$")
 _DEVICE_RE = re.compile(r"^[0-9A-Za-z\-]{1,8}:[0-9A-Za-z\-]{1,8}@[\w.:\-]{1,80}$")

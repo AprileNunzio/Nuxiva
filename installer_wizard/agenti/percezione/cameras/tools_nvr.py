@@ -6,6 +6,7 @@ from agenti.brain import sight
 from agenti.brain.llm import BrainUnavailable
 from agenti.cameras import diary, live, nvr_engine, options, ptz_native, scene
 from agenti.cameras.ptz import ptz
+from agenti.cameras import cameras as cameras_module
 from agenti.cameras.cameras import cameras
 from agenti.agent.tools_cameras import pick
 
@@ -72,11 +73,11 @@ async def camera_recording(name: str = "", on="true") -> str:
     return f"registrazione {'attivata' if state else 'fermata'} su {cam['name']}"
 
 
-@nvr("camera_retention", "imposta per quanti minuti conservare le registrazioni di una telecamera (5, 15 o 60)", {"name": "nome della telecamera", "minutes": "5, 15 o 60"})
+@nvr("camera_retention", "imposta per quanti minuti conservare le registrazioni continue di una telecamera (5, 15, 60, 240, 1440, 4320, 10080 o 43200)", {"name": "nome della telecamera", "minutes": "minuti di conservazione"})
 async def camera_retention(name: str = "", minutes: int = 15) -> str:
     cam = registered(name)
-    if int(minutes) not in (5, 15, 60):
-        raise ValueError("scegli 5, 15 o 60 minuti")
+    if int(minutes) not in cameras_module.RETENTIONS:
+        raise ValueError("scegli tra " + ", ".join(str(m) for m in cameras_module.RETENTIONS) + " minuti")
     cameras.update(cam["id"], {"retention_min": int(minutes)})
     return f"{cam['name']}: conservazione {int(minutes)} minuti"
 
@@ -230,6 +231,48 @@ async def camera_tune(name: str = "", solo_anteprima="false") -> str:
     lines = [f"- flusso {p}: " + ", ".join(f"{k}={v}" for k, v in c.items()) for p, c in data["changes"].items()]
     done = "anteprima, nulla è stato modificato" if not data["applied"] else "applicate: " + str(sum(1 for a in data["applied"] if "error" not in a)) + " su " + str(len(data["applied"]))
     return f"{row['name']} ({done})\n" + "\n".join(lines)
+
+
+SETTINGS = {
+    "modalita": ("record_mode", {"eventi": "events", "evento": "events", "continua": "continuous", "continuo": "continuous"}),
+    "movimento": ("motion", None),
+    "ascolto_pianto": ("listen", None),
+    "trascrizione_video": ("diary", None),
+    "trascrizione_audio": ("audio_transcript", None),
+    "apertura_widget": ("auto_widget", None),
+    "foto_al_movimento": ("photo_on_motion", None),
+    "sensibilita": ("sensitivity", "int"),
+}
+
+
+@nvr("camera_config", "cambia un'impostazione di una telecamera: modalita (eventi o continua), movimento, ascolto_pianto, trascrizione_video, trascrizione_audio, apertura_widget, foto_al_movimento, sensibilita (1-10), audio (registrare l'audio), rilevatore_<tipo> per accendere o spegnere un rilevatore",
+     {"name": "nome della telecamera", "setting": "impostazione da cambiare", "value": "eventi, continua, true, false oppure un numero"})
+async def camera_config(name: str = "", setting: str = "", value="true") -> str:
+    from agenti.cameras import profile
+    row = pick(name, live.listing())
+    key = str(setting).strip().lower()
+    word = str(value).strip().lower()
+    flag = word not in ("false", "no", "off", "0", "spento", "spenta")
+    if key == "audio":
+        body = {"audio": {"record": flag}}
+    elif key.startswith("rilevatore_") and key[11:] in options.DETECTORS:
+        current = set(options.get(row["id"])["detectors"])
+        current.add(key[11:]) if flag else current.discard(key[11:])
+        body = {"options": {"detectors": sorted(current)}}
+    elif key in SETTINGS:
+        field, mapping = SETTINGS[key]
+        if mapping == "int":
+            body = {"options": {field: int(word)}}
+        elif mapping:
+            if word not in mapping:
+                raise ValueError("valore non valido: " + ", ".join(sorted(set(mapping))))
+            body = {"options": {field: mapping[word]}}
+        else:
+            body = {"options": {field: flag}}
+    else:
+        raise ValueError("impostazione non valida: " + ", ".join([*SETTINGS, "audio", "rilevatore_<tipo>"]))
+    await asyncio.to_thread(profile.write, row["id"], body)
+    return f"{row['name']}: {key} impostato su {word}"
 
 
 @nvr("camera_diary", "cerca nel diario di ciò che le telecamere hanno visto, trascritto a ogni evento (per esempio chi è passato, quali auto, che targa, un pacco)",

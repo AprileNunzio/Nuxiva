@@ -375,6 +375,38 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "camera_config",
+   "version": 1,
+   "origin": "local",
+   "summary": "Change a camera setting such as recording mode, audio, transcription, motion or a detector.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "setting",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "value",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

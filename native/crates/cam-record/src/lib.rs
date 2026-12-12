@@ -5,6 +5,8 @@ pub mod command;
 pub mod config;
 pub mod daemon;
 pub mod error;
+pub mod events;
+pub mod mark;
 pub mod reaper;
 pub mod scan;
 pub mod seal;

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "title": {
+    "it": "Telecamere: scheda completa di impostazioni per ogni telecamera",
+    "en": "Cameras: full settings panel for every camera",
+    "fr": "Caméras : fiche complète de réglages pour chaque caméra",
+    "es": "Cámaras: ficha completa de ajustes para cada cámara"
+  },
+  "features": [
+    {
+      "it": "Toccando una telecamera si apre una scheda con sette sezioni: generale, registrazione, audio e trascrizione, rilevamento, immagine, zone e avanzate.",
+      "en": "Tapping a camera opens a panel with seven sections: general, recording, audio and transcript, detection, image, zones and advanced.",
+      "fr": "Toucher une caméra ouvre une fiche à sept sections : général, enregistrement, audio et transcription, détection, image, zones et avancé.",
+      "es": "Al tocar una cámara se abre una ficha con siete secciones: general, grabación, audio y transcripción, detección, imagen, zonas y avanzado."
+    },
+    {
+      "it": "Per ogni telecamera si sceglie se registrare su evento o in continuo, quanto conservare, se registrare l'audio, se trascrivere video e audio e quali rilevatori tenere accesi.",
+      "en": "For each camera you choose event or continuous recording, how long to keep it, whether to record audio, whether to transcribe video and audio, and which detectors stay on.",
+      "fr": "Pour chaque caméra on choisit l'enregistrement sur événement ou continu, la durée de conservation, l'audio, la transcription vidéo et audio et les détecteurs actifs.",
+      "es": "Para cada cámara se elige grabación por evento o continua, cuánto conservar, si grabar audio, si transcribir vídeo y audio y qué detectores mantener activos."
+    },
+    {
+      "it": "Le stesse impostazioni si cambiano a voce o in chat, e la conservazione arriva fino a 30 giorni.",
+      "en": "The same settings can be changed by voice or chat, and retention goes up to 30 days.",
+      "fr": "Les mêmes réglages se changent à la voix ou par chat, et la conservation va jusqu'à 30 jours.",
+      "es": "Los mismos ajustes se cambian por voz o chat, y la conservación llega hasta 30 días."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Nel motore nativo gli eventi ora fanno conservare a lungo i filmati vicini, mentre il resto si cancella dopo l'archivio breve scelto.",
+      "en": "In the native engine, events now keep nearby footage for a long time, while the rest is deleted after the chosen short buffer.",
+      "fr": "Dans le moteur natif, les événements conservent désormais longtemps les vidéos voisines, le reste étant supprimé après le tampon court choisi.",
+      "es": "En el motor nativo, los eventos ahora conservan mucho tiempo los vídeos cercanos y el resto se borra tras el búfer corto elegido."
+    }
+  ]
+}

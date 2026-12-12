@@ -11,8 +11,12 @@ FILTERS = {90: ["transpose=1"], 180: ["hflip", "vflip"], 270: ["transpose=2"]}
 WIDTHS = (0, 320, 480, 640, 960, 1280, 1920)
 MAX_CONTROLS = 24
 MAX_MASKS = 16
+DETECTORS = ("motion", "person", "face", "vehicle", "plate", "animal", "package", "object", "sound", "fall", "cry", "covered", "visitor", "parked")
+RECORD_MODES = ("events", "continuous")
+BUFFERS = (15, 30, 60, 120, 240, 720)
 DEFAULTS = {"alias": "", "room": "", "rotate": 0, "mirror": False, "fps": 0, "width": 0, "motion": True, "sensitivity": 5, "photo_on_motion": False,
-            "hidden": False, "favorite": False, "order": 0, "controls": {}, "visitor_zone": [], "gate_zone": [], "auto_widget": True, "diary": True, "privacy_masks": [], "listen": True}
+            "hidden": False, "favorite": False, "order": 0, "controls": {}, "visitor_zone": [], "gate_zone": [], "auto_widget": True, "diary": True, "privacy_masks": [], "listen": True,
+            "record_mode": "events", "buffer_min": 120, "audio_transcript": True, "detectors": list(DETECTORS)}
 
 
 def text(value, limit: int) -> str:
@@ -74,6 +78,14 @@ def masks_of(value, base: list) -> list:
     return out
 
 
+def detectors_of(value, base: list) -> list:
+    if value is None:
+        return list(base)
+    if not isinstance(value, list):
+        return list(base)
+    return [d for d in DETECTORS if d in value]
+
+
 def validate(body: dict, base: dict | None = None) -> dict:
     base = {**DEFAULTS, **(base or {})}
     rotate = whole(body.get("rotate", base["rotate"]), 0, 270, 0)
@@ -88,7 +100,11 @@ def validate(body: dict, base: dict | None = None) -> dict:
             "order": whole(body.get("order", base["order"]), 0, 999, 0), "controls": controls_of(body.get("controls"), base["controls"]),
             "visitor_zone": zone_of(body.get("visitor_zone"), base["visitor_zone"]), "gate_zone": zone_of(body.get("gate_zone"), base["gate_zone"]),
             "auto_widget": bool(body.get("auto_widget", base["auto_widget"])), "diary": bool(body.get("diary", base["diary"])),
-            "privacy_masks": masks_of(body.get("privacy_masks"), base["privacy_masks"]), "listen": bool(body.get("listen", base["listen"]))}
+            "privacy_masks": masks_of(body.get("privacy_masks"), base["privacy_masks"]), "listen": bool(body.get("listen", base["listen"])),
+            "record_mode": body.get("record_mode", base["record_mode"]) if body.get("record_mode", base["record_mode"]) in RECORD_MODES else "events",
+            "buffer_min": whole(body.get("buffer_min", base["buffer_min"]), 15, 720, 120),
+            "audio_transcript": bool(body.get("audio_transcript", base["audio_transcript"])),
+            "detectors": detectors_of(body.get("detectors"), base["detectors"])}
 
 
 def read() -> dict:
