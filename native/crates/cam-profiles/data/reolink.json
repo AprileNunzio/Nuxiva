@@ -1,0 +1,1 @@
+{"id":"reolink","label":"Reolink","aliases":["reolink"],"banners":["reolink"],"ports":[554],"paths":[{"role":"main","path":"/h264Preview_{ch2}_main"},{"role":"sub","path":"/h264Preview_{ch2}_sub"},{"role":"main","path":"/Preview_{ch2}_main"},{"role":"sub","path":"/Preview_{ch2}_sub"}]}

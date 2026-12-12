@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "title": {
+    "it": "Aggiungi una telecamera con una procedura guidata",
+    "en": "Add a camera with a guided wizard",
+    "fr": "Ajoutez une caméra avec un assistant guidé",
+    "es": "Añade una cámara con un asistente guiado"
+  },
+  "features": [
+    {
+      "it": "Inserisci IP, utente e password: Nuxiva trova da solo i flussi della telecamera, anche quello leggero per l'anteprima, e li verifica.",
+      "en": "Enter IP, user and password: Nuxiva finds the camera streams by itself, including the light preview stream, and verifies them.",
+      "fr": "Saisissez IP, utilisateur et mot de passe : Nuxiva trouve seul les flux de la caméra, y compris le flux léger d'aperçu, et les vérifie.",
+      "es": "Introduce IP, usuario y contraseña: Nuxiva encuentra los flujos de la cámara, incluido el ligero de vista previa, y los verifica."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Il controllo PTZ ora segnala gli errori reali e non invia più la password in chiaro; gli indirizzi della rete locale della macchina non sono più raggiungibili dalle telecamere.",
+      "en": "PTZ control now reports real errors and no longer sends the password in clear text; the machine's own loopback addresses can no longer be targeted as cameras.",
+      "fr": "Le contrôle PTZ signale les vraies erreurs et n'envoie plus le mot de passe en clair ; les adresses de bouclage de la machine ne peuvent plus servir de caméras.",
+      "es": "El control PTZ informa de los errores reales y ya no envía la contraseña en claro; las direcciones de bucle local de la máquina ya no pueden usarse como cámaras."
+    }
+  ]
+}

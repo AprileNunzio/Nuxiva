@@ -1,0 +1,1 @@
+{"id":"wyze","label":"Wyze (firmware RTSP)","aliases":["wyze"],"banners":["wyze"],"ports":[554],"paths":[{"role":"main","path":"/live"}]}

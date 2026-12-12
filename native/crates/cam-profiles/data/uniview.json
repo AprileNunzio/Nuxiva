@@ -1,0 +1,1 @@
+{"id":"uniview","label":"Uniview","aliases":["uniview","unv"],"banners":["uniview","unv"],"ports":[554],"paths":[{"role":"main","path":"/media/video1"},{"role":"sub","path":"/media/video2"},{"role":"main","path":"/unicast/c{ch}/s0/live"},{"role":"sub","path":"/unicast/c{ch}/s1/live"}]}

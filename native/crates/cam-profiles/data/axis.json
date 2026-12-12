@@ -1,0 +1,1 @@
+{"id":"axis","label":"Axis","aliases":["axis"],"banners":["axis"],"ports":[554],"paths":[{"role":"main","path":"/axis-media/media.amp?camera={ch}"},{"role":"sub","path":"/axis-media/media.amp?camera={ch}&resolution=640x360"}]}

@@ -111,7 +111,7 @@ class NvrAiPtzTest(unittest.TestCase):
             res = ptz.move("cam_ip", 0.5, -0.2)
             self.assertTrue(res["ok"])
             self.assertEqual(res["type"], "onvif")
-            self.assertEqual(sent.call_args[0][0].full_url, "http://192.168.1.100:554/onvif/ptz_service")
+            self.assertEqual(sent.call_args[0][0].full_url, "http://192.168.1.100:80/onvif/ptz_service")
             preset_res = ptz.goto_preset("cam_ip", "home")
             self.assertTrue(preset_res["ok"])
             track_res = ptz.track("cam_ip", [0.1, 0.5, 0.2, 0.4])

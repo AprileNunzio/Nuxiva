@@ -1,0 +1,1 @@
+{"id":"dahua","label":"Dahua / Amcrest / Imou","aliases":["dahua","amcrest","imou","lorex"],"banners":["dahua","amcrest","dh-"],"ports":[554],"paths":[{"role":"main","path":"/cam/realmonitor?channel={ch}&subtype=0"},{"role":"sub","path":"/cam/realmonitor?channel={ch}&subtype=1"}]}

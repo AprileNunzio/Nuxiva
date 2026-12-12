@@ -1,7 +1,8 @@
-import React, { useState, useEffect, useCallback, FormEvent } from 'react';
-import { Video, Plus, Trash2, Radio, RefreshCw, Shield, Camera, Check, X } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Video, Plus, Trash2, Radio, RefreshCw, Shield, Camera } from 'lucide-react';
 import { useScopedI18n } from '../../../shared/i18n/useScopedI18n';
-import { fetchCameras, fetchSources, addCamera, patchCamera, deleteCamera } from './api';
+import { fetchCameras, fetchSources, patchCamera, deleteCamera } from './api';
+import { AddCameraWizard } from './wizard/AddCameraWizard';
 import { Snapshot } from './components/Snapshot';
 import type { CameraRow, CameraSource } from './types';
 
@@ -9,18 +10,9 @@ export function View() {
   const { t } = useScopedI18n('subapps/videosorveglianza/telecamere');
   const [cameras, setCameras] = useState<CameraRow[]>([]);
   const [sources, setSources] = useState<CameraSource[]>([]);
-  const [kinds, setKinds] = useState<string[]>(['webcam', 'rtsp', 'rtsps', 'onvif', 'hikvision']);
-  const [retentions, setRetentions] = useState<number[]>([5, 15, 60]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [showAdd, setShowAdd] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-
-  const [name, setName] = useState('');
-  const [kind, setKind] = useState('rtsp');
-  const [url, setUrl] = useState('');
-  const [previewUrl, setPreviewUrl] = useState('');
-  const [retention, setRetention] = useState(5);
 
   const loadData = useCallback(async () => {
     const [camerasData, sourcesData] = await Promise.all([
@@ -28,8 +20,6 @@ export function View() {
       fetchSources(),
     ]);
     setCameras([...camerasData.cameras]);
-    if (camerasData.kinds.length > 0) setKinds([...camerasData.kinds]);
-    if (camerasData.retentions.length > 0) setRetentions([...camerasData.retentions]);
     setSources([...sourcesData]);
     setLoading(false);
     setRefreshing(false);
@@ -42,30 +32,6 @@ export function View() {
   const handleRefresh = () => {
     setRefreshing(true);
     loadData();
-  };
-
-  const handleAddSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!name.trim()) return;
-    if (kind !== 'webcam' && !url.trim()) return;
-
-    setSubmitting(true);
-    const created = await addCamera({
-      name: name.trim(),
-      kind,
-      url: url.trim(),
-      preview_url: previewUrl.trim(),
-      retention_min: retention,
-    });
-
-    if (created) {
-      setName('');
-      setUrl('');
-      setPreviewUrl('');
-      setShowAdd(false);
-      await loadData();
-    }
-    setSubmitting(false);
   };
 
   const handleToggle = async (id: string, field: 'enabled' | 'record' | 'consent', currentValue: boolean) => {
@@ -90,7 +56,6 @@ export function View() {
 
   const activeCount = cameras.filter((c) => c.enabled).length;
   const recordingCount = cameras.filter((c) => c.recording).length;
-  const needsUrl = kind !== 'webcam';
 
   const liveFeeds = React.useMemo(() => {
     const seenIds = new Set<string>();
@@ -190,121 +155,13 @@ export function View() {
       </section>
 
       {showAdd && (
-        <section className="mb-6 rounded-2xl border border-primary/30 bg-surface-container p-5 shadow-md">
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-sm font-bold text-on-surface">{t('add_title')}</h2>
-            <button
-              type="button"
-              onClick={() => setShowAdd(false)}
-              className="rounded-lg p-1 text-on-surface-variant hover:bg-surface-container-high"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-
-          <form onSubmit={handleAddSubmit} className="flex flex-col gap-4">
-            <div className="os-tiles [--tile-min:14rem]">
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-on-surface-variant">
-                  {t('field_name')}
-                </label>
-                <input
-                  type="text"
-                  maxLength={60}
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Front Porch RTSP"
-                  className="w-full rounded-xl border border-outline-variant bg-surface-container-high px-3 py-2 text-xs text-on-surface outline-none focus:border-primary"
-                />
-              </div>
-
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-on-surface-variant">
-                  {t('field_kind')}
-                </label>
-                <select
-                  value={kind}
-                  onChange={(e) => setKind(e.target.value)}
-                  className="w-full rounded-xl border border-outline-variant bg-surface-container-high px-3 py-2 text-xs text-on-surface outline-none focus:border-primary"
-                >
-                  {kinds.map((k) => (
-                    <option key={k} value={k}>
-                      {k.toUpperCase()}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-on-surface-variant">
-                  {needsUrl ? t('field_url') : t('field_device')}
-                </label>
-                <input
-                  type="text"
-                  required={needsUrl}
-                  value={url}
-                  onChange={(e) => setUrl(e.target.value)}
-                  placeholder={needsUrl ? (kind === 'rtsps' ? `rtsps:${String.fromCharCode(47, 47)}` : `rtsp:${String.fromCharCode(47, 47)}`) : '0'}
-                  className="w-full rounded-xl border border-outline-variant bg-surface-container-high px-3 py-2 text-xs text-on-surface outline-none focus:border-primary"
-                />
-              </div>
-
-              {needsUrl && (
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-on-surface-variant">
-                    {t('field_preview_url')}
-                  </label>
-                  <input
-                    type="text"
-                    value={previewUrl}
-                    onChange={(e) => setPreviewUrl(e.target.value)}
-                    autoComplete="off"
-                    className="w-full rounded-xl border border-outline-variant bg-surface-container-high px-3 py-2 text-xs text-on-surface outline-none focus:border-primary"
-                  />
-                  <p className="mt-1 text-[11px] text-on-surface-variant">{t('field_preview_hint')}</p>
-                </div>
-              )}
-
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-on-surface-variant">
-                  {t('field_retention')}
-                </label>
-                <select
-                  value={retention}
-                  onChange={(e) => setRetention(Number(e.target.value))}
-                  className="w-full rounded-xl border border-outline-variant bg-surface-container-high px-3 py-2 text-xs text-on-surface outline-none focus:border-primary"
-                >
-                  {retentions.map((m) => (
-                    <option key={m} value={m}>
-                      {t('minutes', { n: m })}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            <p className="text-[11px] text-on-surface-variant">{t('consent_note')}</p>
-
-            <div className="flex justify-end gap-2 pt-2">
-              <button
-                type="button"
-                onClick={() => setShowAdd(false)}
-                className="rounded-xl border border-outline-variant px-4 py-2 text-xs font-semibold text-on-surface hover:bg-surface-container-high"
-              >
-                {t('cancel')}
-              </button>
-              <button
-                type="submit"
-                disabled={submitting}
-                className="flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-on-primary shadow-sm hover:opacity-90 disabled:opacity-50"
-              >
-                <Check className="h-3.5 w-3.5" />
-                <span>{t('save')}</span>
-              </button>
-            </div>
-          </form>
-        </section>
+        <AddCameraWizard
+          onClose={() => setShowAdd(false)}
+          onDone={() => {
+            setShowAdd(false);
+            void loadData();
+          }}
+        />
       )}
 
       <section className="mb-8 flex flex-col gap-3">

@@ -1,0 +1,1 @@
+{"id":"ezviz","label":"Ezviz","aliases":["ezviz"],"banners":["ezviz"],"ports":[554],"paths":[{"role":"main","path":"/h264/ch{ch}/main/av_stream"},{"role":"sub","path":"/h264/ch{ch}/sub/av_stream"}]}

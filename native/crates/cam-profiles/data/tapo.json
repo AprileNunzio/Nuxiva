@@ -1,0 +1,1 @@
+{"id":"tapo","label":"TP-Link Tapo / Vigi","aliases":["tp-link","tapo","vigi"],"banners":["tp-link","tapo"],"ports":[554],"paths":[{"role":"main","path":"/stream1"},{"role":"sub","path":"/stream2"}]}

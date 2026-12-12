@@ -1,0 +1,28 @@
+[package]
+name = "nuxiva-cam-discover"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "nuxiva-cam-discover"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+nuxiva-cam-proto = { path = "../cam-proto" }
+nuxiva-cam-net = { path = "../cam-net" }
+nuxiva-cam-onvif = { path = "../cam-onvif" }
+nuxiva-cam-profiles = { path = "../cam-profiles" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+getrandom = "0.3"
+
+[dev-dependencies]
+nuxiva-cam-sim = { path = "../cam-sim" }
+nuxiva-cam-net = { path = "../cam-net", features = ["loopback-tests"] }

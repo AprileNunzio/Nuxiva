@@ -11,7 +11,7 @@ def private_address(value: str) -> bool:
         ip = ipaddress.ip_address(value.split("%")[0])
     except ValueError:
         return False
-    return ip.is_private or ip.is_loopback or ip.is_link_local
+    return ip.is_private and not (ip.is_loopback or ip.is_link_local or ip.is_unspecified or ip.is_multicast)
 
 
 def private_host(host: str) -> bool:

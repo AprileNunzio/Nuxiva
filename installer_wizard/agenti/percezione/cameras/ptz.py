@@ -2,9 +2,10 @@ import asyncio
 import logging
 import re
 import urllib.request
+from urllib.parse import unquote
 
 from agenti.cameras.cameras import cameras
-from agenti.cameras import controls
+from agenti.cameras import controls, netguard, ptz_auth
 
 log = logging.getLogger("nuxiva.cameras.ptz")
 ONVIF_PTZ_ACTION = "http://www.onvif.org/ver20/ptz/wsdl"
@@ -94,12 +95,13 @@ class PtzController:
     def _send_network_ptz(self, cam: dict, pan: float, tilt: float, zoom: float, speed: float) -> dict:
         url = str(cam.get("url") or "")
         m = re.match(r"^(?:rtsp|rtsps|http|https)://(?:([^:@]+):([^@]+)@)?([^:/]+)(?::(\d+))?", url)
-        if not m:
-            return {"ok": True, "type": "simulated", "pan": pan, "tilt": tilt}
-        user, pwd, host, port = m.group(1) or "", m.group(2) or "", m.group(3), m.group(4) or "80"
-        endpoint = f"http://{host}:{port}/onvif/ptz_service"
+        if not m or not netguard.lan_url(url):
+            return {"ok": False, "error": "ptz_unavailable"}
+        user, pwd, host = unquote(m.group(1) or ""), unquote(m.group(2) or ""), m.group(3)
+        endpoint = f"http://{host}:80/onvif/ptz_service"
+        header = ptz_auth.header(user, pwd) if user else ""
         soap_req = f"""<?xml version="1.0" encoding="utf-8"?>
-<s:Envelope xmlns:s="http://www.w3.org/2003/05/soap-envelope">
+<s:Envelope xmlns:s="http://www.w3.org/2003/05/soap-envelope">{header}
   <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
     <ContinuousMove xmlns="http://www.onvif.org/ver20/ptz/wsdl">
       <ProfileToken>Profile_1</ProfileToken>
@@ -110,17 +112,16 @@ class PtzController:
     </ContinuousMove>
   </s:Body>
 </s:Envelope>"""
+        req = urllib.request.Request(endpoint, data=soap_req.encode("utf-8"), headers={"Content-Type": "application/soap+xml; charset=utf-8"})
         try:
-            req = urllib.request.Request(endpoint, data=soap_req.encode("utf-8"), headers={"Content-Type": "application/soap+xml; charset=utf-8"})
-            if user:
-                import base64
-                auth_str = base64.b64encode(f"{user}:{pwd}".encode()).decode()
-                req.add_header("Authorization", f"Basic {auth_str}")
-            with urllib.request.urlopen(req, timeout=1.5):
-                pass
-            return {"ok": True, "type": "onvif", "pan": pan, "tilt": tilt}
-        except Exception:
-            return {"ok": True, "type": "network_sent", "pan": pan, "tilt": tilt}
+            with urllib.request.urlopen(req, timeout=1.5) as reply:
+                body = reply.read(65536).decode("utf-8", "replace")
+        except (OSError, ValueError) as exc:
+            log.warning("Comando PTZ non riuscito: %s", netguard.redact(str(exc), url))
+            return {"ok": False, "error": "ptz_failed"}
+        if "Fault" in body:
+            return {"ok": False, "error": "ptz_rejected"}
+        return {"ok": True, "type": "onvif", "pan": pan, "tilt": tilt}
 
     def stop(self, cam_id: str) -> dict:
         return self.move(cam_id, 0.0, 0.0, 0.0, 0.0)

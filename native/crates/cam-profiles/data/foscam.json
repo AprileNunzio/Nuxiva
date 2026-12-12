@@ -1,0 +1,1 @@
+{"id":"foscam","label":"Foscam","aliases":["foscam"],"banners":["foscam"],"ports":[554,88],"paths":[{"role":"main","path":"/videoMain"},{"role":"sub","path":"/videoSub"},{"role":"main","path":"/video1"},{"role":"sub","path":"/video2"}]}

@@ -1,0 +1,1 @@
+{"id":"hanwha","label":"Hanwha Vision","aliases":["hanwha","samsung","wisenet"],"banners":["hanwha","wisenet"],"ports":[554],"paths":[{"role":"main","path":"/profile1/media.smp"},{"role":"sub","path":"/profile2/media.smp"}]}

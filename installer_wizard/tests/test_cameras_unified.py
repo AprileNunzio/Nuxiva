@@ -85,7 +85,9 @@ class OptionsTest(Temp):
 class NetworkTest(unittest.TestCase):
     def test_private_hosts_only(self):
         self.assertTrue(netguard.private_address("192.168.1.5"))
-        self.assertTrue(netguard.private_address("127.0.0.1"))
+        self.assertFalse(netguard.private_address("127.0.0.1"))
+        self.assertFalse(netguard.private_address("169.254.169.254"))
+        self.assertFalse(netguard.lan_url("rtsp://127.0.0.1:554/stream"))
         self.assertFalse(netguard.private_address("8.8.8.8"))
         self.assertFalse(netguard.lan_url("rtsp://8.8.8.8/stream"))
         self.assertTrue(netguard.lan_url("rtsp://192.168.1.50:554/stream"))

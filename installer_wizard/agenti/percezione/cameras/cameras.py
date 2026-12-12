@@ -63,9 +63,11 @@ class Cameras:
         if retention not in RETENTIONS:
             retention = 5
         device_id = str(body.get("device_id", base.get("device_id", "")))
+        room = str(body.get("room", base.get("room", "")) or "")[:40]
+        brand = str(body.get("brand", base.get("brand", "")) or "")[:40]
         return {"name": name, "kind": kind, "url": url, "preview_url": preview, "node": str(body.get("node", base.get("node", "")))[:60],
                 "device_id": device_id if kind == "webcam" and _DEVICE_RE.fullmatch(device_id) else "",
-                "retention_min": retention,
+                "retention_min": retention, "room": room, "brand": brand,
                 "enabled": bool(body.get("enabled", base.get("enabled", False))),
                 "record": bool(body.get("record", base.get("record", False))),
                 "consent": bool(body.get("consent", base.get("consent", False)))}

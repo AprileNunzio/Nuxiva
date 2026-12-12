@@ -1,0 +1,1 @@
+{"id":"vivotek","label":"Vivotek","aliases":["vivotek"],"banners":["vivotek"],"ports":[554],"paths":[{"role":"main","path":"/live.sdp"},{"role":"sub","path":"/live2.sdp"}]}

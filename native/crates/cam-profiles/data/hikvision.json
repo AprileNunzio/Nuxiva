@@ -1,0 +1,1 @@
+{"id":"hikvision","label":"Hikvision","aliases":["hikvision","hik"],"banners":["hikvision","app-webs","dnvrs-webs","davinci"],"ports":[554],"paths":[{"role":"main","path":"/Streaming/Channels/{ch}01"},{"role":"sub","path":"/Streaming/Channels/{ch}02"}]}
