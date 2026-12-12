@@ -5,7 +5,7 @@ from collections.abc import Callable
 import httpx
 
 from agenti.brain.usage.ledger import usage_ledger
-from agenti.cloud.client import CloudError, Reply, complete, prepare
+from agenti.cloud.client import CloudError, Reply, complete, learn_thinker, prepare
 from agenti.cloud.failure import describe
 from agenti.cloud.pool import shared
 
@@ -15,6 +15,11 @@ FALLBACK = frozenset({400, 404, 405, 415, 422})
 MAX_CHARS = 400_000
 
 Piece = tuple[str, int, int]
+
+
+def thinks(event: dict) -> bool:
+    delta = ((event.get("choices") or [{}])[0] or {}).get("delta") or {}
+    return bool(delta.get("reasoning") or delta.get("reasoning_content"))
 
 
 def openai_piece(event: dict) -> Piece:
@@ -66,7 +71,7 @@ async def complete_stream(ref: str, messages: list[dict], system: str = "", max_
     piece = anthropic_piece if spec.kind == "anthropic" else openai_piece
     started = time.perf_counter()
     parts: list[str] = []
-    size, tokens_in, tokens_out, fallback = 0, 0, 0, False
+    size, tokens_in, tokens_out, fallback, reasoned = 0, 0, 0, False, False
     try:
         async with shared().stream("POST", request.url, json={**request.body, "stream": True}, headers=request.head,
                                    timeout=request.timeout) as res:
@@ -81,6 +86,7 @@ async def complete_stream(ref: str, messages: list[dict], system: str = "", max_
                     event = decode(line)
                     if event is None:
                         continue
+                    reasoned = reasoned or (spec.kind != "anthropic" and thinks(event))
                     text, used_in, used_out = piece(event)
                     tokens_in, tokens_out = max(tokens_in, used_in), max(tokens_out, used_out)
                     if not text:
@@ -99,6 +105,12 @@ async def complete_stream(ref: str, messages: list[dict], system: str = "", max_
             on_token(answer.text)
         return answer
     text = "".join(parts).strip()
+    if not text and reasoned:
+        learn_thinker(request.pid, request.model)
+        answer = await complete(ref, messages, system, max_tokens, temperature)
+        if on_token is not None:
+            on_token(answer.text)
+        return answer
     usage_ledger.record(ref, tokens_in, tokens_out or max(1, len(text) // 4))
     if not text:
         raise CloudError(f"{spec.name}: risposta vuota")

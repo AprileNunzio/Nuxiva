@@ -159,6 +159,18 @@ async def speak_with(text: str, voice: str, speed: float, lang: str | None = Non
                   _online(text, voice, speed) if kind == "online" else _kokoro(text, voice, speed))
 
 
+def _speaks(voice: str, lang: str) -> bool:
+    """True when the voice really speaks the language; a stand-in voice must never be cached as if it did."""
+    info = describe(voice)
+    return info["lang"] == lang or "Multilingual" in voice or bool(info.get("multi"))
+
+
+def _latin(text: str) -> bool:
+    """A stand-in voice can still read Latin-script text; other scripts turn into minutes of noise."""
+    letters = [c for c in text if c.isalpha()]
+    return not letters or sum(ord(c) < 0x250 for c in letters) / len(letters) > 0.8
+
+
 async def synthesize(text: str, voice: str | None = None, speed: float | None = None,
                      lang: str | None = None, pitch: float | None = None, volume: float | None = None) -> bytes:
     from agenti.voices.audio_vault import audio_vault
@@ -202,6 +214,10 @@ async def synthesize(text: str, voice: str | None = None, speed: float | None = 
             cached.touch()
             return cached.read_bytes()
         kind = engine(v)
+        fits = _speaks(v, lang)
+        if not fits and not _latin(text):
+            errors.append(f"{v}: non parla {lang}")
+            continue
         if ((kind == "piper" and not piper_installed(v)) or (kind == "kokoro" and kokoro_down)
                 or (kind == "online" and online_down) or (kind == "studio" and studio_down)):
             errors.append(f"{v}: non disponibile")
@@ -222,6 +238,8 @@ async def synthesize(text: str, voice: str | None = None, speed: float | None = 
         if i and errors:
             store.event("WARN", f"Voce {chain[0]} non disponibile, uso {v} ({errors[-1][:120]})", "voice")
         
+        if not fits:
+            return data
         # Salva nella cassaforte audio per riutilizzi futuri a costo zero
         audio_vault.store(text, v, kind, data)
         CACHE_DIR.mkdir(parents=True, exist_ok=True)

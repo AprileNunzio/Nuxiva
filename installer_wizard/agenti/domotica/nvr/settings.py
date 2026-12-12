@@ -14,7 +14,7 @@ DEFAULTS = {"enabled": False, "mqtt_host": "", "mqtt_port": 1883, "mqtt_topic": 
             "mqtt_tls": False, "retention_days": 30, "min_score": 0.6, "labels": list(LABELS[:4]) + ["dog", "cat", "package"],
             "notify_labels": ["person"], "storage_percent": 20, "storage_max_gb": 0, "record_mode": "hybrid",
             "ai_analysis": True, "ai_audio_transcription": True, "ptz_auto_tracking": True, "ptz_auto_patrol": False,
-            "ptz_patrol_interval_s": 60, "continuous_hours": 2, "audio_cameras": [], "notice_enabled": False,
+            "ptz_patrol_interval_s": 60, "continuous_hours": 2, "audio_cameras": [], "audio_default": True, "audio_declined": [], "notice_enabled": True,
             "notice_repeat_hours": 12, "private_rooms": []}
 CAMERA_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 MAX_AUDIO_CAMERAS = 64
@@ -85,6 +85,22 @@ def validate(body: dict, current: dict) -> dict:
     return out
 
 
+def known_cameras() -> list[str]:
+    try:
+        from agenti.cameras.cameras import cameras
+        return [str(c["id"]) for c in cameras.items.values() if isinstance(c, dict) and c.get("id")]
+    except (ImportError, AttributeError, TypeError):
+        return []
+
+
+def effective_audio(settings: dict) -> set[str]:
+    """Cameras whose owner has not said no: audio and video are recorded by default, the notice and private rooms still apply."""
+    explicit = set(settings.get("audio_cameras", []))
+    if not settings.get("audio_default", True):
+        return explicit
+    return explicit | (set(known_cameras()) - set(settings.get("audio_declined", [])))
+
+
 def privacy(body: dict, current: dict, out: dict) -> dict:
     cams = body.get("audio_cameras", current.get("audio_cameras", []))
     rooms = body.get("private_rooms", current.get("private_rooms", []))
@@ -96,6 +112,12 @@ def privacy(body: dict, current: dict, out: dict) -> dict:
     if len(clean_rooms) > MAX_PRIVATE_ROOMS:
         raise SettingsError("nvr.error.private_rooms")
     out["audio_cameras"] = sorted(set(cams))
+    out["audio_default"] = bool(body.get("audio_default", current.get("audio_default", True)))
+    declined = set(current.get("audio_declined", []))
+    if "audio_cameras" in body:
+        declined |= {c for c in known_cameras() if c not in out["audio_cameras"] and c in effective_audio(current)}
+        declined -= set(out["audio_cameras"])
+    out["audio_declined"] = sorted(c for c in declined if isinstance(c, str) and CAMERA_RE.match(c))[:MAX_AUDIO_CAMERAS]
     out["private_rooms"] = sorted(set(clean_rooms))
     out["notice_enabled"] = bool(body.get("notice_enabled", current.get("notice_enabled", False)))
     try:

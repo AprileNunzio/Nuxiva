@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "title": {
+    "it": "Risposte più affidabili a ogni tipo di domanda, voce nelle lingue del mondo e registrazione audio e video attiva di default",
+    "en": "More reliable answers to every kind of question, voice in the world's languages, and audio and video recording on by default",
+    "fr": "Réponses plus fiables à tout type de question, voix dans les langues du monde et enregistrement audio et vidéo activé par défaut",
+    "es": "Respuestas más fiables a cualquier tipo de pregunta, voz en los idiomas del mundo y grabación de audio y vídeo activada por defecto"
+  },
+  "features": [
+    {
+      "it": "Le telecamere registrano audio e video fin dall'installazione: l'avviso alle persone resta acceso, le stanze private restano escluse e chi dice di no a una telecamera la vede esclusa per sempre.",
+      "en": "Cameras record audio and video from the first install: the notice to people stays on, private rooms stay excluded, and a camera you decline stays excluded.",
+      "fr": "Les caméras enregistrent l'audio et la vidéo dès l'installation : l'avis aux personnes reste actif, les pièces privées restent exclues et une caméra refusée le reste.",
+      "es": "Las cámaras graban audio y vídeo desde la instalación: el aviso a las personas sigue activo, las habitaciones privadas quedan excluidas y una cámara rechazada sigue excluida."
+    },
+    {
+      "it": "Nuxiva adatta tono e profondità a chi parla (un bambino riceve parole semplici, uno studente una spiegazione guidata, un esperto il rigore) e dà risposte complete per spiegazioni e dimostrazioni.",
+      "en": "Nuxiva adapts tone and depth to who is speaking (simple words for a child, a guided explanation for a student, rigour for an expert) and gives complete answers for explanations and proofs.",
+      "fr": "Nuxiva adapte le ton et la profondeur à son interlocuteur (mots simples pour un enfant, explication guidée pour un étudiant, rigueur pour un expert) et donne des réponses complètes pour les explications et les démonstrations.",
+      "es": "Nuxiva adapta el tono y la profundidad a quien habla (palabras sencillas para un niño, explicación guiada para un estudiante, rigor para un experto) y da respuestas completas en explicaciones y demostraciones."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "I modelli che ragionano a lungo prima di rispondere non danno più il falso errore «modello non raggiungibile»: Nuxiva impara a chiedere la risposta diretta.",
+      "en": "Models that think for a long time before answering no longer cause the false «model unreachable» error: Nuxiva learns to ask for the direct answer.",
+      "fr": "Les modèles qui réfléchissent longtemps avant de répondre ne provoquent plus la fausse erreur « modèle injoignable » : Nuxiva apprend à demander la réponse directe.",
+      "es": "Los modelos que razonan mucho antes de responder ya no provocan el falso error «modelo inaccesible»: Nuxiva aprende a pedir la respuesta directa."
+    },
+    {
+      "it": "Una frase come «dimostrami» o «mi fai vedere come erano» non apre più figure di particelle senza senso, e uno schema o una tabella chiesti con un diorama aperto non modificano più il diorama.",
+      "en": "A sentence like «prove to me» or «show me how they looked» no longer opens meaningless particle shapes, and a diagram or table requested while a diorama is open no longer edits the diorama.",
+      "fr": "Une phrase comme « démontre-moi » ou « montre-moi comment ils étaient » n'ouvre plus de figures de particules absurdes, et un schéma ou un tableau demandé alors qu'un diorama est ouvert ne le modifie plus.",
+      "es": "Una frase como «demuéstrame» o «enséñame cómo eran» ya no abre figuras de partículas sin sentido, y un esquema o una tabla pedidos con un diorama abierto ya no lo modifican."
+    },
+    {
+      "it": "Dire «Sono Luca, ho 6 anni» non scrive più l'età nel profilo della persona riconosciuta, e la domanda che segue riceve comunque risposta.",
+      "en": "Saying «I am Luca, I am 6» no longer writes the age into the recognised person's profile, and the question that follows is still answered.",
+      "fr": "Dire « Je suis Luca, j'ai 6 ans » n'écrit plus l'âge dans le profil de la personne reconnue, et la question qui suit reçoit toujours une réponse.",
+      "es": "Decir «Soy Luca, tengo 6 años» ya no escribe la edad en el perfil de la persona reconocida, y la pregunta que sigue recibe respuesta."
+    },
+    {
+      "it": "Calcoli con unità di misura, traduzioni, dimostrazioni e domande su più parti ricevono risposta completa e senza formule illeggibili o frasi di chiusura inventate.",
+      "en": "Calculations with units, translations, proofs and multi-part questions get a complete answer without unreadable formulas or invented closing phrases.",
+      "fr": "Les calculs avec unités, les traductions, les démonstrations et les questions en plusieurs parties reçoivent une réponse complète, sans formules illisibles ni phrases de clôture inventées.",
+      "es": "Los cálculos con unidades, las traducciones, las demostraciones y las preguntas de varias partes reciben una respuesta completa, sin fórmulas ilegibles ni frases de cierre inventadas."
+    },
+    {
+      "it": "Per le lingue senza una voce adatta (per esempio arabo o russo) Nuxiva non legge più il testo con una voce sbagliata per decine di secondi e non salva quell'audio in memoria.",
+      "en": "For languages without a suitable voice (for example Arabic or Russian) Nuxiva no longer reads the text with the wrong voice for tens of seconds and no longer stores that audio.",
+      "fr": "Pour les langues sans voix adaptée (par exemple l'arabe ou le russe), Nuxiva ne lit plus le texte avec une mauvaise voix pendant des dizaines de secondes et ne conserve plus cet audio.",
+      "es": "Para los idiomas sin una voz adecuada (por ejemplo árabe o ruso) Nuxiva ya no lee el texto con una voz equivocada durante decenas de segundos ni guarda ese audio."
+    }
+  ]
+}

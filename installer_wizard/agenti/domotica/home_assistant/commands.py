@@ -1,5 +1,6 @@
 import asyncio
 import json
+import re
 import time
 
 from agenti.authz.capability import lookup_in
@@ -15,6 +16,8 @@ from agenti.home_assistant.nlu.parser import judge, looks_like_home, understand
 from agenti.home_assistant.nlu.text import norm, stem
 from agenti.home_assistant.readings import messages
 from state import store
+
+COMPUTATION = re.compile(r"(?i)\b(?:calcol\w*|formula|quant[oi]\s+(?:fa|vale|viene)|risolv\w*)\b.*\d|\d.*\b(?:calcol\w*|formula)\b")
 
 
 class HomeCommands:
@@ -204,6 +207,8 @@ class HomeCommands:
                         ui = {"mode": "focus", "title": "Home Assistant Assist", "subtitle": text,
                               "panels": [{"type": "card", "text": speech}]}
                         return speech, ui, f"casa · assist ({int((time.time() - started) * 1000)} ms)"
+            if plan.get("topic") == "sensor_read" and speech == messages()["missing_reading"] and COMPUTATION.search(text):
+                return None
             return speech, ui, f"casa · risposta ({int((time.time() - started) * 1000)} ms)"
         if plan["kind"] == "ask":
             return plan["speech"], {"mode": "face"}, "casa"

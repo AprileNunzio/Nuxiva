@@ -18,7 +18,11 @@ SYSTEM = (
     "kind: act when it changes, controls, creates, buys or sends something; ask when it only wants information. "
     "after: zero-based indexes of earlier tasks whose result this task needs; empty when it is independent. "
     "Two distinct questions or actions joined by a conjunction (e.g. time and weather, or two separate commands) are SEPARATE tasks. "
-    "Only a single request, or one action applied to several items of the same kind, is one task. Never add, drop or merge distinct requests."
+    "Only a single request, or one action applied to several items of the same kind, is one task. Never add, drop or merge distinct requests. "
+    "Every text must be fully self-contained: copy into it each name, subject or object the request refers to, even when the message "
+    "mentions it only in another part (\"give me the recipe for carbonara and the ingredients I need\" -> the second text is "
+    "\"which ingredients are needed for carbonara\"). When two parts are about the same subject and one answer would cover both "
+    "(a recipe and its ingredients), keep them as ONE task."
 )
 BACKOFF_BASE = 30.0
 BACKOFF_MAX = 3600.0

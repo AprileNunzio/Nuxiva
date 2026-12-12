@@ -125,6 +125,36 @@ PALETTES = {
 }
 
 
+NOT_A_THING = frozenset({
+    "come", "che", "cosa", "cos'", "chi", "dove", "quando", "quanto", "quanti", "quale", "quali", "perche", "perché", "se", "ma",
+    "e", "o", "si", "non", "ci", "mi", "ti", "lo", "gli", "era", "erano", "sono", "fa", "fanno", "ha", "hanno", "è", "e'",
+    "how", "what", "why", "who", "where", "when", "if", "they", "it", "is", "are", "was", "were",
+})
+
+
+def _at_word_boundary(cleaned: str, prefix: str) -> int:
+    """Index of the prefix in cleaned text only when it stands as whole words (so "dimostrami" is not "mostrami")."""
+    start = 0
+    while (idx := cleaned.find(prefix, start)) != -1:
+        before_ok = idx == 0 or cleaned[idx - 1] == " "
+        end = idx + len(prefix)
+        after_ok = end == len(cleaned) or cleaned[end] == " "
+        if before_ok and after_ok:
+            return idx
+        start = idx + 1
+    return -1
+
+
+def _concrete_subject(subject: str | None) -> str | None:
+    """A visual request needs a thing to draw, not the rest of a sentence ("come erano", "che la radice di 2 e irrazionale")."""
+    if not subject:
+        return None
+    words = subject.lower().replace("’", "'").split()
+    if not words or words[0] in NOT_A_THING or words[0].split("'")[0] + "'" in NOT_A_THING:
+        return None
+    return subject
+
+
 def _clean_text(raw: str) -> str:
     chars = []
     for ch in str(raw or "").lower():
@@ -154,17 +184,17 @@ def _strip_articles(text: str) -> str:
 
 
 def extract_visual_concept(query: str) -> str | None:
+    cleaned = _clean_text(query)
+    if len(cleaned) < 4 or not any(_at_word_boundary(cleaned, prefix) != -1 for prefix in PREFIXES):
+        return None
     if native.lib is not None and hasattr(native.lib, "particles_extract_concept"):
         try:
-            return native.lib.particles_extract_concept(str(query or ""))
+            return _concrete_subject(native.lib.particles_extract_concept(str(query or "")))
         except Exception:
             pass
-    cleaned = _clean_text(query)
-    if len(cleaned) < 4:
-        return None
     matched_tail = None
     for prefix in PREFIXES:
-        idx = cleaned.find(prefix)
+        idx = _at_word_boundary(cleaned, prefix)
         if idx != -1:
             tail = cleaned[idx + len(prefix):].strip()
             if tail:
@@ -177,7 +207,7 @@ def extract_visual_concept(query: str) -> str | None:
         if candidate.endswith(tail):
             candidate = candidate[:-len(tail)].strip()
     subject = _strip_articles(candidate)
-    return subject if len(subject) >= 2 else None
+    return _concrete_subject(subject) if len(subject) >= 2 else None
 
 
 def _part(shape: str, size: list[float], at: list[float], rot: list[float], color: str, weight: float) -> dict:

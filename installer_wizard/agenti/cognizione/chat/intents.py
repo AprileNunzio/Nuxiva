@@ -72,12 +72,26 @@ def _py_detect_intent(text: str) -> str:
     return "conversation"
 
 
+SENTENCES = re.compile(r"(?<=[.!?])\s+")
+PERSONAL = ("person_info", "introduce")
+
+
+def other_question(intent: str, text: str) -> bool:
+    """A personal statement ("ho 6 anni") followed by a question about something else is a conversation, not a profile edit."""
+    if intent not in PERSONAL:
+        return False
+    own = dict(INTENTS).get(intent)
+    return any("?" in part and not (own and own.search(part)) for part in SENTENCES.split(text.strip()))
+
+
 def detect_intent(text: str) -> str:
     engine = _engine()
     if engine is None:
         native_core.python_fallback("chat.intents")
-        return _py_detect_intent(text)
-    return engine.detect(text)
+        intent = _py_detect_intent(text)
+    else:
+        intent = engine.detect(text)
+    return "conversation" if other_question(intent, text) else intent
 
 
 def predict(text: str) -> dict:

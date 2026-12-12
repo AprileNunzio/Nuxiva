@@ -15,7 +15,8 @@ from agenti.chat import code, strict_reply, streaming, threads
 from agenti.chat import context as request_context
 from agenti.chat.claims import ConnectorClaims
 from agenti.chat.compose import compose_generic
-from agenti.chat.intents import detect_intent
+from agenti.chat.ambient_watch import ambient_diorama
+from agenti.chat.intents import detect_intent, other_question
 from agenti.chat.fastlane import lane as fast_lane
 from agenti.chat.skill_dispatch import run_skill
 from agenti.chat.skills.people import person_info_skill
@@ -333,6 +334,8 @@ async def _route(text: str, core_call, speech_lang: dict | None = None, hint=_no
         decision = await understanding.route(text, request_context.device.get())
         probe.note(understanding.describe(decision))
     domains = decision.domains if understanding.enabled() else list(EARLY)
+    if "people" in domains and other_question("person_info", text):
+        domains = [d for d in domains if d != "people"]
     preferred = await hint()
     specialist = preferred.startswith(SPECIALIST)
     if preferred and not specialist:
@@ -345,7 +348,10 @@ async def _route(text: str, core_call, speech_lang: dict | None = None, hint=_no
         if domain == "people":
             if not gate.connector_allowed("people"):
                 continue
-            speech, ui = await person_info_skill(text)
+            try:
+                speech, ui = await person_info_skill(text)
+            except LookupError:
+                continue
             ui["personal"] = True
             return {"reply": speech, "ui": ui, "intent": "people", "agent": "persone", "elapsed_ms": int((time.time() - started) * 1000)}
         out = await (_home(text, started) if domain == "home" else _connect(text, started, (domain,)))
@@ -477,13 +483,6 @@ async def _converse(text: str, core_call, unrouted: bool = False) -> tuple[str, 
             return data.get("agent_id") or "core", *(code.answer(clarify, text) or await _presented(clarify, text) or compose_generic(clarify, text))
     ambient_diorama(text, reply)
     return data.get("agent_id") or "core", *(code.answer(reply, text) or await _presented(reply, text) or compose_generic(reply, text))
-
-
-def ambient_diorama(text: str, reply: str) -> None:
-    from agenti.diorama import ambient
-    ambient.watch(text, reply)
-    from agenti.particles import show as particles_show
-    particles_show.watch(text, reply)
 
 
 async def _presented(reply: str, text: str):

@@ -19,11 +19,19 @@ def audio_decision(room: str, opted_in: bool, notice_active: bool, extra: list[s
     return bool(allowed), str(reason), bool(private)
 
 
+def _opted_in(cam: dict, settings: dict) -> bool:
+    cid = cam.get("id")
+    if cid in settings.get("audio_cameras", []):
+        return True
+    return bool(settings.get("audio_default", True)) and cid not in settings.get("audio_declined", [])
+
+
 def camera_audio(cam: dict, settings: dict) -> dict:
-    allowed, reason, private = audio_decision(str(cam.get("room") or ""), cam.get("id") in settings.get("audio_cameras", []),
+    opted_in = _opted_in(cam, settings)
+    allowed, reason, private = audio_decision(str(cam.get("room") or ""), opted_in,
                                               bool(settings.get("notice_enabled")), list(settings.get("private_rooms", [])))
     return {"camera": cam.get("id"), "name": str(cam.get("name") or cam.get("id")), "room": str(cam.get("room") or ""),
-            "opted_in": cam.get("id") in settings.get("audio_cameras", []), "private": private, "allowed": allowed,
+            "opted_in": opted_in, "private": private, "allowed": allowed,
             "reason": reason}
 
 

@@ -1,7 +1,10 @@
 from datetime import datetime
 
-NO_GUESS = ("Rispondi usando SOLO queste fonti e citale con il loro numero tra parentesi quadre, per esempio [1]; metti tra virgolette solo frasi copiate "
-            "parola per parola dagli estratti, perché ogni citazione viene controllata; se non bastano a rispondere dillo chiaramente, senza inventare.")
+NO_GUESS = ("Usa queste fonti per i fatti e citale con il loro numero tra parentesi quadre, per esempio [1]; metti tra virgolette solo frasi copiate "
+            "parola per parola dagli estratti, perché ogni citazione viene controllata. Se gli estratti non bastano, rispondi comunque con la "
+            "conoscenza consolidata che hai con certezza (definizioni, principi, metodi, calcoli), dicendo in una frase quale parte viene dalle "
+            "fonti e quale è conoscenza generale; non inventare mai dati recenti, numeri, nomi, date o fonti, e non rifiutare di rispondere "
+            "solo perché gli estratti sono incompleti.")
 
 
 def stamp(value: float | None) -> str:

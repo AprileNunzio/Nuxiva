@@ -119,7 +119,11 @@ async def answer(text: str, core_call, speech_lang: dict, slug: str, device: str
             return result
         outcomes = await runner.resume(row, single, session)
         return _merged(outcomes, lang, voice, started, result)
-    outcomes = await runner.execute(plan, single, session)
+    token = context.whole.set(text)
+    try:
+        outcomes = await runner.execute(plan, single, session)
+    finally:
+        context.whole.reset(token)
     merged = _merged(outcomes, lang, voice, started)
     if not internal:
         merged["dialogue_recorded"] = True

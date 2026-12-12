@@ -22,7 +22,8 @@ def extract_pcm(media: bytes) -> bytes:
     done = subprocess.run([exe, "-nostdin", "-loglevel", "error", "-i", "pipe:0", "-vn", "-ac", "1", "-ar", str(RATE),
                            "-f", "s16le", "pipe:1"], input=media, capture_output=True, timeout=FFMPEG_TIMEOUT, check=False)
     if done.returncode != 0:
-        raise RuntimeError("nvr.scribe.decode_failed")
+        detail = " ".join(done.stderr.decode("utf-8", "replace").split())[:160]
+        raise RuntimeError(f"nvr.scribe.decode_failed ({detail or 'ffmpeg exit ' + str(done.returncode)})")
     return done.stdout
 
 

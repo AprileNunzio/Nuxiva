@@ -49,6 +49,21 @@ def headers(spec: Provider, entry: dict) -> dict:
 
 
 THINKING_HEADROOM = {"gemini": 2048}
+_thinkers: set[tuple[str, str]] = set()
+
+
+def learn_thinker(pid: str, model: str) -> None:
+    """Remember that a model spends its token budget on hidden reasoning, so later calls ask it to answer directly."""
+    _thinkers.add((pid, model))
+
+
+def is_thinker(pid: str, model: str) -> bool:
+    return (pid, model) in _thinkers
+
+
+def _hidden_reasoning(data: dict) -> bool:
+    message = (data.get("choices") or [{}])[0].get("message") or {}
+    return bool(message.get("reasoning") or message.get("reasoning_content"))
 RETRY_TOKENS = 8192
 CUT = ("length", "max_tokens", "MAX_TOKENS")
 
@@ -77,6 +92,8 @@ def _openai_body(spec: Provider, model: str, messages: list, system: str, max_to
         body["reasoning_effort"] = "low"
     if spec.id in THINKING_HEADROOM and limit is not None:
         body[spec.token_param] += THINKING_HEADROOM[spec.id]
+    if "reasoning_effort" not in body and is_thinker(spec.id, model):
+        body["reasoning_effort"] = "none"
     if json_mode and spec.json_mode:
         body["response_format"] = {"type": "json_object"}
     return body
@@ -211,6 +228,10 @@ async def complete(ref: str, messages: list[dict], system: str = "", max_tokens:
         data = res.json()
     except (ValueError, KeyError) as exc:
         raise CloudError(f"{spec.name}: risposta non valida dal server ({exc})", res.status_code) from exc
+    if spec.kind != "anthropic" and _cut(spec, data) and _hidden_reasoning(data) and not _text(spec, data)[0].strip():
+        learn_thinker(pid, model)
+        if not _retried and body.get("reasoning_effort") != "none":
+            return await complete(ref, messages, system, max_tokens, temperature, json_mode, True, timeout=timeout)
     if _cut(spec, data) and json_mode:
         if _retried or max_tokens is None:
             raise CloudError(f"{spec.name}: risposta troncata dal limite di lunghezza")

@@ -56,7 +56,21 @@ def _parse_italian_date(text: str) -> str | None:
     return None
 
 
-def _find_target_person(text: str) -> dict | None:
+SELF_NAME = re.compile(r"(?i:\b(?:sono|io sono|mi chiamo|il mio nome è|il mio nome e)\s+)([A-ZÀ-Ý][a-zà-ÿ']{1,25})")
+WRITES = re.compile(r"\b(?:ho|compio|appunta che ho|ricordati che ho)\s+\d{1,3}\s+anni\b|\b(?:sono nat[oa]|il mio compleanno è|lavoro come|faccio il|"
+                    r"faccio la|sono allergic[oa]|appunta|ricordati|segna)\b", re.I)
+
+
+def other_speaker(text: str, names: set[str]) -> str:
+    """Name the speaker gives for themselves when it is not the profile we are about to edit ("Sono Luca, ho 6 anni")."""
+    found = SELF_NAME.search(text)
+    if not found:
+        return ""
+    said = found.group(1).lower()
+    return "" if said in names else found.group(1)
+
+
+def _find_target_person(text: str, write: bool = False) -> dict | None:
     from agenti.people import people
     profiles = people.all_profiles()
     if not profiles:
@@ -79,6 +93,11 @@ def _find_target_person(text: str) -> dict | None:
         if p:
             return p
 
+    if write:
+        from agenti.authz.principal import current
+        speaker = getattr(current.get(), "slug", "") or ""
+        return people.get(speaker) if speaker else None
+
     # Look for owner
     owner = next((p for p in profiles if p.get("role") == "owner"), None)
     if owner:
@@ -93,7 +112,15 @@ async def person_info_skill(text: str) -> tuple[str, dict]:
     from agenti.people import people
     from agenti.people.api import sync_person_neuron
 
-    p = _find_target_person(text)
+    writing = bool(WRITES.search(text))
+    p = _find_target_person(text, write=writing)
+    if writing and not p:
+        raise LookupError("person_info.unknown_speaker")
+    if p and writing:
+        names = {str(p.get(k) or "").lower() for k in ("first_name", "name")} | {str(people.display_name(p)).lower()}
+        names |= {part for n in list(names) for part in n.split()}
+        if "?" in text or other_speaker(text, names):
+            raise LookupError("person_info.not_the_profile_owner")
     if not p:
         return ("Non ho ancora registrato nessuna persona nel sistema. "
                 "Puoi presentarti dicendo «Mi chiamo...» o creare una scheda nella sezione Persone.",

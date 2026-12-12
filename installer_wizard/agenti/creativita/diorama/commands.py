@@ -18,6 +18,15 @@ LIST = re.compile(rf"\b(?:quali|che|elenca)\b.*\b{NOUN}\b", re.I)
 CLOSE = re.compile(rf"\b(?:chiudi|nascondi|togli|esci\s+da\w*)\b.*\b{NOUN}\b", re.I)
 EDIT = re.compile(r"\b(?:aggiung\w*|inserisc\w*|togli|rimuov\w*|elimin\w*|cancell\w*|sposta\w*|muov\w*|ruota\w*|ingrandisc\w*|rimpicciolisc\w*|colora\w*|cambia\w*|trasforma\w*|rendi|metti|pianta\w*|sostituisc\w*|raddoppia|dimezza|allunga\w*|allarga\w*|accorcia\w*|fai|fammi|aggiorna\w*)\b", re.I)
 FOREIGN = re.compile(r"\b(?:luce|luci|musica|volume|temperatura|accendi|spegni|tv|televisione|sveglia|timer|canale|film|canzone|telefon\w*|messaggio|email|mail|meteo|termostato|sistema|riavvia)\b", re.I)
+KNOWLEDGE = re.compile(r"\b(?:perch\w*|spieg\w*|differenz\w*|tabell\w*|schem\w*|riassun\w*|quant\w*|quando|dove|chi|cosa|dimostr\w*|elenc\w*|scriv\w*|traduc\w*|calcol\w*|confront\w*|appunti|esempi\w*|ricett\w*|consigli\w*|domanda|risposta)\b", re.I)
+MAX_EDIT_WORDS = 16
+
+
+def is_scene_edit(text: str) -> bool:
+    """A follow-up edits the open scene only when it is a short order, not a request for knowledge or a document."""
+    return bool(EDIT.search(text)) and not FOREIGN.search(text) and not KNOWLEDGE.search(text) and len(text.split()) <= MAX_EDIT_WORDS
+
+
 LIGHTS = (
     (re.compile(r"\b(?:tramonto|ora\s+d.?\s*oro|golden|alba|controluce)\b", re.I), "golden_hour"),
     (re.compile(r"\b(?:ora\s+blu|crepuscolo|imbrunire|sera)\b", re.I), "blue_hour"),
@@ -155,9 +164,9 @@ async def answer(text: str) -> tuple[str, dict]:
         raise LookupError
     if spoken:
         return spoken, face
-    if EDIT.search(text) and not FOREIGN.search(text) and service.status(did)["state"] != "building":
+    if is_scene_edit(text) and service.status(did)["state"] != "building":
         background(_refine(did, text))
         return "Va bene, lo modifico.", face
-    if service.status(did)["state"] == "building" and EDIT.search(text) and not FOREIGN.search(text):
+    if service.status(did)["state"] == "building" and is_scene_edit(text):
         return "Sto ancora costruendo: aspetta un attimo e poi dimmi cosa cambiare.", face
     raise LookupError
