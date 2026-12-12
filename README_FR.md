@@ -306,7 +306,7 @@ Les vulnérabilités doivent être signalées en privé comme décrit dans [SECU
 | GPU | Non requis (modèles CPU quantifiés) | NVIDIA avec 8 Go+ de VRAM |
 | Périphériques | Aucun (headless) | Microphone, haut-parleurs, webcam, écran |
 
-Les machines plus modestes peuvent utiliser un nœud Ollama distant ou des modèles cloud. Sous Windows, utilisez WSL2 ou le script expérimental `install.ps1`.
+Les machines plus modestes peuvent utiliser un nœud Ollama distant ou des modèles cloud. Sous Windows, utilisez WSL2 ou le script expérimental `install.ps1`. La matrice de compatibilité matérielle et de performances de la communauté est disponible dans [docs/HARDWARE_COMPATIBILITY.md](docs/HARDWARE_COMPATIBILITY.md).
 
 ### Installation en une commande
 

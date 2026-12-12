@@ -306,7 +306,7 @@ Vulnerabilities should be reported privately as described in [SECURITY.md](SECUR
 | GPU | Not required (quantised CPU models) | NVIDIA with 8 GB+ VRAM |
 | Peripherals | None (headless) | Microphone, speakers, webcam, display |
 
-Smaller machines can use a remote Ollama node or cloud models. On Windows, use WSL2 or the experimental `install.ps1`.
+Smaller machines can use a remote Ollama node or cloud models. On Windows, use WSL2 or the experimental `install.ps1`. The community hardware and performance matrix is available at [docs/HARDWARE_COMPATIBILITY.md](docs/HARDWARE_COMPATIBILITY.md).
 
 ### One-command install
 
