@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "title": {
+    "it": "Telegram riconosce chi scrive: email e agenda funzionano come dal display",
+    "en": "Telegram recognises who is writing: email and calendar work as on the display",
+    "fr": "Telegram reconnaît qui écrit : e-mails et agenda fonctionnent comme sur l'écran",
+    "es": "Telegram reconoce quién escribe: correo y agenda funcionan como en la pantalla"
+  },
+  "fixes": [
+    {
+      "it": "Da Telegram richieste come «controlla se ci sono nuove email» ora usano lo stesso percorso del display: la chat abbinata vale come la persona collegata. Gli invii e le azioni critiche restano bloccati o soggetti ad approvazione.",
+      "en": "From Telegram, requests such as \"check for new emails\" now take the same path as the display: a paired chat acts as its linked person. Sending and critical actions stay blocked or require approval.",
+      "fr": "Depuis Telegram, des demandes comme « vérifie les nouveaux e-mails » suivent le même chemin que l'écran : la discussion associée vaut pour la personne liée. Envois et actions critiques restent bloqués ou soumis à approbation.",
+      "es": "Desde Telegram, peticiones como «mira si hay correos nuevos» siguen el mismo camino que la pantalla: el chat vinculado actúa como su persona. Los envíos y las acciones críticas siguen bloqueados o requieren aprobación."
+    },
+    {
+      "it": "Da Telegram non si usa più la persona inquadrata dalla webcam di casa per decidere di chi leggere posta e dati personali.",
+      "en": "Telegram no longer uses whoever the home webcam sees to decide whose mail and personal data to read.",
+      "fr": "Telegram n'utilise plus la personne vue par la webcam de la maison pour décider de qui lire le courrier et les données personnelles.",
+      "es": "Telegram ya no usa a quien ve la webcam de casa para decidir de quién leer el correo y los datos personales."
+    }
+  ]
+}

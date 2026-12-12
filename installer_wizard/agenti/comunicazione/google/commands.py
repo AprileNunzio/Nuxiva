@@ -9,7 +9,7 @@ from agenti.google.constants import SERVICES, NotLinked
 from agenti.google.gservices import google
 from agenti.google.notify import notifier
 from agenti.google.session import Session
-from agenti.people import identity
+from agenti.people import identity, people
 
 _R = lambda p: re.compile(p, re.I)
 FOLLOW_UP = _R(r"^\W*(?:(?:ehi\W+)?(?:nuxiva|nuxiva)\W+)?(?:s[iì]\W*)?(?:leggi(?:me)?(?:l[aoei]|l[ae]|li)|leggila|leggilo|aprila|aprilo|"
@@ -90,7 +90,15 @@ def match(text: str) -> tuple[str, str] | None:
     return None
 
 
+def _channel_owner() -> dict | None:
+    from agenti.authz.principal import acting
+    slug = acting().slug
+    return people.load(slug) if slug else None
+
+
 def _who() -> dict | None:
+    if request_context.personal_channel():
+        return _channel_owner()
     heard = request_context.voice.get()
     if heard:
         return identity.current(heard)
@@ -106,6 +114,9 @@ def _context(service: str, soft: bool) -> Ctx:
             raise LookupError
         raise NotLinked("I servizi Google non sono ancora configurati: aggiungi l'app Google dal pannello, scheda Google.")
     profile = _who()
+    if not profile and request_context.personal_channel():
+        raise NotLinked("Questa chat non è collegata a una persona: dal pannello, scheda Persone, abbini Telegram al suo "
+                        "profilo così so di chi è l'account.")
     if not profile:
         raise NotLinked("Non la vedo, signore: si metta davanti alla webcam, così so di chi è l'account e non leggo i dati "
                         "di qualcun altro.")
@@ -121,7 +132,8 @@ def _context(service: str, soft: bool) -> Ctx:
             raise LookupError
         raise NotLinked(f"{name}, il suo account Google è collegato ma senza il permesso per "
                         f"{SERVICES[service]['name']}: lo ricolleghi scegliendo anche questo servizio.")
-    return Ctx(profile, session, identity.alone(profile) or request_context.trusted())
+    private = identity.alone(profile) or request_context.trusted() or request_context.personal_channel()
+    return Ctx(profile, session, private)
 
 
 def _pending(text: str) -> tuple[dict, str] | None:

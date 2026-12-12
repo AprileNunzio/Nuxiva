@@ -5,6 +5,7 @@ from agenti.authz.heard import heard
 from agenti.authz.principal import ANONYMOUS, Principal, Strength
 
 SESSION_DEVICES = ("admin", "remote")
+TELEGRAM = "telegram:"
 FACE_MIN_DEFAULT = 0.6
 
 
@@ -61,9 +62,28 @@ def for_session() -> Principal:
     return _principal(owner, Strength.STRONG, ("session",))
 
 
+def _telegram_chat(chat_id: str) -> dict | None:
+    from agenti.telegram.bot import bot
+    chat = bot.data.get("chats", {}).get(chat_id)
+    return chat if isinstance(chat, dict) else None
+
+
+def for_telegram(chat_id: str) -> Principal:
+    chat = _telegram_chat(chat_id)
+    if not chat:
+        return ANONYMOUS
+    person = str(chat.get("person") or "")
+    profile = _profile(person) if person else (_owner() if chat.get("role") == "owner" else None)
+    if not profile or not profile.get("slug"):
+        return ANONYMOUS
+    return _principal(profile, Strength.SINGLE, ("telegram",), "telegram")
+
+
 def for_request(device: str, speaker: str, text: str) -> Principal:
     if device in SESSION_DEVICES:
         return for_session()
+    if device.startswith(TELEGRAM):
+        return for_telegram(device.removeprefix(TELEGRAM))
     if device == "remote_display":
         return ANONYMOUS
     seen = faces()

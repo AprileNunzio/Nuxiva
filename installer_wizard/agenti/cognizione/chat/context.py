@@ -5,6 +5,7 @@ voice: ContextVar[str] = ContextVar("nuxiva_voice", default="")
 client: ContextVar[str] = ContextVar("nuxiva_client", default="")
 specialist: ContextVar[str] = ContextVar("nuxiva_ceo_specialist", default="")
 TRUSTED = ("admin", "remote")
+PERSONAL_CHANNELS = ("telegram:",)
 
 
 def trusted() -> bool:
@@ -13,3 +14,7 @@ def trusted() -> bool:
 
 def session_key() -> str:
     return f"{device.get()}|{voice.get()}"
+
+
+def personal_channel() -> bool:
+    return device.get().startswith(PERSONAL_CHANNELS)

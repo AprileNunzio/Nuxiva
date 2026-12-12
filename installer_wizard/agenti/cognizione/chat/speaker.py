@@ -4,7 +4,7 @@ from config import env_get
 from identity import assistant_name, self_line
 
 from agenti.chat import context as request_context
-from agenti.people import identity
+from agenti.people import identity, people
 
 def _self_vocative_re() -> re.Pattern:
     assist_name = assistant_name()
@@ -13,8 +13,16 @@ def _self_vocative_re() -> re.Pattern:
     return re.compile(rf"([,!]\s*|^)(?:{re.escape(assist_name)}|Nuxiva)(?=\s*[!?.,;:]|\s*$)", re.I)
 
 
+def _profile() -> dict | None:
+    if request_context.personal_channel():
+        from agenti.authz.principal import acting
+        slug = acting().slug
+        return people.load(slug) if slug else None
+    return identity.current(request_context.voice.get())
+
+
 def name() -> str:
-    profile = identity.current(request_context.voice.get())
+    profile = _profile()
     if profile:
         return identity.first_name(profile)
     return env_get("NUXIVA_USER_NAME", "").strip().split(" ")[0]
