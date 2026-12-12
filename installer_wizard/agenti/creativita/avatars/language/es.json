@@ -5,6 +5,7 @@
   "settings": {
     "NUXIVA_AVATAR": "Aspecto del asistente",
     "NUXIVA_AVATAR_STYLE": "Estilo del aspecto",
-    "NUXIVA_FACE_COLOR": "Color del holograma"
+    "NUXIVA_FACE_COLOR": "Color del holograma",
+    "NUXIVA_AVATAR_MOVEMENTS": "Biblioteca de movimientos 3D (auto se adapta a la memoria del dispositivo)"
   }
 }

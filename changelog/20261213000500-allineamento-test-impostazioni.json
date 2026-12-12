@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "title": {
+    "it": "Impostazioni dell'aspetto tradotte e controlli allineati alla registrazione predefinita",
+    "en": "Appearance settings translated and checks aligned with default recording",
+    "fr": "Réglages d'apparence traduits et contrôles alignés sur l'enregistrement par défaut",
+    "es": "Ajustes de apariencia traducidos y controles alineados con la grabación predeterminada"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "La nuova impostazione della libreria di movimenti 3D ha l'etichetta in italiano, inglese, francese e spagnolo.",
+      "en": "The new 3D movement library setting has its label in Italian, English, French and Spanish.",
+      "fr": "Le nouveau réglage de la bibliothèque de mouvements 3D a son libellé en italien, anglais, français et espagnol.",
+      "es": "El nuevo ajuste de la biblioteca de movimientos 3D tiene su etiqueta en italiano, inglés, francés y español."
+    }
+  ]
+}

@@ -9,6 +9,7 @@
   "settings": {
     "NUXIVA_AVATAR": "Assistant appearance",
     "NUXIVA_AVATAR_STYLE": "Appearance style",
-    "NUXIVA_FACE_COLOR": "Hologram colour"
+    "NUXIVA_FACE_COLOR": "Hologram colour",
+    "NUXIVA_AVATAR_MOVEMENTS": "3D movement library (auto adapts to the device memory)"
   }
 }

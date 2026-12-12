@@ -5,6 +5,7 @@
   "settings": {
     "NUXIVA_AVATAR": "Aspetto dell'assistente",
     "NUXIVA_AVATAR_STYLE": "Stile dell'aspetto",
-    "NUXIVA_FACE_COLOR": "Colore dell'ologramma"
+    "NUXIVA_FACE_COLOR": "Colore dell'ologramma",
+    "NUXIVA_AVATAR_MOVEMENTS": "Libreria di movimenti 3D (auto si adatta alla memoria del dispositivo)"
   }
 }

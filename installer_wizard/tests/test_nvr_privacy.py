@@ -47,11 +47,14 @@ class PolicyTest(unittest.TestCase):
                                          policy_py.py_audio_decision(room, opted, notice, extra), (room, extra))
 
     def test_overview(self):
-        settings = {"audio_cameras": ["c1", "c2"], "notice_enabled": True, "private_rooms": []}
-        out = privacy.overview([{"id": "c1", "name": "Cam 1", "room": "Cucina"}, {"id": "c2", "name": "Cam 2", "room": "Bagno"},
-                                {"id": "c3", "name": "Cam 3", "room": "Soggiorno"}], settings)
+        settings = {"audio_cameras": ["c1", "c2"], "audio_default": False, "notice_enabled": True, "private_rooms": []}
+        cameras = [{"id": "c1", "name": "Cam 1", "room": "Cucina"}, {"id": "c2", "name": "Cam 2", "room": "Bagno"},
+                   {"id": "c3", "name": "Cam 3", "room": "Soggiorno"}]
+        out = privacy.overview(cameras, settings)
         self.assertEqual(out["recording_audio"], ["c1"])
         self.assertEqual([c["reason"] for c in out["cameras"]], ["allowed", "private_room", "not_opted_in"])
+        recording = privacy.overview(cameras, settings | {"audio_default": True})
+        self.assertEqual(recording["recording_audio"], ["c1", "c3"])
 
 
 class SettingsTest(unittest.TestCase):
@@ -63,7 +66,8 @@ class SettingsTest(unittest.TestCase):
         self.assertTrue(out["notice_enabled"])
         self.assertEqual(out["notice_repeat_hours"], 168)
         self.assertEqual(out["private_rooms"], ["stanza ospiti", "studio"])
-        self.assertFalse(nvr_settings.DEFAULTS["notice_enabled"])
+        self.assertTrue(nvr_settings.DEFAULTS["notice_enabled"])
+        self.assertTrue(nvr_settings.DEFAULTS["audio_default"])
         self.assertEqual(nvr_settings.DEFAULTS["audio_cameras"], [])
         for bad in ({"audio_cameras": ["../x"]}, {"audio_cameras": "c1"}, {"private_rooms": ["r"] * 51},
                     {"notice_repeat_hours": "x"}):
@@ -159,6 +163,7 @@ class ApiTest(Base):
     def setUp(self):
         super().setUp()
         self.saved = dict(nvr.settings)
+        nvr.settings = {**self.saved, "audio_default": False, "notice_enabled": False, "audio_cameras": []}
         self.store = EventStore(Path(self.tmp.name) / "events.db")
         nvr._store = self.store
         self.shown = []
