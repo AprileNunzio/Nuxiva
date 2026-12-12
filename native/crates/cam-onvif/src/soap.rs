@@ -47,3 +47,11 @@ pub fn snapshot_uri(token: &str) -> String {
         crate::xml::escape(token)
     )
 }
+
+#[must_use]
+pub fn get_encoder(token: &str) -> String {
+    format!(
+        "<GetVideoEncoderConfiguration xmlns=\"{NS_MEDIA}\"><ConfigurationToken>{}</ConfigurationToken></GetVideoEncoderConfiguration>",
+        crate::xml::escape(token)
+    )
+}

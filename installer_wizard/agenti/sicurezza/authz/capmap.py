@@ -21,7 +21,7 @@ TOOL_CAPS: dict[str, str] = {
     **dict.fromkeys(("person_learn",), "people.profile.edit"),
     **dict.fromkeys(("camera_events", "camera_overview", "list_cameras", "open_camera", "camera_photo",
                      "camsense_list", "camsense_state", "camsense_learn", "nvr_status", "camera_look", "camera_diary"), "home.camera.view"),
-    **dict.fromkeys(("camera_motion", "camsense_create", "camera_ptz", "camera_recording", "camera_retention", "camera_privacy", "camera_arm", "camera_alert", "camera_preset", "camera_zone"), "home.camera.manage"),
+    **dict.fromkeys(("camera_motion", "camsense_create", "camera_ptz", "camera_recording", "camera_retention", "camera_privacy", "camera_arm", "camera_alert", "camera_preset", "camera_zone", "camera_mask", "camera_tune"), "home.camera.manage"),
     **dict.fromkeys(("send_email", "share_folder"), "comm.message.send"),
     **dict.fromkeys(("read_file", "list_dir", "find_files", "file_info", "transcribe_audio"), "files.document.read"),
     **dict.fromkeys(("write_file", "make_dir", "copy", "move", "zip", "create_document", "copy_to_share",

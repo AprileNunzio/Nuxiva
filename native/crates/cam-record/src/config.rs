@@ -16,6 +16,8 @@ pub struct CameraConfig {
     pub uri: String,
     #[serde(default)]
     pub audio: bool,
+    #[serde(default)]
+    pub masks: Vec<[u16; 4]>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -25,6 +27,8 @@ pub struct Config {
     pub status: String,
     pub ffmpeg: String,
     pub segment_s: u32,
+    #[serde(default)]
+    pub key_file: Option<String>,
     pub quota_bytes: u64,
     pub continuous_ms: u64,
     pub cameras: Vec<CameraConfig>,
@@ -52,6 +56,13 @@ impl Config {
         {
             return Err(RecordError::Path);
         }
+        if self
+            .key_file
+            .as_ref()
+            .is_some_and(|k| !k.starts_with('/') || k.contains(".."))
+        {
+            return Err(RecordError::Path);
+        }
         self.cameras
             .iter()
             .try_for_each(|c| self.spec(c).validate())
@@ -65,6 +76,7 @@ impl Config {
             root: self.root.clone(),
             segment_s: self.segment_s,
             audio: camera.audio,
+            masks: camera.masks.clone(),
         }
     }
 }

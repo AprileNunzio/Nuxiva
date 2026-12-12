@@ -13,9 +13,34 @@ pub struct RecordSpec {
     pub root: String,
     pub segment_s: u32,
     pub audio: bool,
+    pub masks: Vec<[u16; 4]>,
+}
+
+pub const MAX_MASKS: usize = 16;
+pub const MASK_SCALE: u16 = 1000;
+
+fn mask_valid(mask: [u16; 4]) -> bool {
+    let [x, y, w, h] = mask;
+    w > 0
+        && h > 0
+        && u32::from(x).saturating_add(u32::from(w)) <= u32::from(MASK_SCALE)
+        && u32::from(y).saturating_add(u32::from(h)) <= u32::from(MASK_SCALE)
 }
 
 impl RecordSpec {
+    #[must_use]
+    pub fn filter(&self) -> String {
+        self.masks
+            .iter()
+            .map(|[x, y, w, h]| {
+                format!(
+                    "drawbox=x=iw*{x}/1000:y=ih*{y}/1000:w=iw*{w}/1000:h=ih*{h}/1000:color=black:t=fill"
+                )
+            })
+            .collect::<Vec<_>>()
+            .join(",")
+    }
+
     pub fn validate(&self) -> Result<(), RecordError> {
         if !valid_id(&self.camera) {
             return Err(RecordError::Camera);
@@ -36,6 +61,9 @@ impl RecordSpec {
         }
         if !(MIN_SEGMENT_S..=MAX_SEGMENT_S).contains(&self.segment_s) {
             return Err(RecordError::Segment);
+        }
+        if self.masks.len() > MAX_MASKS || !self.masks.iter().copied().all(mask_valid) {
+            return Err(RecordError::Camera);
         }
         Ok(())
     }
@@ -59,8 +87,27 @@ impl RecordSpec {
         .map(str::to_owned)
         .collect();
         args.push(self.uri.clone());
-        for flag in ["-map", "0:v:0", "-c:v", "copy"] {
-            args.push(flag.to_owned());
+        if self.masks.is_empty() {
+            for flag in ["-map", "0:v:0", "-c:v", "copy"] {
+                args.push(flag.to_owned());
+            }
+        } else {
+            for flag in [
+                "-map",
+                "0:v:0",
+                "-vf",
+                &self.filter(),
+                "-c:v",
+                "libx264",
+                "-preset",
+                "veryfast",
+                "-crf",
+                "23",
+                "-force_key_frames",
+                &format!("expr:gte(t,n_forced*{})", self.segment_s),
+            ] {
+                args.push(flag.to_owned());
+            }
         }
         if self.audio {
             for flag in ["-map", "0:a:0?", "-c:a", "aac"] {

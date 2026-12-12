@@ -236,3 +236,48 @@ fn sdp_and_uri_parsing() {
     assert!(uri::parse("file:///etc/passwd", 554).is_err());
     assert!(uri::parse("http://", 80).is_err());
 }
+
+#[test]
+fn apply_changes_only_requested_encoder_fields() {
+    use crate::apply::{ApplyRequest, run};
+    let sim = Sim::start(SimConfig::default()).unwrap_or_else(|_| unreachable!());
+    let (_, _) = discover(&sim, "s3cret");
+    let token = SimConfig::default()
+        .profiles
+        .first()
+        .map(|p| p.token.clone())
+        .unwrap_or_default();
+    let request = ApplyRequest {
+        access: self::request("s3cret"),
+        profile: token.clone(),
+        fps: Some(15),
+        bitrate_kbps: Some(1024),
+    };
+    let done = run(
+        &StdHttp::default(),
+        &Guard::loopback_tests(),
+        &settings(&sim),
+        &request,
+    )
+    .unwrap_or_else(|e| unreachable!("{e}"));
+    assert_eq!((done.fps, done.bitrate_kbps), (15, 1024));
+    let sent = sim.applied();
+    assert_eq!(sent.len(), 1);
+    assert!(
+        sent.iter()
+            .all(|b| b.contains("<tt:FrameRateLimit>15<") && b.contains("<tt:BitrateLimit>1024<"))
+    );
+    let bad = ApplyRequest {
+        profile: "../x".to_owned(),
+        ..request
+    };
+    assert!(
+        run(
+            &StdHttp::default(),
+            &Guard::loopback_tests(),
+            &settings(&sim),
+            &bad
+        )
+        .is_err()
+    );
+}

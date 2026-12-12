@@ -7,6 +7,7 @@ pub mod daemon;
 pub mod error;
 pub mod reaper;
 pub mod scan;
+pub mod seal;
 pub mod stamp;
 pub mod status;
 pub mod worker;

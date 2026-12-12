@@ -222,3 +222,52 @@ fn hostile_xml_is_rejected() {
     assert!(parse::uri("<Uri>rtsp://10.0.0.1/a b</Uri>").is_err());
     assert!(parse::profiles("<Envelope/>").is_err());
 }
+
+const ENCODER_RESPONSE: &str = "<trt:GetVideoEncoderConfigurationResponse><trt:Configuration token=\"vt1\">\
+<tt:Name>main</tt:Name><tt:UseCount>1</tt:UseCount><tt:Encoding>H264</tt:Encoding>\
+<tt:Resolution><tt:Width>1920</tt:Width><tt:Height>1080</tt:Height></tt:Resolution><tt:Quality>5</tt:Quality>\
+<tt:RateControl><tt:FrameRateLimit>30</tt:FrameRateLimit><tt:EncodingInterval>1</tt:EncodingInterval><tt:BitrateLimit>8192</tt:BitrateLimit></tt:RateControl>\
+<tt:H264><tt:GovLength>60</tt:GovLength><tt:H264Profile>High</tt:H264Profile></tt:H264>\
+<tt:Multicast><tt:Address><tt:Type>IPv4</tt:Type><tt:IPv4Address>0.0.0.0</tt:IPv4Address></tt:Address><tt:Port>0</tt:Port><tt:TTL>1</tt:TTL><tt:AutoStart>false</tt:AutoStart></tt:Multicast>\
+<tt:SessionTimeout>PT60S</tt:SessionTimeout></trt:Configuration></trt:GetVideoEncoderConfigurationResponse>";
+
+#[test]
+fn encoder_roundtrip_changes_only_requested_fields() {
+    use crate::encoder::{EncoderChange, parse_config, set_body};
+    let config = parse_config(ENCODER_RESPONSE).unwrap_or_default();
+    assert_eq!(config.token, "vt1");
+    assert_eq!((config.width, config.height, config.fps), (1920, 1080, 30));
+    let change = EncoderChange {
+        fps: Some(15),
+        bitrate_kbps: Some(2048),
+    };
+    let body = set_body(&config, &change);
+    assert!(body.contains("<tt:FrameRateLimit>15</tt:FrameRateLimit>"));
+    assert!(body.contains("<tt:BitrateLimit>2048</tt:BitrateLimit>"));
+    assert!(body.contains("<tt:Width>1920</tt:Width>"));
+    assert!(body.contains("<tt:H264Profile>High</tt:H264Profile>"));
+    assert!(body.contains("<ForcePersistence>true</ForcePersistence>"));
+}
+
+#[test]
+fn encoder_change_rejects_out_of_range_and_doctype() {
+    use crate::encoder::{EncoderChange, parse_config};
+    assert!(EncoderChange::default().validate().is_err());
+    assert!(
+        EncoderChange {
+            fps: Some(0),
+            bitrate_kbps: None
+        }
+        .validate()
+        .is_err()
+    );
+    assert!(
+        EncoderChange {
+            fps: None,
+            bitrate_kbps: Some(20_000)
+        }
+        .validate()
+        .is_err()
+    );
+    assert!(parse_config("<!DOCTYPE x><Configuration token=\"a\"/>").is_err());
+}

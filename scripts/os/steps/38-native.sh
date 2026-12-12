@@ -29,6 +29,7 @@ NVRD_BIN="$NATIVE_HOME/bin/nuxiva-nvrd"
 CAM_RULES_BIN="$NATIVE_HOME/bin/nuxiva-cam-rules"
 CAM_PTZ_BIN="$NATIVE_HOME/bin/nuxiva-cam-ptz"
 CAM_DETECT_BIN="$NATIVE_HOME/bin/nuxiva-cam-detect"
+CAM_APPLY_BIN="$NATIVE_HOME/bin/nuxiva-cam-apply"
 APP_BRIDGE_BIN="$NATIVE_HOME/bin/nuxiva-app-bridge"
 AGENCY_BIN="$NATIVE_HOME/bin/nuxiva-agency"
 AGENCY_UNIT_SRC="$NUXIVA_DIR/scripts/os/systemd/nuxiva-agency.service"
@@ -292,10 +293,12 @@ step_apply() {
     BUILD_STAGE=cam-discover
     (
         cd "$NATIVE_SRC"
-        cargo_stream "Compilazione della ricerca guidata delle telecamere" 81 81 nuxiva-cam-discover cargo build --profile "$BUILD_PROFILE" --locked -p nuxiva-cam-discover --bin nuxiva-cam-discover
+        cargo_stream "Compilazione della ricerca guidata delle telecamere" 81 81 nuxiva-cam-discover cargo build --profile "$BUILD_PROFILE" --locked -p nuxiva-cam-discover --bin nuxiva-cam-discover --bin nuxiva-cam-apply
     ) || fail "Compilazione della ricerca guidata delle telecamere non riuscita"
     install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-cam-discover" "$CAM_DISCOVER_BIN.new"
     mv -f "$CAM_DISCOVER_BIN.new" "$CAM_DISCOVER_BIN"
+    install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-cam-apply" "$CAM_APPLY_BIN.new"
+    mv -f "$CAM_APPLY_BIN.new" "$CAM_APPLY_BIN"
 
     BUILD_STAGE=cam-engine
     (

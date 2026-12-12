@@ -2091,8 +2091,10 @@ name = "nuxiva-cam-record"
 version = "5.8.28"
 dependencies = [
  "nuxiva-nvr-core",
+ "nuxiva-vault-media",
  "serde",
  "serde_json",
+ "zeroize",
 ]
 
 [[package]]

@@ -92,3 +92,32 @@ class ToolTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StoreTests(unittest.TestCase):
+    def test_key_is_private_and_segments_listed(self):
+        from agenti.cameras import nvr_store
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with mock.patch.object(nvr_engine, "ROOT", root):
+                key = nvr_engine.ensure_key()
+                self.assertEqual(stat.S_IMODE(key.stat().st_mode), 0o600)
+                self.assertEqual(len(key.read_bytes()), 32)
+                self.assertEqual(nvr_engine.ensure_key().read_bytes(), key.read_bytes())
+                folder = root / "segments" / "cam1"
+                folder.mkdir(parents=True)
+                (folder / "20260101-000000.nvx").write_bytes(b"x")
+                self.assertEqual([r["id"] for r in nvr_store.segments("cam1")], ["20260101-000000"])
+                self.assertEqual(nvr_store.segments("../x"), [])
+                self.assertIsNone(nvr_store.open_segment("cam1", "../etc"))
+
+
+class MaskTests(unittest.TestCase):
+    def test_masks_are_validated_and_scaled(self):
+        from agenti.cameras import options
+        self.assertEqual(options.masks_of([[0.1, 0.2, 0.3, 0.4]], []), [[0.1, 0.2, 0.3, 0.4]])
+        self.assertEqual(options.masks_of([[0.9, 0, 0.5, 0.1]], []), [])
+        self.assertEqual(options.masks_of([[0, 0, 0, 0.1]], []), [])
+        self.assertEqual(options.masks_of("x", []), [])
+        with mock.patch.object(options, "get", return_value={"privacy_masks": [[0.1, 0.2, 0.3, 0.4]]}):
+            self.assertEqual(nvr_engine.masks_for("abc"), [[100, 200, 300, 400]])

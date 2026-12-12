@@ -321,6 +321,60 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "camera_mask",
+   "version": 1,
+   "origin": "local",
+   "summary": "Black out a fixed part of a camera image in its recordings, for example a neighbour's window.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "area",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "camera_tune",
+   "version": 1,
+   "origin": "local",
+   "summary": "Apply the recommended bitrate and frame rate to a network camera, or preview the changes.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "solo_anteprima",
+     "ty": "bool",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": false,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

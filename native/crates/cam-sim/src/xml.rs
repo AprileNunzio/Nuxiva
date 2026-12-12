@@ -111,3 +111,26 @@ pub fn fault() -> String {
         "<s:Fault><s:Code><s:Value>s:Sender</s:Value><s:Subcode><s:Value>ter:NotAuthorized</s:Value></s:Subcode></s:Code><s:Reason><s:Text>Sender not Authorized</s:Text></s:Reason></s:Fault>",
     )
 }
+
+pub fn encoder_config(config: &SimConfig, token: &str) -> String {
+    let Some(p) = config
+        .profiles
+        .iter()
+        .find(|p| format!("v{}", p.token) == token)
+    else {
+        return fault();
+    };
+    format!(
+        "<trt:GetVideoEncoderConfigurationResponse><trt:Configuration token=\"{token}\"><tt:Name>v</tt:Name><tt:UseCount>1</tt:UseCount>\
+<tt:Encoding>{c}</tt:Encoding><tt:Resolution><tt:Width>{w}</tt:Width><tt:Height>{h}</tt:Height></tt:Resolution><tt:Quality>5</tt:Quality>\
+<tt:RateControl><tt:FrameRateLimit>{f}</tt:FrameRateLimit><tt:EncodingInterval>1</tt:EncodingInterval><tt:BitrateLimit>{b}</tt:BitrateLimit></tt:RateControl>\
+<tt:H264><tt:GovLength>50</tt:GovLength><tt:H264Profile>Main</tt:H264Profile></tt:H264>\
+<tt:Multicast><tt:Address><tt:Type>IPv4</tt:Type><tt:IPv4Address>0.0.0.0</tt:IPv4Address></tt:Address><tt:Port>0</tt:Port><tt:TTL>1</tt:TTL><tt:AutoStart>false</tt:AutoStart></tt:Multicast>\
+<tt:SessionTimeout>PT60S</tt:SessionTimeout></trt:Configuration></trt:GetVideoEncoderConfigurationResponse>",
+        c = p.codec,
+        w = p.width,
+        h = p.height,
+        f = p.fps,
+        b = p.bitrate
+    )
+}

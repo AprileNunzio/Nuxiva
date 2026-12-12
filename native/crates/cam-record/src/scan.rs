@@ -37,7 +37,10 @@ pub fn camera_segments(
         let Some(name) = name.to_str() else {
             continue;
         };
-        let Some(stem) = name.strip_suffix(".mp4") else {
+        let Some(stem) = name
+            .strip_suffix(".mp4")
+            .or_else(|| name.strip_suffix(".nvx"))
+        else {
             continue;
         };
         let Some(start_ms) = stamp::parse(stem) else {

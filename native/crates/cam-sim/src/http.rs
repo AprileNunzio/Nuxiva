@@ -1,7 +1,7 @@
 use std::io::{Read, Write};
 use std::net::TcpStream;
-use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{Arc, Mutex};
 
 use crate::auth::{NONCE, REALM, digest_ok, wsse_ok};
 use crate::config::{AuthMode, SimConfig};
@@ -13,6 +13,7 @@ pub struct Shared {
     pub http_port: u16,
     pub rtsp_port: u16,
     pub rejections: AtomicUsize,
+    pub applied: Mutex<Vec<String>>,
 }
 
 fn read_request(stream: &mut TcpStream) -> Option<(String, String)> {
@@ -76,6 +77,18 @@ fn answer(shared: &Shared, body: &str) -> String {
         xml::envelope(&xml::capabilities(shared.http_port))
     } else if body.contains("GetProfiles") {
         xml::envelope(&xml::profiles(config))
+    } else if body.contains("<GetVideoEncoderConfiguration") {
+        let token = body
+            .split("<ConfigurationToken>")
+            .nth(1)
+            .and_then(|t| t.split('<').next())
+            .unwrap_or("");
+        xml::envelope(&xml::encoder_config(config, token))
+    } else if body.contains("<SetVideoEncoderConfiguration") {
+        if let Ok(mut guard) = shared.applied.lock() {
+            guard.push(body.to_owned());
+        }
+        xml::envelope("<trt:SetVideoEncoderConfigurationResponse/>")
     } else if body.contains("GetStreamUri") {
         let token = body
             .split("<ProfileToken>")

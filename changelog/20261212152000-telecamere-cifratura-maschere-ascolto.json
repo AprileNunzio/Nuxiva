@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "title": {
+    "it": "Telecamere: registrazioni cifrate, maschere privacy, ascolto e impostazioni",
+    "en": "Cameras: encrypted recordings, privacy masks, listening and settings",
+    "fr": "Caméras : enregistrements chiffrés, masques de confidentialité, écoute et réglages",
+    "es": "Cámaras: grabaciones cifradas, máscaras de privacidad, escucha y ajustes"
+  },
+  "features": [
+    {
+      "it": "Il motore di registrazione cifra ogni segmento a riposo con una chiave privata e li riapre solo per la riproduzione.",
+      "en": "The recording engine encrypts every segment at rest with a private key and only opens them for playback.",
+      "fr": "Le moteur d'enregistrement chiffre chaque segment au repos avec une clé privée et ne les ouvre que pour la lecture.",
+      "es": "El motor de grabación cifra cada segmento en reposo con una clave privada y solo los abre para reproducirlos."
+    },
+    {
+      "it": "Si può oscurare una parte dell'immagine nelle registrazioni, per esempio la finestra di un vicino, anche a voce o in chat.",
+      "en": "A part of the image can be blacked out in recordings, such as a neighbour's window, also by voice or chat.",
+      "fr": "On peut masquer une partie de l'image dans les enregistrements, par exemple la fenêtre d'un voisin, aussi à la voix ou par chat.",
+      "es": "Se puede ocultar una parte de la imagen en las grabaciones, por ejemplo la ventana de un vecino, también por voz o chat."
+    },
+    {
+      "it": "Le telecamere con audio autorizzato vengono ascoltate: se rilevano un pianto parte l'evento e l'annotazione nel diario.",
+      "en": "Cameras with authorised audio are listened to: when a cry is detected, an event and a diary note are created.",
+      "fr": "Les caméras avec audio autorisé sont écoutées : si un pleur est détecté, un événement et une note de journal sont créés.",
+      "es": "Se escucha a las cámaras con audio autorizado: si se detecta un llanto se crea un evento y una nota en el diario."
+    },
+    {
+      "it": "Nuxiva può applicare alla telecamera i valori consigliati di bitrate e fotogrammi, con anteprima prima di modificare.",
+      "en": "Nuxiva can apply the recommended bitrate and frame rate to the camera, with a preview before changing anything.",
+      "fr": "Nuxiva peut appliquer à la caméra le débit et la cadence recommandés, avec un aperçu avant toute modification.",
+      "es": "Nuxiva puede aplicar a la cámara la tasa de bits y los fotogramas recomendados, con vista previa antes de cambiar nada."
+    }
+  ]
+}

@@ -25,6 +25,7 @@ pub struct ProfileInfo {
     pub audio: bool,
     pub audio_out: bool,
     pub ptz: bool,
+    pub encoder_token: String,
 }
 
 #[must_use]
@@ -136,6 +137,9 @@ fn profile(element: &Element<'_>) -> Option<ProfileInfo> {
         audio_out: xml::first(element.inner, "AudioOutputConfiguration").is_some()
             || xml::first(element.inner, "AudioDecoderConfiguration").is_some(),
         ptz: xml::first(element.inner, "PTZConfiguration").is_some(),
+        encoder_token: video
+            .and_then(|v| xml::attr(v.attrs, "token"))
+            .unwrap_or_default(),
     })
 }
 

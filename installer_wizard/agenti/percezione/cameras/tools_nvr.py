@@ -1,3 +1,4 @@
+import asyncio
 from functools import partial
 
 from agenti.agent.registry import tool
@@ -187,6 +188,48 @@ async def camera_zone(name: str = "", target: str = "campanello", area: str = "t
         raise ValueError("area non valida: " + ", ".join(AREAS) + ", nessuna")
     options.put(row["id"], {key: polygon, "auto_widget": str(auto_widget).lower() != "false"})
     return f"{row['name']}: {'campanello' if key == 'visitor_zone' else 'cancello'} {'rimosso' if not polygon else 'impostato (' + word + ')'}"
+
+
+MASKS = {
+    "sinistra": [[0.0, 0.0, 0.5, 1.0]],
+    "destra": [[0.5, 0.0, 0.5, 1.0]],
+    "centro": [[0.25, 0.0, 0.5, 1.0]],
+    "alto": [[0.0, 0.0, 1.0, 0.5]],
+    "basso": [[0.0, 0.5, 1.0, 0.5]],
+}
+
+
+@nvr("camera_mask", "oscura per sempre una parte dell'immagine nelle registrazioni di una telecamera, per esempio la finestra di un vicino; area: sinistra, destra, centro, alto, basso, oppure nessuna per toglierla",
+     {"name": "nome della telecamera", "area": "sinistra, destra, centro, alto, basso o nessuna"})
+async def camera_mask(name: str = "", area: str = "nessuna") -> str:
+    row = pick(name, live.listing())
+    word = area.strip().lower()
+    if word == "nessuna":
+        rects = []
+    elif word in MASKS:
+        rects = MASKS[word]
+    else:
+        raise ValueError("area non valida: " + ", ".join(MASKS) + ", nessuna")
+    options.put(row["id"], {"privacy_masks": rects})
+    return f"{row['name']}: {'oscuramento rimosso' if not rects else 'zona oscurata nelle registrazioni (' + word + ')'}"
+
+
+@nvr("camera_tune", "applica alla telecamera le impostazioni consigliate di bitrate e fotogrammi, leggendole dalla telecamera stessa; con solo_anteprima=true mostra cosa cambierebbe senza modificare nulla",
+     {"name": "nome della telecamera", "solo_anteprima": "true per vedere le modifiche senza applicarle"})
+async def camera_tune(name: str = "", solo_anteprima="false") -> str:
+    from agenti.cameras import tune
+    row = pick(name, live.listing())
+    if row["kind"] != "ip":
+        raise ValueError("solo per le telecamere di rete")
+    try:
+        data = await asyncio.to_thread(tune.run, row["id"][2:], str(solo_anteprima).lower() == "true")
+    except tune.TuneError as exc:
+        raise ValueError(f"{row['name']}: impostazioni non applicabili ({exc.code})") from exc
+    if not data["changes"]:
+        return f"{row['name']}: le impostazioni sono già ottimali"
+    lines = [f"- flusso {p}: " + ", ".join(f"{k}={v}" for k, v in c.items()) for p, c in data["changes"].items()]
+    done = "anteprima, nulla è stato modificato" if not data["applied"] else "applicate: " + str(sum(1 for a in data["applied"] if "error" not in a)) + " su " + str(len(data["applied"]))
+    return f"{row['name']} ({done})\n" + "\n".join(lines)
 
 
 @nvr("camera_diary", "cerca nel diario di ciò che le telecamere hanno visto, trascritto a ogni evento (per esempio chi è passato, quali auto, che targa, un pacco)",

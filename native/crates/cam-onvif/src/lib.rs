@@ -2,6 +2,7 @@
 
 pub mod client;
 pub mod digest;
+pub mod encoder;
 pub mod http;
 pub mod parse;
 pub mod soap;

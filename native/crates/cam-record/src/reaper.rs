@@ -9,17 +9,20 @@ pub fn remove(root: &Path, camera: &str, id: &str) -> Result<bool, RecordError> 
     if !valid_id(camera) || !valid_id(id) {
         return Err(RecordError::Path);
     }
-    let path = root.join(camera).join(format!("{id}.mp4"));
-    let meta = match fs::symlink_metadata(&path) {
-        Ok(meta) => meta,
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(false),
-        Err(_) => return Err(RecordError::Io),
-    };
-    if !meta.is_file() {
-        return Err(RecordError::Path);
+    for extension in ["mp4", "nvx"] {
+        let path = root.join(camera).join(format!("{id}.{extension}"));
+        let meta = match fs::symlink_metadata(&path) {
+            Ok(meta) => meta,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
+            Err(_) => return Err(RecordError::Io),
+        };
+        if !meta.is_file() {
+            return Err(RecordError::Path);
+        }
+        fs::remove_file(&path).map_err(|_| RecordError::Io)?;
+        return Ok(true);
     }
-    fs::remove_file(&path).map_err(|_| RecordError::Io)?;
-    Ok(true)
+    Ok(false)
 }
 
 #[must_use]

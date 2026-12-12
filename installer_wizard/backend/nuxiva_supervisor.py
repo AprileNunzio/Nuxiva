@@ -94,6 +94,7 @@ from agenti.sounds import api as sounds_api
 from agenti.autonomy.engine import autonomy
 from agenti.cameras import autosetup as cameras_autosetup
 from agenti.cameras import controls as cameras_controls
+from agenti.cameras import listen as cameras_listen
 from agenti.cameras import motion as cameras_motion
 from agenti.cameras.recorder import recorder as cameras_recorder
 from agenti.cameras import nvr_engine as cameras_engine
@@ -418,6 +419,7 @@ BACKGROUND = (
     ("registrazioni-camere", cameras_recorder.run, 0.0),
     ("motore-nvr", cameras_engine.supervise, 0.0),
     ("movimento-camere", cameras_motion.run, 0.0),
+    ("ascolto-camere", cameras_listen.run, 0.0),
     ("controlli-webcam", cameras_controls.run, 0.0),
     ("auto-infrarosso", cameras_autosetup.run, 0.0),
     ("autonomia", autonomy.run, 0.0),

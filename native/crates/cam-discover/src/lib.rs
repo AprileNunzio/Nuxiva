@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+pub mod apply;
 pub mod describe;
 pub mod engine;
 pub mod fingerprint;

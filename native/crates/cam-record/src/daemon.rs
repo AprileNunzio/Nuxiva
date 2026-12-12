@@ -9,10 +9,11 @@ use nuxiva_nvr_core::{Catalog, Policy};
 
 use crate::config::{CameraConfig, Config};
 use crate::status::Shared;
-use crate::{reaper, scan, worker};
+use crate::{reaper, scan, seal, worker};
 
 const TICK: Duration = Duration::from_secs(2);
 const REAP_EVERY_MS: u64 = 60_000;
+const SEAL_EVERY_MS: u64 = 10_000;
 
 struct Running {
     camera: CameraConfig,
@@ -58,6 +59,29 @@ fn reap(config: &Config, shared: &Mutex<Shared>) {
             .evicted
             .saturating_add(u64::try_from(removed).unwrap_or(0));
         guard.kept_bytes = plan.kept_bytes;
+    }
+}
+
+fn seal_all(config: &Config, shared: &Mutex<Shared>) {
+    let Some(key_path) = &config.key_file else {
+        return;
+    };
+    let Ok(key) = seal::load_key(Path::new(key_path)) else {
+        return;
+    };
+    let root = Path::new(&config.root);
+    let now = now_ms();
+    let sealed: usize = config
+        .cameras
+        .iter()
+        .filter_map(|c| {
+            seal::seal_camera(root, &c.camera, &key, config.segment_s, c.audio, now).ok()
+        })
+        .sum();
+    if let Ok(mut guard) = shared.lock() {
+        guard.sealed = guard
+            .sealed
+            .saturating_add(u64::try_from(sealed).unwrap_or(0));
     }
 }
 
@@ -109,6 +133,7 @@ pub fn run(path: &Path, halt: &AtomicBool) {
     let shared = Arc::new(Mutex::new(Shared::default()));
     let mut running: BTreeMap<String, Running> = BTreeMap::new();
     let mut last_reap = 0u64;
+    let mut last_seal = 0u64;
     let mut current: Option<Config> = None;
     while !halt.load(Ordering::Relaxed) {
         if let Ok(config) = Config::load(path) {
@@ -117,6 +142,10 @@ pub fn run(path: &Path, halt: &AtomicBool) {
         }
         if let Some(config) = &current {
             let now = now_ms();
+            if now.saturating_sub(last_seal) >= SEAL_EVERY_MS {
+                seal_all(config, &shared);
+                last_seal = now;
+            }
             if now.saturating_sub(last_reap) >= REAP_EVERY_MS {
                 reap(config, &shared);
                 last_reap = now;

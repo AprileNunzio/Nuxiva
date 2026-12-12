@@ -8,6 +8,8 @@ pub enum RecordError {
     Segment,
     Io,
     Path,
+    Key,
+    Seal,
 }
 
 impl RecordError {
@@ -20,6 +22,8 @@ impl RecordError {
             Self::Segment => "record.segment.invalid",
             Self::Io => "record.io.failed",
             Self::Path => "record.path.denied",
+            Self::Key => "record.key.invalid",
+            Self::Seal => "record.seal.failed",
         }
     }
 }

@@ -10,6 +10,10 @@ publish.workspace = true
 name = "nuxiva-cam-discover"
 path = "src/main.rs"
 
+[[bin]]
+name = "nuxiva-cam-apply"
+path = "src/bin_apply.rs"
+
 [lints]
 workspace = true
 

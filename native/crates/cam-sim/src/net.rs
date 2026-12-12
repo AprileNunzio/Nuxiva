@@ -52,6 +52,7 @@ impl Sim {
             http_port,
             rtsp_port,
             rejections: AtomicUsize::new(0),
+            applied: std::sync::Mutex::new(Vec::new()),
         });
         let stop = Arc::new(AtomicBool::new(false));
         let handles = vec![
@@ -65,6 +66,15 @@ impl Sim {
             stop,
             handles,
         })
+    }
+
+    #[must_use]
+    pub fn applied(&self) -> Vec<String> {
+        self.shared
+            .applied
+            .lock()
+            .map(|g| g.clone())
+            .unwrap_or_default()
     }
 
     #[must_use]

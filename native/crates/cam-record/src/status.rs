@@ -27,6 +27,7 @@ pub struct Shared {
     cameras: BTreeMap<String, CameraStatus>,
     pub evicted: u64,
     pub kept_bytes: u64,
+    pub sealed: u64,
 }
 
 impl Shared {
@@ -45,6 +46,7 @@ impl Shared {
             "cameras": self.cameras,
             "evicted": self.evicted,
             "kept_bytes": self.kept_bytes,
+            "sealed": self.sealed,
         });
         let tmp = path.with_extension("tmp");
         let mut file = fs::File::create(&tmp).map_err(|_| RecordError::Io)?;

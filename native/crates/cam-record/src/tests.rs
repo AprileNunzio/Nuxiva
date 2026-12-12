@@ -15,6 +15,7 @@ fn spec() -> RecordSpec {
         root: "/var/lib/nuxiva/nvr".into(),
         segment_s: 60,
         audio: false,
+        masks: Vec::new(),
     }
 }
 
@@ -165,4 +166,48 @@ fn status_is_written_atomically() {
     assert!(text.contains("\"recording\"") && text.contains("\"restarts\":2"));
     assert!(!dir.join("status.tmp").exists());
     let _ = fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn seal_round_trip_removes_plain_and_reaper_handles_sealed() {
+    use crate::seal;
+    use std::os::unix::fs::PermissionsExt;
+    let dir = temp("seal");
+    let camera_dir = dir.join("cam1");
+    fs::create_dir_all(&camera_dir).unwrap_or_default();
+    let payload = vec![7u8; 200_000];
+    fs::write(camera_dir.join("20260101-000000.mp4"), &payload).unwrap_or_default();
+    let key = [9u8; 32];
+    let now = stamp::parse("20260101-000000").unwrap_or(0) + 120_000;
+    let done = seal::seal_camera(&dir, "cam1", &key, 60, false, now).unwrap_or(0);
+    assert_eq!(done, 1);
+    assert!(!camera_dir.join("20260101-000000.mp4").exists());
+    let sealed = fs::read(camera_dir.join("20260101-000000.nvx")).unwrap_or_default();
+    assert!(!sealed.windows(64).any(|w| w.iter().all(|b| *b == 7)));
+    let plain = seal::open(&dir, &key, "cam1", "20260101-000000").unwrap_or_default();
+    assert_eq!(plain, payload);
+    assert!(seal::open(&dir, &[1u8; 32], "cam1", "20260101-000000").is_err());
+    let segments = scan::camera_segments(&dir, "cam1", 60, false, now).unwrap_or_default();
+    assert_eq!(segments.len(), 1);
+    assert_eq!(reaper::remove(&dir, "cam1", "20260101-000000"), Ok(true));
+    let key_path = dir.join("key");
+    fs::write(&key_path, [3u8; 32]).unwrap_or_default();
+    fs::set_permissions(&key_path, fs::Permissions::from_mode(0o644)).unwrap_or_default();
+    assert!(seal::load_key(&key_path).is_err());
+    fs::set_permissions(&key_path, fs::Permissions::from_mode(0o600)).unwrap_or_default();
+    assert!(seal::load_key(&key_path).is_ok());
+}
+
+#[test]
+fn masks_force_reencode_and_are_validated() {
+    let mut s = spec();
+    s.masks = vec![[100, 200, 300, 400]];
+    let args = s.argv().unwrap_or_default();
+    assert!(args.contains(&"libx264".to_owned()));
+    assert!(!args.contains(&"copy".to_owned()));
+    assert!(args.iter().any(|a| a.starts_with("drawbox=x=iw*100/1000")));
+    s.masks = vec![[900, 0, 200, 10]];
+    assert_eq!(s.validate(), Err(RecordError::Camera));
+    s.masks = vec![[0, 0, 0, 10]];
+    assert_eq!(s.validate(), Err(RecordError::Camera));
 }

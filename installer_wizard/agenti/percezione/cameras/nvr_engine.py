@@ -8,6 +8,7 @@ from pathlib import Path
 
 from config import STATE_DIR
 
+from agenti.cameras import options
 from agenti.cameras.cameras import cameras
 
 NATIVE = Path(os.environ.get("NUXIVA_NATIVE_HOME", "/opt/nuxiva-native")) / "bin"
@@ -50,9 +51,14 @@ def quota_bytes() -> int:
     return free * 1024 * 1024 * percent // 100
 
 
+def masks_for(camera_id: str) -> list[list[int]]:
+    rects = options.get(f"c-{camera_id}").get("privacy_masks", [])
+    return [[round(v * 1000) for v in rect] for rect in rects][:options.MAX_MASKS]
+
+
 def camera_rows() -> list[dict]:
     return [
-        {"camera": c["id"], "uri": c["url"], "audio": False}
+        {"camera": c["id"], "uri": c["url"], "audio": False, "masks": masks_for(c["id"])}
         for c in cameras.items.values()
         if cameras._recording(c) and c.get("kind") in NETWORK_KINDS and str(c.get("url", "")).lower().startswith(("rtsp://", "rtsps://"))
     ]
@@ -65,10 +71,21 @@ def render_config() -> dict:
         "status": str(STATUS),
         "ffmpeg": shutil.which("ffmpeg") or "/usr/bin/ffmpeg",
         "segment_s": SEGMENT_SECONDS,
+        "key_file": str(ensure_key()),
         "quota_bytes": quota_bytes(),
         "continuous_ms": retention * 60_000,
         "cameras": camera_rows(),
     }
+
+
+def ensure_key() -> Path:
+    ROOT.mkdir(parents=True, exist_ok=True, mode=0o700)
+    key = ROOT / "vault.key"
+    if not key.exists():
+        fd = os.open(key, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(os.urandom(32))
+    return key
 
 
 def write_config() -> dict:

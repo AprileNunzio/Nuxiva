@@ -11,8 +11,8 @@ use nuxiva_cam_proto::{
 
 use crate::uri;
 
-const DEVICE_PATH: &str = "/onvif/device_service";
-const MEDIA_PATH: &str = "/onvif/media_service";
+pub(crate) const DEVICE_PATH: &str = "/onvif/device_service";
+pub(crate) const MEDIA_PATH: &str = "/onvif/media_service";
 const MAX_STREAMS: usize = 8;
 
 #[derive(Debug)]
@@ -35,14 +35,14 @@ pub fn presence<H: Http>(http: &H, target: Target) -> CamResult<i64> {
     Ok(camera.saturating_sub(nuxiva_cam_onvif::time::now()))
 }
 
-fn credentials(request: &AccessRequest) -> Option<Credentials> {
+pub(crate) fn credentials(request: &AccessRequest) -> Option<Credentials> {
     (!request.user.is_empty()).then(|| Credentials {
         user: request.user.clone(),
         password: request.password.clone(),
     })
 }
 
-fn service(
+pub(crate) fn service(
     xaddr: &str,
     fallback: &str,
     target: Target,
