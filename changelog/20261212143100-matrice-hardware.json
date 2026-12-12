@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "title": {
+    "it": "Matrice di compatibilità hardware",
+    "en": "Hardware compatibility matrix",
+    "fr": "Matrice de compatibilité matérielle",
+    "es": "Matriz de compatibilidad de hardware"
+  },
+  "features": [
+    {
+      "it": "Nuova pagina in cui la comunità riporta i risultati ottenuti su macchine reali; si compila solo con prove vere.",
+      "en": "New page where the community reports results measured on real machines; only real runs are accepted.",
+      "fr": "Nouvelle page où la communauté signale les résultats mesurés sur de vraies machines ; seuls les essais réels sont acceptés.",
+      "es": "Nueva página donde la comunidad informa de resultados medidos en máquinas reales; solo se aceptan pruebas reales."
+    }
+  ]
+}
