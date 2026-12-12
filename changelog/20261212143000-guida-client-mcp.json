@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "title": {
+    "it": "Guida alla configurazione dei client MCP",
+    "en": "MCP client setup guide",
+    "fr": "Guide de configuration des clients MCP",
+    "es": "Guía de configuración de clientes MCP"
+  },
+  "features": [
+    {
+      "it": "Nuova guida con configurazioni pronte per collegare Claude Desktop, Cursor, VS Code, Continue e Cline all'MCP di Nuxiva, con verifica delle chiamate nel registro.",
+      "en": "New guide with ready-to-use configurations to connect Claude Desktop, Cursor, VS Code, Continue and Cline to the Nuxiva MCP server, including how to verify calls in the audit log.",
+      "fr": "Nouveau guide avec des configurations prêtes à l'emploi pour connecter Claude Desktop, Cursor, VS Code, Continue et Cline au serveur MCP de Nuxiva, avec vérification des appels dans le journal.",
+      "es": "Nueva guía con configuraciones listas para conectar Claude Desktop, Cursor, VS Code, Continue y Cline al MCP de Nuxiva, con verificación de las llamadas en el registro."
+    }
+  ]
+}

@@ -27,6 +27,7 @@ Qualsiasi assistente AI, locale o cloud, deve poter scoprire e usare tutto ciò 
    - **standard**: musica, telecamere, widget, coordinamento, letture;
    - **accesso completo**: tutti gli strumenti, anche file, comandi, impostazioni e fucina. Le azioni delicate restituiscono un codice `_consent`: la persona le conferma o le rifiuta nel pannello **Strumenti MCP** (entro 120 secondi) e solo dopo il client richiama lo strumento con gli stessi argomenti e `_consent`. Il client non può confermare da solo: `_confirm` viene rifiutato.
 4. Per revocare: pulsante **Revoca** accanto al token.
+5. Esempi pronti per Claude Desktop, Cursor, VS Code, Continue e Cline: [docs/MCP_CLIENTS.md](../docs/MCP_CLIENTS.md).
 
 Cosa vede il client:
 - **Strumenti**: ogni strumento ha schema JSON, agente proprietario e indicazioni (sola lettura, richiede conferma).
