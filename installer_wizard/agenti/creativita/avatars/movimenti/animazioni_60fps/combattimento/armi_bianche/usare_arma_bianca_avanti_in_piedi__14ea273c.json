@@ -1,0 +1,34 @@
+{
+  "id": "14ea273c-ab33-4551-a36b-8d9c7a5bf22c",
+  "action_key": "combattimento.armi_bianche.usare_arma_bianca_avanti_in_piedi.14ea273c-ab33-4551-a36b-8d9c7a5bf22c",
+  "character": "shared",
+  "category": "combattimento/armi_bianche",
+  "file": "combattimento/armi_bianche/usare_arma_bianca_avanti_in_piedi__14ea273c.fbx",
+  "sha256": "4a88c5180ced9bd458bc7a87a03a69f9f13f808ad20707219487dd455772080b",
+  "bytes": 690816,
+  "display_name_it": "usare arma bianca avanti in piedi",
+  "original_name": "Standing Torch Melee Attack Stab",
+  "source_description_en": "Forward Stab Attack With Torch",
+  "description_it": "Azione con arma bianca. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "avanti"
+  ],
+  "loopable": true,
+  "duration_seconds": 2.4,
+  "source_frame_count": 72,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

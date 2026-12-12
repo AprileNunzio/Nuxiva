@@ -1,0 +1,37 @@
+{
+  "id": "c9ccdb25-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "emozioni.tristezza.esprimere_tristezza_avanti.c9ccdb25-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "emozioni/tristezza",
+  "file": "emozioni/tristezza/esprimere_tristezza_avanti__c9ccdb25.fbx",
+  "sha256": "5b6f02b47aaa9829fd52a26553633fa93599b906651aecccaa26b27cb9f709ad",
+  "bytes": 588400,
+  "display_name_it": "esprimere tristezza avanti",
+  "original_name": "Sad Walk",
+  "source_description_en": "Walking Forward In A Sad Disposition",
+  "description_it": "Espressione corporea di tristezza. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "locomozione/camminare"
+  ],
+  "tags": [
+    "avanti",
+    "seduto"
+  ],
+  "loopable": true,
+  "duration_seconds": 1.47,
+  "source_frame_count": 44,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

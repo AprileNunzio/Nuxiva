@@ -1,0 +1,36 @@
+{
+  "id": "c9c65d8a-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "danza.hip_hop.danza_hip_hop_con_la_mano_onda_del_corpo.c9c65d8a-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "danza/hip_hop",
+  "file": "danza/hip_hop/danza_hip_hop_con_la_mano_onda_del_corpo__c9c65d8a.fbx",
+  "sha256": "38d687c89cbee77ee58a368e7008ba3b6b6849fd43917eb31238abc59491f95d",
+  "bytes": 1083104,
+  "display_name_it": "danza hip hop con la mano onda del corpo",
+  "original_name": "Hip Hop Dancing",
+  "source_description_en": "Female Hip Hop 'Body Wave' Dancing",
+  "description_it": "Passo di danza hip hop. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "danza/altri_stili",
+    "locomozione/saltare",
+    "gesti/salutare"
+  ],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 7.07,
+  "source_frame_count": 212,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

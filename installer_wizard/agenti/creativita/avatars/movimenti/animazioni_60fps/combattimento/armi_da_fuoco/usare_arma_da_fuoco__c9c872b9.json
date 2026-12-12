@@ -1,0 +1,36 @@
+{
+  "id": "c9c872b9-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.armi_da_fuoco.usare_arma_da_fuoco.c9c872b9-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/armi_da_fuoco",
+  "file": "combattimento/armi_da_fuoco/usare_arma_da_fuoco__c9c872b9.fbx",
+  "sha256": "3d4ca4f2d7f25199e95557376fc305754fa37d5a95eccb19e4286129610c15ca",
+  "bytes": 820992,
+  "display_name_it": "usare arma da fuoco",
+  "original_name": "Throw Grenade",
+  "source_description_en": "Throw Grenade While In Prone Position",
+  "description_it": "Uso di armi da fuoco. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "interazioni/oggetti"
+  ],
+  "tags": [
+    "seduto"
+  ],
+  "loopable": true,
+  "duration_seconds": 1.4,
+  "source_frame_count": 42,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

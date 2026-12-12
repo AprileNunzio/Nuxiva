@@ -1,0 +1,32 @@
+{
+  "id": "c9cd26ca-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "reazioni.morte.morire.c9cd26ca-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "reazioni/morte",
+  "file": "reazioni/morte/morire__c9cd26ca.fbx",
+  "sha256": "42049a9f3e37dba0f42bff848bb1bcb4a31a0e4537895bedf9eafa27c00135ed",
+  "bytes": 1007488,
+  "display_name_it": "morire",
+  "original_name": "Brutal Assassination",
+  "source_description_en": "Victim Brutal Assassination With Pipe Victim",
+  "description_it": "Animazione di morte. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 4.9,
+  "source_frame_count": 147,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

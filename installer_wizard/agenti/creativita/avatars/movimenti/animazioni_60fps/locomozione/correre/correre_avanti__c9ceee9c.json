@@ -1,0 +1,34 @@
+{
+  "id": "c9ceee9c-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.correre.correre_avanti.c9ceee9c-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/correre",
+  "file": "locomozione/correre/correre_avanti__c9ceee9c.fbx",
+  "sha256": "001ae27b590b2eda29d52f073f27497bddcf5de6009093fe8ccb8830a1883850",
+  "bytes": 388992,
+  "display_name_it": "correre avanti",
+  "original_name": "Unarmed Run Forward",
+  "source_description_en": "Running Forward",
+  "description_it": "Corsa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "avanti"
+  ],
+  "loopable": true,
+  "duration_seconds": 0.77,
+  "source_frame_count": 23,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

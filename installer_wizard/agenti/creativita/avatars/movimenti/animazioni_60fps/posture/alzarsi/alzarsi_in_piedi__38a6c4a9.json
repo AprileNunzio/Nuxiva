@@ -1,0 +1,36 @@
+{
+  "id": "38a6c4a9-90c8-4a88-8c65-a4fb799fc798",
+  "action_key": "posture.alzarsi.alzarsi_in_piedi.38a6c4a9-90c8-4a88-8c65-a4fb799fc798",
+  "character": "shared",
+  "category": "posture/alzarsi",
+  "file": "posture/alzarsi/alzarsi_in_piedi__38a6c4a9.fbx",
+  "sha256": "19a7e0dec485474cbbe8570628c21f5be978afc15925ccb3de0ef2aeddb61792",
+  "bytes": 511568,
+  "display_name_it": "alzarsi in piedi",
+  "original_name": "Standing Land To Standing Idle",
+  "source_description_en": "Landing From Running Jump Into Standing Idle",
+  "description_it": "Passaggio alla posizione eretta. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "attesa/idle",
+    "locomozione/saltare",
+    "locomozione/correre"
+  ],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 1.1,
+  "source_frame_count": 33,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

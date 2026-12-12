@@ -1,0 +1,35 @@
+{
+  "id": "c9ca9a5a-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.pugni.colpire_con_pugni.c9ca9a5a-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/pugni",
+  "file": "combattimento/pugni/colpire_con_pugni__c9ca9a5a.fbx",
+  "sha256": "7381532c86136074a41dfdc679ab02f44b01812a00c6227c10c3613db0434d2c",
+  "bytes": 735232,
+  "display_name_it": "colpire con pugni",
+  "original_name": "Flying Knee Punch Combo",
+  "source_description_en": "Jumping Knee Followed By A Punch",
+  "description_it": "Attacco con pugni o corpo. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "locomozione/nuotare_volare",
+    "locomozione/saltare"
+  ],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 2.67,
+  "source_frame_count": 80,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

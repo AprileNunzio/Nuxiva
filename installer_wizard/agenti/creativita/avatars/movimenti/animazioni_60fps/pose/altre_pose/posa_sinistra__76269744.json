@@ -1,0 +1,36 @@
+{
+  "id": "76269744-4ce3-4955-b398-a9c7860835e5",
+  "action_key": "pose.altre_pose.posa_sinistra.76269744-4ce3-4955-b398-a9c7860835e5",
+  "character": "shared",
+  "category": "pose/altre_pose",
+  "file": "pose/altre_pose/posa_sinistra__76269744.fbx",
+  "sha256": "77b798aacaf2d0ff8caebfab280b23f05f85470db2c817ac7724e1b022317a83",
+  "bytes": 267824,
+  "display_name_it": "posa sinistra",
+  "original_name": "Female Dynamic Pose",
+  "source_description_en": "On Left Toes, Looking Left",
+  "description_it": "Posa del corpo. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "attesa/guardarsi_intorno"
+  ],
+  "tags": [
+    "sinistra"
+  ],
+  "loopable": false,
+  "duration_seconds": 0,
+  "source_frame_count": 0,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

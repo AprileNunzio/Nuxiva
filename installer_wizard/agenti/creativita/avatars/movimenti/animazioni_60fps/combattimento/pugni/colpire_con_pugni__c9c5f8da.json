@@ -1,0 +1,32 @@
+{
+  "id": "c9c5f8da-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.pugni.colpire_con_pugni.c9c5f8da-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/pugni",
+  "file": "combattimento/pugni/colpire_con_pugni__c9c5f8da.fbx",
+  "sha256": "25c67cba97754e7fd2497d28cbb49d55b1efb8cd458a26b12ac14e37b0d73049",
+  "bytes": 397952,
+  "display_name_it": "colpire con pugni",
+  "original_name": "Punching",
+  "source_description_en": "Cross Punch",
+  "description_it": "Attacco con pugni o corpo. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 0.83,
+  "source_frame_count": 25,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

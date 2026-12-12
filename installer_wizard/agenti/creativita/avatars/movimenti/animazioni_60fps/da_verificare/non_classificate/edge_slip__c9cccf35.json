@@ -1,0 +1,32 @@
+{
+  "id": "c9cccf35-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.edge_slip.c9cccf35-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/edge_slip__c9cccf35.fbx",
+  "sha256": "d45cb6a0e50b15abd96f37b1942f6011a232f4711f8f0bb74aa7f23ba436c0ed",
+  "bytes": 695856,
+  "display_name_it": "edge slip",
+  "original_name": "Edge Slip",
+  "source_description_en": "Slipping Off An Edge Then Regaining Balance",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 2.43,
+  "source_frame_count": 73,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

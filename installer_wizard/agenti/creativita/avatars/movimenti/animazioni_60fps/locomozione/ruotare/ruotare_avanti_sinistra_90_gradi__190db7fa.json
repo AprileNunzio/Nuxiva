@@ -1,0 +1,37 @@
+{
+  "id": "190db7fa-5603-4cdb-b4f8-a04488c693c4",
+  "action_key": "locomozione.ruotare.ruotare_avanti_sinistra_90_gradi.190db7fa-5603-4cdb-b4f8-a04488c693c4",
+  "character": "shared",
+  "category": "locomozione/ruotare",
+  "file": "locomozione/ruotare/ruotare_avanti_sinistra_90_gradi__190db7fa.fbx",
+  "sha256": "1474ffab5e07d07e01d2f18ad4e04fc246a920f8feff36a5fcc62b44b57df95a",
+  "bytes": 701824,
+  "display_name_it": "ruotare avanti sinistra 90 gradi",
+  "original_name": "Catwalk Walk Forward Turn 90L",
+  "source_description_en": "Female Walk Forward Turning Left 90",
+  "description_it": "Rotazione o cambio di direzione. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "locomozione/camminare"
+  ],
+  "tags": [
+    "sinistra",
+    "avanti"
+  ],
+  "loopable": true,
+  "duration_seconds": 2.47,
+  "source_frame_count": 74,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

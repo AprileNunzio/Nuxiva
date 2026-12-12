@@ -1,0 +1,34 @@
+{
+  "id": "c9c6b74c-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "attesa.idle.attendere_con_pistola.c9c6b74c-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "attesa/idle",
+  "file": "attesa/idle/attendere_con_pistola__c9c6b74c.fbx",
+  "sha256": "95f4be70f8744a55c6ddc47fbc01e9f72572d7284d634078b1b5f21cb4718e1b",
+  "bytes": 746544,
+  "display_name_it": "attendere con pistola",
+  "original_name": "Pistol Idle",
+  "source_description_en": "Ready Alert Two Hand Pistol Grip",
+  "description_it": "Animazione di attesa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "pistola"
+  ],
+  "loopable": true,
+  "duration_seconds": 4,
+  "source_frame_count": 120,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 1,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

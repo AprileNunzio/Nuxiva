@@ -1,0 +1,32 @@
+{
+  "id": "c9c8e009-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.arrampicarsi.arrampicarsi_in_piedi_su_scala_rapido.c9c8e009-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/arrampicarsi",
+  "file": "locomozione/arrampicarsi/arrampicarsi_in_piedi_su_scala_rapido__c9c8e009.fbx",
+  "sha256": "9775340baf262826acc58dc772e00c1c655c59970203aec61d9e2f19fc0bc0ef",
+  "bytes": 679104,
+  "display_name_it": "arrampicarsi in piedi su scala rapido",
+  "original_name": "Start Climbing Ladder",
+  "source_description_en": "Standing To Climb Ladder Quickly",
+  "description_it": "Arrampicata. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 2.03,
+  "source_frame_count": 61,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

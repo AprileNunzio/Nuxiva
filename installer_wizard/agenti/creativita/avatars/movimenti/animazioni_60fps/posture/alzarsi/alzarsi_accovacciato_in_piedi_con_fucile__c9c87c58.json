@@ -1,0 +1,38 @@
+{
+  "id": "c9c87c58-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "posture.alzarsi.alzarsi_accovacciato_in_piedi_con_fucile.c9c87c58-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "posture/alzarsi",
+  "file": "posture/alzarsi/alzarsi_accovacciato_in_piedi_con_fucile__c9c87c58.fbx",
+  "sha256": "e167aab7aa0c8f49f2096d208b3ed2de643f073c30aacc426e48712ebd16a173",
+  "bytes": 456320,
+  "display_name_it": "alzarsi accovacciato in piedi con fucile",
+  "original_name": "Crouch To Standing With Rifle",
+  "source_description_en": "Standing Up From A Crouched Position With An Aimed Rifle",
+  "description_it": "Passaggio alla posizione eretta. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "posture/accovacciarsi"
+  ],
+  "tags": [
+    "fucile",
+    "seduto",
+    "accovacciato"
+  ],
+  "loopable": false,
+  "duration_seconds": 2.07,
+  "source_frame_count": 62,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

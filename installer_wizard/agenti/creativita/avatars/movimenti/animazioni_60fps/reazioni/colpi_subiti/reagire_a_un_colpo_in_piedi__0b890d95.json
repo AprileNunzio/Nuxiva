@@ -1,0 +1,32 @@
+{
+  "id": "0b890d95-c50e-4ece-a663-56f1870cc4f4",
+  "action_key": "reazioni.colpi_subiti.reagire_a_un_colpo_in_piedi.0b890d95-c50e-4ece-a663-56f1870cc4f4",
+  "character": "shared",
+  "category": "reazioni/colpi_subiti",
+  "file": "reazioni/colpi_subiti/reagire_a_un_colpo_in_piedi__0b890d95.fbx",
+  "sha256": "e6b9b0977e58a9429fc65bbfa470458145ca947350339485bcc792bda641cd91",
+  "bytes": 545600,
+  "display_name_it": "reagire a un colpo in piedi",
+  "original_name": "Standing React Small From Back",
+  "source_description_en": "Small Hit Reaction From The Back",
+  "description_it": "Reazione a un colpo o a un evento. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 1.23,
+  "source_frame_count": 37,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

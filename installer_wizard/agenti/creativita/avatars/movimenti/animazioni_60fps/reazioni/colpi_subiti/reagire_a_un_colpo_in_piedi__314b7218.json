@@ -1,0 +1,32 @@
+{
+  "id": "314b7218-de23-4e70-a38d-d2dae4a65d41",
+  "action_key": "reazioni.colpi_subiti.reagire_a_un_colpo_in_piedi.314b7218-de23-4e70-a38d-d2dae4a65d41",
+  "character": "shared",
+  "category": "reazioni/colpi_subiti",
+  "file": "reazioni/colpi_subiti/reagire_a_un_colpo_in_piedi__314b7218.fbx",
+  "sha256": "53d76cc828aaa9aa6dc2f932a2a7379242b518990dd85f4e5e4b57c8c609de66",
+  "bytes": 456496,
+  "display_name_it": "reagire a un colpo in piedi",
+  "original_name": "Standing React Large From Front",
+  "source_description_en": "Hit Reaction From The Front With Bow",
+  "description_it": "Reazione a un colpo o a un evento. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 1,
+  "source_frame_count": 30,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

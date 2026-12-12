@@ -1,0 +1,36 @@
+{
+  "id": "c9cb5234-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "reazioni.colpi_subiti.reagire_a_un_colpo_sinistra.c9cb5234-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "reazioni/colpi_subiti",
+  "file": "reazioni/colpi_subiti/reagire_a_un_colpo_sinistra__c9cb5234.fbx",
+  "sha256": "0010c4f1169a435681771ab3b035264f54efa87a4502dc39da6754cb20200907",
+  "bytes": 461888,
+  "display_name_it": "reagire a un colpo sinistra",
+  "original_name": "Head Hit",
+  "source_description_en": "Receiving A Medium Hit To The Head From A Left Punch",
+  "description_it": "Reazione a un colpo o a un evento. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "combattimento/pugni"
+  ],
+  "tags": [
+    "sinistra"
+  ],
+  "loopable": true,
+  "duration_seconds": 1.23,
+  "source_frame_count": 37,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

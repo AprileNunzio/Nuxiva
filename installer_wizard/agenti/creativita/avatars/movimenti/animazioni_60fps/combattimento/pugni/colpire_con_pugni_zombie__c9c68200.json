@@ -1,0 +1,36 @@
+{
+  "id": "c9c68200-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.pugni.colpire_con_pugni_zombie.c9c68200-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/pugni",
+  "file": "combattimento/pugni/colpire_con_pugni_zombie__c9c68200.fbx",
+  "sha256": "ce7ffcbb4227319cd646d60dd5ab3a6c5a0c2b0dab88340adc192bcd138981c1",
+  "bytes": 694528,
+  "display_name_it": "colpire con pugni zombie",
+  "original_name": "Zombie Headbutt",
+  "source_description_en": "Zombie Headbutt With Hand Grab",
+  "description_it": "Attacco con pugni o corpo. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "interazioni/oggetti"
+  ],
+  "tags": [
+    "zombie"
+  ],
+  "loopable": true,
+  "duration_seconds": 2.93,
+  "source_frame_count": 88,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "401a9a92-26dc-4b13-962f-d8b509305909",
+  "action_key": "pose.altre_pose.posa.401a9a92-26dc-4b13-962f-d8b509305909",
+  "character": "shared",
+  "category": "pose/altre_pose",
+  "file": "pose/altre_pose/posa__401a9a92.fbx",
+  "sha256": "294190a56e0228cbcfb337e5ee4ea287e5bc7028544b25d3ee03a65d5f2d0bb8",
+  "bytes": 267808,
+  "display_name_it": "posa",
+  "original_name": "Female Laying Pose",
+  "source_description_en": "Back Arched, Arms Supporting",
+  "description_it": "Posa del corpo. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 0,
+  "source_frame_count": 0,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

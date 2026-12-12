@@ -1,0 +1,35 @@
+{
+  "id": "c96c0db9-4302-4412-98c6-9e945a02568a",
+  "action_key": "pose.altre_pose.posa_sinistra_destra_in_piedi.c96c0db9-4302-4412-98c6-9e945a02568a",
+  "character": "shared",
+  "category": "pose/altre_pose",
+  "file": "pose/altre_pose/posa_sinistra_destra_in_piedi__c96c0db9.fbx",
+  "sha256": "fb70d95dcf580943deab80538b48d6b4692e64baa46ded9f872392f82b9e243a",
+  "bytes": 267824,
+  "display_name_it": "posa sinistra destra in piedi",
+  "original_name": "Female Standing Pose",
+  "source_description_en": "Right Hand On Hip, Left Arm Raised",
+  "description_it": "Posa del corpo. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "sinistra",
+    "destra"
+  ],
+  "loopable": false,
+  "duration_seconds": 0,
+  "source_frame_count": 0,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

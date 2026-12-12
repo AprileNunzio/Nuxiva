@@ -1,0 +1,34 @@
+{
+  "id": "a1feb8c6-44d3-4510-a8e5-9a9a28960830",
+  "action_key": "pose.altre_pose.posa_sinistra.a1feb8c6-44d3-4510-a8e5-9a9a28960830",
+  "character": "shared",
+  "category": "pose/altre_pose",
+  "file": "pose/altre_pose/posa_sinistra__a1feb8c6.fbx",
+  "sha256": "9c0927504060c8d939c8c953d8eaee01790c5eaa0cd9dd4cad28cfe41be6bc2c",
+  "bytes": 267824,
+  "display_name_it": "posa sinistra",
+  "original_name": "Male Dynamic Pose",
+  "source_description_en": "Floating, Left Leg Bent, Hands Spread",
+  "description_it": "Posa del corpo. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "sinistra"
+  ],
+  "loopable": false,
+  "duration_seconds": 0,
+  "source_frame_count": 0,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

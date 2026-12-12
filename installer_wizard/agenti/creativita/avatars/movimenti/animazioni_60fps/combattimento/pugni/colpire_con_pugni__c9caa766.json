@@ -1,0 +1,32 @@
+{
+  "id": "c9caa766-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.pugni.colpire_con_pugni.c9caa766-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/pugni",
+  "file": "combattimento/pugni/colpire_con_pugni__c9caa766.fbx",
+  "sha256": "bb9c17f1426d36531bddd4dc12824e6d8d993795595977be8fe16957ae408ef1",
+  "bytes": 1004336,
+  "display_name_it": "colpire con pugni",
+  "original_name": "Fist Fight A",
+  "source_description_en": "Engaged In A Fist Fight",
+  "description_it": "Attacco con pugni o corpo. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 4.67,
+  "source_frame_count": 140,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

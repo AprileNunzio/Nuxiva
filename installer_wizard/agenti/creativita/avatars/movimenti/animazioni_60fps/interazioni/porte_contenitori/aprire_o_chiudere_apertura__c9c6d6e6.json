@@ -1,0 +1,32 @@
+{
+  "id": "c9c6d6e6-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "interazioni.porte_contenitori.aprire_o_chiudere_apertura.c9c6d6e6-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "interazioni/porte_contenitori",
+  "file": "interazioni/porte_contenitori/aprire_o_chiudere_apertura__c9c6d6e6.fbx",
+  "sha256": "ac67149b1637284f11d0e8d99ee9627f907da99a0aaa6cbbf60705019f449d05",
+  "bytes": 1733104,
+  "display_name_it": "aprire o chiudere apertura",
+  "original_name": "Opening A Lid",
+  "source_description_en": "Opening The Lid On A Chest Or Box",
+  "description_it": "Interazione con porta o contenitore. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 4.37,
+  "source_frame_count": 131,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

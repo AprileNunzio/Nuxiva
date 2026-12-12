@@ -1,0 +1,36 @@
+{
+  "id": "c9ce97a2-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.camminare.camminare_avanti_sinistra_con_fucile.c9ce97a2-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/camminare",
+  "file": "locomozione/camminare/camminare_avanti_sinistra_con_fucile__c9ce97a2.fbx",
+  "sha256": "0218d436381ada2565d2bf538d75b930af6806ca9d02b5c44b1251c80bfa048e",
+  "bytes": 424240,
+  "display_name_it": "camminare avanti sinistra con fucile",
+  "original_name": "Walk Forward Left",
+  "source_description_en": "Rifle Walk Forward Left",
+  "description_it": "Camminata o spostamento a passi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "sinistra",
+    "avanti",
+    "fucile"
+  ],
+  "loopable": true,
+  "duration_seconds": 1,
+  "source_frame_count": 30,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

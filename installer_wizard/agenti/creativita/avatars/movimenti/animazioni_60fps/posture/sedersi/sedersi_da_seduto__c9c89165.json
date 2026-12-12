@@ -1,0 +1,34 @@
+{
+  "id": "c9c89165-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "posture.sedersi.sedersi_da_seduto.c9c89165-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "posture/sedersi",
+  "file": "posture/sedersi/sedersi_da_seduto__c9c89165.fbx",
+  "sha256": "7157a3a224af9736f14be23d07e30a1a76261f7ce81591f166e8862ea066d1e5",
+  "bytes": 599600,
+  "display_name_it": "sedersi da seduto",
+  "original_name": "Sitting",
+  "source_description_en": "Little Girl Sitting On A Bench Swinging Her Legs",
+  "description_it": "Posizione seduta o transizione per sedersi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "seduto"
+  ],
+  "loopable": true,
+  "duration_seconds": 2.1,
+  "source_frame_count": 63,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

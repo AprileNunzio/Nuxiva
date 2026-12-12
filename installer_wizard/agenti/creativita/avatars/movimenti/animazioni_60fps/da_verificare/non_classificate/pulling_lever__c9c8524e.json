@@ -1,0 +1,32 @@
+{
+  "id": "c9c8524e-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.pulling_lever.c9c8524e-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/pulling_lever__c9c8524e.fbx",
+  "sha256": "fec5c6035766041cf1d2e7d6d2ad26abbbb2a66a14e75f3a1b28d5bf886dc5c7",
+  "bytes": 1149792,
+  "display_name_it": "pulling lever",
+  "original_name": "Pulling Lever",
+  "source_description_en": "Pulling A Lever Down",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 6.27,
+  "source_frame_count": 188,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

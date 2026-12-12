@@ -1,0 +1,36 @@
+{
+  "id": "c9cc6546-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "attesa.idle.attendere_con_spada.c9cc6546-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "attesa/idle",
+  "file": "attesa/idle/attendere_con_spada__c9cc6546.fbx",
+  "sha256": "da0c2648dd9519c15d9da621a51a7fe4b99ae058b80d16650011ad0c01cbdab3",
+  "bytes": 707968,
+  "display_name_it": "attendere con spada",
+  "original_name": "Sword And Shield Idle",
+  "source_description_en": "Sword And Shield Look Around Idle",
+  "description_it": "Animazione di attesa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "attesa/guardarsi_intorno"
+  ],
+  "tags": [
+    "spada"
+  ],
+  "loopable": true,
+  "duration_seconds": 3.67,
+  "source_frame_count": 110,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 1,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "c9cb00f4-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "reazioni.colpi_subiti.reagire_a_un_colpo_destra.c9cb00f4-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "reazioni/colpi_subiti",
+  "file": "reazioni/colpi_subiti/reagire_a_un_colpo_destra__c9cb00f4.fbx",
+  "sha256": "ca92515b2ce09bbd9226bbf2b353505db72a75f8a7f763d2612c755a06c351fe",
+  "bytes": 448384,
+  "display_name_it": "reagire a un colpo destra",
+  "original_name": "Hit To Body",
+  "source_description_en": "Receiving A Body Hit By A Right Uppercut",
+  "description_it": "Reazione a un colpo o a un evento. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "combattimento/pugni"
+  ],
+  "tags": [
+    "destra"
+  ],
+  "loopable": true,
+  "duration_seconds": 1.13,
+  "source_frame_count": 34,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

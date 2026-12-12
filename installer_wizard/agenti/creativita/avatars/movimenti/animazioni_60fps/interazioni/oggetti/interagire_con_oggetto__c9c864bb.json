@@ -1,0 +1,34 @@
+{
+  "id": "c9c864bb-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "interazioni.oggetti.interagire_con_oggetto.c9c864bb-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "interazioni/oggetti",
+  "file": "interazioni/oggetti/interagire_con_oggetto__c9c864bb.fbx",
+  "sha256": "49347746bae3c2fa70cd65f9da5ce8b5027b71de35724b7f023ea2f0feb77740",
+  "bytes": 896048,
+  "display_name_it": "interagire con oggetto",
+  "original_name": "Grabbing Ammo",
+  "source_description_en": "Rummaging For Ammo To Aiming",
+  "description_it": "Interazione con un oggetto. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "combattimento/armi_da_fuoco"
+  ],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 4.07,
+  "source_frame_count": 122,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

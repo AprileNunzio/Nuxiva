@@ -1,0 +1,34 @@
+{
+  "id": "cf0d35fa-e14c-479d-9e70-422b7db09010",
+  "action_key": "locomozione.camminare.camminare_destra_in_piedi.cf0d35fa-e14c-479d-9e70-422b7db09010",
+  "character": "shared",
+  "category": "locomozione/camminare",
+  "file": "locomozione/camminare/camminare_destra_in_piedi__cf0d35fa.fbx",
+  "sha256": "5acbc5115c9c47d3cc42db0af5bfe0807602ff996689cfbf1c49084d31e39e65",
+  "bytes": 530480,
+  "display_name_it": "camminare destra in piedi",
+  "original_name": "Standing Walk Right",
+  "source_description_en": "Walking Right",
+  "description_it": "Camminata o spostamento a passi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "destra"
+  ],
+  "loopable": true,
+  "duration_seconds": 1.17,
+  "source_frame_count": 35,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

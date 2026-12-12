@@ -1,0 +1,32 @@
+{
+  "id": "c9c74449-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.push.c9c74449-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/push__c9c74449.fbx",
+  "sha256": "28e00b9e1708d6fcaf6ffc6c2a1b6ddda1572f3dcf4bf7be0b7b1e501336adae",
+  "bytes": 643984,
+  "display_name_it": "push",
+  "original_name": "Push",
+  "source_description_en": "Pushing Heavy Object",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 3.07,
+  "source_frame_count": 92,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

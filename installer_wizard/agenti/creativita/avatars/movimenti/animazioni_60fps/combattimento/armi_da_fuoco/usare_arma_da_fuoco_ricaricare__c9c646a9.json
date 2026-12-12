@@ -1,0 +1,34 @@
+{
+  "id": "c9c646a9-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.armi_da_fuoco.usare_arma_da_fuoco_ricaricare.c9c646a9-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/armi_da_fuoco",
+  "file": "combattimento/armi_da_fuoco/usare_arma_da_fuoco_ricaricare__c9c646a9.fbx",
+  "sha256": "73fe2d5c1b8c710e662ec9317ae4367b882d9be56e9cce4ee44163221549b046",
+  "bytes": 816016,
+  "display_name_it": "usare arma da fuoco ricaricare",
+  "original_name": "Reloading",
+  "source_description_en": "Gun Reload While Walking",
+  "description_it": "Uso di armi da fuoco. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "locomozione/camminare"
+  ],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 3.63,
+  "source_frame_count": 109,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

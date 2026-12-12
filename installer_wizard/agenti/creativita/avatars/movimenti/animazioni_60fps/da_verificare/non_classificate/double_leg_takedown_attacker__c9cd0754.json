@@ -1,0 +1,32 @@
+{
+  "id": "c9cd0754-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.double_leg_takedown_attacker.c9cd0754-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/double_leg_takedown_attacker__c9cd0754.fbx",
+  "sha256": "65721fba9170f6993b6eb1b99669cca9b19a7e5cbf1f270095157094e92ff2a6",
+  "bytes": 1338944,
+  "display_name_it": "double leg takedown attacker",
+  "original_name": "Double Leg Takedown - Attacker",
+  "source_description_en": "Mma Takedown To Ground And Pound",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 7.2,
+  "source_frame_count": 216,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

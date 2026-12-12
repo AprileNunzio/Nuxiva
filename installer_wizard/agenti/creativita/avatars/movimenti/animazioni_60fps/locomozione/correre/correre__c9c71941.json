@@ -1,0 +1,32 @@
+{
+  "id": "c9c71941-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.correre.correre.c9c71941-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/correre",
+  "file": "locomozione/correre/correre__c9c71941.fbx",
+  "sha256": "4fa616ff8fc7e72d960372da371a65e989726ec958b05fcfed7d1814ebc34ac6",
+  "bytes": 1918912,
+  "display_name_it": "correre",
+  "original_name": "Entry",
+  "source_description_en": "Jogging Around Ring Entry Sequence",
+  "description_it": "Corsa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 10,
+  "source_frame_count": 300,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

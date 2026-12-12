@@ -1,0 +1,36 @@
+{
+  "id": "c9c8d27d-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "attesa.guardarsi_intorno.guardarsi_intorno_destra_rapido.c9c8d27d-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "attesa/guardarsi_intorno",
+  "file": "attesa/guardarsi_intorno/guardarsi_intorno_destra_rapido__c9c8d27d.fbx",
+  "sha256": "cbd03fcfab14bf9ad6cbe8696808b036a07704587630ad90f5b0734970b06d29",
+  "bytes": 844928,
+  "display_name_it": "guardarsi intorno destra rapido",
+  "original_name": "Look Over Shoulder",
+  "source_description_en": "Quick Nervous Look Over Right Shoulder",
+  "description_it": "Attesa con movimenti dello sguardo o del capo. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "emozioni/paura"
+  ],
+  "tags": [
+    "destra"
+  ],
+  "loopable": true,
+  "duration_seconds": 3.77,
+  "source_frame_count": 113,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 1,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "c9cea51f-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.saltare.saltare_con_fucile.c9cea51f-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/saltare",
+  "file": "locomozione/saltare/saltare_con_fucile__c9cea51f.fbx",
+  "sha256": "dbd8b652cadc768ccccbe6ef62d5a4028a5b46f97420e588c7fa6c2d3bd6c3c5",
+  "bytes": 348672,
+  "display_name_it": "saltare con fucile",
+  "original_name": "Jump Up",
+  "source_description_en": "Rifle Jump Up",
+  "description_it": "Salto o atterraggio. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "fucile"
+  ],
+  "loopable": false,
+  "duration_seconds": 0.53,
+  "source_frame_count": 16,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

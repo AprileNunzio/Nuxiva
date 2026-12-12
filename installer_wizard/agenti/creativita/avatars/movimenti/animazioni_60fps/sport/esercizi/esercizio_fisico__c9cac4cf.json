@@ -1,0 +1,36 @@
+{
+  "id": "c9cac4cf-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "sport.esercizi.esercizio_fisico.c9cac4cf-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "sport/esercizi",
+  "file": "sport/esercizi/esercizio_fisico__c9cac4cf.fbx",
+  "sha256": "728880d9b63104806ef4cc7995f6c663e0621e2b0e50f28bcce233770d0efc76",
+  "bytes": 998304,
+  "display_name_it": "esercizio fisico",
+  "original_name": "Situp To Idle",
+  "source_description_en": "Situp Transition To Fitness Idle",
+  "description_it": "Esercizio fisico. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "attesa/idle"
+  ],
+  "tags": [
+    "seduto"
+  ],
+  "loopable": false,
+  "duration_seconds": 4.4,
+  "source_frame_count": 132,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

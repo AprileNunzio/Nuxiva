@@ -1,0 +1,38 @@
+{
+  "id": "c9ca95cf-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "posture.accovacciarsi.accovacciarsi_sinistra_accovacciato.c9ca95cf-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "posture/accovacciarsi",
+  "file": "posture/accovacciarsi/accovacciarsi_sinistra_accovacciato__c9ca95cf.fbx",
+  "sha256": "1b986bb04d8f51a1215a827569ff1c8b7e94f0edc8927f5f1f0cf4419816b1a5",
+  "bytes": 522016,
+  "display_name_it": "accovacciarsi sinistra accovacciato",
+  "original_name": "Crouched Sneaking Left",
+  "source_description_en": "Crouched Cover Sneaking Left",
+  "description_it": "Posizione accovacciata o in ginocchio. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "locomozione/camminare",
+    "combattimento/difesa"
+  ],
+  "tags": [
+    "sinistra",
+    "accovacciato"
+  ],
+  "loopable": true,
+  "duration_seconds": 1.27,
+  "source_frame_count": 38,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

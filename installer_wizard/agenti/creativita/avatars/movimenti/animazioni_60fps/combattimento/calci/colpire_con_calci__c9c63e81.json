@@ -1,0 +1,32 @@
+{
+  "id": "c9c63e81-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.calci.colpire_con_calci.c9c63e81-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/calci",
+  "file": "combattimento/calci/colpire_con_calci__c9c63e81.fbx",
+  "sha256": "c3899153d6563f44467106addfe592d89325d5fdbd3a9d7c5886cf73bf03a406",
+  "bytes": 532272,
+  "display_name_it": "colpire con calci",
+  "original_name": "Kicking",
+  "source_description_en": "Male Thrust Kick With The Lead Foot",
+  "description_it": "Attacco con calci. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 2.13,
+  "source_frame_count": 64,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

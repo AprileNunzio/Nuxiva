@@ -1,0 +1,34 @@
+{
+  "id": "c9c6ae7b-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "sport.golf.golf_con_fucile.c9c6ae7b-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "sport/golf",
+  "file": "sport/golf/golf_con_fucile__c9c6ae7b.fbx",
+  "sha256": "c4c5430ac0b5b78e05ac1716d7319ec69f8aeff28d9a275399b8277b5ad526f0",
+  "bytes": 953472,
+  "display_name_it": "golf con fucile",
+  "original_name": "Put Back Rifle Behind Shoulder",
+  "source_description_en": "Putting Rifle Away Behind The Shoulder",
+  "description_it": "Azione di golf. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "fucile"
+  ],
+  "loopable": false,
+  "duration_seconds": 3.97,
+  "source_frame_count": 119,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

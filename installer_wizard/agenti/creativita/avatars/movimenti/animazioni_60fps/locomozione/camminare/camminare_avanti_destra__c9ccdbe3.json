@@ -1,0 +1,38 @@
+{
+  "id": "c9ccdbe3-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.camminare.camminare_avanti_destra.c9ccdbe3-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/camminare",
+  "file": "locomozione/camminare/camminare_avanti_destra__c9ccdbe3.fbx",
+  "sha256": "e7df3caf1da0006889400a9260901c007c0d395406526b2e069a44b73b462269",
+  "bytes": 588400,
+  "display_name_it": "camminare avanti destra",
+  "original_name": "Walk Forward Arc Right",
+  "source_description_en": "Walking Forward Right Arc In A Sad Disposition",
+  "description_it": "Camminata o spostamento a passi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "emozioni/tristezza"
+  ],
+  "tags": [
+    "destra",
+    "avanti",
+    "seduto"
+  ],
+  "loopable": false,
+  "duration_seconds": 1.47,
+  "source_frame_count": 44,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "c9cacd38-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.bicycle_crunch.c9cacd38-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/bicycle_crunch__c9cacd38.fbx",
+  "sha256": "2da6d60330236e1e9ff09bfd3c22ab10498139bd2700e4025daffb809b78f4bf",
+  "bytes": 437600,
+  "display_name_it": "bicycle crunch",
+  "original_name": "Bicycle Crunch",
+  "source_description_en": "Crunch Position With Cycling Legs",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [
+    "seduto"
+  ],
+  "loopable": true,
+  "duration_seconds": 1.07,
+  "source_frame_count": 32,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "8e0cf713-44d4-4a6e-af01-64e83af3fbb5",
+  "action_key": "reazioni.colpi_subiti.reagire_a_un_colpo_sinistra_in_piedi.8e0cf713-44d4-4a6e-af01-64e83af3fbb5",
+  "character": "shared",
+  "category": "reazioni/colpi_subiti",
+  "file": "reazioni/colpi_subiti/reagire_a_un_colpo_sinistra_in_piedi__8e0cf713.fbx",
+  "sha256": "3523c92e7ba5f888b177e11ab1868ae8e8e2d951a3bba812166d3ed7a5de4f77",
+  "bytes": 613632,
+  "display_name_it": "reagire a un colpo sinistra in piedi",
+  "original_name": "Standing React Large From Left",
+  "source_description_en": "Large Hit Reaction From The Left",
+  "description_it": "Reazione a un colpo o a un evento. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "sinistra"
+  ],
+  "loopable": true,
+  "duration_seconds": 1.53,
+  "source_frame_count": 46,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

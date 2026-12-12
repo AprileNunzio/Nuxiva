@@ -1,0 +1,37 @@
+{
+  "id": "3c2bd588-7254-4de0-8f78-93517c9d51e9",
+  "action_key": "locomozione.camminare.camminare_avanti_destra_90_gradi.3c2bd588-7254-4de0-8f78-93517c9d51e9",
+  "character": "shared",
+  "category": "locomozione/camminare",
+  "file": "locomozione/camminare/camminare_avanti_destra_90_gradi__3c2bd588.fbx",
+  "sha256": "4ab90f6b4ff20c08caff4868185186e6e1e87a0cd0eb1b929642d11d5f716445",
+  "bytes": 687664,
+  "display_name_it": "camminare avanti destra 90 gradi",
+  "original_name": "Catwalk Walk Forward Arc 90R",
+  "source_description_en": "Male Walk Forward Turning Right 90 In An Arc",
+  "description_it": "Camminata o spostamento a passi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "locomozione/ruotare"
+  ],
+  "tags": [
+    "destra",
+    "avanti"
+  ],
+  "loopable": true,
+  "duration_seconds": 2.4,
+  "source_frame_count": 72,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

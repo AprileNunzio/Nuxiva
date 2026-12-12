@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Comando movimento del personaggio",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["personaggio", "azione"],
+  "properties": {
+    "personaggio": {"type": "string", "enum": ["leonard", "eve"]},
+    "azione": {"type": "string", "description": "Una chiave disponibile in indice.aliases o indice.groups, ottenuta da listActions(). Non inventare azioni non disponibili."},
+    "velocita": {"type": "number", "minimum": 0.25, "maximum": 3, "description": "Velocita di riproduzione. Consigliato 2 per azioni rapide, 1 per attesa. Non cambia i 60 FPS del file."},
+    "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true, "description": "Filtri tra i tag disponibili, ad esempio indietro, sinistra, destra, fucile."},
+    "variante_id": {"type": "string", "description": "Identificativo di una variante della specifica azione, ottenuto dal catalogo."},
+    "ripeti": {"type": "boolean", "default": false, "description": "Richiedere solo se la variante dichiara loopable true."}
+  }
+}

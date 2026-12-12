@@ -1,0 +1,32 @@
+{
+  "id": "c9c70e34-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.surprised.c9c70e34-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/surprised__c9c70e34.fbx",
+  "sha256": "46d4034453bc09d378609c984c8e19980a1f07f5b606ebc0ab46c70e495c72c2",
+  "bytes": 955728,
+  "display_name_it": "surprised",
+  "original_name": "Surprised",
+  "source_description_en": "Finding Something And Wiggling Fingers",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 5,
+  "source_frame_count": 150,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

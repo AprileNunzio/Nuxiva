@@ -1,0 +1,36 @@
+{
+  "id": "c9cd76b1-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "gesti.parlare.parlare_da_seduto.c9cd76b1-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "gesti/parlare",
+  "file": "gesti/parlare/parlare_da_seduto__c9cd76b1.fbx",
+  "sha256": "8ecddbfe10e26f9371af95be94e5ca7eb8926e96067631275bef1e3afd46e0a9",
+  "bytes": 7258576,
+  "display_name_it": "parlare da seduto",
+  "original_name": "Sitting Talking",
+  "source_description_en": "Sitting And Talking To Another Person",
+  "description_it": "Gesto associato al parlare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "posture/sedersi"
+  ],
+  "tags": [
+    "seduto"
+  ],
+  "loopable": true,
+  "duration_seconds": 44.03,
+  "source_frame_count": 1321,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

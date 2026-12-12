@@ -1,0 +1,34 @@
+{
+  "id": "a85411b3-247b-4f3a-b47c-826381a53980",
+  "action_key": "reazioni.colpi_subiti.reagire_a_un_colpo_destra_in_piedi.a85411b3-247b-4f3a-b47c-826381a53980",
+  "character": "shared",
+  "category": "reazioni/colpi_subiti",
+  "file": "reazioni/colpi_subiti/reagire_a_un_colpo_destra_in_piedi__a85411b3.fbx",
+  "sha256": "3d84e8bfaf91bc926016c9e3680450d44ab32aa922098e8dd6d50c725548ae25",
+  "bytes": 452176,
+  "display_name_it": "reagire a un colpo destra in piedi",
+  "original_name": "Standing React Large From Right",
+  "source_description_en": "Hit Reaction From The Right With Bow",
+  "description_it": "Reazione a un colpo o a un evento. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "destra"
+  ],
+  "loopable": true,
+  "duration_seconds": 1,
+  "source_frame_count": 30,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

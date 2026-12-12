@@ -1,0 +1,34 @@
+{
+  "id": "c9ce6cd3-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "interazioni.quotidiane.azione_quotidiana.c9ce6cd3-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "interazioni/quotidiane",
+  "file": "interazioni/quotidiane/azione_quotidiana__c9ce6cd3.fbx",
+  "sha256": "55a767f20fdcc52db3c5b68e66c284242bb332fd225c91e14a927b5b8d096867",
+  "bytes": 394400,
+  "display_name_it": "azione quotidiana",
+  "original_name": "Laying Breathless",
+  "source_description_en": "Laying While Breathless Idle",
+  "description_it": "Azione quotidiana. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "attesa/idle"
+  ],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 0.8,
+  "source_frame_count": 24,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

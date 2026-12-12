@@ -1,0 +1,32 @@
+{
+  "id": "c9c8bb8a-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "interazioni.comandi.usare_comandi_interruttori.c9c8bb8a-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "interazioni/comandi",
+  "file": "interazioni/comandi/usare_comandi_interruttori__c9c8bb8a.fbx",
+  "sha256": "220ff269584a63b3c3efd5d1b52f9d3c0b8dd5eafc1e69eabcff71c1cec80f2f",
+  "bytes": 909456,
+  "display_name_it": "usare comandi interruttori",
+  "original_name": "Pilot Flips Switches",
+  "source_description_en": "Pilot Flips High Switches In A Helicopter",
+  "description_it": "Uso di un comando o dispositivo. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 5.23,
+  "source_frame_count": 157,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

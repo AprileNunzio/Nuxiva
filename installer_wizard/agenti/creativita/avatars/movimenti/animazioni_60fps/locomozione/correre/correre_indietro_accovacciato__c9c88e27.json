@@ -1,0 +1,37 @@
+{
+  "id": "c9c88e27-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.correre.correre_indietro_accovacciato.c9c88e27-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/correre",
+  "file": "locomozione/correre/correre_indietro_accovacciato__c9c88e27.fbx",
+  "sha256": "b240c326daf30a8b97d1cbfc1e03c8d528ee79fc77fa113eb6b872e239cbaf48",
+  "bytes": 602288,
+  "display_name_it": "correre indietro accovacciato",
+  "original_name": "Run Backwards",
+  "source_description_en": "Run Backwards To Crouched Stop",
+  "description_it": "Corsa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "posture/accovacciarsi"
+  ],
+  "tags": [
+    "indietro",
+    "accovacciato"
+  ],
+  "loopable": false,
+  "duration_seconds": 1.43,
+  "source_frame_count": 43,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

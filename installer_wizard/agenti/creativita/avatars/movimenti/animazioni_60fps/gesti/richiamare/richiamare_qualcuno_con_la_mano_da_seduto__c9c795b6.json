@@ -1,0 +1,35 @@
+{
+  "id": "c9c795b6-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "gesti.richiamare.richiamare_qualcuno_con_la_mano_da_seduto.c9c795b6-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "gesti/richiamare",
+  "file": "gesti/richiamare/richiamare_qualcuno_con_la_mano_da_seduto__c9c795b6.fbx",
+  "sha256": "7e1c851cc1b27409772bf453e831a6b8455246d1571bcc4da111bcdb806b9830",
+  "bytes": 650848,
+  "display_name_it": "richiamare qualcuno con la mano da seduto",
+  "original_name": "Beckoning",
+  "source_description_en": "Waving Someone Over While Seated",
+  "description_it": "Gesto per richiamare qualcuno. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "gesti/salutare",
+    "interazioni/quotidiane"
+  ],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 2.67,
+  "source_frame_count": 80,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

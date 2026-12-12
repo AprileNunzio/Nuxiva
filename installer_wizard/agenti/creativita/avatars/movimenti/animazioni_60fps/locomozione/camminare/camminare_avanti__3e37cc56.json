@@ -1,0 +1,36 @@
+{
+  "id": "3e37cc56-9ee0-492d-bde5-ca12a12dae43",
+  "action_key": "locomozione.camminare.camminare_avanti.3e37cc56-9ee0-492d-bde5-ca12a12dae43",
+  "character": "shared",
+  "category": "locomozione/camminare",
+  "file": "locomozione/camminare/camminare_avanti__3e37cc56.fbx",
+  "sha256": "0831dd7e326b68eb7e2f825a1bbb0c9a1ffe0751e5f341de7412179fb15ba6c6",
+  "bytes": 640096,
+  "display_name_it": "camminare avanti",
+  "original_name": "Catwalk Walk Stop",
+  "source_description_en": "Male Walk Forward To Idle",
+  "description_it": "Camminata o spostamento a passi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "attesa/idle"
+  ],
+  "tags": [
+    "avanti"
+  ],
+  "loopable": false,
+  "duration_seconds": 1.67,
+  "source_frame_count": 50,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

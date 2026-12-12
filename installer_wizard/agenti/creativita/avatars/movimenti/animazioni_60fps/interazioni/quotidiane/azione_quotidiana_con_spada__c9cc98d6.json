@@ -1,0 +1,36 @@
+{
+  "id": "c9cc98d6-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "interazioni.quotidiane.azione_quotidiana_con_spada.c9cc98d6-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "interazioni/quotidiane",
+  "file": "interazioni/quotidiane/azione_quotidiana_con_spada__c9cc98d6.fbx",
+  "sha256": "950ae70773d50c5b1b3986210b62c907e8c90604813aa64d25653cdfe71af800",
+  "bytes": 453792,
+  "display_name_it": "azione quotidiana con spada",
+  "original_name": "Great Sword Attack",
+  "source_description_en": "Great Sword Hilt Melee",
+  "description_it": "Azione quotidiana. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "combattimento/armi_bianche"
+  ],
+  "tags": [
+    "spada"
+  ],
+  "loopable": true,
+  "duration_seconds": 1.17,
+  "source_frame_count": 35,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

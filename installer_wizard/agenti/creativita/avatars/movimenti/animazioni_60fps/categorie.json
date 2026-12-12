@@ -1,0 +1,143 @@
+{
+  "pose/t_pose": {
+    "description_it": "Posa di riferimento a T"
+  },
+  "sport/calcio": {
+    "description_it": "Azione di calcio"
+  },
+  "sport/golf": {
+    "description_it": "Azione di golf"
+  },
+  "sport/baseball": {
+    "description_it": "Azione di baseball"
+  },
+  "sport/skateboard": {
+    "description_it": "Azione su skateboard"
+  },
+  "sport/esercizi": {
+    "description_it": "Esercizio fisico"
+  },
+  "danza/hip_hop": {
+    "description_it": "Passo di danza hip hop"
+  },
+  "danza/salsa": {
+    "description_it": "Passo di salsa"
+  },
+  "danza/altri_stili": {
+    "description_it": "Movimento di danza"
+  },
+  "reazioni/colpi_subiti": {
+    "description_it": "Reazione a un colpo o a un evento"
+  },
+  "reazioni/morte": {
+    "description_it": "Animazione di morte"
+  },
+  "combattimento/magia": {
+    "description_it": "Azione con magia"
+  },
+  "combattimento/armi_da_fuoco": {
+    "description_it": "Uso di armi da fuoco"
+  },
+  "combattimento/armi_bianche": {
+    "description_it": "Azione con arma bianca"
+  },
+  "combattimento/arco": {
+    "description_it": "Uso dell arco"
+  },
+  "combattimento/pugni": {
+    "description_it": "Attacco con pugni o corpo"
+  },
+  "combattimento/calci": {
+    "description_it": "Attacco con calci"
+  },
+  "combattimento/difesa": {
+    "description_it": "Difesa o copertura"
+  },
+  "gesti/salutare": {
+    "description_it": "Gesto di saluto"
+  },
+  "gesti/indicare": {
+    "description_it": "Gesto di indicazione"
+  },
+  "gesti/parlare": {
+    "description_it": "Gesto associato al parlare"
+  },
+  "gesti/assenso_dissenso": {
+    "description_it": "Gesto di assenso o dissenso"
+  },
+  "gesti/applaudire": {
+    "description_it": "Applauso"
+  },
+  "gesti/richiamare": {
+    "description_it": "Gesto per richiamare qualcuno"
+  },
+  "emozioni/gioia": {
+    "description_it": "Espressione corporea di gioia"
+  },
+  "emozioni/rabbia": {
+    "description_it": "Espressione corporea di rabbia"
+  },
+  "emozioni/tristezza": {
+    "description_it": "Espressione corporea di tristezza"
+  },
+  "emozioni/paura": {
+    "description_it": "Espressione corporea di paura"
+  },
+  "interazioni/porte_contenitori": {
+    "description_it": "Interazione con porta o contenitore"
+  },
+  "interazioni/comandi": {
+    "description_it": "Uso di un comando o dispositivo"
+  },
+  "interazioni/oggetti": {
+    "description_it": "Interazione con un oggetto"
+  },
+  "interazioni/quotidiane": {
+    "description_it": "Azione quotidiana"
+  },
+  "posture/alzarsi": {
+    "description_it": "Passaggio alla posizione eretta"
+  },
+  "posture/sedersi": {
+    "description_it": "Posizione seduta o transizione per sedersi"
+  },
+  "posture/accovacciarsi": {
+    "description_it": "Posizione accovacciata o in ginocchio"
+  },
+  "locomozione/arrampicarsi": {
+    "description_it": "Arrampicata"
+  },
+  "locomozione/strisciare": {
+    "description_it": "Movimento strisciando"
+  },
+  "locomozione/nuotare_volare": {
+    "description_it": "Movimento in acqua o in volo"
+  },
+  "locomozione/saltare": {
+    "description_it": "Salto o atterraggio"
+  },
+  "locomozione/cadere_rotolare": {
+    "description_it": "Caduta o rotolamento"
+  },
+  "locomozione/ruotare": {
+    "description_it": "Rotazione o cambio di direzione"
+  },
+  "locomozione/correre": {
+    "description_it": "Corsa"
+  },
+  "locomozione/camminare": {
+    "description_it": "Camminata o spostamento a passi"
+  },
+  "attesa/guardarsi_intorno": {
+    "description_it": "Attesa con movimenti dello sguardo o del capo"
+  },
+  "attesa/idle": {
+    "description_it": "Animazione di attesa"
+  },
+  "pose/altre_pose": {
+    "description_it": "Posa del corpo"
+  },
+  "da_verificare/non_classificate": {
+    "description_it": "Richiedono verifica e classificazione manuale"
+  }
+}

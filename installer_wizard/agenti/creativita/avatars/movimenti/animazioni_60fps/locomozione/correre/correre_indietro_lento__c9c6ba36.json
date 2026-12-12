@@ -1,0 +1,36 @@
+{
+  "id": "c9c6ba36-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.correre.correre_indietro_lento.c9c6ba36-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/correre",
+  "file": "locomozione/correre/correre_indietro_lento__c9c6ba36.fbx",
+  "sha256": "7b70b139141991ccb2da58cb732f9c345f038d6642381e7b5c373795e851a0b6",
+  "bytes": 378192,
+  "display_name_it": "correre indietro lento",
+  "original_name": "Slow Jog Backwards",
+  "source_description_en": "Jogging Slowly In Reverse Varying Angles Of Twist",
+  "description_it": "Corsa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "locomozione/ruotare"
+  ],
+  "tags": [
+    "indietro"
+  ],
+  "loopable": true,
+  "duration_seconds": 0.77,
+  "source_frame_count": 23,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "c9cea835-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "reazioni.morte.morire_destra_con_fucile.c9cea835-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "reazioni/morte",
+  "file": "reazioni/morte/morire_destra_con_fucile__c9cea835.fbx",
+  "sha256": "b8d7d3a2d72046723055d2e5e6dc24f7399b9d886f6fdaff13c7ba06ef282ded",
+  "bytes": 756816,
+  "display_name_it": "morire destra con fucile",
+  "original_name": "Death From Right",
+  "source_description_en": "Rifle Death From Right Side",
+  "description_it": "Animazione di morte. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "interazioni/quotidiane"
+  ],
+  "tags": [
+    "destra",
+    "fucile"
+  ],
+  "loopable": false,
+  "duration_seconds": 3.27,
+  "source_frame_count": 98,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

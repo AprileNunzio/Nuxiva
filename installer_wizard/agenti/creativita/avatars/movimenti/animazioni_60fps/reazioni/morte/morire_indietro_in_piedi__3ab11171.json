@@ -1,0 +1,38 @@
+{
+  "id": "3ab11171-f610-463d-84ad-addc22120a45",
+  "action_key": "reazioni.morte.morire_indietro_in_piedi.3ab11171-f610-463d-84ad-addc22120a45",
+  "character": "shared",
+  "category": "reazioni/morte",
+  "file": "reazioni/morte/morire_indietro_in_piedi__3ab11171.fbx",
+  "sha256": "f55e0423603e77fe160d4c4e6f587b9bf21f0bb4c9fab736d1e2124efa456c1e",
+  "bytes": 649296,
+  "display_name_it": "morire indietro in piedi",
+  "original_name": "Standing Death Backward 01",
+  "source_description_en": "Death Reaction Falling Backwards With Bow",
+  "description_it": "Animazione di morte. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "interazioni/quotidiane",
+    "reazioni/colpi_subiti",
+    "locomozione/cadere_rotolare"
+  ],
+  "tags": [
+    "indietro"
+  ],
+  "loopable": false,
+  "duration_seconds": 2.53,
+  "source_frame_count": 76,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

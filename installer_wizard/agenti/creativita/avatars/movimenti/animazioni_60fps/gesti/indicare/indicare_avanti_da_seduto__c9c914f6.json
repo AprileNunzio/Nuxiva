@@ -1,0 +1,37 @@
+{
+  "id": "c9c914f6-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "gesti.indicare.indicare_avanti_da_seduto.c9c914f6-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "gesti/indicare",
+  "file": "gesti/indicare/indicare_avanti_da_seduto__c9c914f6.fbx",
+  "sha256": "2b8c29e80b55cb236d8514f90b82c5df2be68cfe2c9c0a2da0d94965de79a515",
+  "bytes": 742032,
+  "display_name_it": "indicare avanti da seduto",
+  "original_name": "Sitting And Pointing",
+  "source_description_en": "Sitting And Pointing Forward",
+  "description_it": "Gesto di indicazione. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "posture/sedersi"
+  ],
+  "tags": [
+    "avanti",
+    "seduto"
+  ],
+  "loopable": true,
+  "duration_seconds": 3,
+  "source_frame_count": 90,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

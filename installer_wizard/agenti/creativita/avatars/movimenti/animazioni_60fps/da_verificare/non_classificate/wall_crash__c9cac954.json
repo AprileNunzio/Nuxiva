@@ -1,0 +1,32 @@
+{
+  "id": "c9cac954-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.wall_crash.c9cac954-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/wall_crash__c9cac954.fbx",
+  "sha256": "be3f7f961f676b7208bf22957838def4058493b4a1aa7d334771d823cc1a1149",
+  "bytes": 695856,
+  "display_name_it": "wall crash",
+  "original_name": "Wall Crash",
+  "source_description_en": "Swing To Crashing Into A Wall",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 2.43,
+  "source_frame_count": 73,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "c9cb76de-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "posture.sedersi.sedersi_avanti_da_seduto.c9cb76de-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "posture/sedersi",
+  "file": "posture/sedersi/sedersi_avanti_da_seduto__c9cb76de.fbx",
+  "sha256": "df7f72b417dc59081be490df1234cb1706df0fa8fcf30d95722ace18f8d59cc1",
+  "bytes": 695936,
+  "display_name_it": "sedersi avanti da seduto",
+  "original_name": "Sitting Yell",
+  "source_description_en": "Short Yell Sitting Forward",
+  "description_it": "Posizione seduta o transizione per sedersi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "avanti",
+    "seduto"
+  ],
+  "loopable": true,
+  "duration_seconds": 1.93,
+  "source_frame_count": 58,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

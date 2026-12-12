@@ -1,0 +1,37 @@
+{
+  "id": "9c6a2004-2e4e-4d6e-8cdb-aba2c1cf8624",
+  "action_key": "posture.accovacciarsi.accovacciarsi_indietro_accovacciato.9c6a2004-2e4e-4d6e-8cdb-aba2c1cf8624",
+  "character": "shared",
+  "category": "posture/accovacciarsi",
+  "file": "posture/accovacciarsi/accovacciarsi_indietro_accovacciato__9c6a2004.fbx",
+  "sha256": "a0c60521e3683f4bdfcfc8d17b0a285996269a2ed46345f8621db397a1ea68a3",
+  "bytes": 267808,
+  "display_name_it": "accovacciarsi indietro accovacciato",
+  "original_name": "Female Crouch Pose",
+  "source_description_en": "Examine Backwards",
+  "description_it": "Posizione accovacciata o in ginocchio. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "pose/altre_pose"
+  ],
+  "tags": [
+    "indietro",
+    "accovacciato"
+  ],
+  "loopable": false,
+  "duration_seconds": 0,
+  "source_frame_count": 0,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

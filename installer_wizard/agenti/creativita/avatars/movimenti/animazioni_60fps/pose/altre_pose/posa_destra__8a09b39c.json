@@ -1,0 +1,36 @@
+{
+  "id": "8a09b39c-7163-4efe-bb74-baa30451b7bc",
+  "action_key": "pose.altre_pose.posa_destra.8a09b39c-7163-4efe-bb74-baa30451b7bc",
+  "character": "shared",
+  "category": "pose/altre_pose",
+  "file": "pose/altre_pose/posa_destra__8a09b39c.fbx",
+  "sha256": "c23de948d56e33af02c9635f605be147c2ebe917b2204d97f975c9536a8b1479",
+  "bytes": 267824,
+  "display_name_it": "posa destra",
+  "original_name": "Female Locomotion Pose",
+  "source_description_en": "Walking, Right Arm On Hip",
+  "description_it": "Posa del corpo. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "locomozione/camminare"
+  ],
+  "tags": [
+    "destra"
+  ],
+  "loopable": false,
+  "duration_seconds": 0,
+  "source_frame_count": 0,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

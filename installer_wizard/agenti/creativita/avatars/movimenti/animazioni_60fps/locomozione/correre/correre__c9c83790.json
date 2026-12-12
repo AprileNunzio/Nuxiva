@@ -1,0 +1,34 @@
+{
+  "id": "c9c83790-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.correre.correre.c9c83790-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/correre",
+  "file": "locomozione/correre/correre__c9c83790.fbx",
+  "sha256": "32c3cbc159b648b71ea70f4a0ffa6f17a9f1f7f2484a9e6ae19747361a93f843",
+  "bytes": 597248,
+  "display_name_it": "correre",
+  "original_name": "Running",
+  "source_description_en": "Turn To Silly Run Away",
+  "description_it": "Corsa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "locomozione/ruotare"
+  ],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 1.63,
+  "source_frame_count": 49,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

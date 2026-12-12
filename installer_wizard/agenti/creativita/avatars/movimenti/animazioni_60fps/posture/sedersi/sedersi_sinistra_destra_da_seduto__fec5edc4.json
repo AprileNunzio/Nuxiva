@@ -1,0 +1,38 @@
+{
+  "id": "fec5edc4-5789-4583-8ae7-605f01ffe227",
+  "action_key": "posture.sedersi.sedersi_sinistra_destra_da_seduto.fec5edc4-5789-4583-8ae7-605f01ffe227",
+  "character": "shared",
+  "category": "posture/sedersi",
+  "file": "posture/sedersi/sedersi_sinistra_destra_da_seduto__fec5edc4.fbx",
+  "sha256": "4ee890fabec28c3945e7f2a738ff7dd4f1e85f4082150a2ac195e0427c7a5ac2",
+  "bytes": 267824,
+  "display_name_it": "sedersi sinistra destra da seduto",
+  "original_name": "Male Sitting Pose",
+  "source_description_en": "Reaching Left Hand Towards Right Toes",
+  "description_it": "Posizione seduta o transizione per sedersi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "pose/altre_pose"
+  ],
+  "tags": [
+    "sinistra",
+    "destra",
+    "seduto"
+  ],
+  "loopable": false,
+  "duration_seconds": 0,
+  "source_frame_count": 0,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

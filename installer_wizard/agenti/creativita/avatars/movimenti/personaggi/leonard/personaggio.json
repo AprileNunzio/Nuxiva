@@ -1,0 +1,9 @@
+{
+  "id": "leonard_model",
+  "character": "Leonard",
+  "character_id": "f1cc548f-7afc-4ad1-bdde-da70dd40dedf",
+  "file": "leonard.fbx",
+  "sha256": "ec2796fc362ec71d0a6d2e7db644990925ccda546af09d89bda55484febf83ef",
+  "bytes": 53921728,
+  "export_fps": 60
+}

@@ -1,0 +1,34 @@
+{
+  "id": "c9c83b2a-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.correre.correre.c9c83b2a-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/correre",
+  "file": "locomozione/correre/correre__c9c83b2a.fbx",
+  "sha256": "0bbad8e26806de394c00c7befb5b851fdd1c8cb62271d573b2e22e99ab3e5695",
+  "bytes": 522016,
+  "display_name_it": "correre",
+  "original_name": "Running",
+  "source_description_en": "Running While Carrying Someone",
+  "description_it": "Corsa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "interazioni/oggetti"
+  ],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 1.27,
+  "source_frame_count": 38,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

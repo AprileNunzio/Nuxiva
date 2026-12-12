@@ -1,0 +1,36 @@
+{
+  "id": "c9ceab40-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "reazioni.morte.morire_con_fucile.c9ceab40-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "reazioni/morte",
+  "file": "reazioni/morte/morire_con_fucile__c9ceab40.fbx",
+  "sha256": "653bca255c05416ed71031a6703e3c1155e3265581a4dd345ea451ebdb1cc854",
+  "bytes": 765104,
+  "display_name_it": "morire con fucile",
+  "original_name": "Death From The Front",
+  "source_description_en": "Rifle Death From The Front",
+  "description_it": "Animazione di morte. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "interazioni/quotidiane"
+  ],
+  "tags": [
+    "fucile"
+  ],
+  "loopable": false,
+  "duration_seconds": 3.4,
+  "source_frame_count": 102,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

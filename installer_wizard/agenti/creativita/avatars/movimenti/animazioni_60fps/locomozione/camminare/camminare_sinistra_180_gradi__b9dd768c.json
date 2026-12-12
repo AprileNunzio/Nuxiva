@@ -1,0 +1,36 @@
+{
+  "id": "b9dd768c-c4b9-4b75-aebe-c4e068f4fb5c",
+  "action_key": "locomozione.camminare.camminare_sinistra_180_gradi.b9dd768c-c4b9-4b75-aebe-c4e068f4fb5c",
+  "character": "shared",
+  "category": "locomozione/camminare",
+  "file": "locomozione/camminare/camminare_sinistra_180_gradi__b9dd768c.fbx",
+  "sha256": "46c9ca7997c209e48b404a57c203e3ab1ea65ef030f22e2bc46a83f965b9e0dc",
+  "bytes": 1917584,
+  "display_name_it": "camminare sinistra 180 gradi",
+  "original_name": "Catwalk Sequence 05",
+  "source_description_en": "Female Sequence - Twist Left, Walk 180",
+  "description_it": "Camminata o spostamento a passi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "locomozione/ruotare"
+  ],
+  "tags": [
+    "sinistra"
+  ],
+  "loopable": false,
+  "duration_seconds": 10.17,
+  "source_frame_count": 305,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

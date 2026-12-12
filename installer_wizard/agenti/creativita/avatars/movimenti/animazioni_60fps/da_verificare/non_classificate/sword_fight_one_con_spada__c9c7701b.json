@@ -1,0 +1,34 @@
+{
+  "id": "c9c7701b-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.sword_fight_one_con_spada.c9c7701b-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/sword_fight_one_con_spada__c9c7701b.fbx",
+  "sha256": "8ac8cf2e73e2f5003f189166c4903a256f5f3ce1e0716c013640ca47e9ec76ca",
+  "bytes": 1477568,
+  "display_name_it": "sword fight one con spada",
+  "original_name": "Sword Fight One",
+  "source_description_en": "Person B - Loser",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [
+    "spada"
+  ],
+  "loopable": false,
+  "duration_seconds": 8.33,
+  "source_frame_count": 250,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

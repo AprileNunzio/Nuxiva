@@ -1,0 +1,35 @@
+{
+  "id": "c9c86113-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.camminare.camminare_destra_con_fucile.c9c86113-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/camminare",
+  "file": "locomozione/camminare/camminare_destra_con_fucile__c9c86113.fbx",
+  "sha256": "16ebe1d17f4e1a7b9e37bf1b093eb239494d5b63b267875331a8168ec1eb5e18",
+  "bytes": 584080,
+  "display_name_it": "camminare destra con fucile",
+  "original_name": "Strafe Right",
+  "source_description_en": "Rifle Walk Strafe Right",
+  "description_it": "Camminata o spostamento a passi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "destra",
+    "fucile"
+  ],
+  "loopable": true,
+  "duration_seconds": 1.4,
+  "source_frame_count": 42,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

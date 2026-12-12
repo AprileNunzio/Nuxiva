@@ -1,0 +1,32 @@
+{
+  "id": "c9c80676-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "attesa.idle.attendere.c9c80676-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "attesa/idle",
+  "file": "attesa/idle/attendere__c9c80676.fbx",
+  "sha256": "4f03a06c9018534bfff7a430a51058359714cbddd87c3be770c5dd8adef19da0",
+  "bytes": 1015856,
+  "display_name_it": "attendere",
+  "original_name": "Hanging Idle",
+  "source_description_en": "Hanging From A Ledge Idle",
+  "description_it": "Animazione di attesa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 4.57,
+  "source_frame_count": 137,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 1,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

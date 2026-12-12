@@ -1,0 +1,32 @@
+{
+  "id": "84d66e2b-b1ee-4219-ba9d-ece0382a1ac4",
+  "action_key": "attesa.idle.attendere.84d66e2b-b1ee-4219-ba9d-ece0382a1ac4",
+  "character": "shared",
+  "category": "attesa/idle",
+  "file": "attesa/idle/attendere__84d66e2b.fbx",
+  "sha256": "3761739121a8581193c22b90644e2a2fd39a2e30f04cddc21b98ea988f81a179",
+  "bytes": 2071888,
+  "display_name_it": "attendere",
+  "original_name": "Unarmed Idle 01",
+  "source_description_en": "Unarmed Idle",
+  "description_it": "Animazione di attesa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 11.6,
+  "source_frame_count": 348,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 1,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

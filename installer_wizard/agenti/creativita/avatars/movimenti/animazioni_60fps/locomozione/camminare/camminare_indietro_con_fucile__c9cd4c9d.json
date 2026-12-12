@@ -1,0 +1,35 @@
+{
+  "id": "c9cd4c9d-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.camminare.camminare_indietro_con_fucile.c9cd4c9d-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/camminare",
+  "file": "locomozione/camminare/camminare_indietro_con_fucile__c9cd4c9d.fbx",
+  "sha256": "6133689d0d1d92aa0d4070ad9c7a35086bf15f06ce09556331a823fdc869cb82",
+  "bytes": 453616,
+  "display_name_it": "camminare indietro con fucile",
+  "original_name": "Backwards Rifle Walk",
+  "source_description_en": "Walking Backwards With Rifle Down",
+  "description_it": "Camminata o spostamento a passi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "indietro",
+    "fucile"
+  ],
+  "loopable": true,
+  "duration_seconds": 1.27,
+  "source_frame_count": 38,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

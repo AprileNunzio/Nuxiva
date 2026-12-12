@@ -1,0 +1,37 @@
+{
+  "id": "c1283d5c-255d-40df-92b6-84e1e0421b28",
+  "action_key": "locomozione.ruotare.ruotare_sinistra_180_gradi.c1283d5c-255d-40df-92b6-84e1e0421b28",
+  "character": "shared",
+  "category": "locomozione/ruotare",
+  "file": "locomozione/ruotare/ruotare_sinistra_180_gradi__c1283d5c.fbx",
+  "sha256": "09136cb327fffdfa5252566db58a52206fcd1cd67c5fa070258e5559538b264b",
+  "bytes": 719472,
+  "display_name_it": "ruotare sinistra 180 gradi",
+  "original_name": "Catwalk Twist L To Walk 180",
+  "source_description_en": "Female Twist Left Idle To Walk 180 - Turning Left",
+  "description_it": "Rotazione o cambio di direzione. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "locomozione/camminare",
+    "attesa/idle"
+  ],
+  "tags": [
+    "sinistra"
+  ],
+  "loopable": false,
+  "duration_seconds": 2,
+  "source_frame_count": 60,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

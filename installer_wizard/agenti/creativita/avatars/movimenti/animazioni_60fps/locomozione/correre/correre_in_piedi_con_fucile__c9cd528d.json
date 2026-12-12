@@ -1,0 +1,36 @@
+{
+  "id": "c9cd528d-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.correre.correre_in_piedi_con_fucile.c9cd528d-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/correre",
+  "file": "locomozione/correre/correre_in_piedi_con_fucile__c9cd528d.fbx",
+  "sha256": "6ea876211d6ce25c522d9f12aaf242609ca1d2809935b61415c077fcc203b5f0",
+  "bytes": 594736,
+  "display_name_it": "correre in piedi con fucile",
+  "original_name": "Rifle Run To Stop",
+  "source_description_en": "Rifle Running To Standing",
+  "description_it": "Corsa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "posture/alzarsi"
+  ],
+  "tags": [
+    "fucile"
+  ],
+  "loopable": false,
+  "duration_seconds": 1.47,
+  "source_frame_count": 44,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

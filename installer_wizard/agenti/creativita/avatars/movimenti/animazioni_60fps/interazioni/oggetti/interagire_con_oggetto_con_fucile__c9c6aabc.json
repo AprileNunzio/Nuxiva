@@ -1,0 +1,36 @@
+{
+  "id": "c9c6aabc-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "interazioni.oggetti.interagire_con_oggetto_con_fucile.c9c6aabc-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "interazioni/oggetti",
+  "file": "interazioni/oggetti/interagire_con_oggetto_con_fucile__c9c6aabc.fbx",
+  "sha256": "a699b635b391b2a696d412865767830c876263d2d9ce9712fdcb4dfbd5e4f4db",
+  "bytes": 1271808,
+  "display_name_it": "interagire con oggetto con fucile",
+  "original_name": "Grab Rifle And Put Back",
+  "source_description_en": "Grabbing Rifle From Back And Putting Away",
+  "description_it": "Interazione con un oggetto. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "sport/golf"
+  ],
+  "tags": [
+    "fucile"
+  ],
+  "loopable": true,
+  "duration_seconds": 6.13,
+  "source_frame_count": 184,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

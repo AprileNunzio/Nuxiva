@@ -1,0 +1,37 @@
+{
+  "id": "c9cc9aaa-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "reazioni.morte.morire_con_spada.c9cc9aaa-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "reazioni/morte",
+  "file": "reazioni/morte/morire_con_spada__c9cc9aaa.fbx",
+  "sha256": "55cc1a9b8b72f1deadc6d72c519e8bfaf8056650999f48ec80358e1b312876ae",
+  "bytes": 626864,
+  "display_name_it": "morire con spada",
+  "original_name": "Two Handed Sword Death",
+  "source_description_en": "Falling Back Death",
+  "description_it": "Animazione di morte. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "interazioni/quotidiane",
+    "locomozione/cadere_rotolare"
+  ],
+  "tags": [
+    "spada"
+  ],
+  "loopable": false,
+  "duration_seconds": 2.4,
+  "source_frame_count": 72,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

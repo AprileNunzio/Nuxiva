@@ -1,0 +1,32 @@
+{
+  "id": "c9cd8bfa-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.spin_in_place_sul_posto_in_piedi.c9cd8bfa-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/spin_in_place_sul_posto_in_piedi__c9cd8bfa.fbx",
+  "sha256": "daa491488dcf994f014593c45b9126d0f707596e1537e87fa2cc898947c12897",
+  "bytes": 962896,
+  "display_name_it": "spin in place sul posto in piedi",
+  "original_name": "Spin In Place",
+  "source_description_en": "Standing Spin In Place",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 4,
+  "source_frame_count": 120,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

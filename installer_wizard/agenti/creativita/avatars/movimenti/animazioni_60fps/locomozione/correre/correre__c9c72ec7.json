@@ -1,0 +1,34 @@
+{
+  "id": "c9c72ec7-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.correre.correre.c9c72ec7-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/correre",
+  "file": "locomozione/correre/correre__c9c72ec7.fbx",
+  "sha256": "9e7d6767c2dc187755ca0b51a3a2899a3afd4fff425308fcf12f10282bc5e35c",
+  "bytes": 386288,
+  "display_name_it": "correre",
+  "original_name": "Jogging With Box",
+  "source_description_en": "Jogging While Carrying A Box",
+  "description_it": "Corsa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "interazioni/oggetti"
+  ],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 0.8,
+  "source_frame_count": 24,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

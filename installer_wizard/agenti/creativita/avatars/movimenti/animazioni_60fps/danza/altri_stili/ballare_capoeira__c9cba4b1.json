@@ -1,0 +1,34 @@
+{
+  "id": "c9cba4b1-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "danza.altri_stili.ballare_capoeira.c9cba4b1-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "danza/altri_stili",
+  "file": "danza/altri_stili/ballare_capoeira__c9cba4b1.fbx",
+  "sha256": "3a30f06d13f293a4c1a60e64f52855e999b9c31f753930687c88c80bab777ce8",
+  "bytes": 678208,
+  "display_name_it": "ballare capoeira",
+  "original_name": "Chapa Giratoria 2",
+  "source_description_en": "Capoeira Step Spin Kick",
+  "description_it": "Movimento di danza. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "combattimento/calci"
+  ],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 2.33,
+  "source_frame_count": 70,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

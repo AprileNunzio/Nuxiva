@@ -1,0 +1,32 @@
+{
+  "id": "d7386b89-a82f-4253-853d-4207b969e203",
+  "action_key": "pose.altre_pose.posa.d7386b89-a82f-4253-853d-4207b969e203",
+  "character": "shared",
+  "category": "pose/altre_pose",
+  "file": "pose/altre_pose/posa__d7386b89.fbx",
+  "sha256": "646597c9ed87666b684091fb03b8149f1fc53243f58e6220b5eaca02b19d13b1",
+  "bytes": 267824,
+  "display_name_it": "posa",
+  "original_name": "Female Laying Pose",
+  "source_description_en": "On Stomach, Elbows Supporting",
+  "description_it": "Posa del corpo. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 0,
+  "source_frame_count": 0,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

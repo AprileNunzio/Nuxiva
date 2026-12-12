@@ -1,0 +1,34 @@
+{
+  "id": "c9c98e99-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "attesa.idle.attendere.c9c98e99-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "attesa/idle",
+  "file": "attesa/idle/attendere__c9c98e99.fbx",
+  "sha256": "c11a31141e232a21e0e269e74a0247208cf823808fe17e449de02549821f9eef",
+  "bytes": 892512,
+  "display_name_it": "attendere",
+  "original_name": "Idle",
+  "source_description_en": "Looking Over Both Shoulders",
+  "description_it": "Animazione di attesa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "attesa/guardarsi_intorno"
+  ],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 4,
+  "source_frame_count": 120,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 1,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

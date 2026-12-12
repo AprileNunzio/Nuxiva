@@ -1,0 +1,37 @@
+{
+  "id": "8bb39a74-9e3f-4a54-b9bf-5c9508d080b9",
+  "action_key": "combattimento.difesa.difendersi_in_piedi.8bb39a74-9e3f-4a54-b9bf-5c9508d080b9",
+  "character": "shared",
+  "category": "combattimento/difesa",
+  "file": "combattimento/difesa/difendersi_in_piedi__8bb39a74.fbx",
+  "sha256": "dd282e54e0d93c1b2e7ad9d6b1f7ca81f3d386ae0af98d2de81c4de8b894f439",
+  "bytes": 553152,
+  "display_name_it": "difendersi in piedi",
+  "original_name": "Standing Block End",
+  "source_description_en": "Transition From Block Idle To Standing Idle",
+  "description_it": "Difesa o copertura. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "posture/alzarsi",
+    "attesa/idle"
+  ],
+  "tags": [
+    "seduto"
+  ],
+  "loopable": false,
+  "duration_seconds": 1.27,
+  "source_frame_count": 38,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

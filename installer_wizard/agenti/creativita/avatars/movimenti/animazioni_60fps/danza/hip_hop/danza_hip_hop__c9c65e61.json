@@ -1,0 +1,36 @@
+{
+  "id": "c9c65e61-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "danza.hip_hop.danza_hip_hop.c9c65e61-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "danza/hip_hop",
+  "file": "danza/hip_hop/danza_hip_hop__c9c65e61.fbx",
+  "sha256": "6e366102faf0bf210398194b67081ea666c9759f40b79a71d6a3a26a04b58afd",
+  "bytes": 1058240,
+  "display_name_it": "danza hip hop",
+  "original_name": "Hip Hop Dancing",
+  "source_description_en": "Female Hip Hop 'Kick Step' Dancing",
+  "description_it": "Passo di danza hip hop. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "danza/altri_stili",
+    "locomozione/saltare",
+    "combattimento/calci"
+  ],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 6.33,
+  "source_frame_count": 190,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

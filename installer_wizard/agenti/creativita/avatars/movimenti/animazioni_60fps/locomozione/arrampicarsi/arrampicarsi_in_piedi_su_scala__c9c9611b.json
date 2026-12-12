@@ -1,0 +1,34 @@
+{
+  "id": "c9c9611b-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.arrampicarsi.arrampicarsi_in_piedi_su_scala.c9c9611b-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/arrampicarsi",
+  "file": "locomozione/arrampicarsi/arrampicarsi_in_piedi_su_scala__c9c9611b.fbx",
+  "sha256": "1b49fc07cc76e1b216a7e4bf6eb206fd45c8022856314b6a058700a727789c9a",
+  "bytes": 892512,
+  "display_name_it": "arrampicarsi in piedi su scala",
+  "original_name": "Climbing To Top",
+  "source_description_en": "Climbing Up A Ladder To Standing",
+  "description_it": "Arrampicata. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "posture/alzarsi"
+  ],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 4,
+  "source_frame_count": 120,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

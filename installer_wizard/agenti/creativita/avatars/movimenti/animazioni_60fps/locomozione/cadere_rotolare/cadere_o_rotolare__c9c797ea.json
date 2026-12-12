@@ -1,0 +1,34 @@
+{
+  "id": "c9c797ea-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.cadere_rotolare.cadere_o_rotolare.c9c797ea-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/cadere_rotolare",
+  "file": "locomozione/cadere_rotolare/cadere_o_rotolare__c9c797ea.fbx",
+  "sha256": "29b1c4e10ff35814a762d73ef8bd0c533593bfbfb5eea402292aba108b23093c",
+  "bytes": 963904,
+  "display_name_it": "cadere o rotolare",
+  "original_name": "Falling",
+  "source_description_en": "Falling In The Air Idle",
+  "description_it": "Caduta o rotolamento. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "attesa/idle"
+  ],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 4.5,
+  "source_frame_count": 135,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

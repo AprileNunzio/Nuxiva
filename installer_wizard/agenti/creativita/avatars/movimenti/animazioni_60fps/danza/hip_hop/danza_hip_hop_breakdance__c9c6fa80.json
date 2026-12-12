@@ -1,0 +1,35 @@
+{
+  "id": "c9c6fa80-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "danza.hip_hop.danza_hip_hop_breakdance.c9c6fa80-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "danza/hip_hop",
+  "file": "danza/hip_hop/danza_hip_hop_breakdance__c9c6fa80.fbx",
+  "sha256": "a43efdbc1ea56e829321bc083928e651ec08eba73d0924a6fa03b9254c753c78",
+  "bytes": 2464384,
+  "display_name_it": "danza hip hop breakdance",
+  "original_name": "Hip Hop Dancing",
+  "source_description_en": "Hip Hop Dancing Bboy Variation One",
+  "description_it": "Passo di danza hip hop. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "danza/altri_stili",
+    "locomozione/saltare"
+  ],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 13.73,
+  "source_frame_count": 412,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "c9c72233-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.difesa.difendersi.c9c72233-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/difesa",
+  "file": "combattimento/difesa/difendersi__c9c72233.fbx",
+  "sha256": "b4526cfb7a4688c7296a11484754e6dd5ab28bea1764ab16f84a42e923fc94f4",
+  "bytes": 864064,
+  "display_name_it": "difendersi",
+  "original_name": "Body Block",
+  "source_description_en": "Blocking Body With Arms",
+  "description_it": "Difesa o copertura. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 3.33,
+  "source_frame_count": 100,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

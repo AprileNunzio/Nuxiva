@@ -1,0 +1,34 @@
+{
+  "id": "052c9f6e-23ca-46bf-b4fb-e9656cf9f880",
+  "action_key": "locomozione.correre.correre_avanti_in_piedi_rapido.052c9f6e-23ca-46bf-b4fb-e9656cf9f880",
+  "character": "shared",
+  "category": "locomozione/correre",
+  "file": "locomozione/correre/correre_avanti_in_piedi_rapido__052c9f6e.fbx",
+  "sha256": "d74ef33576f0c5a7a4b57d1b8e794a9978ee46e33339871f2497bcba4883bacb",
+  "bytes": 761728,
+  "display_name_it": "correre avanti in piedi rapido",
+  "original_name": "Standing Torch Run Forward Stop At Edge",
+  "source_description_en": "Running Forwards To Quick Stop At Edge",
+  "description_it": "Corsa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "avanti"
+  ],
+  "loopable": false,
+  "duration_seconds": 2.8,
+  "source_frame_count": 84,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

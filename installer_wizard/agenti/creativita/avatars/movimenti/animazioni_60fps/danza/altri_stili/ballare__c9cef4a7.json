@@ -1,0 +1,32 @@
+{
+  "id": "c9cef4a7-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "danza.altri_stili.ballare.c9cef4a7-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "danza/altri_stili",
+  "file": "danza/altri_stili/ballare__c9cef4a7.fbx",
+  "sha256": "a3fb4c0278889f67f77f5a7b9025bf4dfd6f70213559f17097e379c762b3ffd6",
+  "bytes": 2729952,
+  "display_name_it": "ballare",
+  "original_name": "Dancing Twerk",
+  "source_description_en": "Dancing The Twerk",
+  "description_it": "Movimento di danza. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 15.17,
+  "source_frame_count": 455,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "c9c9959c-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.thankful_in_piedi.c9c9959c-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/thankful_in_piedi__c9c9959c.fbx",
+  "sha256": "8f338e6a7063e619ec254d4bdc5a3c0d4dc7180dcbb4242ab2a9318c5701a7a7",
+  "bytes": 792560,
+  "display_name_it": "thankful in piedi",
+  "original_name": "Thankful",
+  "source_description_en": "Being Thankful While Standing",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 3,
+  "source_frame_count": 90,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

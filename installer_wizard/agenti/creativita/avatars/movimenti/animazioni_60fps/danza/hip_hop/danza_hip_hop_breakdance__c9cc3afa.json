@@ -1,0 +1,34 @@
+{
+  "id": "c9cc3afa-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "danza.hip_hop.danza_hip_hop_breakdance.c9cc3afa-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "danza/hip_hop",
+  "file": "danza/hip_hop/danza_hip_hop_breakdance__c9cc3afa.fbx",
+  "sha256": "aa3c625f704730894d66ecdaa7c7eb57d6891b1041ebcece4aec9862ee0cafc0",
+  "bytes": 361744,
+  "display_name_it": "danza hip hop breakdance",
+  "original_name": "Breakdance 1990",
+  "source_description_en": "Breakdance Single Handstand Spin",
+  "description_it": "Passo di danza hip hop. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "danza/altri_stili"
+  ],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 0.5,
+  "source_frame_count": 15,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

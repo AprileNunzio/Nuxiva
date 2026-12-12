@@ -1,0 +1,38 @@
+{
+  "id": "1bd02904-09ce-44fe-9b6e-6180fa949765",
+  "action_key": "reazioni.morte.morire_sinistra_in_piedi.1bd02904-09ce-44fe-9b6e-6180fa949765",
+  "character": "shared",
+  "category": "reazioni/morte",
+  "file": "reazioni/morte/morire_sinistra_in_piedi__1bd02904.fbx",
+  "sha256": "65b9b7340f757d377a7c5b2d63b6f040f867e495b5de05678377ea5f0e1469f8",
+  "bytes": 605232,
+  "display_name_it": "morire sinistra in piedi",
+  "original_name": "Standing Death Left 01",
+  "source_description_en": "Death Reaction Falling Left With Bow",
+  "description_it": "Animazione di morte. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "interazioni/quotidiane",
+    "reazioni/colpi_subiti",
+    "locomozione/cadere_rotolare"
+  ],
+  "tags": [
+    "sinistra"
+  ],
+  "loopable": false,
+  "duration_seconds": 2.23,
+  "source_frame_count": 67,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

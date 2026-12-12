@@ -1,0 +1,32 @@
+{
+  "id": "c9cda5e7-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.cow_milking.c9cda5e7-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/cow_milking__c9cda5e7.fbx",
+  "sha256": "fe3eb23df93886f788aec8bb7206d9593824356a0538f7cc58bd99c88be82db4",
+  "bytes": 1017264,
+  "display_name_it": "cow milking",
+  "original_name": "Cow Milking",
+  "source_description_en": "Milking A Cow",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 4.53,
+  "source_frame_count": 136,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

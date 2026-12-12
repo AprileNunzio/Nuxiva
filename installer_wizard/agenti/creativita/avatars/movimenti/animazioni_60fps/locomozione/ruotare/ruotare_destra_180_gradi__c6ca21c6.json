@@ -1,0 +1,36 @@
+{
+  "id": "c6ca21c6-7bb8-4c07-aded-ef4f2de9f977",
+  "action_key": "locomozione.ruotare.ruotare_destra_180_gradi.c6ca21c6-7bb8-4c07-aded-ef4f2de9f977",
+  "character": "shared",
+  "category": "locomozione/ruotare",
+  "file": "locomozione/ruotare/ruotare_destra_180_gradi__c6ca21c6.fbx",
+  "sha256": "cf3743999c61d0aa54ec5aeb27a4191996bd7e366e2124c3ac23da385f73109d",
+  "bytes": 715056,
+  "display_name_it": "ruotare destra 180 gradi",
+  "original_name": "Catwalk Walk Start Turn 180 Right",
+  "source_description_en": "Female Walk Start Turning 180 To The Right",
+  "description_it": "Rotazione o cambio di direzione. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "locomozione/camminare"
+  ],
+  "tags": [
+    "destra"
+  ],
+  "loopable": false,
+  "duration_seconds": 2.57,
+  "source_frame_count": 77,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "c9c69305-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.armi_bianche.usare_arma_bianca_con_pugnale.c9c69305-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/armi_bianche",
+  "file": "combattimento/armi_bianche/usare_arma_bianca_con_pugnale__c9c69305.fbx",
+  "sha256": "5165a03d13a015c04dc6eee0a2e1c0afacb950680215cd7bc2eeecff1ddda88d",
+  "bytes": 649536,
+  "display_name_it": "usare arma bianca con pugnale",
+  "original_name": "Double Dagger Stab",
+  "source_description_en": "Static Double Dagger Stab With Outward Grip",
+  "description_it": "Azione con arma bianca. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 3.07,
+  "source_frame_count": 92,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

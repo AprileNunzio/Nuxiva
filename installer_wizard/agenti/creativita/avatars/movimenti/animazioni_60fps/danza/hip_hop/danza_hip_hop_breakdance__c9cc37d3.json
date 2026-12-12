@@ -1,0 +1,34 @@
+{
+  "id": "c9cc37d3-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "danza.hip_hop.danza_hip_hop_breakdance.c9cc37d3-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "danza/hip_hop",
+  "file": "danza/hip_hop/danza_hip_hop_breakdance__c9cc37d3.fbx",
+  "sha256": "304be99defddc40e2c898f622084c48f9b10bc2ca86be609975384b1078a902b",
+  "bytes": 1082592,
+  "display_name_it": "danza hip hop breakdance",
+  "original_name": "Breakdance Freeze Var 2",
+  "source_description_en": "Breakdance Single Handstand Freeze Var 2",
+  "description_it": "Passo di danza hip hop. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "danza/altri_stili"
+  ],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 4.87,
+  "source_frame_count": 146,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

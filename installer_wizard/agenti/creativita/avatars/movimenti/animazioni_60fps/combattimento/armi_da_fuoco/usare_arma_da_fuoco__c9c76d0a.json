@@ -1,0 +1,32 @@
+{
+  "id": "c9c76d0a-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.armi_da_fuoco.usare_arma_da_fuoco.c9c76d0a-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/armi_da_fuoco",
+  "file": "combattimento/armi_da_fuoco/usare_arma_da_fuoco__c9c76d0a.fbx",
+  "sha256": "5b552a4d3ad7c88281459931503be1edc112c00f83a524ba9cf7fc91b9b32cd4",
+  "bytes": 1113616,
+  "display_name_it": "usare arma da fuoco",
+  "original_name": "Shooting Gun",
+  "source_description_en": "Shooting Handgun",
+  "description_it": "Uso di armi da fuoco. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 7.5,
+  "source_frame_count": 225,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

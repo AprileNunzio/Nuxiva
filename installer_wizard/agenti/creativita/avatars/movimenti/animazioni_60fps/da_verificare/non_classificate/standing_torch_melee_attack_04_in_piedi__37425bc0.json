@@ -1,0 +1,32 @@
+{
+  "id": "37425bc0-64ff-4207-b32d-9942fccb1025",
+  "action_key": "da_verificare.non_classificate.standing_torch_melee_attack_04_in_piedi.37425bc0-64ff-4207-b32d-9942fccb1025",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/standing_torch_melee_attack_04_in_piedi__37425bc0.fbx",
+  "sha256": "fd8c14e0930d330ab225e1477de79289647d877ab2861bb87d8f69de1b2c19f1",
+  "bytes": 741696,
+  "display_name_it": "standing torch melee attack 04 in piedi",
+  "original_name": "Standing Torch Melee Attack 04",
+  "source_description_en": "Two Hit Combo Attack With Torch",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 3.83,
+  "source_frame_count": 115,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

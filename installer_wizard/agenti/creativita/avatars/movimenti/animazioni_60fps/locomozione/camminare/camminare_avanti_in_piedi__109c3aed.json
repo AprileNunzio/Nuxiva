@@ -1,0 +1,37 @@
+{
+  "id": "109c3aed-2655-4350-be05-627ab90bde79",
+  "action_key": "locomozione.camminare.camminare_avanti_in_piedi.109c3aed-2655-4350-be05-627ab90bde79",
+  "character": "shared",
+  "category": "locomozione/camminare",
+  "file": "locomozione/camminare/camminare_avanti_in_piedi__109c3aed.fbx",
+  "sha256": "d3407189458923f0a22ca284ae2939bf168875fe8ba27bdd04dbba2ea89caea3",
+  "bytes": 689232,
+  "display_name_it": "camminare avanti in piedi",
+  "original_name": "Standing Torch Walk Forward Stop",
+  "source_description_en": "Walking Forward To Standing Idle",
+  "description_it": "Camminata o spostamento a passi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "posture/alzarsi",
+    "attesa/idle"
+  ],
+  "tags": [
+    "avanti"
+  ],
+  "loopable": false,
+  "duration_seconds": 1.87,
+  "source_frame_count": 56,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

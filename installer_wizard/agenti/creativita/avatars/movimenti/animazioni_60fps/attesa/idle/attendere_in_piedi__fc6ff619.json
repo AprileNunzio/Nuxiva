@@ -1,0 +1,32 @@
+{
+  "id": "fc6ff619-4203-40a8-b19b-b0d0712ddf0f",
+  "action_key": "attesa.idle.attendere_in_piedi.fc6ff619-4203-40a8-b19b-b0d0712ddf0f",
+  "character": "shared",
+  "category": "attesa/idle",
+  "file": "attesa/idle/attendere_in_piedi__fc6ff619.fbx",
+  "sha256": "a4ed2c896662a7bbfb87ff4a2b90b4071a39c640c6d375a0a47128e094e0fc38",
+  "bytes": 1488512,
+  "display_name_it": "attendere in piedi",
+  "original_name": "Standing Idle 04",
+  "source_description_en": "Here'S The Windup…And The Pitch…BOOM",
+  "description_it": "Animazione di attesa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 7.43,
+  "source_frame_count": 223,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 1,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

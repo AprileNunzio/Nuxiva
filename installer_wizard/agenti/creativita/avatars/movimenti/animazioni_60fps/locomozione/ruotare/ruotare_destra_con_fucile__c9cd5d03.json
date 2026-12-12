@@ -1,0 +1,35 @@
+{
+  "id": "c9cd5d03-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.ruotare.ruotare_destra_con_fucile.c9cd5d03-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/ruotare",
+  "file": "locomozione/ruotare/ruotare_destra_con_fucile__c9cd5d03.fbx",
+  "sha256": "13c59d2336a8cad1295817e196f6cdc84017ef0df49fbd0d5ea333484d9a54fb",
+  "bytes": 537488,
+  "display_name_it": "ruotare destra con fucile",
+  "original_name": "Rifle Turn",
+  "source_description_en": "135 Degree Right Turn",
+  "description_it": "Rotazione o cambio di direzione. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "destra",
+    "fucile"
+  ],
+  "loopable": false,
+  "duration_seconds": 1.7,
+  "source_frame_count": 51,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

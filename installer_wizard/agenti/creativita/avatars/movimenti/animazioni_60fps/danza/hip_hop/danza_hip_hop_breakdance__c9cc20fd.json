@@ -1,0 +1,35 @@
+{
+  "id": "c9cc20fd-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "danza.hip_hop.danza_hip_hop_breakdance.c9cc20fd-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "danza/hip_hop",
+  "file": "danza/hip_hop/danza_hip_hop_breakdance__c9cc20fd.fbx",
+  "sha256": "d3331ffb7efec3a930bd462521a69ecf12428ab01f664bd1b696006f38578078",
+  "bytes": 899824,
+  "display_name_it": "danza hip hop breakdance",
+  "original_name": "Breakdance Footwork To Idle",
+  "source_description_en": "Breakdance Ground Footwork To Stand Idle",
+  "description_it": "Passo di danza hip hop. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "danza/altri_stili",
+    "attesa/idle"
+  ],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 3.63,
+  "source_frame_count": 109,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

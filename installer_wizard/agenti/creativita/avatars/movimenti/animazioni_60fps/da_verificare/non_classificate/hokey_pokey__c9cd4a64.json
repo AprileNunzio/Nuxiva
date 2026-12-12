@@ -1,0 +1,32 @@
+{
+  "id": "c9cd4a64-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.hokey_pokey.c9cd4a64-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/hokey_pokey__c9cd4a64.fbx",
+  "sha256": "16beba3574d9cf104edee73088474d3e2c1af1034d5a2e2937223c1cce976dee",
+  "bytes": 2146704,
+  "display_name_it": "hokey pokey",
+  "original_name": "Hokey Pokey",
+  "source_description_en": "Doing The Hokey Pokey",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 11.67,
+  "source_frame_count": 350,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

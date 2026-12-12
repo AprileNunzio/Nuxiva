@@ -1,0 +1,35 @@
+{
+  "id": "c9c930cf-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.ruotare.ruotare_destra_con_fucile_45_gradi.c9c930cf-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/ruotare",
+  "file": "locomozione/ruotare/ruotare_destra_con_fucile_45_gradi__c9c930cf.fbx",
+  "sha256": "16f424046f8f9cb6cb3107d1f72eebcb652cd4a4efee970e1fe9005eb97d48da",
+  "bytes": 702736,
+  "display_name_it": "ruotare destra con fucile 45 gradi",
+  "original_name": "Turning Right 45 Degrees",
+  "source_description_en": "45 Degree Right Turn While Aiming A Rifle",
+  "description_it": "Rotazione o cambio di direzione. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "destra",
+    "fucile"
+  ],
+  "loopable": true,
+  "duration_seconds": 2,
+  "source_frame_count": 60,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

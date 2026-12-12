@@ -1,0 +1,37 @@
+{
+  "id": "1af419c6-a2a3-4c7e-9bfb-ef25a6a48bbb",
+  "action_key": "locomozione.correre.correre_avanti_in_piedi.1af419c6-a2a3-4c7e-9bfb-ef25a6a48bbb",
+  "character": "shared",
+  "category": "locomozione/correre",
+  "file": "locomozione/correre/correre_avanti_in_piedi__1af419c6.fbx",
+  "sha256": "5147a464fdc7e93752b3382555e28ccb817785ad2d282974dbe24be62ffc596c",
+  "bytes": 647728,
+  "display_name_it": "correre avanti in piedi",
+  "original_name": "Standing Torch Run Forward Stop",
+  "source_description_en": "Running Forwards To Standing Idle",
+  "description_it": "Corsa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "posture/alzarsi",
+    "attesa/idle"
+  ],
+  "tags": [
+    "avanti"
+  ],
+  "loopable": false,
+  "duration_seconds": 1.7,
+  "source_frame_count": 51,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

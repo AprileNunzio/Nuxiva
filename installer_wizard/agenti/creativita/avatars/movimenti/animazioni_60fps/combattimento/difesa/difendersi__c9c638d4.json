@@ -1,0 +1,32 @@
+{
+  "id": "c9c638d4-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.difesa.difendersi.c9c638d4-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/difesa",
+  "file": "combattimento/difesa/difendersi__c9c638d4.fbx",
+  "sha256": "4dbda23dcb767130198855866a3f534b25b6071ce4ea5f49c6e154b7ef637f42",
+  "bytes": 721200,
+  "display_name_it": "difendersi",
+  "original_name": "Gunplay",
+  "source_description_en": "Cover To Shooting",
+  "description_it": "Difesa o copertura. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 2.37,
+  "source_frame_count": 71,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

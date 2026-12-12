@@ -1,0 +1,32 @@
+{
+  "id": "c9c76e97-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.arco.usare_arco.c9c76e97-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/arco",
+  "file": "combattimento/arco/usare_arco__c9c76e97.fbx",
+  "sha256": "3a3ef80481c273b0c22ce30d0f7732c002992908af4887475523dd4f692d7a19",
+  "bytes": 939472,
+  "display_name_it": "usare arco",
+  "original_name": "Shooting Arrow",
+  "source_description_en": "Shooting With Bow And Arrow",
+  "description_it": "Uso dell arco. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 7.5,
+  "source_frame_count": 225,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

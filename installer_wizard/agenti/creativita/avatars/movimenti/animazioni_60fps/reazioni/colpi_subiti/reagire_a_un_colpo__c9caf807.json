@@ -1,0 +1,32 @@
+{
+  "id": "c9caf807-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "reazioni.colpi_subiti.reagire_a_un_colpo.c9caf807-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "reazioni/colpi_subiti",
+  "file": "reazioni/colpi_subiti/reagire_a_un_colpo__c9caf807.fbx",
+  "sha256": "1e3a92c0589b520490b44841f70b41b92feae28a86bbf80daf10a57ae2515b8e",
+  "bytes": 442992,
+  "display_name_it": "reagire a un colpo",
+  "original_name": "Kidney Hit",
+  "source_description_en": "Receiving A Hit In The Kidneys",
+  "description_it": "Reazione a un colpo o a un evento. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 1.1,
+  "source_frame_count": 33,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

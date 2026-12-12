@@ -1,0 +1,37 @@
+{
+  "id": "a16517d1-cc83-4973-b3f3-bbecac3538e9",
+  "action_key": "posture.accovacciarsi.accovacciarsi_accovacciato_in_piedi.a16517d1-cc83-4973-b3f3-bbecac3538e9",
+  "character": "shared",
+  "category": "posture/accovacciarsi",
+  "file": "posture/accovacciarsi/accovacciarsi_accovacciato_in_piedi__a16517d1.fbx",
+  "sha256": "7fcb939214c8180ba7fd492a0ba61746f9f06803d02e6693c6ec04151cc381aa",
+  "bytes": 488896,
+  "display_name_it": "accovacciarsi accovacciato in piedi",
+  "original_name": "Standing Torch To Crouch Torch",
+  "source_description_en": "Transition From Standing Idle To Crouch Idle",
+  "description_it": "Posizione accovacciata o in ginocchio. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "attesa/idle"
+  ],
+  "tags": [
+    "seduto",
+    "accovacciato"
+  ],
+  "loopable": false,
+  "duration_seconds": 1,
+  "source_frame_count": 30,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

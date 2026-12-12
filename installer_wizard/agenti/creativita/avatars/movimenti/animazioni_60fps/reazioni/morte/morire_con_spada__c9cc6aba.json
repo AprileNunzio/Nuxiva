@@ -1,0 +1,37 @@
+{
+  "id": "c9cc6aba-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "reazioni.morte.morire_con_spada.c9cc6aba-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "reazioni/morte",
+  "file": "reazioni/morte/morire_con_spada__c9cc6aba.fbx",
+  "sha256": "1eb2b725a3ceb521303e01314d77afcd7a9242fd1b9fe490cfcaff55139aaf7a",
+  "bytes": 551664,
+  "display_name_it": "morire con spada",
+  "original_name": "Sword And Shield Death",
+  "source_description_en": "Sword And Shield Falling Back Death",
+  "description_it": "Animazione di morte. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "interazioni/quotidiane",
+    "locomozione/cadere_rotolare"
+  ],
+  "tags": [
+    "spada"
+  ],
+  "loopable": false,
+  "duration_seconds": 2.27,
+  "source_frame_count": 68,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

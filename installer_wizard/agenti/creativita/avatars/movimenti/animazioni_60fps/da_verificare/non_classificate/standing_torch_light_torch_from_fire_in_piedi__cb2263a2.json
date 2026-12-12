@@ -1,0 +1,32 @@
+{
+  "id": "cb2263a2-a43e-4139-9646-b2bbcad351e9",
+  "action_key": "da_verificare.non_classificate.standing_torch_light_torch_from_fire_in_piedi.cb2263a2-a43e-4139-9646-b2bbcad351e9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/standing_torch_light_torch_from_fire_in_piedi__cb2263a2.fbx",
+  "sha256": "fd032c33d98ec3c74227bc8379d4b9093b430e491a8e7b63be413a13617082c3",
+  "bytes": 842496,
+  "display_name_it": "standing torch light torch from fire in piedi",
+  "original_name": "Standing Torch Light Torch From Fire",
+  "source_description_en": "Lighting Torch From Ground",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 4.4,
+  "source_frame_count": 132,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

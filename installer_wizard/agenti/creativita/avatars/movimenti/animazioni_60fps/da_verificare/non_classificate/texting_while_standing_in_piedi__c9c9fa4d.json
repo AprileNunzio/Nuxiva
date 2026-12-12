@@ -1,0 +1,32 @@
+{
+  "id": "c9c9fa4d-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.texting_while_standing_in_piedi.c9c9fa4d-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/texting_while_standing_in_piedi__c9c9fa4d.fbx",
+  "sha256": "f1d184942dee66a9574889b6fe039a825a6a3eed0ad2254e519624d6d3736c29",
+  "bytes": 4020336,
+  "display_name_it": "texting while standing in piedi",
+  "original_name": "Texting While Standing",
+  "source_description_en": "Texting On A Smart Phone While Standing",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 23.57,
+  "source_frame_count": 707,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

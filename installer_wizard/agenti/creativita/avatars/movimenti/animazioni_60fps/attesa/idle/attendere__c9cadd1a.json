@@ -1,0 +1,32 @@
+{
+  "id": "c9cadd1a-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "attesa.idle.attendere.c9cadd1a-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "attesa/idle",
+  "file": "attesa/idle/attendere__c9cadd1a.fbx",
+  "sha256": "97e345b8bc069eef5c966c4d1fcb34d2b30239049cba7868d10efe9d6ba0b5b7",
+  "bytes": 541536,
+  "display_name_it": "attendere",
+  "original_name": "Idle",
+  "source_description_en": "Bouncing Boxing Idle",
+  "description_it": "Animazione di attesa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 2.2,
+  "source_frame_count": 66,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 1,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

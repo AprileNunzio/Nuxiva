@@ -67,3 +67,33 @@ async def serve_avatar_file(name: str, filename: str):
              else "image/webp" if ext == ".webp"
              else None)
     return FileResponse(path, media_type=media, headers={"Cache-Control": "private, max-age=300", "X-Content-Type-Options": "nosniff"})
+
+
+@public_routes.get("/api/avatars/movements")
+async def movement_catalog():
+    from agenti.avatars import movements
+    level = movements.profile()
+    return {"profile": level, "characters": list(movements.characters()), "actions": movements.actions(level)}
+
+
+@public_routes.post("/api/avatars/movements/choose")
+async def movement_choose(request: Request):
+    from agenti.avatars import movements
+    body = await request.json()
+    if not isinstance(body, dict) or not isinstance(body.get("text"), str):
+        raise HTTPException(400, "Valore non valido")
+    command = await movements.choose(body["text"], body.get("personaggio", "eve"))
+    return {"command": command}
+
+
+@public_routes.get("/api/avatars/movements/files/{rel:path}")
+async def movement_file(rel: str):
+    from agenti.avatars import movements
+    try:
+        path = movements.resolve(rel, movements.profile())
+    except ValueError:
+        raise HTTPException(400)
+    except FileNotFoundError:
+        raise HTTPException(404)
+    return FileResponse(path, media_type="application/octet-stream",
+                        headers={"Cache-Control": "public, max-age=86400", "X-Content-Type-Options": "nosniff"})

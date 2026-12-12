@@ -1,0 +1,36 @@
+{
+  "id": "c9cb63ba-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "gesti.applaudire.applaudire_da_seduto.c9cb63ba-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "gesti/applaudire",
+  "file": "gesti/applaudire/applaudire_da_seduto__c9cb63ba.fbx",
+  "sha256": "b8f7f607bb287a3077ae92e9cfb5a534a7bfe4d778588549d51e081c8cfacce4",
+  "bytes": 835600,
+  "display_name_it": "applaudire da seduto",
+  "original_name": "Sitting Clap",
+  "source_description_en": "Sitting Ethusiastic Clap",
+  "description_it": "Applauso. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "posture/sedersi"
+  ],
+  "tags": [
+    "seduto"
+  ],
+  "loopable": true,
+  "duration_seconds": 3.33,
+  "source_frame_count": 100,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

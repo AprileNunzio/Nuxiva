@@ -1,0 +1,32 @@
+{
+  "id": "c9cda1e7-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.camminare.camminare.c9cda1e7-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/camminare",
+  "file": "locomozione/camminare/camminare__c9cda1e7.fbx",
+  "sha256": "c7b4442777d55608d6db86d892b7a3cf844f3e12c1051bc91fa84999043aea4f",
+  "bytes": 566144,
+  "display_name_it": "camminare",
+  "original_name": "Holding Walk",
+  "source_description_en": "Holding An Object While Walking",
+  "description_it": "Camminata o spostamento a passi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 1.37,
+  "source_frame_count": 41,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

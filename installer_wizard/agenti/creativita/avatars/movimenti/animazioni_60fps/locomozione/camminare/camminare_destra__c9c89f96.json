@@ -1,0 +1,34 @@
+{
+  "id": "c9c89f96-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.camminare.camminare_destra.c9c89f96-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/camminare",
+  "file": "locomozione/camminare/camminare_destra__c9c89f96.fbx",
+  "sha256": "721e0c3de164e598b8f9e930d56ac578e467813cff36d4709a60327573e6d705",
+  "bytes": 726352,
+  "display_name_it": "camminare destra",
+  "original_name": "Strafe Right Stop",
+  "source_description_en": "Stop Strafe Walk Right",
+  "description_it": "Camminata o spostamento a passi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "destra"
+  ],
+  "loopable": false,
+  "duration_seconds": 2.43,
+  "source_frame_count": 73,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

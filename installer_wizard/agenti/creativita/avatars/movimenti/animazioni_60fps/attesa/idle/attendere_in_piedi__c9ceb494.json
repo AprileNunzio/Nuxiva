@@ -1,0 +1,32 @@
+{
+  "id": "c9ceb494-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "attesa.idle.attendere_in_piedi.c9ceb494-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "attesa/idle",
+  "file": "attesa/idle/attendere_in_piedi__c9ceb494.fbx",
+  "sha256": "4acc03b127a62c84e7053bc9590eb4d5f9f7c3efcec54ab1aa439cf7933ee89a",
+  "bytes": 1086592,
+  "display_name_it": "attendere in piedi",
+  "original_name": "Unarmed Idle 01",
+  "source_description_en": "Standing Idle Unarmed",
+  "description_it": "Animazione di attesa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 5.07,
+  "source_frame_count": 152,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 1,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

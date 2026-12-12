@@ -1,0 +1,32 @@
+{
+  "id": "c9ce680a-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.stroke_shaking_head.c9ce680a-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/stroke_shaking_head__c9ce680a.fbx",
+  "sha256": "d99f9813e1be6560c23b82ba22297284799a95da6373bcfb16b35f9562d519cd",
+  "bytes": 529392,
+  "display_name_it": "stroke shaking head",
+  "original_name": "Stroke Shaking Head",
+  "source_description_en": "Stroke Victim Laying Shaking Head",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 1.63,
+  "source_frame_count": 49,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "c9c71cfd-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.calci.colpire_con_calci.c9c71cfd-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/calci",
+  "file": "combattimento/calci/colpire_con_calci__c9c71cfd.fbx",
+  "sha256": "395930ac4375da7430bd737c4cbcd004a59775cba616dbbeffee0a87d0deb9c0",
+  "bytes": 475936,
+  "display_name_it": "colpire con calci",
+  "original_name": "Hurricane Kick",
+  "source_description_en": "Flying Hurricane Kick",
+  "description_it": "Attacco con calci. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "locomozione/nuotare_volare"
+  ],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 2,
+  "source_frame_count": 60,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

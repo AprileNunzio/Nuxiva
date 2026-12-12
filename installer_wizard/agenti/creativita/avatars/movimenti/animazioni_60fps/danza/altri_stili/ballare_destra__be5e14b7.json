@@ -1,0 +1,36 @@
+{
+  "id": "be5e14b7-edd1-43cd-8bf8-31b4f8da7f70",
+  "action_key": "danza.altri_stili.ballare_destra.be5e14b7-edd1-43cd-8bf8-31b4f8da7f70",
+  "character": "shared",
+  "category": "danza/altri_stili",
+  "file": "danza/altri_stili/ballare_destra__be5e14b7.fbx",
+  "sha256": "0f2a0323e02cae468ba181d6bff97768a010ec03826c93de64a40d9c59e04aca",
+  "bytes": 267824,
+  "display_name_it": "ballare destra",
+  "original_name": "Female Dance Pose",
+  "source_description_en": "On Right Toe, Arms Raised",
+  "description_it": "Movimento di danza. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "pose/altre_pose"
+  ],
+  "tags": [
+    "destra"
+  ],
+  "loopable": false,
+  "duration_seconds": 0,
+  "source_frame_count": 0,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "5ccc29e1-11c4-4cd6-98db-87da34c04ae3",
+  "action_key": "posture.alzarsi.alzarsi_in_piedi.5ccc29e1-11c4-4cd6-98db-87da34c04ae3",
+  "character": "shared",
+  "category": "posture/alzarsi",
+  "file": "posture/alzarsi/alzarsi_in_piedi__5ccc29e1.fbx",
+  "sha256": "90e29bda3a3926a8d4790fd6c1e6a688aabacb8df084938d4b954e3c211654fb",
+  "bytes": 566752,
+  "display_name_it": "alzarsi in piedi",
+  "original_name": "Fall B Land To Standing Idle",
+  "source_description_en": "Land From Fall B To Standing Idle",
+  "description_it": "Passaggio alla posizione eretta. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "locomozione/cadere_rotolare",
+    "attesa/idle"
+  ],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 1.53,
+  "source_frame_count": 46,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

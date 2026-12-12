@@ -1,0 +1,32 @@
+{
+  "id": "c9c722ef-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.pugni.colpire_con_pugni.c9c722ef-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/pugni",
+  "file": "combattimento/pugni/colpire_con_pugni__c9c722ef.fbx",
+  "sha256": "468dd7c748c17aec3cedc357a01972a1b843f3b04a53992d8cc6ee23290fec9c",
+  "bytes": 602288,
+  "display_name_it": "colpire con pugni",
+  "original_name": "Headbutt",
+  "source_description_en": "Illegal Headbutt With Step",
+  "description_it": "Attacco con pugni o corpo. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 2.1,
+  "source_frame_count": 63,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

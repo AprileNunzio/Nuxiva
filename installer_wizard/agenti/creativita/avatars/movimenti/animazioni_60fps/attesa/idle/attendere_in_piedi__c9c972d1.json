@@ -1,0 +1,32 @@
+{
+  "id": "c9c972d1-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "attesa.idle.attendere_in_piedi.c9c972d1-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "attesa/idle",
+  "file": "attesa/idle/attendere_in_piedi__c9c972d1.fbx",
+  "sha256": "986ea67ac72e9b91d669afdf142e62a5eddb30a6a55a98f1fd4cde93ac547d1c",
+  "bytes": 1133408,
+  "display_name_it": "attendere in piedi",
+  "original_name": "Idle",
+  "source_description_en": "Standing Idle",
+  "description_it": "Animazione di attesa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 8.33,
+  "source_frame_count": 250,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 1,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

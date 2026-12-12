@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "title": {
+    "it": "Libreria di 498 movimenti 3D per l'assistente, scelti dall'intelligenza in base alla frase",
+    "en": "A library of 498 3D movements for the assistant, chosen by the AI from the sentence",
+    "fr": "Une bibliothèque de 498 mouvements 3D pour l'assistant, choisis par l'IA selon la phrase",
+    "es": "Una biblioteca de 498 movimientos 3D para el asistente, elegidos por la IA según la frase"
+  },
+  "features": [
+    {
+      "it": "Due personaggi 3D (Leonard ed Eve) con 498 movimenti a 60 FPS organizzati per azione: l'assistente legge il catalogo, ragiona sulla frase e sceglie azione, personaggio, velocità e ripetizione, senza nomi inventati.",
+      "en": "Two 3D characters (Leonard and Eve) with 498 movements at 60 FPS organised by action: the assistant reads the catalogue, reasons about the sentence and picks action, character, speed and repetition, never an invented name.",
+      "fr": "Deux personnages 3D (Leonard et Eve) avec 498 mouvements à 60 FPS classés par action : l'assistant lit le catalogue, raisonne sur la phrase et choisit action, personnage, vitesse et répétition, sans nom inventé.",
+      "es": "Dos personajes 3D (Leonard y Eve) con 498 movimientos a 60 FPS organizados por acción: el asistente lee el catálogo, razona sobre la frase y elige acción, personaje, velocidad y repetición, sin nombres inventados."
+    },
+    {
+      "it": "La libreria si adatta al dispositivo: su Raspberry e simili serve solo i movimenti essenziali, su un PC potente tutto il catalogo; l'utente può scegliere il profilo nelle impostazioni dell'aspetto.",
+      "en": "The library adapts to the device: on a Raspberry or similar it serves only essential movements, on a powerful PC the whole catalogue; the user can choose the profile in the appearance settings.",
+      "fr": "La bibliothèque s'adapte à l'appareil : sur un Raspberry ou similaire elle ne sert que les mouvements essentiels, sur un PC puissant tout le catalogue ; l'utilisateur choisit le profil dans les réglages d'apparence.",
+      "es": "La biblioteca se adapta al dispositivo: en una Raspberry o similar sirve solo los movimientos esenciales, en un PC potente todo el catálogo; el usuario elige el perfil en los ajustes de apariencia."
+    }
+  ],
+  "fixes": []
+}

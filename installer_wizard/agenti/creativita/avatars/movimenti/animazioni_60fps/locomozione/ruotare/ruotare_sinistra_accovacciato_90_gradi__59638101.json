@@ -1,0 +1,37 @@
+{
+  "id": "59638101-83cb-4f5b-9ecc-5f3184b1669c",
+  "action_key": "locomozione.ruotare.ruotare_sinistra_accovacciato_90_gradi.59638101-83cb-4f5b-9ecc-5f3184b1669c",
+  "character": "shared",
+  "category": "locomozione/ruotare",
+  "file": "locomozione/ruotare/ruotare_sinistra_accovacciato_90_gradi__59638101.fbx",
+  "sha256": "4d69cc452cec17168da6eabdcc52501748169a27c5a0f5401c7db98d5b7a1a09",
+  "bytes": 673936,
+  "display_name_it": "ruotare sinistra accovacciato 90 gradi",
+  "original_name": "Crouch Turn Left 90",
+  "source_description_en": "Turning 90 Degrees Left",
+  "description_it": "Rotazione o cambio di direzione. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "posture/accovacciarsi"
+  ],
+  "tags": [
+    "sinistra",
+    "accovacciato"
+  ],
+  "loopable": true,
+  "duration_seconds": 1.83,
+  "source_frame_count": 55,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

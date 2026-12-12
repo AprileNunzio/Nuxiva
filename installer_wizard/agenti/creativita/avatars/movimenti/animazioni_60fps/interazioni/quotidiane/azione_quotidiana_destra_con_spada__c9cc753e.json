@@ -1,0 +1,37 @@
+{
+  "id": "c9cc753e-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "interazioni.quotidiane.azione_quotidiana_destra_con_spada.c9cc753e-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "interazioni/quotidiane",
+  "file": "interazioni/quotidiane/azione_quotidiana_destra_con_spada__c9cc753e.fbx",
+  "sha256": "b7f31da5dc47c467f25f475090a4e5d3027c3e1f220a8cc1657ff73a056a7a45",
+  "bytes": 448400,
+  "display_name_it": "azione quotidiana destra con spada",
+  "original_name": "Great Sword Strafe",
+  "source_description_en": "Great Sword Strafe Right Walk",
+  "description_it": "Azione quotidiana. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "locomozione/camminare"
+  ],
+  "tags": [
+    "destra",
+    "spada"
+  ],
+  "loopable": true,
+  "duration_seconds": 1.13,
+  "source_frame_count": 34,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

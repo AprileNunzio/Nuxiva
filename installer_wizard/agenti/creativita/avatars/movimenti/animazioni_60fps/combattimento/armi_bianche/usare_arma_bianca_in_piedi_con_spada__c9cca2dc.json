@@ -1,0 +1,35 @@
+{
+  "id": "c9cca2dc-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.armi_bianche.usare_arma_bianca_in_piedi_con_spada.c9cca2dc-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/armi_bianche",
+  "file": "combattimento/armi_bianche/usare_arma_bianca_in_piedi_con_spada__c9cca2dc.fbx",
+  "sha256": "3296bbd8db76c3548b6fc2f0f7a901b51138c906cdee8e5c4f3541bef53788b3",
+  "bytes": 371712,
+  "display_name_it": "usare arma bianca in piedi con spada",
+  "original_name": "Draw Sword 1",
+  "source_description_en": "Transition From Standing To Drawing Sword",
+  "description_it": "Azione con arma bianca. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "spada",
+    "seduto"
+  ],
+  "loopable": false,
+  "duration_seconds": 0.47,
+  "source_frame_count": 14,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

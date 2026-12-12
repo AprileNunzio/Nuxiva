@@ -1,0 +1,34 @@
+{
+  "id": "c9c85afc-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.armi_da_fuoco.usare_arma_da_fuoco_con_fucile.c9c85afc-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/armi_da_fuoco",
+  "file": "combattimento/armi_da_fuoco/usare_arma_da_fuoco_con_fucile__c9c85afc.fbx",
+  "sha256": "4f545361f80ebc1b1cde7a73b2ac2ca0562ee669e5c7b7ef88a668be70c44af3",
+  "bytes": 429488,
+  "display_name_it": "usare arma da fuoco con fucile",
+  "original_name": "Prone Firing Rifle",
+  "source_description_en": "Firing A Rifle While Prone",
+  "description_it": "Uso di armi da fuoco. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "fucile"
+  ],
+  "loopable": true,
+  "duration_seconds": 0.77,
+  "source_frame_count": 23,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

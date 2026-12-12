@@ -1,0 +1,36 @@
+{
+  "id": "c9ccf5d3-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.correre.correre_indietro.c9ccf5d3-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/correre",
+  "file": "locomozione/correre/correre_indietro__c9ccf5d3.fbx",
+  "sha256": "9b4594450623ba7659546a7c14b1936163924acbc999f77f7fb4aae2bbe909ed",
+  "bytes": 402992,
+  "display_name_it": "correre indietro",
+  "original_name": "Run Backward",
+  "source_description_en": "Happy Run Backward",
+  "description_it": "Corsa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "emozioni/gioia"
+  ],
+  "tags": [
+    "indietro"
+  ],
+  "loopable": true,
+  "duration_seconds": 0.63,
+  "source_frame_count": 19,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "c9c954ff-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "posture.sedersi.sedersi_da_seduto.c9c954ff-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "posture/sedersi",
+  "file": "posture/sedersi/sedersi_da_seduto__c9c954ff.fbx",
+  "sha256": "074c039d57fbcc843a66ba7e50ca9e90f0ff2981886e42760415d995857d1170",
+  "bytes": 705840,
+  "display_name_it": "sedersi da seduto",
+  "original_name": "Knock Off Assailant",
+  "source_description_en": "Knock Off Assailant While Sitting",
+  "description_it": "Posizione seduta o transizione per sedersi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "seduto"
+  ],
+  "loopable": false,
+  "duration_seconds": 2.77,
+  "source_frame_count": 83,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

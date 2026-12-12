@@ -1,0 +1,35 @@
+{
+  "id": "c9ce4bf3-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.camminare.camminare_indietro_ferito.c9ce4bf3-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/camminare",
+  "file": "locomozione/camminare/camminare_indietro_ferito__c9ce4bf3.fbx",
+  "sha256": "ade1aad12871540fc9f406f02200cec4156e6596b38329c6fc186db5ebb27fa3",
+  "bytes": 636320,
+  "display_name_it": "camminare indietro ferito",
+  "original_name": "Injured Walk Backwards",
+  "source_description_en": "Injured Walking Backwards",
+  "description_it": "Camminata o spostamento a passi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "indietro",
+    "ferito"
+  ],
+  "loopable": true,
+  "duration_seconds": 1.63,
+  "source_frame_count": 49,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

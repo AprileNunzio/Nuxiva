@@ -1,0 +1,34 @@
+{
+  "id": "c9c9ec93-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.ruotare.ruotare_sinistra_con_valigetta.c9c9ec93-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/ruotare",
+  "file": "locomozione/ruotare/ruotare_sinistra_con_valigetta__c9c9ec93.fbx",
+  "sha256": "f7af1b670f5149c7f2bd98619295ca272de8e2fa2ba4472e8e5d4c7b18b2e50f",
+  "bytes": 597440,
+  "display_name_it": "ruotare sinistra con valigetta",
+  "original_name": "Left Turn W/Briefcase",
+  "source_description_en": "Male Left Turn With Briefcase",
+  "description_it": "Rotazione o cambio di direzione. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "sinistra"
+  ],
+  "loopable": true,
+  "duration_seconds": 2.2,
+  "source_frame_count": 66,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

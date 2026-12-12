@@ -1,0 +1,34 @@
+{
+  "id": "c9c8ebe2-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "posture.sedersi.sedersi_da_seduto.c9c8ebe2-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "posture/sedersi",
+  "file": "posture/sedersi/sedersi_da_seduto__c9c8ebe2.fbx",
+  "sha256": "de58cd75ee3a6dca4b9b623012d3abcaa01ade86137894b1912bd0b612c48dcb",
+  "bytes": 958160,
+  "display_name_it": "sedersi da seduto",
+  "original_name": "Sitting Gun Motion",
+  "source_description_en": "Sitting And Motioning With A Gun",
+  "description_it": "Posizione seduta o transizione per sedersi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "seduto"
+  ],
+  "loopable": true,
+  "duration_seconds": 4.8,
+  "source_frame_count": 144,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

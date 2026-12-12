@@ -1,0 +1,34 @@
+{
+  "id": "c9c6b165-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "posture.alzarsi.alzarsi_in_piedi_zombie.c9c6b165-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "posture/alzarsi",
+  "file": "posture/alzarsi/alzarsi_in_piedi_zombie__c9c6b165.fbx",
+  "sha256": "349c05fbf6d5d61b35d3147d3407b7114f2b1c030bd0514084319ccd833862da",
+  "bytes": 805584,
+  "display_name_it": "alzarsi in piedi zombie",
+  "original_name": "Zombie Stand Up",
+  "source_description_en": "Zombie Laying On Back To Standing Up",
+  "description_it": "Passaggio alla posizione eretta. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "zombie"
+  ],
+  "loopable": false,
+  "duration_seconds": 3.07,
+  "source_frame_count": 92,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

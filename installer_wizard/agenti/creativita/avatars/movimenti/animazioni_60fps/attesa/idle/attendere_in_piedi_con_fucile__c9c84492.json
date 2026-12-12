@@ -1,0 +1,34 @@
+{
+  "id": "c9c84492-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "attesa.idle.attendere_in_piedi_con_fucile.c9c84492-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "attesa/idle",
+  "file": "attesa/idle/attendere_in_piedi_con_fucile__c9c84492.fbx",
+  "sha256": "a35c9d1497133e0edec8ecfd69719c43cb579616008838da0f885fe8ab03241e",
+  "bytes": 782608,
+  "display_name_it": "attendere in piedi con fucile",
+  "original_name": "Rifle Aiming Idle",
+  "source_description_en": "Rifle Standing Aiming Idle",
+  "description_it": "Animazione di attesa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "fucile"
+  ],
+  "loopable": true,
+  "duration_seconds": 3.07,
+  "source_frame_count": 92,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 1,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

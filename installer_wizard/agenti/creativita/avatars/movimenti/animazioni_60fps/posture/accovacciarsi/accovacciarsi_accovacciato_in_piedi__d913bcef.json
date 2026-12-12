@@ -1,0 +1,35 @@
+{
+  "id": "d913bcef-fae2-46ce-ac3c-ad4882be4022",
+  "action_key": "posture.accovacciarsi.accovacciarsi_accovacciato_in_piedi.d913bcef-fae2-46ce-ac3c-ad4882be4022",
+  "character": "shared",
+  "category": "posture/accovacciarsi",
+  "file": "posture/accovacciarsi/accovacciarsi_accovacciato_in_piedi__d913bcef.fbx",
+  "sha256": "77c29bf58f97aa92e85df743730948cdfbcf9629c62b1e7a990114d7771256db",
+  "bytes": 450192,
+  "display_name_it": "accovacciarsi accovacciato in piedi",
+  "original_name": "Standing To Crouch",
+  "source_description_en": "Transition From Standing To Crouching With Bow",
+  "description_it": "Posizione accovacciata o in ginocchio. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "seduto",
+    "accovacciato"
+  ],
+  "loopable": true,
+  "duration_seconds": 0.9,
+  "source_frame_count": 27,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

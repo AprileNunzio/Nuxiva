@@ -1,0 +1,36 @@
+{
+  "id": "c9c72478-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.camminare.camminare_indietro.c9c72478-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/camminare",
+  "file": "locomozione/camminare/camminare_indietro__c9c72478.fbx",
+  "sha256": "8160348e38b8c3b54dd2899d128650bf7eb79904e952acf50c241d181b8d2e13",
+  "bytes": 399792,
+  "display_name_it": "camminare indietro",
+  "original_name": "Walking Backwards",
+  "source_description_en": "One Foot At A Time In Combat Pose",
+  "description_it": "Camminata o spostamento a passi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "pose/altre_pose"
+  ],
+  "tags": [
+    "indietro"
+  ],
+  "loopable": true,
+  "duration_seconds": 0.83,
+  "source_frame_count": 25,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "294bc85d-6503-49fe-85e0-a200913e7104",
+  "action_key": "locomozione.ruotare.ruotare_destra.294bc85d-6503-49fe-85e0-a200913e7104",
+  "character": "shared",
+  "category": "locomozione/ruotare",
+  "file": "locomozione/ruotare/ruotare_destra__294bc85d.fbx",
+  "sha256": "c5726f2ac72200557bb40b31f071e432a843824c85089e1856dd86c86e35e35e",
+  "bytes": 830032,
+  "display_name_it": "ruotare destra",
+  "original_name": "Catwalk Idle Twist R",
+  "source_description_en": "Male Twist Right Idle",
+  "description_it": "Rotazione o cambio di direzione. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "attesa/idle",
+    "locomozione/camminare"
+  ],
+  "tags": [
+    "destra"
+  ],
+  "loopable": true,
+  "duration_seconds": 3.33,
+  "source_frame_count": 100,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "c9cb49e8-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "sport.calcio.calcio.c9cb49e8-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "sport/calcio",
+  "file": "sport/calcio/calcio__c9cb49e8.fbx",
+  "sha256": "c30d61220e22bfcdf48e33db386084f93f641f74039aede8c5ff7d09ea87c651",
+  "bytes": 746896,
+  "display_name_it": "calcio",
+  "original_name": "Goalkeeper Catch",
+  "source_description_en": "Goalkeeper Jump Catching Ball High Height",
+  "description_it": "Azione di calcio. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "interazioni/oggetti",
+    "locomozione/saltare"
+  ],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 2.73,
+  "source_frame_count": 82,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

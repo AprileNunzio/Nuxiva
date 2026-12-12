@@ -1,0 +1,32 @@
+{
+  "id": "065bb3ef-261e-467f-83fe-f5b1c581c8d6",
+  "action_key": "gesti.salutare.salutare_con_la_mano_in_piedi.065bb3ef-261e-467f-83fe-f5b1c581c8d6",
+  "character": "shared",
+  "category": "gesti/salutare",
+  "file": "gesti/salutare/salutare_con_la_mano_in_piedi__065bb3ef.fbx",
+  "sha256": "d4ba10b368df222bc1c29efd7e0314fbffd6dda8b1dd7d5059f426d69ee45e30",
+  "bytes": 979808,
+  "display_name_it": "salutare con la mano in piedi",
+  "original_name": "Standing Torch Burn Webs",
+  "source_description_en": "Waving Torch Back And Forth",
+  "description_it": "Gesto di saluto. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 5.57,
+  "source_frame_count": 167,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

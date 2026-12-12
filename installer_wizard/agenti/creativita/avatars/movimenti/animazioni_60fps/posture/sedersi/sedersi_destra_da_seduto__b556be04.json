@@ -1,0 +1,37 @@
+{
+  "id": "b556be04-9f5c-4008-a419-c600e689a695",
+  "action_key": "posture.sedersi.sedersi_destra_da_seduto.b556be04-9f5c-4008-a419-c600e689a695",
+  "character": "shared",
+  "category": "posture/sedersi",
+  "file": "posture/sedersi/sedersi_destra_da_seduto__b556be04.fbx",
+  "sha256": "7372640ffc004104c2d9ec69981ae4f28309cbdc30a1175c0204af0b72467304",
+  "bytes": 267824,
+  "display_name_it": "sedersi destra da seduto",
+  "original_name": "Male Sitting Pose",
+  "source_description_en": "Reclined, Right Leg Crossed, Hands Behind Head",
+  "description_it": "Posizione seduta o transizione per sedersi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "pose/altre_pose"
+  ],
+  "tags": [
+    "destra",
+    "seduto"
+  ],
+  "loopable": false,
+  "duration_seconds": 0,
+  "source_frame_count": 0,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

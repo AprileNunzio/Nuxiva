@@ -1,0 +1,35 @@
+{
+  "id": "0635e50a-9988-4d8e-9d85-1db01c9c342c",
+  "action_key": "da_verificare.non_classificate.standing_torch_melee_attack_01_sinistra_destra_in_piedi.0635e50a-9988-4d8e-9d85-1db01c9c342c",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/standing_torch_melee_attack_01_sinistra_destra_in_piedi__0635e50a.fbx",
+  "sha256": "1eafe29bc432853e88283a948b74adf7aed390ba4ca268c9c112d9199478ae95",
+  "bytes": 639200,
+  "display_name_it": "standing torch melee attack 01 sinistra destra in piedi",
+  "original_name": "Standing Torch Melee Attack 01",
+  "source_description_en": "Left To Right Attack With Torch",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [
+    "sinistra",
+    "destra"
+  ],
+  "loopable": true,
+  "duration_seconds": 2,
+  "source_frame_count": 60,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "c9c921db-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.shoulder_rubbing.c9c921db-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/shoulder_rubbing__c9c921db.fbx",
+  "sha256": "c3b64ce1e727395e781f11996a8411ecb64514c517882bc2e42d35e9e31b04f5",
+  "bytes": 1223936,
+  "display_name_it": "shoulder rubbing",
+  "original_name": "Shoulder Rubbing",
+  "source_description_en": "Rubbing A Shoulder",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 5.8,
+  "source_frame_count": 174,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

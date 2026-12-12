@@ -1,0 +1,32 @@
+{
+  "id": "c9cda90f-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.camminare.camminare.c9cda90f-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/camminare",
+  "file": "locomozione/camminare/camminare__c9cda90f.fbx",
+  "sha256": "35163795f09efc25b93a86d76a73fb46d78e0cdb1293b55be83560ffdec390ad",
+  "bytes": 418688,
+  "display_name_it": "camminare",
+  "original_name": "Wheelbarrow Walk",
+  "source_description_en": "Walking With A Full Wheelbarrow",
+  "description_it": "Camminata o spostamento a passi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 0.97,
+  "source_frame_count": 29,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

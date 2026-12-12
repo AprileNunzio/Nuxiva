@@ -1,0 +1,35 @@
+{
+  "id": "c9c878a5-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.prone_forward_avanti.c9c878a5-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/prone_forward_avanti__c9c878a5.fbx",
+  "sha256": "e6b525576b914df866283d39a248d49895db55d6104a33ff2a85fd50ff910d5c",
+  "bytes": 676944,
+  "display_name_it": "prone forward avanti",
+  "original_name": "Prone Forward",
+  "source_description_en": "Moving Forward While In Prone Position",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [
+    "avanti",
+    "seduto"
+  ],
+  "loopable": true,
+  "duration_seconds": 3.33,
+  "source_frame_count": 100,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

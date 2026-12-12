@@ -1,0 +1,32 @@
+{
+  "id": "c9c693bf-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "gesti.indicare.indicare.c9c693bf-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "gesti/indicare",
+  "file": "gesti/indicare/indicare__c9c693bf.fbx",
+  "sha256": "54fe44b3bcb0090d63389eb65416aed161a1f39597449799c610b622205d5833",
+  "bytes": 793696,
+  "display_name_it": "indicare",
+  "original_name": "Pointing",
+  "source_description_en": "Pointing Behind With Thumb",
+  "description_it": "Gesto di indicazione. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 3.57,
+  "source_frame_count": 107,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

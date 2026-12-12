@@ -1,0 +1,34 @@
+{
+  "id": "c9c6e910-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "danza.salsa.ballare_salsa.c9c6e910-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "danza/salsa",
+  "file": "danza/salsa/ballare_salsa__c9c6e910.fbx",
+  "sha256": "7c7e134da1cc2d16391183340836be3c05551fd1cec8d6f0cc93506b9e60b26f",
+  "bytes": 1794864,
+  "display_name_it": "ballare salsa",
+  "original_name": "Salsa Dancing",
+  "source_description_en": "Salsa Dance Variation Five",
+  "description_it": "Passo di salsa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "danza/altri_stili"
+  ],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 11.97,
+  "source_frame_count": 359,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

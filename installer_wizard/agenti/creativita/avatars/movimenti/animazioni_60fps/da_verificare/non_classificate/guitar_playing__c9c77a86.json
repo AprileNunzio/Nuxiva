@@ -1,0 +1,32 @@
+{
+  "id": "c9c77a86-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.guitar_playing.c9c77a86-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/guitar_playing__c9c77a86.fbx",
+  "sha256": "ad6435942723f790e08d2c662d2f0ef64f5289c662b186e58c8cdd37e4c2f843",
+  "bytes": 989552,
+  "display_name_it": "guitar playing",
+  "original_name": "Guitar Playing",
+  "source_description_en": "Playing A Guitar",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 5.67,
+  "source_frame_count": 170,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "c9c91c6e-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.acknowledging.c9c91c6e-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/acknowledging__c9c91c6e.fbx",
+  "sha256": "9357e0efcb84ebba0fa29371b4f04ff1492374bc78edcc4d97341f2f9c3a0d76",
+  "bytes": 696784,
+  "display_name_it": "acknowledging",
+  "original_name": "Acknowledging",
+  "source_description_en": "Acknowledging Gesture",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 1.9,
+  "source_frame_count": 57,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

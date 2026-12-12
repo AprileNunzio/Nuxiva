@@ -1,0 +1,37 @@
+{
+  "id": "56367d81-f361-4958-b721-a2e5dbd79ece",
+  "action_key": "locomozione.camminare.camminare_avanti_sinistra_90_gradi.56367d81-f361-4958-b721-a2e5dbd79ece",
+  "character": "shared",
+  "category": "locomozione/camminare",
+  "file": "locomozione/camminare/camminare_avanti_sinistra_90_gradi__56367d81.fbx",
+  "sha256": "5d6bab19909bb4c74a56c6bbb27f728097ce8b9e1621beb08c05ee0c4bbe59e8",
+  "bytes": 681984,
+  "display_name_it": "camminare avanti sinistra 90 gradi",
+  "original_name": "Catwalk Walk Forward Arc 90L",
+  "source_description_en": "Male Walk Forward Turning Left 90 In An Arc",
+  "description_it": "Camminata o spostamento a passi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "locomozione/ruotare"
+  ],
+  "tags": [
+    "sinistra",
+    "avanti"
+  ],
+  "loopable": true,
+  "duration_seconds": 2.37,
+  "source_frame_count": 71,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

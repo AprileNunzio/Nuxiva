@@ -1,0 +1,32 @@
+{
+  "id": "123cd592-6ad3-4ecc-9199-d4179124fa01",
+  "action_key": "attesa.idle.attendere_in_piedi.123cd592-6ad3-4ecc-9199-d4179124fa01",
+  "character": "shared",
+  "category": "attesa/idle",
+  "file": "attesa/idle/attendere_in_piedi__123cd592.fbx",
+  "sha256": "f5fe2a63814c5b84148540fef510ad08dccb3674898f8c18a034e7640c852249",
+  "bytes": 717840,
+  "display_name_it": "attendere in piedi",
+  "original_name": "Standing Aim Idle 01",
+  "source_description_en": "Aiming Idle With Bow",
+  "description_it": "Animazione di attesa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 3.73,
+  "source_frame_count": 112,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 1,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

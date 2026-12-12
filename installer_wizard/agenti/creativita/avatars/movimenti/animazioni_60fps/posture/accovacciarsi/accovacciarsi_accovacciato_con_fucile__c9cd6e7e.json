@@ -1,0 +1,38 @@
+{
+  "id": "c9cd6e7e-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "posture.accovacciarsi.accovacciarsi_accovacciato_con_fucile.c9cd6e7e-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "posture/accovacciarsi",
+  "file": "posture/accovacciarsi/accovacciarsi_accovacciato_con_fucile__c9cd6e7e.fbx",
+  "sha256": "ee2a36c79939f95da0508fa6d727c328ba42178a8b344f3f72394c71fe39dcc6",
+  "bytes": 683600,
+  "display_name_it": "accovacciarsi accovacciato con fucile",
+  "original_name": "Rifle Crouch Idle To Walk",
+  "source_description_en": "Rifle Crouch Idle To Crouch Walk",
+  "description_it": "Posizione accovacciata o in ginocchio. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "locomozione/camminare",
+    "attesa/idle"
+  ],
+  "tags": [
+    "fucile",
+    "accovacciato"
+  ],
+  "loopable": false,
+  "duration_seconds": 2.43,
+  "source_frame_count": 73,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

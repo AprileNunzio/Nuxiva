@@ -1,0 +1,34 @@
+{
+  "id": "024f56e2-6fc2-475a-b051-b9bebcf272f2",
+  "action_key": "locomozione.camminare.camminare_avanti.024f56e2-6fc2-475a-b051-b9bebcf272f2",
+  "character": "shared",
+  "category": "locomozione/camminare",
+  "file": "locomozione/camminare/camminare_avanti__024f56e2.fbx",
+  "sha256": "e0022131e9c8ff404a780c3e64fe00edba08a50499eda5974233dfaab97e81c4",
+  "bytes": 519136,
+  "display_name_it": "camminare avanti",
+  "original_name": "Catwalk Walk Forward 02",
+  "source_description_en": "Male Walk Forward 02",
+  "description_it": "Camminata o spostamento a passi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "avanti"
+  ],
+  "loopable": true,
+  "duration_seconds": 1.13,
+  "source_frame_count": 34,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

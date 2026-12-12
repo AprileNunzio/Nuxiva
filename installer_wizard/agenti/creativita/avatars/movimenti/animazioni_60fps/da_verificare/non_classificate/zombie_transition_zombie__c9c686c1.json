@@ -1,0 +1,35 @@
+{
+  "id": "c9c686c1-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.zombie_transition_zombie.c9c686c1-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/zombie_transition_zombie__c9c686c1.fbx",
+  "sha256": "f32498653db251db1b0a4ec6e77f832a01147eceab9a2cf66d51abf1bfce5ace",
+  "bytes": 969296,
+  "display_name_it": "zombie transition zombie",
+  "original_name": "Zombie Transition",
+  "source_description_en": "Zombie Transition Alert To Ready",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [
+    "zombie",
+    "seduto"
+  ],
+  "loopable": false,
+  "duration_seconds": 6.67,
+  "source_frame_count": 200,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

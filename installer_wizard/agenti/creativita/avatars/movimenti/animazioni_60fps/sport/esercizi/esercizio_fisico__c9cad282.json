@@ -1,0 +1,34 @@
+{
+  "id": "c9cad282-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "sport.esercizi.esercizio_fisico.c9cad282-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "sport/esercizi",
+  "file": "sport/esercizi/esercizio_fisico__c9cad282.fbx",
+  "sha256": "e935623623936c37441834f95824d53a2b5f198dec57924029f22ec63937e8f9",
+  "bytes": 694272,
+  "display_name_it": "esercizio fisico",
+  "original_name": "Burpee End",
+  "source_description_en": "End Burpee Workout To Fitness Idle",
+  "description_it": "Esercizio fisico. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "attesa/idle"
+  ],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 2.43,
+  "source_frame_count": 73,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

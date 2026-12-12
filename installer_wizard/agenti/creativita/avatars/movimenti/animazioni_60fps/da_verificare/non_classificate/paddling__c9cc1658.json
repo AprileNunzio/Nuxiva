@@ -1,0 +1,32 @@
+{
+  "id": "c9cc1658-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.paddling.c9cc1658-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/paddling__c9cc1658.fbx",
+  "sha256": "030b9b0f5a500a0743a8e804f1f45dd3fac7a473967b24e0831c4915f3a9abc2",
+  "bytes": 1262928,
+  "display_name_it": "paddling",
+  "original_name": "Paddling",
+  "source_description_en": "Paddling A Single Oar Canoe",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 7.23,
+  "source_frame_count": 217,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

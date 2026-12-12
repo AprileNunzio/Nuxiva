@@ -1,0 +1,34 @@
+{
+  "id": "c9c8939f-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.armi_da_fuoco.usare_arma_da_fuoco_ricaricare_in_piedi_con_fucile.c9c8939f-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/armi_da_fuoco",
+  "file": "combattimento/armi_da_fuoco/usare_arma_da_fuoco_ricaricare_in_piedi_con_fucile__c9c8939f.fbx",
+  "sha256": "c97985005f0b1ac15e9988a5affa307c27ca166a8b142b728f87b3c5e328a1e6",
+  "bytes": 842688,
+  "display_name_it": "usare arma da fuoco ricaricare in piedi con fucile",
+  "original_name": "Reloading",
+  "source_description_en": "Reloading Rifle While Standing",
+  "description_it": "Uso di armi da fuoco. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "fucile"
+  ],
+  "loopable": true,
+  "duration_seconds": 6.4,
+  "source_frame_count": 192,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

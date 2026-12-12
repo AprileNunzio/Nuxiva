@@ -41,6 +41,18 @@
       "label": "Colore dell'ologramma",
       "type": "color",
       "default": "#29e0ff"
+    },
+    {
+      "key": "NUXIVA_AVATAR_MOVEMENTS",
+      "label": "Libreria di movimenti 3D (auto si adatta alla memoria del dispositivo)",
+      "type": "select",
+      "options": [
+        "auto",
+        "light",
+        "standard",
+        "full"
+      ],
+      "default": "auto"
     }
   ]
 }

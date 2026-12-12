@@ -1,0 +1,32 @@
+{
+  "id": "c9cd93a9-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.pain_gesture.c9cd93a9-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/pain_gesture__c9cd93a9.fbx",
+  "sha256": "40a89396f458d8424872d70f3b4c6cca4fdbcd1b520c656d32a1d2b673e0e3d4",
+  "bytes": 624608,
+  "display_name_it": "pain gesture",
+  "original_name": "Pain Gesture",
+  "source_description_en": "Sporty Granny Back Pain Gesture",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 1.77,
+  "source_frame_count": 53,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

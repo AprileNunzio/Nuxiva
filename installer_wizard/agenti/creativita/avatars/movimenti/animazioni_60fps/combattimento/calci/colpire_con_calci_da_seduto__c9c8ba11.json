@@ -1,0 +1,36 @@
+{
+  "id": "c9c8ba11-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.calci.colpire_con_calci_da_seduto.c9c8ba11-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/calci",
+  "file": "combattimento/calci/colpire_con_calci_da_seduto__c9c8ba11.fbx",
+  "sha256": "2a0fc349a12b55466b6029c461d5ea1b2f80ac03bcc58b091d05e63311ce74c0",
+  "bytes": 573136,
+  "display_name_it": "colpire con calci da seduto",
+  "original_name": "Kicking Out",
+  "source_description_en": "Kicking While Sitting On Ground",
+  "description_it": "Attacco con calci. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "posture/sedersi"
+  ],
+  "tags": [
+    "seduto"
+  ],
+  "loopable": true,
+  "duration_seconds": 1.6,
+  "source_frame_count": 48,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

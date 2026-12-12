@@ -1,0 +1,37 @@
+{
+  "id": "450813fa-bfde-4176-83e5-fd02b3ca188a",
+  "action_key": "posture.accovacciarsi.accovacciarsi_accovacciato.450813fa-bfde-4176-83e5-fd02b3ca188a",
+  "character": "shared",
+  "category": "posture/accovacciarsi",
+  "file": "posture/accovacciarsi/accovacciarsi_accovacciato__450813fa.fbx",
+  "sha256": "38e0ec08304600005ea95c0788ac49b391a75d5c62226d51b7d7df98118aa302",
+  "bytes": 1002848,
+  "display_name_it": "accovacciarsi accovacciato",
+  "original_name": "Crouch Idle 03 Looking Over",
+  "source_description_en": "Crouching Looking Over Object With Bow",
+  "description_it": "Posizione accovacciata o in ginocchio. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "attesa/guardarsi_intorno",
+    "attesa/idle"
+  ],
+  "tags": [
+    "accovacciato"
+  ],
+  "loopable": true,
+  "duration_seconds": 5.5,
+  "source_frame_count": 165,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

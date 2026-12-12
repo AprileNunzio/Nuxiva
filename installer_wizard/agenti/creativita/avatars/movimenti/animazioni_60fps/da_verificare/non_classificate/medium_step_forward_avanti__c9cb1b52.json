@@ -1,0 +1,34 @@
+{
+  "id": "c9cb1b52-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.medium_step_forward_avanti.c9cb1b52-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/medium_step_forward_avanti__c9cb1b52.fbx",
+  "sha256": "681112095ce204e8f0c691fbef65af0021f247b4f04791fec32577a4822d9833",
+  "bytes": 410592,
+  "display_name_it": "medium step forward avanti",
+  "original_name": "Medium Step Forward",
+  "source_description_en": "Medium Boxing Step Forward",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [
+    "avanti"
+  ],
+  "loopable": true,
+  "duration_seconds": 0.9,
+  "source_frame_count": 27,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

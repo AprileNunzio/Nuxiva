@@ -1,0 +1,35 @@
+{
+  "id": "c9cc2f59-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "reazioni.colpi_subiti.reagire_a_un_colpo.c9cc2f59-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "reazioni/colpi_subiti",
+  "file": "reazioni/colpi_subiti/reagire_a_un_colpo__c9cc2f59.fbx",
+  "sha256": "ce3e178e295dfaad85cc5089e976236085cbdc1b1823af3deabb48a3d22f31a7",
+  "bytes": 579616,
+  "display_name_it": "reagire a un colpo",
+  "original_name": "Receive",
+  "source_description_en": "Soccer Idle Chest Receive",
+  "description_it": "Reazione a un colpo o a un evento. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "sport/calcio",
+    "attesa/idle"
+  ],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 1.17,
+  "source_frame_count": 35,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

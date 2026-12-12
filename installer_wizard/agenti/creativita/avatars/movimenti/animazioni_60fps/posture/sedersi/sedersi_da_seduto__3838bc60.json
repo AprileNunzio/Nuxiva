@@ -1,0 +1,36 @@
+{
+  "id": "3838bc60-16cc-4871-98c1-63a2aee41e27",
+  "action_key": "posture.sedersi.sedersi_da_seduto.3838bc60-16cc-4871-98c1-63a2aee41e27",
+  "character": "shared",
+  "category": "posture/sedersi",
+  "file": "posture/sedersi/sedersi_da_seduto__3838bc60.fbx",
+  "sha256": "3b843c737788ca26d5b3a0c5d435a5083fdb4a083915e4eb34115343fe9cf77b",
+  "bytes": 267824,
+  "display_name_it": "sedersi da seduto",
+  "original_name": "Male Sitting Pose",
+  "source_description_en": "Reclined, Facepalm",
+  "description_it": "Posizione seduta o transizione per sedersi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "pose/altre_pose"
+  ],
+  "tags": [
+    "seduto"
+  ],
+  "loopable": false,
+  "duration_seconds": 0,
+  "source_frame_count": 0,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

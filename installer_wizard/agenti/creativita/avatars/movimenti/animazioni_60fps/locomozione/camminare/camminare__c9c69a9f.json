@@ -1,0 +1,32 @@
+{
+  "id": "c9c69a9f-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.camminare.camminare.c9c69a9f-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/camminare",
+  "file": "locomozione/camminare/camminare__c9c69a9f.fbx",
+  "sha256": "ae49633b0db1242c37a312248d32a7018aa723b22cf4fad2d52e97bdbcdca6f2",
+  "bytes": 416000,
+  "display_name_it": "camminare",
+  "original_name": "Scary Clown Walk",
+  "source_description_en": "Scary Clown Walking And Aiming",
+  "description_it": "Camminata o spostamento a passi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 0.93,
+  "source_frame_count": 28,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

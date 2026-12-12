@@ -1,0 +1,36 @@
+{
+  "id": "c9c8335e-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "posture.alzarsi.alzarsi_da_seduto_in_piedi.c9c8335e-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "posture/alzarsi",
+  "file": "posture/alzarsi/alzarsi_da_seduto_in_piedi__c9c8335e.fbx",
+  "sha256": "4cdff1ffcb909e01c0af09eec88de8c4468d9b5026010c53793ac7be65195f2e",
+  "bytes": 1155776,
+  "display_name_it": "alzarsi da seduto in piedi",
+  "original_name": "Standing Up",
+  "source_description_en": "Sitting To Standing",
+  "description_it": "Passaggio alla posizione eretta. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "posture/sedersi"
+  ],
+  "tags": [
+    "seduto"
+  ],
+  "loopable": false,
+  "duration_seconds": 6.07,
+  "source_frame_count": 182,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

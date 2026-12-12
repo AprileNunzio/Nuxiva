@@ -1,0 +1,34 @@
+{
+  "id": "c9cc1dea-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "danza.hip_hop.danza_hip_hop_breakdance.c9cc1dea-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "danza/hip_hop",
+  "file": "danza/hip_hop/danza_hip_hop_breakdance__c9cc1dea.fbx",
+  "sha256": "6d7a3c90d5dab4df3a90549968a2bcdf3b76518c8384c106e1cfdfb90a6ca7e9",
+  "bytes": 1584320,
+  "display_name_it": "danza hip hop breakdance",
+  "original_name": "Breakdance Ending 2",
+  "source_description_en": "Breakdance Finishing Combo Var 2",
+  "description_it": "Passo di danza hip hop. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "danza/altri_stili"
+  ],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 8.03,
+  "source_frame_count": 241,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

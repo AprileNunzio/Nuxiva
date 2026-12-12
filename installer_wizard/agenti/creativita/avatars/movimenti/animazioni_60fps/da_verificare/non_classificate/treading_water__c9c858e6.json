@@ -1,0 +1,32 @@
+{
+  "id": "c9c858e6-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.treading_water.c9c858e6-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/treading_water__c9c858e6.fbx",
+  "sha256": "eb0a1dd9ad3c7f09780be2ebebb6ce3ea117ce8500ac609efe9f83910dcb42d8",
+  "bytes": 726880,
+  "display_name_it": "treading water",
+  "original_name": "Treading Water",
+  "source_description_en": "Floating",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 2.17,
+  "source_frame_count": 65,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

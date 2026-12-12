@@ -1,0 +1,35 @@
+{
+  "id": "c9c6a383-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.armi_da_fuoco.usare_arma_da_fuoco_in_ginocchio.c9c6a383-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/armi_da_fuoco",
+  "file": "combattimento/armi_da_fuoco/usare_arma_da_fuoco_in_ginocchio__c9c6a383.fbx",
+  "sha256": "c54ca8cc63c019402421912becda5d3cac095b23837da024c61e6e807d956a50",
+  "bytes": 1551392,
+  "display_name_it": "usare arma da fuoco in ginocchio",
+  "original_name": "Grenade Throw",
+  "source_description_en": "Throwing A Grenade While Kneeling Pulling Pin With Teeth",
+  "description_it": "Uso di armi da fuoco. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "interazioni/oggetti",
+    "posture/accovacciarsi"
+  ],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 8.13,
+  "source_frame_count": 244,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

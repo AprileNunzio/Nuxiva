@@ -1,0 +1,37 @@
+{
+  "id": "f7d02af6-a8e6-4423-9c2e-f02c96e0a652",
+  "action_key": "locomozione.camminare.camminare_destra_accovacciato.f7d02af6-a8e6-4423-9c2e-f02c96e0a652",
+  "character": "shared",
+  "category": "locomozione/camminare",
+  "file": "locomozione/camminare/camminare_destra_accovacciato__f7d02af6.fbx",
+  "sha256": "23f07adf5484b26704b9264bbfc697895fc1380e4e83177e82fef3e76bd12bfe",
+  "bytes": 472688,
+  "display_name_it": "camminare destra accovacciato",
+  "original_name": "Crouch Walk Right",
+  "source_description_en": "Walking Right With Bow",
+  "description_it": "Camminata o spostamento a passi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "posture/accovacciarsi"
+  ],
+  "tags": [
+    "destra",
+    "accovacciato"
+  ],
+  "loopable": true,
+  "duration_seconds": 1.07,
+  "source_frame_count": 32,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

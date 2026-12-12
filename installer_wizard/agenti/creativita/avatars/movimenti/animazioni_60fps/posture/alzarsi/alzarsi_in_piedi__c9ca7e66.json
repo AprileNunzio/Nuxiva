@@ -1,0 +1,32 @@
+{
+  "id": "c9ca7e66-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "posture.alzarsi.alzarsi_in_piedi.c9ca7e66-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "posture/alzarsi",
+  "file": "posture/alzarsi/alzarsi_in_piedi__c9ca7e66.fbx",
+  "sha256": "9efaf41e41c5daaf237eba0502739740ae15e594608d7cc990b2f7b9a18bcde1",
+  "bytes": 719760,
+  "display_name_it": "alzarsi in piedi",
+  "original_name": "Kip Up",
+  "source_description_en": "Male Kip Up To Standing",
+  "description_it": "Passaggio alla posizione eretta. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 2,
+  "source_frame_count": 60,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

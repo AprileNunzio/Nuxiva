@@ -1,0 +1,35 @@
+{
+  "id": "c9cca162-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.calci.colpire_con_calci_in_piedi.c9cca162-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/calci",
+  "file": "combattimento/calci/colpire_con_calci_in_piedi__c9cca162.fbx",
+  "sha256": "86044134c73a584e22d86bc035dfa98b50960c91c8b3bfe236d1ad0536e33c83",
+  "bytes": 836336,
+  "display_name_it": "colpire con calci in piedi",
+  "original_name": "Kick To The Groin",
+  "source_description_en": "Receive A Kick To The Groin To Standing",
+  "description_it": "Attacco con calci. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "reazioni/colpi_subiti",
+    "posture/alzarsi"
+  ],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 3.27,
+  "source_frame_count": 98,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

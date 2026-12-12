@@ -1,0 +1,37 @@
+{
+  "id": "25c19dfb-999a-44dc-9140-b11a6c646226",
+  "action_key": "posture.sedersi.sedersi_sinistra_da_seduto.25c19dfb-999a-44dc-9140-b11a6c646226",
+  "character": "shared",
+  "category": "posture/sedersi",
+  "file": "posture/sedersi/sedersi_sinistra_da_seduto__25c19dfb.fbx",
+  "sha256": "c8e941a73af778550824fd77eb9fce43a93f6eb4a334d389cd2425a7a08168f0",
+  "bytes": 267824,
+  "display_name_it": "sedersi sinistra da seduto",
+  "original_name": "Female Sitting Pose",
+  "source_description_en": "Arms Holding Left Knee, Reclining",
+  "description_it": "Posizione seduta o transizione per sedersi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "pose/altre_pose"
+  ],
+  "tags": [
+    "sinistra",
+    "seduto"
+  ],
+  "loopable": false,
+  "duration_seconds": 0,
+  "source_frame_count": 0,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

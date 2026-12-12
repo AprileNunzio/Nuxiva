@@ -1,0 +1,36 @@
+{
+  "id": "c7d5ec2b-c398-4cbd-8440-352c51488ce6",
+  "action_key": "pose.altre_pose.posa_avanti.c7d5ec2b-c398-4cbd-8440-352c51488ce6",
+  "character": "shared",
+  "category": "pose/altre_pose",
+  "file": "pose/altre_pose/posa_avanti__c7d5ec2b.fbx",
+  "sha256": "07691df9a8868b415e9518d8f2d57aec1674ee615bcf2adf338522ae2676e9ac",
+  "bytes": 267824,
+  "display_name_it": "posa avanti",
+  "original_name": "Male Locomotion Pose",
+  "source_description_en": "Running Forward",
+  "description_it": "Posa del corpo. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "locomozione/correre"
+  ],
+  "tags": [
+    "avanti"
+  ],
+  "loopable": false,
+  "duration_seconds": 0,
+  "source_frame_count": 0,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

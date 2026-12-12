@@ -1,0 +1,32 @@
+{
+  "id": "d3a09098-c43e-49e7-85f3-fcc86760517a",
+  "action_key": "combattimento.magia.lanciare_magia_in_piedi.d3a09098-c43e-49e7-85f3-fcc86760517a",
+  "character": "shared",
+  "category": "combattimento/magia",
+  "file": "combattimento/magia/lanciare_magia_in_piedi__d3a09098.fbx",
+  "sha256": "0230d67a73b7e1e1e2eb10354ac8851b7687d4c7ee4be3ec3b5ab31564f7763a",
+  "bytes": 741216,
+  "display_name_it": "lanciare magia in piedi",
+  "original_name": "Standing 2H Magic Attack 01",
+  "source_description_en": "Two Handed Casting Spell Fowards",
+  "description_it": "Azione con magia. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 2.7,
+  "source_frame_count": 81,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

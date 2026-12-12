@@ -1,0 +1,36 @@
+{
+  "id": "c9c7438e-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "danza.hip_hop.danza_hip_hop_moonwalk.c9c7438e-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "danza/hip_hop",
+  "file": "danza/hip_hop/danza_hip_hop_moonwalk__c9c7438e.fbx",
+  "sha256": "8553776af3f892dddead75be81b954b4590ed2cbdf829b83ae937743f874eb7d",
+  "bytes": 2996080,
+  "display_name_it": "danza hip hop moonwalk",
+  "original_name": "Hip Hop Dancing",
+  "source_description_en": "Hip Hop Dance Moonwalk",
+  "description_it": "Passo di danza hip hop. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "danza/altri_stili",
+    "locomozione/saltare",
+    "locomozione/camminare"
+  ],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 17.23,
+  "source_frame_count": 517,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

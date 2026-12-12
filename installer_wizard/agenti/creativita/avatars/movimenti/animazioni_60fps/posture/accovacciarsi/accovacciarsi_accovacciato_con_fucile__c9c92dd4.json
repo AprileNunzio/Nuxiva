@@ -1,0 +1,37 @@
+{
+  "id": "c9c92dd4-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "posture.accovacciarsi.accovacciarsi_accovacciato_con_fucile.c9c92dd4-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "posture/accovacciarsi",
+  "file": "posture/accovacciarsi/accovacciarsi_accovacciato_con_fucile__c9c92dd4.fbx",
+  "sha256": "6f7d840163c1831e0ff3c3a01f67981f163ddd3759fff324cefa73084a5698ac",
+  "bytes": 734592,
+  "display_name_it": "accovacciarsi accovacciato con fucile",
+  "original_name": "Crouch Stop Walking",
+  "source_description_en": "Stops Crouched Walking While Aiming Rifle",
+  "description_it": "Posizione accovacciata o in ginocchio. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "locomozione/camminare"
+  ],
+  "tags": [
+    "fucile",
+    "accovacciato"
+  ],
+  "loopable": false,
+  "duration_seconds": 4.17,
+  "source_frame_count": 125,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

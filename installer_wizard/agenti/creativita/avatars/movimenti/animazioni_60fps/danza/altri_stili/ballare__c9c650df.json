@@ -1,0 +1,32 @@
+{
+  "id": "c9c650df-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "danza.altri_stili.ballare.c9c650df-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "danza/altri_stili",
+  "file": "danza/altri_stili/ballare__c9c650df.fbx",
+  "sha256": "f0dba0377e2b34f9b5534573963cf1fb91681d883c4629f1a0826bab5c472c34",
+  "bytes": 1144272,
+  "display_name_it": "ballare",
+  "original_name": "Dancing",
+  "source_description_en": "Female \"African Noodle\" Dance",
+  "description_it": "Movimento di danza. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 8.07,
+  "source_frame_count": 242,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

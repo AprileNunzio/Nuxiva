@@ -1,0 +1,32 @@
+{
+  "id": "c9cda83e-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "attesa.idle.attendere.c9cda83e-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "attesa/idle",
+  "file": "attesa/idle/attendere__c9cda83e.fbx",
+  "sha256": "5358a4576221872f00b63dd3b3da111d3b53a883104c333df40284d5c94ad2ce",
+  "bytes": 495376,
+  "display_name_it": "attendere",
+  "original_name": "Wheelbarrow Idle",
+  "source_description_en": "Holding A Full Wheelbarrow Idle",
+  "description_it": "Animazione di attesa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 1.5,
+  "source_frame_count": 45,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 1,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

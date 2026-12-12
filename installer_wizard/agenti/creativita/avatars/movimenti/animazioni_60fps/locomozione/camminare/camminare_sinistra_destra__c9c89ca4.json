@@ -1,0 +1,35 @@
+{
+  "id": "c9c89ca4-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.camminare.camminare_sinistra_destra.c9c89ca4-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/camminare",
+  "file": "locomozione/camminare/camminare_sinistra_destra__c9c89ca4.fbx",
+  "sha256": "0906bbc80f01303f60451caf248d3c82bd50a14fb75f8ede6d25b844054ca7f0",
+  "bytes": 455632,
+  "display_name_it": "camminare sinistra destra",
+  "original_name": "Strafing",
+  "source_description_en": "Left Upright Strafe Walk To Stop",
+  "description_it": "Camminata o spostamento a passi. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "sinistra",
+    "destra"
+  ],
+  "loopable": false,
+  "duration_seconds": 1.07,
+  "source_frame_count": 32,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

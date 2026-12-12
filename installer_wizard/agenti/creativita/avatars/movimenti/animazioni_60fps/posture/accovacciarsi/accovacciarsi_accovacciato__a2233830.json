@@ -1,0 +1,36 @@
+{
+  "id": "a2233830-8472-4575-b736-3fdd9d309b14",
+  "action_key": "posture.accovacciarsi.accovacciarsi_accovacciato.a2233830-8472-4575-b736-3fdd9d309b14",
+  "character": "shared",
+  "category": "posture/accovacciarsi",
+  "file": "posture/accovacciarsi/accovacciarsi_accovacciato__a2233830.fbx",
+  "sha256": "a6d2c2693703bb6ac53d48f108f9b83f8a42890ec2c543d78cc93a4c7a5a7d4e",
+  "bytes": 1148896,
+  "display_name_it": "accovacciarsi accovacciato",
+  "original_name": "Crouch Idle 01",
+  "source_description_en": "Crouching With Bow",
+  "description_it": "Posizione accovacciata o in ginocchio. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "attesa/idle"
+  ],
+  "tags": [
+    "accovacciato"
+  ],
+  "loopable": true,
+  "duration_seconds": 6.67,
+  "source_frame_count": 200,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

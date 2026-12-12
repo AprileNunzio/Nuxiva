@@ -1,0 +1,35 @@
+{
+  "id": "c9ce89ec-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.ruotare.ruotare_sinistra_con_fucile_90_gradi.c9ce89ec-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/ruotare",
+  "file": "locomozione/ruotare/ruotare_sinistra_con_fucile_90_gradi__c9ce89ec.fbx",
+  "sha256": "99d02c7d8b3adeee1a2d3a7ba812cfd5b232abfc0a9c4fd8bf34b6f610062187",
+  "bytes": 421392,
+  "display_name_it": "ruotare sinistra con fucile 90 gradi",
+  "original_name": "Turn 90 Left",
+  "source_description_en": "Rifle Turn 90 Left",
+  "description_it": "Rotazione o cambio di direzione. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "sinistra",
+    "fucile"
+  ],
+  "loopable": true,
+  "duration_seconds": 0.97,
+  "source_frame_count": 29,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

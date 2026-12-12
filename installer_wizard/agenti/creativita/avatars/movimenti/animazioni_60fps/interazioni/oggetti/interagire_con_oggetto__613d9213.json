@@ -1,0 +1,32 @@
+{
+  "id": "613d9213-012b-4808-b40a-68b98c4a0983",
+  "action_key": "interazioni.oggetti.interagire_con_oggetto.613d9213-012b-4808-b40a-68b98c4a0983",
+  "character": "shared",
+  "category": "interazioni/oggetti",
+  "file": "interazioni/oggetti/interagire_con_oggetto__613d9213.fbx",
+  "sha256": "d77407339423d56211087846e06aa907ee6a4c33fd87dd235104d870fd764b50",
+  "bytes": 1013408,
+  "display_name_it": "interagire con oggetto",
+  "original_name": "Unarmed Grab Torch From Wall",
+  "source_description_en": "Picking Up Torch From Wall",
+  "description_it": "Interazione con un oggetto. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 4.57,
+  "source_frame_count": 137,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

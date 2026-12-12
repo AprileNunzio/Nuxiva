@@ -1,0 +1,32 @@
+{
+  "id": "c9cd45ea-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "sport.baseball.baseball.c9cd45ea-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "sport/baseball",
+  "file": "sport/baseball/baseball__c9cd45ea.fbx",
+  "sha256": "a8253bdb81631651c9d3037a89e37d13dcd2c47183e5aa5e92791109d1827479",
+  "bytes": 703824,
+  "display_name_it": "baseball",
+  "original_name": "Baseball Bunt",
+  "source_description_en": "Baseball Bunt Swing",
+  "description_it": "Azione di baseball. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 1.93,
+  "source_frame_count": 58,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

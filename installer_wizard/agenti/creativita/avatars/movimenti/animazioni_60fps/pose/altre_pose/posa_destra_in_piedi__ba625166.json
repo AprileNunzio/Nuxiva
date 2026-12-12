@@ -1,0 +1,36 @@
+{
+  "id": "ba625166-2370-4260-ae47-0c49e3616309",
+  "action_key": "pose.altre_pose.posa_destra_in_piedi.ba625166-2370-4260-ae47-0c49e3616309",
+  "character": "shared",
+  "category": "pose/altre_pose",
+  "file": "pose/altre_pose/posa_destra_in_piedi__ba625166.fbx",
+  "sha256": "2a327d4a52f56f559c5d54d65e3dab115f5041d070083fe8f0a5222b3d1ded55",
+  "bytes": 268032,
+  "display_name_it": "posa destra in piedi",
+  "original_name": "Female Standing Pose",
+  "source_description_en": "Looking Down To The Right",
+  "description_it": "Posa del corpo. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "attesa/guardarsi_intorno"
+  ],
+  "tags": [
+    "destra"
+  ],
+  "loopable": false,
+  "duration_seconds": 0,
+  "source_frame_count": 0,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

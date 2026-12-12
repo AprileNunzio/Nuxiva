@@ -1,0 +1,32 @@
+{
+  "id": "1fe07cde-9aa2-478b-870e-397601e63507",
+  "action_key": "pose.altre_pose.posa_in_piedi.1fe07cde-9aa2-478b-870e-397601e63507",
+  "character": "shared",
+  "category": "pose/altre_pose",
+  "file": "pose/altre_pose/posa_in_piedi__1fe07cde.fbx",
+  "sha256": "c754a4214fba82f1774e08cc868923f4429873d13e299680bbb902ae43b211b3",
+  "bytes": 267808,
+  "display_name_it": "posa in piedi",
+  "original_name": "Male Standing Pose",
+  "source_description_en": "Legs Crossed, Leaning On Object",
+  "description_it": "Posa del corpo. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 0,
+  "source_frame_count": 0,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

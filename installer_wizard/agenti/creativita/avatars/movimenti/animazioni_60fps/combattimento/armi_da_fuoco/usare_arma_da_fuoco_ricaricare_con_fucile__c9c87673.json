@@ -1,0 +1,34 @@
+{
+  "id": "c9c87673-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.armi_da_fuoco.usare_arma_da_fuoco_ricaricare_con_fucile.c9c87673-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/armi_da_fuoco",
+  "file": "combattimento/armi_da_fuoco/usare_arma_da_fuoco_ricaricare_con_fucile__c9c87673.fbx",
+  "sha256": "a5583523e5b2af77365fe6795520adf097276510cc3eec5affba154c8527069a",
+  "bytes": 1301232,
+  "display_name_it": "usare arma da fuoco ricaricare con fucile",
+  "original_name": "Prone Reloading",
+  "source_description_en": "Reloading Rifle In Prone",
+  "description_it": "Uso di armi da fuoco. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [
+    "fucile"
+  ],
+  "loopable": true,
+  "duration_seconds": 6.33,
+  "source_frame_count": 190,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

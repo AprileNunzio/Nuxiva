@@ -1,0 +1,32 @@
+{
+  "id": "c9c803b5-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.arrampicarsi.arrampicarsi.c9c803b5-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/arrampicarsi",
+  "file": "locomozione/arrampicarsi/arrampicarsi__c9c803b5.fbx",
+  "sha256": "f1dddd3ecd7b6ce0251b94b93e4a698fe54a02e63ba91e7748c80b594c03dc36",
+  "bytes": 829200,
+  "display_name_it": "arrampicarsi",
+  "original_name": "Climbing",
+  "source_description_en": "Pulling Up To A Ledge",
+  "description_it": "Arrampicata. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 6.4,
+  "source_frame_count": 192,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

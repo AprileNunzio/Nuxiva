@@ -1,0 +1,32 @@
+{
+  "id": "c9c79f59-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "da_verificare.non_classificate.roar.c9c79f59-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "da_verificare/non_classificate",
+  "file": "da_verificare/non_classificate/roar__c9c79f59.fbx",
+  "sha256": "7294729990cc373c992eaa9c8ca0eaed05acf5daddeec225eff00f1f0a6ea15b",
+  "bytes": 1162176,
+  "display_name_it": "roar",
+  "original_name": "Roar",
+  "source_description_en": "Belting Out A Load Roar",
+  "description_it": "Azione da classificare. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 6.23,
+  "source_frame_count": 187,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

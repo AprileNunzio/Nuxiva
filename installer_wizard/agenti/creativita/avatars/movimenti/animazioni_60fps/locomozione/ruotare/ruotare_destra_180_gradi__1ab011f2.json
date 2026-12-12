@@ -1,0 +1,37 @@
+{
+  "id": "1ab011f2-96c0-475d-8ef7-e453c95c2fa3",
+  "action_key": "locomozione.ruotare.ruotare_destra_180_gradi.1ab011f2-96c0-475d-8ef7-e453c95c2fa3",
+  "character": "shared",
+  "category": "locomozione/ruotare",
+  "file": "locomozione/ruotare/ruotare_destra_180_gradi__1ab011f2.fbx",
+  "sha256": "bcaf356a6bf71a8c6f9af30682cbffd0313d2111f3780d8dc6477decf8a9123d",
+  "bytes": 741216,
+  "display_name_it": "ruotare destra 180 gradi",
+  "original_name": "Catwalk Twist R To Walk 180",
+  "source_description_en": "Male Twist Right Idle To Walk 180 - Turning Right",
+  "description_it": "Rotazione o cambio di direzione. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "locomozione/camminare",
+    "attesa/idle"
+  ],
+  "tags": [
+    "destra"
+  ],
+  "loopable": false,
+  "duration_seconds": 2.7,
+  "source_frame_count": 81,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

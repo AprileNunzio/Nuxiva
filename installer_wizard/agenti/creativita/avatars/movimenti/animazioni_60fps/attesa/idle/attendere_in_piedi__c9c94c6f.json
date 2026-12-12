@@ -1,0 +1,32 @@
+{
+  "id": "c9c94c6f-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "attesa.idle.attendere_in_piedi.c9c94c6f-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "attesa/idle",
+  "file": "attesa/idle/attendere_in_piedi__c9c94c6f.fbx",
+  "sha256": "0d8884306bcd7a9ae73fb6e3242bb9f76000377f4e5203ccb23e33f906e2628c",
+  "bytes": 1039936,
+  "display_name_it": "attendere in piedi",
+  "original_name": "Mutant Flexing Muscles",
+  "source_description_en": "Mutant Flexing Muscles From Standing Idle",
+  "description_it": "Animazione di attesa. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 4.67,
+  "source_frame_count": 140,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 1,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

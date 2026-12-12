@@ -1,0 +1,32 @@
+{
+  "id": "c9c8f19f-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "gesti.assenso_dissenso.gesto_di_assenso_o_dissenso.c9c8f19f-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "gesti/assenso_dissenso",
+  "file": "gesti/assenso_dissenso/gesto_di_assenso_o_dissenso__c9c8f19f.fbx",
+  "sha256": "3c6aabce4033a01330ec268d81d34da5151b300e71618a547a30203ecdef2609",
+  "bytes": 655840,
+  "display_name_it": "gesto di assenso o dissenso",
+  "original_name": "Dismissing Gesture",
+  "source_description_en": "Dismissing With Back Hand",
+  "description_it": "Gesto di assenso o dissenso. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 2.2,
+  "source_frame_count": 66,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "c9cca0a4-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.calci.colpire_con_calci.c9cca0a4-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/calci",
+  "file": "combattimento/calci/colpire_con_calci__c9cca0a4.fbx",
+  "sha256": "8f9bdb2adc70bf43534a41fa2d5b376cccc7cf99b1bdc5de973c5705c63c6a7b",
+  "bytes": 980608,
+  "display_name_it": "colpire con calci",
+  "original_name": "Kick To The Groin",
+  "source_description_en": "Receive A Kick To The Groin To Falling Down",
+  "description_it": "Attacco con calci. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [
+    "reazioni/colpi_subiti",
+    "locomozione/cadere_rotolare"
+  ],
+  "tags": [],
+  "loopable": false,
+  "duration_seconds": 4.13,
+  "source_frame_count": 124,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

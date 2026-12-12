@@ -1,0 +1,36 @@
+{
+  "id": "c9cc8097-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "combattimento.difesa.difendersi_in_piedi_con_spada.c9cc8097-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "combattimento/difesa",
+  "file": "combattimento/difesa/difendersi_in_piedi_con_spada__c9cc8097.fbx",
+  "sha256": "294faf0499cf91dcf7c8ef895bec40556b9eac69fa9048b2ca53fb98bbee9839",
+  "bytes": 370096,
+  "display_name_it": "difendersi in piedi con spada",
+  "original_name": "Great Sword Blocking",
+  "source_description_en": "Great Sword Standing To Block",
+  "description_it": "Difesa o copertura. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": true,
+  "related_categories": [
+    "interazioni/quotidiane"
+  ],
+  "tags": [
+    "spada"
+  ],
+  "loopable": false,
+  "duration_seconds": 0.5,
+  "source_frame_count": 15,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}

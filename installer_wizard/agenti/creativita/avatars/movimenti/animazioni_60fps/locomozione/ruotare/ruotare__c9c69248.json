@@ -1,0 +1,32 @@
+{
+  "id": "c9c69248-b96c-11e4-a802-0aaa78deedf9",
+  "action_key": "locomozione.ruotare.ruotare.c9c69248-b96c-11e4-a802-0aaa78deedf9",
+  "character": "shared",
+  "category": "locomozione/ruotare",
+  "file": "locomozione/ruotare/ruotare__c9c69248.fbx",
+  "sha256": "dce5a664b0e8d17955a21db031893ae384d7cf3e14c70ad4d0a37435461cc64e",
+  "bytes": 588336,
+  "display_name_it": "ruotare",
+  "original_name": "Female Peek And Aim",
+  "source_description_en": "Female Turnaround Gun Aim",
+  "description_it": "Rotazione o cambio di direzione. Descrizione specifica dei movimenti da verificare sulla clip.",
+  "description_status": "provvisoria_da_metadati",
+  "classification_needs_review": false,
+  "related_categories": [],
+  "tags": [],
+  "loopable": true,
+  "duration_seconds": 2.57,
+  "source_frame_count": 77,
+  "frame_count": null,
+  "export_fps": 60,
+  "suggested_playback_speed": 2,
+  "playback_speed_applied": false,
+  "source_character": "leonard",
+  "compatible_models": [
+    "leonard",
+    "eve"
+  ],
+  "requires_retargeting_for": [
+    "eve"
+  ]
+}
