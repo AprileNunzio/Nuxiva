@@ -1,0 +1,13 @@
+.w-nvr_overview .nv-list, .w-nvr_overview .nv-events { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.w-nvr_overview .nv-events { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(var(--tone), 0.18); }
+.w-nvr_overview .nv-cam { display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 10px; animation: nv-in 0.4s ease-out both; animation-delay: calc(var(--i) * 50ms); }
+.w-nvr_overview .nv-cam b { font-weight: 500; font-size: 13.5px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w-nvr_overview .nv-cam em, .w-nvr_overview .nv-ev em { font-style: normal; font-size: 10.5px; color: var(--text-faint); }
+.w-nvr_overview .nv-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-faint); }
+.w-nvr_overview .nv-dot.on { background: rgb(var(--tone)); box-shadow: 0 0 8px rgba(var(--tone), 0.7); }
+.w-nvr_overview .nv-cam.bad .nv-dot { background: #e5484d; }
+.w-nvr_overview .nv-ev { display: flex; justify-content: space-between; gap: 10px; }
+.w-nvr_overview .nv-ev small { font-size: 12px; color: var(--text-dim); overflow-wrap: anywhere; }
+.w-nvr_overview .nv-free { margin: 10px 0 0; font-size: 11px; color: var(--text-faint); }
+@keyframes nv-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .w-nvr_overview .nv-cam { animation: none; } }

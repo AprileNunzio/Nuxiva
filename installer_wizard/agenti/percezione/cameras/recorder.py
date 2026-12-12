@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import time
 
-from agenti.cameras import enroll, netguard, secret_source
+from agenti.cameras import enroll, netguard, nvr_engine, secret_source
 from agenti.cameras.cameras import CAM_DIR, cameras
 from agenti.cameras.segments import SegmentError, strip_audio, video_args
 from agenti.nvr.archive import archive
@@ -227,7 +227,8 @@ class Recorder:
             try:
                 devices, busy = self._vision()
                 self._enroll_connected_cameras(devices, busy)
-                wanted = {c["id"]: c for c in cameras.items.values() if cameras._recording(c) and not self._busy(c, busy)}
+                native = {r["camera"] for r in nvr_engine.camera_rows()} if nvr_engine.enabled() else set()
+                wanted = {c["id"]: c for c in cameras.items.values() if cameras._recording(c) and c["id"] not in native and not self._busy(c, busy)}
                 self._refresh_audio(wanted)
                 for cid in list(self.procs):
                     rec = self.procs[cid]

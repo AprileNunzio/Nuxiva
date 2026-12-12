@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/nvr_overview",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Caméras",
+    "none": "Aucune caméra",
+    "rec_one": "{{n}} en enregistrement",
+    "rec_other": "{{n}} en enregistrement",
+    "say_rec_one": "J'enregistre {{n}} caméra",
+    "say_rec_other": "J'enregistre {{n}} caméras",
+    "s_rec": "Enregistre",
+    "s_off": "Arrêtée",
+    "free": "Espace libre : {{n}} Go",
+    "simple_title": "Comment vont les caméras ?"
+  }
+}

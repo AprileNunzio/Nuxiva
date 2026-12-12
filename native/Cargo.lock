@@ -2010,6 +2010,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-cam-event"
+version = "5.8.28"
+dependencies = [
+ "nuxiva-bus-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "nuxiva-cam-hwscan"
+version = "5.8.28"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-cam-net"
 version = "5.8.28"
 dependencies = [
@@ -2044,6 +2061,15 @@ dependencies = [
 name = "nuxiva-cam-proto"
 version = "5.8.28"
 dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "nuxiva-cam-record"
+version = "5.8.28"
+dependencies = [
+ "nuxiva-nvr-core",
  "serde",
  "serde_json",
 ]

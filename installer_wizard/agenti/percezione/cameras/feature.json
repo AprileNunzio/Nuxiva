@@ -196,6 +196,7 @@
   },
   "widgets": [
     "cam_stream",
-    "live_cam"
+    "live_cam",
+    "nvr_overview"
   ]
 }

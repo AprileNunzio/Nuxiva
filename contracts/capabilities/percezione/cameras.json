@@ -1,0 +1,161 @@
+{
+ "schema": 1,
+ "capabilities": [
+  {
+   "id": "nvr_status",
+   "version": 1,
+   "origin": "local",
+   "summary": "Tell the state of the camera recording system, detected hardware and each camera.",
+   "inputs": [],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "camera_ptz",
+   "version": 1,
+   "origin": "local",
+   "summary": "Move a pan tilt zoom camera, stop it, or go to a preset.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "action",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "preset",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "physical"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "camera_recording",
+   "version": 1,
+   "origin": "local",
+   "summary": "Start or stop the recording of a camera.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "on",
+     "ty": "bool",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "camera_retention",
+   "version": 1,
+   "origin": "local",
+   "summary": "Set how many minutes the recordings of a camera are kept.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "minutes",
+     "ty": "number",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "owner",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "camera_look",
+   "version": 1,
+   "origin": "local",
+   "summary": "Look now at what a camera sees and describe it or answer a question about it.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "question",
+     "ty": "text",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  },
+  {
+   "id": "camera_privacy",
+   "version": 1,
+   "origin": "local",
+   "summary": "Show or hide a camera in the views.",
+   "inputs": [
+    {
+     "name": "name",
+     "ty": "text",
+     "required": true
+    },
+    {
+     "name": "hidden",
+     "ty": "bool",
+     "required": false
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "write"
+   ],
+   "reversible": true,
+   "min_role": "family",
+   "nodes": [
+    "server"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/nvr_overview",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Cameras",
+    "none": "No cameras",
+    "rec_one": "{{n}} recording",
+    "rec_other": "{{n}} recording",
+    "say_rec_one": "Recording {{n}} camera",
+    "say_rec_other": "Recording {{n}} cameras",
+    "s_rec": "Recording",
+    "s_off": "Stopped",
+    "free": "Free space: {{n}} GB",
+    "simple_title": "How are the cameras?"
+  }
+}

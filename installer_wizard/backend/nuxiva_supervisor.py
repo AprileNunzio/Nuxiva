@@ -96,6 +96,7 @@ from agenti.cameras import autosetup as cameras_autosetup
 from agenti.cameras import controls as cameras_controls
 from agenti.cameras import motion as cameras_motion
 from agenti.cameras.recorder import recorder as cameras_recorder
+from agenti.cameras import nvr_engine as cameras_engine
 from agenti.laws import api as laws_api
 from agenti.maps import api as maps_api
 from agenti.mind import api as mind_api
@@ -415,6 +416,7 @@ BACKGROUND = (
     ("nodi", node_beacon.run, 0.0),
     ("vitali-bluetooth", vitals_local_ble.run, 0.0),
     ("registrazioni-camere", cameras_recorder.run, 0.0),
+    ("motore-nvr", cameras_engine.supervise, 0.0),
     ("movimento-camere", cameras_motion.run, 0.0),
     ("controlli-webcam", cameras_controls.run, 0.0),
     ("auto-infrarosso", cameras_autosetup.run, 0.0),

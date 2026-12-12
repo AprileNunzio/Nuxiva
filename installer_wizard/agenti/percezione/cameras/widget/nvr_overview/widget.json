@@ -1,0 +1,24 @@
+{
+  "id": "nvr_overview",
+  "name": "Telecamere e registrazioni",
+  "icon": "📹",
+  "priority": 60,
+  "size": "m",
+  "ttl": 0,
+  "agent": "cameras",
+  "intents": [
+    "telecamere",
+    "videosorveglianza",
+    "registrazioni",
+    "nvr"
+  ],
+  "description": "Colpo d'occhio sulle telecamere: quali registrano, quali sono ferme o in errore, gli ultimi eventi e lo spazio libero per le registrazioni.",
+  "tone": "red",
+  "refresh": 10,
+  "category": "home",
+  "chrome": false,
+  "simple": {
+    "icon": "video",
+    "mode": "open"
+  }
+}

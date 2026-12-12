@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 
 from access import require_admin, require_display
 
-from agenti.cameras import api_extra, live, options, wizard_api
+from agenti.cameras import api_extra, live, nvr_api, options, wizard_api
 from agenti.cameras.api_shared import source_of
 from agenti.cameras.cameras import cameras
 
@@ -10,6 +10,7 @@ admin_routes = APIRouter()
 public_routes = APIRouter()
 admin_routes.include_router(api_extra.router)
 admin_routes.include_router(wizard_api.router)
+admin_routes.include_router(nvr_api.router)
 
 
 def public_source(source_id: str) -> dict:

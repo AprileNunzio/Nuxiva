@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/nvr_overview",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Telecamere",
+    "none": "Nessuna telecamera",
+    "rec_one": "{{n}} in registrazione",
+    "rec_other": "{{n}} in registrazione",
+    "say_rec_one": "Registro {{n}} telecamera",
+    "say_rec_other": "Registro {{n}} telecamere",
+    "s_rec": "Registra",
+    "s_off": "Ferma",
+    "free": "Spazio libero: {{n}} GB",
+    "simple_title": "Come vanno le telecamere?"
+  }
+}

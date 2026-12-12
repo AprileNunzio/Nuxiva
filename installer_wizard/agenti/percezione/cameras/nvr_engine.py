@@ -1,0 +1,117 @@
+import asyncio
+import json
+import os
+import shutil
+import subprocess
+import time
+from pathlib import Path
+
+from config import STATE_DIR
+
+from agenti.cameras.cameras import cameras
+
+NATIVE = Path(os.environ.get("NUXIVA_NATIVE_HOME", "/opt/nuxiva-native")) / "bin"
+HWSCAN = NATIVE / "nuxiva-cam-hwscan"
+DAEMON = NATIVE / "nuxiva-nvrd"
+ROOT = STATE_DIR / "nvrd"
+CONFIG = ROOT / "config.json"
+STATUS = ROOT / "status.json"
+SEGMENT_SECONDS = 60
+HARDWARE_TTL = 300.0
+STATUS_MAX_AGE = 30.0
+NETWORK_KINDS = ("rtsp", "rtsps", "onvif", "hikvision")
+
+_hardware = {"at": 0.0, "value": {}}
+
+
+def enabled() -> bool:
+    return os.environ.get("NUXIVA_NVRD", "0") == "1" and DAEMON.exists()
+
+
+def hardware(force: bool = False) -> dict:
+    now = time.monotonic()
+    if not force and _hardware["value"] and now - _hardware["at"] < HARDWARE_TTL:
+        return _hardware["value"]
+    paths = json.dumps([str(STATE_DIR), str(ROOT)])
+    try:
+        out = subprocess.run([str(HWSCAN)], input=paths, capture_output=True, text=True, timeout=15, check=False)
+        value = json.loads(out.stdout) if out.returncode == 0 else {}
+    except (OSError, ValueError, subprocess.SubprocessError):
+        value = {}
+    if not isinstance(value, dict) or "plan" not in value:
+        value = {"error": "cam.hwscan.unavailable"}
+    _hardware.update(at=now, value=value)
+    return value
+
+
+def quota_bytes() -> int:
+    free = int(hardware().get("plan", {}).get("storage_free_mb", 0))
+    percent = max(1, min(95, int(os.environ.get("NUXIVA_NVRD_QUOTA_PERCENT", "50"))))
+    return free * 1024 * 1024 * percent // 100
+
+
+def camera_rows() -> list[dict]:
+    return [
+        {"camera": c["id"], "uri": c["url"], "audio": False}
+        for c in cameras.items.values()
+        if cameras._recording(c) and c.get("kind") in NETWORK_KINDS and str(c.get("url", "")).lower().startswith(("rtsp://", "rtsps://"))
+    ]
+
+
+def render_config() -> dict:
+    retention = max((int(c.get("retention_min", 15)) for c in cameras.items.values()), default=15)
+    return {
+        "root": str(ROOT / "segments"),
+        "status": str(STATUS),
+        "ffmpeg": shutil.which("ffmpeg") or "/usr/bin/ffmpeg",
+        "segment_s": SEGMENT_SECONDS,
+        "quota_bytes": quota_bytes(),
+        "continuous_ms": retention * 60_000,
+        "cameras": camera_rows(),
+    }
+
+
+def write_config() -> dict:
+    ROOT.mkdir(parents=True, exist_ok=True, mode=0o700)
+    config = render_config()
+    tmp = CONFIG.with_suffix(".tmp")
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as handle:
+        handle.write(json.dumps(config))
+    os.replace(tmp, CONFIG)
+    return config
+
+
+def status() -> dict:
+    try:
+        data = json.loads(STATUS.read_text())
+    except (OSError, ValueError):
+        return {"running": False, "cameras": {}}
+    fresh = time.time() * 1000 - float(data.get("updated_ms", 0)) < STATUS_MAX_AGE * 1000
+    return {"running": fresh, "cameras": data.get("cameras", {}), "evicted": data.get("evicted", 0), "kept_bytes": data.get("kept_bytes", 0)}
+
+
+def overview() -> dict:
+    rows = []
+    state = status()
+    for c in cameras.items.values():
+        rows.append({"id": c["id"], "name": c["name"], "recording": bool(cameras._recording(c)),
+                     "engine": state["cameras"].get(c["id"], {}).get("state", "idle")})
+    return {"engine": "nvrd" if enabled() else "legacy", "running": state["running"], "hardware": hardware(), "cameras": rows}
+
+
+async def supervise() -> None:
+    proc = None
+    while True:
+        try:
+            if enabled():
+                write_config()
+                if proc is None or proc.returncode is not None:
+                    proc = await asyncio.create_subprocess_exec(str(DAEMON), "--config", str(CONFIG), stdin=asyncio.subprocess.DEVNULL,
+                                                                stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL)
+            elif proc is not None and proc.returncode is None:
+                proc.terminate()
+                proc = None
+        except OSError:
+            proc = None
+        await asyncio.sleep(15)

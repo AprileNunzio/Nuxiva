@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "title": {
+    "it": "Telecamere: scanner hardware, registratore nativo e comandi da voce",
+    "en": "Cameras: hardware scanner, native recorder and voice control",
+    "fr": "Caméras : analyse du matériel, enregistreur natif et commande vocale",
+    "es": "Cámaras: escáner de hardware, grabador nativo y control por voz"
+  },
+  "features": [
+    {
+      "it": "Nuxiva rileva da solo processore, memoria, scheda grafica e dischi e calcola quante telecamere può registrare e che livello di analisi IA può usare.",
+      "en": "Nuxiva detects processor, memory, graphics card and disks by itself and works out how many cameras it can record and which AI analysis level it can use.",
+      "fr": "Nuxiva détecte seul processeur, mémoire, carte graphique et disques et calcule combien de caméras il peut enregistrer et quel niveau d'analyse IA il peut utiliser.",
+      "es": "Nuxiva detecta solo procesador, memoria, tarjeta gráfica y discos y calcula cuántas cámaras puede grabar y qué nivel de análisis de IA puede usar."
+    },
+    {
+      "it": "Nuovo registratore nativo opt-in (NUXIVA_NVRD=1) con segmenti da un minuto, riavvio automatico e pulizia per quota di spazio e durata.",
+      "en": "New opt-in native recorder (NUXIVA_NVRD=1) with one-minute segments, automatic restart and cleanup by space quota and age.",
+      "fr": "Nouvel enregistreur natif optionnel (NUXIVA_NVRD=1) avec segments d'une minute, redémarrage automatique et nettoyage par quota d'espace et durée.",
+      "es": "Nuevo grabador nativo opcional (NUXIVA_NVRD=1) con segmentos de un minuto, reinicio automático y limpieza por cuota de espacio y duración."
+    },
+    {
+      "it": "Con la voce o la chat puoi muovere una telecamera, avviare o fermare la registrazione, scegliere quanto conservarla e chiedere cosa vede in questo momento.",
+      "en": "With voice or chat you can move a camera, start or stop recording, choose how long to keep it and ask what it sees right now.",
+      "fr": "Par la voix ou le chat vous pouvez bouger une caméra, démarrer ou arrêter l'enregistrement, choisir la durée de conservation et demander ce qu'elle voit en ce moment.",
+      "es": "Con la voz o el chat puedes mover una cámara, iniciar o detener la grabación, elegir cuánto conservarla y preguntar qué ve ahora mismo."
+    },
+    {
+      "it": "Nuovo widget sul display con lo stato di ogni telecamera, gli ultimi eventi e lo spazio libero.",
+      "en": "New display widget with the state of each camera, the latest events and the free space.",
+      "fr": "Nouveau widget d'affichage avec l'état de chaque caméra, les derniers événements et l'espace libre.",
+      "es": "Nuevo widget en la pantalla con el estado de cada cámara, los últimos eventos y el espacio libre."
+    }
+  ]
+}

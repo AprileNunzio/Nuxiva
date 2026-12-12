@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/nvr_overview",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Cámaras",
+    "none": "Sin cámaras",
+    "rec_one": "{{n}} grabando",
+    "rec_other": "{{n}} grabando",
+    "say_rec_one": "Grabando {{n}} cámara",
+    "say_rec_other": "Grabando {{n}} cámaras",
+    "s_rec": "Grabando",
+    "s_off": "Parada",
+    "free": "Espacio libre: {{n}} GB",
+    "simple_title": "¿Cómo van las cámaras?"
+  }
+}
