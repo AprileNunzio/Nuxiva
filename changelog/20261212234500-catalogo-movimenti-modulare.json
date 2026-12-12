@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "title": {
+    "it": "Catalogo dei movimenti 3D modulare, ricostruito da ogni clip",
+    "en": "Modular 3D movement catalogue, rebuilt from each clip",
+    "fr": "Catalogue de mouvements 3D modulaire, reconstruit à partir de chaque clip",
+    "es": "Catálogo de movimientos 3D modular, reconstruido a partir de cada clip"
+  },
+  "features": [
+    {
+      "it": "Ogni movimento descrive se stesso nel proprio file: il catalogo si ricostruisce da solo e al display arriva solo la parte adatta al dispositivo.",
+      "en": "Each movement describes itself in its own file: the catalogue rebuilds itself and the display receives only the part suited to the device.",
+      "fr": "Chaque mouvement se décrit dans son propre fichier : le catalogue se reconstruit seul et l'écran ne reçoit que la partie adaptée à l'appareil.",
+      "es": "Cada movimiento se describe en su propio archivo: el catálogo se reconstruye solo y la pantalla recibe solo la parte adecuada al dispositivo."
+    }
+  ],
+  "fixes": []
+}

@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 
 from access import require_admin
 from state import store as state_store
@@ -89,6 +89,8 @@ async def movement_choose(request: Request):
 @public_routes.get("/api/avatars/movements/files/{rel:path}")
 async def movement_file(rel: str):
     from agenti.avatars import movements
+    if rel == "animazioni_60fps/indice.json":
+        return JSONResponse(movements.assembled(movements.profile()), headers={"Cache-Control": "no-cache"})
     try:
         path = movements.resolve(rel, movements.profile())
     except ValueError:

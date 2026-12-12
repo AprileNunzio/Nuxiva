@@ -57,10 +57,35 @@ def categories(level: str):
 
 @lru_cache(maxsize=1)
 def _index() -> dict:
+    """Catalogue rebuilt from the per-clip .json files: alias = last part of the category, group = the category."""
     try:
-        return json.loads((LIBRARY / "indice.json").read_text(encoding="utf-8"))
+        index = json.loads((LIBRARY / "indice.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
+    actions: dict = {}
+    for sidecar in sorted(LIBRARY.glob("*/**/*.json")):
+        try:
+            entry = json.loads(sidecar.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(entry, dict) and entry.get("id") and entry.get("category") and entry.get("file"):
+            actions[entry["id"]] = entry
+    aliases: dict = {}
+    groups: dict = {}
+    for ident, entry in actions.items():
+        aliases.setdefault(entry["category"].split("/")[-1], []).append(ident)
+        groups.setdefault(entry["category"], []).append(ident)
+    index.update(actions=actions, aliases=aliases, groups=groups)
+    return index
+
+
+def assembled(level: str) -> dict:
+    """Index handed to the browser controller: only the clips the device profile allows."""
+    index = _index()
+    keep = {i: a for i, a in index.get("actions", {}).items() if _allowed(a, level)}
+    return {**{k: v for k, v in index.items() if k not in ("actions", "aliases", "groups")}, "actions": keep,
+            "aliases": {k: [i for i in v if i in keep] for k, v in index.get("aliases", {}).items() if any(i in keep for i in v)},
+            "groups": {k: [i for i in v if i in keep] for k, v in index.get("groups", {}).items() if any(i in keep for i in v)}}
 
 
 def _allowed(entry: dict, level: str) -> bool:
