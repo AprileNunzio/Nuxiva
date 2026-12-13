@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "title": {
+    "it": "Niente più sovrapposizioni tra pannelli laterali e widget",
+    "en": "No more overlap between side panels and widgets",
+    "fr": "Plus de chevauchement entre les panneaux latéraux et les widgets",
+    "es": "Sin solapes entre los paneles laterales y los widgets"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "I pannelli laterali si fanno da parte quando sullo schermo ci sono widget, così non si accavallano e non ripetono le stesse informazioni.",
+      "en": "Side panels step aside whenever widgets are on screen, so they no longer pile up or repeat the same information.",
+      "fr": "Les panneaux latéraux s'effacent quand des widgets sont à l'écran : ils ne se chevauchent plus et ne répètent plus les mêmes informations.",
+      "es": "Los paneles laterales se apartan cuando hay widgets en pantalla, así no se amontonan ni repiten la misma información."
+    },
+    {
+      "it": "L'errore del microfono viene mostrato come frase leggibile e non come codice interno.",
+      "en": "The microphone error is shown as a readable sentence instead of an internal code.",
+      "fr": "L'erreur du micro s'affiche en phrase lisible et non en code interne.",
+      "es": "El error del micrófono se muestra como una frase legible y no como código interno."
+    }
+  ]
+}

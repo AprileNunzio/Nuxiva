@@ -16,3 +16,7 @@ html body .desk .widget.w-indoor_air .ia-g { background: none; padding-inline: 0
 html body .desk .widget.w-indoor_air .ia-g i { display: none; }
 html body .desk .widget.w-health_hub .hh-sig li { border: 0; padding-inline: 0; }
 html body .desk .widget.w-home_lights :is(.hl-card, .hl-card.is-lit, .hl-card.empty, .hl-room-off, [class^="hl-head"]) { background: none; border: 0; box-shadow: none; backdrop-filter: none; }
+
+/* The side rails share the space of the desk: they give way whenever a widget is on screen, so nothing overlaps. */
+html body:has(.desk > .widget:not(.hidden):not(.far)) .rail { opacity: 0; visibility: hidden; pointer-events: none; }
+html body:has(.desk > .widget:not(.hidden):not(.far)) .rail > * { pointer-events: none; }

@@ -127,7 +127,7 @@
       const why = err && err.name === "Timeout" ? ["ear_err_timeout", {}] : err && err.name === "NotFoundError" ? ["ear_err_missing", {}]
         : err && err.name === "NotAllowedError" ? ["ear_err_denied", {}] : err && err.name === "NotReadableError" ? ["ear_err_busy", {}]
         : ["ear_err_other", { detail: err ? `${err.name} ${err.message}` : "" }];
-      report(false, why);
+      report(false, PageText.t("web/display", why[0], why[1]) || why[0]);
       setState("off", ["ear_unavailable", { why: PageText.t("web/display", why[0], why[1]) || why[0] }]);
       return false;
     }
