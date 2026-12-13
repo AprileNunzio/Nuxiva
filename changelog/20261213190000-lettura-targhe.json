@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "title": {
+    "it": "Lettura delle targhe molto più affidabile",
+    "en": "Much more reliable plate reading",
+    "fr": "Lecture des plaques beaucoup plus fiable",
+    "es": "Lectura de matrículas mucho más fiable"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "La targa veniva cercata sull'immagine rimpicciolita, dove è illeggibile: ora il veicolo viene ritagliato da un fotogramma a piena risoluzione.",
+      "en": "The plate was read from the shrunk picture, where it is unreadable: the vehicle is now cut out of a full resolution frame.",
+      "fr": "La plaque était lue sur l'image réduite, où elle est illisible : le véhicule est désormais découpé dans une image en pleine résolution.",
+      "es": "La matrícula se leía en la imagen reducida, donde es ilegible: ahora el vehículo se recorta de un fotograma a resolución completa."
+    }
+  ]
+}

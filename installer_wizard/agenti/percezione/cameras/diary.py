@@ -3,7 +3,7 @@ import logging
 import re
 import time
 
-from agenti.cameras import detect, live, options
+from agenti.cameras import detect, live, options, plates
 
 log = logging.getLogger("nuxiva.cameras.diary")
 SKIP = {"caption", "offline", "online"}
@@ -69,6 +69,8 @@ async def transcribe(entry: dict) -> str:
     data = await describe(row)
     if data is None:
         return ""
+    if "plate" in options.get(row["id"]).get("detectors", []) and plates.VEHICLE_WORDS.search(str(data.get("description") or "")):
+        data["plates"] = await plates.read(row)
     text, _, flags = compose(data)
     if not text:
         return ""
