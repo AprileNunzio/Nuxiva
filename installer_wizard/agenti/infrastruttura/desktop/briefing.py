@@ -35,13 +35,15 @@ def resources() -> tuple[str, dict, int]:
     return "system_health", {"items": items, "detail": detail}, 80 if hot else 45
 
 
-def systems() -> tuple[str, dict, int]:
+def systems() -> tuple[str, dict, int] | None:
     comps = list((store.components or {}).values())
     bad = [c for c in comps if c.get("status") not in ("ok", None)]
     lines = [f"{c.get('label', '?')}: {c.get('detail') or c.get('status')}"[:120] for c in bad[:5]]
     if not bad:
         lines.append(f"Tutti i {len(comps)} servizi funzionano")
     up = store.update or {}
+    if not bad and not up.get("available"):
+        return None
     if up.get("available"):
         lines.append(f"Aggiornamento disponibile: {str(up.get('target_rev') or up.get('remote_rev', ''))[:10]}")
     else:
@@ -50,13 +52,15 @@ def systems() -> tuple[str, dict, int]:
     return "brief", {"title": "Stato dei sistemi", "lines": lines}, 88 if down else 65 if bad or up.get("available") else 35
 
 
-def firewall() -> tuple[str, dict, int]:
+def firewall() -> tuple[str, dict, int] | None:
     from agenti.firewall.events import monitor
     from agenti.firewall.store import store as fw
     snap = fw.snapshot()
     now = time.time()
     recent = [a for a in monitor.alerts if now - a["at"] < FIREWALL_WINDOW]
     serious = [a for a in recent if a.get("severity") in ("high", "critical")]
+    if monitor.connected and not recent and not snap["blocks"]:
+        return None
     lines = [f"Modalità: {MODES.get(snap['policy'].get('mode'), '?')}",
              "Analisi del traffico attiva" if monitor.connected else "Analisi del traffico non collegata",
              f"Indirizzi bloccati: {len(snap['blocks'])}",

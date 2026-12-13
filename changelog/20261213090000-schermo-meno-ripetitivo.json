@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "title": {
+    "it": "Schermo meno ripetitivo e niente lavatrice fantasma",
+    "en": "A less repetitive screen and no phantom washing machine",
+    "fr": "Un écran moins répétitif et plus de lave-linge fantôme",
+    "es": "Una pantalla menos repetitiva y sin lavadora fantasma"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Le schede su firewall e stato dei sistemi compaiono solo quando c'è qualcosa da segnalare.",
+      "en": "Firewall and system status cards appear only when there is something to report.",
+      "fr": "Les fiches pare-feu et état des systèmes n'apparaissent que s'il y a quelque chose à signaler.",
+      "es": "Las tarjetas de cortafuegos y estado de los sistemas aparecen solo cuando hay algo que avisar."
+    },
+    {
+      "it": "La lavatrice 3D non resta più sempre accesa per colpa della presa intelligente: la connessione o l'alimentazione della presa non contano come lavaggio.",
+      "en": "The 3D washer no longer stays on forever because of a smart plug: the plug's connection or power does not count as a wash cycle.",
+      "fr": "Le lave-linge 3D ne reste plus allumé en permanence à cause d'une prise connectée : sa connexion ou son alimentation ne comptent pas comme un lavage.",
+      "es": "La lavadora 3D ya no se queda encendida por culpa de un enchufe inteligente: su conexión o alimentación no cuentan como un lavado."
+    }
+  ]
+}
