@@ -16,7 +16,7 @@ VISION_FAMILIES = re.compile(r"gpt-4o|gpt-4\.1|gpt-5|gpt-6|o3|o4|claude-(?:3|son
                              r"mistral-(?:medium|small)-(?:2505|3)|llama-?3\.2.*vision|llama-4|qwen.*vl|grok-(?:2-vision|4)|"
                              r"glm-4\.?\d*v|kimi.*vl", re.I)
 LOCAL_VISION = re.compile(r"llava|bakllava|moondream|llama3\.2-vision|qwen2\.5vl|qwen2-vl|minicpm-v|gemma3|granite3\.2-vision|"
-                          r"mistral-small3", re.I)
+                          r"mistral-small3|gemma4", re.I)
 log = logging.getLogger("nuxiva.vision.models")
 
 
@@ -24,7 +24,7 @@ def _cloud_vision(ref: str) -> bool:
     pid, model = parse_ref(ref)
     rows = public_catalog.for_provider(pid, public_catalog.cached())
     row = next((r for r in rows if r["model"] == model), None)
-    return bool(row["vision"]) if row else bool(VISION_FAMILIES.search(model))
+    return bool(row["vision"]) if row else bool(VISION_FAMILIES.search(model) or LOCAL_VISION.search(model))
 
 
 async def models() -> list[str]:

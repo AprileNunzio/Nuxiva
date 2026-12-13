@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "title": {
+    "it": "Tornano le descrizioni di ciò che vede la telecamera",
+    "en": "Descriptions of what the camera sees are back",
+    "fr": "Les descriptions de ce que voit la caméra sont de retour",
+    "es": "Vuelven las descripciones de lo que ve la cámara"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Il modello di visione sul proprio server (ad esempio gemma4) non veniva riconosciuto: le immagini degli eventi non venivano descritte, senza alcun avviso.",
+      "en": "The vision model on your own server (for example gemma4) was not recognised: event pictures were not described, without any warning.",
+      "fr": "Le modèle de vision sur votre serveur (par exemple gemma4) n'était pas reconnu : les images des événements n'étaient pas décrites, sans avertissement.",
+      "es": "No se reconocía el modelo de visión de tu servidor (por ejemplo gemma4): las imágenes de los eventos no se describían, sin aviso."
+    }
+  ]
+}
