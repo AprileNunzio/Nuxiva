@@ -14,6 +14,8 @@ from state import store
 log = logging.getLogger("nuxiva.cameras")
 WIDTH, HEIGHT = 64, 36
 PIXEL_DELTA = 25
+DOOR_CHANGE = 0.2
+LIGHT_CHANGE = 0.5
 FRAMES = {}
 LAST_ALERT: dict[str, float] = {}
 
@@ -53,6 +55,17 @@ def blob(previous: np.ndarray, current: np.ndarray) -> tuple[float, float, float
     return x0 / WIDTH, y0 / HEIGHT, (x1 - x0) / WIDTH, (y1 - y0) / HEIGHT
 
 
+def at_door(previous: np.ndarray, current: np.ndarray, zone: list) -> bool:
+    """Something moves inside the doorbell area; a change over most of the picture is light, not a visitor."""
+    if len(zone) < 3 or changed(previous, current) >= LIGHT_CHANGE:
+        return False
+    height, width = current.shape
+    xs, ys = [p[0] for p in zone], [p[1] for p in zone]
+    left, top = int(min(xs) * width), int(min(ys) * height)
+    area = (slice(top, max(top + 1, int(max(ys) * height))), slice(left, max(left + 1, int(max(xs) * width))))
+    return changed(previous[area], current[area]) >= DOOR_CHANGE
+
+
 def threshold(sensitivity: int) -> float:
     return max(0.008, 0.22 - 0.021 * max(1, min(10, sensitivity)))
 
@@ -79,6 +92,8 @@ async def check(row: dict, opts: dict, cooldown: int) -> None:
         return
     previous = FRAMES.get(row["id"])
     FRAMES[row["id"]] = gray
+    if previous is not None and at_door(previous, gray, opts.get("visitor_zone") or []):
+        tracks.visitor(row, opts)
     box = blob(previous, gray) if previous is not None else None
     if box:
         tracks.feed(row["id"], "motion", box)

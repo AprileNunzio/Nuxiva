@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "title": {
+    "it": "La telecamera si apre quando qualcuno è al citofono",
+    "en": "The camera opens when someone is at the intercom",
+    "fr": "La caméra s'ouvre quand quelqu'un est à l'interphone",
+    "es": "La cámara se abre cuando alguien está en el portero"
+  },
+  "features": [
+    {
+      "it": "Quando qualcosa si muove nella zona del campanello, l'immagine in diretta si apre da sola per due minuti. Vale per le telecamere con il movimento attivo e la zona del campanello impostata.",
+      "en": "When something moves in the doorbell area, the live picture opens by itself for two minutes. Applies to cameras with motion on and a doorbell area set.",
+      "fr": "Quand quelque chose bouge dans la zone de la sonnette, l'image en direct s'ouvre seule pendant deux minutes, pour les caméras avec détection de mouvement et zone définie.",
+      "es": "Cuando algo se mueve en la zona del timbre, la imagen en directo se abre sola durante dos minutos, en cámaras con movimiento activo y zona configurada."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Prima l'apertura automatica richiedeva che la figura ingrandisse molto, cosa che con una telecamera dall'alto non succedeva quasi mai.",
+      "en": "Before, auto opening required the figure to grow a lot, which with an overhead camera almost never happened.",
+      "fr": "Avant, l'ouverture automatique exigeait que la silhouette grandisse beaucoup, ce qui n'arrivait presque jamais avec une caméra en hauteur.",
+      "es": "Antes, la apertura automática exigía que la figura creciera mucho, algo que casi nunca ocurría con una cámara desde arriba."
+    }
+  ]
+}

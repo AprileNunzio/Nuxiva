@@ -39,8 +39,18 @@ def cooled(source: str, label: str, now: float) -> bool:
 
 def open_widget(row: dict, label: str) -> None:
     from agenti.desktop.desk import desk
-    desk.show("live_cam", {"source": row["id"], "name": row["name"]}, key=f"live:{row['id']}", priority=90)
+    desk.show("live_cam", {"source": row["id"], "name": row["name"]}, key=f"live:{row['id']}", priority=90, ttl=120)
     desk.show("notice", {"icon": "🔔", "title": label[:60], "text": row["name"][:80]}, key=f"visitor:{row['id']}", ttl=60)
+
+
+def visitor(row: dict, opts: dict, now: float | None = None) -> bool:
+    now = now if now is not None else time.time()
+    if not cooled(row["id"], "visitor", now):
+        return False
+    events.add("visitor", row["id"], row["name"], f"Qualcuno al citofono: {row['name']}")
+    if opts.get("auto_widget", True):
+        open_widget(row, "Visitatore")
+    return True
 
 
 def evaluate(row: dict, opts: dict, now: float | None = None) -> list[str]:
