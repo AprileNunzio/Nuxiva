@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "title": {
+    "it": "Spegnere e riavviare il server chiedendolo",
+    "en": "Shut down and restart the server by asking",
+    "fr": "Éteindre et redémarrer le serveur en le demandant",
+    "es": "Apagar y reiniciar el servidor pidiéndolo"
+  },
+  "features": [
+    {
+      "it": "«Riavvia il server» e «spegni il server»: solo per chi amministra ed è riconosciuto con certezza, con conferma, un minuto di attesa e «annulla il riavvio».",
+      "en": "Restart the server and shut down the server: only for a strongly identified administrator, after confirmation, with a one minute delay and a cancel phrase.",
+      "fr": "Redémarrer ou éteindre le serveur : réservé à l'administrateur reconnu avec certitude, après confirmation, avec une minute de délai et une annulation possible.",
+      "es": "Reiniciar o apagar el servidor: solo para el administrador reconocido con seguridad, tras confirmar, con un minuto de espera y cancelación."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "La richiesta finiva all'assistente generico, che non usava lo strumento di accensione.",
+      "en": "The request went to the general assistant, which never used the power tool.",
+      "fr": "La demande allait à l'assistant général, qui n'utilisait pas l'outil d'alimentation.",
+      "es": "La petición iba al asistente general, que no usaba la herramienta de encendido."
+    }
+  ]
+}

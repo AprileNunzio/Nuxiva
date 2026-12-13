@@ -2,7 +2,7 @@ import re
 
 from agenti.authz import gate
 from agenti.authz.principal import acting
-from agenti.experts import routing, service
+from agenti.experts import power_chat, routing, service
 from agenti.experts.model import Expert, ExpertError, clean
 from agenti.experts.store import experts
 
@@ -57,6 +57,10 @@ async def run(expert: Expert, text: str) -> tuple[str, dict] | None:
 
 
 async def answer(text: str) -> tuple[str, dict]:
+    try:
+        return await power_chat.answer(text)
+    except LookupError:
+        pass
     if routing.CREATE_EXPERT.search(routing.flat(text)):
         return await _create_from_text(text)
     expert = routing.route(experts.all(), text)
