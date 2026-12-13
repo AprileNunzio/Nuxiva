@@ -53,6 +53,7 @@
       const box = el.querySelector(".lc"), img = el.querySelector("img"), note = el.querySelector(".lc-note"), msg = el.querySelector(".lc-msg"), clock = el.querySelector(".lc-clock");
       const st = { dead: false, retry: 0, clock: 0, flash: 0, fails: 0, img, onVis: null };
       el._lc = st;
+      box.classList.toggle("door", Boolean(data.door));
       const key = valid ? `live:${source}` : "";
       el.onclick = (e) => {
         const act = e.target.closest("[data-act]");
@@ -104,6 +105,7 @@
     update(el, d, ctx) {
       const s = el._lc, data = d && typeof d === "object" ? d : {};
       if (!s || !s.img || !s.img.src.includes(`/live/${encodeURIComponent(String(data.source || ""))}.`)) impl.render(el, d, ctx);
+      else el.querySelector(".lc")?.classList.toggle("door", Boolean(data.door));
     },
     destroy: stop,
   };

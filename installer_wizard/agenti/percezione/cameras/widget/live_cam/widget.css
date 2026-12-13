@@ -19,3 +19,6 @@
 @keyframes lc-spin { to { transform: rotate(360deg); } }
 @keyframes lc-shot { from { opacity: 0.7; } to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .w-live_cam .lc-rec::before, .w-live_cam .lc-spin, .w-live_cam .lc.shot .lc-flash { animation: none; } .w-live_cam .lc img { transition: none; } }
+/* Someone at the door: the picture takes the middle of the screen, above everything else. */
+html body .desk > .widget.widget.w-live_cam:has(.lc.door):not(.fullscreen) { position: fixed !important; left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important; width: min(78vw, 1200px) !important; height: auto !important; max-height: 86vh !important; margin: 0 !important; transform: translate(-50%, -50%) !important; translate: none !important; z-index: 120 !important; opacity: 1 !important; }
+.widget.w-live_cam .lc.door { box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75); }

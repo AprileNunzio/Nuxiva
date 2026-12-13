@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "title": {
+    "it": "Chi è alla porta compare a centro schermo",
+    "en": "Whoever is at the door appears in the middle of the screen",
+    "fr": "La personne à la porte s'affiche au centre de l'écran",
+    "es": "Quien está en la puerta aparece en el centro de la pantalla"
+  },
+  "features": [
+    {
+      "it": "Quando suona il campanello o qualcosa si muove davanti al citofono, la telecamera si apre grande al centro dello schermo per due minuti.",
+      "en": "When the doorbell rings or something moves by the intercom, the camera opens large in the middle of the screen for two minutes.",
+      "fr": "Quand on sonne ou que quelque chose bouge devant l'interphone, la caméra s'ouvre en grand au centre de l'écran pendant deux minutes.",
+      "es": "Cuando llaman al timbre o algo se mueve junto al portero, la cámara se abre grande en el centro de la pantalla durante dos minutos."
+    }
+  ],
+  "fixes": []
+}

@@ -8,10 +8,12 @@ MAX_OBS = 60
 WINDOW_S = 12.0
 COOLDOWN_S = 90.0
 PARK_S = 20.0
+RING_FRESH_S = 60.0
 PERSON_KINDS = ("person", "motion")
 _lock = threading.Lock()
 _obs: dict[str, dict[str, deque]] = defaultdict(lambda: defaultdict(lambda: deque(maxlen=MAX_OBS)))
 _last: dict[tuple[str, str], float] = {}
+_rang = 0.0
 
 
 def feed(source: str, kind: str, box: tuple[float, float, float, float], at: float | None = None) -> None:
@@ -39,7 +41,7 @@ def cooled(source: str, label: str, now: float) -> bool:
 
 def open_widget(row: dict, label: str) -> None:
     from agenti.desktop.desk import desk
-    desk.show("live_cam", {"source": row["id"], "name": row["name"]}, key=f"live:{row['id']}", priority=90, ttl=120)
+    desk.show("live_cam", {"source": row["id"], "name": row["name"], "door": True}, key=f"live:{row['id']}", priority=90, ttl=120)
     desk.show("notice", {"icon": "🔔", "title": label[:60], "text": row["name"][:80]}, key=f"visitor:{row['id']}", ttl=60)
 
 
@@ -51,6 +53,23 @@ def visitor(row: dict, opts: dict, now: float | None = None) -> bool:
     if opts.get("auto_widget", True):
         open_widget(row, "Visitatore")
     return True
+
+
+def ring(at: float, now: float | None = None) -> int:
+    """The doorbell was pressed: show every camera that watches a doorbell, once for each ring."""
+    global _rang
+    now = now if now is not None else time.time()
+    if at <= _rang or now - at > RING_FRESH_S:
+        return 0
+    _rang = at
+    from agenti.cameras import live, options
+    saved, opened = options.read(), 0
+    for row in live.all_rows():
+        opts = saved.get(row["id"]) or {}
+        if len(opts.get("visitor_zone", [])) >= 3 and opts.get("auto_widget", True):
+            open_widget(row, "Suonano alla porta")
+            opened += 1
+    return opened
 
 
 def evaluate(row: dict, opts: dict, now: float | None = None) -> list[str]:

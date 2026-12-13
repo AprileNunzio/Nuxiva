@@ -29,4 +29,6 @@ def source() -> dict | None:
     if not rings:
         return None
     rings.sort(key=lambda r: -r["at"])
+    from agenti.cameras import tracks
+    tracks.ring(rings[0]["at"])
     return {"level": "ring", "items": rings[:3]}
