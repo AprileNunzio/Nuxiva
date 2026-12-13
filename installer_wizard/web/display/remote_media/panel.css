@@ -123,3 +123,9 @@
 .remote-media [hidden] {
   display: none !important;
 }
+
+/* Closed it is just a small mark in the corner; the panel appears only when the person asks for it. */
+.remote-media:not([open]) { padding: 0.5rem; background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; opacity: 0.55; }
+.remote-media:not([open]):is(:hover, :focus-within) { opacity: 1; }
+.remote-media:not([open]) summary { font-size: 0; gap: 0; min-width: 2rem; min-height: 2rem; justify-content: center; }
+.remote-media:not([open]) summary::before { font-size: 1.125rem; }

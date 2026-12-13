@@ -38,7 +38,6 @@
     autoStarted = true;
     if (!autoWanted()) return;
     if (policy.camera_preview) {
-      panel.open = true;
       openCamera();
     }
     if (policy.microphone) {
@@ -144,6 +143,7 @@
       stream = next;
       next.getVideoTracks()[0].addEventListener("ended", stopCamera, { once: true });
       video.srcObject = next;
+      video.play().catch((error) => console.warn("remote_media_play", error.name));
       video.hidden = false;
       probe.hidden = !D.remoteMedia.camera_probe;
       if (D.remoteMedia.camera_probe) {

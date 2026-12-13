@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "title": {
+    "it": "Il riquadro di fotocamera e microfono resta piccolo",
+    "en": "The camera and microphone panel stays small",
+    "fr": "Le panneau caméra et micro reste discret",
+    "es": "El panel de cámara y micrófono se queda pequeño"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Non si apre più da solo: chiuso è un piccolo simbolo nell'angolo, senza sfondo, e si apre quando lo tocchi.",
+      "en": "It no longer opens by itself: closed it is a small mark in the corner, without background, and opens when you tap it.",
+      "fr": "Il ne s'ouvre plus tout seul : fermé, c'est un petit symbole dans le coin, sans fond, qui s'ouvre au toucher.",
+      "es": "Ya no se abre solo: cerrado es un pequeño símbolo en la esquina, sin fondo, y se abre al tocarlo."
+    }
+  ]
+}
