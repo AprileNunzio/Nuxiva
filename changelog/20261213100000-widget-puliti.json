@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "title": {
+    "it": "Widget puliti, senza linee, riquadri e sfondi",
+    "en": "Clean widgets, without lines, frames or backgrounds",
+    "fr": "Widgets épurés, sans lignes, cadres ni fonds",
+    "es": "Widgets limpios, sin líneas, marcos ni fondos"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Spariscono le righe sotto i titoli e tra le voci, i bordi colorati a sinistra, le barre a strisce, i riquadri delle luci e l'alone scuro dietro i widget.",
+      "en": "Gone are the rules under titles and between rows, the coloured left edges, the striped bars, the light panels and the dark halo behind widgets.",
+      "fr": "Disparus les traits sous les titres et entre les lignes, les bordures colorées à gauche, les barres rayées, les panneaux des lumières et le halo sombre derrière les widgets.",
+      "es": "Desaparecen las líneas bajo los títulos y entre filas, los bordes de color a la izquierda, las barras rayadas, los paneles de las luces y el halo oscuro tras los widgets."
+    }
+  ]
+}

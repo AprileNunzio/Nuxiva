@@ -1,0 +1,18 @@
+/* Widgets float on the scene: no rules, frames, panels or striped tracks. Loaded last so it wins over every template. */
+html body .desk > .widget.widget:not(.fullscreen):not(.takeover)::before { content: none; }
+html body .desk .widget .wk-head::after,
+html body .desk .widget .wk-row + .wk-row::before,
+html body .desk .widget .wk-alert::before { content: none; }
+html body .desk .widget .wk-alert { padding-left: 0; }
+
+html body .desk .widget .wk-bar { height: 2px; background: none; }
+html body .desk .widget .wk-bar > i { background: rgb(var(--tone)); box-shadow: none; }
+html body .desk .widget .wk-bar > i::after { content: none; }
+
+html body .desk .widget.w-defense_incidents .di-list li { border: 0; padding-left: 0; }
+html body .desk .widget.w-brief .br-kv > div { box-shadow: none; }
+html body .desk .widget.w-mood_aura .ma-week li i { width: 4px; box-shadow: none; }
+html body .desk .widget.w-indoor_air .ia-g { background: none; padding-inline: 0; }
+html body .desk .widget.w-indoor_air .ia-g i { display: none; }
+html body .desk .widget.w-health_hub .hh-sig li { border: 0; padding-inline: 0; }
+html body .desk .widget.w-home_lights :is(.hl-card, .hl-card.is-lit, .hl-card.empty, .hl-room-off, [class^="hl-head"]) { background: none; border: 0; box-shadow: none; backdrop-filter: none; }
