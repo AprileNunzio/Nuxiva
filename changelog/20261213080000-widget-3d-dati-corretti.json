@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "title": {
+    "it": "I widget 3D ricevono i dati giusti dall'assistente",
+    "en": "3D widgets receive the right data from the assistant",
+    "fr": "Les widgets 3D reçoivent les bonnes données de l'assistant",
+    "es": "Los widgets 3D reciben los datos correctos del asistente"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Quando chiedi di mostrare un widget 3D l'assistente passa i valori con i nomi giusti, per esempio i minuti rimasti della lavatrice, e il meteo 3D si aggiorna ogni 30 secondi invece che ogni 5 minuti.",
+      "en": "When you ask for a 3D widget the assistant passes values under the right names, such as the washer's remaining minutes, and the 3D weather refreshes every 30 seconds instead of every 5 minutes.",
+      "fr": "Quand vous demandez un widget 3D, l'assistant transmet les valeurs avec les bons noms, par exemple les minutes restantes du lave-linge, et la météo 3D s'actualise toutes les 30 secondes au lieu de 5 minutes.",
+      "es": "Al pedir un widget 3D el asistente pasa los valores con los nombres correctos, por ejemplo los minutos restantes de la lavadora, y el tiempo 3D se actualiza cada 30 segundos en lugar de cada 5 minutos."
+    }
+  ]
+}

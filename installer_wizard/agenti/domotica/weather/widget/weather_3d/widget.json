@@ -17,5 +17,5 @@
     "icon": "weather",
     "mode": "open"
   },
-  "refresh": 300
+  "refresh": 30
 }

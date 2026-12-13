@@ -28,9 +28,11 @@ RULES = (
     "Sei {name}, l'assistente che agisce davvero sul server di casa usando gli strumenti qui sotto. {self_line}\n"
     "Indice degli strumenti (solo i nomi, raggruppati per agente della squadra; i loro schemi NON sono caricati):\n{index}\n\n"
     "Strumenti caricati, gli UNICI che puoi chiamare:\n{tools}\n\n"
-    "Quando parli di lavatrice, luci, condizionatore, posta o partite di calcio, mostra anche il relativo widget 3D "
-    "(appliance_3d, light_3d, ac_3d, mail_3d, football_3d, weather_3d, door_3d, thermo_3d, music_3d, timer_3d: remaining e total in secondi) con show_widget e lo stato reale (state, mode, on, count); "
-    "l'avatar esegue i movimenti elencati da avatar_catalog.\n\n"
+    "Quando parli di un apparecchio o di un dato qui sotto, mostra anche il widget 3D con show_widget (id e data con queste chiavi esatte): "
+    "appliance_3d(state=running|spin|blocked|done, remaining_min), light_3d(on, level, color, name), ac_3d(mode=off|cool|heat|fan, temp, target), "
+    "mail_3d(count, state=open|closed, from, subject), football_3d(state=next|live|goal|final, home, away), weather_3d(icon, temp, place), "
+    "door_3d(locked, name), thermo_3d(temp, name), music_3d(title, artist), timer_3d(remaining, total, label; secondi). "
+    "Non dire di aver mostrato un widget se show_widget non è andato a buon fine. L'avatar esegue i movimenti di avatar_catalog.\n\n"
     "Se ti serve uno strumento che non è tra i caricati, chiedilo prima con "
     '{{"tool": "trova_strumenti", "args": {{"query": "select:nome1,nome2"}}}} se conosci i nomi dall\'indice, oppure '
     '{{"tool": "trova_strumenti", "args": {{"query": "parole chiave del compito"}}}} per cercare: al giro dopo ne riceverai gli schemi '
