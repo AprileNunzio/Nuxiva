@@ -1,3 +1,4 @@
+import json
 import os
 import re
 import shutil
@@ -5,6 +6,7 @@ import tempfile
 from pathlib import Path
 
 from config import STATE_DIR
+from agenti.avatars import movements
 
 ROOT = STATE_DIR / "avatars"
 ACTIVE_FILE = ROOT / "active.txt"
@@ -47,7 +49,19 @@ def active() -> str:
         name = ACTIVE_FILE.read_text(encoding="utf-8").strip()
     except FileNotFoundError:
         return ""
-    return name if NAME_RE.match(name) and _dir(name).is_dir() else ""
+    return name if NAME_RE.match(name) and (name in movements.characters() or _dir(name).is_dir()) else ""
+
+
+def builtin_model(name: str) -> str | None:
+    """Model file of a character shipped with the movement library."""
+    if name not in movements.characters():
+        return None
+    meta = movements.ROOT / "personaggi" / name / "personaggio.json"
+    try:
+        file = str(json.loads(meta.read_text(encoding="utf-8"))["file"])
+    except (OSError, ValueError, KeyError):
+        return None
+    return file if (meta.parent / file).is_file() else None
 
 
 def model_file(name: str) -> str | None:
@@ -59,6 +73,9 @@ def model_file(name: str) -> str | None:
 
 def active_model_url() -> str | None:
     name = active()
+    shipped = builtin_model(name) if name else None
+    if shipped:
+        return f"/api/avatars/movements/files/personaggi/{name}/{shipped}"
     model = model_file(name) if name else None
     return f"/api/avatars/serve/{name}/{model}" if model else None
 
@@ -66,7 +83,12 @@ def active_model_url() -> str | None:
 def listing() -> dict:
     ROOT.mkdir(parents=True, exist_ok=True)
     items = []
-    for folder in sorted(p for p in ROOT.iterdir() if p.is_dir() and NAME_RE.match(p.name)):
+    for n in movements.characters():
+        model = builtin_model(n)
+        path = movements.ROOT / "personaggi" / n / (model or "")
+        files = [{"name": model, "size": path.stat().st_size}] if model else []
+        items.append({"name": n, "files": files, "model": model, "builtin": True})
+    for folder in sorted(p for p in ROOT.iterdir() if p.is_dir() and NAME_RE.match(p.name) and p.name not in movements.characters()):
         files = [{"name": f.name, "size": f.stat().st_size} for f in sorted(folder.iterdir()) if f.is_file()]
         items.append({"name": folder.name, "files": files, "model": model_file(folder.name)})
     return {"avatars": items, "active": active(), "max_bytes": MAX_BYTES}
@@ -77,7 +99,7 @@ def set_active(name: str) -> None:
     if not name:
         ACTIVE_FILE.unlink(missing_ok=True)
         return
-    if not model_file(name):
+    if not (builtin_model(name) or model_file(name)):
         raise AvatarError("L'aspetto non contiene un modello 3D")
     tmp = ACTIVE_FILE.with_suffix(".tmp")
     tmp.write_text(valid_name(name), encoding="utf-8")

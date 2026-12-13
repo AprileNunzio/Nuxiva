@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "title": {
+    "it": "I due personaggi della libreria si possono scegliere, e i movimenti restano in scena",
+    "en": "The two library characters can be selected, and movements stay on stage",
+    "fr": "Les deux personnages de la bibliothèque sont sélectionnables et les mouvements restent en scène",
+    "es": "Los dos personajes de la biblioteca se pueden elegir y los movimientos quedan en escena"
+  },
+  "features": [
+    {
+      "it": "Eve e Leonard compaiono nell'elenco degli aspetti del pannello e si possono attivare.",
+      "en": "Eve and Leonard appear in the panel's appearance list and can be activated.",
+      "fr": "Eve et Leonard apparaissent dans la liste des apparences du panneau et peuvent être activés.",
+      "es": "Eve y Leonard aparecen en la lista de apariencias del panel y se pueden activar."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "I movimenti che avanzano, come quelli con la spada, ora restano sul posto: il personaggio non esce più dallo schermo.",
+      "en": "Movements that travel, such as sword ones, now stay in place: the character no longer walks off the screen.",
+      "fr": "Les mouvements qui avancent, comme ceux à l'épée, restent désormais sur place : le personnage ne sort plus de l'écran.",
+      "es": "Los movimientos que avanzan, como los de espada, ahora se quedan en el sitio: el personaje ya no sale de la pantalla."
+    }
+  ]
+}

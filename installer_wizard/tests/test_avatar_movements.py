@@ -39,3 +39,22 @@ class WidgetLifetimeTest(unittest.TestCase):
         self.assertIsNone(lifetime(None, {}, {"refresh": 30}))
         self.assertEqual(lifetime(None, {}, {"source": "ai"}), GENERATED)
         self.assertEqual(lifetime(None, {}, {"source": "system"}), BUILT_IN)
+
+
+class ShippedCharacterTest(unittest.TestCase):
+    def test_library_characters_are_listed_and_selectable(self):
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+
+        from agenti.avatars import movements, store
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with mock.patch.object(store, "ROOT", root), mock.patch.object(store, "ACTIVE_FILE", root / "active.txt"):
+                names = {item["name"] for item in store.listing()["avatars"]}
+                self.assertEqual(names, set(movements.characters()))
+                for name in names:
+                    store.set_active(name)
+                    self.assertEqual(store.active(), name)
+                    self.assertTrue(store.active_model_url().startswith(f"/api/avatars/movements/files/personaggi/{name}/"))

@@ -49,7 +49,7 @@ class AvatarStoreTest(unittest.TestCase):
         store.set_active("robot")
         store.remove("robot")
         self.assertEqual(store.active(), "")
-        self.assertEqual(store.listing()["avatars"], [])
+        self.assertEqual([a for a in store.listing()["avatars"] if not a.get("builtin")], [])
 
     def test_save_creates_missing_root_directory(self):
         nonexistent = self.root / "subfolder" / "nested_avatars"

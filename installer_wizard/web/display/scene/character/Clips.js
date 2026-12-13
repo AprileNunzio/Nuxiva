@@ -34,6 +34,15 @@
     return new Promise((ok, ko) => new THREE.FBXLoader().load(url, ok, undefined, () => ko(new Error("clip non caricata"))));
   }
 
+  // Library clips carry root motion: keep the hips over the same spot so the character never walks off the stage.
+  function inPlace(clip) {
+    for (const track of clip.tracks) {
+      if (!track.name.endsWith(".position")) continue;
+      const v = track.values;
+      for (let i = 3; i < v.length; i += 3) { v[i] = v[0]; v[i + 2] = v[2]; }
+    }
+  }
+
   async function play(avatar, name, opts = {}) {
     if (!avatar || !avatar.motion || !avatar.root) return false;
     await warm();
@@ -47,6 +56,7 @@
         const clip = group.animations.find((c) => c.tracks.length && c.duration > 0);
         const fitted = clip && C.retarget(clip, group, avatar.root);
         if (!fitted) return false;
+        inPlace(fitted);
         const action = motion.mixer.clipAction(fitted);
         action.setLoop(THREE.LoopOnce, 1);
         action.clampWhenFinished = true;
