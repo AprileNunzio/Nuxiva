@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "title": {
+    "it": "I personaggi della libreria e i movimenti ora si vedono davvero",
+    "en": "Library characters and movements now actually show",
+    "fr": "Les personnages et mouvements de la bibliothèque s'affichent vraiment",
+    "es": "Los personajes y movimientos de la biblioteca ahora se ven de verdad"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Un errore di avvio impediva di caricare il lettore dei modelli: i personaggi Eve e Leonard e tutti i movimenti venivano sostituiti dall'aspetto predefinito. Ora funzionano.",
+      "en": "A startup error kept the model loader from loading: the Eve and Leonard characters and all movements fell back to the default look. They work now.",
+      "fr": "Une erreur au démarrage empêchait de charger le lecteur de modèles : Eve, Leonard et tous les mouvements revenaient à l'apparence par défaut. Ils fonctionnent désormais.",
+      "es": "Un error de arranque impedía cargar el lector de modelos: Eve, Leonard y todos los movimientos volvían al aspecto predeterminado. Ahora funcionan."
+    },
+    {
+      "it": "Chiedendo un movimento all'assistente, ora ha direttamente l'elenco dei movimenti disponibili.",
+      "en": "When asked for a movement, the assistant now has the list of available movements directly.",
+      "fr": "Quand on demande un mouvement à l'assistant, il dispose directement de la liste des mouvements.",
+      "es": "Al pedir un movimiento, el asistente tiene directamente la lista de movimientos."
+    }
+  ]
+}

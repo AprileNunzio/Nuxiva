@@ -89,7 +89,13 @@ async def move_widget(id: str, screen=None) -> str:
     return f"widget {id} assegnato allo schermo {screen}"
 
 
-@tool("avatar", "comanda l'avatar 3D: action (azione, corpo o micro), express (emozione), shot (inquadratura), "
+def _movements() -> str:
+    from agenti.avatars import movements
+    return ", ".join(a["azione"] for a in movements.actions(movements.profile()))
+
+
+@tool("avatar", "comanda l'avatar 3D, chiamalo direttamente senza avatar_catalog: action (saluto, annuisce, balla, cammina, "
+      f"applaude oppure un movimento: {_movements()}), express (emozione), shot (intera, mezzo, primo_piano), "
       "accessory + state (true/false), color (#rrggbb)",
       {"action": "es. saluto", "express": "es. smile", "shot": "es. primo_piano", "accessory": "hat|glasses|headphones",
        "state": "true/false", "color": "#rrggbb"})
