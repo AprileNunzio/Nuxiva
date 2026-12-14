@@ -14,6 +14,7 @@ for p in (str(ROOT), str(EAR_DIR)):
         sys.path.insert(0, p)
 
 import ambient_events
+import audio_bus
 import synapse_engine
 
 
@@ -89,6 +90,32 @@ class SynapseEngineTest(unittest.TestCase):
         self.assertEqual(recalled["top_companions"][0][0], "marco")
 
         self.assertTrue(self.hub.remove_edge("wet_shoes", "suggest_towel"))
+
+    def test_multi_stem_bus_detects_emergency_on_residual_and_suppresses_tv(self) -> None:
+        sr = 16000
+        t = np.arange(sr, dtype=np.float32) / sr
+        alarm = (0.28 * np.sin(2.0 * np.pi * 3000.0 * t)).astype(np.float32)
+        bus = audio_bus.MultiStemAudioBus(hub=self.hub)
+
+        real = bus.process_frame(alarm, speech_stem=np.zeros_like(alarm), is_media=False, now=100.0)
+        self.assertEqual(real["suppressed_by_media"], [])
+        self.assertIsNotNone(real["synapse"])
+        self.assertEqual(real["synapse"]["route"], "immediate_safety")
+
+        tv = bus.process_frame(alarm, speech_stem=np.zeros_like(alarm), is_media=True, now=101.0)
+        self.assertIn("smoke_alarm", tv["suppressed_by_media"])
+        self.assertIsNone(tv["synapse"])
+
+    def test_predictive_delta_activity_and_debounce(self) -> None:
+        r1 = self.hub.evaluate_predictive({"heavy_coat": "true"}, current_activity="organizing_wardrobe", novelty_score=0.1)
+        self.assertIn("heavy_coat", r1["suppressed_cues"])
+        r2 = self.hub.evaluate_predictive({"heavy_coat": "true"}, current_activity="organizing_wardrobe", novelty_score=0.1)
+        self.assertTrue(r2["skipped_unchanged"])
+        self.assertEqual(r2["prediction_error"], 0.0)
+
+        self.assertEqual(self.hub.debounce_event("cough_detected", 0.7, now=10.0, is_p0=False), "unknown")
+        self.assertEqual(self.hub.debounce_event("cough_detected", 0.72, now=10.5, is_p0=False), "true")
+        self.assertEqual(self.hub.debounce_event("smoke_alarm", 0.95, now=11.0, is_p0=True), "true")
 
 
 if __name__ == "__main__":

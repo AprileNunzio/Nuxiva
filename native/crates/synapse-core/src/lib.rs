@@ -2,6 +2,7 @@ pub mod episodic;
 pub mod graph;
 pub mod inquiry;
 pub mod logic;
+pub mod predictive;
 
 #[cfg(test)]
 mod tests;
@@ -13,3 +14,7 @@ pub use graph::{
 };
 pub use inquiry::{EvaluationReport, InquiryItem, Priority, RouteDecision, evaluate_cycle};
 pub use logic::{BeliefState, Hypothesis, TruthValue};
+pub use predictive::{
+    DeltaResult, PredictiveReport, TemporalDebouncer, WorldStateTracker, evaluate_predictive_cycle,
+    is_cue_suppressed_by_activity,
+};

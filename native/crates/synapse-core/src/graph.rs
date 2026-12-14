@@ -57,6 +57,9 @@ impl CausalGraph {
             ("identity_conflict", "request_disambiguation", 0.88),
             ("spoof_detected", "security_threat", 0.94),
             ("cough_detected", "check_person_wellbeing", 0.65),
+            ("crying_detected", "check_person_wellbeing", 0.86),
+            ("siren_detected", "environment_danger", 0.88),
+            ("gunshot_or_bang", "security_threat", 0.96),
             ("footsteps_night", "elevate_sentinel_watch", 0.79),
         ];
         for &(src, dst, w) in priors {

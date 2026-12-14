@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-14",
+  "title": {
+    "it": "Bus audio multi-traccia (voce, ambiente/emergenze, filtro TV) ed elaborazione predittiva",
+    "en": "Multi-stem audio bus (speech, ambient/safety, TV gate) and predictive processing",
+    "fr": "Bus audio multi-pistes (voix, ambiance/sécurité, filtre TV) et traitement prédictif",
+    "es": "Bus de audio multipista (voz, ambiente/seguridad, filtro TV) y procesamiento predictivo"
+  },
+  "features": [
+    {
+      "it": "Bus audio multi-stem che separa il canale vocale pulito (per trascrizione e identità) dal residuo ambientale non filtrato per rilevare sirene, scoppi, vetri rotti, pianti e auto in avvicinamento, con soppressione automatica dei falsi allarmi provenienti da TV/media.",
+      "en": "Multi-stem audio bus separating clean speech (for transcription and speaker ID) from unfiltered ambient residual to detect sirens, bangs, glass break, crying and approaching cars, with automatic suppression of TV/media false alarms.",
+      "fr": "Bus audio multi-pistes séparant la voix propre du résidu ambiant non filtré pour détecter sirènes, détonations, bris de verre, pleurs et voitures en approche, avec suppression automatique des fausses alertes TV/médias.",
+      "es": "Bus de audio multipista que separa la voz limpia del residuo ambiental sin filtrar para detectar sirenas, detonaciones, roturas de cristal, llantos y coches en aproximación, con supresión automática de falsas alarmas de TV/medios."
+    },
+    {
+      "it": "Elaborazione predittiva in Rust (WorldStateTracker con Prediction Error, filtro attività contestuale e TemporalDebouncer anti-rumore) in nuxiva-synapse-core.",
+      "en": "Rust predictive processing (WorldStateTracker with Prediction Error, contextual activity filter and anti-noise TemporalDebouncer) in nuxiva-synapse-core.",
+      "fr": "Traitement prédictif en Rust (WorldStateTracker avec erreur de prédiction, filtre d'activité contextuelle et TemporalDebouncer anti-bruit) dans nuxiva-synapse-core.",
+      "es": "Procesamiento predictivo en Rust (WorldStateTracker con error de predicción, filtro de actividad contextual y TemporalDebouncer antirruido) en nuxiva-synapse-core."
+    }
+  ]
+}

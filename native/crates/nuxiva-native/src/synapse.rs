@@ -2,7 +2,10 @@
 
 use std::collections::BTreeMap;
 
-use nuxiva_synapse_core::{BeliefState, CausalGraph, EpisodicIndex, TruthValue, evaluate_cycle};
+use nuxiva_synapse_core::{
+    BeliefState, CausalGraph, EpisodicIndex, TemporalDebouncer, TruthValue, WorldStateTracker,
+    evaluate_cycle, evaluate_predictive_cycle,
+};
 use pyo3::prelude::*;
 use pyo3::types::{PyDict, PyList};
 
@@ -11,6 +14,8 @@ use pyo3::types::{PyDict, PyList};
 pub struct RustSynapseEngine {
     graph: CausalGraph,
     episodic: EpisodicIndex,
+    tracker: WorldStateTracker,
+    debouncer: TemporalDebouncer,
 }
 
 #[pymethods]
@@ -20,7 +25,52 @@ impl RustSynapseEngine {
         Self {
             graph: CausalGraph::with_core_priors(),
             episodic: EpisodicIndex::default(),
+            tracker: WorldStateTracker::default(),
+            debouncer: TemporalDebouncer::default(),
         }
+    }
+
+    fn debounce_event(
+        &mut self,
+        key: &str,
+        confidence: f32,
+        now: f64,
+        is_p0: bool,
+    ) -> &'static str {
+        self.debouncer.observe(key, confidence, now, is_p0).as_str()
+    }
+
+    fn evaluate_predictive<'py>(
+        &mut self,
+        py: Python<'py>,
+        facts_map: BTreeMap<String, String>,
+        details_map: BTreeMap<String, String>,
+        current_activity: &str,
+        novelty_score: f32,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        let mut parsed = BTreeMap::new();
+        for (k, v) in facts_map {
+            parsed.insert(k, TruthValue::from_str_code(&v));
+        }
+        let pred = evaluate_predictive_cycle(
+            &self.graph,
+            &mut self.tracker,
+            &parsed,
+            &details_map,
+            current_activity,
+            novelty_score,
+        );
+        self.episodic.record_cycle(pred.evaluation.saved_llm_call);
+        let d = PyDict::new(py);
+        d.set_item("prediction_error", pred.prediction_error)?;
+        d.set_item("skipped_unchanged", pred.skipped_unchanged)?;
+        d.set_item("suppressed_cues", pred.suppressed_cues)?;
+        d.set_item("route", pred.evaluation.route.as_str())?;
+        d.set_item("uncertainty", pred.evaluation.uncertainty)?;
+        d.set_item("saved_llm_call", pred.evaluation.saved_llm_call)?;
+        d.set_item("total_inquiries", pred.evaluation.total_inquiries)?;
+        d.set_item("token_savings_pct", self.episodic.token_savings_pct())?;
+        Ok(d)
     }
 
     fn upsert_edge(&mut self, source: &str, target: &str, weight: f32, origin: &str) {

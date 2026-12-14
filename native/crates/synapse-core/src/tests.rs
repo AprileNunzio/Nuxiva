@@ -97,3 +97,54 @@ fn hebbian_reinforcement_and_episodic_index_track_savings() {
     idx.record_cycle(false);
     assert!(idx.token_savings_pct() > 60.0);
 }
+
+#[test]
+fn predictive_delta_skips_unchanged_and_activity_suppresses_false_positives() {
+    use crate::{TemporalDebouncer, WorldStateTracker, evaluate_predictive_cycle};
+
+    let graph = CausalGraph::with_core_priors();
+    let mut tracker = WorldStateTracker::default();
+    let mut facts = BTreeMap::new();
+    facts.insert("heavy_coat".to_string(), TruthValue::True);
+
+    let r1 = evaluate_predictive_cycle(
+        &graph,
+        &mut tracker,
+        &facts,
+        &BTreeMap::new(),
+        "organizing_wardrobe",
+        0.1,
+    );
+    assert!(r1.suppressed_cues.iter().any(|c| c == "heavy_coat"));
+    assert!(
+        !r1.evaluation
+            .activations
+            .iter()
+            .any(|a| a.node == "cold_outside")
+    );
+
+    let r2 = evaluate_predictive_cycle(
+        &graph,
+        &mut tracker,
+        &facts,
+        &BTreeMap::new(),
+        "organizing_wardrobe",
+        0.1,
+    );
+    assert!(r2.skipped_unchanged);
+    assert_eq!(r2.prediction_error, 0.0);
+
+    let mut debouncer = TemporalDebouncer::default();
+    assert_eq!(
+        debouncer.observe("cough_detected", 0.7, 10.0, false),
+        TruthValue::Unknown
+    );
+    assert_eq!(
+        debouncer.observe("cough_detected", 0.72, 10.6, false),
+        TruthValue::True
+    );
+    assert_eq!(
+        debouncer.observe("smoke_alarm", 0.95, 11.0, true),
+        TruthValue::True
+    );
+}

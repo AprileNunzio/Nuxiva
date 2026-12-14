@@ -69,6 +69,8 @@ class SynapseCognitiveHub:
         self._total_cycles = 0
         self._saved_cycles = 0
         self._last_report: dict[str, Any] | None = None
+        self._expected_state: dict[str, str] = {}
+        self._debounce_buckets: dict[str, list[tuple[float, float]]] = {}
         for src, dst, w in CORE_PRIORS:
             self._edges[(src, dst)] = {
                 "source": src,
@@ -309,6 +311,78 @@ class SynapseCognitiveHub:
             "saved_cycles": self._saved_cycles,
             "token_savings_pct": pct,
         }
+
+    def debounce_event(self, key: str, confidence: float, now: float | None = None, is_p0: bool = False) -> str:
+        now = now or time.time()
+        clean = str(key or "").strip().lower()[:48]
+        if not clean or confidence <= 0.0:
+            return "unknown"
+        with self._lock:
+            if self._rust is not None:
+                return str(self._rust.debounce_event(clean, float(confidence), float(now), bool(is_p0)))
+            if is_p0 and confidence >= 0.92:
+                return "true"
+            cutoff = now - 1.5
+            bucket = [s for s in self._debounce_buckets.get(clean, []) if s[0] >= cutoff]
+            bucket.append((now, max(0.0, min(1.0, float(confidence)))))
+            self._debounce_buckets[clean] = bucket
+            if len(bucket) < 2:
+                return "unknown"
+            avg = sum(s[1] for s in bucket) / len(bucket)
+            return "true" if avg >= 0.55 else "unknown"
+
+    def evaluate_predictive(
+        self,
+        facts: dict[str, str],
+        details: dict[str, str] | None = None,
+        current_activity: str = "idle",
+        novelty_score: float = 0.2,
+    ) -> dict[str, Any]:
+        clean_facts = {str(k).strip().lower()[:48]: str(v).strip().lower()[:16] for k, v in (facts or {}).items() if str(k).strip()}
+        clean_details = {str(k).strip().lower()[:48]: str(v)[:120] for k, v in (details or {}).items() if str(k).strip()}
+        act = str(current_activity or "idle").strip().lower()[:32]
+        with self._lock:
+            if self._rust is not None:
+                rep = dict(self._rust.evaluate_predictive(clean_facts, clean_details, act, float(novelty_score)))
+                self._last_report = rep
+                return rep
+            suppressed: list[str] = []
+            filtered: dict[str, str] = {}
+            suppress_rules = {
+                ("heavy_coat", "organizing_wardrobe"), ("heavy_coat", "cleaning"), ("heavy_coat", "laundry"),
+                ("umbrella_wet", "organizing_wardrobe"), ("umbrella_wet", "cleaning"),
+                ("person_tired", "exercising"), ("person_tired", "sleeping"),
+                ("cough_detected", "cooking_spices"), ("carrying_luggage", "organizing_wardrobe"),
+            }
+            for k, v in clean_facts.items():
+                if v == "true" and (k, act) in suppress_rules:
+                    suppressed.append(k)
+                    filtered[k] = "false"
+                else:
+                    filtered[k] = v
+            changed = {k: v for k, v in filtered.items() if self._expected_state.get(k, "unknown") != v}
+            self._expected_state.update(filtered)
+            pred_err = round(len(changed) / max(1, len(filtered)), 3)
+            has_danger = any(v == "true" and ("danger" in k or "alarm" in k or "gunshot" in k) for k, v in filtered.items())
+            if not changed and not has_danger and novelty_score < 0.55:
+                self._total_cycles += 1
+                self._saved_cycles += 1
+                return {
+                    "prediction_error": 0.0,
+                    "skipped_unchanged": True,
+                    "suppressed_cues": suppressed,
+                    "route": "silent_background",
+                    "uncertainty": 0.0,
+                    "saved_llm_call": True,
+                    "total_inquiries": 0,
+                    "token_savings_pct": round((self._saved_cycles * 100.0) / max(1, self._total_cycles), 1),
+                }
+            ev = self._py_evaluate(filtered, clean_details, float(novelty_score))
+            ev["prediction_error"] = pred_err
+            ev["skipped_unchanged"] = False
+            ev["suppressed_cues"] = suppressed
+            self._last_report = ev
+            return ev
 
     def snapshot(self) -> dict[str, Any]:
         with self._lock:
