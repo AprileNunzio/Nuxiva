@@ -11,6 +11,9 @@ import {
   EarStats,
   EntryKind,
   FeedbackInput,
+  IdiolectEntry,
+  IdiolectFeed,
+  IdiolectProfile,
   Verdict,
 } from './types';
 
@@ -145,3 +148,61 @@ export const parseReviews = (raw: unknown): DeepReviewFeed => {
     reviews: asList(body.reviews).map(parseReviewItem).filter((item): item is DeepReviewItem => item !== null),
   };
 };
+
+export const idiolectUrl = (): string => '/api/ear/idiolect';
+
+const parseIdiolectEntry = (raw: unknown): IdiolectEntry | null => {
+  const row = asObject(raw);
+  const spoken = text(row.spoken);
+  const canonical = text(row.canonical);
+  if (!spoken || !canonical) return null;
+  return {
+    spoken: spoken.slice(0, 80),
+    canonical: canonical.slice(0, 80),
+    confirmations: num(row.confirmations),
+    rejections: num(row.rejections),
+    confidence: num(row.confidence),
+    approved: flag(row.approved),
+    active: flag(row.active),
+    source: text(row.source, 'manual').slice(0, 24),
+    updatedAt: num(row.updated_at),
+  };
+};
+
+const parseIdiolectProfile = (raw: unknown): IdiolectProfile | null => {
+  const row = asObject(raw);
+  const slug = text(row.slug);
+  if (!SLUG.test(slug)) return null;
+  const p = asObject(row.prosody);
+  const exp = row.expires_at;
+  return {
+    slug,
+    isGuest: flag(row.is_guest),
+    expiresAt: typeof exp === 'number' && Number.isFinite(exp) ? exp : null,
+    prosody: {
+      wordsPerSec: num(p.words_per_sec, 2.6),
+      avgPauseS: num(p.avg_pause_s, 0.65),
+      endSilenceS: num(p.end_silence_s, 0.65),
+      samples: num(p.samples),
+      dominantLang: text(p.dominant_lang),
+    },
+    entries: asList(row.entries).map(parseIdiolectEntry).filter((e): e is IdiolectEntry => e !== null),
+  };
+};
+
+export const parseIdiolect = (raw: unknown): IdiolectFeed => {
+  const body = asObject(raw);
+  return {
+    profiles: asList(body.profiles).map(parseIdiolectProfile).filter((p): p is IdiolectProfile => p !== null),
+    people: asList(body.people).map(person).filter((p): p is EarPerson => p !== null),
+  };
+};
+
+export const addIdiolectEntry = (slug: string, spoken: string, canonical: string) =>
+  sendJson(`/api/ear/idiolect/${encodeURIComponent(slug)}/entry`, 'POST', { action: 'add', spoken, canonical });
+
+export const approveIdiolectEntry = (slug: string, spoken: string) =>
+  sendJson(`/api/ear/idiolect/${encodeURIComponent(slug)}/entry`, 'POST', { action: 'approve', spoken });
+
+export const deleteIdiolectEntry = (slug: string, spoken: string) =>
+  sendJson(`/api/ear/idiolect/${encodeURIComponent(slug)}/entry?spoken=${encodeURIComponent(spoken)}`, 'DELETE');

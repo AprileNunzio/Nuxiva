@@ -72,6 +72,18 @@
     "deep_review_source": "Origine: {{source}}",
     "deep_review_winner": "Migliore: {{method}}",
     "deep_review_match": "Accordo {{pct}}%",
-    "deep_review_autotuned": "{{count}} parametri calibrati"
+    "deep_review_autotuned": "{{count}} parametri calibrati",
+    "idiolect_title": "Modo di parlare e dialetti per persona",
+    "idiolect_desc": "Associa dialetti, pronunce e cadenza a ciascuna persona o ospite (cifrato localmente).",
+    "idiolect_person": "Persona",
+    "idiolect_spoken_placeholder": "Come lo dice (es. appiccia)",
+    "idiolect_canonical_placeholder": "Cosa significa (es. accendi)",
+    "idiolect_add": "Aggiungi",
+    "idiolect_empty": "Nessun profilo idiolettale ancora registrato.",
+    "idiolect_guest_badge": "ospite temporaneo",
+    "idiolect_cadence": "{{wps}} parole/s · pausa {{sil}} s",
+    "idiolect_no_entries": "Nessuna espressione personalizzata.",
+    "idiolect_approve": "Approva espressione",
+    "idiolect_remove": "Rimuovi espressione"
   }
 }

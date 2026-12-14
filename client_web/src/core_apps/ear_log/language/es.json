@@ -72,6 +72,18 @@
     "deep_review_source": "Origen: {{source}}",
     "deep_review_winner": "Mejor: {{method}}",
     "deep_review_match": "Acuerdo {{pct}} %",
-    "deep_review_autotuned": "{{count}} parámetros calibrados"
+    "deep_review_autotuned": "{{count}} parámetros calibrados",
+    "idiolect_title": "Modo de hablar y dialectos por persona",
+    "idiolect_desc": "Asocia dialectos, pronunciaciones y cadencia a cada persona o invitado (cifrado localmente).",
+    "idiolect_person": "Persona",
+    "idiolect_spoken_placeholder": "Cómo lo dice",
+    "idiolect_canonical_placeholder": "Qué significa",
+    "idiolect_add": "Añadir",
+    "idiolect_empty": "Aún no hay perfiles de habla registrados.",
+    "idiolect_guest_badge": "invitado temporal",
+    "idiolect_cadence": "{{wps}} palabras/s · pausa {{sil}} s",
+    "idiolect_no_entries": "Sin expresiones personalizadas.",
+    "idiolect_approve": "Aprobar expresión",
+    "idiolect_remove": "Eliminar expresión"
   }
 }

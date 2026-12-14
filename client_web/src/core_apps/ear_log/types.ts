@@ -93,3 +93,36 @@ export interface DeepReviewFeed {
   readonly summary: DeepReviewSummary;
   readonly reviews: readonly DeepReviewItem[];
 }
+
+export interface IdiolectEntry {
+  readonly spoken: string;
+  readonly canonical: string;
+  readonly confirmations: number;
+  readonly rejections: number;
+  readonly confidence: number;
+  readonly approved: boolean;
+  readonly active: boolean;
+  readonly source: string;
+  readonly updatedAt: number;
+}
+
+export interface IdiolectProsody {
+  readonly wordsPerSec: number;
+  readonly avgPauseS: number;
+  readonly endSilenceS: number;
+  readonly samples: number;
+  readonly dominantLang: string;
+}
+
+export interface IdiolectProfile {
+  readonly slug: string;
+  readonly isGuest: boolean;
+  readonly expiresAt: number | null;
+  readonly prosody: IdiolectProsody;
+  readonly entries: readonly IdiolectEntry[];
+}
+
+export interface IdiolectFeed {
+  readonly profiles: readonly IdiolectProfile[];
+  readonly people: readonly EarPerson[];
+}

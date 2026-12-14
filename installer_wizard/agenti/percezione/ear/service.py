@@ -367,8 +367,8 @@ class Session(AttestMixin):
         expected, self.awaiting_command = self.awaiting_command, False
         learner.on_command()
         self.recorder.note("transcript", text=command, dur=round(len(clean) / RATE, 2), woke=woke, ms=ms, stages=stages)
-        speaker, score, turn, dominant = await asyncio.to_thread(
-            speakers.inspect_dual, clean, probe_audio, self.alone, self._programme())
+        speaker, score, turn, dominant = await asyncio.to_thread(speakers.inspect_dual, clean, probe_audio, self.alone, self._programme())
+        command, _ = __import__("idiolect").apply_and_learn(speaker, bool(turn.get("voice_verified")), command, len(clean) / RATE, lang)
         if turn.get("mixed_speakers"):
             async with stt.lock:
                 verified, _ = await asyncio.to_thread(stt.transcribe, dominant, False, True)

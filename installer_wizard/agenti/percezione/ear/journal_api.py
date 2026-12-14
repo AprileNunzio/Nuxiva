@@ -132,3 +132,46 @@ async def ear_reviews(request: Request):
         "summary": _read_review_summary(recorder.ROOT),
         "reviews": _read_recent_reviews(recorder.ROOT, limit),
     }
+
+
+def _valid_speaker_slug(slug: str) -> str:
+    from agenti.ear import idiolect
+    if not idiolect.valid_slug(slug):
+        raise HTTPException(400, "Identificativo persona non valido")
+    return slug
+
+
+@routes.get("/api/ear/idiolect")
+async def ear_idiolect_list(request: Request):
+    require_admin(request)
+    from agenti.ear import idiolect
+    return {"profiles": idiolect.idiolect_store.snapshot(), "people": household()}
+
+
+@routes.post("/api/ear/idiolect/{slug}/entry")
+async def ear_idiolect_upsert(slug: str, request: Request):
+    require_admin(request)
+    from agenti.ear import idiolect
+    clean_slug = _valid_speaker_slug(slug)
+    body = await request.json()
+    action = str(body.get("action") or "add").strip().lower()
+    spoken = str(body.get("spoken") or "").strip()[:80]
+    if action == "approve":
+        if not idiolect.idiolect_store.approve_entry(clean_slug, spoken):
+            raise HTTPException(404, "Voce idioletto non trovata")
+        return {"ok": True}
+    canonical = str(body.get("canonical") or "").strip()[:80]
+    if not idiolect.idiolect_store.add_manual(clean_slug, spoken, canonical):
+        raise HTTPException(400, "Espressione non valida")
+    return {"ok": True}
+
+
+@routes.delete("/api/ear/idiolect/{slug}/entry")
+async def ear_idiolect_delete(slug: str, request: Request):
+    require_admin(request)
+    from agenti.ear import idiolect
+    clean_slug = _valid_speaker_slug(slug)
+    spoken = str(request.query_params.get("spoken") or "").strip()[:80]
+    if not idiolect.idiolect_store.remove_entry(clean_slug, spoken):
+        raise HTTPException(404, "Voce idioletto non trovata")
+    return {"ok": True}

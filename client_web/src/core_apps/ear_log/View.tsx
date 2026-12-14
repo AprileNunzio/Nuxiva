@@ -1,15 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Cpu, Mic, SlidersHorizontal, Trash2 } from 'lucide-react';
+import { Cpu, Languages, Mic, SlidersHorizontal, Trash2 } from 'lucide-react';
 import { useScopedI18n } from '../../shared/i18n/useScopedI18n';
 import { AppFrame, Btn, Empty, List, Loading, Panel, Stat, StatRow, Unreachable } from '../shared/kit';
 import { FeatureRow } from '../shared/featureTypes';
 import { SettingsEditor } from '../shared/SettingsEditor';
 import { useAction, useResource } from '../shared/useResource';
 import { useFeature } from '../shared/useFeature';
-import { journalUrl, parseJournal, parseReviews, purgeJournal, reviewsUrl } from './api';
+import { idiolectUrl, journalUrl, parseIdiolect, parseJournal, parseReviews, purgeJournal, reviewsUrl } from './api';
 import { DeepReviewPanel } from './components/DeepReviewPanel';
 import { EntryCard } from './components/EntryCard';
 import { Filters } from './components/Filters';
+import { IdiolectPanel } from './components/IdiolectPanel';
 import { LivePanel } from './components/LivePanel';
 import { EarFilters } from './types';
 
@@ -31,10 +32,12 @@ export const View: React.FC = () => {
   const [confirmPurge, setConfirmPurge] = useState(false);
   const { data, error, loading, reload } = useResource<unknown>(journalUrl(filters), REFRESH_MS);
   const { data: reviewData, reload: reloadReviews } = useResource<unknown>(reviewsUrl(8), REFRESH_MS * 2);
+  const { data: idiolectData, reload: reloadIdiolect } = useResource<unknown>(idiolectUrl(), REFRESH_MS * 3);
   const { feature, reload: reloadFeature } = useFeature('ear', 0);
   const { busy, run } = useAction(reload);
   const journal = useMemo(() => (data === null ? null : parseJournal(data)), [data]);
   const reviews = useMemo(() => (reviewData === null ? null : parseReviews(reviewData)), [reviewData]);
+  const idiolect = useMemo(() => (idiolectData === null ? null : parseIdiolect(idiolectData)), [idiolectData]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setFilters((state) => (state.query === typed ? state : { ...state, query: typed, limit: PAGE })), 350);
@@ -72,6 +75,7 @@ export const View: React.FC = () => {
       onReload={() => {
         reload();
         reloadReviews();
+        reloadIdiolect();
       }}
       actions={
         <Btn tone="slate" onClick={() => setShowSettings((value) => !value)}>
@@ -93,6 +97,9 @@ export const View: React.FC = () => {
         </Panel>
         <Panel title={t('deep_review_title')} icon={<Cpu className="h-4 w-4 text-cyan-700" aria-hidden="true" />}>
           <DeepReviewPanel feed={reviews} t={t} />
+        </Panel>
+        <Panel title={t('idiolect_title')} icon={<Languages className="h-4 w-4 text-indigo-700" aria-hidden="true" />}>
+          <IdiolectPanel feed={idiolect} people={journal.people} busy={busy} t={t} run={run} onChanged={reloadIdiolect} />
         </Panel>
         {showSettings && feature ? (
           <Panel title={t('settings_title')}>

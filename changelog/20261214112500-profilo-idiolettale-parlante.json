@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-14",
+  "title": {
+    "it": "Profilo idiolettale per parlante: dialetti, cadenza e auto-apprendimento cifrato",
+    "en": "Per-speaker idiolect profile: dialects, cadence and encrypted self-learning",
+    "fr": "Profil idiolectal par locuteur : dialectes, cadence et auto-apprentissage chiffré",
+    "es": "Perfil idiolectal por hablante: dialectos, cadencia y autoaprendizaje cifrado"
+  },
+  "features": [
+    {
+      "it": "Motore Rust di normalizzazione fonetica dialettale, Evidence Gate anti-errore, rilevamento repair-turn e adattamento della cadenza vocale per ciascuna persona e ospite temporaneo.",
+      "en": "Rust dialect phonetic normalizer, Evidence Gate, repair-turn learning and adaptive speech cadence per household member and temporary guest.",
+      "fr": "Normaliseur phonétique dialectal en Rust, Evidence Gate, apprentissage par reformulation et cadence vocale adaptative par personne et invité temporaire.",
+      "es": "Normalizador fonético dialectal en Rust, Evidence Gate, aprendizaje por reformulación y cadencia vocal adaptativa por persona e invitado temporal."
+    },
+    {
+      "it": "Archivio locale cifrato per parlante, apprendimento automatico da feedback 8080 e pannello multilingua responsive per gestire dialetti e pronunce.",
+      "en": "Locally encrypted per-speaker store, automatic learning from 8080 feedback and responsive multilingual panel to manage dialects and pronunciations.",
+      "fr": "Stockage local chiffré par locuteur, apprentissage automatique depuis les retours 8080 et panneau multilingue responsive pour gérer dialectes et prononciations.",
+      "es": "Almacén local cifrado por hablante, aprendizaje automático desde los comentarios 8080 y panel multilingüe responsive para gestionar dialectos y pronunciaciones."
+    }
+  ]
+}

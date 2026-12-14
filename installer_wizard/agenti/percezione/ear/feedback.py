@@ -29,10 +29,25 @@ def learn_voice(entry: dict, voiceprints: Voiceprints, store) -> bool:
     return probe is not None and voiceprints.add(entry["fix_speaker"], probe, "feedback") > 0
 
 
+def learn_idiolect(entry: dict) -> bool:
+    import idiolect
+
+    correction = str(entry.get("correction") or "").strip()
+    heard = str(entry.get("text") or "").strip()
+    speaker = str(entry.get("fix_speaker") or entry.get("speaker") or "").strip()
+    if not correction or not heard or not speaker:
+        return False
+    return idiolect.idiolect_store.observe_feedback(speaker, heard, correction) > 0
+
+
 def apply_entry(entry: dict, voiceprints: Voiceprints, store) -> dict:
     if entry["verdict"] != "wrong":
-        return {"name": False, "voice": False}
-    return {"name": learn_name(entry), "voice": learn_voice(entry, voiceprints, store)}
+        return {"name": False, "voice": False, "idiolect": False}
+    return {
+        "name": learn_name(entry),
+        "voice": learn_voice(entry, voiceprints, store),
+        "idiolect": learn_idiolect(entry),
+    }
 
 
 def apply_pending(voiceprints: Voiceprints, store=journal_module.journal) -> int:

@@ -11,6 +11,8 @@ mod distress_phrases;
 pub mod endpoint;
 mod features;
 mod gain;
+pub mod idiolect;
+mod idiolect_phonetics;
 pub mod isolator_dsp;
 mod level;
 pub mod lock;
@@ -34,6 +36,10 @@ pub use attribution::{
 pub use denoiser::{Denoiser, DenoiserConfig, clean_utterance};
 pub use features::FrameFeatures;
 pub use gain::{exp_integral, omlsa_gain};
+pub use idiolect::{
+    DEFAULT_GUEST_TTL_S, IdiolectBook, IdiolectEntry, MAX_ENTRIES_PER_PROFILE, MAX_PROFILES,
+    ProsodyProfile, SpeakerIdiolect, phonetic_norm,
+};
 pub use isolator_dsp::{
     AnalyzedFrame, IsolatorConfig, IsolatorFrontend, ProbeMode, WB_BINS, WB_DEFAULT_LOOKAHEAD,
     WB_HOP, WB_MAX_LOOKAHEAD, WB_N_FFT, WB_PAD_LEFT, WB_RATE, energy_drop_guard, rms_f32,
@@ -63,6 +69,8 @@ mod attribution_tests;
 mod beat_tests;
 #[cfg(test)]
 mod danger_tests;
+#[cfg(test)]
+mod idiolect_tests;
 #[cfg(test)]
 mod isolator_dsp_tests;
 #[cfg(test)]

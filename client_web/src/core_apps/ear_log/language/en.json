@@ -72,6 +72,18 @@
     "deep_review_source": "Source: {{source}}",
     "deep_review_winner": "Best: {{method}}",
     "deep_review_match": "Match {{pct}}%",
-    "deep_review_autotuned": "{{count}} parameters tuned"
+    "deep_review_autotuned": "{{count}} parameters tuned",
+    "idiolect_title": "Speech style & dialects per person",
+    "idiolect_desc": "Associates dialects, pronunciations and cadence with each household member or guest (locally encrypted).",
+    "idiolect_person": "Person",
+    "idiolect_spoken_placeholder": "How they say it",
+    "idiolect_canonical_placeholder": "What it means",
+    "idiolect_add": "Add",
+    "idiolect_empty": "No personal speech profiles recorded yet.",
+    "idiolect_guest_badge": "temporary guest",
+    "idiolect_cadence": "{{wps}} words/s · pause {{sil}} s",
+    "idiolect_no_entries": "No custom expressions yet.",
+    "idiolect_approve": "Approve expression",
+    "idiolect_remove": "Remove expression"
   }
 }
