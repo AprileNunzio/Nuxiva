@@ -76,8 +76,9 @@ In scope:
 - tools, agent delegation, the forge (tools, widgets and features created by Nuxiva) and the understanding layer;
 - node pairing, node tokens and the satellite agents;
 - Nuxiva Core (`server/`), the sandbox broker (`sandbox_broker/`) and the isolation of generated code;
-- the music server (signed media URLs, share links, the compatible `/rest` API), the whiteboard and the camera
-  streams;
+- the music server (signed media URLs, share links, the compatible `/rest` API), the whiteboard, the camera
+  streams, the camera setup wizard and the NVR recording engine (`nuxiva-nvrd`);
+- the software connectors (`nuxiva-app-bridge`), the DNS filter and the upload scanner;
 - the installer, the update mechanism and the rollback logic (supply chain of the installation itself);
 - secrets handling: sealed files, the cloud vault, `nuxiva.env` permissions.
 
@@ -100,8 +101,9 @@ Out of scope (unless you can show a concrete security impact):
 | MCP | Bearer tokens, two access levels, confirmation required in code for sensitive tools, origin check, rate limits, audit trail; external servers untrusted by default and their replies treated as data |
 | Agents and forge | Confirmation is decided by each tool, inherited by delegation and by created tools; the forge produces validated descriptions, never executable code |
 | Generated code | Analyzed, then run only in an isolated sandbox (no network by default, read-only filesystem, no capabilities, resource limits; gVisor or Firecracker when available) |
-| Network | Host firewall, services bound to `127.0.0.1`, signed Core tokens, signed and expiring media URLs |
-| Privacy | Local by default; cloud, online voices and music recognition are optional; cameras off by default; widgets with personal data close when the person leaves |
+| Network | Host firewall (admin port 8080 open to private networks and VPNs only), services bound to `127.0.0.1`, signed Core tokens, signed and expiring media URLs, proprietary DNS filter and upload scanning |
+| Software connectors | The model never writes executable code: Rust-validated JSON descriptions, folders authorised by the administrator, fixed executables, clean environment, time and output limits |
+| Privacy | Local by default; cloud, online voices and music recognition are optional; cameras and webcams join the NVR and record on events, with per-camera privacy options, masks and encryption at rest; widgets with personal data close when the person leaves |
 | Updates | Only commits with a green CI run, post-install verification, nightly self-test and automatic rollback |
 
 ## Hardening guidance for operators
@@ -115,9 +117,10 @@ Out of scope (unless you can show a concrete security impact):
 - Create **standard** MCP tokens by default. Give **full access** tokens only to clients you trust, name them,
   review the audit log (`/api/mcp/audit`) and revoke tokens you no longer use.
 - Keep **automatic updates** and `NUXIVA_UPDATE_REQUIRE_CI=1` enabled, and leave the nightly self-test on.
+- Give the software connectors only the folders they need, with `read` access where writing is not required.
 - Use `NUXIVA_AGENT_ACCESS=standard` if the agent does not need the whole server.
 - Mark an external MCP server as *trusted* only if you control it.
-- Turn on cameras and recording only with the consent of the people filmed.
+- You are responsible for how cameras, audio, faces and plates are used where you live: Nuxiva offers privacy options per camera, and you configure them.
 
 If you find a secret (key, token, password) committed to the repository or pasted in an issue, report it
 privately at once so that it can be rotated.
@@ -145,7 +148,8 @@ codice**, non solo dal prompt (sintesi nel [README, §5](README_IT.md#5-modello-
 - **Ambito**: supervisore, pannello, server e client MCP, strumenti e fucina, nodi, Core e sandbox, musica,
   lavagna e telecamere, installatore e aggiornamenti, gestione dei segreti. **Fuori ambito**: ingegneria sociale,
   accesso fisico, DoS volumetrico, dipendenze senza exploit dimostrato, comportamenti dovuti a protezioni abbassate di proposito dall'amministratore.
+- **Connettori e telecamere**: i connettori ricevono solo descrizioni JSON validate e cartelle autorizzate; le telecamere registrano su evento con cifratura a riposo e opzioni di privacy per telecamera, e la responsabilità d'uso è di chi le configura.
 - **Consigli a chi installa**: l'amministrazione vive solo sulla 8080 in HTTPS con certificato automatico e non è
   raggiungibile dalla 80 o dalla 443; blocca la 8080 sul perimetro e tieni 80, 443 e 8080 solo in rete locale (VPN per l'accesso esterno),
   password robuste, token MCP standard per default e accesso completo solo a client fidati con revoca e controllo
-  del registro, aggiornamenti automatici e collaudo attivi, telecamere solo con il consenso delle persone.
+  del registro, aggiornamenti automatici e collaudo attivi, configura le opzioni di privacy delle telecamere.

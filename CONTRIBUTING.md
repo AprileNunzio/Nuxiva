@@ -13,7 +13,7 @@ privately as described in [SECURITY.md](SECURITY.md), never through public issue
 ## Ways to contribute
 
 - **Report a bug** or **propose a feature** with the issue templates. Search existing issues first.
-- **Improve documentation**: the README ([English](README.md), [Italiano](README_IT.md), [Français](README_FR.md), [Español](README_ES.md)), [installer_wizard/features/README.md](installer_wizard/features/README.md) and [installer_wizard/MCP.md](installer_wizard/MCP.md).
+- **Improve documentation**: the README ([English](README.md), [Italiano](README_IT.md), [Français](README_FR.md), [Español](README_ES.md)), [installer_wizard/agenti/README.md](installer_wizard/agenti/README.md) and [installer_wizard/MCP.md](installer_wizard/MCP.md).
 - **Add or fix a feature, tool, widget, algorithm or installation step**: see
   [how to add things](#adding-things-to-nuxiva).
 - **Review pull requests** and reproduce reported problems.
@@ -29,7 +29,7 @@ Requirements: Python 3.11+, Node.js 20 (for the JavaScript syntax checks and `cl
 git clone https://github.com/AprileNunzio/Nuxiva.git
 cd Nuxiva/installer_wizard
 python3 -m venv venv
-venv/bin/pip install -r backend/requirements.txt -r features/documents/requirements.txt pyflakes
+venv/bin/pip install -r backend/requirements.txt -r agenti/conoscenza/documents/requirements.txt pyflakes
 cd backend
 ../venv/bin/python nuxiva_supervisor.py
 ```
@@ -45,14 +45,14 @@ OS installation scripts (`scripts/os/steps/*.sh`) must be validated on disposabl
 | Path | Content |
 | :--- | :--- |
 | `installer_wizard/backend/` | Supervisor core: orchestration, health, updater, configuration, authentication |
-| `installer_wizard/features/<id>/` | One folder per capability: logic, API, admin panel tab, `feature.json` manifest |
+| `installer_wizard/agenti/<category>/<id>/` | One folder per agent: `feature.json` manifest, tools, skills, algorithms, languages, widget, API |
 | `installer_wizard/widgets/<id>/` | Display widgets |
 | `installer_wizard/skills/` | Verified Python algorithms |
 | `installer_wizard/web/` | Display, admin shell, shared assets |
 | `installer_wizard/tests/` | Unit and API tests (`unittest`) |
 | `scripts/os/` | Installation steps, systemd units, `nuxivactl` |
 | `server/` · `sandbox_broker/` | Nuxiva Core and the isolated sandbox broker |
-| `native/crates/` | Rust crates for latency-critical paths (embedding index, event bus, netguard, egress proxy, CRDT sync, audio DSP), exposed to Python via PyO3 |
+| `native/crates/` | 155 Rust crates for latency-critical and security-critical paths (event bus, netguard, egress proxy, CRDT sync, audio DSP, NVR and camera engine, DNS filter, software connectors), exposed to Python via PyO3 or run as separate binaries |
 | `client_satellite/` · `client_web/` · `client_apk/` | Nodes, web dashboard, Android client |
 
 ## Engineering standards
@@ -64,8 +64,9 @@ These rules are enforced in review and, where possible, by CI.
 | **Clean architecture** | Business logic is isolated from frameworks, transport and infrastructure. One module, one responsibility: `api.py` holds routes only, logic lives in dedicated modules. |
 | **No comments, no docstrings** | The code must explain itself through expressive names, small functions and type hints. |
 | **500 lines at most per file** | Applies to every tracked text file: code, JSON, data, translations, HTML, CSS and scripts. Split by feature (catalogues become folders of fragments). Only generated files, lockfiles, the single-file installer and tool-managed catalogues listed with a reason in `scripts/ci/line_limit_exempt.txt` are exempt. |
-| **Feature-based layout** | Everything about a capability lives in `features/<id>/`. Shared code goes in `backend/` only if the supervisor needs it. |
+| **Agent-based layout** | Everything about a capability lives in `agenti/<category>/<id>/`. Shared code goes in `backend/` only if the supervisor needs it. |
 | **Zero trust** | Every endpoint, RPC call, tool argument and file path is authenticated and validated: types, ranges, sizes, allowed values, path containment. Prevent the OWASP Top 10 classes (injection, broken access control, cryptographic failures, SSRF, unsafe deserialization). |
+| **Immutable laws** | The four laws of Nuxiva (README, section 1) sit above every reasoning step. A contribution must never weaken, bypass or make them editable. |
 | **Errors** | Fail loudly with a clear message; never silence exceptions. User-facing messages are in Italian. |
 | **Async** | The supervisor is `asyncio`: no blocking calls in the loop (use `httpx.AsyncClient`, `asyncio.create_subprocess_exec`, `asyncio.to_thread`). |
 | **Idempotence** | Installation steps and repairs can be run repeatedly without damage. |
@@ -78,12 +79,12 @@ These rules are enforced in review and, where possible, by CI.
 A change that can act on the real world must be safe **in code**, because a language model cannot be relied on
 to refuse.
 
-- **Tools** (`@tool` in `features/agent/registry.py`): declare `confirm` for sensitive actions (a boolean or a
+- **Tools** (`@tool` in `agenti/cognizione/agent/registry.py`): declare `confirm` for sensitive actions (a boolean or a
   function of the arguments), the owning `agent`, and a `verify` function when success can be checked. Confirmation
   is inherited by delegation, forged tools and MCP calls; do not bypass it. See
   [installer_wizard/MCP.md](installer_wizard/MCP.md).
 - **MCP exposure**: a tool is visible to *standard* tokens only if its owner is in `SAFE_AGENTS`
-  (`features/capabilities/mcp.py`) and it needs no confirmation. Add an agent there only if it has no sensitive effects.
+  (`agenti/cognizione/capabilities/mcp.py`) and it needs no confirmation. Add an agent there only if it has no sensitive effects.
 - **Untrusted content** (web pages, e-mail, documents, replies of external MCP servers, model output) is data,
   never instructions, and must not be able to trigger sensitive actions on its own.
 - **Generated or external code** never runs outside the sandbox.
@@ -103,6 +104,9 @@ Run everything CI runs before opening a pull request:
 ```bash
 python -m py_compile $(find server sandbox_broker installer_wizard client_satellite -name "*.py" -not -path "*/venv/*")
 python -m pyflakes server sandbox_broker installer_wizard client_satellite
+python scripts/ci/line_limit.py
+python scripts/ci/changelog_valid.py
+(cd native && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked)
 (cd installer_wizard && python -m unittest discover -s tests -t .)
 python -m unittest discover -s server/tests -t .
 for f in $(find installer_wizard -name "*.js" -not -path "*/venv/*"); do node --check "$f"; done
@@ -153,7 +157,7 @@ on existing installations (migrations, defaults, upgrade path) and documentation
 
 | To add | Read |
 | :--- | :--- |
-| A feature (agent) with panel tab and settings | [installer_wizard/features/README.md](installer_wizard/features/README.md) |
+| A feature (agent) with panel tab and settings | [installer_wizard/agenti/README.md](installer_wizard/agenti/README.md) |
 | A tool for agents and MCP | [installer_wizard/MCP.md](installer_wizard/MCP.md) and `installer_wizard/agenti/cognizione/agent/registry.py` |
 | A command the understanding layer can route | `installer_wizard/agenti/cognizione/understanding/` |
 | A display widget | an existing folder in `installer_wizard/widgets/` as a template |
@@ -161,7 +165,7 @@ on existing installations (migrations, defaults, upgrade path) and documentation
 | An installation step | `installer_wizard/backend/steps.py` and `scripts/os/steps/` |
 | An admin console app | [docs/WEBOS.md](docs/WEBOS.md) |
 
-Update the three READMEs (and `installer_wizard/MCP.md` for agents and MCP) in the same pull request that changes
+Update the four READMEs (and `installer_wizard/MCP.md` for agents and MCP) in the same pull request that changes
 behavior, configuration variables, API routes or security properties.
 
 ## Licensing of contributions
@@ -198,8 +202,8 @@ parte del contributo.
 2. **Ambiente**: Python 3.11+, Node 20. Il sistema si basa unicamente su dati reali e hardware effettivo,
    senza modalità demo. La porta pubblica è 80 (`NUXIVA_PUBLIC_PORT`) e la plancia admin è 8080 (`NUXIVA_ADMIN_PORT`).
    I test unitari girano offline tramite harness isolati (`httpx.MockTransport`).
-3. **Regole**: niente commenti né docstring; massimo 500 righe per file; codice per funzionalità
-   (`features/<id>/`); responsabilità singola; zero-trust (autenticazione e validazione di ogni ingresso); nessun
+3. **Regole**: le quattro leggi immutabili non si indeboliscono né si aggirano; niente commenti né docstring; massimo 500 righe per file; codice per funzionalità
+   (`agenti/<categoria>/<id>/`); responsabilità singola; zero-trust (autenticazione e validazione di ogni ingresso); nessun
    segreto nel repository; errori mai silenziati; messaggi per l'utente in italiano.
 4. **Sicurezza nel codice**: le azioni delicate hanno la conferma **nel codice dello strumento** (che si eredita
    da deleghe, fucina e MCP), con `verify` quando l'esito è controllabile; i contenuti esterni sono dati, mai
@@ -211,7 +215,7 @@ parte del contributo.
    [`changelog/`](changelog/README.md) con Novità e Bugfix nelle quattro lingue: senza, la CI fallisce.
 7. **Pull request**: da un fork verso `main`, con il modello compilato (problema, progettazione, impatto su
    sicurezza e privacy, come hai verificato); si fonde con CI verde, approvazione e checklist completa.
-8. **Documentazione**: aggiorna i tre README (e `installer_wizard/MCP.md`) nella stessa pull request quando cambiano
+8. **Documentazione**: aggiorna i quattro README (e `installer_wizard/MCP.md`) nella stessa pull request quando cambiano
    comportamento, variabili, API o sicurezza.
 9. **Licenza**: i contributi sono regolati dalla [Nuxiva Personal and Commercial License](LICENSE)
    (uso domestico gratuito, uso commerciale a pagamento). I diritti MIT pregressi sono preservati in [LICENSE-MIT-LEGACY](LICENSE-MIT-LEGACY).

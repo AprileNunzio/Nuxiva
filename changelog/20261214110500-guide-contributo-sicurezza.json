@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-14",
+  "title": {
+    "it": "Guide di contributo, sicurezza e licenze aggiornate",
+    "en": "Contributing, security and licence guides updated",
+    "fr": "Guides de contribution, sécurité et licences mis à jour",
+    "es": "Guías de contribución, seguridad y licencias actualizadas"
+  },
+  "features": [
+    {
+      "it": "Le guide per chi contribuisce, la politica di sicurezza e le note sulle licenze descrivono ora i connettori software, le telecamere con registrazione, il filtro DNS e le quattro leggi immutabili.",
+      "en": "The contributing guide, the security policy and the licence notes now cover the software connectors, cameras with recording, the DNS filter and the four immutable laws.",
+      "fr": "Le guide de contribution, la politique de sécurité et les notes de licence décrivent désormais les connecteurs logiciels, les caméras avec enregistrement, le filtre DNS et les quatre lois immuables.",
+      "es": "La guía de contribución, la política de seguridad y las notas de licencia describen ahora los conectores de software, las cámaras con grabación, el filtro DNS y las cuatro leyes inmutables."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Corretti nelle guide i percorsi delle cartelle degli agenti e il numero di README da aggiornare.",
+      "en": "Fixed the agent folder paths and the number of READMEs to update in the guides.",
+      "fr": "Correction des chemins des dossiers d'agents et du nombre de README à mettre à jour dans les guides.",
+      "es": "Corregidas en las guías las rutas de las carpetas de agentes y el número de README que actualizar."
+    }
+  ]
+}

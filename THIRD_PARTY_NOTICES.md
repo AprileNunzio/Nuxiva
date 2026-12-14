@@ -99,7 +99,7 @@ PyO3, tokio, serde, serde_json, socket2 and landlock (MIT or Apache-2.0); whatla
 detection; unicode-ident (MIT or Apache-2.0, and Unicode-3.0). The cognitive core (`cortex-core`) adds aes-gcm, ed25519-dalek,
 getrandom, hkdf, sha2, unicode-normalization and zeroize (MIT or Apache-2.0).
 The Print Screen service (`nuxiva-screenshot`) adds png (MIT or Apache-2.0) for masking and encoding screenshots.
-`cargo metadata` lists every crate with its license.
+tract-onnx (MIT or Apache-2.0) runs the speaker model in `core_brain` without a native library. `cargo metadata` lists every crate with its license.
 
 ### Optional local models for the hippocampus router
 
@@ -120,10 +120,10 @@ AndroidX, Material Components, OkHttp, Kotlin coroutines (Apache-2.0); ArduinoJs
 
 ### External programs started by Nuxiva
 
-Blender (GPL-2.0-or-later), LibreDWG (GPL-3.0), FFmpeg (LGPL/GPL), LibreOffice (MPL-2.0), CUPS (Apache-2.0),
+Blender (GPL-2.0-or-later), Godot Engine (MIT), FreeCAD (LGPL-2.1-or-later), Krita (GPL-3.0-or-later), ClamAV (GPL-2.0, optional), LibreDWG (GPL-3.0), FFmpeg (LGPL/GPL), LibreOffice (MPL-2.0), CUPS (Apache-2.0),
 Docker (Apache-2.0), gVisor (Apache-2.0), Firecracker (Apache-2.0), Ollama (MIT), Piper engine (MIT), nftables (GPL-2.0),
 WireGuard tools (GPL-2.0), OpenVPN (GPL-2.0), strongSwan (GPL-2.0), Tailscale client (BSD-3-Clause), ZeroTier One (MPL-2.0),
-linux-enable-ir-emitter (MIT), NVIDIA drivers (proprietary, installed from the distribution). They run as separate
+linux-enable-ir-emitter (MIT), NVIDIA drivers (proprietary, installed from the distribution). Unity, Unreal Engine, AutoCAD and ArchiCAD are proprietary programs that the user installs and licenses separately; the software connectors only start them, with the user's own license. They run as separate
 programs and are not part of Nuxiva's code.
 
 ## Trademarks
