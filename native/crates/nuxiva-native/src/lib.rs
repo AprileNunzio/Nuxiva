@@ -76,6 +76,7 @@ mod multitask;
 mod node;
 mod node_telemetry;
 mod nvr;
+mod onboarding;
 mod peer_ledger;
 mod percept;
 mod planner;
@@ -381,5 +382,6 @@ fn nuxiva_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(update_system_plan, m)?)?;
     m.add_function(wrap_pyfunction!(update_system_auto_config, m)?)?;
     m.add_function(wrap_pyfunction!(update_valid_package, m)?)?;
+    onboarding::register(m)?;
     Ok(())
 }

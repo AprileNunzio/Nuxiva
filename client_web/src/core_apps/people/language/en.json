@@ -168,6 +168,23 @@
     "training_tip_mic_low": "The microphone level is low: raise the microphone gain.",
     "training_tip_clipping": "The microphone clips when you speak loudly: lower the gain.",
     "open_control_panel": "Open the Control Panel",
-    "tab_health": "Health"
+    "tab_health": "Health",
+    "onboarding_title": "Live onboarding: {name}",
+    "onboarding_phase_disambiguate_target": "Waiting for target face confirmation",
+    "onboarding_phase_pending_consent": "Waiting for explicit consent",
+    "onboarding_phase_active": "Multi-modal acquisition active",
+    "onboarding_phase_completed": "Profile completed",
+    "onboarding_phase_aborted": "Session aborted",
+    "onboarding_grant_consent": "Grant consent",
+    "onboarding_pause_chat": "Pause chat",
+    "onboarding_resume_chat": "Resume chat",
+    "onboarding_abort": "Abort and erase",
+    "onboarding_face": "Face (RGB/IR)",
+    "onboarding_traits": "Physiognomy & traits",
+    "onboarding_voice": "Voice & idiolect",
+    "onboarding_visual_traits": "Observed traits:",
+    "onboarding_self_answered": "Self-resolved:",
+    "onboarding_synced_facts": "Synced to Identity Manager",
+    "onboarding_undo": "Undo"
   }
 }

@@ -14,7 +14,7 @@ from config import STATE_DIR
 from core_client import core
 from agenti.chat import voice_id
 from agenti.games import saves as games_saves
-from agenti.people import connectors, faces, insight_api, overview, panel, people, views, voice_training
+from agenti.people import connectors, faces, insight_api, onboarding_api, overview, panel, people, views, voice_training
 from agenti.people.mentions import mentions
 from agenti.people.fingerprint import api as fingerprint_api
 from agenti.people.fingerprint.store import bindings as fingerprint_bindings
@@ -356,6 +356,7 @@ admin_routes.include_router(vitals_api.admin_routes)
 public_routes.include_router(vitals_api.public_routes)
 admin_routes.include_router(fingerprint_api.admin_routes)
 admin_routes.include_router(wellbeing_api.admin_routes)
+admin_routes.include_router(onboarding_api.admin_routes)
 public_routes.include_router(fingerprint_api.public_routes)
 
 

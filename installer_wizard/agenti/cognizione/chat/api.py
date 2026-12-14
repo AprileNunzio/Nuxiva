@@ -24,7 +24,7 @@ from agenti.brain.trace import trace
 from agenti.capabilities import manifest as capabilities
 from agenti.chat import duplex_feed
 from agenti.chat.shaping import context as shaping_context, decide as shaping_decide
-from agenti.chat import addressee, brain_chain, context as request_context, intents, interrupt, multitask, personal_memory, speaker, streaming, threads, turns, voice_id, wake
+from agenti.chat import addressee, brain_chain, context as request_context, intents, interrupt, multitask, personal_memory, social_intro, speaker, streaming, threads, turns, voice_id, wake
 from agenti.chat.dialogue import dialogue
 from agenti.chat.interactions import trail
 from agenti.chat.journey_flow import ChatJourney
@@ -190,14 +190,16 @@ async def assistant_chat(text: str, device: str, heard_lang: str | None = None, 
     reply_ctx = shaping_context.build(device, principal.slug if principal else "", bool(heard.get("followup")))
     shaping_context.activate(reply_ctx)
     flow = ChatJourney(said, text, device, heard.get("speaker") or "utente", internal=internal)
-    enroll = voice_id.command(text)
+    enroll = voice_id.command(text) or social_intro.handle(text)
     if guard.attempt(said) or guard.attempt(text):
         guard.record(said, device)
         flow.refused(guard.REFUSAL)
         result = {"reply": guard.REFUSAL, "intent": "laws", "agent": "leggi fondamentali", "elapsed_ms": 0}
     elif enroll:
         flow.enrolled(enroll[0])
-        result = {"reply": enroll[0], "ui": enroll[1], "intent": "voice_id", "agent": "impronta vocale", "elapsed_ms": 0}
+        is_social = "onboarding" in (enroll[1] or {})
+        result = {"reply": enroll[0], "ui": enroll[1], "intent": "social_onboarding" if is_social else "voice_id",
+                  "agent": "gestore identità" if is_social else "impronta vocale", "elapsed_ms": 0}
     else:
         flow.begin()
         if not internal:

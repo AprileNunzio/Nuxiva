@@ -7,6 +7,7 @@ import { RemindersTab } from './components/RemindersTab';
 import { HouseHabits } from './house/HouseHabits';
 import { IdentityGallery } from './identity/IdentityGallery';
 import { PersonPage } from './identity/PersonPage';
+import { LiveOnboardingCard } from './onboarding/LiveOnboardingCard';
 import { panelClass, usePeopleI18n } from './scope';
 
 export const View: React.FC = () => {
@@ -91,6 +92,7 @@ export const View: React.FC = () => {
           </button>
         ))}
       </div>
+      <LiveOnboardingCard onSync={() => void list.refresh()} />
       {tab === 'reminders' && (
         <RemindersTab
           onOpen={(slug) => {

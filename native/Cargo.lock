@@ -2844,6 +2844,7 @@ dependencies = [
  "nuxiva-multitask-core",
  "nuxiva-node-core",
  "nuxiva-nvr-core",
+ "nuxiva-onboarding-core",
  "nuxiva-peer-core",
  "nuxiva-peer-ledger",
  "nuxiva-percept-core",
@@ -2919,6 +2920,10 @@ dependencies = [
  "serde_json",
  "sha2",
 ]
+
+[[package]]
+name = "nuxiva-onboarding-core"
+version = "5.8.28"
 
 [[package]]
 name = "nuxiva-peer-core"

@@ -168,6 +168,23 @@
     "training_tip_mic_low": "Il volume del microfono è basso: alza il guadagno del microfono.",
     "training_tip_clipping": "Il microfono satura quando parli forte: abbassa il guadagno.",
     "open_control_panel": "Apri il Pannello di controllo",
-    "tab_health": "Salute"
+    "tab_health": "Salute",
+    "onboarding_title": "Conoscenza in corso: {name}",
+    "onboarding_phase_disambiguate_target": "In attesa di conferma del volto",
+    "onboarding_phase_pending_consent": "In attesa del consenso esplicito",
+    "onboarding_phase_active": "Acquisizione multi-modale attiva",
+    "onboarding_phase_completed": "Profilo completato",
+    "onboarding_phase_aborted": "Sessione annullata",
+    "onboarding_grant_consent": "Conferma consenso",
+    "onboarding_pause_chat": "Pausa chat",
+    "onboarding_resume_chat": "Riprendi chat",
+    "onboarding_abort": "Annulla e cancella",
+    "onboarding_face": "Volto (RGB/IR)",
+    "onboarding_traits": "Fisionomia e attributi",
+    "onboarding_voice": "Voce e idioletto",
+    "onboarding_visual_traits": "Tratti osservati:",
+    "onboarding_self_answered": "Auto-risolti:",
+    "onboarding_synced_facts": "Sincronizzati nel Gestore Identità",
+    "onboarding_undo": "Annulla"
   }
 }

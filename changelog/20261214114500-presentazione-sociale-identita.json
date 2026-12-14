@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-14",
+  "title": {
+    "it": "Presentazione sociale autonoma e onboarding multi-modale nel Gestore Identità",
+    "en": "Autonomous social introduction and multi-modal onboarding in Identity Manager",
+    "fr": "Présentation sociale autonome et intégration multimodale dans le Gestionnaire d'identité",
+    "es": "Presentación social autónoma e incorporación multimodal en el Gestor de Identidad"
+  },
+  "features": [
+    {
+      "it": "Motore Rust di ragionamento epistemico (nuxiva-onboarding-core) per qualsiasi nome e contesto: auto-risposta dai sensori, disambiguazione dinamica di omonimie e ortografia, Presenter Exclusion Gate anti-contaminazione vocale ed ereditarietà Zero-Trust di permessi e associazioni familiari bidirezionali.",
+      "en": "Rust epistemic reasoning engine (nuxiva-onboarding-core) for any name and context: sensor self-answering, dynamic homonym and spelling disambiguation, Presenter Exclusion Gate against voice contamination and Zero-Trust permission and reciprocal relation inheritance.",
+      "fr": "Moteur Rust de raisonnement épistémique (nuxiva-onboarding-core) pour tout nom et contexte : auto-réponse par capteurs, désambiguïsation dynamique des homonymes et de l'orthographe, Presenter Exclusion Gate anti-contamination vocale et héritage Zero-Trust des permissions et relations réciproques.",
+      "es": "Motor Rust de razonamiento epistémico (nuxiva-onboarding-core) para cualquier nombre y contexto: autorrespuesta por sensores, desambiguación dinámica de homónimos y ortografía, Presenter Exclusion Gate contra contaminación vocal y herencia Zero-Trust de permisos y relaciones recíprocas."
+    },
+    {
+      "it": "Orchestratore multi-modale con consenso GDPR esplicito, conversazione autonoma opt-in, autosincronizzazione transazionale nel Gestore Identità e scheda live 8080 con Undo atomico e controllo consenso/pausa.",
+      "en": "Multi-modal orchestrator with explicit GDPR consent, opt-in autonomous conversation, transactional auto-sync to Identity Manager and live 8080 card with atomic Undo and consent/pause controls.",
+      "fr": "Orchestrateur multimodal avec consentement RGPD explicite, conversation autonome opt-in, synchronisation transactionnelle dans le Gestionnaire d'identité et carte live 8080 avec annulation atomique.",
+      "es": "Orquestador multimodal con consentimiento RGPD explícito, conversación autónoma opt-in, autosincronización transaccional en el Gestor de Identidad y tarjeta en vivo 8080 con deshacer atómico."
+    }
+  ]
+}
