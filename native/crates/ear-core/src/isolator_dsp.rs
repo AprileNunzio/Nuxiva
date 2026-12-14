@@ -176,8 +176,12 @@ impl IsolatorFrontend {
         let wet = config.wet_mix();
         let mut planner = RealFftPlanner::<f32>::new();
         let delay = config.algorithmic_delay_samples();
-        let raw_len = WB_PAD_LEFT
-            .saturating_add(config.lookahead_frames.saturating_add(1).saturating_mul(WB_HOP));
+        let raw_len = WB_PAD_LEFT.saturating_add(
+            config
+                .lookahead_frames
+                .saturating_add(1)
+                .saturating_mul(WB_HOP),
+        );
         let gain_len = delay.saturating_add(WB_HOP);
         Self {
             config,
@@ -321,10 +325,7 @@ impl IsolatorFrontend {
             return vec![0.0_f32; WB_HOP];
         }
         for (idx, slot) in self.spec_buf.iter_mut().enumerate() {
-            let re = delta_ri
-                .get(idx.saturating_mul(2))
-                .copied()
-                .unwrap_or(0.0);
+            let re = delta_ri.get(idx.saturating_mul(2)).copied().unwrap_or(0.0);
             let im = delta_ri
                 .get(idx.saturating_mul(2).saturating_add(1))
                 .copied()
@@ -342,12 +343,7 @@ impl IsolatorFrontend {
         }
         let _ = self.inverse.process(&mut self.spec_buf, &mut self.ifft_buf);
         let scale = 1.0 / WB_N_FFT as f32;
-        for ((ola, sample), w) in self
-            .ola_delta
-            .iter_mut()
-            .zip(&self.ifft_buf)
-            .zip(&self.win)
-        {
+        for ((ola, sample), w) in self.ola_delta.iter_mut().zip(&self.ifft_buf).zip(&self.win) {
             *ola += *sample * scale * *w;
         }
 
@@ -356,7 +352,12 @@ impl IsolatorFrontend {
             let d = self.ola_delta.get(i).copied().unwrap_or(0.0)
                 * self.inv_env.get(i).copied().unwrap_or(1.0);
             let raw = self.last_raw_aligned.get(i).copied().unwrap_or(0.0);
-            let g = self.last_gain_aligned.get(i).copied().unwrap_or(1.0).max(1e-6);
+            let g = self
+                .last_gain_aligned
+                .get(i)
+                .copied()
+                .unwrap_or(1.0)
+                .max(1e-6);
             let mixed = (raw + self.wet * d) / g;
             if let Some(slot) = out.get_mut(i) {
                 *slot = if mixed.is_finite() {
@@ -414,7 +415,11 @@ pub fn rms_f32(samples: &[f32]) -> f32 {
 }
 
 #[must_use]
-pub fn energy_drop_guard(isolated: &[f32], fallback: &[f32], min_retention: f32) -> (Vec<f32>, bool) {
+pub fn energy_drop_guard(
+    isolated: &[f32],
+    fallback: &[f32],
+    min_retention: f32,
+) -> (Vec<f32>, bool) {
     let n = isolated.len().min(fallback.len());
     if n == 0 {
         return (Vec::new(), false);

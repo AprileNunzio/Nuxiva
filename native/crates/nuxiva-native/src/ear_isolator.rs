@@ -2,8 +2,8 @@ use std::path::{Component, Path};
 use std::sync::Mutex;
 
 use nuxiva_ear_core::{
-    IsolatorConfig, IsolatorFrontend, MAX_UTTERANCE_SAMPLES, WB_BINS, WB_DEFAULT_LOOKAHEAD,
-    WB_HOP, energy_drop_guard, snr_probe_mode,
+    IsolatorConfig, IsolatorFrontend, MAX_UTTERANCE_SAMPLES, WB_BINS, WB_DEFAULT_LOOKAHEAD, WB_HOP,
+    energy_drop_guard, snr_probe_mode,
 };
 use pyo3::exceptions::{PyRuntimeError, PyValueError};
 use pyo3::prelude::*;
@@ -94,12 +94,7 @@ impl RustIsolatorFrontend {
     ) -> PyResult<(Bound<'py, PyBytes>, Bound<'py, PyBytes>, bool, u64)> {
         let samples = floats(frame, WB_HOP)?;
         let analyzed = py
-            .detach(|| {
-                self.inner
-                    .lock()
-                    .ok()
-                    .map(|mut f| f.analyze_hop(&samples))
-            })
+            .detach(|| self.inner.lock().ok().map(|mut f| f.analyze_hop(&samples)))
             .ok_or_else(lock_error)?;
         Ok((
             float_bytes(py, &analyzed.x_in_ri),
@@ -156,10 +151,7 @@ fn ear_validate_onnx_path(path: &str, allowed_roots: Option<Vec<String>>) -> PyR
         return Err(PyValueError::new_err("ear.isolator.path_invalid"));
     }
     let raw = Path::new(path);
-    if raw
-        .components()
-        .any(|c| matches!(c, Component::ParentDir))
-    {
+    if raw.components().any(|c| matches!(c, Component::ParentDir)) {
         return Err(PyValueError::new_err("ear.isolator.path_traversal"));
     }
     let ext = raw

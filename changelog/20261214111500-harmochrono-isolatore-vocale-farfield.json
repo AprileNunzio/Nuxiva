@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-14",
+  "title": {
+    "it": "Isolatore vocale HarmoChrono, protezione da lontano e rianalisi multi-metodo",
+    "en": "HarmoChrono voice isolator, far-field protection and multi-method deep review",
+    "fr": "Isolateur vocal HarmoChrono, protection lointaine et réanalyse multiméthode",
+    "es": "Aislador vocal HarmoChrono, protección lejana y reanálisis multimétodo"
+  },
+  "features": [
+    {
+      "it": "Motore DSP Rust causale a 16 kHz con guardia da lontano, anti-cancellazione energetica e validazione Zero-Trust dei modelli ONNX HarmoChrono.",
+      "en": "Causal 16 kHz Rust DSP engine with far-field gain guard, energy-drop protection and Zero-Trust validation for HarmoChrono ONNX models.",
+      "fr": "Moteur DSP Rust causal à 16 kHz avec garde de gain lointain, protection contre la chute d'énergie et validation Zero-Trust des modèles ONNX HarmoChrono.",
+      "es": "Motor DSP Rust causal a 16 kHz con guarda de ganancia lejana, protección contra caída de energía y validación Zero-Trust de modelos ONNX HarmoChrono."
+    },
+    {
+      "it": "Riconoscimento vocale dual-probe per identificare chi parla anche con rumore e rianalisi profonda multi-metodo con pannello dedicato nella console 8080.",
+      "en": "Dual-probe speaker identification in noisy rooms and multi-method background deep re-analysis with a dedicated panel in the 8080 console.",
+      "fr": "Identification du locuteur à double sonde en environnement bruyant et réanalyse approfondie multiméthode avec panneau dédié dans la console 8080.",
+      "es": "Identificación de hablante con doble sonda en entornos ruidosos y reanálisis profundo multimétodo con panel dedicado en la consola 8080."
+    }
+  ]
+}
