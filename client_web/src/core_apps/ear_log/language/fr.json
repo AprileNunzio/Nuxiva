@@ -117,6 +117,20 @@
     "ent_gdpr_title": "Droit à l'oubli certifié (RGPD)",
     "ent_gdpr_erase": "Supprimer biométrie et idiolecte",
     "ent_gdpr_confirm": "Confirmer la suppression définitive",
-    "ent_gdpr_receipt": "Suppression certifiée · reçu SHA-256 : {{hash}}…"
+    "ent_gdpr_receipt": "Suppression certifiée · reçu SHA-256 : {{hash}}…",
+    "syn_title": "Carte Synaptique Cognitive (Logique Quaternaire)",
+    "syn_subtitle": "Raisonnement associatif local P0/P1/P2 à 0 token LLM avec événements acoustiques ambiants.",
+    "syn_savings": "{pct}% résolus à 0 token LLM",
+    "syn_edges_count": "{count} liens",
+    "syn_route": "Décision",
+    "syn_inquiries": "Questions internes",
+    "syn_resolved": "Auto-résolues",
+    "syn_conflicts": "Conflits",
+    "syn_source_ph": "Signal (ex. heavy_coat)",
+    "syn_target_ph": "Inférence (ex. cold_outside)",
+    "syn_add_edge": "Ajouter une synapse",
+    "syn_boost": "Renforcer le lien",
+    "syn_weaken": "Affaiblir le lien",
+    "syn_remove": "Supprimer le lien"
   }
 }

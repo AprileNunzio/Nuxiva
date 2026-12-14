@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-14",
+  "title": {
+    "it": "Motore sinaptico cognitivo a logica quaternaria, eventi acustici ambientali e risparmio token LLM",
+    "en": "Quaternary cognitive synaptic engine, ambient acoustic events and zero-token LLM routing",
+    "fr": "Moteur synaptique cognitif à logique quaternaire, événements acoustiques ambiants et économie de tokens LLM",
+    "es": "Motor sináptico cognitivo de lógica cuaternaria, eventos acústicos ambientales y ahorro de tokens LLM"
+  },
+  "features": [
+    {
+      "it": "Nuovo crate Rust nuxiva-synapse-core con logica quaternaria di Belnap (True/False/Unknown/Conflict), BeliefState multi-ipotesi, grafo causale con Spreading Activation multi-hop, coda di micro-domande P0/P1/P2 in background e indice episodico di co-presenza.",
+      "en": "New Rust crate nuxiva-synapse-core with Belnap quaternary logic (True/False/Unknown/Conflict), multi-hypothesis BeliefState, multi-hop Spreading Activation causal graph, P0/P1/P2 background inquiry scheduler and episodic co-presence index.",
+      "fr": "Nouveau crate Rust nuxiva-synapse-core avec logique quaternaire de Belnap (True/False/Unknown/Conflict), BeliefState multi-hypothèses, graphe causal à propagation d'activation, file d'interrogations P0/P1/P2 et index épisodique de co-présence.",
+      "es": "Nuevo crate Rust nuxiva-synapse-core con lógica cuaternaria de Belnap (True/False/Unknown/Conflict), BeliefState multi-hipótesis, grafo causal con propagación de activación, cola de preguntas P0/P1/P2 e índice episódico de copresencia."
+    },
+    {
+      "it": "Classificatore eventi acustici ambientali (auto in avvicinamento, allarme fumo, vetri rotti, passi notturni), distillazione Hebbiana con persistenza locale e pannello Mappa Sinaptica Live nella console 8080; sincronizzato Cargo.lock alla versione 5.8.29.",
+      "en": "Ambient acoustic event classifier (approaching car, smoke alarm, glass break, night footsteps), Hebbian distillation with local persistence and Live Synaptic Map panel in 8080 console; synchronized Cargo.lock to 5.8.29.",
+      "fr": "Classificateur d'événements acoustiques ambiants (voiture en approche, alarme fumée, bris de verre, pas nocturnes), distillation hebbienne locale et panneau Carte Synaptique dans la console 8080 ; Cargo.lock synchronisé sur 5.8.29.",
+      "es": "Clasificador de eventos acústicos ambientales (coche acercándose, alarma de humo, rotura de cristal, pasos nocturnos), destilación hebbiana local y panel Mapa Sináptico en la consola 8080; Cargo.lock sincronizado con 5.8.29."
+    }
+  ]
+}

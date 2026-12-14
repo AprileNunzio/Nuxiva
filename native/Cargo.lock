@@ -2872,6 +2872,7 @@ dependencies = [
  "nuxiva-supervisor-core",
  "nuxiva-surface-core",
  "nuxiva-swarm-core",
+ "nuxiva-synapse-core",
  "nuxiva-taskq-core",
  "nuxiva-telemetry-core",
  "nuxiva-token-core",
@@ -2923,7 +2924,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-onboarding-core"
-version = "5.8.28"
+version = "5.8.29"
 
 [[package]]
 name = "nuxiva-peer-core"
@@ -3304,6 +3305,10 @@ dependencies = [
  "sha2",
  "tokio",
 ]
+
+[[package]]
+name = "nuxiva-synapse-core"
+version = "5.8.29"
 
 [[package]]
 name = "nuxiva-taskq-core"

@@ -117,6 +117,20 @@
     "ent_gdpr_title": "Derecho al olvido certificado (RGPD)",
     "ent_gdpr_erase": "Eliminar biometría e idiolecto",
     "ent_gdpr_confirm": "Confirmar borrado definitivo",
-    "ent_gdpr_receipt": "Borrado certificado · recibo SHA-256: {{hash}}…"
+    "ent_gdpr_receipt": "Borrado certificado · recibo SHA-256: {{hash}}…",
+    "syn_title": "Mapa Sináptico Cognitivo (Lógica Cuaternaria)",
+    "syn_subtitle": "Razonamiento asociativo local P0/P1/P2 a 0 tokens LLM con eventos acústicos ambientales.",
+    "syn_savings": "{pct}% resueltos a 0 tokens LLM",
+    "syn_edges_count": "{count} enlaces",
+    "syn_route": "Decisión",
+    "syn_inquiries": "Preguntas internas",
+    "syn_resolved": "Autorresueltas",
+    "syn_conflicts": "Conflictos",
+    "syn_source_ph": "Estímulo (ej. heavy_coat)",
+    "syn_target_ph": "Inferencia (ej. cold_outside)",
+    "syn_add_edge": "Añadir sinapsis",
+    "syn_boost": "Reforzar enlace",
+    "syn_weaken": "Debilitar enlace",
+    "syn_remove": "Eliminar enlace"
   }
 }

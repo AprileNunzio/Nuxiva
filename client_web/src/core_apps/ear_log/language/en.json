@@ -117,6 +117,20 @@
     "ent_gdpr_title": "Certified Right to Erasure (GDPR)",
     "ent_gdpr_erase": "Erase biometrics & idiolect",
     "ent_gdpr_confirm": "Confirm permanent erasure",
-    "ent_gdpr_receipt": "Certified erasure · SHA-256 receipt: {{hash}}…"
+    "ent_gdpr_receipt": "Certified erasure · SHA-256 receipt: {{hash}}…",
+    "syn_title": "Cognitive Synaptic Map (Quaternary Logic)",
+    "syn_subtitle": "Local P0/P1/P2 associative reasoning at 0 LLM tokens with ambient acoustic events.",
+    "syn_savings": "{pct}% resolved at 0 LLM tokens",
+    "syn_edges_count": "{count} links",
+    "syn_route": "Route",
+    "syn_inquiries": "Internal inquiries",
+    "syn_resolved": "Self-resolved",
+    "syn_conflicts": "Conflicts",
+    "syn_source_ph": "Cue (e.g. heavy_coat)",
+    "syn_target_ph": "Inference (e.g. cold_outside)",
+    "syn_add_edge": "Add synapse",
+    "syn_boost": "Reinforce link",
+    "syn_weaken": "Weaken link",
+    "syn_remove": "Remove link"
   }
 }

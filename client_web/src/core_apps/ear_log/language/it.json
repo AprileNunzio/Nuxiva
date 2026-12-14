@@ -117,6 +117,20 @@
     "ent_gdpr_title": "Diritto all'oblio certificato (GDPR)",
     "ent_gdpr_erase": "Elimina biometria e idioletto",
     "ent_gdpr_confirm": "Conferma cancellazione definitiva",
-    "ent_gdpr_receipt": "Cancellazione certificata · ricevuta SHA-256: {{hash}}…"
+    "ent_gdpr_receipt": "Cancellazione certificata · ricevuta SHA-256: {{hash}}…",
+    "syn_title": "Mappa Sinaptica Cognitiva (Logica Quaternaria)",
+    "syn_subtitle": "Ragionamento associativo locale P0/P1/P2 a 0 token LLM con eventi acustici ambientali.",
+    "syn_savings": "{pct}% risolti a 0 token LLM",
+    "syn_edges_count": "{count} collegamenti",
+    "syn_route": "Decisione",
+    "syn_inquiries": "Domande interne",
+    "syn_resolved": "Auto-risolte",
+    "syn_conflicts": "Conflitti",
+    "syn_source_ph": "Stimolo (es. heavy_coat)",
+    "syn_target_ph": "Inferenza (es. cold_outside)",
+    "syn_add_edge": "Aggiungi sinapsi",
+    "syn_boost": "Rafforza collegamento",
+    "syn_weaken": "Indebolisci collegamento",
+    "syn_remove": "Rimuovi collegamento"
   }
 }

@@ -178,5 +178,7 @@ async def ear_idiolect_delete(slug: str, request: Request):
 
 
 from agenti.ear import enterprise_api as _enterprise_api
+from agenti.ear import synapse_api as _synapse_api
 
 routes.include_router(_enterprise_api.routes)
+routes.include_router(_synapse_api.routes)

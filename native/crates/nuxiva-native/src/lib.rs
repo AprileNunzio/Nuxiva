@@ -101,6 +101,7 @@ mod stage;
 mod supervisor;
 mod surface;
 mod swarm;
+mod synapse;
 mod taskq;
 mod telemetry;
 mod token;
@@ -383,5 +384,6 @@ fn nuxiva_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(update_system_auto_config, m)?)?;
     m.add_function(wrap_pyfunction!(update_valid_package, m)?)?;
     onboarding::register(m)?;
+    synapse::register(m)?;
     Ok(())
 }
