@@ -9,11 +9,15 @@ import {
   EarLive,
   EarPerson,
   EarStats,
+  EnrollmentScript,
+  EnrollmentStep,
   EntryKind,
   FeedbackInput,
   IdiolectEntry,
   IdiolectFeed,
   IdiolectProfile,
+  RoomTelemetry,
+  TelemetrySnapshot,
   Verdict,
 } from './types';
 
@@ -206,3 +210,56 @@ export const approveIdiolectEntry = (slug: string, spoken: string) =>
 
 export const deleteIdiolectEntry = (slug: string, spoken: string) =>
   sendJson(`/api/ear/idiolect/${encodeURIComponent(slug)}/entry?spoken=${encodeURIComponent(spoken)}`, 'DELETE');
+
+export const enrollmentScriptUrl = (lang: string): string =>
+  `/api/ear/enrollment/script?lang=${encodeURIComponent(lang.slice(0, 5))}`;
+
+const parseEnrollmentStep = (raw: unknown): EnrollmentStep | null => {
+  const row = asObject(raw);
+  const kind = text(row.kind);
+  const value = text(row.text);
+  if ((kind !== 'word' && kind !== 'phrase') || !value) return null;
+  return { index: num(row.index), kind, text: value.slice(0, 160), lang: text(row.lang, 'it') };
+};
+
+export const parseEnrollmentScript = (raw: unknown): EnrollmentScript => {
+  const body = asObject(raw);
+  return {
+    lang: text(body.lang, 'it'),
+    assistant: text(body.assistant, 'Nuxiva'),
+    steps: asList(body.steps).map(parseEnrollmentStep).filter((s): s is EnrollmentStep => s !== null),
+  };
+};
+
+export const verifyEnrollmentStep = (slug: string, expected: string, heard: string, lang: string, durationS: number) =>
+  sendJson('/api/ear/enrollment/verify', 'POST', { slug, expected, heard, lang, duration_s: durationS });
+
+export const telemetryUrl = (): string => '/api/ear/telemetry';
+
+const parseRoomTelemetry = (raw: unknown): RoomTelemetry | null => {
+  const row = asObject(raw);
+  const room = text(row.room);
+  if (!room) return null;
+  return {
+    room: room.slice(0, 32),
+    baselineSnrDb: num(row.baseline_snr_db),
+    currentSnrDb: num(row.current_snr_db),
+    agreementAvg: num(row.agreement_avg, 1),
+    guardTriggers: num(row.guard_triggers),
+    utterances: num(row.utterances),
+    driftAlert: flag(row.drift_alert),
+  };
+};
+
+export const parseTelemetry = (raw: unknown): TelemetrySnapshot => {
+  const body = asObject(raw);
+  return {
+    rooms: asList(body.rooms).map(parseRoomTelemetry).filter((r): r is RoomTelemetry => r !== null),
+    ecapaReady: flag(body.ecapa_ready),
+    tseReady: flag(body.tse_ready),
+    crdtEntries: num(body.crdt_entries),
+  };
+};
+
+export const gdprErasePerson = (slug: string) =>
+  sendJson(`/api/ear/gdpr/erase/${encodeURIComponent(slug)}`, 'POST', {});

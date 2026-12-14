@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-14",
+  "title": {
+    "it": "Certificazione vocale guidata parola-per-parola e 5 moduli enterprise per l'ascolto",
+    "en": "Guided word-by-word voice certification and 5 enterprise listening modules",
+    "fr": "Certification vocale guidée mot à mot et 5 modules d'écoute entreprise",
+    "es": "Certificación vocal guiada palabra por palabra y 5 módulos empresariales de escucha"
+  },
+  "features": [
+    {
+      "it": "Avvio vocale naturale in qualsiasi formulazione del percorso guidato sulla pagina 8080: lettura parola per parola con avanzamento automatico e frasi brevi nella lingua dell'utente per certificare timbro e modo di parlare, anche durante la prima configurazione.",
+      "en": "Natural voice trigger in any phrasing for the guided 8080 wizard: word-by-word reading with auto-advance and short phrases in the user's language to certify timbre and speech style, including first-time setup.",
+      "fr": "Déclenchement vocal naturel de l'assistant guidé sur la page 8080 : lecture mot à mot avec passage automatique et phrases courtes dans la langue de l'utilisateur pour certifier le timbre et la diction, y compris lors de la configuration initiale.",
+      "es": "Activación vocal natural del asistente guiado en la página 8080: lectura palabra por palabra con avance automático y frases cortas en el idioma del usuario para certificar timbre y forma de hablar, incluso en la primera configuración."
+    },
+    {
+      "it": "Motore Rust enterprise con fusione biometrica dual-model (WeSpeaker + ECAPA-TDNN ONNX), hook Target Speaker Extraction, sincronizzazione CRDT dei profili idiolettali sulla mesh, telemetria drift microfoni per stanza e cancellazione certificata GDPR con ricevuta SHA-256.",
+      "en": "Enterprise Rust core with dual-model biometric fusion (WeSpeaker + ECAPA-TDNN ONNX), Target Speaker Extraction hook, CRDT idiolect sync across mesh, per-room microphone drift telemetry and certified GDPR erasure with SHA-256 receipt.",
+      "fr": "Noyau Rust entreprise avec fusion biométrique double modèle (WeSpeaker + ECAPA-TDNN ONNX), hook Target Speaker Extraction, synchronisation CRDT des idiolectes sur le mesh, télémétrie de dérive micro par pièce et effacement RGPD certifié avec reçu SHA-256.",
+      "es": "Núcleo Rust empresarial con fusión biométrica de doble modelo (WeSpeaker + ECAPA-TDNN ONNX), hook Target Speaker Extraction, sincronización CRDT de idiolectos en la malla, telemetría de deriva de micrófonos por habitación y borrado RGPD certificado con recibo SHA-256."
+    }
+  ]
+}

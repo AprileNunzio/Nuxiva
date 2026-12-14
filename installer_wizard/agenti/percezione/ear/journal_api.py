@@ -175,3 +175,8 @@ async def ear_idiolect_delete(slug: str, request: Request):
     if not idiolect.idiolect_store.remove_entry(clean_slug, spoken):
         raise HTTPException(404, "Voce idioletto non trovata")
     return {"ok": True}
+
+
+from agenti.ear import enterprise_api as _enterprise_api
+
+routes.include_router(_enterprise_api.routes)

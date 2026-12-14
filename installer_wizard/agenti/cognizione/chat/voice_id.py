@@ -11,8 +11,15 @@ from agenti.people import identity, people, voice_training
 PRINTS = Path("/var/lib/nuxiva/voiceprints")
 OFFERS = STATE_DIR / "voice_offers.json"
 OFFER_EVERY = 3 * 86400
-ENROLL = re.compile(r"\b(?:impara|registra|memorizza|riconosci)\b.{0,15}\b(?:la )?mia voce\b|\btest (?:di lettura|vocale)\b",
-                    re.I)
+ENROLL = re.compile(
+    r"\b(?:impara|registra|memorizza|riconosci|configura|avvia|inizia|attiva)\b.{0,32}"
+    r"\b(?:(?:la )?mia voce|timbro(?: di voce)?|riconoscimento (?:della )?voce|riconoscimento vocale)\b"
+    r"|\btest (?:di lettura|vocale)\b"
+    r"|\b(?:start|begin|launch|open|configure)\b.{0,24}\bvoice (?:recognition|enrollment|profile)\b"
+    r"|\b(?:iniciar|activar|configurar)\b.{0,24}\breconocimiento (?:de )?voz\b"
+    r"|\b(?:démarrer|lancer|activer|configurer)\b.{0,24}\breconnaissance vocale\b",
+    re.I,
+)
 SETUP = re.compile(r"\b(?:avvia|inizia|fai|rifai|ripeti|ricomincia)\b.{0,12}\bconfigurazione\b.{0,12}\b(?:utente|"
                    r"del (?:mio )?profilo|da zero|personale)\b|\bconfigurami da zero\b|\b(?:start|run) (?:the )?user setup\b",
                    re.I)
@@ -119,5 +126,15 @@ def command(text: str) -> tuple[str, dict] | None:
 def session(profile: dict, setup: bool = False) -> dict:
     lang = voice_training.language(profile.get("language") or read_env().get("NUXIVA_UI_LANG"))
     steps = voice_training.setup_plan(lang) if setup else voice_training.plan(lang)
-    return {"mode": "enroll", "train": True, "slug": profile["slug"], "name": identity.first_name(profile), "lang": lang,
-            "assistant": voice_training.get_assistant_name(), "plan": steps, "setup": setup}
+    return {
+        "mode": "enroll",
+        "app": "ear_log",
+        "guided": True,
+        "train": True,
+        "slug": profile["slug"],
+        "name": identity.first_name(profile),
+        "lang": lang,
+        "assistant": voice_training.get_assistant_name(),
+        "plan": steps,
+        "setup": setup,
+    }

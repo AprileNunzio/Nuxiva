@@ -1,15 +1,29 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Cpu, Languages, Mic, SlidersHorizontal, Trash2 } from 'lucide-react';
+import { Activity, AudioLines, Cpu, Languages, Mic, SlidersHorizontal, Trash2 } from 'lucide-react';
 import { useScopedI18n } from '../../shared/i18n/useScopedI18n';
 import { AppFrame, Btn, Empty, List, Loading, Panel, Stat, StatRow, Unreachable } from '../shared/kit';
 import { FeatureRow } from '../shared/featureTypes';
 import { SettingsEditor } from '../shared/SettingsEditor';
 import { useAction, useResource } from '../shared/useResource';
 import { useFeature } from '../shared/useFeature';
-import { idiolectUrl, journalUrl, parseIdiolect, parseJournal, parseReviews, purgeJournal, reviewsUrl } from './api';
+import {
+  enrollmentScriptUrl,
+  idiolectUrl,
+  journalUrl,
+  parseEnrollmentScript,
+  parseIdiolect,
+  parseJournal,
+  parseReviews,
+  parseTelemetry,
+  purgeJournal,
+  reviewsUrl,
+  telemetryUrl,
+} from './api';
 import { DeepReviewPanel } from './components/DeepReviewPanel';
+import { EnterpriseTelemetryPanel } from './components/EnterpriseTelemetryPanel';
 import { EntryCard } from './components/EntryCard';
 import { Filters } from './components/Filters';
+import { GuidedEnrollmentPanel } from './components/GuidedEnrollmentPanel';
 import { IdiolectPanel } from './components/IdiolectPanel';
 import { LivePanel } from './components/LivePanel';
 import { EarFilters } from './types';
@@ -33,11 +47,15 @@ export const View: React.FC = () => {
   const { data, error, loading, reload } = useResource<unknown>(journalUrl(filters), REFRESH_MS);
   const { data: reviewData, reload: reloadReviews } = useResource<unknown>(reviewsUrl(8), REFRESH_MS * 2);
   const { data: idiolectData, reload: reloadIdiolect } = useResource<unknown>(idiolectUrl(), REFRESH_MS * 3);
+  const { data: scriptData } = useResource<unknown>(enrollmentScriptUrl(lang), 0);
+  const { data: telemetryData, reload: reloadTelemetry } = useResource<unknown>(telemetryUrl(), REFRESH_MS * 3);
   const { feature, reload: reloadFeature } = useFeature('ear', 0);
   const { busy, run } = useAction(reload);
   const journal = useMemo(() => (data === null ? null : parseJournal(data)), [data]);
   const reviews = useMemo(() => (reviewData === null ? null : parseReviews(reviewData)), [reviewData]);
   const idiolect = useMemo(() => (idiolectData === null ? null : parseIdiolect(idiolectData)), [idiolectData]);
+  const script = useMemo(() => (scriptData === null ? null : parseEnrollmentScript(scriptData)), [scriptData]);
+  const telemetry = useMemo(() => (telemetryData === null ? null : parseTelemetry(telemetryData)), [telemetryData]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setFilters((state) => (state.query === typed ? state : { ...state, query: typed, limit: PAGE })), 350);
@@ -76,6 +94,7 @@ export const View: React.FC = () => {
         reload();
         reloadReviews();
         reloadIdiolect();
+        reloadTelemetry();
       }}
       actions={
         <Btn tone="slate" onClick={() => setShowSettings((value) => !value)}>
@@ -95,11 +114,21 @@ export const View: React.FC = () => {
           <LivePanel live={journal.live} t={t} />
           <p className="mt-2 text-xs text-slate-500">{t('privacy_note')}</p>
         </Panel>
+        <Panel title={t('enroll_title')} icon={<AudioLines className="h-4 w-4 text-indigo-700" aria-hidden="true" />}>
+          <GuidedEnrollmentPanel script={script} people={journal.people} busy={busy} lang={lang} t={t} run={run} onCertified={reloadIdiolect} />
+        </Panel>
         <Panel title={t('deep_review_title')} icon={<Cpu className="h-4 w-4 text-cyan-700" aria-hidden="true" />}>
           <DeepReviewPanel feed={reviews} t={t} />
         </Panel>
         <Panel title={t('idiolect_title')} icon={<Languages className="h-4 w-4 text-indigo-700" aria-hidden="true" />}>
           <IdiolectPanel feed={idiolect} people={journal.people} busy={busy} t={t} run={run} onChanged={reloadIdiolect} />
+        </Panel>
+        <Panel title={t('ent_title')} icon={<Activity className="h-4 w-4 text-emerald-700" aria-hidden="true" />}>
+          <EnterpriseTelemetryPanel telemetry={telemetry} people={journal.people} busy={busy} t={t} run={run} onErased={() => {
+            reload();
+            reloadIdiolect();
+            reloadTelemetry();
+          }} />
         </Panel>
         {showSettings && feature ? (
           <Panel title={t('settings_title')}>

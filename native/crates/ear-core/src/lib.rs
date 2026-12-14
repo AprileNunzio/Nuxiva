@@ -9,6 +9,7 @@ mod denoiser;
 pub mod distress;
 mod distress_phrases;
 pub mod endpoint;
+pub mod enterprise_voice;
 mod features;
 mod gain;
 pub mod idiolect;
@@ -34,6 +35,10 @@ pub use attribution::{
     Attribution, AttributionPolicy, Attributor, Evidence, MAX_FOREIGN, WindowVerdict,
 };
 pub use denoiser::{Denoiser, DenoiserConfig, clean_utterance};
+pub use enterprise_voice::{
+    AttributionFusionInput, AttributionFusionResult, CrdtIdiolectRow, EnrollmentScore,
+    MicTelemetry, RoomMetrics, fuse_attribution, merge_crdt_rows, score_enrollment_step,
+};
 pub use features::FrameFeatures;
 pub use gain::{exp_integral, omlsa_gain};
 pub use idiolect::{
@@ -69,6 +74,8 @@ mod attribution_tests;
 mod beat_tests;
 #[cfg(test)]
 mod danger_tests;
+#[cfg(test)]
+mod enterprise_voice_tests;
 #[cfg(test)]
 mod idiolect_tests;
 #[cfg(test)]

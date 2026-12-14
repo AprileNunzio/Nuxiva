@@ -126,3 +126,33 @@ export interface IdiolectFeed {
   readonly profiles: readonly IdiolectProfile[];
   readonly people: readonly EarPerson[];
 }
+
+export interface EnrollmentStep {
+  readonly index: number;
+  readonly kind: 'word' | 'phrase';
+  readonly text: string;
+  readonly lang: string;
+}
+
+export interface EnrollmentScript {
+  readonly lang: string;
+  readonly assistant: string;
+  readonly steps: readonly EnrollmentStep[];
+}
+
+export interface RoomTelemetry {
+  readonly room: string;
+  readonly baselineSnrDb: number;
+  readonly currentSnrDb: number;
+  readonly agreementAvg: number;
+  readonly guardTriggers: number;
+  readonly utterances: number;
+  readonly driftAlert: boolean;
+}
+
+export interface TelemetrySnapshot {
+  readonly rooms: readonly RoomTelemetry[];
+  readonly ecapaReady: boolean;
+  readonly tseReady: boolean;
+  readonly crdtEntries: number;
+}

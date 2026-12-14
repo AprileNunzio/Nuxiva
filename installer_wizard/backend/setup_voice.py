@@ -44,3 +44,13 @@ async def setup_assistant(request: Request, _: None = Depends(require_open)):
     import setup_complete
     name = session_manager.config.get("assistant_name") or ""
     return JSONResponse({"assistant_name": name, "wake_word": setup_complete.wake_word(name)}, headers=NO_CACHE)
+
+
+@router.get("/api/setup/voice-script")
+async def setup_voice_script(request: Request, _: None = Depends(require_open)):
+    from agenti.ear import enrollment_script
+
+    lang = request.query_params.get("lang") or session_manager.config.get("language") or "it"
+    assistant = str(session_manager.config.get("assistant_name") or "Nuxiva")
+    steps = enrollment_script.build_guided_plan(lang, assistant)
+    return JSONResponse({"lang": enrollment_script.resolve_lang(lang), "assistant": assistant, "steps": steps}, headers=NO_CACHE)

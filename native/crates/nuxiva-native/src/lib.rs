@@ -34,6 +34,7 @@ mod duplex;
 mod duplex_stream;
 mod ear;
 mod ear_array;
+mod ear_enterprise;
 mod ear_idiolect;
 mod ear_isolator;
 mod ear_music;
@@ -231,6 +232,7 @@ fn nuxiva_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     graph::register(m)?;
     knowledge::register(m)?;
     ear_array::register(m)?;
+    ear_enterprise::register(m)?;
     ear_idiolect::register(m)?;
     ear_isolator::register(m)?;
     ear_music::register(m)?;
