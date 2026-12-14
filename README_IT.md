@@ -13,7 +13,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/AprileNunzio/Nuxiva/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI&color=0EA5E9)](https://github.com/AprileNunzio/Nuxiva/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/AprileNunzio/Nuxiva?style=flat-square&logo=github&logoColor=white&label=Release&color=0A1A2F)](https://github.com/AprileNunzio/Nuxiva/releases/latest)
 [![Stars](https://img.shields.io/github/stars/AprileNunzio/Nuxiva?style=flat-square&logo=github&logoColor=white&color=22D3EE&labelColor=0A1A2F)](https://github.com/AprileNunzio/Nuxiva/stargazers)
-![Rust Core](https://img.shields.io/badge/Rust-93_crate_%C2%B7_forbid(unsafe)-DEA584?style=flat-square&logo=rust&logoColor=white&labelColor=0A1A2F)
+![Rust Core](https://img.shields.io/badge/Rust-155_crate_%C2%B7_forbid(unsafe)-DEA584?style=flat-square&logo=rust&logoColor=white&labelColor=0A1A2F)
 ![MCP](https://img.shields.io/badge/MCP-Server_%26_Client-006B75?style=flat-square&labelColor=0A1A2F)
 ![Platform](https://img.shields.io/badge/Linux-Debian_%7C_Ubuntu_(x86__64_%7C_arm64)-0A1A2F?style=flat-square&logo=linux&logoColor=white)
 [![License](https://img.shields.io/badge/License-Free_Personal_%7C_Commercial-0A1A2F?style=flat-square)](LICENSE)
@@ -48,7 +48,7 @@
       Integrazione Home Assistant con gemello digitale, riconoscimento facciale/gesti/NVR con ricerca naturale e server <code>/mcp</code> con audit verificabile.
     </td>
     <td width="50%" valign="top">
-      <h3>🛡️ Core Rust Zero-Trust (93 Crate)</h3>
+      <h3>🛡️ Core Rust Zero-Trust (155 Crate)</h3>
       <code>unsafe_code = "forbid"</code> sull'intero workspace, Linux PAM, cassaforte cifrata, proxy di uscita Rust, firewall <code>nftables</code> e sandbox gVisor/Firecracker.
     </td>
   </tr>
@@ -99,7 +99,7 @@ Nuxiva trasforma una macchina Linux, o un piccolo gruppo di macchine, in un assi
 | **Agenti autonomi multi-agente & Tool Forge** | No | Limitato | No | **Sì (DAG + Active Inference)** |
 | **Integrazione Home Assistant + gemello digitale** | Bridge cloud | No | Solo core | **Integrato** |
 | **Server MCP nativo (`/mcp`) & Client MCP** | No | Parziale | No | **Integrato (consensi + audit log)** |
-| **Sandbox zero-trust & proxy di uscita Rust** | N/D | No | No | **93 crate Rust (`forbid(unsafe)`)** |
+| **Sandbox zero-trust & proxy di uscita Rust** | N/D | No | No | **155 crate Rust (`forbid(unsafe)`)** |
 | **Client Android, Windows, Linux Edge & ESP32** | Ecosistema chiuso | Solo web | Mobile/ESP | **Multipiattaforma** |
 
 Principi di progettazione:
@@ -143,7 +143,7 @@ Tutti gli screenshot sono presi da una build non modificata del branch `main`.
 
 ## 3. Capacità
 
-Le capacità sono raggruppate per area. Ogni area è composta da moduli indipendenti in `installer_wizard/features/`; l'elenco dei moduli cresce nel tempo, quindi questa sezione descrive cosa copre ogni area invece di elencare ogni singolo modulo.
+Le capacità sono raggruppate per area. Ogni area è composta da agenti indipendenti in `installer_wizard/agenti/`; l'elenco dei moduli cresce nel tempo, quindi questa sezione descrive cosa copre ogni area invece di elencare ogni singolo modulo.
 
 ### Conversazione e voce
 Parola di attivazione e riconoscimento vocale offline, sintesi vocale neurale in molte lingue, riconoscimento di chi parla, conversazione continua, clonazione e progettazione di voci, abbassamento automatico dei contenuti multimediali mentre l'utente parla, e chat remota con testo, voce e foto tramite bridge di messaggistica.
@@ -158,7 +158,13 @@ Un agente che usa strumenti, pianifica passo dopo passo e chiede conferma prima 
 Integrazione con Home Assistant (stanze, piani, dispositivi, presenze), un motore di automazioni con trigger, condizioni, rami, cicli, passaggi paralleli e tracce di esecuzione, rilevamento delle abitudini, un gemello digitale che simula i comandi prima di eseguirli, allarmi di emergenza, mappa di piani e stanze, posizione, meteo e mappe.
 
 ### Persone, visione e sicurezza
-Profili per persona con dati privati mostrati solo alla persona riconosciuta, riconoscimento facciale locale, gestione delle telecamere con visione dal vivo e sensori per telecamera, archivio eventi NVR con ricerca in linguaggio naturale, controllo con i gesti delle mani, esploratore della rete, firewall alimentato da analisi nativa dei pacchetti, gestione VPN multiprotocollo, cassaforte cifrata, backup verificabili e ripristino di fabbrica protetto.
+Profili per persona con dati privati mostrati solo alla persona riconosciuta, riconoscimento facciale locale, gestione delle telecamere con visione dal vivo e sensori per telecamera, procedura guidata per le telecamere (bastano indirizzo, utente e password, i flussi si trovano da soli), NVR con motore di registrazione in Rust, cifratura a riposo, registrazione su evento, rilevatori per telecamera e diario della scena ricercabile in linguaggio naturale, controllo con i gesti delle mani, esploratore della rete, firewall alimentato da analisi nativa dei pacchetti, gestione VPN multiprotocollo, cassaforte cifrata, backup verificabili e ripristino di fabbrica protetto. Un filtro DNS privato (`dns-shield`) blocca pubblicità, tracker, phishing e domini che diffondono virus per tutti i dispositivi della rete.
+
+### Connettori per i programmi professionali
+Nuxiva guida i programmi installati sul computer tramite `nuxiva-app-bridge`: Godot, Unity, Unreal Engine, Blender, AutoCAD, ArchiCAD, FreeCAD, Krita e FFmpeg. Il modello non scrive mai codice eseguibile: invia descrizioni JSON validate in Rust, i programmi partono solo da cartelle autorizzate dall'amministratore, con ambiente ripulito, tempo massimo e senza shell. Se un connettore manca o si rompe, gli altri continuano a funzionare. Dettagli in [docs/connettori-software.md](docs/connettori-software.md).
+
+### Assistente autonomo
+Nuxiva lavora come assistente completamente autonomo: i lavori lunghi sono seguiti nel registro delle attività e consegnati con anteprima a lavoro finito, anche dopo un riavvio. Le automazioni sono di tre tipi, fisse (di sistema, non eliminabili), dell'utente e temporanee, e un custode spegne ogni automazione che fallisce tre volte di fila. Gli strumenti vengono caricati su richiesta, così il modello vede solo gli schemi che servono. Tutto ciò che esce di casa, come un post o un'email, aspetta in una coda di approvazione finché una persona non conferma.
 
 ### Display, media e creatività
 Un desktop a widget in cui le informazioni compaiono quando sono pertinenti, un regista del display che organizza gli schermi tra i dispositivi, modalità kiosk, una presenza animata dell'assistente, riproduzione multimediale con casting, IPTV, sport in diretta, uno studio musicale, una lavagna condivisa, generazione e visualizzazione di modelli 3D, composizione di scene 3D e giochi.
@@ -215,7 +221,7 @@ flowchart LR
 | Componente | Percorso | Tecnologia | Responsabilità |
 | :--- | :--- | :--- | :--- |
 | Supervisore | `installer_wizard/backend/` | Python, FastAPI, Uvicorn | Installazione, ciclo di vita, API HTTP e WebSocket, autenticazione, aggiornamenti, scoperta dei moduli |
-| Moduli funzionali | `installer_wizard/features/` | Python | Capacità: rotte, comandi vocali e di chat, strumenti per gli agenti, traduzioni |
+| Agenti | `installer_wizard/agenti/` | Python | Capacità: rotte, comandi vocali e di chat, strumenti per gli agenti, traduzioni |
 | Widget | `installer_wizard/agenti/<categoria>/<agente>/widget/` | JavaScript, CSS | Widget del display in parole semplici, dentro ogni agente |
 | Core | `server/` | Python | Instradamento delle richieste, motori di ragionamento, motore decisionale, plasticità, event sourcing, generazione di skill |
 | Livello nativo | `native/crates/` | Rust (edition 2024) | Codice critico per prestazioni e sicurezza, esposto a Python tramite PyO3 |
@@ -251,9 +257,9 @@ flowchart TD
 - **Fucina degli Strumenti e Auto-Riparazione in Sandbox (`agency-forge/src/sandbox/`, `agency-forge/src/healing/`, `server/features/continuous_learning/learning_loop.py`)**: quando un agente fallisce o manca uno strumento, Nuxiva classifica la causa (`MissingCapability`, `SchemaDrift`, `EndpointRelocated`, `AuthExpired`, `SandboxGuardViolation`), sintetizza il codice, lo valida tramite AST Guard (zero import o costrutti pericolosi) e lo attiva solo se supera i test deterministici entro `4000 ms` in sandbox isolata.
 - **Compilatore di Scorciatoie a Zero Token (`reflex-core/src/shortcut_compiler.rs`)**: le risoluzioni lente del modello linguistico che si ripetono con esito confermato vengono raggruppate tramite embedding n-gram L2-normalizzati a 1024 dimensioni e promosse automaticamente a riflessi istantanei nella memoria plastica, azzerando il consumo di token nelle chiamate successive.
 
-### 4.3 Livello nativo Rust (93 Crate con `unsafe_code = "forbid"`)
+### 4.3 Livello nativo Rust (155 Crate con `unsafe_code = "forbid"`)
 
-Il workspace Rust in `native/` comprende **93 crate nativi** compilati con `unsafe_code = "forbid"` e regole Clippy che vietano a livello di compilazione `unwrap`, `expect`, `panic`, `indexing_slicing` e `arithmetic_side_effects`: bus dei messaggi, analisi dei pacchetti per il firewall (`netguard`), proxy di uscita (`egress`), replica CRDT tra nodi (`crdt-core`), DSP audio (`audio-dsp`), riconoscimento della parola di attivazione e della voce (`wakeword-core`, `ear-core`, `duplex-core`), riconoscimento facciale e dei gesti (`face-core`, `gesture-core`), motore di riflessi e oracolo formale a zero allucinazioni (`reflex-core`), motore di iniziativa e costo di interruzione (`initiative-core`, `proactivity-core`, `reflect-core`), motore dell'agenzia di progetto (`agency-domain`, `agency-planner`, `agency-scheduler`, `agency-thought`, `agency-forge`, `agency-foresight`, `agency-ledger` con catena HMAC, `agency-codeindex`, `agency-daemon`) e il motore centrale `core_brain`. L'elenco completo dei crate è in `native/Cargo.toml`.
+Il workspace Rust in `native/` comprende **155 crate nativi** compilati con `unsafe_code = "forbid"` e regole Clippy che vietano a livello di compilazione `unwrap`, `expect`, `panic`, `indexing_slicing` e `arithmetic_side_effects`: bus dei messaggi, analisi dei pacchetti per il firewall (`netguard`), proxy di uscita (`egress`), replica CRDT tra nodi (`crdt-core`), DSP audio (`audio-dsp`), riconoscimento della parola di attivazione e della voce (`wakeword-core`, `ear-core`, `duplex-core`), riconoscimento facciale e dei gesti (`face-core`, `gesture-core`), motore di riflessi e oracolo formale a zero allucinazioni (`reflex-core`), motore di iniziativa e costo di interruzione (`initiative-core`, `proactivity-core`, `reflect-core`), motore dell'agenzia di progetto (`agency-domain`, `agency-planner`, `agency-scheduler`, `agency-thought`, `agency-forge`, `agency-foresight`, `agency-ledger` con catena HMAC, `agency-codeindex`, `agency-daemon`) e il motore centrale `core_brain`. L'elenco completo dei crate è in `native/Cargo.toml`.
 
 ### 4.4 Pipeline di installazione
 
@@ -283,6 +289,7 @@ flowchart LR
 | Autorizzazione | Conferme obbligatorie per le azioni rischiose, biometria vocale facoltativa, visibilità per persona dei dati privati |
 | Esecuzione del codice | Il codice generato gira solo nel sandbox broker, senza rete né accesso all'host per impostazione predefinita, facoltativamente in gVisor o in micro-VM Firecracker |
 | Rete | Traffico in uscita della sandbox tramite il proxy Rust (solo host consentiti, indirizzi privati e di loopback rifiutati); analisi nativa dei pacchetti per il firewall; regole del firewall testate su `nftables` reale in CI |
+| Porte e TLS | Applicazione pubblica solo su 80 e 443; desktop di amministrazione, API REST e server MCP solo sulla 8080, sempre in HTTPS automatico (autorità locale, TLS 1.2/1.3, ECDHE con AES-GCM o ChaCha20-Poly1305, HSTS); il firewall di base apre la 8080 solo a reti private e VPN. Vedi [docs/porte-e-https.md](docs/porte-e-https.md) |
 | Segreti | Credenziali cloud in una cassaforte cifrata in `/etc/nuxiva/`; segreti azzerati in memoria nel codice nativo |
 | Servizi | I servizi isolati (Core, agenzia, netguard) girano con utenti dedicati o dinamici, `NoNewPrivileges`, capability ristrette e irrobustimento `ProtectSystem` |
 | Aggiornamenti | Vengono installate solo revisioni con i controlli CI superati; le revisioni che falliscono vengono annullate automaticamente |
@@ -388,9 +395,9 @@ L'aggiornatore (`installer_wizard/backend/updater.py`) installa una revisione so
 
 | Porta | Servizio |
 | :---: | :--- |
-| 80 | Display, kiosk, procedura guidata, chat |
-| 8080 | Desktop di amministrazione, API REST, server MCP (`/mcp`) |
-| 443 | HTTPS facoltativo con certificati generati localmente |
+| 80 | Display, kiosk, procedura guidata, chat (applicazione pubblica, senza `/admin`) |
+| 8080 | Desktop di amministrazione, API REST, server MCP (`/mcp`), sempre in HTTPS automatico; solo reti private e VPN |
+| 443 | Applicazione pubblica in HTTPS con il certificato generato localmente |
 | 8443 | API del Core (interna) |
 | 11434 | Ollama, in ascolto su loopback |
 
@@ -427,16 +434,7 @@ I provider di modelli cloud si aggiungono dall'applicazione **Brain**. Sono faco
 
 ## 9. Estendere Nuxiva
 
-Un modulo è una cartella in `installer_wizard/features/<id>/`, oppure in `/var/lib/nuxiva/features/<id>/` per i moduli installati localmente:
-
-```text
-features/<id>/
-├── feature.json     metadati, categoria, impostazioni, capacità, icona
-├── api.py           rotte HTTP                          (facoltativo)
-├── commands.py      comandi vocali e di chat            (facoltativo)
-├── tools.py         strumenti per agenti e client MCP   (facoltativo)
-└── language/        en.json, it.json, fr.json, es.json
-```
+Un agente è una cartella in `installer_wizard/agenti/<categoria>/<id>/`, oppure in `/var/lib/nuxiva/agenti/<categoria>/<id>/` per quelli installati localmente. Il supervisore lo scopre da solo; `python -m agenti nuovo` crea lo scheletro completo. La struttura è descritta in [installer_wizard/agenti/README.md](installer_wizard/agenti/README.md).
 
 I widget seguono lo stesso schema in `installer_wizard/agenti/<…>/<agent>/widget/<id>/` (`widget.json`, `widget.js`, `widget.css`, `language/`). Il supervisore scopre moduli e widget all'avvio; gli strumenti diventano disponibili all'agente, al team di specialisti e ai client MCP esterni senza ulteriori collegamenti.
 

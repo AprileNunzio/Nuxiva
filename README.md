@@ -13,7 +13,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/AprileNunzio/Nuxiva/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI&color=0EA5E9)](https://github.com/AprileNunzio/Nuxiva/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/AprileNunzio/Nuxiva?style=flat-square&logo=github&logoColor=white&label=Release&color=0A1A2F)](https://github.com/AprileNunzio/Nuxiva/releases/latest)
 [![Stars](https://img.shields.io/github/stars/AprileNunzio/Nuxiva?style=flat-square&logo=github&logoColor=white&color=22D3EE&labelColor=0A1A2F)](https://github.com/AprileNunzio/Nuxiva/stargazers)
-![Rust Core](https://img.shields.io/badge/Rust-93_crates_%C2%B7_forbid(unsafe)-DEA584?style=flat-square&logo=rust&logoColor=white&labelColor=0A1A2F)
+![Rust Core](https://img.shields.io/badge/Rust-155_crates_%C2%B7_forbid(unsafe)-DEA584?style=flat-square&logo=rust&logoColor=white&labelColor=0A1A2F)
 ![MCP](https://img.shields.io/badge/MCP-Server_%26_Client-006B75?style=flat-square&labelColor=0A1A2F)
 ![Platform](https://img.shields.io/badge/Linux-Debian_%7C_Ubuntu_(x86__64_%7C_arm64)-0A1A2F?style=flat-square&logo=linux&logoColor=white)
 [![License](https://img.shields.io/badge/License-Free_Personal_%7C_Commercial-0A1A2F?style=flat-square)](LICENSE)
@@ -48,7 +48,7 @@
       Home Assistant integration with digital twin simulation, local face/gesture/NVR natural-language search, and an authenticated <code>/mcp</code> server with audit logs.
     </td>
     <td width="50%" valign="top">
-      <h3>🛡️ Zero-Trust 93-Crate Rust Core</h3>
+      <h3>🛡️ Zero-Trust 155-Crate Rust Core</h3>
       Workspace-wide <code>unsafe_code = "forbid"</code>, Linux PAM auth, encrypted vault, allow-listed Rust egress proxy, <code>nftables</code> firewall and gVisor/Firecracker sandboxing.
     </td>
   </tr>
@@ -99,7 +99,7 @@ Nuxiva turns a Linux machine, or a small group of machines, into a private assis
 | **Autonomous multi-agent & tool-forge workflows** | No | Limited | No | **Yes (DAG + Active Inference)** |
 | **Home Assistant integration + digital twin** | Cloud-bridged | No | Core only | **Built-in** |
 | **Native MCP Server (`/mcp`) & MCP Client** | No | Partial | No | **Built-in (consents + audit log)** |
-| **Zero-trust code sandbox & Rust egress proxy** | N/A | No | No | **93 Rust crates (`forbid(unsafe)`)** |
+| **Zero-trust code sandbox & Rust egress proxy** | N/A | No | No | **155 Rust crates (`forbid(unsafe)`)** |
 | **Android, Windows, Linux Edge & ESP32 clients** | Ecosystem lock-in | Web only | Mobile/ESP | **Multi-platform** |
 
 Design principles:
@@ -143,7 +143,7 @@ All screenshots are taken from an unmodified build of the `main` branch.
 
 ## 3. Capabilities
 
-Capabilities are grouped by area. Each area is made of independent modules under `installer_wizard/features/`; the list of modules grows over time, so this section describes what each area covers rather than enumerating every module.
+Capabilities are grouped by area. Each area is made of independent agents under `installer_wizard/agenti/`; the list of modules grows over time, so this section describes what each area covers rather than enumerating every module.
 
 ### Conversation and voice
 Offline wake word and speech recognition, neural speech synthesis in many languages, speaker recognition, continuous conversation, voice cloning and voice design, automatic media ducking while the user speaks, and remote text, voice and photo chat through messaging bridges.
@@ -158,7 +158,13 @@ A tool-using agent that plans step by step and asks for confirmation before risk
 Home Assistant integration (rooms, floors, devices, presence), an automation engine with triggers, conditions, branches, loops, parallel steps and run traces, habit detection, a digital twin that simulates commands before execution, emergency alerting, floor and room mapping, location, weather and maps.
 
 ### People, vision and security
-Per-person profiles with private data shown only to the recognised person, local face recognition, camera management with live view and per-camera sensors, NVR event archive with natural-language search, hand-gesture control, a network explorer, a firewall fed by native packet analysis, multi-protocol VPN management, an encrypted vault, verifiable backups and a guarded factory reset.
+Per-person profiles with private data shown only to the recognised person, local face recognition, camera management with live view and per-camera sensors, a guided camera wizard (address, user and password are enough, the streams are detected automatically), an NVR with a Rust recording engine, encryption at rest, event-based recording, per-camera detectors and a scene diary searchable in natural language, hand-gesture control, a network explorer, a firewall fed by native packet analysis, multi-protocol VPN management, an encrypted vault, verifiable backups and a guarded factory reset. A private DNS filter (`dns-shield`) blocks ads, trackers, phishing and malware domains for every device on the network.
+
+### Professional software connectors
+Nuxiva drives the programs installed on the computer through `nuxiva-app-bridge`: Godot, Unity, Unreal Engine, Blender, AutoCAD, ArchiCAD, FreeCAD, Krita and FFmpeg. The model never writes executable code: it sends JSON descriptions validated in Rust, programs run only from folders the administrator authorised, with a clean environment, a time limit and no shell. If one connector is missing or fails, the others keep working. Details in [docs/connettori-software.md](docs/connettori-software.md).
+
+### Autonomous assistant
+Nuxiva works as a fully autonomous assistant: long jobs are tracked in the task registry and delivered with a preview when finished, even after a restart. Automations come in three kinds, fixed (system, never removable), user and temporary, and a steward switches off any automation that fails three times in a row. Tools are loaded on demand, so the model only sees the schemas it needs. Anything that leaves the house, such as a post or an email, waits in an approval queue until a person confirms it.
 
 ### Display, media and creativity
 A widget desktop where information appears when it is relevant, a display director that arranges screens across devices, a kiosk mode, an animated assistant presence, media playback with casting, IPTV, live sports, a music studio, a shared whiteboard, 3D model generation and viewing, 3D scene composition and games.
@@ -215,7 +221,7 @@ flowchart LR
 | Component | Path | Technology | Responsibility |
 | :--- | :--- | :--- | :--- |
 | Supervisor | `installer_wizard/backend/` | Python, FastAPI, Uvicorn | Installation, lifecycle, HTTP and WebSocket APIs, authentication, updates, module discovery |
-| Feature modules | `installer_wizard/features/` | Python | Capabilities: routes, voice and chat commands, agent tools, translations |
+| Agents | `installer_wizard/agenti/` | Python | Capabilities: routes, voice and chat commands, agent tools, translations |
 | Widgets | `installer_wizard/agenti/<category>/<agent>/widget/` | JavaScript, CSS | Plain-language display widgets, shipped inside each agent |
 | Core | `server/` | Python | Request routing, reasoning engines, decision engine, plasticity, event sourcing, skill generation |
 | Native layer | `native/crates/` | Rust (edition 2024) | Performance- and security-critical code, exposed to Python through PyO3 |
@@ -251,9 +257,9 @@ flowchart TD
 - **Sandboxed Tool Forge and Self-Healing Loop (`agency-forge/src/sandbox/`, `agency-forge/src/healing/`, `server/features/continuous_learning/learning_loop.py`)**: when an agent fails at runtime or a capability is missing, Nuxiva classifies the root cause (`MissingCapability`, `SchemaDrift`, `EndpointRelocated`, `AuthExpired`, `SandboxGuardViolation`), synthesises code, validates it through the AST Guard, and activates it only if all deterministic test cases pass within `4000 ms` inside the isolated sandbox.
 - **Zero-Token Shortcut Compiler (`reflex-core/src/shortcut_compiler.rs`)**: slow-path language-model resolutions that recur with confirmed outcomes are clustered using L2-normalised 1024-dimensional n-gram embeddings and automatically promoted to instant reflexes in plasticity memory, consuming zero tokens on future invocations.
 
-### 4.3 Native Rust layer (93 Crates with `unsafe_code = "forbid"`)
+### 4.3 Native Rust layer (155 Crates with `unsafe_code = "forbid"`)
 
-The Rust workspace in `native/` comprises **93 native crates** compiled with workspace-wide `unsafe_code = "forbid"` and strict Clippy lints denying `unwrap`, `expect`, `panic`, `indexing_slicing` and `arithmetic_side_effects`: message bus, packet analysis for the firewall (`netguard`), egress proxy (`egress`), CRDT replication between nodes (`crdt-core`), audio DSP (`audio-dsp`), wake-word and full-duplex speech processing (`wakeword-core`, `ear-core`, `duplex-core`), face and gesture recognition (`face-core`, `gesture-core`), zero-hallucination formal oracle and reflex engine (`reflex-core`), interruption-cost initiative and reflection engines (`initiative-core`, `proactivity-core`, `reflect-core`), the project agency engine (`agency-domain`, `agency-planner`, `agency-scheduler`, `agency-thought`, `agency-forge`, `agency-foresight`, HMAC-chained `agency-ledger`, `agency-codeindex`, `agency-daemon`) and `core_brain`. The full list of crates is in `native/Cargo.toml`.
+The Rust workspace in `native/` comprises **155 native crates** compiled with workspace-wide `unsafe_code = "forbid"` and strict Clippy lints denying `unwrap`, `expect`, `panic`, `indexing_slicing` and `arithmetic_side_effects`: message bus, packet analysis for the firewall (`netguard`), egress proxy (`egress`), CRDT replication between nodes (`crdt-core`), audio DSP (`audio-dsp`), wake-word and full-duplex speech processing (`wakeword-core`, `ear-core`, `duplex-core`), face and gesture recognition (`face-core`, `gesture-core`), zero-hallucination formal oracle and reflex engine (`reflex-core`), interruption-cost initiative and reflection engines (`initiative-core`, `proactivity-core`, `reflect-core`), the project agency engine (`agency-domain`, `agency-planner`, `agency-scheduler`, `agency-thought`, `agency-forge`, `agency-foresight`, HMAC-chained `agency-ledger`, `agency-codeindex`, `agency-daemon`) and `core_brain`. The full list of crates is in `native/Cargo.toml`.
 
 ### 4.4 Installation pipeline
 
@@ -283,6 +289,7 @@ flowchart LR
 | Authorisation | Approval gates for risky actions, optional voice biometrics, per-person visibility of private data |
 | Code execution | Generated code runs only inside the sandbox broker, with no network or host access by default, optionally under gVisor or Firecracker micro-VMs |
 | Network | Outbound sandbox traffic through the Rust egress proxy (allow-listed hosts, private and loopback ranges refused); native packet analysis feeding the firewall; firewall rules tested against real `nftables` in CI |
+| Ports and TLS | Public application on 80 and 443 only; admin desktop, REST API and MCP server only on 8080, always over automatic HTTPS (local certificate authority, TLS 1.2/1.3, ECDHE with AES-GCM or ChaCha20-Poly1305, HSTS); the base firewall opens 8080 to private networks and VPNs only. See [docs/porte-e-https.md](docs/porte-e-https.md) |
 | Secrets | Cloud credentials stored in an encrypted vault under `/etc/nuxiva/`; secrets zeroised in native code |
 | Services | Isolated services (Core, agency, netguard) run under dedicated or dynamic users with `NoNewPrivileges`, restricted capability sets and `ProtectSystem` hardening |
 | Updates | Only revisions whose CI checks passed are installed; failed revisions are rolled back automatically |
@@ -388,9 +395,9 @@ The updater (`installer_wizard/backend/updater.py`) installs a revision only aft
 
 | Port | Service |
 | :---: | :--- |
-| 80 | Display, kiosk, setup wizard, chat |
-| 8080 | Admin desktop, REST API, MCP server (`/mcp`) |
-| 443 | Optional HTTPS with locally generated certificates |
+| 80 | Display, kiosk, setup wizard, chat (public application, no `/admin`) |
+| 8080 | Admin desktop, REST API, MCP server (`/mcp`), always over automatic HTTPS; private networks and VPNs only |
+| 443 | Public application over HTTPS with the locally generated certificate |
 | 8443 | Core API (internal) |
 | 11434 | Ollama, bound to loopback |
 
@@ -427,16 +434,7 @@ Cloud model providers are added from the **Brain** application. They are optiona
 
 ## 9. Extending Nuxiva
 
-A module is a folder in `installer_wizard/features/<id>/`, or in `/var/lib/nuxiva/features/<id>/` for locally installed modules:
-
-```text
-features/<id>/
-├── feature.json     metadata, category, settings, capabilities, icon
-├── api.py           HTTP routes                    (optional)
-├── commands.py      voice and chat commands        (optional)
-├── tools.py         tools exposed to agents and MCP (optional)
-└── language/        en.json, it.json, fr.json, es.json
-```
+An agent is a folder in `installer_wizard/agenti/<category>/<id>/`, or in `/var/lib/nuxiva/agenti/<category>/<id>/` for locally installed ones. The supervisor discovers it by itself; `python -m agenti nuovo` creates the full skeleton. The structure is described in [installer_wizard/agenti/README.md](installer_wizard/agenti/README.md).
 
 Widgets follow the same pattern in `installer_wizard/agenti/<…>/<agent>/widget/<id>/` (`widget.json`, `widget.js`, `widget.css`, `language/`). The supervisor discovers modules and widgets at start-up; tools are made available to the agent, to the specialist team and to external MCP clients without further wiring.
 

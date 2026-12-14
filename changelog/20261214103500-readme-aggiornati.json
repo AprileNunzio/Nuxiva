@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-14",
+  "title": {
+    "it": "Documentazione principale aggiornata",
+    "en": "Main documentation updated",
+    "fr": "Documentation principale mise à jour",
+    "es": "Documentación principal actualizada"
+  },
+  "features": [
+    {
+      "it": "Le guide in quattro lingue descrivono ora telecamere con procedura guidata, connettori per i programmi professionali, assistente autonomo, filtro DNS e porte con HTTPS automatico.",
+      "en": "The four-language guides now cover the guided camera setup, professional software connectors, the autonomous assistant, the DNS filter and the ports with automatic HTTPS.",
+      "fr": "Les guides en quatre langues décrivent désormais l'assistant caméras, les connecteurs logiciels, l'assistant autonome, le filtre DNS et les ports avec HTTPS automatique.",
+      "es": "Las guías en cuatro idiomas describen ahora el asistente de cámaras, los conectores de software, el asistente autónomo, el filtro DNS y los puertos con HTTPS automático."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Corretti il numero di crate Rust, la tabella delle porte e i percorsi delle cartelle degli agenti nelle guide.",
+      "en": "Fixed the Rust crate count, the ports table and the agent folder paths in the guides.",
+      "fr": "Correction du nombre de crates Rust, du tableau des ports et des chemins des dossiers d'agents dans les guides.",
+      "es": "Corregidos el número de crates de Rust, la tabla de puertos y las rutas de las carpetas de agentes en las guías."
+    }
+  ]
+}
