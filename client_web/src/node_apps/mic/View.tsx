@@ -8,6 +8,7 @@ import { SettingsPanel } from '../shared/components/SettingsPanel';
 import { useLocalAudio } from '../shared/hooks/useLocalAudio';
 import { useNodeSettings } from '../shared/hooks/useNodeSettings';
 import { usePairedNode } from '../shared/hooks/usePairedNode';
+import { IsolatorStatusPanel } from './components/IsolatorStatusPanel';
 import { MicTestPanel } from './components/MicTestPanel';
 import { WakeWordPanel } from './components/WakeWordPanel';
 import { EAR_SPECS, EQ_SPECS, useMicI18n } from './scope';
@@ -32,6 +33,7 @@ export const View: React.FC<Props> = ({ nodeId = '', scope = 'mesh' }) => {
         <div className="grid gap-4 cq-lg:grid-cols-2">
           <div className="flex min-w-0 flex-col gap-4">
             <WakeWordPanel />
+            <IsolatorStatusPanel settings={settings.values} />
             {local && <AudioChannelPanel side="input" audio={audio} t={t} />}
             {local && <MicTestPanel ear={settings.values} eq={equalizer.values} />}
             {scope === 'paired' && (

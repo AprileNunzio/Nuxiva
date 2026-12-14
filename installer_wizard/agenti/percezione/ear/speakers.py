@@ -84,5 +84,19 @@ class SpeakerContext:
             info.update(turn_fields(self.tracker.observe(np.asarray(probe, dtype=np.float32).tolist(), time.time(), slug)))
         return slug, score, info, speech
 
+    def inspect_dual(self, audio_asr: np.ndarray, audio_probe: np.ndarray | None, alone: str | None,
+                     programme: bool = False) -> tuple[str | None, float, dict, np.ndarray]:
+        slug, score, info, speech = self.inspect(audio_asr, alone, programme)
+        if audio_probe is None or audio_probe is audio_asr:
+            return slug, score, info, speech
+        if info.get("voice_verified") and score >= 0.72:
+            return slug, score, info, speech
+        alt_slug, alt_score, alt_info, alt_speech = self.inspect(audio_probe, alone, programme)
+        if alt_info.get("voice_verified") and (not info.get("voice_verified") or alt_score > score):
+            return alt_slug, alt_score, alt_info, alt_speech
+        if not info.get("voice_verified") and alt_slug is not None and alt_score > score:
+            return alt_slug, alt_score, alt_info, alt_speech
+        return slug, score, info, speech
+
     def active(self) -> int:
         return self.tracker.active(time.time()) if self.tracker is not None else 0

@@ -63,6 +63,15 @@
     "duration": "{{s}} s",
     "live_badge": "live",
     "purge": "Empty log",
-    "purge_confirm": "Confirm: delete everything"
+    "purge_confirm": "Confirm: delete everything",
+    "deep_review_title": "Multi-method deep re-analysis (self-improvement)",
+    "deep_review_reviewed": "Re-analyzed tracks",
+    "deep_review_pending": "Pending review",
+    "deep_review_agreement": "Fast vs deep agreement",
+    "deep_review_empty": "No deep re-analysis completed yet.",
+    "deep_review_source": "Source: {{source}}",
+    "deep_review_winner": "Best: {{method}}",
+    "deep_review_match": "Match {{pct}}%",
+    "deep_review_autotuned": "{{count}} parameters tuned"
   }
 }

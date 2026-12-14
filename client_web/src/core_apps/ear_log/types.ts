@@ -62,3 +62,34 @@ export interface FeedbackInput {
   readonly speaker: string;
   readonly note: string;
 }
+
+export interface DeepReviewMultiPass {
+  readonly methods: readonly string[];
+  readonly winner: string;
+  readonly consensusText: string;
+  readonly consensusAgreement: number;
+  readonly neuralIsolator: boolean;
+}
+
+export interface DeepReviewItem {
+  readonly id: string;
+  readonly source: string;
+  readonly agreement: number | null;
+  readonly missed: number;
+  readonly falseInstant: number;
+  readonly tookS: number;
+  readonly tunedCount: number;
+  readonly multipass: DeepReviewMultiPass | null;
+}
+
+export interface DeepReviewSummary {
+  readonly state: string;
+  readonly reviewed: number;
+  readonly pending: number;
+  readonly agreement: number | null;
+}
+
+export interface DeepReviewFeed {
+  readonly summary: DeepReviewSummary;
+  readonly reviews: readonly DeepReviewItem[];
+}

@@ -11,7 +11,11 @@ export const EAR_SPECS: readonly SettingSpec[] = [
   { key: 'NUXIVA_EAR_MULTILANG', kind: 'toggle', fallback: true },
   { key: 'NUXIVA_VOICEPRINT_ENFORCE', kind: 'toggle', fallback: false },
   { key: 'NUXIVA_EAR_AUTO_FOLLOWUP', kind: 'range', min: 0, max: 30, step: 1, fallback: 8, unit: ' s' },
-  { key: 'NUXIVA_EAR_ENHANCE_ENGINE', kind: 'choice', options: ['auto', 'deepfilternet', 'spectral'], fallback: 'auto' },
+  { key: 'NUXIVA_EAR_ENHANCE_ENGINE', kind: 'choice', options: ['auto', 'harmochrono', 'deepfilternet', 'spectral'], fallback: 'auto' },
+  { key: 'NUXIVA_EAR_ISOLATOR_PRESET', kind: 'choice', options: ['auto', 'base_16k', 'pro_16k'], fallback: 'auto' },
+  { key: 'NUXIVA_EAR_ATTENUATION_LIMIT_DB', kind: 'range', min: 0, max: 40, step: 1, fallback: 18, unit: ' dB' },
+  { key: 'NUXIVA_EAR_FAR_FIELD_GUARD', kind: 'toggle', fallback: true },
+  { key: 'NUXIVA_EAR_ISOLATOR_STREAM', kind: 'toggle', fallback: false },
   { key: 'NUXIVA_EAR_MAX_GAIN', kind: 'range', min: 2, max: 80, step: 1, fallback: 30, unit: '×' },
   { key: 'NUXIVA_EAR_TARGET_RMS', kind: 'range', min: 0.03, max: 0.2, step: 0.005, fallback: 0.075 },
 ];

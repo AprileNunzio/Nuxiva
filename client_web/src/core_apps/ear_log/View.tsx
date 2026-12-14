@@ -1,12 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Mic, SlidersHorizontal, Trash2 } from 'lucide-react';
+import { Cpu, Mic, SlidersHorizontal, Trash2 } from 'lucide-react';
 import { useScopedI18n } from '../../shared/i18n/useScopedI18n';
 import { AppFrame, Btn, Empty, List, Loading, Panel, Stat, StatRow, Unreachable } from '../shared/kit';
 import { FeatureRow } from '../shared/featureTypes';
 import { SettingsEditor } from '../shared/SettingsEditor';
 import { useAction, useResource } from '../shared/useResource';
 import { useFeature } from '../shared/useFeature';
-import { journalUrl, parseJournal, purgeJournal } from './api';
+import { journalUrl, parseJournal, parseReviews, purgeJournal, reviewsUrl } from './api';
+import { DeepReviewPanel } from './components/DeepReviewPanel';
 import { EntryCard } from './components/EntryCard';
 import { Filters } from './components/Filters';
 import { LivePanel } from './components/LivePanel';
@@ -29,9 +30,11 @@ export const View: React.FC = () => {
   const [showSettings, setShowSettings] = useState(false);
   const [confirmPurge, setConfirmPurge] = useState(false);
   const { data, error, loading, reload } = useResource<unknown>(journalUrl(filters), REFRESH_MS);
+  const { data: reviewData, reload: reloadReviews } = useResource<unknown>(reviewsUrl(8), REFRESH_MS * 2);
   const { feature, reload: reloadFeature } = useFeature('ear', 0);
   const { busy, run } = useAction(reload);
   const journal = useMemo(() => (data === null ? null : parseJournal(data)), [data]);
+  const reviews = useMemo(() => (reviewData === null ? null : parseReviews(reviewData)), [reviewData]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setFilters((state) => (state.query === typed ? state : { ...state, query: typed, limit: PAGE })), 350);
@@ -66,7 +69,10 @@ export const View: React.FC = () => {
     <AppFrame
       title={t('title')}
       description={t('description')}
-      onReload={reload}
+      onReload={() => {
+        reload();
+        reloadReviews();
+      }}
       actions={
         <Btn tone="slate" onClick={() => setShowSettings((value) => !value)}>
           <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
@@ -84,6 +90,9 @@ export const View: React.FC = () => {
         <Panel title={t('live_title')} icon={<Mic className="h-4 w-4 text-emerald-700" aria-hidden="true" />}>
           <LivePanel live={journal.live} t={t} />
           <p className="mt-2 text-xs text-slate-500">{t('privacy_note')}</p>
+        </Panel>
+        <Panel title={t('deep_review_title')} icon={<Cpu className="h-4 w-4 text-cyan-700" aria-hidden="true" />}>
+          <DeepReviewPanel feed={reviews} t={t} />
         </Panel>
         {showSettings && feature ? (
           <Panel title={t('settings_title')}>

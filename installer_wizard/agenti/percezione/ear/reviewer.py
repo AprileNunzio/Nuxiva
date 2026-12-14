@@ -153,18 +153,29 @@ class Reviewer:
         return segments
 
     async def review(self, meta_file: Path, meta: dict) -> None:
+        import deep_review
+
         self.state, self.current = "revisione in corso", meta["id"]
         started = time.time()
         audio = await asyncio.to_thread(recorder.read_chunk_audio, meta_file, meta)
         profile = enhance.NoiseProfile()
         if meta.get("noise_profile"):
             profile.magnitude = np.array(meta["noise_profile"], dtype=np.float32)
-        clean = await asyncio.to_thread(enhance.clean, audio, profile)
-        segments = await self.transcribe(meta, clean)
+        multipass_report: dict = {}
+        if earconf.flag("NUXIVA_EAR_DEEP_MULTIPASS", True):
+            segments, clean, multipass_report = await deep_review.analyze_chunk(
+                audio, profile, lambda branch: self.transcribe(meta, branch)
+            )
+        else:
+            clean = await asyncio.to_thread(enhance.clean, audio, profile)
+            segments = await self.transcribe(meta, clean)
         if segments is None:
             self.state = "interrotta: qualcuno sta parlando"
             return
         result = self.evaluate(meta, segments)
+        if multipass_report:
+            result["multipass"] = multipass_report
+        result["source"] = str(meta.get("source", "main"))[:30]
         result["took_s"] = round(time.time() - started, 1)
         self.index_segments(meta, clean, segments)
         self.learn(meta, segments, result)

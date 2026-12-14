@@ -11,6 +11,7 @@ mod distress_phrases;
 pub mod endpoint;
 mod features;
 mod gain;
+pub mod isolator_dsp;
 mod level;
 pub mod lock;
 mod music_room;
@@ -33,6 +34,11 @@ pub use attribution::{
 pub use denoiser::{Denoiser, DenoiserConfig, clean_utterance};
 pub use features::FrameFeatures;
 pub use gain::{exp_integral, omlsa_gain};
+pub use isolator_dsp::{
+    AnalyzedFrame, IsolatorConfig, IsolatorFrontend, ProbeMode, WB_BINS, WB_DEFAULT_LOOKAHEAD,
+    WB_HOP, WB_MAX_LOOKAHEAD, WB_N_FFT, WB_PAD_LEFT, WB_RATE, energy_drop_guard, rms_f32,
+    snr_probe_mode,
+};
 pub use level::{normalize, utterance_gain, voiced_rms};
 pub use music_room::{
     MAX_MICS, MusicPresence, MusicRoom, PRESENCE_OFF_MS, PRESENCE_ON_MS, PROBE_BUSY_MS,
@@ -57,6 +63,8 @@ mod attribution_tests;
 mod beat_tests;
 #[cfg(test)]
 mod danger_tests;
+#[cfg(test)]
+mod isolator_dsp_tests;
 #[cfg(test)]
 mod lock_tests;
 #[cfg(test)]

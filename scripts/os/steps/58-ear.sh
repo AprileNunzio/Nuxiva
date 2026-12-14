@@ -5,10 +5,10 @@ EAR=/opt/nuxiva-ear
 UNIT_SRC="$NUXIVA_DIR/scripts/os/systemd/nuxiva-ear.service"
 UNIT=/etc/systemd/system/nuxiva-ear.service
 EDIR="$NUXIVA_DIR/installer_wizard/agenti/percezione/ear"
-CODE=("$EDIR/service.py" "$EDIR/broadcast.py" "$EDIR/stt.py" "$EDIR/words.py" "$EDIR/learner.py" "$EDIR/enhance.py" "$EDIR/music.py" "$EDIR/music_room.py"
+CODE=("$EDIR/service.py" "$EDIR/broadcast.py" "$EDIR/stt.py" "$EDIR/words.py" "$EDIR/learner.py" "$EDIR/enhance.py" "$EDIR/isolator.py" "$EDIR/music.py" "$EDIR/music_room.py"
       "$EDIR/wakeword.py" "$EDIR/wake_template.py" "$EDIR/voiceprint.py" "$EDIR/earconf.py" "$EDIR/tuning.py" "$EDIR/autolevel.py" "$EDIR/levels.py" "$EDIR/equalizer.py"
       "$EDIR/vocabulary.py" "$EDIR/online_stt.py" "$EDIR/langpick.py"
-      "$EDIR/recorder.py" "$EDIR/reviewer.py" "$EDIR/review_metrics.py" "$EDIR/journal.py" "$EDIR/capture.py"
+      "$EDIR/recorder.py" "$EDIR/reviewer.py" "$EDIR/deep_review.py" "$EDIR/review_metrics.py" "$EDIR/journal.py" "$EDIR/capture.py"
       "$EDIR/feedback.py" "$EDIR/livecap.py" "$EDIR/livegov.py" "$EDIR/keepalive.py" "$EDIR/link_state.py" "$EDIR/host_mic.py"
       "$EDIR/ingress.py" "$EDIR/endpoint.py" "$EDIR/enrollment.py" "$EDIR/mic_array.py" "$EDIR/array_capture.py" "$EDIR/vote.py" "$EDIR/consensus.py" "$EDIR/duplex.py" "$EDIR/duplex_link.py" "$EDIR/barge_gate.py" "$EDIR/window_gate.py" "$EDIR/speech_stream.py" "$EDIR/barge.py" "$EDIR/merge.py" "$EDIR/intents.json" "$EDIR/backchannel.json" "$EDIR/nvr_scribe.py" "$EDIR/scribe_spool.py" "$EDIR/conditioner.py" "$EDIR/scene.py" "$EDIR/speakers.py" "$EDIR/attribution.py" "$EDIR/attest_mixin.py" "$EDIR/danger.py" "$EDIR/distress.py" "$EDIR/distress_rules.py" "$NUXIVA_DIR/installer_wizard/agenti/percezione/biometrics/embeddings.py"
       "$NUXIVA_DIR/installer_wizard/agenti/percezione/biometrics/sealed_rows.py" "$NUXIVA_DIR/installer_wizard/backend/native_core.py")
@@ -19,6 +19,7 @@ WAKE_NAME="${NUXIVA_WAKEWORD_MODEL:-ehi_nuxiva}"
 WAKE_FILE="$EAR/wakeword/$WAKE_NAME.onnx"
 SPEAKER_URL=https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/wespeaker_en_voxceleb_resnet34_LM.onnx
 SHERPA_VERSION=1.13.8
+ISOLATOR_BASE_URL=https://huggingface.co/VoVanPhuc/HarmoChrono/resolve/main
 NATIVE_WHEELS="${NUXIVA_NATIVE_HOME:-/opt/nuxiva-native}/wheels"
 
 stt_model() {
@@ -142,6 +143,60 @@ import sherpa_onnx
 sherpa_onnx.SpeakerEmbeddingExtractor(sherpa_onnx.SpeakerEmbeddingExtractorConfig(model='$EAR/voiceprint/speaker.onnx'))"
 }
 
+isolator_preset() {
+    case "${NUXIVA_EAR_ISOLATOR_PRESET:-auto}" in
+        base_16k|pro_16k) echo "${NUXIVA_EAR_ISOLATOR_PRESET}" ;;
+        *)
+            if [ "$(nproc)" -ge 6 ] && grep -q avx2 /proc/cpuinfo; then echo pro_16k
+            else echo base_16k
+            fi
+            ;;
+    esac
+}
+
+isolator_wanted() {
+    case "${NUXIVA_EAR_ISOLATOR:-auto}" in
+        0) return 1 ;;
+        1) return 0 ;;
+        *) ! commercial ;;
+    esac
+}
+
+isolator_ready() {
+    isolator_wanted || return 0
+    [ -e "$EAR/.isolator-unsupported" ] && return 0
+    local preset
+    preset=$(isolator_preset)
+    [ -n "${NUXIVA_EAR_ISOLATOR_MODEL:-}" ] && [ -s "$NUXIVA_EAR_ISOLATOR_MODEL" ] && return 0
+    py -c "import onnxruntime" 2>/dev/null && [ -s "$EAR/isolator/research/$preset/model_int8.onnx" ]
+}
+
+install_isolator() {
+    local preset dest url sum
+    preset=$(isolator_preset)
+    dest="$EAR/isolator/research/$preset/model_int8.onnx"
+    url="${NUXIVA_EAR_ISOLATOR_URL:-$ISOLATOR_BASE_URL/$preset/model_int8.onnx}"
+    sum="${NUXIVA_EAR_ISOLATOR_SHA256:-}"
+    [[ "$url" == https://* ]] || { warn "NUXIVA_EAR_ISOLATOR_URL deve usare https://"; return 1; }
+    mkdir -p "$(dirname "$dest")"
+    if ! py -c "import onnxruntime" 2>/dev/null; then
+        retry 3 5 "$EAR/venv/bin/pip" install -q onnxruntime || return 1
+    fi
+    if [ ! -s "$dest" ]; then
+        retry 3 10 curl -fsSL --proto =https --tlsv1.2 --max-filesize 60000000 -o "$dest.part" "$url" || { rm -f "$dest.part"; return 1; }
+        if [ -n "$sum" ]; then
+            if [[ ! "${sum,,}" =~ ^[0-9a-f]{64}$ ]] || ! echo "${sum,,}  $dest.part" | sha256sum -c --status; then
+                rm -f "$dest.part"
+                warn "Checksum SHA-256 non valido per il modello HarmoChrono: scartato"
+                return 1
+            fi
+        fi
+        chmod 0644 "$dest.part"
+        mv -f "$dest.part" "$dest"
+    fi
+    py -c "import onnxruntime as ort; ort.InferenceSession('$dest', providers=['CPUExecutionProvider'])"
+}
+
 step_check() {
     if ! ear_enabled; then
         ! systemctl is-active --quiet nuxiva-ear
@@ -149,7 +204,7 @@ step_check() {
     fi
     py -c "import faster_whisper, websockets" 2>/dev/null || return 1
     cipher_ready || return 1
-    model_cached && instant_ready && voiceprint_ready && native_ready || return 1
+    model_cached && instant_ready && voiceprint_ready && isolator_ready && native_ready || return 1
     same_content "$UNIT" < "$UNIT_SRC" && systemctl is-enabled --quiet nuxiva-ear && ear_ok \
         && code_current ear "${CODE[@]}"
 }
@@ -215,6 +270,20 @@ print('modelli pronti')"
         if install_native; then rm -f "$EAR/.native-unsupported"
         else warn "Pulizia del suono in Rust non disponibile: l'ascolto usa il motore Python"
             touch "$EAR/.native-unsupported"
+        fi
+    fi
+    progress 80 "Isolatore vocale neurale HarmoChrono"
+    if commercial; then
+        if isolator_wanted; then
+            warn "I pesi di ricerca HarmoChrono hanno licenza CC BY-NC-SA 4.0 (non commerciale): usa NUXIVA_EAR_ISOLATOR_MODEL per pesi commerciali Apache 2.0"
+        else
+            info "Uso commerciale: i pesi di ricerca HarmoChrono (CC BY-NC-SA 4.0) non si installano da soli; imposta NUXIVA_EAR_ISOLATOR_MODEL per pesi commerciali"
+        fi
+    fi
+    if isolator_wanted && ! isolator_ready; then
+        if install_isolator; then rm -f "$EAR/.isolator-unsupported"
+        else warn "Isolatore vocale HarmoChrono non disponibile su questo hardware: resta il denoiser nativo Rust"
+            touch "$EAR/.isolator-unsupported"
         fi
     fi
     mkdir -p /var/lib/nuxiva/voiceprints

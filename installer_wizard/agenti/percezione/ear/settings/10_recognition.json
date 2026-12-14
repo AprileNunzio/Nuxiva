@@ -120,7 +120,11 @@
     "options": [
       {
         "value": "auto",
-        "label": "Automatico (DeepFilterNet 3 se presente, altrimenti filtri spettrali)"
+        "label": "Automatico (HarmoChrono / DeepFilterNet se presenti, altrimenti filtri spettrali)"
+      },
+      {
+        "value": "harmochrono",
+        "label": "HarmoChrono (isolatore vocale neurale ONNX 16 kHz, anti-babble e riverbero)"
       },
       {
         "value": "deepfilternet",
@@ -129,6 +133,76 @@
       {
         "value": "spectral",
         "label": "Filtro spettrale adattivo standard"
+      }
+    ]
+  },
+  {
+    "key": "NUXIVA_EAR_ISOLATOR_PRESET",
+    "label": "Profilo isolatore vocale HarmoChrono",
+    "type": "select",
+    "default": "auto",
+    "apply": [
+      "ear"
+    ],
+    "options": [
+      {
+        "value": "auto",
+        "label": "Automatico (in base al processore)"
+      },
+      {
+        "value": "base_16k",
+        "label": "Base 16 kHz (veloce, leggero su CPU)"
+      },
+      {
+        "value": "pro_16k",
+        "label": "Pro 16 kHz (massima separazione voci e riverbero)"
+      }
+    ]
+  },
+  {
+    "key": "NUXIVA_EAR_ATTENUATION_LIMIT_DB",
+    "label": "Limite attenuazione fondo isolatore in dB (0 = illimitato, 18 consigliato da lontano)",
+    "type": "number",
+    "default": "18",
+    "apply": [
+      "ear"
+    ]
+  },
+  {
+    "key": "NUXIVA_EAR_FAR_FIELD_GUARD",
+    "label": "Protezione voce da lontano (guardia guadagno e anti-cancellazione)",
+    "type": "select",
+    "default": "1",
+    "apply": [
+      "ear"
+    ],
+    "options": [
+      {
+        "value": "1",
+        "label": "Sì (consigliato per stanze grandi e voci lontane)"
+      },
+      {
+        "value": "0",
+        "label": "No"
+      }
+    ]
+  },
+  {
+    "key": "NUXIVA_EAR_ISOLATOR_STREAM",
+    "label": "Isolamento vocale continuo in tempo reale (10 ms)",
+    "type": "select",
+    "default": "0",
+    "apply": [
+      "ear"
+    ],
+    "options": [
+      {
+        "value": "0",
+        "label": "No (solo sulle frasi, risparmia CPU)"
+      },
+      {
+        "value": "1",
+        "label": "Sì (attivo su ascolto e ambienti rumorosi)"
       }
     ]
   },

@@ -2,6 +2,7 @@ import logging
 import queue
 import threading
 
+from autonomy.far_field import condition_far_field
 from autonomy.segmenter import Segmenter
 from autonomy.wake import WakeGate
 
@@ -55,7 +56,7 @@ class LocalEar:
                 return
             self.on_event({"type": "state", "state": "transcribing", "origin": True})
             try:
-                text, lang = self.engine.transcribe(audio)
+                text, lang = self.engine.transcribe(condition_far_field(audio))
             except (RuntimeError, ValueError, OSError) as exc:
                 log.warning("Riconoscimento locale non riuscito: %s", exc)
                 self.on_event({"type": "state", "state": "idle", "origin": True})

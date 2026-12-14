@@ -93,13 +93,29 @@ class AudioSignalEnhancer:
         orig_rms = float(np.sqrt(np.mean(audio_data ** 2))) + 1e-9
 
         denoised = self._spectral_gate(audio_data)
-        amplified = self._apply_automatic_gain(denoised)
+        isolated = self._try_neural_isolate(audio_data, denoised)
+        amplified = self._apply_automatic_gain(isolated)
 
         new_rms = float(np.sqrt(np.mean(amplified ** 2))) + 1e-9
         snr_gain = 20.0 * math.log10(new_rms / orig_rms) if orig_rms > 0 else 0.0
 
         features = self._extract_acoustic_features(amplified)
         return amplified, orig_rms, new_rms, snr_gain, features
+
+    def _try_neural_isolate(self, raw_signal: Any, fallback: Any) -> Any:
+        if np is None or not isinstance(raw_signal, np.ndarray):
+            return fallback
+        if self._native is not None or nuxiva_native is None:
+            return fallback
+        guard = getattr(nuxiva_native, "ear_energy_drop_guard", None)
+        if guard is None:
+            return fallback
+        out_bytes, _ = guard(
+            fallback.astype("<f4").tobytes(),
+            raw_signal.astype("<f4").tobytes(),
+            0.18,
+        )
+        return np.frombuffer(out_bytes, dtype="<f4").copy()
 
     def _spectral_gate(self, signal: Any) -> Any:
         if np is None:

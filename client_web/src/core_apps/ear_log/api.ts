@@ -1,5 +1,18 @@
 import { asList, asObject, flag, num, sendJson, text } from '../shared/http';
-import { EarEntry, EarFilters, EarJournal, EarLive, EarPerson, EarStats, EntryKind, FeedbackInput, Verdict } from './types';
+import {
+  DeepReviewFeed,
+  DeepReviewItem,
+  DeepReviewMultiPass,
+  EarEntry,
+  EarFilters,
+  EarJournal,
+  EarLive,
+  EarPerson,
+  EarStats,
+  EntryKind,
+  FeedbackInput,
+  Verdict,
+} from './types';
 
 const KINDS: readonly EntryKind[] = ['command', 'heard', 'wake'];
 const VERDICTS: readonly Verdict[] = ['', 'ok', 'wrong'];
@@ -84,3 +97,51 @@ export const sendFeedback = (id: string, input: FeedbackInput) =>
   sendJson(`/api/ear/journal/${encodeURIComponent(id)}/feedback`, 'POST', input);
 export const deleteEntry = (id: string) => sendJson(`/api/ear/journal/${encodeURIComponent(id)}`, 'DELETE');
 export const purgeJournal = () => sendJson('/api/ear/journal/purge', 'POST', {});
+
+export const reviewsUrl = (limit = 10): string =>
+  `/api/ear/reviews?limit=${Math.max(1, Math.min(30, limit))}`;
+
+const parseMultiPass = (raw: unknown): DeepReviewMultiPass | null => {
+  const row = asObject(raw);
+  const methods = asList(row.methods).map((m) => text(m)).filter(Boolean);
+  if (methods.length === 0) return null;
+  return {
+    methods,
+    winner: text(row.winner),
+    consensusText: text(row.consensus_text),
+    consensusAgreement: num(row.consensus_agreement),
+    neuralIsolator: flag(row.neural_isolator),
+  };
+};
+
+const parseReviewItem = (raw: unknown): DeepReviewItem | null => {
+  const row = asObject(raw);
+  const id = text(row.id);
+  if (!id) return null;
+  const rawAgreement = row.agreement;
+  return {
+    id: id.slice(0, 32),
+    source: text(row.source, 'main').slice(0, 30),
+    agreement: typeof rawAgreement === 'number' && Number.isFinite(rawAgreement) ? rawAgreement : null,
+    missed: num(row.missed),
+    falseInstant: num(row.false_instant),
+    tookS: num(row.took_s),
+    tunedCount: asList(row.tuned).length,
+    multipass: parseMultiPass(row.multipass),
+  };
+};
+
+export const parseReviews = (raw: unknown): DeepReviewFeed => {
+  const body = asObject(raw);
+  const summary = asObject(body.summary);
+  const rawAgr = summary.agreement;
+  return {
+    summary: {
+      state: text(summary.state),
+      reviewed: num(summary.reviewed),
+      pending: num(summary.pending),
+      agreement: typeof rawAgr === 'number' && Number.isFinite(rawAgr) ? rawAgr : null,
+    },
+    reviews: asList(body.reviews).map(parseReviewItem).filter((item): item is DeepReviewItem => item !== null),
+  };
+};

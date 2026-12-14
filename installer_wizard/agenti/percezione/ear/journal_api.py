@@ -97,3 +97,38 @@ async def journal_purge(request: Request):
     removed = journal.purge()
     store.event("INFO", f"Registro dell'ascolto svuotato: {removed} voci", "ear")
     return {"ok": True, "removed": removed}
+
+
+def _read_review_summary(root) -> dict:
+    try:
+        raw = json.loads((root / "summary.json").read_text(encoding="utf-8"))
+        return raw if isinstance(raw, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _read_recent_reviews(root, limit: int) -> list[dict]:
+    try:
+        lines = (root / "reviews.jsonl").read_text(encoding="utf-8").splitlines()[-limit:]
+    except OSError:
+        return []
+    rows = []
+    for line in reversed(lines):
+        try:
+            item = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(item, dict):
+            rows.append(item)
+    return rows
+
+
+@routes.get("/api/ear/reviews")
+async def ear_reviews(request: Request):
+    require_admin(request)
+    from agenti.ear import recorder
+    limit = max(1, min(30, int(number(request, "limit", 12))))
+    return {
+        "summary": _read_review_summary(recorder.ROOT),
+        "reviews": _read_recent_reviews(recorder.ROOT, limit),
+    }

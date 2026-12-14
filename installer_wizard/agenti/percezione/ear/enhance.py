@@ -113,13 +113,16 @@ _DF_MODEL = None
 _DF_TRIED = False
 
 
+import isolator
+
+
 def _init_deepfilternet():
     global _DF_MODEL, _DF_TRIED
     if _DF_TRIED:
         return _DF_MODEL
     _DF_TRIED = True
     engine = os.environ.get("NUXIVA_EAR_ENHANCE_ENGINE", "auto").strip().lower()
-    if engine == "spectral":
+    if engine in ("spectral", "harmochrono"):
         return None
     try:
         from df.enhance import init_df
@@ -169,10 +172,63 @@ def suppress(x: np.ndarray, profile: NoiseProfile) -> np.ndarray:
     return _floats(engine(np.asarray(x, dtype="<f4").tobytes(), profile.psd(), float(HIGHPASS_HZ), floor))
 
 
+def harmochrono_clean(x: np.ndarray, fallback: np.ndarray) -> np.ndarray | None:
+    engine = isolator.get_utterance_isolator()
+    if engine is None:
+        return None
+    isolated = engine.process_utterance(x)
+    settings = isolator.IsolatorSettings.from_env()
+    if settings.far_field_guard:
+        guarded, _ = isolator.apply_energy_drop_guard(isolated, fallback, settings.min_retention)
+        return guarded
+    return isolated
+
+
+def stream_frame(frame: np.ndarray, active: bool) -> np.ndarray:
+    if not active:
+        return frame
+    engine = isolator.get_stream_isolator()
+    if engine is None:
+        return frame
+    hop = isolator.WB_HOP
+    x = np.asarray(frame, dtype=np.float32).reshape(-1)
+    if x.size == 0 or x.size % hop != 0:
+        return frame
+    parts = [engine.step_10ms(x[i:i + hop]) for i in range(0, x.size, hop)]
+    out = np.concatenate(parts)
+    settings = isolator.IsolatorSettings.from_env()
+    if settings.far_field_guard:
+        out, _ = isolator.apply_energy_drop_guard(out, x, settings.min_retention)
+    return out
+
+
 def clean(x: np.ndarray, profile: NoiseProfile) -> np.ndarray:
-    x = equalizer.apply(x.astype(np.float32), equalizer.EqSettings.from_env())
-    df_out = deepfilter_clean(x)
+    eq_x = equalizer.apply(x.astype(np.float32), equalizer.EqSettings.from_env())
+    fallback = suppress(eq_x, profile)
+    hc_out = harmochrono_clean(eq_x, fallback)
+    if hc_out is not None:
+        return normalize(hc_out)
+    df_out = deepfilter_clean(eq_x)
     if df_out is not None:
         return normalize(df_out)
-    return normalize(suppress(x, profile))
+    return normalize(fallback)
+
+
+def clean_pair(x: np.ndarray, profile: NoiseProfile, noise_rms: float = 0.004) -> tuple[np.ndarray, np.ndarray, str]:
+    eq_x = equalizer.apply(x.astype(np.float32), equalizer.EqSettings.from_env())
+    fallback = suppress(eq_x, profile)
+    hc_out = harmochrono_clean(eq_x, fallback)
+    if hc_out is not None:
+        asr_clean = normalize(hc_out)
+    else:
+        df_out = deepfilter_clean(eq_x)
+        asr_clean = normalize(df_out if df_out is not None else fallback)
+    mode, _ = isolator.snr_probe_mode(eq_x, noise_rms)
+    if mode == "dry":
+        probe = normalize(highpass(eq_x))
+    elif mode == "hybrid":
+        probe = normalize(fallback)
+    else:
+        probe = asr_clean
+    return asr_clean, probe, mode
 

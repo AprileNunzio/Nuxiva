@@ -63,6 +63,15 @@
     "duration": "{{s}} s",
     "live_badge": "live",
     "purge": "Svuota registro",
-    "purge_confirm": "Conferma: elimina tutto"
+    "purge_confirm": "Conferma: elimina tutto",
+    "deep_review_title": "Analisi profonda multi-metodo (auto-miglioramento)",
+    "deep_review_reviewed": "Tracce rianalizzate",
+    "deep_review_pending": "In coda di revisione",
+    "deep_review_agreement": "Accordo rapido vs profondo",
+    "deep_review_empty": "Nessuna rianalisi profonda completata finora.",
+    "deep_review_source": "Origine: {{source}}",
+    "deep_review_winner": "Migliore: {{method}}",
+    "deep_review_match": "Accordo {{pct}}%",
+    "deep_review_autotuned": "{{count}} parametri calibrati"
   }
 }

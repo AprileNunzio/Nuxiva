@@ -163,6 +163,7 @@ class Session(AttestMixin):
 
     async def _frame(self, frame: np.ndarray) -> None:
         now = time.time()
+        frame = enhance.stream_frame(frame, self.mode == "listening" or self.noise > 0.015)
         rms = float(np.sqrt(np.mean(frame * frame)) + 1e-9)
         leveled = self.autolevel.apply(frame, rms, self.noise)
         advice = self.autolevel.take_advice()
@@ -278,7 +279,7 @@ class Session(AttestMixin):
                 await self.set_mode("idle")
             return
         watch.lap("vad")
-        clean = await asyncio.to_thread(enhance.clean, audio, self.profile)
+        clean, probe_audio, _ = await asyncio.to_thread(enhance.clean_pair, audio, self.profile, self.noise)
         watch.lap("clean")
         if self.enroll is not None:
             await self.broadcast(type="caption_drop", utt=caption["utt"])
@@ -321,9 +322,9 @@ class Session(AttestMixin):
         finally:
             self.waiting -= 0 if attentive else 1
         if overheard is not None:
-            await self._heard(overheard, clean, caption)
+            await self._heard(overheard, probe_audio, caption)
             return
-        await self._deliver(text, lang, ms, clean, woke, followup, caption, watch.summary())
+        await self._deliver(text, lang, ms, clean, woke, followup, caption, watch.summary(), probe_audio)
 
     async def _overheard(self, clean: np.ndarray, probe: str, caption: dict) -> str:
         if capture.journal_on() and capture.full_text_on() and len(clean) > len(stt.head(clean)) and governor.background_ok():
@@ -347,7 +348,7 @@ class Session(AttestMixin):
         asyncio.create_task(capture.store(note_error, "heard", text, self.lang, slug, score, False, 0, caption, clean))
 
     async def _deliver(self, text: str, lang: str, ms: int, clean: np.ndarray, woke: bool, followup: bool,
-                       caption: dict, stages: dict) -> None:
+                       caption: dict, stages: dict, probe_audio: np.ndarray | None = None) -> None:
         self.lang = lang
         found = learner.find_wake(text)
         command = text[found[1]:].strip(" ,.!?") if found and found[0] < 3 else text.strip()
@@ -366,7 +367,8 @@ class Session(AttestMixin):
         expected, self.awaiting_command = self.awaiting_command, False
         learner.on_command()
         self.recorder.note("transcript", text=command, dur=round(len(clean) / RATE, 2), woke=woke, ms=ms, stages=stages)
-        speaker, score, turn, dominant = await asyncio.to_thread(speakers.inspect, clean, self.alone, self._programme())
+        speaker, score, turn, dominant = await asyncio.to_thread(
+            speakers.inspect_dual, clean, probe_audio, self.alone, self._programme())
         if turn.get("mixed_speakers"):
             async with stt.lock:
                 verified, _ = await asyncio.to_thread(stt.transcribe, dominant, False, True)
