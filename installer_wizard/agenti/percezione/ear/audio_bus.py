@@ -8,16 +8,17 @@ from typing import Any
 import numpy as np
 
 import acoustic_backbone
+import acoustic_baseline
 import ambient_events
+import av_fusion
 import echo_canceller
+import neural_separator
 import spatial
-import stem_masks
 import synapse_engine
 
 SAMPLE_RATE = 16000
 ROLLING_SECONDS = 4
 MEDIA_SUPPRESS_SCORE = 0.6
-ECHO_MEDIA_RATIO = 0.3
 MIN_ERLE_DB = 6.0
 ACTIVE_RMS = 0.004
 REF_CORR_MIN = 0.35
@@ -52,6 +53,9 @@ class MultiStemAudioBus:
         hub: synapse_engine.SynapseCognitiveHub | None = None,
         classifier: ambient_events.AmbientAcousticClassifier | None = None,
         doa: spatial.GccPhatDoa | None = None,
+        baseline: acoustic_baseline.AdaptiveAcousticBaseline | None = None,
+        separator: neural_separator.NeuralSourceSeparator | None = None,
+        zones: spatial.ZoneMapper | None = None,
     ) -> None:
         self._lock = threading.Lock()
         self._hub = hub or synapse_engine.synapse_hub
@@ -60,8 +64,13 @@ class MultiStemAudioBus:
         self._echo = echo_canceller.PartitionedEchoCanceller()
         self._doa = doa or spatial.GccPhatDoa()
         self._static = spatial.StaticSourceMap()
+        self._beamformer = spatial.DelayAndSumBeamformer()
+        self._zones = zones or spatial.ZoneMapper()
+        self._baseline = baseline or acoustic_baseline.AdaptiveAcousticBaseline(store_path=None)
+        self._separator = separator or neural_separator.neural_separator
         self._ref_corr = 0.0
         self._onnx = acoustic_backbone.OnnxEventHead(self._classifier_session)
+        self._backbone = acoustic_backbone.SharedAcousticBackbone(self._onnx)
 
     def _classifier_session(self) -> Any:
         return self._classifier.session()
@@ -91,6 +100,8 @@ class MultiStemAudioBus:
         *,
         reference: np.ndarray | None = None,
         channels: list[np.ndarray] | None = None,
+        visual: av_fusion.VisualContext | None = None,
+        source_name: str = "",
     ) -> dict[str, Any]:
         now = now or time.time()
         raw = np.nan_to_num(np.asarray(raw_pcm, dtype=np.float32).reshape(-1))
@@ -99,20 +110,38 @@ class MultiStemAudioBus:
         with self._lock:
             self._raw_ring.append(raw.copy())
             echo_estimate, erle, echo_ratio = self._cancel_echo(raw, reference)
-            bearing, direction = self._locate(channels, raw, now)
-        speech = None if speech_stem is None else np.asarray(speech_stem, dtype=np.float32).reshape(-1)
-        stems = stem_masks.split_stems(raw, speech, echo_estimate)
-        embedding = acoustic_backbone.encode(raw)
-        scene = acoustic_backbone.scene_head(embedding)
-        media_score = max(1.0 if is_media else 0.0, echo_ratio if erle >= MIN_ERLE_DB else 0.0,
-                          1.0 if self._ref_corr >= REF_CORR_MIN else 0.0,
-                          0.8 if direction == "static_source" else 0.0, stems.media_share)
-        events, suppressed = self._detect(stems, media_score, direction, is_night)
-        report = self._reason(events, current_activity, now)
+            bearing, direction, beamformed, nulled = self._locate_and_beamform(channels, raw, now)
+        zone = self._zones.locate(None if bearing is None else bearing.azimuth_deg, source_name)
+        speech_in = beamformed if (speech_stem is None and beamformed is not None) else (
+            None if speech_stem is None else np.asarray(speech_stem, dtype=np.float32).reshape(-1)
+        )
+        sep = self._separator.separate(raw, speech_in, echo_estimate)
+        stems = sep.stems
+        bb = self._backbone.analyze(raw)
+        base_media = max(
+            1.0 if is_media else 0.0,
+            echo_ratio if erle >= MIN_ERLE_DB else 0.0,
+            1.0 if self._ref_corr >= REF_CORR_MIN else 0.0,
+            0.8 if direction == "static_source" else 0.0,
+            stems.media_share,
+            bb.media_prob if bb.mode == "onnx_audioset" else 0.0,
+        )
+        av = av_fusion.fuse(stems.speech_share, base_media, direction,
+                            None if bearing is None else bearing.azimuth_deg, visual)
+        media_score = min(1.0, base_media + av.media_boost)
+        room = av.room or (zone if zone != "unknown" else "default")
+        base_reading = self._baseline.observe(
+            bb.embedding.energy, bb.embedding.flatness, bb.embedding.centroid_hz, bb.embedding.modulation,
+            room=room, now=now,
+        )
+        events, suppressed = self._detect(stems, nulled, bb, media_score, direction, is_night)
+        report = self._reason(events, current_activity, now, zone, base_reading, av)
         return {
-            "speech_stem": stems.speech if speech is not None else raw,
+            "speech_stem": stems.speech if speech_in is not None else raw,
             "stems": {"speech": round(stems.speech_share, 4), "media": round(stems.media_share, 4),
                       "ambient": round(stems.ambient_share, 4)},
+            "separator_mode": sep.mode,
+            "backbone_mode": bb.mode,
             "ambient_residual_rms": round(_rms(stems.ambient), 5),
             "ambient_events": report["rows"],
             "suppressed_by_media": suppressed,
@@ -120,8 +149,14 @@ class MultiStemAudioBus:
             "echo": {"erle_db": round(erle, 2), "ratio": round(echo_ratio, 3),
                      "reference_coherence": round(self._ref_corr, 3)},
             "direction": {"class": direction, "lag": None if bearing is None else bearing.lag_samples,
-                          "azimuth_deg": None if bearing is None else bearing.azimuth_deg},
-            "scene": {"label": scene.label, "confidence": round(scene.confidence, 3)},
+                          "azimuth_deg": None if bearing is None else bearing.azimuth_deg,
+                          "zone": zone, "beamformed": beamformed is not None},
+            "scene": {"label": bb.scene.label, "confidence": round(bb.scene.confidence, 3),
+                      "speech_prob": bb.speech_prob, "media_prob": bb.media_prob},
+            "baseline": {"bucket": base_reading.bucket, "samples": base_reading.samples,
+                         "ready": base_reading.ready, "zscore": base_reading.zscore,
+                         "anomalous": base_reading.anomalous},
+            "av_fusion": {"active": av.active, "tv_on": av.tv_on, "lip_sync": av.lip_sync, "room": room},
             "synapse": report["synapse"],
         }
 
@@ -132,6 +167,7 @@ class MultiStemAudioBus:
         ref = np.nan_to_num(np.asarray(reference, dtype=np.float32).reshape(-1))
         size = min(raw.size, ref.size) // echo_canceller.BLOCK * echo_canceller.BLOCK
         if size == 0:
+            self._ref_corr = 0.0
             return None, 0.0, 0.0
         self._ref_corr = _coherence(raw[:size], ref[:size])
         result = self._echo.process(raw[:size], ref[:size])
@@ -140,24 +176,42 @@ class MultiStemAudioBus:
         ratio = _rms(result.echo_estimate) / (_rms(raw[:size]) + 1e-9) if result.reference_active else 0.0
         return echo, result.erle_db, min(1.0, ratio)
 
-    def _locate(self, channels: list[np.ndarray] | None, raw: np.ndarray, now: float) -> tuple[Any, str]:
+    def _locate_and_beamform(
+        self, channels: list[np.ndarray] | None, raw: np.ndarray, now: float,
+    ) -> tuple[Any, str, np.ndarray | None, np.ndarray | None]:
         if not channels or len(channels) < 2:
-            return None, "unknown"
+            return None, "unknown", None, None
         bearing = self._doa.estimate(channels[0], channels[1])
         self._static.observe(bearing, _rms(raw) >= ACTIVE_RMS, now, raw.size / SAMPLE_RATE)
-        return bearing, self._static.classify(bearing)
+        direction = self._static.classify(bearing)
+        beamformed = self._beamformer.steer(channels, bearing.lag_samples) if bearing.reliable else None
+        lags = self._static.static_lags()
+        nulled = self._beamformer.null_static(channels, lags[0]) if lags else None
+        return bearing, direction, beamformed, nulled
 
-    def _detect(self, stems: stem_masks.StemSet, media_score: float, direction: str,
-                is_night: bool) -> tuple[dict[str, dict[str, Any]], list[str]]:
+    def _detect(
+        self,
+        stems: Any,
+        nulled: np.ndarray | None,
+        bb: acoustic_backbone.MultiHeadOutput,
+        media_score: float,
+        direction: str,
+        is_night: bool,
+    ) -> tuple[dict[str, dict[str, Any]], list[str]]:
         classify = self._classifier.classify
         ambient = {e["event"]: e for e in classify(stems.ambient, is_night=is_night)}
         on_media = {e["event"] for e in classify(stems.media, is_night=is_night)} if stems.media_share > 0.05 else set()
         merged: dict[str, dict[str, Any]] = {}
-        for stream in (stems.raw, stems.ambient):
-            for ev in [*classify(stream, is_night=is_night), *self._onnx_events(stream)]:
+        streams = [stems.raw, stems.ambient] + ([nulled] if nulled is not None else [])
+        for stream in streams:
+            for ev in classify(stream, is_night=is_night):
                 name = str(ev["event"])
                 if name not in merged or float(ev["confidence"]) > float(merged[name]["confidence"]):
                     merged[name] = dict(ev)
+        for ev in bb.events:
+            name = str(ev["event"])
+            if name not in merged or float(ev["confidence"]) > float(merged[name]["confidence"]):
+                merged[name] = dict(ev)
         suppressed: list[str] = []
         for name in list(merged):
             attributed = name in on_media and name not in ambient
@@ -168,10 +222,15 @@ class MultiStemAudioBus:
                 merged[name]["confidence"] = round(min(0.99, float(merged[name]["confidence"]) + NOVEL_BOOST), 3)
         return merged, suppressed
 
-    def _onnx_events(self, stream: np.ndarray) -> list[dict[str, Any]]:
-        return self._onnx.classify(stream) if self._onnx.ready() else []
-
-    def _reason(self, events: dict[str, dict[str, Any]], activity: str, now: float) -> dict[str, Any]:
+    def _reason(
+        self,
+        events: dict[str, dict[str, Any]],
+        activity: str,
+        now: float,
+        zone: str,
+        baseline: acoustic_baseline.BaselineReading,
+        av: av_fusion.FusionVerdict,
+    ) -> dict[str, Any]:
         rows: list[dict[str, Any]] = []
         facts: dict[str, str] = {}
         for name, ev in events.items():
@@ -181,10 +240,21 @@ class MultiStemAudioBus:
                 facts[name] = "true"
                 if name in ambient_events.P0_EVENTS:
                     facts["is_environment_in_danger"] = "true"
+        if baseline.anomalous:
+            facts["acoustic_baseline_anomaly"] = "true"
+        if av.lip_sync == "spoof_suspect":
+            facts["av_spoof_suspect"] = "true"
+        elif av.lip_sync == "confirmed":
+            facts["av_lip_sync_confirmed"] = "true"
+        if facts and zone != "unknown":
+            facts["sound_zone"] = zone
         synapse = None
         if facts:
-            synapse = self._hub.evaluate_predictive(facts=facts, details={}, current_activity=activity,
-                                                    novelty_score=0.25)
+            novelty = 0.65 if baseline.anomalous else 0.25
+            synapse = self._hub.evaluate_predictive(
+                facts=facts, details={"zone": zone, "baseline_z": baseline.zscore},
+                current_activity=activity, novelty_score=novelty,
+            )
         return {"rows": rows, "synapse": synapse}
 
 

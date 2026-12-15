@@ -10,11 +10,31 @@ interface AmbientStatus {
   readonly overruns?: number;
   readonly reference_active?: boolean;
   readonly static_lags?: ReadonlyArray<number>;
+  readonly separator_mode?: string;
+  readonly backbone_mode?: string;
   readonly stems?: { readonly speech: number; readonly media: number; readonly ambient: number };
   readonly scene?: { readonly label: string; readonly confidence: number };
-  readonly direction?: { readonly class: string; readonly azimuth_deg: number | null };
+  readonly direction?: {
+    readonly class: string;
+    readonly azimuth_deg: number | null;
+    readonly zone?: string;
+    readonly beamformed?: boolean;
+  };
   readonly echo?: { readonly erle_db: number };
-  readonly last_event?: { readonly event: string; readonly confidence: number };
+  readonly baseline?: {
+    readonly bucket: string;
+    readonly samples: number;
+    readonly ready: boolean;
+    readonly zscore: number;
+    readonly anomalous: boolean;
+  };
+  readonly av_fusion?: {
+    readonly active: boolean;
+    readonly tv_on: boolean;
+    readonly lip_sync: string;
+    readonly room: string;
+  };
+  readonly last_event?: { readonly event: string; readonly confidence: number; readonly zone?: string };
 }
 
 interface AmbientBusPanelProps {
@@ -60,39 +80,58 @@ export const AmbientBusPanel: React.FC<AmbientBusPanelProps> = ({ t }) => {
       {!status?.available ? (
         <p className="mt-3 text-xs text-slate-500">{t('amb_offline')}</p>
       ) : (
-        <>
-          <div className="mt-3 grid grid-cols-2 gap-2 cq-sm:grid-cols-4">
-            <Stat label={t('amb_windows')} value={status.windows ?? 0} />
-            <Stat label={t('amb_latency')} value={status.latency_ms ?? 0} />
-            <Stat label={t('amb_events')} value={status.events ?? 0} />
-            <Stat label={t('amb_suppressed')} value={status.suppressed ?? 0} />
-            <Stat label={t('amb_stem_speech')} value={pct(status.stems?.speech)} />
-            <Stat label={t('amb_stem_media')} value={pct(status.stems?.media)} />
-            <Stat label={t('amb_stem_ambient')} value={pct(status.stems?.ambient)} />
-            <Stat label={t('amb_overruns')} value={status.overruns ?? 0} />
-            <Stat label={t('amb_scene')} value={status.scene?.label ?? t('amb_none')} />
-            <Stat
-              label={t('amb_direction')}
-              value={`${status.direction?.class ?? t('amb_none')}${
-                status.direction?.azimuth_deg == null ? '' : ` ${status.direction.azimuth_deg}°`
-              }`}
-            />
-            <Stat label={t('amb_echo')} value={status.echo?.erle_db ?? 0} />
-            <Stat
-              label={t('amb_reference')}
-              value={status.reference_active ? t('amb_reference_on') : t('amb_reference_off')}
-            />
-            <Stat label={t('amb_static_sources')} value={(status.static_lags ?? []).length} />
-            <Stat
-              label={t('amb_last_event')}
-              value={
-                status.last_event
-                  ? `${status.last_event.event} (${pct(status.last_event.confidence)})`
-                  : t('amb_none')
-              }
-            />
-          </div>
-        </>
+        <div className="mt-3 grid grid-cols-2 gap-2 cq-sm:grid-cols-4">
+          <Stat label={t('amb_windows')} value={status.windows ?? 0} />
+          <Stat label={t('amb_latency')} value={status.latency_ms ?? 0} />
+          <Stat label={t('amb_events')} value={status.events ?? 0} />
+          <Stat label={t('amb_suppressed')} value={status.suppressed ?? 0} />
+          <Stat label={t('amb_stem_speech')} value={pct(status.stems?.speech)} />
+          <Stat label={t('amb_stem_media')} value={pct(status.stems?.media)} />
+          <Stat label={t('amb_stem_ambient')} value={pct(status.stems?.ambient)} />
+          <Stat label={t('amb_overruns')} value={status.overruns ?? 0} />
+          <Stat label={t('amb_scene')} value={status.scene?.label ?? t('amb_none')} />
+          <Stat
+            label={t('amb_direction')}
+            value={`${status.direction?.class ?? t('amb_none')}${
+              status.direction?.azimuth_deg == null ? '' : ` ${status.direction.azimuth_deg}°`
+            }`}
+          />
+          <Stat label={t('amb_zone')} value={status.direction?.zone ?? t('amb_none')} />
+          <Stat label={t('amb_echo')} value={status.echo?.erle_db ?? 0} />
+          <Stat
+            label={t('amb_reference')}
+            value={status.reference_active ? t('amb_reference_on') : t('amb_reference_off')}
+          />
+          <Stat label={t('amb_static_sources')} value={(status.static_lags ?? []).length} />
+          <Stat
+            label={t('amb_baseline')}
+            value={
+              status.baseline
+                ? `${status.baseline.bucket} (z=${status.baseline.zscore})`
+                : t('amb_none')
+            }
+          />
+          <Stat
+            label={t('amb_av_fusion')}
+            value={
+              status.av_fusion?.active
+                ? `${status.av_fusion.lip_sync}${status.av_fusion.tv_on ? ' · TV' : ''}`
+                : t('amb_none')
+            }
+          />
+          <Stat
+            label={t('amb_engines')}
+            value={`${status.separator_mode ?? 'soft_mask'} / ${status.backbone_mode ?? 'dsp_shared'}`}
+          />
+          <Stat
+            label={t('amb_last_event')}
+            value={
+              status.last_event
+                ? `${status.last_event.event} (${pct(status.last_event.confidence)})`
+                : t('amb_none')
+            }
+          />
+        </div>
       )}
     </section>
   );

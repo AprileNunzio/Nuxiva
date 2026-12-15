@@ -12,6 +12,7 @@ from typing import Any
 import numpy as np
 
 import audio_bus
+import av_fusion
 import earconf
 from link_state import LINK, save_link
 
@@ -80,6 +81,17 @@ def _channels(session: Any) -> list[np.ndarray] | None:
     return rows[:2] if len(rows) >= 2 and len({r.size for r in rows[:2]}) == 1 else None
 
 
+def _active_source_name(session: Any) -> str:
+    source = getattr(session, "channels", None)
+    if source is None:
+        return ""
+    rows = source.recent(1)
+    if not rows:
+        return ""
+    best = max(rows, key=lambda item: float(item[1]))
+    return str(best[0] or "")
+
+
 class LiveSoundTap:
     def __init__(self, bus: audio_bus.MultiStemAudioBus | None = None) -> None:
         self.bus = bus or audio_bus.MultiStemAudioBus()
@@ -113,7 +125,8 @@ class LiveSoundTap:
         try:
             result = await asyncio.to_thread(
                 self.bus.process_frame, raw, stem, media, False, "idle", now,
-                reference=reference.window(raw.size), channels=_channels(session))
+                reference=reference.window(raw.size), channels=_channels(session),
+                visual=av_fusion.visual_store.current(now), source_name=_active_source_name(session))
         except (ValueError, RuntimeError, OSError) as exc:
             self.stats["errors"] += 1
             log.warning("Elaborazione del bus audio non riuscita: %s", exc)
@@ -126,7 +139,8 @@ class LiveSoundTap:
         await self._publish(session, result, now)
 
     async def _publish(self, session: Any, result: dict[str, Any], now: float) -> None:
-        self.last = {k: result[k] for k in ("stems", "media_score", "echo", "direction", "scene")}
+        keys = ("stems", "media_score", "echo", "direction", "scene", "baseline", "av_fusion", "separator_mode", "backbone_mode")
+        self.last = {k: result[k] for k in keys if k in result}
         for row in result["ambient_events"]:
             name = str(row["event"])
             if row["debounced_truth"] != "true" or now - self._announced.get(name, 0.0) < ANNOUNCE_COOLDOWN_S:
@@ -134,7 +148,8 @@ class LiveSoundTap:
             self._announced[name] = now
             self.stats["events"] += 1
             payload = {"event": name, "confidence": row["confidence"], "p0": bool(row.get("p0")),
-                       "direction": result["direction"]["class"], "scene": result["scene"]["label"]}
+                       "direction": result["direction"]["class"], "zone": result["direction"].get("zone", "unknown"),
+                       "scene": result["scene"]["label"]}
             self.last["last_event"] = {**payload, "at": now}
             await session.broadcast(type="ambient_event", **payload)
         self.persist(now)

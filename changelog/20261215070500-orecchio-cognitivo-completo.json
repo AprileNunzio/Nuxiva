@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "date": "2026-12-15",
+  "title": {
+    "it": "Orecchio cognitivo completo: riferimento live, beamforming, baseline stanza/orario, separatore neurale e fusione audio-video",
+    "en": "Complete cognitive ear: live playback reference, beamforming, room/time baseline, neural separator and audio-video fusion",
+    "fr": "Oreille cognitive complète : référence de lecture en direct, beamforming, référence pièce/heure, séparateur neural et fusion audio-vidéo",
+    "es": "Oído cognitivo completo: referencia de reproducción en vivo, beamforming, línea base sala/hora, separador neural y fusión audio-video"
+  },
+  "features": [
+    {
+      "it": "Riferimento di riproduzione attivo dal vivo sia dal display (TTS via WebSocket) sia sull'host tramite cattura del monitor PulseAudio/PipeWire per la cancellazione d'eco.",
+      "en": "Live playback reference wired both from the browser display (TTS over WebSocket) and on the host via PulseAudio/PipeWire sink monitor capture for echo cancellation.",
+      "fr": "Référence de lecture active en direct depuis l'écran (TTS via WebSocket) et sur l'hôte via capture du moniteur PulseAudio/PipeWire pour l'annulation d'écho.",
+      "es": "Referencia de reproducción activa en vivo desde la pantalla (TTS por WebSocket) y en el host mediante captura del monitor PulseAudio/PipeWire para cancelación de eco."
+    },
+    {
+      "it": "Beamforming delay-and-sum con annullamento spaziale delle sorgenti fisse (TV) e mappatura di direzione/microfono verso stanza o zona.",
+      "en": "Delay-and-sum beamforming with spatial nulling of fixed sources (TV) and azimuth/microphone mapping to room or zone.",
+      "fr": "Beamforming delay-and-sum avec annulation spatiale des sources fixes (TV) et correspondance direction/microphone vers pièce ou zone.",
+      "es": "Beamforming delay-and-sum con anulación espacial de fuentes fijas (TV) y mapeo de dirección/micrófono a sala o zona."
+    },
+    {
+      "it": "Baseline acustica adattiva persistente per stanza e fascia oraria con rilevamento anomalie, separatore neurale ONNX con verifica licenza, backbone multi-testa condiviso e fusione audio-video (TV accesa e controllo labbra/anti-spoofing).",
+      "en": "Persistent adaptive acoustic baseline per room and time-of-day with anomaly scoring, license-gated ONNX neural source separator, shared multi-head backbone and audio-video fusion (TV state and lip-sync anti-spoofing).",
+      "fr": "Référence acoustique adaptative persistante par pièce et tranche horaire avec détection d'anomalies, séparateur neural ONNX vérifié par licence, backbone multi-têtes partagé et fusion audio-vidéo (état TV et anti-spoofing labial).",
+      "es": "Línea base acústica adaptativa persistente por sala y franja horaria con detección de anomalías, separador neural ONNX con control de licencia, backbone multicabeza compartido y fusión audio-video (estado de TV y anti-spoofing labial)."
+    }
+  ]
+}

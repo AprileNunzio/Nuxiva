@@ -37,13 +37,38 @@ class PresenceFusion:
                 self.labels[slug] = name[:60]
 
     def on_vision(self, payload: dict) -> None:
-        for person in payload.get("people", []):
+        people = payload.get("people") or []
+        liveness_ok = True
+        lips_moving = False
+        for person in people:
             if not person.get("known") or not person.get("slug"):
                 continue
             strength = float(person.get("confidence") or 0)
             if (person.get("liveness") or {}).get("state") == "spoof":
                 strength *= SPOOF_FACTOR
+                liveness_ok = False
+            if person.get("speaking") or person.get("lips_moving"):
+                lips_moving = True
             self.add(person["slug"], "face", strength, person.get("name", ""), "camera")
+        self._push_av_context(payload, people, liveness_ok, lips_moving)
+
+    @staticmethod
+    def _push_av_context(payload: dict, people: list, liveness_ok: bool, lips_moving: bool) -> None:
+        try:
+            from agenti.ear import av_fusion
+        except ImportError:
+            return
+        objects = [str(o.get("label") or o).lower() for o in (payload.get("objects") or [])]
+        tv_on = bool(payload.get("tv_on")) or any(k in objects for k in ("tv", "television", "monitor", "screen"))
+        av_fusion.visual_store.update({
+            "tv_on": tv_on,
+            "tv_azimuth_deg": payload.get("tv_azimuth_deg"),
+            "room": str(payload.get("room") or ""),
+            "speaker_visible": bool(people),
+            "lips_moving": lips_moving,
+            "liveness_ok": liveness_ok,
+            "people_count": len(people),
+        })
 
     def on_voice(self, payload: dict) -> None:
         if payload.get("known"):

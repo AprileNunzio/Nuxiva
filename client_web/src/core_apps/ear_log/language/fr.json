@@ -151,6 +151,10 @@
     "amb_reference_off": "Non reçue",
     "amb_static_sources": "Sources fixes apprises",
     "amb_last_event": "Dernier événement",
-    "amb_none": "Aucun"
+    "amb_none": "Aucun",
+    "amb_zone": "Pièce / Zone",
+    "amb_baseline": "Référence pièce",
+    "amb_av_fusion": "Fusion audio-vidéo",
+    "amb_engines": "Séparateur / Backbone"
   }
 }

@@ -109,6 +109,10 @@ class DuplexLink:
         if kind == "playback_ref":
             live_sound.reference.push_message(msg)
             return True
+        if kind == "visual_context":
+            import av_fusion
+            av_fusion.visual_store.update(msg)
+            return True
         if kind != "cut":
             return False
         service.nuxiva_speaking = False

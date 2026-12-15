@@ -151,6 +151,10 @@
     "amb_reference_off": "Non ricevuto",
     "amb_static_sources": "Sorgenti fisse apprese",
     "amb_last_event": "Ultimo evento",
-    "amb_none": "Nessuno"
+    "amb_none": "Nessuno",
+    "amb_zone": "Stanza / Zona",
+    "amb_baseline": "Baseline stanza",
+    "amb_av_fusion": "Fusione audio-video",
+    "amb_engines": "Separatore / Backbone"
   }
 }

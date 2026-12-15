@@ -329,10 +329,34 @@
   let resetSeen = 0;
   if (navigator.mediaDevices) navigator.mediaDevices.addEventListener("devicechange", () => { if (state === "off") restartMic(); });
 
+  function sendPlaybackRef(buffer) {
+    if (!buffer || typeof buffer.getChannelData !== "function") return;
+    const ch = buffer.getChannelData(0);
+    const srcRate = buffer.sampleRate || 16000;
+    const dstLen = Math.max(0, Math.floor((ch.length * 16000) / srcRate));
+    if (!dstLen) return;
+    const chunkSamples = 3200;
+    for (let start = 0; start < dstLen; start += chunkSamples) {
+      const len = Math.min(chunkSamples, dstLen - start);
+      const pcm = new Int16Array(len);
+      for (let i = 0; i < len; i++) {
+        const idx = Math.min(ch.length - 1, Math.floor(((start + i) * srcRate) / 16000));
+        const v = Math.max(-1, Math.min(1, ch[idx]));
+        pcm[i] = v < 0 ? v * 32768 : v * 32767;
+      }
+      const bytes = new Uint8Array(pcm.buffer);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      send({ type: "playback_ref", pcm: btoa(bin) });
+    }
+  }
+
   const Ear = D.Ear = window.nuxivaEar = {
     resetFrom(t) { if (!t || t === resetSeen) return; if (resetSeen) restartMic(); resetSeen = t; },
     setAssistantName(name) { if (!name || name === assistant) return; assistant = name; setState(state); },
     start, send, restartMic, setAutoCalibrate, enableRemote, disableRemote, debugState: setState, debugLevel: level,
+    playbackRef: sendPlaybackRef,
+    visualContext(ctx) { if (ctx && typeof ctx === "object") send({ type: "visual_context", ...ctx }); },
     listen() { if (ctx && ctx.state === "suspended") ctx.resume(); D.pingActivity(true); send({ type: "listen" }); setState("listening"); },
     speaking(on) {
       const track = stream?.getAudioTracks()[0];

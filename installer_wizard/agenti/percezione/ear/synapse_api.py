@@ -31,6 +31,24 @@ async def get_live_ambient(request: Request):
     return {"available": True, "at": link.get("at"), **ambient}
 
 
+@routes.post("/api/ear/synapse/visual")
+async def post_visual_context(request: Request):
+    require_admin(request)
+    from agenti.ear import av_fusion
+
+    body = await request.json()
+    if not isinstance(body, dict):
+        raise HTTPException(400, "synapse.invalid_body")
+    ctx = av_fusion.visual_store.update(body)
+    return {
+        "ok": True,
+        "tv_on": ctx.tv_on,
+        "room": ctx.room,
+        "speaker_visible": ctx.speaker_visible,
+        "lips_moving": ctx.lips_moving,
+    }
+
+
 @routes.post("/api/ear/synapse/evaluate")
 async def post_synapse_evaluate(request: Request):
     require_admin(request)

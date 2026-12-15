@@ -299,6 +299,14 @@ class HostMicCapture:
         if not candidates:
             log.info("Nessun comando di acquisizione nativo (parec/pw-record/arecord) rilevato per host mic")
             return
+        monitor_task: asyncio.Task | None = None
+        monitor = None
+        try:
+            import playback_monitor
+            monitor = playback_monitor.PlaybackMonitorCapture(pulse_prefix)
+            monitor_task = asyncio.create_task(monitor.run())
+        except ImportError:
+            monitor = None
         candidate_idx = 0
         try:
             while self.running:
@@ -368,6 +376,12 @@ class HostMicCapture:
                         log.info("Rotazione comando cattura microfono host: fallback da %s a %s", cmd[0], next_cmd[0])
                 await asyncio.sleep(1)
         finally:
+            if monitor is not None:
+                monitor.running = False
+                await monitor.stop_process()
+            if monitor_task is not None:
+                monitor_task.cancel()
+                await asyncio.gather(monitor_task, return_exceptions=True)
             await self._stop_process()
             self._teardown_session()
 

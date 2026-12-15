@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import json
 import math
+import os
 from dataclasses import dataclass
 
 import numpy as np
@@ -13,6 +15,12 @@ STATIC_AFTER_S = 20.0
 BIN_TOLERANCE = 1
 BIN_FORGET_S = 300.0
 MAX_BINS = 32
+ZONES_ENV = "NUXIVA_EAR_ZONES"
+DEFAULT_ZONES = (
+    ("left_zone", -90.0, -25.0),
+    ("center_zone", -25.0, 25.0),
+    ("right_zone", 25.0, 90.0),
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -99,3 +107,75 @@ class StaticSourceMap:
 
     def _forget(self, now: float) -> None:
         self._bins = [b for b in self._bins if now - b.last_seen < BIN_FORGET_S]
+
+
+def _fractional_shift(signal: np.ndarray, delay_samples: float) -> np.ndarray:
+    x = np.nan_to_num(np.asarray(signal, dtype=np.float64).reshape(-1))
+    if x.size == 0 or abs(delay_samples) < 1e-6:
+        return x.astype(np.float32)
+    n = 1 << (x.size - 1).bit_length()
+    freqs = np.fft.rfftfreq(n)
+    phase = np.exp(-2j * np.pi * freqs * delay_samples)
+    shifted = np.fft.irfft(np.fft.rfft(x, n) * phase, n)[:x.size]
+    return shifted.astype(np.float32)
+
+
+class DelayAndSumBeamformer:
+    def steer(self, channels: list[np.ndarray], lag_samples: float) -> np.ndarray:
+        if not channels:
+            return np.zeros(0, dtype=np.float32)
+        size = min(np.asarray(c).size for c in channels)
+        if size == 0:
+            return np.zeros(0, dtype=np.float32)
+        acc = np.zeros(size, dtype=np.float64)
+        for idx, ch in enumerate(channels):
+            arr = np.nan_to_num(np.asarray(ch, dtype=np.float32).reshape(-1)[:size])
+            acc += _fractional_shift(arr, float(idx) * float(lag_samples))
+        return np.clip(acc / float(len(channels)), -1.0, 1.0).astype(np.float32)
+
+    def null_static(self, channels: list[np.ndarray], static_lag: float) -> np.ndarray:
+        if len(channels) < 2:
+            return np.asarray(channels[0], dtype=np.float32).reshape(-1) if channels else np.zeros(0, dtype=np.float32)
+        size = min(np.asarray(channels[0]).size, np.asarray(channels[1]).size)
+        if size == 0:
+            return np.zeros(0, dtype=np.float32)
+        a = np.nan_to_num(np.asarray(channels[0], dtype=np.float32).reshape(-1)[:size])
+        b = _fractional_shift(np.asarray(channels[1], dtype=np.float32).reshape(-1)[:size], float(static_lag))
+        return np.clip((a - b) * 0.5, -1.0, 1.0).astype(np.float32)
+
+
+class ZoneMapper:
+    def __init__(self, zones: list[tuple[str, float, float]] | None = None) -> None:
+        self._zones = zones if zones is not None else self._load_env()
+
+    @staticmethod
+    def _load_env() -> list[tuple[str, float, float]]:
+        raw = os.environ.get(ZONES_ENV, "").strip()
+        if not raw:
+            return list(DEFAULT_ZONES)
+        try:
+            items = json.loads(raw)
+        except ValueError:
+            return list(DEFAULT_ZONES)
+        parsed: list[tuple[str, float, float]] = []
+        if isinstance(items, list):
+            for item in items[:16]:
+                if not isinstance(item, dict):
+                    continue
+                name = str(item.get("name", "")).strip()[:40]
+                lo, hi = item.get("min_deg"), item.get("max_deg")
+                if name and isinstance(lo, (int, float)) and isinstance(hi, (int, float)) and hi >= lo:
+                    parsed.append((name, float(lo), float(hi)))
+        return parsed or list(DEFAULT_ZONES)
+
+    def locate(self, azimuth_deg: float | None, source_name: str = "") -> str:
+        lower = source_name.lower()
+        for name, _, _ in self._zones:
+            if name.lower() in lower and lower:
+                return name
+        if azimuth_deg is None:
+            return "unknown"
+        for name, lo, hi in self._zones:
+            if lo <= azimuth_deg <= hi:
+                return name
+        return "unknown"

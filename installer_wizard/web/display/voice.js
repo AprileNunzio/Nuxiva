@@ -43,6 +43,7 @@
     function play(buffer, gen, onStart) {
       return new Promise((resolve) => {
         if (gen !== generation) return resolve();
+        if (D.Ear && typeof D.Ear.playbackRef === "function") D.Ear.playbackRef(buffer);
         source = ctx.createBufferSource();
         source.buffer = buffer;
         source.connect(analyser);
