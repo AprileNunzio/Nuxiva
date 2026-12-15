@@ -7,6 +7,7 @@ export interface UpdatePolicy {
   readonly sync_nodes: boolean;
   readonly require_ci: boolean;
   readonly auto_security: boolean;
+  readonly branch?: 'main' | 'beta';
 }
 
 export interface RolloutNode {

@@ -71,6 +71,20 @@
     "field_examples": "Richieste di esempio (una per riga)",
     "field_probe": "Frase di prova (deve essere riconosciuta dai modelli)",
     "manual_rules": "Il codice deve definire run(text) e può usare solo moduli matematici e di testo sicuri; viene provato in ambiente isolato prima del salvataggio.",
-    "manual_action": "Crea e prova"
+    "manual_action": "Crea e prova",
+    "tab_anatomy": "Selettore Moduli",
+    "stat_anatomy_slots": "Sezioni",
+    "stat_anatomy_algos": "Motori trovati",
+    "stat_anatomy_custom": "Personalizzati",
+    "anatomy_profile": "Profilo",
+    "anatomy_rescan": "Scansiona nuovi algoritmi",
+    "anatomy_search": "Cerca sezione, algoritmo o autore",
+    "anatomy_default": "Predefinito",
+    "anatomy_custom": "Personalizzato",
+    "anatomy_reset": "Ripristina predefinito",
+    "anatomy_error": "Impossibile aggiornare la selezione dell'algoritmo.",
+    "anatomy_install_nxpkg": "Installa .nxpkg",
+    "anatomy_autofit": "Auto-Fit Hardware",
+    "anatomy_test": "Testa"
   }
 }

@@ -1,0 +1,24 @@
+[embodiment]
+id = "pc_linux"
+name = "Linux PC"
+kind = "workstation"
+
+[mesh]
+tier = 4
+role = "brain_coordinator"
+sync_8080 = true
+install_modules = ["nervous_system.mesh", "nervous_system.ledger", "senses.hearing", "senses.vision", "senses.digital", "mind.reasoning", "mind.planning", "mind.memory", "reflexes.spinal", "action.voice", "action.digital", "immune.defense", "interfaces.web", "interfaces.mcp"]
+offload = []
+scopes = ["*"]
+
+[senses]
+hearing = ["capture", "denoise", "separation", "vad", "wakeword", "stt", "speaker_id", "language_id"]
+vision = ["detection", "face", "gesture", "gait", "ocr"]
+interoception = ["vitals"]
+digital = ["screen"]
+
+[actions]
+voice = ["tts"]
+gaze = ["ptz"]
+digital = ["control"]
+environment = ["domotics"]

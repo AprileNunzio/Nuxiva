@@ -1,0 +1,18 @@
+[algorithm]
+id = "nuxiva_wakeword_core"
+name = "Nuxiva Wakeword Core"
+description = "Offline native Rust wakeword detector."
+version = "5.8.29"
+slot = "senses.hearing.wakeword"
+contract = "senses.hearing.wakeword@1"
+author = "Nuxiva"
+license = "Proprietary"
+language = "rust"
+default = true
+source = "system"
+crate = "native/crates/wakeword-core"
+
+[requirements]
+ram_mb = 32
+gpu = "none"
+platforms = ["linux-x86_64", "linux-arm64", "android-arm64"]

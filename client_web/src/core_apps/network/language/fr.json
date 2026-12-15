@@ -51,6 +51,23 @@
     "uptime": "En marche depuis",
     "mcp_insight": "Information de l'assistant",
     "mcp_empty": "Aucune information enregistrée.",
-    "mcp_error": "Erreur de connexion MCP."
+    "mcp_error": "Erreur de connexion MCP.",
+    "hw_title": "Rôle, Matériel & Brochage",
+    "hw_display_name": "Nom vocal du nœud",
+    "hw_embodiment": "Type d'appareil",
+    "hw_board": "Carte / Brochage",
+    "hw_role_prompt": "Instruction de rôle pour le Cerveau",
+    "hw_role_placeholder": "Ex: Tu es Ferro Vecchio, connecté en Ethernet au bras e.DO avec caméra USB",
+    "hw_links": "Liaisons Ethernet / USB / Bus",
+    "hw_pinout": "Brochage (ESP32 / GPIO)",
+    "hw_add": "Ajouter",
+    "hw_save": "Enregistrer et synchroniser",
+    "hw_saved": "Configuration enregistrée et synchronisée sur le mesh.",
+    "hw_calibrated": "Autocalibrage terminé",
+    "hw_error": "Erreur de configuration matérielle.",
+    "hw_autocalibration": "Autocalibrage",
+    "hw_cal_hand_eye": "Œil-Main",
+    "hw_cal_joints_homing": "Articulations",
+    "hw_cal_audio_env": "Audio"
   }
 }

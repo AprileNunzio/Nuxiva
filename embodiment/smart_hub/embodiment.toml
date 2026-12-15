@@ -1,0 +1,18 @@
+[embodiment]
+id = "smart_hub"
+name = "Smart Hub / Nest Display"
+kind = "satellite"
+
+[mesh]
+tier = 1
+role = "room_hub"
+sync_8080 = true
+install_modules = ["nervous_system.mesh", "senses.hearing.capture", "senses.hearing.wakeword", "senses.vision.presence", "interfaces.web", "reflexes.spinal"]
+offload = ["mind.reasoning", "mind.memory", "mind.learning"]
+scopes = ["audio.capture", "audio.playback", "display.render", "habitat.read", "mesh.sync"]
+
+[drivers]
+transports = ["network", "bluetooth", "usb", "matter"]
+
+[safety]
+estop_required = false

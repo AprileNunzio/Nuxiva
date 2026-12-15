@@ -1,0 +1,18 @@
+[algorithm]
+id = "nuxiva_gait_core"
+name = "Nuxiva Gait Core"
+description = "Local silhouette and gait recognition engine."
+version = "5.8.29"
+slot = "senses.vision.gait"
+contract = "senses.vision.gait@1"
+author = "Nuxiva"
+license = "Proprietary"
+language = "rust"
+default = true
+source = "system"
+crate = "native/crates/gait-core"
+
+[requirements]
+ram_mb = 96
+gpu = "none"
+platforms = ["linux-x86_64", "linux-arm64"]

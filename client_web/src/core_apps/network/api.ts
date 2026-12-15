@@ -139,3 +139,79 @@ export async function queryWhoIsMCP(address: string): Promise<string> {
     return '';
   }
 }
+
+export interface NodeLink {
+  readonly interface: string;
+  readonly protocol: string;
+  readonly target: string;
+  readonly ip_cidr: string;
+  readonly label: string;
+}
+
+export interface NodePin {
+  readonly pin: number;
+  readonly bus: string;
+  readonly role: string;
+  readonly label: string;
+}
+
+export interface NodeHardwareConfig {
+  readonly node_id: string;
+  readonly display_name: string;
+  readonly aliases: readonly string[];
+  readonly room: string;
+  readonly embodiment_id: string;
+  readonly role_prompt: string;
+  readonly nearby_objects: readonly string[];
+  readonly board: string;
+  readonly links: readonly NodeLink[];
+  readonly pinout: readonly NodePin[];
+}
+
+export interface NodeHardwareResponse {
+  readonly hardware: NodeHardwareConfig;
+  readonly calibrations: Readonly<Record<string, { readonly passed: boolean; readonly reprojection_error_mm?: number; readonly joints_verified?: number; readonly noise_floor_db?: number }>>;
+}
+
+export async function fetchNodeHardware(nodeId: string): Promise<NodeHardwareResponse> {
+  const res = await fetch(`/api/v5/mesh/nodes/${encodeURIComponent(nodeId)}/hardware`, {
+    headers: { Accept: 'application/json', 'X-Nuxiva-Request': '1' },
+    cache: 'no-store',
+  });
+  if (!res.ok) {
+    throw new Error(`node_hardware_http_${res.status}`);
+  }
+  return res.json();
+}
+
+export async function saveNodeHardwareConfig(nodeId: string, payload: NodeHardwareConfig): Promise<NodeHardwareResponse> {
+  const res = await fetch(`/api/v5/mesh/nodes/${encodeURIComponent(nodeId)}/hardware`, {
+    method: 'PUT',
+    headers: HEADERS,
+    body: JSON.stringify(payload),
+    cache: 'no-store',
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.detail || `node_hardware_save_http_${res.status}`);
+  }
+  return data;
+}
+
+export async function runNodeAutocalibration(
+  nodeId: string,
+  mode: 'hand_eye' | 'joints_homing' | 'audio_env',
+  params: Record<string, unknown> = {},
+): Promise<NodeHardwareResponse> {
+  const res = await fetch(`/api/v5/mesh/nodes/${encodeURIComponent(nodeId)}/calibrate`, {
+    method: 'POST',
+    headers: HEADERS,
+    body: JSON.stringify({ mode, params }),
+    cache: 'no-store',
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.detail || `node_calibrate_http_${res.status}`);
+  }
+  return data;
+}

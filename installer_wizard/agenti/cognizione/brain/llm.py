@@ -154,6 +154,20 @@ def _govern(system: str) -> str:
     return (preamble + "\n\n" + system) if preamble else system
 
 
+def _inject_mesh_context(system: str) -> str:
+    try:
+        from brain_mesh_context import build_mesh_brain_context
+        ctx = build_mesh_brain_context()
+        if not ctx.get("nodes"):
+            return system
+        block = str(ctx.get("system_prompt") or "").strip()
+        if not block:
+            return system
+        return f"{system}\n\n{block}" if system else block
+    except Exception:
+        return system
+
+
 async def generate(prompt: str, *, as_json: bool = False, max_tokens: int | None = 500, temperature: float = 0.1,
                    kind: str = "deep", system: str = "", prefer: list[str] | None = None, timeout: float = 240,
                    govern: bool = True, component: str = "", privacy: str = "", person: str = "", on_token=None):
@@ -166,6 +180,8 @@ async def generate(prompt: str, *, as_json: bool = False, max_tokens: int | None
         system = tuned.system(system)
     if govern:
         system = _govern(system)
+        if not as_json:
+            system = _inject_mesh_context(system)
     errors = []
     models = list(dict.fromkeys([m for m in prefer or [] if m] + await component_chain(component) + await chain(kind)))
     pool = "agent_tools" if as_json else "deep_code" if kind == "deep" else "chat"

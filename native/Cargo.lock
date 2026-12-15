@@ -2481,6 +2481,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-hand-intelligence"
+version = "5.8.29"
+dependencies = [
+ "nuxiva-gesture-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-harness-core"
 version = "5.8.29"
 dependencies = [
@@ -2824,6 +2833,7 @@ dependencies = [
  "nuxiva-gesture-core",
  "nuxiva-graph-core",
  "nuxiva-guard-core",
+ "nuxiva-hand-intelligence",
  "nuxiva-holo-core",
  "nuxiva-home-resolve",
  "nuxiva-initiative-core",

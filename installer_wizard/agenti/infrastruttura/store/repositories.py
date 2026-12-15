@@ -145,6 +145,12 @@ def add_repository(name: str, url: str, description: str = "", packages: Optiona
                     "capabilities": list(pkg.get("capabilities") or []),
                     "allowed_hosts": list(pkg.get("allowed_hosts") or []),
                     "checksum": str(pkg.get("checksum") or pkg.get("integrity") or ""),
+                    "slot": str(pkg.get("slot") or "").strip(),
+                    "algorithm_id": str(pkg.get("algorithm_id") or pkg["id"]).strip(),
+                    "author": str(pkg.get("author") or name_clean).strip(),
+                    "version": str(pkg.get("version") or "1.0.0").strip(),
+                    "language": str(pkg.get("language") or "python").strip(),
+                    "contract": str(pkg.get("contract") or "").strip(),
                 })
 
     new_repo: dict[str, Any] = {
@@ -194,6 +200,7 @@ def get_custom_packages() -> list[dict[str, Any]]:
                 is_inst = pkg_id in installed
                 custom_items.append({
                     "id": pkg_id,
+                    "raw_id": pkg.get("raw_id", ""),
                     "category": pkg.get("category", "productivity"),
                     "title": pkg.get("title", "App"),
                     "description": pkg.get("description", ""),
@@ -203,6 +210,12 @@ def get_custom_packages() -> list[dict[str, Any]]:
                     "source": "custom",
                     "repository_id": repo_id,
                     "repository_name": repo_name,
+                    "slot": pkg.get("slot", ""),
+                    "algorithm_id": pkg.get("algorithm_id") or pkg.get("raw_id", ""),
+                    "author": pkg.get("author", repo_name),
+                    "version": pkg.get("version", "1.0.0"),
+                    "language": pkg.get("language", "python"),
+                    "contract": pkg.get("contract", ""),
                 })
     return custom_items
 

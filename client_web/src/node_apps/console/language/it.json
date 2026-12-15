@@ -61,6 +61,12 @@
     "confirm_setup_title": "Rifare la configurazione iniziale?",
     "confirm_setup_local": "La procedura guidata ricompare sullo schermo di casa: potrai cambiare nome dell'assistente, voce, lingua e servizi. Persone, dati e impostazioni restano salvati finché non li modifichi.",
     "confirm_setup_remote": "La procedura guidata ricompare sullo schermo di casa: potrai cambiare nome dell'assistente, voce, lingua e servizi. Persone, dati e impostazioni restano salvati finché non li modifichi.",
-    "title": "Pannello del dispositivo"
+    "title": "Pannello del dispositivo",
+    "peripherals_label": "Periferiche collegate (USB / Hardware)",
+    "peripherals_scan": "Scansiona periferiche",
+    "peripherals_empty": "Nessuna periferica USB o hardware esterno rilevato su questo nodo.",
+    "peripherals_save": "Salva configurazione",
+    "peripherals_saved": "Configurazione salvata e sincronizzata sulla mesh.",
+    "peripherals_error": "Impossibile salvare la configurazione."
   }
 }

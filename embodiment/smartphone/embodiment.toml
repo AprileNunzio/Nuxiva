@@ -1,0 +1,18 @@
+[embodiment]
+id = "smartphone"
+name = "Smartphone Portable Nuxiva (Android / iOS)"
+kind = "mobile"
+
+[mesh]
+tier = 2
+role = "portable_client"
+sync_8080 = true
+install_modules = ["nervous_system.mesh", "nervous_system.ledger.replica", "senses.hearing.capture", "senses.hearing.wakeword", "mind.memory.working", "reflexes.spinal", "interfaces.android", "interfaces.ios", "immune.guard"]
+offload = ["mind.reasoning", "mind.learning", "action.environment.domotics"]
+scopes = ["audio.capture", "audio.playback", "vision.capture", "display.render", "mesh.sync", "habitat.control"]
+
+[drivers]
+transports = ["network", "bluetooth"]
+
+[safety]
+estop_required = false

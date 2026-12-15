@@ -48,6 +48,26 @@ export const PolicyPanel: React.FC<PolicyPanelProps> = ({ status, onStatus }) =>
         {t('policy_title')}
       </h2>
       <div className="flex flex-col gap-3">
+        <fieldset className="rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-high)] px-3 py-2.5">
+          <legend className="sr-only">{t('policy_branch')}</legend>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span>
+              <span className="block text-sm font-medium text-[var(--md-sys-color-on-surface)]">{t('policy_branch')}</span>
+              <span className="block text-xs text-[var(--md-sys-color-on-surface-variant)]">
+                {(draft.branch ?? 'main') === 'beta' ? t('policy_branch_beta_hint') : t('policy_branch_main_hint')}
+              </span>
+            </span>
+            <select
+              aria-label={t('policy_branch')}
+              value={draft.branch ?? 'main'}
+              onChange={(event) => setDraft({ ...draft, branch: event.target.value === 'beta' ? 'beta' : 'main' })}
+              className="os-input w-40 py-1.5 text-xs font-medium"
+            >
+              <option value="main">{t('policy_branch_main')}</option>
+              <option value="beta">{t('policy_branch_beta')}</option>
+            </select>
+          </div>
+        </fieldset>
         {TOGGLES.map((key) => (
           <label key={key} className="flex cursor-pointer items-start justify-between gap-4 rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-high)] px-3 py-2.5">
             <span>

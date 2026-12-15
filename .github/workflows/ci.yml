@@ -5,9 +5,9 @@ on:
   schedule:
     - cron: "17 3 * * *"
   push:
-    branches: [ main, master ]
+    branches: [ main, master, beta ]
   pull_request:
-    branches: [ main, master ]
+    branches: [ main, master, beta ]
 concurrency:
   group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}-${{ github.event_name }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}

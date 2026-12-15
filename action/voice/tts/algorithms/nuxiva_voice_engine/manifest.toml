@@ -1,0 +1,18 @@
+[algorithm]
+id = "nuxiva_voice_engine"
+name = "Nuxiva Neural Voice"
+description = "Default offline neural text-to-speech engine."
+version = "5.8.29"
+slot = "action.voice.tts"
+contract = "action.voice.tts@1"
+author = "Nuxiva"
+license = "Proprietary"
+language = "python"
+default = true
+source = "system"
+module = "server/features/voice_engine"
+
+[requirements]
+ram_mb = 512
+gpu = "optional"
+platforms = ["linux-x86_64", "linux-arm64"]

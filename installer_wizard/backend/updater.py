@@ -83,7 +83,8 @@ def mark_bad_rev(sha: str) -> None:
 
 
 def branch() -> str:
-    return env_get("NUXIVA_UPDATE_BRANCH", "main") or "main"
+    val = (env_get("NUXIVA_UPDATE_BRANCH", "main") or "main").strip()
+    return val if val in ("main", "beta") else "main"
 
 
 async def current_rev() -> str:

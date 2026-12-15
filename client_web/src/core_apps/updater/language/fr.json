@@ -244,6 +244,11 @@
     "fleet_error_server_rejected": "requête refusée par le serveur de mises à jour",
     "fleet_error_release_unsigned": "la nouvelle version n'est pas signée, le nœud ne l'installe pas",
     "fleet_error_storage_failed": "impossible d'enregistrer le fichier de mise à jour",
-    "fleet_error_with_detail": "{reason} ({detail})"
+    "fleet_error_with_detail": "{reason} ({detail})",
+    "policy_branch": "Canal de mise à jour",
+    "policy_branch_main": "Stable (main)",
+    "policy_branch_beta": "Aperçu (beta)",
+    "policy_branch_main_hint": "Versions officielles vérifiées (par défaut).",
+    "policy_branch_beta_hint": "Versions préliminaires en test avant la sortie officielle."
   }
 }

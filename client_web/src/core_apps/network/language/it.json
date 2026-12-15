@@ -51,6 +51,23 @@
     "uptime": "Attivo da",
     "mcp_insight": "Informazioni dall'assistente",
     "mcp_empty": "Nessuna informazione registrata.",
-    "mcp_error": "Errore di connessione MCP."
+    "mcp_error": "Errore di connessione MCP.",
+    "hw_title": "Ruolo, Hardware & Pinout",
+    "hw_display_name": "Nome vocale del nodo",
+    "hw_embodiment": "Tipo dispositivo (Embodiment)",
+    "hw_board": "Scheda / Pinout",
+    "hw_role_prompt": "Istruzione di ruolo per il Cervello",
+    "hw_role_placeholder": "Es: Tu sei Ferro Vecchio, collegato via Ethernet al braccio e.DO con webcam USB sul frigo",
+    "hw_links": "Collegamenti Ethernet / USB / Bus",
+    "hw_pinout": "Mappa Pin (ESP32 / GPIO)",
+    "hw_add": "Aggiungi",
+    "hw_save": "Salva e sincronizza su Ledger",
+    "hw_saved": "Configurazione salvata e sincronizzata sulla rete mesh.",
+    "hw_calibrated": "Autocalibrazione completata",
+    "hw_error": "Errore di configurazione hardware.",
+    "hw_autocalibration": "Autocalibrazione",
+    "hw_cal_hand_eye": "Occhio-Mano",
+    "hw_cal_joints_homing": "Giunti",
+    "hw_cal_audio_env": "Audio"
   }
 }

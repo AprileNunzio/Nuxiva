@@ -61,6 +61,12 @@
     "confirm_setup_title": "Redo the initial setup?",
     "confirm_setup_local": "The guided setup reappears on the home screen: you can change the assistant's name, voice, language and services. People, data and settings stay saved until you change them.",
     "confirm_setup_remote": "The guided setup reappears on the home screen: you can change the assistant's name, voice, language and services. People, data and settings stay saved until you change them.",
-    "title": "Device control panel"
+    "title": "Device control panel",
+    "peripherals_label": "Connected Peripherals (USB / Hardware)",
+    "peripherals_scan": "Scan peripherals",
+    "peripherals_empty": "No USB or external hardware peripherals detected on this node.",
+    "peripherals_save": "Save configuration",
+    "peripherals_saved": "Configuration saved and synced across the mesh.",
+    "peripherals_error": "Could not save configuration."
   }
 }

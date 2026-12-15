@@ -51,6 +51,23 @@
     "uptime": "Uptime",
     "mcp_insight": "Assistant insight",
     "mcp_empty": "No information recorded.",
-    "mcp_error": "MCP connection error."
+    "mcp_error": "MCP connection error.",
+    "hw_title": "Role, Hardware & Pinout",
+    "hw_display_name": "Voice node name",
+    "hw_embodiment": "Device type (Embodiment)",
+    "hw_board": "Board / Pinout",
+    "hw_role_prompt": "Role instruction for Brain",
+    "hw_role_placeholder": "E.g.: You are Ferro Vecchio, connected via Ethernet to the e.DO arm with a USB camera facing the fridge",
+    "hw_links": "Ethernet / USB / Bus links",
+    "hw_pinout": "Pin Map (ESP32 / GPIO)",
+    "hw_add": "Add",
+    "hw_save": "Save & sync to Ledger",
+    "hw_saved": "Configuration saved and synced across the mesh.",
+    "hw_calibrated": "Autocalibration passed",
+    "hw_error": "Hardware configuration error.",
+    "hw_autocalibration": "Autocalibration",
+    "hw_cal_hand_eye": "Hand-Eye",
+    "hw_cal_joints_homing": "Joints",
+    "hw_cal_audio_env": "Audio"
   }
 }

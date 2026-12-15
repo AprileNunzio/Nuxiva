@@ -1,0 +1,21 @@
+[algorithm]
+id = "nuxiva_audio_dsp"
+name = "Nuxiva Audio DSP"
+description = "Default Rust DSP denoiser and dereverberation filter."
+version = "5.8.29"
+slot = "senses.hearing.denoise"
+contract = "senses.hearing.denoise@1"
+author = "Nuxiva"
+license = "Proprietary"
+language = "rust"
+default = true
+source = "system"
+crate = "native/crates/audio-dsp"
+
+[requirements]
+ram_mb = 24
+gpu = "none"
+platforms = ["linux-x86_64", "linux-arm64"]
+
+[metrics]
+latency_ms = 5

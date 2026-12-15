@@ -1,0 +1,36 @@
+[embodiment]
+id = "robot_template"
+name = "Physical Robot (Humanoid Template)"
+kind = "humanoid"
+urdf = "robot.urdf"
+
+[mesh]
+tier = 3
+role = "physical_robot"
+sync_8080 = true
+install_modules = ["nervous_system.mesh", "nervous_system.ledger.replica", "senses.hearing", "senses.vision", "senses.touch", "senses.proprioception", "reflexes.spinal", "action.voice", "action.gaze", "action.manipulation", "action.locomotion", "immune.guard"]
+offload = ["mind.reasoning", "mind.learning"]
+scopes = ["audio.capture", "audio.playback", "vision.capture", "actuators.bounded", "safety.estop", "mesh.sync"]
+
+[drivers]
+transports = ["can", "serial", "gpio", "network", "usb", "ros2"]
+
+[safety]
+estop_required = true
+max_velocity_rad_s = 2.0
+max_torque_nm = 80.0
+clamp_instead_of_reject = false
+
+[senses]
+hearing = ["capture", "denoise", "separation", "vad", "wakeword", "stt", "speaker_id", "language_id"]
+vision = ["detection", "face", "gesture", "gait", "depth", "slam"]
+touch = ["tactile"]
+proprioception = ["imu"]
+interoception = ["vitals"]
+
+[actions]
+voice = ["tts"]
+gaze = ["ptz"]
+manipulation = ["control"]
+locomotion = ["navigation"]
+environment = ["domotics"]
