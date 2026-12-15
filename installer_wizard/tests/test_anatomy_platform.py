@@ -122,11 +122,20 @@ class TestAnatomyPlatform(unittest.TestCase):
         ok_cmd = guard.validate_joint_command("head_pan", position_rad=0.5, velocity_rad_s=1.0, torque_nm=2.0)
         self.assertEqual(ok_cmd["joint"], "head_pan")
 
+        # Arm gripper and leg joints from humanoid URDF
+        grip = guard.validate_joint_command("left_gripper", position_rad=0.04, velocity_rad_s=0.1, torque_nm=5.0)
+        self.assertEqual(grip["joint"], "left_gripper")
+        knee = guard.validate_joint_command("left_leg_knee", position_rad=1.2, velocity_rad_s=1.0, torque_nm=60.0)
+        self.assertEqual(knee["joint"], "left_leg_knee")
+
         with self.assertRaises(embodiment_safety.SafetyViolation):
             guard.validate_joint_command("head_pan", position_rad=3.0)
 
         with self.assertRaises(embodiment_safety.SafetyViolation):
             guard.validate_joint_command("left_arm_shoulder", position_rad=0.0, velocity_rad_s=5.0)
+
+        with self.assertRaises(embodiment_safety.SafetyViolation):
+            guard.validate_joint_command("right_leg_ankle", position_rad=0.1, torque_nm=70.0)
 
         guard.trigger_estop("obstacle_detected", operator="reflex")
         with self.assertRaises(embodiment_safety.SafetyViolation):

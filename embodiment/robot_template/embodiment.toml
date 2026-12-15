@@ -9,8 +9,8 @@ transports = ["can", "serial", "gpio", "network", "usb", "ros2"]
 
 [safety]
 estop_required = true
-max_velocity_rad_s = 1.5
-max_torque_nm = 25.0
+max_velocity_rad_s = 2.0
+max_torque_nm = 80.0
 clamp_instead_of_reject = false
 
 [senses]
