@@ -121,7 +121,9 @@ class Assistant:
                 "actions": sorted(self.executor.handlers), "research": True}
 
     def _report(self) -> dict:
-        return {"version": paths.VERSION, "hostname": socket.gethostname(), "hardware": {"os": "windows"}, "metrics": self.sampler.sample(),
+        hw = {"os": "windows", "cores": self.hardware.cores, "ram_gb": self.hardware.ram_gb,
+              "gpu": self.hardware.gpu_name, "vram_gb": self.hardware.vram_gb}
+        return {"version": paths.VERSION, "hostname": socket.gethostname(), "hardware": hw, "metrics": self.sampler.sample(),
                 "capabilities": [k for k, v in self.policy.summary().items() if v != "deny"][:12],
                 "update": self.updater.report(), "announce": declare.declare({**declare.local_facts(self.cfg.get("voice", True)), "edge_inference": self.brain.ready()},
                                          profile.host_full(self.cfg)),

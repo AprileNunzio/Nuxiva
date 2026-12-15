@@ -28,6 +28,9 @@ export interface NeuronTelemetry {
   readonly os: string | null;
   readonly powerWatts: number | null;
   readonly tempC: number | null;
+  readonly humidityPercent?: number | null;
+  readonly pressureHpa?: number | null;
+  readonly ambientTempC?: number | null;
   readonly pingMs: number | null;
   readonly txKbps: number | null;
   readonly rxKbps: number | null;

@@ -160,7 +160,7 @@ def _inject_mesh_context(system: str) -> str:
         ctx = build_mesh_brain_context()
         if not ctx.get("nodes"):
             return system
-        block = str(ctx.get("system_prompt") or "").strip()
+        block = str(ctx.get("system_context") or ctx.get("system_prompt") or "").strip()
         if not block:
             return system
         return f"{system}\n\n{block}" if system else block

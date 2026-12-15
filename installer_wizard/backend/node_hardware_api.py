@@ -9,11 +9,20 @@ from mesh_sync import MeshSyncError, MeshSyncStore
 from node_calibration import CalibrationError, get_node_calibrations, run_node_calibration
 from node_hardware import BOARD_RULES, HardwareConfigError, get_node_hardware, save_node_hardware
 from node_peripherals import save_peripheral_config, scan_node_peripherals
+from node_vitals import scan_node_vitals
 from peripheral_runtime import PeripheralRuntimeError, apply_peripheral_runtime
 from state import store
 
 admin_routes = APIRouter()
 _sync_store = MeshSyncStore()
+
+
+@admin_routes.get("/api/v5/mesh/nodes/{node_id}/vitals")
+async def admin_get_node_vitals(node_id: str, _: str = Depends(require_admin)):
+    remote = _sync_store.get_remote_vitals(node_id)
+    if remote is not None:
+        return {**remote, "node_id": node_id, "remote": True}
+    return {**scan_node_vitals(), "node_id": node_id, "remote": False}
 
 
 @admin_routes.get("/api/v5/mesh/nodes/{node_id}/peripherals")

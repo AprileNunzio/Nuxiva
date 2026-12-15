@@ -71,6 +71,30 @@ def dispatch_robot_task(
     obs = vision_observations if isinstance(vision_observations, dict) else {}
     executed_steps: list[dict[str, Any]] = []
 
+    if action != "home":
+        try:
+            from mesh_sync import MeshSyncStore
+            vitals = MeshSyncStore(ledger=active_ledger).get_remote_vitals(node["node_id"]) or {}
+            reflexes = vitals.get("reflexes") if isinstance(vitals.get("reflexes"), dict) else {}
+            if reflexes.get("block_heavy_tasks"):
+                active_reflexes = list(reflexes.get("active") or [])
+                active_ledger.append_state_change(
+                    "robot.tasks",
+                    "ROBOT_TASK_ABORTED",
+                    {"node_id": node["node_id"], "action": action, "reason": "vitals_reflex", "reflexes": active_reflexes, "operator": operator},
+                )
+                return {
+                    "ok": False,
+                    "status": "aborted_vitals_reflex",
+                    "node_id": node["node_id"],
+                    "display_name": node["display_name"],
+                    "reflexes": active_reflexes,
+                    "speech": f"{node['display_name']} ha bloccato il compito per protezione vitale ({', '.join(active_reflexes)}).",
+                    "steps": executed_steps,
+                }
+        except Exception:
+            pass
+
     if not obs.get("workspace_clear", True):
         result = {
             "ok": False,

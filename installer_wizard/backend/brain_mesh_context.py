@@ -9,6 +9,30 @@ from node_hardware import get_node_hardware
 PROTECTED_PIN_ROLES = {"estop", "estop_nc", "reset", "boot"}
 
 
+def _vitals_for(node_id: str, ledger: Any) -> dict[str, Any]:
+    try:
+        from mesh_sync import MeshSyncStore
+        return MeshSyncStore(ledger=ledger).get_remote_vitals(node_id) or {}
+    except Exception:
+        return {}
+
+
+def _vitals_text(v: dict[str, Any]) -> str:
+    bits: list[str] = []
+    bat = v.get("battery") or {}
+    if isinstance(bat, dict) and bat.get("percent") is not None:
+        bits.append(f"battery={bat['percent']}%" + ("(charging)" if bat.get("charging") else ""))
+    if v.get("temp_c") is not None:
+        bits.append(f"temp={v['temp_c']}C")
+    hum = (v.get("environment") or {}).get("humidity_percent")
+    if hum is not None:
+        bits.append(f"humidity={hum}%")
+    refl = (v.get("reflexes") or {}).get("active") or []
+    if refl:
+        bits.append("reflexes=" + ",".join(refl))
+    return "vitals[" + " ".join(bits) + "]"
+
+
 def build_mesh_brain_context(*, ledger: MeshStateLedger | None = None) -> dict[str, Any]:
     """Compile live active mesh nodes, role prompts, pinouts, and calibrations for the Brain LLM (e.g. Gemma 4)."""
     active_ledger = ledger or mesh_ledger
@@ -45,6 +69,9 @@ def build_mesh_brain_context(*, ledger: MeshStateLedger | None = None) -> dict[s
             "pinout": hw.get("pinout") or [],
             "calibrations": {k: {"passed": bool(v.get("passed")), "calibrated_at": v.get("calibrated_at")} for k, v in cals.items()},
         }
+        vit = _vitals_for(node_id, active_ledger)
+        if vit:
+            entry["vitals"] = vit
         compiled_nodes.append(entry)
 
         desc_parts = [f"- {entry['display_name']} (id={node_id}, embodiment={entry['embodiment_id']}, tier={entry['tier']})"]
@@ -56,6 +83,8 @@ def build_mesh_brain_context(*, ledger: MeshStateLedger | None = None) -> dict[s
             desc_parts.append(f"role=\"{entry['role_prompt']}\"")
         if entry["calibrations"]:
             desc_parts.append("calibrated=" + ",".join(sorted(entry["calibrations"])))
+        if vit:
+            desc_parts.append(_vitals_text(vit))
         prompt_lines.append(" | ".join(desc_parts))
 
         if "*" in scopes or "actuators.bounded" in scopes:
