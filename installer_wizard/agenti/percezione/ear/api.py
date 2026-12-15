@@ -53,6 +53,8 @@ async def ear_config(request: Request):
     agc = env_get("NUXIVA_MIC_AGC", "auto").strip().lower()
     return {"echoCancellation": on("NUXIVA_MIC_EC", "1"), "noiseSuppression": on("NUXIVA_MIC_NS", "0"),
             "autoGainControl": agc in ("1", "on", "yes", "true"), "autoLevel": agc == "auto",
+            "continuousStream": on("NUXIVA_EAR_CONTINUOUS_STREAM", "1"),
+            "addresseeFilter": on("NUXIVA_EAR_ADDRESSEE_FILTER", "1"),
             "captions": captions_config(), "speakers": speaker_names()}
 
 

@@ -1,0 +1,21 @@
+[algorithm]
+id = "slm_context_arbiter"
+name = "Local SLM Context & Turn Arbiter (0.5B-1B)"
+description = "Uses a fast local Small Language Model (Ollama) to segment continuous speech, understand multi-person context, and detect end-of-turn with zero cloud tokens."
+version = "5.8.31"
+slot = "senses.hearing.vad"
+contract = "senses.hearing.vad@1"
+author = "Nuxiva"
+license = "Proprietary"
+language = "python"
+default = false
+source = "system"
+entrypoint = "algo.py:run"
+
+[requirements]
+ram_mb = 1536
+gpu = "optional"
+platforms = ["linux-x86_64", "linux-arm64"]
+
+[metrics]
+latency_ms = 35

@@ -1,0 +1,22 @@
+[algorithm]
+id = "transcript_river_live"
+name = "Transcript River Live (Gemini-Live Style)"
+description = "Continuous local word stream with adaptive turn stitching and zero LLM tokens. Best default for fast, continuous, and long speeches."
+version = "5.8.31"
+slot = "senses.hearing.stt"
+contract = "senses.hearing.stt@1"
+author = "Nuxiva"
+license = "Proprietary"
+language = "python"
+default = true
+source = "system"
+module = "installer_wizard/agenti/percezione/ear/live_stream.py"
+entrypoint = "algo.py:run"
+
+[requirements]
+ram_mb = 512
+gpu = "optional"
+platforms = ["linux-x86_64", "linux-arm64"]
+
+[metrics]
+latency_ms = 180

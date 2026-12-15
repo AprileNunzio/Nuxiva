@@ -4,6 +4,8 @@ name = "Maximum Quality (GPU / Neural)"
 name_it = "Massima Qualità (GPU / Neurale)"
 
 [selections]
+"senses.hearing.stt" = "transcript_river_live"
+"senses.hearing.vad" = "slm_context_arbiter"
 "senses.hearing.denoise" = "deepfilternet"
 "senses.vision.gesture" = "nuxiva_gesture_core"
 "senses.vision.face" = "nuxiva_face_core"

@@ -10,9 +10,9 @@ impl Default for EndpointConfig {
     fn default() -> Self {
         Self {
             end_silence: 0.65,
-            wake_hold: 1.4,
-            wake_tail: 0.45,
-            max_utterance: 14.0,
+            wake_hold: 2.2,
+            wake_tail: 1.15,
+            max_utterance: 45.0,
         }
     }
 }
@@ -34,11 +34,11 @@ impl EndpointConfig {
             wake_hold: pick(
                 self.wake_hold,
                 end_silence,
-                3.0,
+                4.5,
                 base.wake_hold.max(end_silence),
             ),
-            wake_tail: pick(self.wake_tail, 0.1, 2.0, base.wake_tail),
-            max_utterance: pick(self.max_utterance, 2.0, 60.0, base.max_utterance),
+            wake_tail: pick(self.wake_tail, 0.1, 3.0, base.wake_tail),
+            max_utterance: pick(self.max_utterance, 2.0, 120.0, base.max_utterance),
         }
     }
 }
@@ -69,6 +69,7 @@ pub struct Endpointer {
     last_voice: f64,
     last_frame: f64,
     woke: bool,
+    pending_wake: bool,
     after_wake: f64,
 }
 
@@ -82,6 +83,7 @@ impl Endpointer {
             last_voice: 0.0,
             last_frame: 0.0,
             woke: false,
+            pending_wake: false,
             after_wake: 0.0,
         }
     }
@@ -101,20 +103,25 @@ impl Endpointer {
         self.start = now;
         self.last_voice = now;
         self.last_frame = now;
-        self.woke = false;
+        self.woke = self.pending_wake;
+        self.pending_wake = false;
         self.after_wake = 0.0;
     }
 
     pub fn wake(&mut self) {
         if self.active {
             self.woke = true;
+            self.pending_wake = false;
             self.after_wake = 0.0;
+        } else {
+            self.pending_wake = true;
         }
     }
 
     pub fn reset(&mut self) {
         self.active = false;
         self.woke = false;
+        self.pending_wake = false;
         self.after_wake = 0.0;
     }
 
@@ -183,9 +190,23 @@ mod tests {
         ep.begin(0.0);
         assert!(run(&mut ep, 0.0, 0.6, true).is_none());
         ep.wake();
-        let (at, reason) = run(&mut ep, 0.6, 4.0, false).unwrap_or((0.0, EndReason::TooLong));
+        let (at, reason) = run(&mut ep, 0.6, 5.0, false).unwrap_or((0.0, EndReason::TooLong));
         assert_eq!(reason, EndReason::WakeHold);
-        assert!(at > 1.9 && at < 2.1);
+        assert!(at > 2.7 && at < 2.9);
+    }
+
+    #[test]
+    fn wake_before_speech_onset_still_holds_for_continuation() {
+        let mut ep = Endpointer::new(EndpointConfig::default());
+        ep.wake();
+        ep.begin(0.0);
+        assert!(ep.holding());
+        assert!(run(&mut ep, 0.0, 0.5, true).is_none());
+        assert!(run(&mut ep, 0.5, 1.8, false).is_none());
+        assert!(run(&mut ep, 1.8, 3.2, true).is_none());
+        let (at, reason) = run(&mut ep, 3.2, 5.0, false).unwrap_or((0.0, EndReason::TooLong));
+        assert_eq!(reason, EndReason::Silence);
+        assert!(at > 3.8 && at < 4.0);
     }
 
     #[test]
@@ -210,7 +231,7 @@ mod tests {
         let cfg = ep.config();
         assert!((cfg.end_silence - 0.65).abs() < 1e-9);
         assert!(cfg.wake_hold >= cfg.end_silence);
-        assert!((cfg.wake_tail - 2.0).abs() < 1e-9);
+        assert!((cfg.wake_tail - 3.0).abs() < 1e-9);
         ep.begin(0.0);
         let (_, reason) = run(&mut ep, 0.0, 10.0, true).unwrap_or((0.0, EndReason::Silence));
         assert_eq!(reason, EndReason::TooLong);

@@ -1,0 +1,25 @@
+[algorithm]
+id = "speech_to_speech_live"
+name = "Speech-to-Speech Realtime (Cloud / GPU)"
+description = "Full-duplex native audio streaming via Gemini Live, Deepgram Nova-3, or local GPU Speech-to-Speech."
+version = "5.8.31"
+slot = "senses.hearing.stt"
+contract = "senses.hearing.stt@1"
+author = "Nuxiva"
+license = "Proprietary"
+language = "python"
+default = false
+source = "system"
+module = "installer_wizard/agenti/percezione/ear/online_stt.py"
+entrypoint = "algo.py:run"
+
+[requirements]
+ram_mb = 128
+gpu = "optional"
+platforms = ["linux-x86_64", "linux-arm64"]
+
+[permissions]
+network = true
+
+[metrics]
+latency_ms = 150

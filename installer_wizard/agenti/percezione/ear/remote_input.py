@@ -31,12 +31,12 @@ def local_input(socket) -> bool:
 def input_allowed(socket, registered_node: bool) -> bool:
     if local_input(socket):
         return True
-    if env_get("NUXIVA_REMOTE_MIC_INPUT", "0") != "1":
-        return False
     if socket.url.scheme != "wss":
         return False
-    if registered_node and not socket.headers.get("origin"):
+    if registered_node and not socket.headers.get("origin") and env_get("NUXIVA_MESH_SATELLITE_MIC", "1") == "1":
         return True
+    if env_get("NUXIVA_REMOTE_MIC_INPUT", "0") != "1":
+        return False
     if not origin_matches(socket, "https"):
         return False
     user = auth.verify(socket.cookies.get(auth.SESSION_COOKIE))

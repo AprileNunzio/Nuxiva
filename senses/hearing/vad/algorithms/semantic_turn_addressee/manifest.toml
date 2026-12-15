@@ -1,0 +1,22 @@
+[algorithm]
+id = "semantic_turn_addressee"
+name = "Semantic Turn & Addressee Gate (Zero-Token)"
+description = "Adaptive semantic turn detection and local addressee classifier distinguishing Nuxiva vs other people in the room (zero LLM tokens)."
+version = "5.8.31"
+slot = "senses.hearing.vad"
+contract = "senses.hearing.vad@1"
+author = "Nuxiva"
+license = "Proprietary"
+language = "python"
+default = true
+source = "system"
+module = "installer_wizard/agenti/percezione/ear/addressee.py"
+entrypoint = "algo.py:run"
+
+[requirements]
+ram_mb = 32
+gpu = "none"
+platforms = ["linux-x86_64", "linux-arm64"]
+
+[metrics]
+latency_ms = 4
