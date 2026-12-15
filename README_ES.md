@@ -3,9 +3,13 @@
 <a href="https://nunziotech.com/">
   <img src=".github/readme/nuxiva-hero.svg" alt="NUXIVA — Meta-OS Cognitivo Distribuido y Framework Robótico Zero-Trust" width="100%">
 </a>
+
 <br>
+
 [🇬🇧 English](README.md) · [🇮🇹 Italiano](README_IT.md) · [🇫🇷 Français](README_FR.md) · [🇪🇸 **Español**](README_ES.md)
+
 <br>
+
 [![CI](https://img.shields.io/github/actions/workflow/status/AprileNunzio/Nuxiva/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI&color=0EA5E9)](https://github.com/AprileNunzio/Nuxiva/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/AprileNunzio/Nuxiva?style=flat-square&logo=github&logoColor=white&label=Release&color=0A1A2F)](https://github.com/AprileNunzio/Nuxiva/releases/latest)
 [![Stars](https://img.shields.io/github/stars/AprileNunzio/Nuxiva?style=flat-square&logo=github&logoColor=white&color=22D3EE&labelColor=0A1A2F)](https://github.com/AprileNunzio/Nuxiva/stargazers)
@@ -14,7 +18,11 @@
 ![Platform](https://img.shields.io/badge/Linux-Debian_%7C_Ubuntu_(x86__64_%7C_arm64)-0A1A2F?style=flat-square&logo=linux&logoColor=white)
 [![License](https://img.shields.io/badge/License-Free_Personal_%7C_Commercial-0A1A2F?style=flat-square)](LICENSE)
 [![Discussions](https://img.shields.io/github/discussions/AprileNunzio/Nuxiva?style=flat-square&color=0EA5E9&labelColor=0A1A2F)](https://github.com/AprileNunzio/Nuxiva/discussions)
+
 <br>
+
+<p><strong>¿Qué es Nuxiva?</strong> Un <strong>Meta-OS Cognitivo Distribuido y Framework Robótico Políglota Zero-Trust</strong> (Rust · C/C++ · Python · TypeScript) que unifica PCs, dispositivos edge y robots físicos en un único organismo autónomo.</p>
+
 [**Documentación**](docs/es/README.md) · [**Inicio rápido**](#inicio-rápido) · [**¿Por qué Nuxiva?**](#por-qué-nuxiva) · [**Capturas**](#2-capturas-de-pantalla) · [**Arquitectura**](#4-arquitectura) · [**Clientes Android & Windows**](https://github.com/AprileNunzio/Nuxiva/releases/latest) · [**Discussions**](https://github.com/AprileNunzio/Nuxiva/discussions) · [**Sitio web**](https://nunziotech.com/)
 
 <br>
@@ -22,8 +30,6 @@
 <img src=".github/readme/display-home.webp" alt="Pantalla principal de Nuxiva" width="100%">
 
 </div>
-
-<br>
 
 <table>
   <tr>
