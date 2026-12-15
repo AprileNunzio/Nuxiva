@@ -1,15 +1,11 @@
 <div align="center">
 
 <a href="https://nunziotech.com/">
-  <img src=".github/readme/nuxiva-hero.svg" alt="NUXIVA — Asistente de IA autoalojado y local-first" width="100%">
+  <img src=".github/readme/nuxiva-hero.svg" alt="NUXIVA — Meta-OS Cognitivo Distribuido y Framework Robótico Zero-Trust" width="100%">
 </a>
-
 <br>
-
 [🇬🇧 English](README.md) · [🇮🇹 Italiano](README_IT.md) · [🇫🇷 Français](README_FR.md) · [🇪🇸 **Español**](README_ES.md)
-
 <br>
-
 [![CI](https://img.shields.io/github/actions/workflow/status/AprileNunzio/Nuxiva/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI&color=0EA5E9)](https://github.com/AprileNunzio/Nuxiva/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/AprileNunzio/Nuxiva?style=flat-square&logo=github&logoColor=white&label=Release&color=0A1A2F)](https://github.com/AprileNunzio/Nuxiva/releases/latest)
 [![Stars](https://img.shields.io/github/stars/AprileNunzio/Nuxiva?style=flat-square&logo=github&logoColor=white&color=22D3EE&labelColor=0A1A2F)](https://github.com/AprileNunzio/Nuxiva/stargazers)
@@ -18,10 +14,8 @@
 ![Platform](https://img.shields.io/badge/Linux-Debian_%7C_Ubuntu_(x86__64_%7C_arm64)-0A1A2F?style=flat-square&logo=linux&logoColor=white)
 [![License](https://img.shields.io/badge/License-Free_Personal_%7C_Commercial-0A1A2F?style=flat-square)](LICENSE)
 [![Discussions](https://img.shields.io/github/discussions/AprileNunzio/Nuxiva?style=flat-square&color=0EA5E9&labelColor=0A1A2F)](https://github.com/AprileNunzio/Nuxiva/discussions)
-
 <br>
-
-[**Inicio rápido**](#inicio-rápido) · [**¿Por qué Nuxiva?**](#por-qué-nuxiva) · [**Capturas**](#2-capturas-de-pantalla) · [**Arquitectura**](#4-arquitectura) · [**Clientes Android & Windows**](https://github.com/AprileNunzio/Nuxiva/releases/latest) · [**Discussions**](https://github.com/AprileNunzio/Nuxiva/discussions) · [**Sitio web**](https://nunziotech.com/)
+[**Documentación**](docs/es/README.md) · [**Inicio rápido**](#inicio-rápido) · [**¿Por qué Nuxiva?**](#por-qué-nuxiva) · [**Capturas**](#2-capturas-de-pantalla) · [**Arquitectura**](#4-arquitectura) · [**Clientes Android & Windows**](https://github.com/AprileNunzio/Nuxiva/releases/latest) · [**Discussions**](https://github.com/AprileNunzio/Nuxiva/discussions) · [**Sitio web**](https://nunziotech.com/)
 
 <br>
 
@@ -161,7 +155,7 @@ Integración con Home Assistant (habitaciones, plantas, dispositivos, presencia)
 Perfiles por persona con datos privados que solo se muestran a la persona reconocida, reconocimiento facial local, gestión de cámaras con vista en directo y sensores por cámara, asistente guiado para cámaras (basta con dirección, usuario y contraseña, los flujos se detectan solos), NVR con motor de grabación en Rust, cifrado en reposo, grabación por evento, detectores por cámara y diario de escena consultable en lenguaje natural, control mediante gestos de las manos, explorador de red, cortafuegos alimentado por análisis nativo de paquetes, gestión de VPN multiprotocolo, caja fuerte cifrada, copias de seguridad verificables y restablecimiento de fábrica protegido. Un filtro DNS privado (`dns-shield`) bloquea publicidad, rastreadores, phishing y dominios que difunden virus para todos los dispositivos de la red.
 
 ### Conectores para programas profesionales
-Nuxiva maneja los programas instalados en el ordenador mediante `nuxiva-app-bridge`: Godot, Unity, Unreal Engine, Blender, AutoCAD, ArchiCAD, FreeCAD, Krita y FFmpeg. El modelo nunca escribe código ejecutable: envía descripciones JSON validadas en Rust, los programas solo arrancan desde carpetas autorizadas por el administrador, con entorno limpio, tiempo máximo y sin shell. Si un conector falta o falla, los demás siguen funcionando. Detalles en [docs/connettori-software.md](docs/connettori-software.md).
+Nuxiva maneja los programas instalados en el ordenador mediante `nuxiva-app-bridge`: Godot, Unity, Unreal Engine, Blender, AutoCAD, ArchiCAD, FreeCAD, Krita y FFmpeg. El modelo nunca escribe código ejecutable: envía descripciones JSON validadas en Rust, los programas solo arrancan desde carpetas autorizadas por el administrador, con entorno limpio, tiempo máximo y sin shell. Si un conector falta o falla, los demás siguen funcionando. Detalles en [docs/es/reference/mcp-webos-and-ci.md](docs/es/reference/mcp-webos-and-ci.md).
 
 ### Asistente autónomo
 Nuxiva funciona como un asistente totalmente autónomo: los trabajos largos se siguen en el registro de tareas y se entregan con vista previa al terminar, incluso tras un reinicio. Las automatizaciones son de tres tipos, fijas (del sistema, no eliminables), del usuario y temporales, y un custodio apaga cualquier automatización que falle tres veces seguidas. Las herramientas se cargan bajo demanda, así que el modelo solo ve los esquemas que necesita. Todo lo que sale de casa, como una publicación o un correo, espera en una cola de aprobación hasta que una persona lo confirme.
@@ -289,7 +283,7 @@ flowchart LR
 | Autorización | Confirmaciones obligatorias para las acciones de riesgo, biometría de voz opcional, visibilidad por persona de los datos privados |
 | Ejecución de código | El código generado solo se ejecuta dentro del sandbox broker, sin red ni acceso al host por defecto, opcionalmente con gVisor o en micro-VM Firecracker |
 | Red | Tráfico saliente de la sandbox a través del proxy Rust (solo hosts permitidos, direcciones privadas y de loopback rechazadas); análisis nativo de paquetes para el cortafuegos; reglas del cortafuegos probadas con `nftables` real en la CI |
-| Puertos y TLS | Aplicación pública solo en 80 y 443; escritorio de administración, API REST y servidor MCP solo en 8080, siempre con HTTPS automático (autoridad local, TLS 1.2/1.3, ECDHE con AES-GCM o ChaCha20-Poly1305, HSTS); el cortafuegos base abre 8080 solo a redes privadas y VPN. Ver [docs/porte-e-https.md](docs/porte-e-https.md) |
+| Puertos y TLS | Aplicación pública solo en 80 y 443; escritorio de administración, API REST y servidor MCP solo en 8080, siempre con HTTPS automático (autoridad local, TLS 1.2/1.3, ECDHE con AES-GCM o ChaCha20-Poly1305, HSTS); el cortafuegos base abre 8080 solo a redes privadas y VPN. Ver [docs/es/reference/hardware-and-ports.md](docs/es/reference/hardware-and-ports.md) |
 | Secretos | Credenciales de la nube en una caja fuerte cifrada en `/etc/nuxiva/`; secretos borrados de la memoria en el código nativo |
 | Servicios | Los servicios aislados (Core, agencia, netguard) se ejecutan con usuarios dedicados o dinámicos, `NoNewPrivileges`, capacidades restringidas y refuerzo `ProtectSystem` |
 | Actualizaciones | Solo se instalan revisiones cuyas comprobaciones de CI han sido satisfactorias; las revisiones que fallan se revierten automáticamente |
@@ -313,7 +307,7 @@ Las vulnerabilidades deben comunicarse de forma privada como se describe en [SEC
 | GPU | No necesaria (modelos CPU cuantizados) | NVIDIA con 8 GB+ de VRAM |
 | Periféricos | Ninguno (headless) | Micrófono, altavoces, webcam, pantalla |
 
-Las máquinas más pequeñas pueden usar un nodo Ollama remoto o modelos en la nube. En Windows, usa WSL2 o el script experimental `install.ps1`. La matriz de compatibilidad de hardware y rendimiento de la comunidad está disponible en [docs/HARDWARE_COMPATIBILITY.md](docs/HARDWARE_COMPATIBILITY.md).
+Las máquinas más pequeñas pueden usar un nodo Ollama remoto o modelos en la nube. En Windows, usa WSL2 o el script experimental `install.ps1`. La matriz de compatibilidad de hardware y rendimiento de la comunidad está disponible en [docs/es/reference/hardware-and-ports.md](docs/es/reference/hardware-and-ports.md).
 
 ### Instalación con un solo comando
 

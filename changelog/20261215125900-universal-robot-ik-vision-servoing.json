@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "date": "2026-12-15",
+  "title": {
+    "it": "Stack robotico universale: cinematica inversa URDF, visione 3D VLM, driver multi-robot e visual servoing",
+    "en": "Universal robotics stack: URDF inverse kinematics, 3D VLM vision pose, multi-robot HAL, and visual servoing",
+    "fr": "Pile robotique universelle : cinématique inverse URDF, vision 3D VLM, pilotes multi-robots et asservissement visuel",
+    "es": "Pila robótica universal: cinemática inversa URDF, visión 3D VLM, controladores multi-robot y servocontrol visual"
+  },
+  "features": [
+    {
+      "it": "Motore universale di cinematica diretta/inversa (IK) da qualsiasi file URDF con generatore di traiettorie cartesiane e archi di apertura sportelli (frigo/armadi), con cinematica reale integrata per Comau e.DO.",
+      "en": "Universal URDF forward/inverse kinematics (IK) solver with Cartesian and hinged door-opening arc trajectory planning, including real Comau e.DO kinematics.",
+      "fr": "Solveur universel de cinématique directe/inverse (IK) depuis tout URDF avec planification cartésienne et arcs d'ouverture de porte, incluant la cinématique réelle Comau e.DO.",
+      "es": "Motor universal de cinemática directa/inversa (IK) desde cualquier URDF con planificación cartesiana y arcos de apertura de puertas, incluyendo cinemática real de Comau e.DO."
+    },
+    {
+      "it": "Hardware Abstraction Layer universale (HAL) con driver pronti per robot economici ed enterprise: Comau e.DO, ROS1/ROS2 rosbridge, Serial G-code/ESP32, HTTP REST e gemello digitale simulato per test sicuri immediati.",
+      "en": "Universal Robot HAL with built-in drivers for hobby and enterprise robots: Comau e.DO, ROS1/ROS2 rosbridge, Serial G-code/ESP32, HTTP REST, and simulated digital twin for safe instant testing.",
+      "fr": "Couche d'abstraction matérielle universelle (HAL) avec pilotes pour robots grand public et entreprise : Comau e.DO, ROS1/ROS2 rosbridge, Serial G-code/ESP32, HTTP REST et jumeau simulé.",
+      "es": "Capa de abstracción universal (HAL) con controladores para robots económicos y empresariales: Comau e.DO, ROS1/ROS2 rosbridge, Serial G-code/ESP32, HTTP REST y gemelo simulado."
+    },
+    {
+      "it": "Visione 3D con hand-eye calibration, rilevamento oggetti tramite Ollama/Gemma 4 Vision, insegnamento scena persistente sul ledger e motore di visual servoing a ciclo chiuso esposto via REST (/scene e /execute).",
+      "en": "3D Vision Pose with hand-eye calibration, Ollama/Gemma 4 Vision object localization, ledger-persisted taught scene anchors, and closed-loop visual servoing exposed via REST (/scene and /execute).",
+      "fr": "Vision 3D avec calibration hand-eye, localisation d'objets via Ollama/Gemma 4 Vision, ancrages de scène appris sur le ledger et asservissement visuel en boucle fermée via REST (/scene et /execute).",
+      "es": "Visión 3D con calibración hand-eye, localización de objetos con Ollama/Gemma 4 Vision, anclajes de escena persistentes en el ledger y servocontrol visual en lazo cerrado vía REST (/scene y /execute)."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Sostituiti i waypoint statici dell'orchestratore robotico con pianificazione IK dinamica validata giunto per giunto da SafetyGuard ed E-Stop.",
+      "en": "Replaced static robot orchestrator waypoints with dynamic IK trajectory planning validated per joint by SafetyGuard and E-Stop.",
+      "fr": "Remplacement des points de passage statiques de l'orchestrateur robotique par une planification IK dynamique validée par SafetyGuard et E-Stop.",
+      "es": "Reemplazados los puntos de paso estáticos del orquestador robótico por planificación IK dinámica validada por SafetyGuard y E-Stop."
+    }
+  ]
+}

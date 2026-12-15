@@ -67,9 +67,32 @@ def dispatch_robot_task(
     if node is None:
         raise RobotTaskError(f"robot_node_not_found:{target_name}")
 
-    guard = SafetyGuard(embodiment_id=str(node["embodiment_id"]))
     obs = vision_observations if isinstance(vision_observations, dict) else {}
     executed_steps: list[dict[str, Any]] = []
+
+    if action != "home":
+        try:
+            from mesh_sync import MeshSyncStore
+            vitals = MeshSyncStore(ledger=active_ledger).get_remote_vitals(node["node_id"]) or {}
+            reflexes = vitals.get("reflexes") if isinstance(vitals.get("reflexes"), dict) else {}
+            if reflexes.get("block_heavy_tasks"):
+                active_reflexes = list(reflexes.get("active") or [])
+                active_ledger.append_state_change(
+                    "robot.tasks",
+                    "ROBOT_TASK_ABORTED",
+                    {"node_id": node["node_id"], "action": action, "reason": "vitals_reflex", "reflexes": active_reflexes, "operator": operator},
+                )
+                return {
+                    "ok": False,
+                    "status": "aborted_vitals_reflex",
+                    "node_id": node["node_id"],
+                    "display_name": node["display_name"],
+                    "reflexes": active_reflexes,
+                    "speech": f"{node['display_name']} ha bloccato il compito per protezione vitale ({', '.join(active_reflexes)}).",
+                    "steps": executed_steps,
+                }
+        except Exception:
+            pass
 
     if not obs.get("workspace_clear", True):
         result = {
@@ -88,35 +111,18 @@ def dispatch_robot_task(
         return result
 
     try:
-        executed_steps.append({"phase": "verify_workspace_clear", "ok": True})
-        if action == "fetch_item":
-            if source:
-                executed_steps.append({"phase": "open_source", "source": source, "commands": _validate_phase(guard, "open_source")})
-
-            detected = [str(x).strip().lower() for x in obs.get("detected_items", [item] if item else [])]
-            if item and item.strip().lower() not in detected:
-                if source:
-                    executed_steps.append({"phase": "close_source", "source": source, "commands": _validate_phase(guard, "close_source")})
-                active_ledger.append_state_change(
-                    "robot.tasks",
-                    "ROBOT_TASK_ITEM_MISSING",
-                    {"node_id": node["node_id"], "item": item, "source": source, "operator": operator},
-                )
-                return {
-                    "ok": False,
-                    "status": "item_not_found",
-                    "node_id": node["node_id"],
-                    "display_name": node["display_name"],
-                    "speech": f"{node['display_name']} non ha trovato «{item}» in «{source or 'zona'}».",
-                    "steps": executed_steps,
-                }
-
-            executed_steps.append({"phase": "grasp_item", "item": item, "commands": _validate_phase(guard, "grasp_item")})
-            executed_steps.append({"phase": "deliver_item", "item": item, "commands": _validate_phase(guard, "deliver_item")})
-            if source:
-                executed_steps.append({"phase": "close_source", "source": source, "commands": _validate_phase(guard, "close_source")})
-        else:
-            executed_steps.append({"phase": "home", "commands": _validate_phase(guard, "close_source")})
+        from visual_servoing import execute_manipulation_task
+        result = execute_manipulation_task(
+            node,
+            action,
+            item=item,
+            source=source,
+            vision_observations=obs,
+            ledger=active_ledger,
+            dry_run=bool(obs.get("dry_run", True)),
+            speed_pct=int(obs.get("speed_pct", 25)),
+            operator=operator,
+        )
     except SafetyViolation as exc:
         active_ledger.append_state_change(
             "robot.tasks",
@@ -125,25 +131,4 @@ def dispatch_robot_task(
         )
         raise
 
-    active_ledger.append_state_change(
-        "robot.tasks",
-        "ROBOT_TASK_COMPLETED",
-        {
-            "node_id": node["node_id"],
-            "display_name": node["display_name"],
-            "action": action,
-            "item": item,
-            "source": source,
-            "step_count": len(executed_steps),
-            "operator": operator,
-        },
-    )
-    return {
-        "ok": True,
-        "status": "completed",
-        "node_id": node["node_id"],
-        "display_name": node["display_name"],
-        "embodiment_id": node["embodiment_id"],
-        "speech": f"{node['display_name']} ha completato l'operazione ({item or action}).",
-        "steps": executed_steps,
-    }
+    return {**result, "embodiment_id": node["embodiment_id"]}

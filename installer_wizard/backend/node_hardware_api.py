@@ -9,11 +9,20 @@ from mesh_sync import MeshSyncError, MeshSyncStore
 from node_calibration import CalibrationError, get_node_calibrations, run_node_calibration
 from node_hardware import BOARD_RULES, HardwareConfigError, get_node_hardware, save_node_hardware
 from node_peripherals import save_peripheral_config, scan_node_peripherals
+from node_vitals import scan_node_vitals
 from peripheral_runtime import PeripheralRuntimeError, apply_peripheral_runtime
 from state import store
 
 admin_routes = APIRouter()
 _sync_store = MeshSyncStore()
+
+
+@admin_routes.get("/api/v5/mesh/nodes/{node_id}/vitals")
+async def admin_get_node_vitals(node_id: str, _: str = Depends(require_admin)):
+    remote = _sync_store.get_remote_vitals(node_id)
+    if remote is not None:
+        return {**remote, "node_id": node_id, "remote": True}
+    return {**scan_node_vitals(), "node_id": node_id, "remote": False}
 
 
 @admin_routes.get("/api/v5/mesh/nodes/{node_id}/peripherals")
@@ -129,3 +138,49 @@ async def admin_mesh_bootstrap(embodiment_id: str, _: str = Depends(require_admi
         "sync_endpoint": "/api/v5/mesh/sync/heartbeat",
         "heartbeat_interval_s": 30,
     }
+
+
+@admin_routes.get("/api/v5/mesh/nodes/{node_id}/scene")
+async def admin_get_node_scene(node_id: str, _: str = Depends(require_admin)):
+    from robot_driver_registry import SUPPORTED_DRIVERS
+    from robot_vision_pose import get_taught_objects
+
+    return {"node_id": node_id, "objects": get_taught_objects(node_id), "supported_drivers": list(SUPPORTED_DRIVERS)}
+
+
+@admin_routes.put("/api/v5/mesh/nodes/{node_id}/scene/{object_name}")
+async def admin_teach_node_object(node_id: str, object_name: str, request: Request, user: str = Depends(require_admin)):
+    from robot_vision_pose import get_taught_objects, save_taught_object
+
+    body = await request.json()
+    if not isinstance(body, dict):
+        raise HTTPException(400, "invalid_body")
+    try:
+        saved = save_taught_object(node_id, object_name, body, operator=user)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+    store.event("INFO", f"Oggetto fisico «{object_name}» insegnato al nodo «{node_id}» da {user}", "mesh")
+    return {"ok": True, "object": saved, "objects": get_taught_objects(node_id)}
+
+
+@admin_routes.post("/api/v5/mesh/nodes/{node_id}/execute")
+async def admin_execute_robot_task(node_id: str, request: Request, user: str = Depends(require_admin)):
+    from robot_orchestrator import RobotTaskError, dispatch_robot_task
+
+    body = await request.json()
+    if not isinstance(body, dict):
+        raise HTTPException(400, "invalid_body")
+    action = str(body.get("action") or "fetch_item").strip()
+    item = str(body.get("item") or "").strip()
+    source = str(body.get("source") or "").strip()
+    obs = dict(body.get("vision_observations") or {}) if isinstance(body.get("vision_observations"), dict) else {}
+    obs["dry_run"] = bool(body.get("dry_run", True))
+    if "speed_pct" in body:
+        obs["speed_pct"] = int(body["speed_pct"])
+    try:
+        return dispatch_robot_task(node_id, action, item=item, source=source, vision_observations=obs, operator=user)
+    except SafetyViolation as exc:
+        raise HTTPException(409, str(exc))
+    except RobotTaskError as exc:
+        raise HTTPException(404, str(exc))
+

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "date": "2026-12-15",
+  "title": {
+    "it": "Interocezione nodi (batteria, temperatura, umidità), rilevamento GPU/RAM Windows e fix CI",
+    "en": "Node vitals interoception (battery, temperature, humidity), Windows GPU/RAM detection, and CI fix",
+    "fr": "Intéroception des nœuds (batterie, température, humidité), détection GPU/RAM Windows et correctif CI",
+    "es": "Interocepción de nodos (batería, temperatura, humedad), detección GPU/RAM en Windows y corrección de CI"
+  },
+  "features": [
+    {
+      "it": "Scansione zero-configurazione dei parametri vitali di ogni nodo (batteria e stato di carica, temperature termiche/hwmon, umidità, pressione e temperatura ambiente IIO) con riflessi di sopravvivenza automatici (profilo low_power, blocco task pesanti su batteria ≤15% o temperatura ≥80°C).",
+      "en": "Zero-configuration node vitals scanning (battery and charging state, thermal/hwmon temperatures, IIO humidity, pressure, and ambient temperature) with automatic survival reflexes (low_power profile, heavy task blocking at ≤15% battery or ≥80°C).",
+      "fr": "Analyse zéro-configuration des paramètres vitaux de chaque nœud (batterie et charge, températures thermal/hwmon, humidité, pression et température ambiante IIO) avec réflexes de survie automatiques (profil low_power, blocage des tâches lourdes sous 15 % de batterie ou ≥80 °C).",
+      "es": "Escaneo sin configuración de signos vitales de cada nodo (batería y carga, temperaturas thermal/hwmon, humedad, presión y temperatura ambiente IIO) con reflejos de supervivencia automáticos (perfil low_power, bloqueo de tareas pesadas con batería ≤15 % o ≥80 °C)."
+    },
+    {
+      "it": "Visualizzazione automatica di batteria, temperatura e umidità in Pannello di Controllo > Rete, endpoint REST /api/v5/mesh/nodes/{node_id}/vitals, sincronizzazione P2P negli heartbeat e consapevolezza nel Cervello LLM.",
+      "en": "Automatic battery, temperature, and humidity tiles in Control Panel > Network, REST endpoint /api/v5/mesh/nodes/{node_id}/vitals, P2P heartbeat sync, and Brain LLM awareness.",
+      "fr": "Affichage automatique de la batterie, de la température et de l'humidité dans Panneau de contrôle > Réseau, point de terminaison REST /api/v5/mesh/nodes/{node_id}/vitals, synchronisation P2P et conscience dans le Cerveau LLM.",
+      "es": "Visualización automática de batería, temperatura y humedad en Panel de Control > Red, endpoint REST /api/v5/mesh/nodes/{node_id}/vitals, sincronización P2P y conciencia en el Cerebro LLM."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Risolto il rilevamento automatico di GPU, VRAM, RAM e telemetria GPU live sui nodi Windows (invio completo del profilo hardware nell'heartbeat e fallback WMI per GPU AMD/Intel oltre a NVIDIA).",
+      "en": "Fixed automatic GPU, VRAM, RAM, and live GPU telemetry reporting on Windows nodes (full hardware profile sent in heartbeat and WMI fallback for AMD/Intel GPUs alongside NVIDIA).",
+      "fr": "Correction de la détection automatique GPU, VRAM, RAM et télémétrie GPU en direct sur les nœuds Windows (profil matériel complet envoyé dans le heartbeat et repli WMI pour les GPU AMD/Intel en plus de NVIDIA).",
+      "es": "Corregida la detección automática de GPU, VRAM, RAM y telemetría GPU en vivo en nodos Windows (envío completo del perfil de hardware en el heartbeat y respaldo WMI para GPU AMD/Intel además de NVIDIA)."
+    },
+    {
+      "it": "Corretto il controllo release-notes in CI per ignorare i commit di merge quando un branch viene ricreato o pushato con base nulla (risolvendo il fallimento sul commit 54dfbcc).",
+      "en": "Fixed CI release-notes check to skip merge commits when a branch is pushed with a null base revision (resolving the failure on commit 54dfbcc).",
+      "fr": "Correction de la vérification release-notes en CI pour ignorer les commits de fusion lors d'un push avec base nulle (résolvant l'échec du commit 54dfbcc).",
+      "es": "Corregida la verificación release-notes en CI para omitir commits de fusión cuando una rama se envía con base nula (resolviendo el fallo del commit 54dfbcc)."
+    },
+    {
+      "it": "Corretta l'iniezione del contesto mesh nel Cervello LLM leggendo correttamente la chiave system_context.",
+      "en": "Fixed Brain LLM mesh context injection to read the system_context key.",
+      "fr": "Correction de l'injection du contexte mesh dans le Cerveau LLM pour lire correctement la clé system_context.",
+      "es": "Corregida la inyección de contexto mesh en el Cerebro LLM para leer correctamente la clave system_context."
+    }
+  ]
+}

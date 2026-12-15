@@ -64,10 +64,33 @@ class Sampler:
             return None
         return (total.value - free.value) * 100 / total.value
 
+    @staticmethod
+    def _gpu_live() -> tuple[float | None, float | None]:
+        import shutil
+        import subprocess
+        exe = shutil.which("nvidia-smi")
+        if not exe:
+            for cand in (r"C:\Windows\System32\nvidia-smi.exe", r"C:\Program Files\NVIDIA Corporation\NVSMI\nvidia-smi.exe"):
+                if os.path.isfile(cand):
+                    exe = cand
+                    break
+        if not exe:
+            return None, None
+        try:
+            out = subprocess.run(
+                [exe, "--query-gpu=utilization.gpu,temperature.gpu", "--format=csv,noheader,nounits"],
+                capture_output=True, text=True, timeout=3, creationflags=0x08000000, check=False,
+            ).stdout.strip()
+            parts = [p.strip() for p in out.splitlines()[0].split(",")]
+            return float(parts[0]), float(parts[1])
+        except (OSError, subprocess.SubprocessError, ValueError, IndexError):
+            return None, None
+
     def sample(self) -> dict:
         battery, charging = self._battery()
+        gpu_pct, gpu_temp = self._gpu_live()
         found = {"cpu": self._cpu(), "ram": self._ram(), "disk": self._disk(), "uptime": self._uptime(),
-                 "battery": battery, "charging": charging, "rtt_ms": self.rtt_ms}
+                 "battery": battery, "charging": charging, "gpu": gpu_pct, "temp": gpu_temp, "rtt_ms": self.rtt_ms}
         return {key: round(value, 1) for key, value in found.items() if value is not None}
 
     def timed(self, call):

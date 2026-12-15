@@ -117,6 +117,13 @@ class MeshSyncStore:
             }
             self._write_json(self._snapshots_path, snaps)
 
+        vitals = payload.get("vitals")
+        if isinstance(vitals, dict):
+            vpath = self._dir / "remote_vitals.json"
+            allv = self._read_json(vpath)
+            allv[node_id] = {**vitals, "synced_at": int(now if now is not None else time.time())}
+            self._write_json(vpath, allv)
+
         merged_blocks = 0
         incoming = payload.get("ledger_entries")
         if isinstance(incoming, list):
@@ -146,6 +153,10 @@ class MeshSyncStore:
             self._ledger.append_state_change(section, action, {**data, "synced_from": source_node})
             merged += 1
         return merged
+
+    def get_remote_vitals(self, node_id: str) -> Optional[Dict[str, Any]]:
+        v = self._read_json(self._dir / "remote_vitals.json").get(node_id)
+        return v if isinstance(v, dict) else None
 
     def get_remote_peripherals(self, node_id: str) -> Optional[Dict[str, Any]]:
         snaps = self._read_json(self._snapshots_path)

@@ -1,15 +1,11 @@
 <div align="center">
 
 <a href="https://nunziotech.com/">
-  <img src=".github/readme/nuxiva-hero.svg" alt="NUXIVA — Assistant IA auto-hébergé et local-first" width="100%">
+  <img src=".github/readme/nuxiva-hero.svg" alt="NUXIVA — Méta-OS Cognitif Distribué et Framework Robotique Zero-Trust" width="100%">
 </a>
-
 <br>
-
 [🇬🇧 English](README.md) · [🇮🇹 Italiano](README_IT.md) · [🇫🇷 **Français**](README_FR.md) · [🇪🇸 Español](README_ES.md)
-
 <br>
-
 [![CI](https://img.shields.io/github/actions/workflow/status/AprileNunzio/Nuxiva/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI&color=0EA5E9)](https://github.com/AprileNunzio/Nuxiva/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/AprileNunzio/Nuxiva?style=flat-square&logo=github&logoColor=white&label=Release&color=0A1A2F)](https://github.com/AprileNunzio/Nuxiva/releases/latest)
 [![Stars](https://img.shields.io/github/stars/AprileNunzio/Nuxiva?style=flat-square&logo=github&logoColor=white&color=22D3EE&labelColor=0A1A2F)](https://github.com/AprileNunzio/Nuxiva/stargazers)
@@ -18,10 +14,12 @@
 ![Platform](https://img.shields.io/badge/Linux-Debian_%7C_Ubuntu_(x86__64_%7C_arm64)-0A1A2F?style=flat-square&logo=linux&logoColor=white)
 [![License](https://img.shields.io/badge/License-Free_Personal_%7C_Commercial-0A1A2F?style=flat-square)](LICENSE)
 [![Discussions](https://img.shields.io/github/discussions/AprileNunzio/Nuxiva?style=flat-square&color=0EA5E9&labelColor=0A1A2F)](https://github.com/AprileNunzio/Nuxiva/discussions)
+<br>
+<p><strong>Qu'est-ce que Nuxiva ?</strong> Un <strong>Méta-OS Cognitif Distribué et Framework Robotique Polyglotte Zero-Trust</strong> (Rust · C/C++ · Python · TypeScript) qui s'exécute sur Linux, Windows, Android et ESP32 pour unifier PC, appareils edge et robots physiques en un seul organisme autonome.</p>
 
 <br>
 
-[**Démarrage rapide**](#démarrage-rapide) · [**Pourquoi Nuxiva ?**](#pourquoi-nuxiva-) · [**Captures d'écran**](#2-captures-décran) · [**Architecture**](#4-architecture) · [**Clients Android & Windows**](https://github.com/AprileNunzio/Nuxiva/releases/latest) · [**Discussions**](https://github.com/AprileNunzio/Nuxiva/discussions) · [**Site web**](https://nunziotech.com/)
+[**Documentation**](docs/fr/README.md) · [**Démarrage rapide**](#démarrage-rapide) · [**Pourquoi Nuxiva ?**](#pourquoi-nuxiva-) · [**Captures d'écran**](#2-captures-décran) · [**Architecture**](#4-architecture) · [**Clients Android & Windows**](https://github.com/AprileNunzio/Nuxiva/releases/latest) · [**Discussions**](https://github.com/AprileNunzio/Nuxiva/discussions) · [**Site web**](https://nunziotech.com/)
 
 <br>
 
@@ -161,7 +159,7 @@ Intégration Home Assistant (pièces, étages, appareils, présence), moteur d'a
 Profils par personne avec des données privées affichées uniquement à la personne reconnue, reconnaissance faciale locale, gestion des caméras avec vue en direct et capteurs par caméra, assistant guidé pour les caméras (adresse, utilisateur et mot de passe suffisent, les flux sont détectés automatiquement), NVR avec moteur d'enregistrement en Rust, chiffrement au repos, enregistrement sur événement, détecteurs par caméra et journal de scène interrogeable en langage naturel, contrôle par gestes de la main, explorateur réseau, pare-feu alimenté par une analyse native des paquets, gestion VPN multiprotocole, coffre-fort chiffré, sauvegardes vérifiables et réinitialisation d'usine protégée. Un filtre DNS privé (`dns-shield`) bloque publicités, traqueurs, hameçonnage et domaines diffusant des virus pour tous les appareils du réseau.
 
 ### Connecteurs pour les logiciels professionnels
-Nuxiva pilote les programmes installés sur l'ordinateur via `nuxiva-app-bridge` : Godot, Unity, Unreal Engine, Blender, AutoCAD, ArchiCAD, FreeCAD, Krita et FFmpeg. Le modèle n'écrit jamais de code exécutable : il envoie des descriptions JSON validées en Rust, les programmes ne démarrent que depuis des dossiers autorisés par l'administrateur, avec un environnement nettoyé, une durée maximale et sans shell. Si un connecteur manque ou tombe en panne, les autres continuent de fonctionner. Détails dans [docs/connettori-software.md](docs/connettori-software.md).
+Nuxiva pilote les programmes installés sur l'ordinateur via `nuxiva-app-bridge` : Godot, Unity, Unreal Engine, Blender, AutoCAD, ArchiCAD, FreeCAD, Krita et FFmpeg. Le modèle n'écrit jamais de code exécutable : il envoie des descriptions JSON validées en Rust, les programmes ne démarrent que depuis des dossiers autorisés par l'administrateur, avec un environnement nettoyé, une durée maximale et sans shell. Si un connecteur manque ou tombe en panne, les autres continuent de fonctionner. Détails dans [docs/fr/reference/mcp-webos-and-ci.md](docs/fr/reference/mcp-webos-and-ci.md).
 
 ### Assistant autonome
 Nuxiva fonctionne comme un assistant entièrement autonome : les tâches longues sont suivies dans le registre des tâches et livrées avec un aperçu à la fin, même après un redémarrage. Les automatisations sont de trois types, fixes (système, non supprimables), utilisateur et temporaires, et un gardien désactive toute automatisation qui échoue trois fois de suite. Les outils sont chargés à la demande, le modèle ne voit donc que les schémas utiles. Tout ce qui sort de la maison, comme une publication ou un e-mail, attend dans une file d'approbation jusqu'à la confirmation d'une personne.
@@ -289,7 +287,7 @@ flowchart LR
 | Autorisation | Validations obligatoires pour les actions à risque, biométrie vocale facultative, visibilité des données privées par personne |
 | Exécution du code | Le code généré ne s'exécute que dans le sandbox broker, sans réseau ni accès à l'hôte par défaut, éventuellement sous gVisor ou dans des micro-VM Firecracker |
 | Réseau | Trafic sortant de la sandbox via le proxy Rust (hôtes autorisés uniquement, adresses privées et de bouclage refusées) ; analyse native des paquets pour le pare-feu ; règles du pare-feu testées sur un `nftables` réel en CI |
-| Ports et TLS | Application publique uniquement sur 80 et 443 ; bureau d'administration, API REST et serveur MCP uniquement sur 8080, toujours en HTTPS automatique (autorité locale, TLS 1.2/1.3, ECDHE avec AES-GCM ou ChaCha20-Poly1305, HSTS) ; le pare-feu de base n'ouvre 8080 qu'aux réseaux privés et VPN. Voir [docs/porte-e-https.md](docs/porte-e-https.md) |
+| Ports et TLS | Application publique uniquement sur 80 et 443 ; bureau d'administration, API REST et serveur MCP uniquement sur 8080, toujours en HTTPS automatique (autorité locale, TLS 1.2/1.3, ECDHE avec AES-GCM ou ChaCha20-Poly1305, HSTS) ; le pare-feu de base n'ouvre 8080 qu'aux réseaux privés et VPN. Voir [docs/fr/reference/hardware-and-ports.md](docs/fr/reference/hardware-and-ports.md) |
 | Secrets | Identifiants cloud dans un coffre-fort chiffré sous `/etc/nuxiva/` ; secrets effacés de la mémoire dans le code natif |
 | Services | Les services isolés (Core, agence, netguard) tournent avec des utilisateurs dédiés ou dynamiques, `NoNewPrivileges`, des capacités restreintes et un durcissement `ProtectSystem` |
 | Mises à jour | Seules les révisions dont les vérifications CI ont réussi sont installées ; les révisions défaillantes sont annulées automatiquement |
@@ -313,7 +311,7 @@ Les vulnérabilités doivent être signalées en privé comme décrit dans [SECU
 | GPU | Non requis (modèles CPU quantifiés) | NVIDIA avec 8 Go+ de VRAM |
 | Périphériques | Aucun (headless) | Microphone, haut-parleurs, webcam, écran |
 
-Les machines plus modestes peuvent utiliser un nœud Ollama distant ou des modèles cloud. Sous Windows, utilisez WSL2 ou le script expérimental `install.ps1`. La matrice de compatibilité matérielle et de performances de la communauté est disponible dans [docs/HARDWARE_COMPATIBILITY.md](docs/HARDWARE_COMPATIBILITY.md).
+Les machines plus modestes peuvent utiliser un nœud Ollama distant ou des modèles cloud. Sous Windows, utilisez WSL2 ou le script expérimental `install.ps1`. La matrice de compatibilité matérielle et de performances de la communauté est disponible dans [docs/fr/reference/hardware-and-ports.md](docs/fr/reference/hardware-and-ports.md).
 
 ### Installation en une commande
 

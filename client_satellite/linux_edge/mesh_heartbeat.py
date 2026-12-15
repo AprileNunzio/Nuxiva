@@ -11,6 +11,7 @@ if str(_BACKEND) not in sys.path:
     sys.path.insert(0, str(_BACKEND))
 
 from mesh_sync import sign_envelope  # noqa: E402
+from node_vitals import scan_node_vitals  # noqa: E402
 from node_peripherals import scan_node_peripherals  # noqa: E402
 from peripheral_runtime import apply_peripheral_runtime  # noqa: E402
 
@@ -28,6 +29,7 @@ def build_heartbeat_envelope(
     payload = {
         "node_id": node_id,
         "peripherals_scan": scan,
+        "vitals": scan_node_vitals(sys_root),
         "ledger_entries": list(ledger_entries or []),
     }
     return sign_envelope(payload, signing_key)

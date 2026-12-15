@@ -63,17 +63,59 @@ def _ram_gb() -> float:
     return 0.0
 
 
-def _gpu() -> tuple[str, float]:
+def _find_nvidia_smi() -> str | None:
     exe = shutil.which("nvidia-smi")
-    if not exe:
+    if exe:
+        return exe
+    for candidate in (
+        r"C:\Windows\System32\nvidia-smi.exe",
+        r"C:\Program Files\NVIDIA Corporation\NVSMI\nvidia-smi.exe",
+    ):
+        if os.path.isfile(candidate):
+            return candidate
+    return None
+
+
+def _gpu_wmi() -> tuple[str, float]:
+    ps = shutil.which("powershell") or shutil.which("pwsh")
+    if not ps:
         return "", 0.0
+    cmd = [
+        ps, "-NoProfile", "-Command",
+        "Get-CimInstance Win32_VideoController | Select-Object Name,AdapterRAM | ConvertTo-Json -Compress",
+    ]
     try:
-        out = subprocess.run([exe, "--query-gpu=name,memory.total", "--format=csv,noheader,nounits"], capture_output=True,
-                             text=True, timeout=5, creationflags=NO_WINDOW, check=False).stdout
-        name, memory = [part.strip() for part in out.strip().splitlines()[0].split(",")][:2]
-        return name, round(float(memory) / 1024, 1)
-    except (OSError, subprocess.SubprocessError, ValueError, IndexError):
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=5, creationflags=NO_WINDOW, check=False).stdout.strip()
+        if not out:
+            return "", 0.0
+        raw = json.loads(out)
+        items = raw if isinstance(raw, list) else [raw]
+        best_name, best_vram = "", 0.0
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            name = str(item.get("Name") or "").strip()
+            if not name or "microsoft basic" in name.lower():
+                continue
+            vram = round(float(item.get("AdapterRAM") or 0) / GIB, 1)
+            if not best_name or vram > best_vram:
+                best_name, best_vram = name, vram
+        return best_name, best_vram
+    except (OSError, subprocess.SubprocessError, ValueError, TypeError):
         return "", 0.0
+
+
+def _gpu() -> tuple[str, float]:
+    exe = _find_nvidia_smi()
+    if exe:
+        try:
+            out = subprocess.run([exe, "--query-gpu=name,memory.total", "--format=csv,noheader,nounits"], capture_output=True,
+                                 text=True, timeout=5, creationflags=NO_WINDOW, check=False).stdout
+            name, memory = [part.strip() for part in out.strip().splitlines()[0].split(",")][:2]
+            return name, round(float(memory) / 1024, 1)
+        except (OSError, subprocess.SubprocessError, ValueError, IndexError):
+            pass
+    return _gpu_wmi()
 
 
 def detect() -> Hardware:

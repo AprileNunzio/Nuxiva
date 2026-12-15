@@ -40,13 +40,24 @@ export function buildTiles(node: MeshNeuron, live: boolean, { format, t }: Metri
   if (m.batteryPercent !== null) {
     tiles.push({
       id: 'battery',
-      label: t(m.charging ? 'battery_charging' : 'battery'),
+      label: `${m.charging ? '⚡' : '🔋'} ${t(m.charging ? 'battery_charging' : 'battery')}`,
       value: percent(m.batteryPercent, format),
       level: m.batteryPercent / 100,
     });
   }
   if (m.tempC !== null) {
-    tiles.push({ id: 'temp', label: t('temperature'), value: `${format(m.tempC)} °C`, level: null });
+    tiles.push({ id: 'temp', label: `🌡️ ${t('temperature')}`, value: `${format(m.tempC)} °C`, level: null });
+  }
+  if (m.humidityPercent !== undefined && m.humidityPercent !== null) {
+    tiles.push({
+      id: 'humidity',
+      label: `💧 ${t('humidity')}`,
+      value: percent(m.humidityPercent, format),
+      level: m.humidityPercent / 100,
+    });
+  }
+  if (m.ambientTempC !== undefined && m.ambientTempC !== null) {
+    tiles.push({ id: 'ambient_temp', label: `🌿 ${t('ambient_temp')}`, value: `${format(m.ambientTempC)} °C`, level: null });
   }
   return tiles;
 }

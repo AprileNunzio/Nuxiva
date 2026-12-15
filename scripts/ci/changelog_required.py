@@ -27,6 +27,8 @@ def exists(rev: str) -> bool:
 def commits(base: str, head: str) -> list[str]:
     if REV.match(base) and not NULL.match(base) and exists(base):
         return git("rev-list", "--no-merges", f"{base}..{head}").split()
+    if len(git("rev-list", "--parents", "-n", "1", head).split()) > 2:
+        return []
     return [head]
 
 

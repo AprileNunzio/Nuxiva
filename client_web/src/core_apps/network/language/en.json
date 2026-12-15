@@ -47,6 +47,8 @@
     "battery": "Battery",
     "battery_charging": "Battery (charging)",
     "temperature": "Temperature",
+    "humidity": "Humidity",
+    "ambient_temp": "Ambient",
     "node_id": "Node ID",
     "uptime": "Uptime",
     "mcp_insight": "Assistant insight",
