@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<robot name="comau_edo_6dof">
+  <!-- Comau e.DO 6-axis modular robotic arm + electric gripper -->
+  <link name="base_link"/>
+  <link name="link_1"/>
+  <link name="link_2"/>
+  <link name="link_3"/>
+  <link name="link_4"/>
+  <link name="link_5"/>
+  <link name="link_6"/>
+  <link name="gripper_link"/>
+
+  <joint name="j1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link_1"/>
+    <limit lower="-3.14" upper="3.14" effort="30.0" velocity="1.5"/>
+  </joint>
+
+  <joint name="j2" type="revolute">
+    <parent link="link_1"/>
+    <child link="link_2"/>
+    <limit lower="-1.72" upper="1.72" effort="30.0" velocity="1.5"/>
+  </joint>
+
+  <joint name="j3" type="revolute">
+    <parent link="link_2"/>
+    <child link="link_3"/>
+    <limit lower="-1.74" upper="1.74" effort="25.0" velocity="1.6"/>
+  </joint>
+
+  <joint name="j4" type="revolute">
+    <parent link="link_3"/>
+    <child link="link_4"/>
+    <limit lower="-3.14" upper="3.14" effort="15.0" velocity="2.0"/>
+  </joint>
+
+  <joint name="j5" type="revolute">
+    <parent link="link_4"/>
+    <child link="link_5"/>
+    <limit lower="-1.81" upper="1.81" effort="15.0" velocity="2.0"/>
+  </joint>
+
+  <joint name="j6" type="revolute">
+    <parent link="link_5"/>
+    <child link="link_6"/>
+    <limit lower="-3.14" upper="3.14" effort="10.0" velocity="2.2"/>
+  </joint>
+
+  <joint name="gripper" type="prismatic">
+    <parent link="link_6"/>
+    <child link="gripper_link"/>
+    <limit lower="0.0" upper="0.08" effort="8.0" velocity="0.20"/>
+  </joint>
+</robot>

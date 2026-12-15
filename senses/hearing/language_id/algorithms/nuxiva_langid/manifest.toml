@@ -1,0 +1,18 @@
+[algorithm]
+id = "nuxiva_langid"
+name = "Nuxiva Language ID"
+description = "Fast offline spoken/text language identification."
+version = "5.8.29"
+slot = "senses.hearing.language_id"
+contract = "senses.hearing.language_id@1"
+author = "Nuxiva"
+license = "Proprietary"
+language = "rust"
+default = true
+source = "system"
+crate = "native/crates/langid"
+
+[requirements]
+ram_mb = 16
+gpu = "none"
+platforms = ["linux-x86_64", "linux-arm64"]

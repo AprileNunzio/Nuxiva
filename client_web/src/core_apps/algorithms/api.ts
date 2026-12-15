@@ -1,7 +1,8 @@
 import { sendJson } from '../shared/http';
-import { AlgorithmDraft, AlgorithmTest } from './types';
+import { AlgorithmDraft, AlgorithmTest, AnatomyConformanceReport, AnatomySnapshot } from './types';
 
 export const catalogUrl = '/api/algorithms/catalog';
+export const anatomyUrl = '/api/anatomy/algorithms';
 
 const enc = (key: string) => key.split('/').map(encodeURIComponent).join('/');
 
@@ -11,6 +12,32 @@ export const testAlgorithm = (key: string, text: string) => sendJson<AlgorithmTe
 export const createAlgorithm = (draft: AlgorithmDraft) => sendJson<{ key: string }>('/api/skills', 'POST', draft);
 export const generateAlgorithm = (description: string) => sendJson<{ key: string }>('/api/skills/generate', 'POST', { description });
 export const saveAlgorithmCode = (key: string, code: string) => sendJson(`/api/skills/${enc(key)}/code`, 'PUT', { code });
+
+export const rescanAnatomy = () => sendJson<AnatomySnapshot>('/api/anatomy/algorithms/rescan', 'POST', {});
+export const selectAnatomyAlgorithm = (slot: string, algorithm_id: string) =>
+  sendJson<AnatomySnapshot>('/api/anatomy/algorithms/select', 'PUT', { slot, algorithm_id });
+export const selectAnatomyProfile = (profile: string, clear_overrides = false) =>
+  sendJson<AnatomySnapshot>('/api/anatomy/profile', 'PUT', { profile, clear_overrides });
+export const testAnatomyAlgorithm = (slot: string, algorithm_id: string) =>
+  sendJson<AnatomyConformanceReport>('/api/anatomy/algorithms/test', 'POST', { slot, algorithm_id });
+export const applyAnatomyAutofit = (clear_overrides = false) =>
+  sendJson<{ applied_profile: string; snapshot: AnatomySnapshot }>('/api/anatomy/autofit', 'POST', { clear_overrides });
+
+export async function installNxpkgPackage(file: File): Promise<{ snapshot: AnatomySnapshot }> {
+  const form = new FormData();
+  form.append('file', file);
+  const res = await fetch('/api/anatomy/algorithms/install', {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: { 'X-Nuxiva-Request': '1' },
+    body: form
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.detail || 'install_failed');
+  }
+  return data;
+}
 
 export async function fetchAlgorithmCode(key: string): Promise<string> {
   const response = await fetch(`/api/skills/${enc(key)}/code`, { cache: 'no-store' });

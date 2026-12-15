@@ -1,0 +1,18 @@
+[embodiment]
+id = "raspberry_edge"
+name = "Raspberry Pi Edge Node"
+kind = "satellite"
+
+[mesh]
+tier = 1
+role = "edge_gateway"
+sync_8080 = true
+install_modules = ["nervous_system.mesh", "senses.hearing.capture", "senses.hearing.denoise", "senses.vision.detection", "action.environment.domotics", "reflexes.spinal", "immune.guard"]
+offload = ["mind.reasoning", "mind.learning"]
+scopes = ["audio.capture", "audio.playback", "vision.capture", "habitat.control", "gpio.status", "mesh.sync"]
+
+[drivers]
+transports = ["network", "usb", "gpio", "serial", "bluetooth", "zigbee", "matter"]
+
+[safety]
+estop_required = false

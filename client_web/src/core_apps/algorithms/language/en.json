@@ -71,6 +71,20 @@
     "field_examples": "Example requests (one per line)",
     "field_probe": "Test phrase (must be matched by the patterns)",
     "manual_rules": "The code must define run(text) and may only use safe math and text modules; it is tried in an isolated environment before saving.",
-    "manual_action": "Create and test"
+    "manual_action": "Create and test",
+    "tab_anatomy": "Module Selector",
+    "stat_anatomy_slots": "Slots",
+    "stat_anatomy_algos": "Engines found",
+    "stat_anatomy_custom": "Customised",
+    "anatomy_profile": "Profile",
+    "anatomy_rescan": "Scan new algorithms",
+    "anatomy_search": "Search slot, algorithm or author",
+    "anatomy_default": "Default",
+    "anatomy_custom": "Custom",
+    "anatomy_reset": "Reset to default",
+    "anatomy_error": "Could not update the algorithm selection.",
+    "anatomy_install_nxpkg": "Install .nxpkg",
+    "anatomy_autofit": "Hardware Auto-Fit",
+    "anatomy_test": "Test"
   }
 }

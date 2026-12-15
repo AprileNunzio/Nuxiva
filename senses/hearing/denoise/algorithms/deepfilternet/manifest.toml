@@ -1,0 +1,21 @@
+[algorithm]
+id = "deepfilternet"
+name = "DeepFilterNet Neural Denoise"
+description = "High-quality neural speech enhancement and noise cancellation."
+version = "3.0.0"
+slot = "senses.hearing.denoise"
+contract = "senses.hearing.denoise@1"
+author = "Nuxiva"
+license = "MIT"
+language = "python"
+default = false
+source = "system"
+module = "server/core/audio_dsp.py"
+
+[requirements]
+ram_mb = 350
+gpu = "optional"
+platforms = ["linux-x86_64", "linux-arm64"]
+
+[metrics]
+latency_ms = 14

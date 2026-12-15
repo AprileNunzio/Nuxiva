@@ -1,0 +1,18 @@
+[algorithm]
+id = "nuxiva_defense_core"
+name = "Nuxiva Defense Core"
+description = "Zero-trust intrusion defense, guard, and reversible countermeasures."
+version = "5.8.29"
+slot = "immune.defense.core"
+contract = "immune.defense.core@1"
+author = "Nuxiva"
+license = "Proprietary"
+language = "rust"
+default = true
+source = "system"
+crate = "native/crates/defense-core"
+
+[requirements]
+ram_mb = 48
+gpu = "none"
+platforms = ["linux-x86_64", "linux-arm64"]

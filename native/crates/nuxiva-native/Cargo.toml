@@ -61,6 +61,7 @@ nuxiva-spatial-core = { path = "../spatial-core" }
 nuxiva-stage-core = { path = "../stage-core" }
 nuxiva-vitals-core = { path = "../vitals-core" }
 nuxiva-gesture-core = { path = "../gesture-core" }
+nuxiva-hand-intelligence = { path = "../../../senses/vision/gesture/algorithms/nuxiva_hand_intelligence" }
 nuxiva-token-core = { path = "../token-core" }
 nuxiva-display-stream = { path = "../display-stream" }
 nuxiva-presence-core = { path = "../presence-core" }

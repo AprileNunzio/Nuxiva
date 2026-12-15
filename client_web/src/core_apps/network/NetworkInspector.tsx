@@ -5,6 +5,7 @@ import { isStale } from '../../features/neural_mesh/domain/metrics';
 import { OSInspector } from '../shared/kit';
 import { MeshNeuron } from '../../features/neural_mesh/domain/types';
 import { NetworkMetrics } from './NetworkMetrics';
+import { NodeHardwarePanel } from './NodeHardwarePanel';
 
 export interface MCPInsightState {
   readonly loading: boolean;
@@ -108,6 +109,8 @@ export const NetworkInspector: React.FC<NetworkInspectorProps> = ({
             )}
           </dl>
         </section>
+
+        <NodeHardwarePanel nodeId={selectedNode.id} fallbackName={selectedNode.name} t={t} />
 
         {nodeInsight && (
           <section className="network-inspector-section">

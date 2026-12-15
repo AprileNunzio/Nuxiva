@@ -1,0 +1,9 @@
+[meta]
+id = "max_quality"
+name = "Maximum Quality (GPU / Neural)"
+name_it = "Massima Qualità (GPU / Neurale)"
+
+[selections]
+"senses.hearing.denoise" = "deepfilternet"
+"senses.vision.gesture" = "nuxiva_gesture_core"
+"senses.vision.face" = "nuxiva_face_core"

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": 1,
+  "domains": [
+    {
+      "id": "nervous_system",
+      "label_en": "Nervous System",
+      "label_it": "Sistema Nervoso",
+      "description_en": "Event bus, monotonic clock, realtime scheduler.",
+      "description_it": "Bus eventi, orologio e pianificatore realtime."
+    },
+    {
+      "id": "senses",
+      "label_en": "Senses",
+      "label_it": "Sensi",
+      "description_en": "Perception pipelines: hearing, vision, touch, proprioception, interoception, digital.",
+      "description_it": "Percezione: udito, vista, tatto, propriocezione, enterocezione e sensi digitali."
+    },
+    {
+      "id": "mind",
+      "label_en": "Mind",
+      "label_it": "Mente",
+      "description_en": "Attention, memory, reasoning, planning, learning, language, affect, world model.",
+      "description_it": "Attenzione, memoria, ragionamento, pianificazione, apprendimento, linguaggio e modello del mondo."
+    },
+    {
+      "id": "reflexes",
+      "label_en": "Reflexes",
+      "label_it": "Riflessi",
+      "description_en": "Sub-millisecond deterministic responses and emergency stops.",
+      "description_it": "Risposte immediate sotto il millisecondo e arresto di emergenza."
+    },
+    {
+      "id": "action",
+      "label_en": "Action",
+      "label_it": "Azione",
+      "description_en": "Voice, gaze, manipulation, locomotion, environment control, digital effectors.",
+      "description_it": "Voce, sguardo, manipolazione, locomozione, controllo ambiente e azioni digitali."
+    },
+    {
+      "id": "devices",
+      "label_en": "Devices",
+      "label_it": "Dispositivi",
+      "description_en": "Hardware drivers (USB, network, serial, GPIO, CAN, Zigbee, Matter) and device classes.",
+      "description_it": "Driver hardware (USB, rete, seriale, GPIO, CAN, Zigbee, Matter) e classi di dispositivi."
+    },
+    {
+      "id": "embodiment",
+      "label_en": "Embodiment",
+      "label_it": "Corpo",
+      "description_en": "Agent bodies: Linux PC, Android, Satellite, future humanoid/mobile robots.",
+      "description_it": "Corpi dell'agente: PC Linux, Android, Satellite e futuri robot fisici."
+    },
+    {
+      "id": "habitat",
+      "label_en": "Habitat",
+      "label_it": "Habitat",
+      "description_en": "External environments (homes, rooms, offices) bound to devices and digital twins.",
+      "description_it": "Ambienti esterni (case, stanze, uffici) collegati ai dispositivi e ai gemelli digitali."
+    },
+    {
+      "id": "immune",
+      "label_en": "Immune System",
+      "label_it": "Sistema Immunitario",
+      "description_en": "Guard, defense, vault, netguard, sandbox, policy, consent.",
+      "description_it": "Guardia, difesa, cassaforte, protezione rete, sandbox, regole e consenso."
+    },
+    {
+      "id": "skills",
+      "label_en": "Skills",
+      "label_it": "Competenze",
+      "description_en": "High-level domain agents: weather, home, music, chess, CAD.",
+      "description_it": "Agenti e competenze di alto livello: meteo, casa, musica, scacchi, CAD."
+    },
+    {
+      "id": "interfaces",
+      "label_en": "Interfaces",
+      "label_it": "Interfacce",
+      "description_en": "External surfaces: web (8080), Android, iOS, MCP.",
+      "description_it": "Superfici esterne: web (8080), Android, iOS, MCP."
+    },
+    {
+      "id": "platform",
+      "label_en": "Platform",
+      "label_it": "Piattaforma",
+      "description_en": "Installer, updates, telemetry, CI.",
+      "description_it": "Installazione, aggiornamenti, telemetria, CI."
+    }
+  ]
+}

@@ -71,6 +71,20 @@
     "field_examples": "Peticiones de ejemplo (una por línea)",
     "field_probe": "Frase de prueba (debe ser reconocida por los patrones)",
     "manual_rules": "El código debe definir run(text) y solo puede usar módulos seguros de cálculo y texto; se prueba en un entorno aislado antes de guardar.",
-    "manual_action": "Crear y probar"
+    "manual_action": "Crear y probar",
+    "tab_anatomy": "Selector de Módulos",
+    "stat_anatomy_slots": "Secciones",
+    "stat_anatomy_algos": "Motores encontrados",
+    "stat_anatomy_custom": "Personalizados",
+    "anatomy_profile": "Perfil",
+    "anatomy_rescan": "Escanear nuevos algoritmos",
+    "anatomy_search": "Buscar sección, algoritmo o autor",
+    "anatomy_default": "Predeterminado",
+    "anatomy_custom": "Personalizado",
+    "anatomy_reset": "Restablecer predeterminado",
+    "anatomy_error": "No se pudo actualizar la selección del algoritmo.",
+    "anatomy_install_nxpkg": "Instalar .nxpkg",
+    "anatomy_autofit": "Auto-Ajuste Hardware",
+    "anatomy_test": "Probar"
   }
 }

@@ -51,6 +51,7 @@ mod gesture;
 mod governors;
 mod graph;
 mod guard;
+mod hand_intelligence;
 mod holo;
 mod home_resolve;
 mod home_rules;
@@ -366,6 +367,7 @@ fn nuxiva_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     vitals::register(m)?;
     m.add_function(wrap_pyfunction!(gesture_validate_profile, m)?)?;
     m.add_function(wrap_pyfunction!(gesture_catalog, m)?)?;
+    hand_intelligence::register(m)?;
     m.add_function(wrap_pyfunction!(update_valid_rev, m)?)?;
     m.add_function(wrap_pyfunction!(update_apt_line, m)?)?;
     m.add_function(wrap_pyfunction!(update_apt_percent, m)?)?;

@@ -204,6 +204,7 @@
     "scan_oversize": "Troppo grandi",
     "scan_quarantine": "In quarantena",
     "scan_empty": "Nessun file in quarantena.",
-    "scan_delete": "Elimina"
+    "scan_delete": "Elimina",
+    "dns_preset_phishing_certpl": "Siti di phishing e truffe (CERT Polska)"
   }
 }

@@ -1,0 +1,18 @@
+[embodiment]
+id = "pc_brain"
+name = "PC Brain Coordinator (Workstation / GPU)"
+kind = "workstation"
+
+[mesh]
+tier = 4
+role = "brain_coordinator"
+sync_8080 = true
+install_modules = ["nervous_system.mesh", "nervous_system.ledger", "senses.hearing", "senses.vision", "senses.digital", "mind.reasoning", "mind.planning", "mind.memory", "mind.learning", "mind.world_model", "reflexes.spinal", "action.voice", "action.digital", "action.environment", "immune.defense", "immune.sandbox", "interfaces.web", "interfaces.mcp"]
+offload = []
+scopes = ["*"]
+
+[drivers]
+transports = ["network", "usb", "bluetooth", "serial", "matter", "zigbee"]
+
+[safety]
+estop_required = false

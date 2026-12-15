@@ -1,0 +1,18 @@
+[embodiment]
+id = "tv_android"
+name = "Smart TV (Android APK)"
+kind = "mobile"
+
+[mesh]
+tier = 1
+role = "display_edge"
+sync_8080 = true
+install_modules = ["nervous_system.mesh", "senses.hearing.capture", "senses.hearing.denoise", "interfaces.android", "reflexes.spinal"]
+offload = ["mind.reasoning", "mind.memory", "skills.cad"]
+scopes = ["audio.capture", "audio.playback", "display.render", "mesh.sync"]
+
+[drivers]
+transports = ["network", "bluetooth", "usb"]
+
+[safety]
+estop_required = false

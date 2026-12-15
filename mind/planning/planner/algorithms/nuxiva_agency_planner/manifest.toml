@@ -1,0 +1,18 @@
+[algorithm]
+id = "nuxiva_agency_planner"
+name = "Nuxiva Agency Planner"
+description = "Default DAG task planner and scheduler."
+version = "5.8.29"
+slot = "mind.planning.planner"
+contract = "mind.planning.planner@1"
+author = "Nuxiva"
+license = "Proprietary"
+language = "rust"
+default = true
+source = "system"
+crate = "native/crates/agency-planner"
+
+[requirements]
+ram_mb = 128
+gpu = "none"
+platforms = ["linux-x86_64", "linux-arm64"]

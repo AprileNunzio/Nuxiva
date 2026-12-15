@@ -1,1 +1,80 @@
-.node-os-apps { padding:1rem 1.5rem 2rem; color:#334155; }.node-os-apps h2 { font-size:.8rem; font-weight:600; margin-bottom:1rem; }.node-os-apps>div { display:grid; grid-template-columns:repeat(auto-fill,minmax(7rem,1fr)); gap:.5rem; }.webos .node-os-apps button { display:flex; flex-direction:column; align-items:center; gap:.6rem; padding:1rem .3rem; font-size:.75rem; border-color:transparent; background:transparent; }.webos .node-os-apps button:hover { background:#eff6ff; }
+.node-console-root {
+  min-height: 100%;
+  background: #02040a;
+  color: #f1f5f9;
+}
+
+.node-os-apps {
+  padding: 1.25rem 1.5rem 1.75rem;
+  color: #f1f5f9;
+}
+
+.node-os-apps-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.node-os-apps h2 {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.node-os-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+.webos .node-os-apps .node-app-tile,
+.node-os-apps .node-app-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1rem 0.65rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.78);
+  color: #f1f5f9;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+.webos .node-os-apps .node-app-tile:hover,
+.node-os-apps .node-app-tile:hover {
+  background: rgba(14, 116, 144, 0.25);
+  border-color: rgba(34, 211, 238, 0.6);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.node-os-apps .node-app-tile span {
+  color: #e2e8f0;
+  line-height: 1.25;
+}
+
+.node-os-apps .node-app-sub {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+.node-peripheral-drawer {
+  margin-top: 1rem;
+  padding: 1rem 1.15rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  background: rgba(15, 23, 42, 0.92);
+  color: #f1f5f9;
+}

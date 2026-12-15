@@ -1,0 +1,18 @@
+[algorithm]
+id = "nuxiva_cam_ptz"
+name = "Nuxiva Gaze & PTZ Controller"
+description = "Controls camera PTZ and future robotic head/eye orientation."
+version = "5.8.29"
+slot = "action.gaze.ptz"
+contract = "action.gaze.ptz@1"
+author = "Nuxiva"
+license = "Proprietary"
+language = "rust"
+default = true
+source = "system"
+crate = "native/crates/cam-ptz"
+
+[requirements]
+ram_mb = 16
+gpu = "none"
+platforms = ["linux-x86_64", "linux-arm64"]

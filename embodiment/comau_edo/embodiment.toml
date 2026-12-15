@@ -1,0 +1,46 @@
+[embodiment]
+id = "comau_edo"
+name = "Comau e.DO 6-Axis Modular Arm (Raspberry Pi Bridge)"
+kind = "arm"
+urdf = "edo.urdf"
+
+[mesh]
+tier = 3
+role = "physical_robot"
+sync_8080 = true
+install_modules = [
+  "nervous_system.mesh",
+  "nervous_system.ledger.replica",
+  "senses.vision.detection",
+  "senses.vision.gesture",
+  "reflexes.spinal",
+  "action.manipulation.control",
+  "devices.drivers.network",
+  "devices.drivers.usb",
+  "immune.guard"
+]
+offload = ["mind.reasoning", "mind.planning", "mind.memory", "mind.learning"]
+scopes = ["audio.capture", "audio.playback", "vision.capture", "actuators.bounded", "safety.estop", "mesh.sync"]
+
+[drivers]
+transports = ["ethernet_rosbridge", "usb_camera", "wifi_mesh"]
+rosbridge_url = "ws://192.168.12.1:9090"
+camera_device = "/dev/video0"
+
+[hand_eye]
+calibration_method = "aruco_base_marker"
+marker_id = 42
+marker_size_m = 0.06
+
+[safety]
+estop_required = true
+max_velocity_rad_s = 1.5
+max_torque_nm = 30.0
+clamp_instead_of_reject = false
+
+[senses]
+vision = ["detection", "gesture", "depth"]
+interoception = ["vitals"]
+
+[actions]
+manipulation = ["control"]

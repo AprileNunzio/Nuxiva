@@ -1,0 +1,18 @@
+[algorithm]
+id = "nuxiva_spectral_separator"
+name = "Nuxiva Spectral Track Separator"
+description = "Default audio source separation for isolating speech from background tracks."
+version = "5.8.29"
+slot = "senses.hearing.separation"
+contract = "senses.hearing.separation@1"
+author = "Nuxiva"
+license = "Proprietary"
+language = "rust"
+default = true
+source = "system"
+crate = "native/crates/audio-dsp"
+
+[requirements]
+ram_mb = 64
+gpu = "none"
+platforms = ["linux-x86_64", "linux-arm64"]

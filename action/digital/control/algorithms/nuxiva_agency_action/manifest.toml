@@ -1,0 +1,18 @@
+[algorithm]
+id = "nuxiva_agency_action"
+name = "Nuxiva Digital Effector"
+description = "PC hands: sandboxed shell, API, mouse, and keyboard actions."
+version = "5.8.29"
+slot = "action.digital.control"
+contract = "action.digital.control@1"
+author = "Nuxiva"
+license = "Proprietary"
+language = "rust"
+default = true
+source = "system"
+crate = "native/crates/agency-action"
+
+[requirements]
+ram_mb = 64
+gpu = "none"
+platforms = ["linux-x86_64", "linux-arm64"]

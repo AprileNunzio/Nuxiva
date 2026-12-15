@@ -244,6 +244,11 @@
     "fleet_error_server_rejected": "richiesta rifiutata dal server degli aggiornamenti",
     "fleet_error_release_unsigned": "la nuova versione non è firmata, il nodo non la installa",
     "fleet_error_storage_failed": "impossibile salvare il file di aggiornamento",
-    "fleet_error_with_detail": "{reason} ({detail})"
+    "fleet_error_with_detail": "{reason} ({detail})",
+    "policy_branch": "Canale di aggiornamento",
+    "policy_branch_main": "Stabile (main)",
+    "policy_branch_beta": "Anteprima (beta)",
+    "policy_branch_main_hint": "Versioni ufficiali e verificate (predefinito).",
+    "policy_branch_beta_hint": "Anteprima delle novità in fase di test prima del rilascio ufficiale."
   }
 }

@@ -61,6 +61,12 @@
     "confirm_setup_title": "¿Rehacer la configuración inicial?",
     "confirm_setup_local": "El asistente de configuración vuelve a aparecer en la pantalla de casa: podrás cambiar el nombre del asistente, la voz, el idioma y los servicios. Las personas, los datos y los ajustes se conservan hasta que los cambies.",
     "confirm_setup_remote": "El asistente de configuración vuelve a aparecer en la pantalla de casa: podrás cambiar el nombre del asistente, la voz, el idioma y los servicios. Las personas, los datos y los ajustes se conservan hasta que los cambies.",
-    "title": "Panel del dispositivo"
+    "title": "Panel del dispositivo",
+    "peripherals_label": "Periféricos conectados (USB / Hardware)",
+    "peripherals_scan": "Escanear periféricos",
+    "peripherals_empty": "No se detectaron periféricos USB ni hardware externo en este nodo.",
+    "peripherals_save": "Guardar configuración",
+    "peripherals_saved": "Configuración guardada y sincronizada en la malla.",
+    "peripherals_error": "No se pudo guardar la configuración."
   }
 }

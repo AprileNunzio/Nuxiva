@@ -1,0 +1,20 @@
+[embodiment]
+id = "esp32_voice"
+name = "ESP32 Voice Satellite"
+kind = "satellite"
+
+[mesh]
+tier = 0
+role = "satellite"
+sync_8080 = false
+install_modules = ["nervous_system.mesh.lite", "senses.hearing.wakeword", "action.voice.stream", "devices.drivers.gpio"]
+offload = ["senses.hearing.stt", "mind.reasoning", "mind.memory", "action.voice.tts"]
+scopes = ["audio.capture", "audio.playback", "gpio.status"]
+
+[drivers]
+transports = ["wifi", "bluetooth", "gpio", "i2s"]
+
+[safety]
+estop_required = false
+max_velocity_rad_s = 0.0
+max_torque_nm = 0.0

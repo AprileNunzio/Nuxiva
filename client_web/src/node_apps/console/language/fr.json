@@ -61,6 +61,12 @@
     "confirm_setup_title": "Refaire la configuration initiale ?",
     "confirm_setup_local": "L'assistant de configuration réapparaît sur l'écran de la maison : vous pourrez changer le nom de l'assistant, la voix, la langue et les services. Les personnes, données et réglages restent enregistrés tant que vous ne les modifiez pas.",
     "confirm_setup_remote": "L'assistant de configuration réapparaît sur l'écran de la maison : vous pourrez changer le nom de l'assistant, la voix, la langue et les services. Les personnes, données et réglages restent enregistrés tant que vous ne les modifiez pas.",
-    "title": "Panneau de l’appareil"
+    "title": "Panneau de l’appareil",
+    "peripherals_label": "Périphériques connectés (USB / Matériel)",
+    "peripherals_scan": "Scanner les périphériques",
+    "peripherals_empty": "Aucun périphérique USB ou matériel externe détecté sur ce nœud.",
+    "peripherals_save": "Enregistrer la configuration",
+    "peripherals_saved": "Configuration enregistrée et synchronisée sur le mesh.",
+    "peripherals_error": "Impossible d'enregistrer la configuration."
   }
 }

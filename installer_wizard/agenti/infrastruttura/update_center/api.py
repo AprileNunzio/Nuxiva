@@ -40,6 +40,7 @@ class PolicyRequest(BaseModel):
     sync_nodes: bool
     require_ci: bool
     auto_security: bool = True
+    branch: str = Field(default="main", pattern=r"^(main|beta)$")
 
 
 def _registry():
@@ -142,12 +143,20 @@ async def update_apply(req: ConfirmRequest, user: str = Depends(require_admin)) 
 
 @admin_routes.put("/policy")
 async def update_policy(req: PolicyRequest, user: str = Depends(require_admin)) -> Dict[str, Any]:
+    prev_branch = _policy().branch
     policy = UpdatePolicy(**req.model_dump())
     try:
         write_env(policy_to_env(policy))
     except PolicyError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-    store.event("INFO", f"Politica aggiornamenti modificata da {user}", "updater")
+    store.event("INFO", f"Politica aggiornamenti modificata da {user} (ramo: {policy.branch})", "updater")
+    try:
+        from mesh_provisioner import mesh_ledger
+        mesh_ledger.append_state_change("updater", "SET_POLICY", {**policy.as_dict(), "user": user})
+    except Exception:
+        pass
+    if policy.branch != prev_branch:
+        background(updater.check())
     from agenti.update_center import system_runner
     from health import sh
 

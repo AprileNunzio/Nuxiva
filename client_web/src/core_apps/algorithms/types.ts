@@ -46,3 +46,86 @@ export interface AlgorithmDraft {
   readonly code: string;
   readonly probe: string;
 }
+
+export interface AnatomyDomain {
+  readonly id: string;
+  readonly label_en: string;
+  readonly label_it: string;
+  readonly description_en?: string;
+  readonly description_it?: string;
+}
+
+export interface AnatomyAlgorithm {
+  readonly id: string;
+  readonly name: string;
+  readonly description: string;
+  readonly version: string;
+  readonly slot: string;
+  readonly domain: string;
+  readonly subdomain: string;
+  readonly capability: string;
+  readonly contract: string;
+  readonly author: string;
+  readonly license: string;
+  readonly language: string;
+  readonly is_default: boolean;
+  readonly source: 'system' | 'store' | 'local';
+  readonly requirements: {
+    readonly ram_mb: number;
+    readonly gpu: string;
+    readonly platforms: readonly string[];
+  };
+}
+
+export interface AnatomySlot {
+  readonly slot: string;
+  readonly domain: string;
+  readonly subdomain: string;
+  readonly capability: string;
+  readonly default_algorithm: string;
+  readonly active_algorithm: string;
+  readonly selection_source: 'default' | 'profile' | 'user';
+  readonly is_custom: boolean;
+  readonly algorithms: readonly AnatomyAlgorithm[];
+}
+
+export interface AnatomyProfile {
+  readonly id: string;
+  readonly name: string;
+  readonly name_it: string;
+}
+
+export interface AnatomySnapshot {
+  readonly domains: readonly AnatomyDomain[];
+  readonly slots: readonly AnatomySlot[];
+  readonly profiles: readonly AnatomyProfile[];
+  readonly active_profile: string;
+  readonly counts: {
+    readonly domains: number;
+    readonly slots: number;
+    readonly algorithms: number;
+    readonly store_algorithms: number;
+    readonly custom_selections: number;
+    readonly errors: number;
+  };
+  readonly errors: readonly { readonly path: string; readonly error: string }[];
+}
+
+export interface AnatomyConformanceReport {
+  readonly passed: boolean;
+  readonly slot: string;
+  readonly algorithm_id: string;
+  readonly avg_latency_ms: number;
+}
+
+export interface AnatomyHardwareReport {
+  readonly hardware: {
+    readonly platform: string;
+    readonly cpu_cores: number;
+    readonly ram_gb: number;
+    readonly has_gpu: boolean;
+  };
+  readonly recommended_profile: string;
+}
+
+

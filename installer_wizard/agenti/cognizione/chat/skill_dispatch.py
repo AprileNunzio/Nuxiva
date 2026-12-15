@@ -8,6 +8,7 @@ from agenti.chat.skills.network import network_skill
 from agenti.chat.skills.people import introduce_skill, person_info_skill, vision_skill
 from agenti.chat.skills.place import place_skill
 from agenti.chat.skills.rescue import rescue_skill
+from agenti.chat.skills.robot import robot_skill
 from agenti.chat.skills.system import system_skill, time_skill
 from agenti.chat.skills.voices import voices_skill
 from agenti.chat.skills.weather import weather_skill
@@ -38,6 +39,7 @@ SKILLS = {
     "ask_evidence": lambda text: ask_evidence_skill(text),
     "rescue": lambda text: rescue_skill(),
     "matter": lambda text: matter_skill(),
+    "robot": lambda text: robot_skill(text),
 }
 
 

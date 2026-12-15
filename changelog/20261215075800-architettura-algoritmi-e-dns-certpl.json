@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "date": "2026-12-15",
+  "title": {
+    "it": "Architettura modulare degli algoritmi, pacchetti .nxpkg e filtro DNS CERT Polska",
+    "en": "Modular algorithm architecture, .nxpkg packages, and CERT Polska DNS filter",
+    "fr": "Architecture modulaire d'algorithmes, paquets .nxpkg et filtre DNS CERT Polska",
+    "es": "Arquitectura modular de algoritmos, paquetes .nxpkg y filtro DNS CERT Polska"
+  },
+  "features": [
+    {
+      "it": "Nuova organizzazione anatomica (sensi, mente, riflessi, azione, dispositivi, corpo, habitat, sicurezza) predisposta per PC e robot fisici.",
+      "en": "New anatomical layout (senses, mind, reflexes, action, devices, embodiment, habitat, immune) ready for both PCs and physical robots.",
+      "fr": "Nouvelle organisation anatomique (sens, esprit, réflexes, action, appareils, corps, habitat, sécurité) prête pour PC et robots physiques.",
+      "es": "Nueva organización anatómica (sentidos, mente, reflejos, acción, dispositivos, cuerpo, hábitat, seguridad) preparada para PC y robots físicos."
+    },
+    {
+      "it": "Scanner automatico e selettore su porta 8080 per scegliere, testare e installare pacchetti .nxpkg firmati (con fallback automatico e Auto-Fit hardware).",
+      "en": "Automatic scanner and port 8080 selector to choose, test, and install signed .nxpkg packages (with automatic fallback and hardware Auto-Fit).",
+      "fr": "Scanner automatique et sélecteur sur le port 8080 pour choisir, tester et installer des paquets .nxpkg signés (avec repli automatique et Auto-Fit matériel).",
+      "es": "Escáner automático y selector en el puerto 8080 para elegir, probar e instalar paquetes .nxpkg firmados (con respaldo automático y Auto-Ajuste de hardware)."
+    },
+    {
+      "it": "Descrittore URDF universale per robot fisici con guardia di sicurezza sui giunti e arresto di emergenza (E-Stop) persistente.",
+      "en": "Universal URDF descriptor for physical robots with joint safety limits and persistent emergency stop (E-Stop).",
+      "fr": "Descripteur URDF universel pour robots physiques avec limites de sécurité des articulations et arrêt d'urgence (E-Stop) persistant.",
+      "es": "Descriptor URDF universal para robots físicos con límites de seguridad en articulaciones y parada de emergencia (E-Stop) persistente."
+    },
+    {
+      "it": "In Nuxiva Update puoi scegliere il canale di aggiornamento: main (stabile, predefinito) oppure beta per testare le novità in anteprima.",
+      "en": "In Nuxiva Update you can now choose the update channel: main (stable, default) or beta to test preview releases.",
+      "fr": "Dans Nuxiva Update, vous pouvez choisir le canal de mise à jour : main (stable, par défaut) ou beta pour tester les nouveautés en avant-première.",
+      "es": "En Nuxiva Update ahora puedes elegir el canal de actualización: main (estable, predeterminado) o beta para probar novedades en vista previa."
+    },
+    {
+      "it": "Nuovo motore Rust per dita e mani in senses/vision/gesture/algorithms: cinematica per singolo dito, apprendimento movimenti 3D (DTW), auto-miglioramento e scelta adattiva dell'algoritmo.",
+      "en": "New pure-Rust hand and finger engine in senses/vision/gesture/algorithms: per-finger kinematics, 3D DTW movement learning, online self-improvement, and adaptive algorithm routing.",
+      "fr": "Nouveau moteur Rust mains et doigts dans senses/vision/gesture/algorithms : cinématique par doigt, apprentissage de mouvements 3D (DTW), auto-amélioration et routage adaptatif.",
+      "es": "Nuevo motor Rust para manos y dedos en senses/vision/gesture/algorithms: cinemática por dedo, aprendizaje de movimientos 3D (DTW), automejora y selección adaptativa de algoritmos."
+    },
+    {
+      "it": "Profili universali per ESP32, Smart TV APK, Nest Hub, Raspberry Pi, Smartphone, Robot e PC Brain con sincronizzazione blockchain/mesh di tutte le sezioni 8080 e revoca istantanea nodi.",
+      "en": "Universal device profiles for ESP32, Smart TV APK, Nest Hub, Raspberry Pi, Smartphone, Robot, and PC Brain with hash-chained mesh sync across all port 8080 sections and instant node revocation.",
+      "fr": "Profils universels pour ESP32, Smart TV APK, Nest Hub, Raspberry Pi, Smartphone, Robot et PC Brain avec synchronisation mesh/chaîne de hachage du port 8080 et révocation instantanée.",
+      "es": "Perfiles universales para ESP32, Smart TV APK, Nest Hub, Raspberry Pi, Smartphone, Robot y PC Brain con sincronización mesh/hash-chain del puerto 8080 y revocación instantánea de nodos."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Sostituito il preset DNS URLhaus non più raggiungibile (HTTP 410) con la lista ufficiale anti-phishing v2 di CERT Polska.",
+      "en": "Replaced the discontinued keyless URLhaus DNS preset (HTTP 410) with the official CERT Polska v2 phishing warning list.",
+      "fr": "Remplacement du préréglage DNS URLhaus indisponible (HTTP 410) par la liste officielle anti-phishing v2 du CERT Polska.",
+      "es": "Sustituido el ajuste preestablecido DNS URLhaus discontinuado (HTTP 410) por la lista oficial antiphishing v2 de CERT Polska."
+    }
+  ]
+}

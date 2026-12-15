@@ -1,0 +1,15 @@
+# External habitat device bindings (cameras, microphones, lights, locks).
+# Devices live in devices/; habitat binds them to rooms and spatial poses.
+
+[habitat]
+id = "default_home"
+name = "Home"
+
+# Example external camera binding:
+# [[device]]
+# id = "cam_entrance"
+# class = "cameras"
+# driver = "network/onvif"
+# room = "entrance"
+# owner = "home"
+# pose = [1.2, 0.0, 2.4]

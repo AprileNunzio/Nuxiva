@@ -10,6 +10,8 @@ WINDOW_SPAN_MINUTES = 60
 DEFAULT_WINDOW = "03:00"
 MIN_INTERVAL = 1
 MAX_INTERVAL = 1440
+ALLOWED_BRANCHES = ("main", "beta")
+DEFAULT_BRANCH = "main"
 
 
 class PolicyError(ValueError):
@@ -24,6 +26,7 @@ class UpdatePolicy:
     sync_nodes: bool
     require_ci: bool
     auto_security: bool = True
+    branch: str = DEFAULT_BRANCH
 
     def as_dict(self) -> Dict[str, object]:
         return asdict(self)
@@ -42,6 +45,11 @@ def _interval(value: str) -> int:
         return 5
 
 
+def _branch(value: str) -> str:
+    cleaned = value.strip().lower()
+    return cleaned if cleaned in ALLOWED_BRANCHES else DEFAULT_BRANCH
+
+
 def load_policy(reader: Callable[[str, str], str]) -> UpdatePolicy:
     window = window_value(reader("NUXIVA_UPDATE_WINDOW", DEFAULT_WINDOW))
     return UpdatePolicy(
@@ -51,6 +59,7 @@ def load_policy(reader: Callable[[str, str], str]) -> UpdatePolicy:
         sync_nodes=_flag(reader("NUXIVA_UPDATE_SYNC_NODES", "1"), True),
         require_ci=_flag(reader("NUXIVA_UPDATE_REQUIRE_CI", "1"), True),
         auto_security=_flag(reader("NUXIVA_AUTO_SECURITY_UPDATES", "1"), True),
+        branch=_branch(reader("NUXIVA_UPDATE_BRANCH", DEFAULT_BRANCH)),
     )
 
 
@@ -59,6 +68,8 @@ def policy_to_env(policy: UpdatePolicy) -> Dict[str, str]:
         raise PolicyError("invalid_window")
     if not MIN_INTERVAL <= policy.interval_minutes <= MAX_INTERVAL:
         raise PolicyError("invalid_interval")
+    if policy.branch not in ALLOWED_BRANCHES:
+        raise PolicyError("invalid_branch")
     return {
         "NUXIVA_AUTO_UPDATE": "1" if policy.auto_update else "0",
         "NUXIVA_UPDATE_WINDOW": policy.window or "off",
@@ -66,6 +77,7 @@ def policy_to_env(policy: UpdatePolicy) -> Dict[str, str]:
         "NUXIVA_UPDATE_SYNC_NODES": "1" if policy.sync_nodes else "0",
         "NUXIVA_UPDATE_REQUIRE_CI": "1" if policy.require_ci else "0",
         "NUXIVA_AUTO_SECURITY_UPDATES": "1" if policy.auto_security else "0",
+        "NUXIVA_UPDATE_BRANCH": policy.branch,
     }
 
 

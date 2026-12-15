@@ -1,0 +1,28 @@
+[algorithm]
+id = "nuxiva_hand_intelligence"
+name = "Nuxiva Hand & Finger Intelligence (Rust)"
+description = "Per-finger 3D kinematics, few-shot DTW movement imitation learning, online self-improvement, and adaptive per-hand algorithm router in pure safe Rust."
+version = "5.8.29"
+slot = "senses.vision.gesture"
+contract = "senses.vision.gesture@1"
+author = "Nuxiva"
+license = "Proprietary"
+language = "rust"
+default = false
+source = "system"
+crate = "senses/vision/gesture/algorithms/nuxiva_hand_intelligence"
+
+[permissions]
+reads = ["senses.vision.gesture.input"]
+writes = ["senses.vision.gesture.output"]
+network = false
+filesystem = "none"
+actuators = false
+
+[requirements]
+ram_mb = 32
+gpu = "none"
+platforms = ["linux-x86_64", "linux-arm64"]
+
+[metrics]
+latency_ms = 1

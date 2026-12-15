@@ -1,0 +1,122 @@
+<?xml version="1.0"?>
+<robot name="nuxiva_humanoid_template">
+  <!-- Core body links -->
+  <link name="base_link"/>
+  <link name="torso_link"/>
+  <link name="head_link"/>
+
+  <!-- Left arm chain -->
+  <link name="left_upper_arm_link"/>
+  <link name="left_forearm_link"/>
+  <link name="left_hand_link"/>
+
+  <!-- Right arm chain -->
+  <link name="right_upper_arm_link"/>
+  <link name="right_forearm_link"/>
+  <link name="right_hand_link"/>
+
+  <!-- Left leg chain -->
+  <link name="left_thigh_link"/>
+  <link name="left_shin_link"/>
+  <link name="left_foot_link"/>
+
+  <!-- Right leg chain -->
+  <link name="right_thigh_link"/>
+  <link name="right_shin_link"/>
+  <link name="right_foot_link"/>
+
+  <!-- Torso & Head -->
+  <joint name="waist_yaw" type="revolute">
+    <parent link="base_link"/>
+    <child link="torso_link"/>
+    <limit lower="-1.05" upper="1.05" effort="40.0" velocity="1.2"/>
+  </joint>
+
+  <joint name="head_pan" type="revolute">
+    <parent link="torso_link"/>
+    <child link="head_link"/>
+    <limit lower="-1.57" upper="1.57" effort="5.0" velocity="2.0"/>
+  </joint>
+
+  <joint name="head_tilt" type="revolute">
+    <parent link="torso_link"/>
+    <child link="head_link"/>
+    <limit lower="-0.70" upper="0.70" effort="5.0" velocity="1.8"/>
+  </joint>
+
+  <!-- Left Arm: shoulder, elbow, wrist/gripper -->
+  <joint name="left_arm_shoulder" type="revolute">
+    <parent link="torso_link"/>
+    <child link="left_upper_arm_link"/>
+    <limit lower="-1.57" upper="2.35" effort="25.0" velocity="1.5"/>
+  </joint>
+
+  <joint name="left_arm_elbow" type="revolute">
+    <parent link="left_upper_arm_link"/>
+    <child link="left_forearm_link"/>
+    <limit lower="0.0" upper="2.20" effort="18.0" velocity="1.8"/>
+  </joint>
+
+  <joint name="left_gripper" type="prismatic">
+    <parent link="left_forearm_link"/>
+    <child link="left_hand_link"/>
+    <limit lower="0.0" upper="0.08" effort="12.0" velocity="0.25"/>
+  </joint>
+
+  <!-- Right Arm: shoulder, elbow, wrist/gripper -->
+  <joint name="right_arm_shoulder" type="revolute">
+    <parent link="torso_link"/>
+    <child link="right_upper_arm_link"/>
+    <limit lower="-1.57" upper="2.35" effort="25.0" velocity="1.5"/>
+  </joint>
+
+  <joint name="right_arm_elbow" type="revolute">
+    <parent link="right_upper_arm_link"/>
+    <child link="right_forearm_link"/>
+    <limit lower="0.0" upper="2.20" effort="18.0" velocity="1.8"/>
+  </joint>
+
+  <joint name="right_gripper" type="prismatic">
+    <parent link="right_forearm_link"/>
+    <child link="right_hand_link"/>
+    <limit lower="0.0" upper="0.08" effort="12.0" velocity="0.25"/>
+  </joint>
+
+  <!-- Left Leg: hip, knee, ankle -->
+  <joint name="left_leg_hip" type="revolute">
+    <parent link="base_link"/>
+    <child link="left_thigh_link"/>
+    <limit lower="-0.85" upper="1.57" effort="80.0" velocity="1.4"/>
+  </joint>
+
+  <joint name="left_leg_knee" type="revolute">
+    <parent link="left_thigh_link"/>
+    <child link="left_shin_link"/>
+    <limit lower="0.0" upper="2.10" effort="80.0" velocity="1.5"/>
+  </joint>
+
+  <joint name="left_leg_ankle" type="revolute">
+    <parent link="left_shin_link"/>
+    <child link="left_foot_link"/>
+    <limit lower="-0.60" upper="0.60" effort="45.0" velocity="1.2"/>
+  </joint>
+
+  <!-- Right Leg: hip, knee, ankle -->
+  <joint name="right_leg_hip" type="revolute">
+    <parent link="base_link"/>
+    <child link="right_thigh_link"/>
+    <limit lower="-0.85" upper="1.57" effort="80.0" velocity="1.4"/>
+  </joint>
+
+  <joint name="right_leg_knee" type="revolute">
+    <parent link="right_thigh_link"/>
+    <child link="right_shin_link"/>
+    <limit lower="0.0" upper="2.10" effort="80.0" velocity="1.5"/>
+  </joint>
+
+  <joint name="right_leg_ankle" type="revolute">
+    <parent link="right_shin_link"/>
+    <child link="right_foot_link"/>
+    <limit lower="-0.60" upper="0.60" effort="45.0" velocity="1.2"/>
+  </joint>
+</robot>
