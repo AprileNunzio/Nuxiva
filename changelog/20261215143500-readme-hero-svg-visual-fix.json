@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-15",
+  "title": {
+    "it": "Fix grafico dei 4 README (rendering Markdown badge/link) e pillola hero SVG",
+    "en": "Fix visual rendering of all 4 READMEs (Markdown badges/links) and hero SVG pill width",
+    "fr": "Correction du rendu graphique des 4 README (badges/liens Markdown) et du bandeau SVG",
+    "es": "Corrección gráfica de los 4 README (badges/enlaces Markdown) y ancho del banner SVG"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Ripristinate le righe vuote attorno ai tag <br> dentro <div align=\"center\"> in README.md, README_IT.md, README_FR.md e README_ES.md così GitHub renderizza correttamente badge, selettore lingua e link di navigazione.",
+      "en": "Restored blank lines around <br> tags inside <div align=\"center\"> across README.md, README_IT.md, README_FR.md, and README_ES.md so GitHub renders badges, language switcher, and navigation links properly.",
+      "fr": "Restauration des lignes vides autour des balises <br> dans <div align=\"center\"> des 4 README afin que GitHub affiche correctement les badges et liens.",
+      "es": "Restauradas las líneas en blanco alrededor de las etiquetas <br> dentro de <div align=\"center\"> en los 4 README para que GitHub renderice correctamente badges y enlaces."
+    },
+    {
+      "it": "Allargata la pillola superiore del banner .github/readme/nuxiva-hero.svg (da 440 a 548 px) e uniformata la definizione di Nuxiva in tutti e 4 i README.",
+      "en": "Widened the top badge pill in .github/readme/nuxiva-hero.svg (440 to 548 px) and aligned the Nuxiva tagline across all 4 READMEs.",
+      "fr": "Élargissement du bandeau supérieur dans .github/readme/nuxiva-hero.svg (440 à 548 px) et harmonisation de la définition de Nuxiva dans les 4 README.",
+      "es": "Ampliada la píldora superior del banner .github/readme/nuxiva-hero.svg (de 440 a 548 px) y unificada la definición de Nuxiva en los 4 README."
+    }
+  ]
+}
