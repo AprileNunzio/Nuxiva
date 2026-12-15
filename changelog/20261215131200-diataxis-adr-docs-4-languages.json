@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "date": "2026-12-15",
+  "title": {
+    "it": "Documentazione framework robotico Diátaxis + ADR completa in 4 lingue (EN, IT, FR, ES)",
+    "en": "Complete 4-language Diátaxis + ADR robotics framework documentation (EN, IT, FR, ES)",
+    "fr": "Documentation complète du framework robotique Diátaxis + ADR en 4 langues (EN, IT, FR, ES)",
+    "es": "Documentación completa del framework robótico Diátaxis + ADR en 4 idiomas (EN, IT, FR, ES)"
+  },
+  "features": [
+    {
+      "it": "Riorganizzata integralmente la directory docs/ secondo lo standard internazionale Diátaxis + ADR (tutorials, guides, concepts, reference, adr) in 4 lingue simmetriche (🇬🇧 English, 🇮🇹 Italiano, 🇫🇷 Français, 🇪🇸 Español) con spiegazione a 3 livelli (semplice, guida pratica, specifica scientifica).",
+      "en": "Reorganized docs/ using the international Diátaxis + ADR standard (tutorials, guides, concepts, reference, adr) across 4 symmetric languages (🇬🇧 English, 🇮🇹 Italiano, 🇫🇷 Français, 🇪🇸 Español) with 3 progressive depth layers (simple, practical, scientific).",
+      "fr": "Réorganisation complète de docs/ selon le standard Diátaxis + ADR (tutorials, guides, concepts, reference, adr) en 4 langues symétriques (🇬🇧, 🇮🇹, 🇫🇷, 🇪🇸) avec 3 niveaux progressifs (simple, pratique, scientifique).",
+      "es": "Reorganización completa de docs/ con el estándar Diátaxis + ADR (tutorials, guides, concepts, reference, adr) en 4 idiomas simétricos (🇬🇧, 🇮🇹, 🇫🇷, 🇪🇸) con 3 niveles progresivos (sencillo, práctico, científico)."
+    },
+    {
+      "it": "Aggiunto validatore automatico scripts/ci/docs_symmetry.py per verificare la parità 100% fra le 4 lingue, i selettori lingua e l'assenza di link rotti.",
+      "en": "Added automated scripts/ci/docs_symmetry.py validator enforcing 100% 4-language parity, language switchers, and zero broken links.",
+      "fr": "Ajout du validateur automatique scripts/ci/docs_symmetry.py vérifiant la parité des 4 langues et l'absence de liens cassés.",
+      "es": "Añadido validador automático scripts/ci/docs_symmetry.py que garantiza paridad total en los 4 idiomas y cero enlaces rotos."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Rimossa la directory docs/ da .gitignore e aggiornati i link nei README multilingua (EN, IT, FR, ES) e in installer_wizard/MCP.md.",
+      "en": "Removed docs/ from .gitignore and updated links across all 4-language READMEs and installer_wizard/MCP.md.",
+      "fr": "Suppression de docs/ de .gitignore et mise à jour des liens dans les README multilingues et installer_wizard/MCP.md.",
+      "es": "Eliminado docs/ de .gitignore y actualizados los enlaces en los README multilingües y en installer_wizard/MCP.md."
+    }
+  ]
+}

@@ -161,7 +161,7 @@ Integración con Home Assistant (habitaciones, plantas, dispositivos, presencia)
 Perfiles por persona con datos privados que solo se muestran a la persona reconocida, reconocimiento facial local, gestión de cámaras con vista en directo y sensores por cámara, asistente guiado para cámaras (basta con dirección, usuario y contraseña, los flujos se detectan solos), NVR con motor de grabación en Rust, cifrado en reposo, grabación por evento, detectores por cámara y diario de escena consultable en lenguaje natural, control mediante gestos de las manos, explorador de red, cortafuegos alimentado por análisis nativo de paquetes, gestión de VPN multiprotocolo, caja fuerte cifrada, copias de seguridad verificables y restablecimiento de fábrica protegido. Un filtro DNS privado (`dns-shield`) bloquea publicidad, rastreadores, phishing y dominios que difunden virus para todos los dispositivos de la red.
 
 ### Conectores para programas profesionales
-Nuxiva maneja los programas instalados en el ordenador mediante `nuxiva-app-bridge`: Godot, Unity, Unreal Engine, Blender, AutoCAD, ArchiCAD, FreeCAD, Krita y FFmpeg. El modelo nunca escribe código ejecutable: envía descripciones JSON validadas en Rust, los programas solo arrancan desde carpetas autorizadas por el administrador, con entorno limpio, tiempo máximo y sin shell. Si un conector falta o falla, los demás siguen funcionando. Detalles en [docs/connettori-software.md](docs/connettori-software.md).
+Nuxiva maneja los programas instalados en el ordenador mediante `nuxiva-app-bridge`: Godot, Unity, Unreal Engine, Blender, AutoCAD, ArchiCAD, FreeCAD, Krita y FFmpeg. El modelo nunca escribe código ejecutable: envía descripciones JSON validadas en Rust, los programas solo arrancan desde carpetas autorizadas por el administrador, con entorno limpio, tiempo máximo y sin shell. Si un conector falta o falla, los demás siguen funcionando. Detalles en [docs/es/reference/mcp-webos-and-ci.md](docs/es/reference/mcp-webos-and-ci.md).
 
 ### Asistente autónomo
 Nuxiva funciona como un asistente totalmente autónomo: los trabajos largos se siguen en el registro de tareas y se entregan con vista previa al terminar, incluso tras un reinicio. Las automatizaciones son de tres tipos, fijas (del sistema, no eliminables), del usuario y temporales, y un custodio apaga cualquier automatización que falle tres veces seguidas. Las herramientas se cargan bajo demanda, así que el modelo solo ve los esquemas que necesita. Todo lo que sale de casa, como una publicación o un correo, espera en una cola de aprobación hasta que una persona lo confirme.
@@ -289,7 +289,7 @@ flowchart LR
 | Autorización | Confirmaciones obligatorias para las acciones de riesgo, biometría de voz opcional, visibilidad por persona de los datos privados |
 | Ejecución de código | El código generado solo se ejecuta dentro del sandbox broker, sin red ni acceso al host por defecto, opcionalmente con gVisor o en micro-VM Firecracker |
 | Red | Tráfico saliente de la sandbox a través del proxy Rust (solo hosts permitidos, direcciones privadas y de loopback rechazadas); análisis nativo de paquetes para el cortafuegos; reglas del cortafuegos probadas con `nftables` real en la CI |
-| Puertos y TLS | Aplicación pública solo en 80 y 443; escritorio de administración, API REST y servidor MCP solo en 8080, siempre con HTTPS automático (autoridad local, TLS 1.2/1.3, ECDHE con AES-GCM o ChaCha20-Poly1305, HSTS); el cortafuegos base abre 8080 solo a redes privadas y VPN. Ver [docs/porte-e-https.md](docs/porte-e-https.md) |
+| Puertos y TLS | Aplicación pública solo en 80 y 443; escritorio de administración, API REST y servidor MCP solo en 8080, siempre con HTTPS automático (autoridad local, TLS 1.2/1.3, ECDHE con AES-GCM o ChaCha20-Poly1305, HSTS); el cortafuegos base abre 8080 solo a redes privadas y VPN. Ver [docs/es/reference/hardware-and-ports.md](docs/es/reference/hardware-and-ports.md) |
 | Secretos | Credenciales de la nube en una caja fuerte cifrada en `/etc/nuxiva/`; secretos borrados de la memoria en el código nativo |
 | Servicios | Los servicios aislados (Core, agencia, netguard) se ejecutan con usuarios dedicados o dinámicos, `NoNewPrivileges`, capacidades restringidas y refuerzo `ProtectSystem` |
 | Actualizaciones | Solo se instalan revisiones cuyas comprobaciones de CI han sido satisfactorias; las revisiones que fallan se revierten automáticamente |
@@ -313,7 +313,7 @@ Las vulnerabilidades deben comunicarse de forma privada como se describe en [SEC
 | GPU | No necesaria (modelos CPU cuantizados) | NVIDIA con 8 GB+ de VRAM |
 | Periféricos | Ninguno (headless) | Micrófono, altavoces, webcam, pantalla |
 
-Las máquinas más pequeñas pueden usar un nodo Ollama remoto o modelos en la nube. En Windows, usa WSL2 o el script experimental `install.ps1`. La matriz de compatibilidad de hardware y rendimiento de la comunidad está disponible en [docs/HARDWARE_COMPATIBILITY.md](docs/HARDWARE_COMPATIBILITY.md).
+Las máquinas más pequeñas pueden usar un nodo Ollama remoto o modelos en la nube. En Windows, usa WSL2 o el script experimental `install.ps1`. La matriz de compatibilidad de hardware y rendimiento de la comunidad está disponible en [docs/es/reference/hardware-and-ports.md](docs/es/reference/hardware-and-ports.md).
 
 ### Instalación con un solo comando
 

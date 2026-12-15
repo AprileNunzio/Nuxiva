@@ -65,7 +65,6 @@ CLAUDE.md
 AGENTS.md
 GEMINI.md
 CHATGPT.md
-docs/
 screenshots*/
 *.pem
 *.key
