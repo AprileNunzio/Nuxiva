@@ -5,6 +5,7 @@ import time
 
 import barge
 import duplex
+import live_sound
 
 log = logging.getLogger("nuxiva.ear.duplex_link")
 MODES = ("legacy", "rust")
@@ -105,6 +106,9 @@ class DuplexLink:
             if changed:
                 await service.broadcast(type="duplex", **changed)
             return False
+        if kind == "playback_ref":
+            live_sound.reference.push_message(msg)
+            return True
         if kind != "cut":
             return False
         service.nuxiva_speaking = False

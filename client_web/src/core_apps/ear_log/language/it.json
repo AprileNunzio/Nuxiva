@@ -131,6 +131,26 @@
     "syn_add_edge": "Aggiungi sinapsi",
     "syn_boost": "Rafforza collegamento",
     "syn_weaken": "Indebolisci collegamento",
-    "syn_remove": "Rimuovi collegamento"
+    "syn_remove": "Rimuovi collegamento",
+    "amb_title": "Bus audio ambientale",
+    "amb_subtitle": "Tracce live di parlato, media e ambiente con cancellazione d'eco e apprendimento della direzione",
+    "amb_offline": "Nessun dato live: il servizio dell'ascolto non ha ancora pubblicato l'audio ambientale",
+    "amb_windows": "Finestre analizzate",
+    "amb_latency": "Latenza (ms)",
+    "amb_events": "Eventi segnalati",
+    "amb_suppressed": "Scartati come media",
+    "amb_overruns": "Finestre saltate",
+    "amb_stem_speech": "Parlato",
+    "amb_stem_media": "Media",
+    "amb_stem_ambient": "Ambiente",
+    "amb_scene": "Scena",
+    "amb_direction": "Direzione",
+    "amb_echo": "Eco rimosso (dB)",
+    "amb_reference": "Riferimento di riproduzione",
+    "amb_reference_on": "Attivo",
+    "amb_reference_off": "Non ricevuto",
+    "amb_static_sources": "Sorgenti fisse apprese",
+    "amb_last_event": "Ultimo evento",
+    "amb_none": "Nessuno"
   }
 }

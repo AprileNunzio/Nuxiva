@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "date": "2026-12-14",
+  "title": {
+    "it": "Ascolto ambientale in tempo reale: eco, direzione, tracce morbide e pannello 8080",
+    "en": "Live ambient listening: echo cancellation, direction, soft stems and 8080 panel",
+    "fr": "Écoute ambiante en temps réel : annulation d'écho, direction, pistes souples et panneau 8080",
+    "es": "Escucha ambiental en tiempo real: cancelación de eco, dirección, pistas suaves y panel 8080"
+  },
+  "features": [
+    {
+      "it": "Il bus audio è collegato al flusso live dell'ascolto: finestre da 0,5 s elaborate fuori dal ciclo principale, con eventi ambientali annunciati una sola volta e stato pubblicato per la console.",
+      "en": "The audio bus is wired into the live listening stream: 0.5 s windows processed off the main loop, ambient events announced once and status published for the console.",
+      "fr": "Le bus audio est relié au flux d'écoute en direct : fenêtres de 0,5 s traitées hors de la boucle principale, événements ambiants annoncés une seule fois et état publié pour la console.",
+      "es": "El bus de audio está conectado al flujo de escucha en vivo: ventanas de 0,5 s procesadas fuera del bucle principal, eventos ambientales anunciados una sola vez y estado publicado para la consola."
+    },
+    {
+      "it": "Cancellazione d'eco con il segnale di riproduzione di Nuxiva come riferimento e tracce separate con maschere morbide (parlato, media, ambiente) che sommate restituiscono l'audio originale.",
+      "en": "Echo cancellation using Nuxiva's own playback as reference, and soft-mask stems (speech, media, ambient) that sum back to the original audio.",
+      "fr": "Annulation d'écho avec la lecture de Nuxiva comme référence et pistes à masques souples (parole, médias, ambiance) dont la somme restitue l'audio d'origine.",
+      "es": "Cancelación de eco con la reproducción de Nuxiva como referencia y pistas con máscaras suaves (voz, medios, ambiente) que sumadas devuelven el audio original."
+    },
+    {
+      "it": "Direzione di arrivo (GCC-PHAT) con apprendimento delle sorgenti fisse come la TV, embedding acustico condiviso con classificazione di scena e testa opzionale ONNX per eventi sonori.",
+      "en": "Direction of arrival (GCC-PHAT) with learning of fixed sources such as the TV, a shared acoustic embedding with scene classification and an optional ONNX head for sound events.",
+      "fr": "Direction d'arrivée (GCC-PHAT) avec apprentissage des sources fixes comme la télévision, embedding acoustique partagé avec classification de scène et tête ONNX optionnelle pour les événements sonores.",
+      "es": "Dirección de llegada (GCC-PHAT) con aprendizaje de fuentes fijas como la TV, embedding acústico compartido con clasificación de escena y cabeza ONNX opcional para eventos sonoros."
+    },
+    {
+      "it": "Nuovo pannello nella console 8080 con tracce, eco, direzione, scena ed eventi, in quattro lingue.",
+      "en": "New panel in the 8080 console showing stems, echo, direction, scene and events, in four languages.",
+      "fr": "Nouveau panneau dans la console 8080 affichant pistes, écho, direction, scène et événements, en quatre langues.",
+      "es": "Nuevo panel en la consola 8080 con pistas, eco, dirección, escena y eventos, en cuatro idiomas."
+    }
+  ]
+}

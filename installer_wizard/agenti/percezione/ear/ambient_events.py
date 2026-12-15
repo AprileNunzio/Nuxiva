@@ -38,6 +38,9 @@ class AmbientAcousticClassifier:
                 self._sess = None
                 return None
 
+    def session(self):
+        return self._load()
+
     @property
     def onnx_ready(self) -> bool:
         return self._load() is not None

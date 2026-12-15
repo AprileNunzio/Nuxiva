@@ -131,6 +131,26 @@
     "syn_add_edge": "Add synapse",
     "syn_boost": "Reinforce link",
     "syn_weaken": "Weaken link",
-    "syn_remove": "Remove link"
+    "syn_remove": "Remove link",
+    "amb_title": "Ambient audio bus",
+    "amb_subtitle": "Live speech, media and ambient stems with echo cancellation and direction learning",
+    "amb_offline": "No live data: the ear service has not published ambient audio yet",
+    "amb_windows": "Windows analysed",
+    "amb_latency": "Latency (ms)",
+    "amb_events": "Events announced",
+    "amb_suppressed": "Suppressed as media",
+    "amb_overruns": "Skipped windows",
+    "amb_stem_speech": "Speech",
+    "amb_stem_media": "Media",
+    "amb_stem_ambient": "Ambient",
+    "amb_scene": "Scene",
+    "amb_direction": "Direction",
+    "amb_echo": "Echo removed (dB)",
+    "amb_reference": "Playback reference",
+    "amb_reference_on": "Active",
+    "amb_reference_off": "Not received",
+    "amb_static_sources": "Learned fixed sources",
+    "amb_last_event": "Last event",
+    "amb_none": "None"
   }
 }

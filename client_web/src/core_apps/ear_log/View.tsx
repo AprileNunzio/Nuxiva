@@ -22,6 +22,7 @@ import {
 import { DeepReviewPanel } from './components/DeepReviewPanel';
 import { EnterpriseTelemetryPanel } from './components/EnterpriseTelemetryPanel';
 import { SynapsePanel } from './components/SynapsePanel';
+import { AmbientBusPanel } from './components/AmbientBusPanel';
 import { EntryCard } from './components/EntryCard';
 import { Filters } from './components/Filters';
 import { GuidedEnrollmentPanel } from './components/GuidedEnrollmentPanel';
@@ -168,6 +169,7 @@ export const View: React.FC = () => {
           ) : null}
         </Panel>
         <SynapsePanel t={t} />
+        <AmbientBusPanel t={t} />
       </div>
     </AppFrame>
   );

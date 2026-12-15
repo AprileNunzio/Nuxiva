@@ -131,6 +131,26 @@
     "syn_add_edge": "Añadir sinapsis",
     "syn_boost": "Reforzar enlace",
     "syn_weaken": "Debilitar enlace",
-    "syn_remove": "Eliminar enlace"
+    "syn_remove": "Eliminar enlace",
+    "amb_title": "Bus de audio ambiental",
+    "amb_subtitle": "Pistas en vivo de voz, medios y ambiente con cancelación de eco y aprendizaje de dirección",
+    "amb_offline": "Sin datos en vivo: el servicio de escucha aún no ha publicado audio ambiental",
+    "amb_windows": "Ventanas analizadas",
+    "amb_latency": "Latencia (ms)",
+    "amb_events": "Eventos notificados",
+    "amb_suppressed": "Descartados como medios",
+    "amb_overruns": "Ventanas omitidas",
+    "amb_stem_speech": "Voz",
+    "amb_stem_media": "Medios",
+    "amb_stem_ambient": "Ambiente",
+    "amb_scene": "Escena",
+    "amb_direction": "Dirección",
+    "amb_echo": "Eco eliminado (dB)",
+    "amb_reference": "Referencia de reproducción",
+    "amb_reference_on": "Activa",
+    "amb_reference_off": "No recibida",
+    "amb_static_sources": "Fuentes fijas aprendidas",
+    "amb_last_event": "Último evento",
+    "amb_none": "Ninguno"
   }
 }

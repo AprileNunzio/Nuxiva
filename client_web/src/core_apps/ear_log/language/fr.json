@@ -131,6 +131,26 @@
     "syn_add_edge": "Ajouter une synapse",
     "syn_boost": "Renforcer le lien",
     "syn_weaken": "Affaiblir le lien",
-    "syn_remove": "Supprimer le lien"
+    "syn_remove": "Supprimer le lien",
+    "amb_title": "Bus audio ambiant",
+    "amb_subtitle": "Pistes en direct de parole, médias et ambiance avec annulation d'écho et apprentissage de la direction",
+    "amb_offline": "Aucune donnée en direct : le service d'écoute n'a pas encore publié d'audio ambiant",
+    "amb_windows": "Fenêtres analysées",
+    "amb_latency": "Latence (ms)",
+    "amb_events": "Événements signalés",
+    "amb_suppressed": "Écartés comme médias",
+    "amb_overruns": "Fenêtres ignorées",
+    "amb_stem_speech": "Parole",
+    "amb_stem_media": "Médias",
+    "amb_stem_ambient": "Ambiance",
+    "amb_scene": "Scène",
+    "amb_direction": "Direction",
+    "amb_echo": "Écho supprimé (dB)",
+    "amb_reference": "Référence de lecture",
+    "amb_reference_on": "Active",
+    "amb_reference_off": "Non reçue",
+    "amb_static_sources": "Sources fixes apprises",
+    "amb_last_event": "Dernier événement",
+    "amb_none": "Aucun"
   }
 }

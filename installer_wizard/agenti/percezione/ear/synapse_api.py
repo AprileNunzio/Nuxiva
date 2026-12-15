@@ -2,7 +2,10 @@ from __future__ import annotations
 
 from fastapi import APIRouter, HTTPException, Request
 
+import json
+
 from access import require_admin
+from config import STATE_DIR
 
 routes = APIRouter()
 
@@ -13,6 +16,19 @@ async def get_synapse_snapshot(request: Request):
     from agenti.ear import synapse_engine
 
     return synapse_engine.synapse_hub.snapshot()
+
+
+@routes.get("/api/ear/synapse/live")
+async def get_live_ambient(request: Request):
+    require_admin(request)
+    try:
+        link = json.loads((STATE_DIR / "ear_link.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"available": False}
+    ambient = link.get("ambient")
+    if not isinstance(ambient, dict):
+        return {"available": False}
+    return {"available": True, "at": link.get("at"), **ambient}
 
 
 @routes.post("/api/ear/synapse/evaluate")

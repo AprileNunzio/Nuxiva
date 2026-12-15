@@ -15,6 +15,7 @@ for noisy in ("websockets", "faster_whisper"):
 
 import earconf
 import enhance
+import live_sound
 import capture
 import consensus
 import endpoint
@@ -163,7 +164,7 @@ class Session(AttestMixin):
 
     async def _frame(self, frame: np.ndarray) -> None:
         now = time.time()
-        frame = enhance.stream_frame(frame, self.mode == "listening" or self.noise > 0.015)
+        frame = enhance.stream_frame(raw_frame := frame, self.mode == "listening" or self.noise > 0.015)
         rms = float(np.sqrt(np.mean(frame * frame)) + 1e-9)
         leveled = self.autolevel.apply(frame, rms, self.noise)
         advice = self.autolevel.take_advice()
@@ -173,8 +174,7 @@ class Session(AttestMixin):
         heard = self.scene.hear(frame, rms, self.noise, self.music.playing)
         if heard.music:
             self.bed_seen = now
-        for event in self.danger.frame(frame, heard.music or self.music.playing, self.nuxiva_speaking):
-            await self.broadcast(type="danger", source="sound", **event)
+        await live_sound.frame_events(self, raw_frame, frame, heard.music or self.music.playing, now)
         self.music.feed(frame, rms, self.noise, self.mode == "idle" and not self.nuxiva_speaking, now,
                         heard.music if self.scene.native else None)
         voiced = heard.voiced
