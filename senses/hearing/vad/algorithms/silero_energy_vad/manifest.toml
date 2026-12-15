@@ -1,0 +1,22 @@
+[algorithm]
+id = "silero_energy_vad"
+name = "Silero + Energy VAD (Low Power)"
+description = "Ultra-lightweight acoustic VAD and fixed silence endpointing for low-power edge devices."
+version = "5.8.31"
+slot = "senses.hearing.vad"
+contract = "senses.hearing.vad@1"
+author = "Nuxiva"
+license = "MIT"
+language = "rust"
+default = false
+source = "system"
+crate = "native/crates/ear-core"
+entrypoint = "algo.py:run"
+
+[requirements]
+ram_mb = 16
+gpu = "none"
+platforms = ["linux-x86_64", "linux-arm64"]
+
+[metrics]
+latency_ms = 2

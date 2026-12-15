@@ -1,0 +1,22 @@
+[algorithm]
+id = "faster_whisper_batch"
+name = "Faster-Whisper Classic (Utterance Batch)"
+description = "Classic utterance-based offline Faster-Whisper transcription with lowest idle CPU usage."
+version = "5.8.31"
+slot = "senses.hearing.stt"
+contract = "senses.hearing.stt@1"
+author = "Nuxiva"
+license = "MIT"
+language = "python"
+default = false
+source = "system"
+module = "installer_wizard/agenti/percezione/ear/stt.py"
+entrypoint = "algo.py:run"
+
+[requirements]
+ram_mb = 384
+gpu = "optional"
+platforms = ["linux-x86_64", "linux-arm64"]
+
+[metrics]
+latency_ms = 420

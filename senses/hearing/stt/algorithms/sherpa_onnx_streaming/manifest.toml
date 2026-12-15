@@ -1,0 +1,21 @@
+[algorithm]
+id = "sherpa_onnx_streaming"
+name = "Sherpa-ONNX Streaming Transducer"
+description = "Ultra-low-latency native streaming ASR for CPU and ARM64 edge devices (Raspberry Pi, mini-PC)."
+version = "5.8.31"
+slot = "senses.hearing.stt"
+contract = "senses.hearing.stt@1"
+author = "Nuxiva"
+license = "Apache-2.0"
+language = "python"
+default = false
+source = "system"
+entrypoint = "algo.py:run"
+
+[requirements]
+ram_mb = 256
+gpu = "none"
+platforms = ["linux-x86_64", "linux-arm64"]
+
+[metrics]
+latency_ms = 90

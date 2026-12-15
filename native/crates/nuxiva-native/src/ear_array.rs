@@ -102,7 +102,7 @@ pub struct RustEndpointer {
 #[pymethods]
 impl RustEndpointer {
     #[new]
-    #[pyo3(signature = (end_silence=0.65, wake_hold=1.4, wake_tail=0.45, max_utterance=14.0))]
+    #[pyo3(signature = (end_silence=0.65, wake_hold=2.2, wake_tail=1.15, max_utterance=45.0))]
     fn new(end_silence: f64, wake_hold: f64, wake_tail: f64, max_utterance: f64) -> Self {
         Self {
             inner: Mutex::new(Endpointer::new(EndpointConfig {

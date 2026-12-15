@@ -13,40 +13,33 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [nuxiva.ear] %(level
 for noisy in ("websockets", "faster_whisper"):
     logging.getLogger(noisy).setLevel(logging.WARNING)
 
-import earconf
-import enhance
-import live_sound
-import capture
-import consensus
-import endpoint
-import feedback
-import stt
-from broadcast import SESSIONS, broadcast_event, park_hidden, send_event
-from display_connection import handle_display
+import addressee, av_fusion, capture, consensus, earconf, endpoint, enhance, feedback, live_sound, live_stream, stt
+from attest_mixin import AttestMixin
+from autolevel import AutoLevel
 from barge_gate import observe as gate_observe
-from duplex_link import link as duplex_link
-from enrollment import enroll_sample
-from ingress import RealtimeInput
-from learner import learner
-from music import MusicTap
-from scene import SoundScene
+from broadcast import SESSIONS, broadcast_event, park_hidden, send_event
 from danger import CONTROLS as RESCUE_CONTROLS, DangerEar, rescue_control
 from defense_view import CONTROLS as DEFENSE_CONTROLS, defense_control
-from attest_mixin import AttestMixin
-from speakers import SpeakerContext
+from display_connection import handle_display
+from duplex_link import link as duplex_link
+from enrollment import enroll_sample
+from host_mic import HostMicCapture
+from ingress import RealtimeInput
+from keepalive import supervise
+from learner import learner
+from link_state import LINK, note_error, save_link
 from livecap import LiveCaptions
 from livegov import LiveGovernor
-from recorder import Recorder, write_chunk
-from raw_dictation import transcribe_raw
-from stopwatch import Stopwatch
+from music import MusicTap
 from nvr_scribe import NvrScribe
+from raw_dictation import transcribe_raw
+from recorder import Recorder, write_chunk
 from reviewer import Reviewer, activity
+from scene import SoundScene
+from speakers import SpeakerContext
+from stopwatch import Stopwatch
 from voiceprint import ENROLLED_AT, Voiceprints
 from wakeword import WakeWord
-from autolevel import AutoLevel
-from host_mic import HostMicCapture
-from keepalive import supervise
-from link_state import LINK, note_error, save_link
 
 log = logging.getLogger("nuxiva.ear")
 
@@ -68,7 +61,7 @@ HOST_MIC: HostMicCapture | None = None
 
 async def link_writer() -> None:
     while True:
-        LINK["live"] = governor.status()
+        LINK["live"] = {**governor.status(), "continuous_stream": live_stream.enabled(), "addressee_filter": addressee.enabled()}
         LINK["host_mic"] = bool(HOST_MIC and HOST_MIC.is_capturing())
         save_link()
         await asyncio.sleep(5)
@@ -114,6 +107,7 @@ class Session(AttestMixin):
         self.input = RealtimeInput(self._process_pcm, self._meter, self._reset_input)
         self.lang = stt.HOME_LANG
         self.live = LiveCaptions(self.broadcast, governor, stt.live_transcribe, self._identify_live, stt.lock)
+        self.stream = live_stream.ContinuousStream(lambda: self.in_speech, self._deliver)
 
     async def send(self, **event) -> None:
         await send_event(self, **event)
@@ -152,6 +146,7 @@ class Session(AttestMixin):
         self.ring = np.zeros(0, dtype=np.float32)
         self.in_speech, self.speech = False, []
         self.endpoint.reset()
+        self.stream.cancel()
         await self._drop_caption()
 
     async def _process_pcm(self, pcm):
@@ -188,6 +183,7 @@ class Session(AttestMixin):
             asyncio.create_task(self._save(chunk))
         if self.nuxiva_speaking and not self.echo_cancelled_input:
             self.in_speech, self.speech = False, []
+            self.stream.cancel()
             await self._drop_caption()
             if self.enroll is None and await self.wake.detect(frame) and self.wake.score >= BARGE_IN:
                 self.nuxiva_speaking = False
@@ -196,15 +192,20 @@ class Session(AttestMixin):
             return
         if not self.nuxiva_speaking and self.mode == "idle" and self.enroll is None and await self.wake.detect(leveled):
             await self._instant_wake()
-        if self.mode == "listening" and now > self.listen_until and (not self.in_speech or now > self.listen_until + 6):
-            await self._listen_timeout()
+        if self.mode == "listening" and now > self.listen_until:
+            if self.in_speech or self.stream.has_pending:
+                self.listen_until = now + 4.0
+            else:
+                await self._listen_timeout()
 
         if not self.in_speech:
             if not voiced:
                 self.noise = self.noise * 0.97 + rms * 0.03
                 self.profile.learn(frame)
+                self.stream.on_silence_tick()
             self.ring = np.concatenate([self.ring, frame])[-PRE_ROLL:]
             if voiced:
+                self.stream.on_speech_activity()
                 self.in_speech, self.speech_start = True, now
                 self.endpoint.begin(now)
                 self.speech = [self.ring.copy()]
@@ -218,15 +219,17 @@ class Session(AttestMixin):
         reason = self.endpoint.frame(now, voiced)
         if reason is not None:
             audio = np.concatenate(self.speech)
-            tail = audio[-PRE_ROLL:] if reason != "too_long" else np.zeros(0, dtype=np.float32)
+            keep_tail = audio[-int(0.15 * RATE):] if live_stream.enabled() else np.zeros(0, dtype=np.float32)
+            tail = audio[-PRE_ROLL:] if reason != "too_long" else keep_tail
             self.in_speech, self.speech, self.ring = False, [], tail.copy()
             instant, self.instant = self.instant, False
             caption = self.live.end()
             if duration >= MIN_UTTERANCE:
                 overlap = self.speech_during_playback
-                asyncio.create_task(self._utterance(audio, (self.mode == "listening" or instant) and not overlap,
-                                                    self.conversation and not overlap, instant and not overlap,
-                                                    caption, overlap=overlap))
+                attentive = (self.mode == "listening" or instant or self.stream.has_pending) and not overlap
+                asyncio.create_task(self._utterance(audio, attentive, self.conversation and not overlap,
+                                                    instant and not overlap, caption, overlap=overlap,
+                                                    forced_split=reason == "too_long"))
             elif caption["utt"]:
                 await self.broadcast(type="caption_drop", utt=caption["utt"])
 
@@ -237,7 +240,7 @@ class Session(AttestMixin):
             note_error("salvataggio della registrazione", exc)
 
     def _addressed(self) -> bool:
-        return self.mode == "listening" or self.instant
+        return self.mode == "listening" or self.instant or self.stream.has_pending
 
     async def _drop_caption(self) -> None:
         caption = self.live.end()
@@ -262,20 +265,19 @@ class Session(AttestMixin):
         self.instant = self.awaiting_command = True
         learner.on_wake(None, 0)
         self.recorder.note("wake", source="instant", score=round(self.wake.score, 2))
-        if self.in_speech:
-            self.endpoint.wake()
+        self.endpoint.wake()
         await self.broadcast(type="wake", source="instant", mid_speech=self.in_speech)
         await self.set_mode("listening")
 
     async def _utterance(self, audio: np.ndarray, attentive: bool, followup: bool, instant: bool, caption: dict,
-                         overlap: bool = False) -> None:
+                         overlap: bool = False, forced_split: bool = False) -> None:
         self.recorder.hold(20)
         watch = Stopwatch()
         if not await asyncio.to_thread(stt.has_speech, audio):
             await self.broadcast(type="caption_drop", utt=caption["utt"])
-            if instant:
+            if instant and not self.in_speech and not self.stream.has_pending:
                 await self._wake_only()
-            elif attentive and self.mode == "listening" and time.time() > self.listen_until:
+            elif attentive and self.mode == "listening" and time.time() > self.listen_until and not self.stream.has_pending:
                 await self.set_mode("idle")
             return
         watch.lap("vad")
@@ -285,13 +287,12 @@ class Session(AttestMixin):
             await self.broadcast(type="caption_drop", utt=caption["utt"])
             await enroll_sample(self, voiceprints, clean, audio)
             return
+        attentive = attentive or self.stream.has_pending
         if not attentive and self.waiting >= 2:
             await self.broadcast(type="caption_drop", utt=caption["utt"])
             return
         self.waiting += 0 if attentive else 1
-        woke = instant
-        overheard = None
-        probe = ""
+        woke, overheard, probe = instant, None, ""
         try:
             async with stt.lock:
                 t = time.time()
@@ -323,6 +324,9 @@ class Session(AttestMixin):
             self.waiting -= 0 if attentive else 1
         if overheard is not None:
             await self._heard(overheard, probe_audio, caption)
+            return
+        if live_stream.enabled():
+            await self.stream.push(text, lang, ms, clean, woke, followup, caption, watch.summary(), probe_audio, forced_split=forced_split)
             return
         await self._deliver(text, lang, ms, clean, woke, followup, caption, watch.summary(), probe_audio)
 
@@ -359,15 +363,21 @@ class Session(AttestMixin):
             await self._danger_words(command, self.alone)
         if stt.hallucination(command) or len(command) <= 2:
             await self.broadcast(type="caption_drop", utt=caption["utt"])
-            if woke or self.awaiting_command:
+            if (woke or self.awaiting_command) and not self.in_speech and not self.stream.has_pending:
                 await self._wake_only()
-            else:
+            elif not self.in_speech and not self.stream.has_pending:
                 await self.set_mode("idle")
             return
         expected, self.awaiting_command = self.awaiting_command, False
+        speaker, score, turn, dominant = await asyncio.to_thread(speakers.inspect_dual, clean, probe_audio, self.alone, self._programme())
+        verdict = addressee.evaluate(text, woke=woke, followup=followup and not woke and not expected, expected=expected,
+                                     turn=turn, alone=self.alone, visual=av_fusion.visual_store.current())
+        if not verdict.directed:
+            log.info("Parlato rivolto ad altri (%s, score=%.2f): ignorato", verdict.reason, verdict.score)
+            await self._heard(text, probe_audio if probe_audio is not None else clean, caption)
+            return
         learner.on_command()
         self.recorder.note("transcript", text=command, dur=round(len(clean) / RATE, 2), woke=woke, ms=ms, stages=stages)
-        speaker, score, turn, dominant = await asyncio.to_thread(speakers.inspect_dual, clean, probe_audio, self.alone, self._programme())
         command, _ = __import__("idiolect").apply_and_learn(speaker, bool(turn.get("voice_verified")), command, len(clean) / RATE, lang)
         if turn.get("mixed_speakers"):
             async with stt.lock:
@@ -385,23 +395,17 @@ class Session(AttestMixin):
             await self.set_mode("idle")
             return
         voice_ref = capture.spool(note_error, "command", command, lang, speaker, score, woke, ms, caption, clean)
-        enforce_speaker = earconf.flag("NUXIVA_VOICEPRINT_ENFORCE", False)
-        if enforce_speaker and voiceprints.ready and len(voiceprints.samples) > 0:
-            if not speaker:
-                log.info("Voce non riconosciuta tra i profili registrati (score=%.2f): comando ignorato per sicurezza", score)
-                await self.broadcast(type="caption_drop", utt=caption["utt"])
-                await self.set_mode("idle")
-                return
-
+        if earconf.flag("NUXIVA_VOICEPRINT_ENFORCE", False) and voiceprints.ready and len(voiceprints.samples) > 0 and not speaker:
+            log.info("Voce non riconosciuta tra i profili registrati (score=%.2f): comando ignorato per sicurezza", score)
+            await self.broadcast(type="caption_drop", utt=caption["utt"])
+            await self.set_mode("idle")
+            return
         await self.broadcast(**(turn | {"type": "transcript", "text": command, "ms": ms, "lang": lang, "stages": stages,
                                         "followup": followup and not woke and not expected, "speaker": speaker,
                                         "speaker_score": round(score, 3), "voice_known": self._known(speaker),
                                         "utt": caption["utt"], "voice_ref": voice_ref}))
         auto_followup = earconf.number("NUXIVA_EAR_AUTO_FOLLOWUP", 8.0, 0.0, 30.0)
-        if auto_followup > 0.0:
-            await self.set_mode("listening", seconds=auto_followup, conversation=True)
-        else:
-            await self.set_mode("idle")
+        await self.set_mode("listening", seconds=auto_followup, conversation=True) if auto_followup > 0.0 else await self.set_mode("idle")
 
     async def _danger_words(self, text: str, speaker: str | None) -> None:
         verdict = self.danger.text(text, self.music.playing)
@@ -410,9 +414,7 @@ class Session(AttestMixin):
 
     @staticmethod
     def _known(slug: str | None) -> bool | None:
-        if not slug or not voiceprints.ready:
-            return None
-        return voiceprints.count(slug) >= ENROLLED_AT
+        return voiceprints.count(slug) >= ENROLLED_AT if slug and voiceprints.ready else None
 
     async def _wake_only(self) -> None:
         self.awaiting_command = True
@@ -433,10 +435,7 @@ class Session(AttestMixin):
             await self.set_mode("listening", seconds, conversation=bool(msg.get("conversation")))
         elif kind == "speaking":
             self.nuxiva_speaking = bool(msg.get("on"))
-            self.echo_cancelled_input = (
-                self.nuxiva_speaking and msg.get("echo_cancelled") is True
-                and earconf.flag("NUXIVA_EAR_DUPLEX", False)
-            )
+            self.echo_cancelled_input = self.nuxiva_speaking and msg.get("echo_cancelled") is True and earconf.flag("NUXIVA_EAR_DUPLEX", False)
             if self.nuxiva_speaking:
                 self.wake.request_reset()
         elif kind in RESCUE_CONTROLS:
@@ -478,6 +477,7 @@ class Session(AttestMixin):
         elif kind == "cancel":
             self.in_speech, self.speech = False, []
             self.endpoint.reset()
+            self.stream.cancel()
             await self._drop_caption()
             await self.set_mode("idle")
 

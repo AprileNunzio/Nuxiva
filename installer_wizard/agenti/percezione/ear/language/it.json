@@ -59,6 +59,8 @@
     "NUXIVA_VOICE_TWIN_MARGIN": "Distacco richiesto tra voci simili, per esempio gemelli (0 - 0,6)",
     "NUXIVA_ONLINE_STT_URL": "Server personalizzato: indirizzo (es. http://192.168.1.50:8000)",
     "NUXIVA_ONLINE_STT_MODEL": "Server personalizzato: nome del modello (es. google/gemma-3n-E4B-it o whisper-large-v3)",
+    "NUXIVA_EAR_CONTINUOUS_STREAM": "Ascolto continuo fluido (stile Gemini Live, zero token LLM)",
+    "NUXIVA_EAR_ADDRESSEE_FILTER": "Valuta se parli con Nuxiva o con altre persone (zero token)",
     "NUXIVA_EAR_LIVE": "Trascrizione live mentre parli",
     "NUXIVA_EAR_LIVE_SPEAKER": "Riconosci chi sta parlando durante la trascrizione",
     "NUXIVA_CAPTIONS": "Sottotitoli sul display",
@@ -80,6 +82,8 @@
     "NUXIVA_EAR_EQ_HIGH": "Alti, in dB (-12 - 12)"
   },
   "help": {
+    "NUXIVA_EAR_CONTINUOUS_STREAM": "Mantiene un flusso continuo di parole in locale (zero token LLM): unisce automaticamente le pause naturali dopo «Ehi, Nuxiva» e nei discorsi lunghi senza interromperti.",
+    "NUXIVA_EAR_ADDRESSEE_FILTER": "Filtro locale a zero token: combina parola di attivazione, nomi delle persone, presenza di più voci e contesto visivo per distinguere quando parli con Nuxiva da quando parli con altri.",
     "NUXIVA_MIC_AGC": "Automatico: NUXIVA misura la tua voce e, se il microfono è troppo alto o distorce, attiva da sola il controllo del volume del browser che abbassa il microfono nel sistema. Sì: sempre attivo. No: mai.",
     "NUXIVA_ONLINE_STT_URL": "Qualsiasi server con l'API di trascrizione compatibile OpenAI (/v1/audio/transcriptions). La chiave API è facoltativa.",
     "NUXIVA_EAR_LIVE": "Automatica: la trascrizione compare mentre parli e si sospende da sola se il PC è sotto carico o troppo lento, per poi riprovare. Sempre attiva: non si sospende mai. Disattivata: il testo compare solo a fine frase.",

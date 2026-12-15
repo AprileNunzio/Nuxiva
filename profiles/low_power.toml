@@ -4,6 +4,8 @@ name = "Low Power (Edge / CPU)"
 name_it = "Risparmio Energetico (CPU)"
 
 [selections]
+"senses.hearing.stt" = "sherpa_onnx_streaming"
+"senses.hearing.vad" = "silero_energy_vad"
 "senses.hearing.denoise" = "nuxiva_spectral_gate"
 "senses.vision.gesture" = "nuxiva_gesture_core"
 "senses.vision.detection" = "nuxiva_cam_detect"

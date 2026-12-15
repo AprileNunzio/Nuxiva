@@ -8,6 +8,8 @@ name_it = "Predefinito (Bilanciato)"
 
 [selections]
 "senses.hearing.capture" = "nuxiva_ear_capture"
+"senses.hearing.stt" = "transcript_river_live"
+"senses.hearing.vad" = "semantic_turn_addressee"
 "senses.hearing.denoise" = "nuxiva_audio_dsp"
 "senses.hearing.separation" = "nuxiva_spectral_separator"
 "senses.hearing.wakeword" = "nuxiva_wakeword_core"

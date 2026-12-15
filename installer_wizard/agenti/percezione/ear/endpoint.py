@@ -13,9 +13,9 @@ def config() -> dict:
     end = earconf.number("NUXIVA_EAR_END_SILENCE", 0.65, 0.3, 1.5)
     return {
         "end_silence": end,
-        "wake_hold": earconf.number("NUXIVA_EAR_WAKE_HOLD", 1.4, end, 3.0),
-        "wake_tail": earconf.number("NUXIVA_EAR_WAKE_TAIL", 0.45, 0.1, 2.0),
-        "max_utterance": earconf.number("NUXIVA_EAR_MAX_UTTERANCE", 14.0, 2.0, 60.0),
+        "wake_hold": earconf.number("NUXIVA_EAR_WAKE_HOLD", 2.2, end, 4.5),
+        "wake_tail": earconf.number("NUXIVA_EAR_WAKE_TAIL", 1.15, 0.1, 3.0),
+        "max_utterance": earconf.number("NUXIVA_EAR_MAX_UTTERANCE", 45.0, 2.0, 120.0),
     }
 
 
@@ -29,22 +29,28 @@ class PyEndpointer:
         self.active = False
         self.start = self.last_voice = self.last_frame = 0.0
         self.woke = False
+        self.pending_wake = False
         self.after_wake = 0.0
 
     def begin(self, now: float) -> None:
         self.active = True
         self.start = self.last_voice = self.last_frame = now
-        self.woke = False
+        self.woke = self.pending_wake
+        self.pending_wake = False
         self.after_wake = 0.0
 
     def wake(self) -> None:
         if self.active:
             self.woke = True
+            self.pending_wake = False
             self.after_wake = 0.0
+        else:
+            self.pending_wake = True
 
     def reset(self) -> None:
         self.active = False
         self.woke = False
+        self.pending_wake = False
         self.after_wake = 0.0
 
     @property

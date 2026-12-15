@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "date": "2026-12-15",
+  "title": {
+    "it": "Ascolto continuo stile Gemini Live, algoritmi modulari e mesh microfoni",
+    "en": "Continuous Gemini-Live listening, modular algorithms, and mesh mic routing",
+    "fr": "Écoute continue style Gemini Live, algorithmes modulaires et routage micro mesh",
+    "es": "Escucha continua estilo Gemini Live, algoritmos modulares y enrutado micro mesh"
+  },
+  "features": [
+    {
+      "it": "Flusso di ascolto continuo locale a zero token LLM con chiusura adattiva del turno e supporto per discorsi lunghi, attivabile e disattivabile dalla pagina 8080.",
+      "en": "Zero-token local continuous listening stream with adaptive turn stitching and long-speech support, toggleable from the 8080 admin page.",
+      "fr": "Flux d'écoute continue local sans token LLM avec assemblage adaptatif des tours et prise en charge des longs discours, activable depuis la page 8080.",
+      "es": "Flujo de escucha continua local sin tokens LLM con unión adaptativa de turnos y soporte para discursos largos, activable desde la página 8080."
+    },
+    {
+      "it": "Filtro locale a zero token che distingue se stai parlando con Nuxiva o con altre persone nella stanza.",
+      "en": "Zero-token local addressee filter that distinguishes whether you are talking to Nuxiva or to other people in the room.",
+      "fr": "Filtre local sans token qui distingue si vous parlez à Nuxiva ou à d'autres personnes dans la pièce.",
+      "es": "Filtro local sin tokens que distingue si estás hablando con Nuxiva o con otras personas en la habitación."
+    },
+    {
+      "it": "Algoritmi STT e VAD modulari in directory separate (con Transcript River Live e Semantic Turn & Addressee attivi di default) e routing mesh diretto dei microfoni ESP32/satelliti verso il server più potente.",
+      "en": "Modular STT and VAD algorithms in separate directories (with Transcript River Live and Semantic Turn & Addressee enabled by default) plus direct mesh mic routing from ESP32/satellites to the strongest server.",
+      "fr": "Algorithmes STT et VAD modulaires dans des répertoires séparés (avec Transcript River Live et Semantic Turn & Addressee activés par défaut) et routage direct des micros ESP32/satellites vers le serveur le plus puissant.",
+      "es": "Algoritmos STT y VAD modulares en directorios separados (con Transcript River Live y Semantic Turn & Addressee activos por defecto) y enrutado directo de micrófonos ESP32/satélites hacia el servidor más potente."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Risolto il taglio prematuro dopo «Hey Nuxiva» (es. «Hey Nuxiva come stai?» troncato su «Hey Nuxiva») estendendo la tenuta post-attivazione, gestendo il wake prima dell'apertura VAD ed evitando timeout mentre l'utente sta parlando.",
+      "en": "Fixed premature cutoff after 'Hey Nuxiva' (e.g. 'Hey Nuxiva how are you?' truncated to 'Hey Nuxiva') by extending wake hold/tail, tracking pending wake before VAD onset, and preventing timeouts during active speech.",
+      "fr": "Correction de la coupure prématurée après « Hey Nuxiva » en allongeant la retenue post-activation, en mémorisant le réveil avant le VAD et en évitant les expirations pendant la parole.",
+      "es": "Corregido el corte prematuro tras «Hey Nuxiva» ampliando la retención tras la activación, guardando el despertar previo al VAD y evitando expiraciones mientras el usuario habla."
+    }
+  ]
+}

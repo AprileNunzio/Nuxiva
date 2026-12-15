@@ -130,6 +130,25 @@ async def merge_crdt_payload(request: Request):
     return {"ok": True, "updated_keys": count}
 
 
+@_secured.get("/ear-target")
+@_peers.get("/ear-target")
+async def get_best_ear_target(request: Request, paired: list = Depends(paired_nodes)):
+    from mesh_audio_router import select_best_ear_server
+
+    topology = compose_topology(p2p_mesh, paired)
+    prefer_tls = request.url.scheme == "https"
+    plan = select_best_ear_server(topology, prefer_tls=prefer_tls)
+    sat_id = request.headers.get("x-nuxiva-node", "").strip()
+    target = plan["target"]
+    if sat_id and target.get("node_id") and sat_id != target["node_id"]:
+        sat_ip = request.client.host if request.client else "0.0.0.0"
+        try:
+            p2p_mesh.bind_satellite_to_parent(sat_id, sat_ip, target["node_id"], target["ip"], "audio_pcm")
+        except Exception:
+            log.debug("Auto-binding audio mesh per %s non applicato", sat_id)
+    return plan
+
+
 @_peers.post("/stream/direct_packet")
 async def handle_direct_stream_packet(request: Request, node: dict = Depends(_require_paired_node)):
     sat_id = node["id"]

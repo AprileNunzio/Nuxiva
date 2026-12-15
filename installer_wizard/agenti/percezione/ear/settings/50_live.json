@@ -1,5 +1,45 @@
 [
   {
+    "key": "NUXIVA_EAR_CONTINUOUS_STREAM",
+    "label": "Ascolto continuo fluido (stile Gemini Live, zero token LLM)",
+    "type": "select",
+    "default": "1",
+    "apply": [
+      "ear"
+    ],
+    "options": [
+      {
+        "value": "1",
+        "label": "Attivo (consigliato: flusso continuo senza tagli, discorsi lunghi, zero token)"
+      },
+      {
+        "value": "0",
+        "label": "Disattivo (modalità classica a frasi separate)"
+      }
+    ],
+    "help": "Mantiene un flusso continuo di parole in locale (zero token LLM): unisce automaticamente le pause naturali dopo «Ehi, Nuxiva» e nei discorsi lunghi senza interromperti."
+  },
+  {
+    "key": "NUXIVA_EAR_ADDRESSEE_FILTER",
+    "label": "Valuta se parli con Nuxiva o con altre persone (zero token)",
+    "type": "select",
+    "default": "1",
+    "apply": [
+      "ear"
+    ],
+    "options": [
+      {
+        "value": "1",
+        "label": "Attivo (ignora le conversazioni rivolte ad altre persone nella stanza)"
+      },
+      {
+        "value": "0",
+        "label": "Disattivo (inoltra tutto ciò che viene detto durante l'ascolto)"
+      }
+    ],
+    "help": "Filtro locale a zero token: combina parola di attivazione, nomi delle persone, presenza di più voci e contesto visivo per distinguere quando parli con Nuxiva da quando parli con altri."
+  },
+  {
     "key": "NUXIVA_EAR_LIVE",
     "label": "Trascrizione live mentre parli",
     "type": "select",
