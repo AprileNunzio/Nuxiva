@@ -1,0 +1,21 @@
+[algorithm]
+id = "nuxiva_reflex_core"
+name = "Nuxiva Reflex Compiler"
+description = "Sub-millisecond zero-token deterministic reflex engine."
+version = "5.8.29"
+slot = "reflexes.spinal.core"
+contract = "reflexes.spinal.core@1"
+author = "Nuxiva"
+license = "Proprietary"
+language = "rust"
+default = true
+source = "system"
+crate = "native/crates/reflex-core"
+
+[requirements]
+ram_mb = 16
+gpu = "none"
+platforms = ["linux-x86_64", "linux-arm64"]
+
+[metrics]
+latency_ms = 1

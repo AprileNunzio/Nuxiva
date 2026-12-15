@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nuxiva.local/contracts/schemas/embodiment.schema.json",
+  "title": "Nuxiva Embodiment Descriptor",
+  "description": "Describes any physical body (PC, mobile, humanoid robot, rover, robotic arm) and its inviolable safety limits.",
+  "type": "object",
+  "required": ["embodiment"],
+  "properties": {
+    "embodiment": {
+      "type": "object",
+      "required": ["id", "name", "kind"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$" },
+        "name": { "type": "string" },
+        "kind": { "type": "string", "enum": ["workstation", "mobile", "satellite", "humanoid", "arm", "rover", "drone", "custom"] },
+        "urdf": { "type": "string" }
+      }
+    },
+    "drivers": {
+      "type": "object",
+      "properties": {
+        "transports": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "properties": {
+        "estop_required": { "type": "boolean", "default": true },
+        "max_velocity_rad_s": { "type": "number", "minimum": 0 },
+        "max_torque_nm": { "type": "number", "minimum": 0 },
+        "clamp_instead_of_reject": { "type": "boolean", "default": false }
+      }
+    }
+  }
+}

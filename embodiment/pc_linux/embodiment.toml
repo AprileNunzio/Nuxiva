@@ -1,0 +1,16 @@
+[embodiment]
+id = "pc_linux"
+name = "Linux PC"
+kind = "workstation"
+
+[senses]
+hearing = ["capture", "denoise", "separation", "vad", "wakeword", "stt", "speaker_id", "language_id"]
+vision = ["detection", "face", "gesture", "gait", "ocr"]
+interoception = ["vitals"]
+digital = ["screen"]
+
+[actions]
+voice = ["tts"]
+gaze = ["ptz"]
+digital = ["control"]
+environment = ["domotics"]

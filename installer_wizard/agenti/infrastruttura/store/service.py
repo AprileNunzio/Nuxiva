@@ -59,6 +59,9 @@ class StoreManagerService:
                 return {"ok": False, "error": reason}
             sandbox_profile = build_sandbox_profile_for_package(custom_pkg)
             set_custom_package_installed(item_id, True)
+            if custom_pkg.get("slot"):
+                from anatomy_scanner import install_store_algorithm
+                install_store_algorithm(custom_pkg)
             return {
                 "ok": True,
                 "applying": False,
@@ -103,6 +106,10 @@ class StoreManagerService:
             if not custom_pkg:
                 return {"ok": False, "error": "package_not_found"}
             set_custom_package_installed(item_id, False)
+            if custom_pkg.get("slot"):
+                from anatomy_scanner import uninstall_store_algorithm
+                algo_id = str(custom_pkg.get("algorithm_id") or custom_pkg.get("raw_id") or item_id.split(":")[-1])
+                uninstall_store_algorithm(algo_id)
             return {"ok": True, "applying": False, "id": item_id, "custom": True}
 
         if not item.removable:

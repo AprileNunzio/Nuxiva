@@ -1,0 +1,18 @@
+[algorithm]
+id = "nuxiva_manipulation_stub"
+name = "Nuxiva Manipulation Interface"
+description = "Hardware-agnostic inverse kinematics and grasp interface for future robotic hands."
+version = "5.8.29"
+slot = "action.manipulation.control"
+contract = "action.manipulation.control@1"
+author = "Nuxiva"
+license = "Proprietary"
+language = "rust"
+default = true
+source = "system"
+crate = "native/crates/mech-core"
+
+[requirements]
+ram_mb = 32
+gpu = "none"
+platforms = ["linux-x86_64", "linux-arm64"]

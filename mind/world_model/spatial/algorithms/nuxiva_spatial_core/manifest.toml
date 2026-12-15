@@ -1,0 +1,18 @@
+[algorithm]
+id = "nuxiva_spatial_core"
+name = "Nuxiva Spatial World Model"
+description = "Spatial coordinate graph unifying body sensors and habitat devices."
+version = "5.8.29"
+slot = "mind.world_model.spatial"
+contract = "mind.world_model.spatial@1"
+author = "Nuxiva"
+license = "Proprietary"
+language = "rust"
+default = true
+source = "system"
+crate = "native/crates/spatial-core"
+
+[requirements]
+ram_mb = 96
+gpu = "none"
+platforms = ["linux-x86_64", "linux-arm64"]

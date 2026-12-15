@@ -1,0 +1,18 @@
+[algorithm]
+id = "nuxiva_face_core"
+name = "Nuxiva Face Core"
+description = "Local-first face detection and recognition."
+version = "5.8.29"
+slot = "senses.vision.face"
+contract = "senses.vision.face@1"
+author = "Nuxiva"
+license = "Proprietary"
+language = "rust"
+default = true
+source = "system"
+crate = "native/crates/face-core"
+
+[requirements]
+ram_mb = 192
+gpu = "optional"
+platforms = ["linux-x86_64", "linux-arm64"]

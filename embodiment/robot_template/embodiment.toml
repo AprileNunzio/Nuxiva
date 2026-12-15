@@ -1,0 +1,28 @@
+[embodiment]
+id = "robot_template"
+name = "Physical Robot (Template)"
+kind = "humanoid"
+urdf = "robot.urdf"
+
+[drivers]
+transports = ["can", "serial", "gpio", "network", "usb", "ros2"]
+
+[safety]
+estop_required = true
+max_velocity_rad_s = 1.5
+max_torque_nm = 25.0
+clamp_instead_of_reject = false
+
+[senses]
+hearing = ["capture", "denoise", "separation", "vad", "wakeword", "stt", "speaker_id", "language_id"]
+vision = ["detection", "face", "gesture", "gait", "depth", "slam"]
+touch = ["tactile"]
+proprioception = ["imu"]
+interoception = ["vitals"]
+
+[actions]
+voice = ["tts"]
+gaze = ["ptz"]
+manipulation = ["control"]
+locomotion = ["navigation"]
+environment = ["domotics"]

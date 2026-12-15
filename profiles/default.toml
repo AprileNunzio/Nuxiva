@@ -1,0 +1,27 @@
+# Default Nuxiva algorithm profile
+# Each key maps a slot ("domain.subdomain.capability") to an algorithm id or "auto".
+
+[meta]
+id = "default"
+name = "Default (Balanced)"
+name_it = "Predefinito (Bilanciato)"
+
+[selections]
+"senses.hearing.capture" = "nuxiva_ear_capture"
+"senses.hearing.denoise" = "nuxiva_audio_dsp"
+"senses.hearing.separation" = "nuxiva_spectral_separator"
+"senses.hearing.wakeword" = "nuxiva_wakeword_core"
+"senses.hearing.language_id" = "nuxiva_langid"
+"senses.vision.detection" = "nuxiva_cam_detect"
+"senses.vision.face" = "nuxiva_face_core"
+"senses.vision.gesture" = "nuxiva_gesture_core"
+"senses.vision.gait" = "nuxiva_gait_core"
+"mind.reasoning.engine" = "nuxiva_reason_engine"
+"mind.planning.planner" = "nuxiva_agency_planner"
+"mind.world_model.spatial" = "nuxiva_spatial_core"
+"reflexes.spinal.core" = "nuxiva_reflex_core"
+"action.voice.tts" = "nuxiva_voice_engine"
+"action.gaze.ptz" = "nuxiva_cam_ptz"
+"action.manipulation.control" = "nuxiva_manipulation_stub"
+"action.digital.control" = "nuxiva_agency_action"
+"immune.defense.core" = "nuxiva_defense_core"

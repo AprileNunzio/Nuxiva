@@ -1,0 +1,21 @@
+[algorithm]
+id = "nuxiva_gesture_core"
+name = "Nuxiva Hand Gesture Core"
+description = "Default native Rust hand gesture recognition engine."
+version = "5.8.29"
+slot = "senses.vision.gesture"
+contract = "senses.vision.gesture@1"
+author = "Nuxiva"
+license = "Proprietary"
+language = "rust"
+default = true
+source = "system"
+crate = "native/crates/gesture-core"
+
+[requirements]
+ram_mb = 64
+gpu = "none"
+platforms = ["linux-x86_64", "linux-arm64"]
+
+[metrics]
+latency_ms = 6

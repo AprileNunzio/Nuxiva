@@ -31,10 +31,10 @@ PRESETS = {
         "url": "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts",
         "category": "ads",
     },
-    "malware-urlhaus": {
-        "title": "Siti che diffondono virus e malware (aggiornato ogni giorno)",
-        "url": "https://urlhaus.abuse.ch/downloads/hostfile/",
-        "category": "malware",
+    "phishing-certpl": {
+        "title": "Siti di phishing e truffe (CERT Polska, aggiornato ogni giorno)",
+        "url": "https://hole.cert.pl/domains/v2/domains_hosts.txt",
+        "category": "phishing",
     },
 }
 DEFAULTS = {

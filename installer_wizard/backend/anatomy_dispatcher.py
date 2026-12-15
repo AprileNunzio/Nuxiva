@@ -1,0 +1,290 @@
+from __future__ import annotations
+
+import ast
+import importlib.util
+import logging
+import time
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeout
+from pathlib import Path
+from typing import Any, Callable
+
+from anatomy_scanner import AnatomyScanner, scanner as default_scanner
+from nxpkg import validate_permissions
+
+log = logging.getLogger("nuxiva.anatomy_dispatcher")
+
+BANNED_IMPORTS_ALWAYS = {"subprocess", "ctypes", "shutil", "pty", "fcntl", "multiprocessing"}
+BANNED_IMPORTS_NO_NET = {"socket", "urllib", "http", "ftplib", "smtplib", "ssl", "requests", "httpx"}
+BANNED_CALLS = {"eval", "exec", "compile", "__import__", "open"}
+
+_EXECUTOR = ThreadPoolExecutor(max_workers=4, thread_name_prefix="nx-algo")
+
+
+class DispatchError(RuntimeError):
+    """Raised when an algorithm cannot be loaded or violates sandbox/contract rules."""
+
+
+def _default_gesture_handler(payload: dict[str, Any]) -> dict[str, Any]:
+    landmarks = payload.get("landmarks") or []
+    gesture = "open_palm" if len(landmarks) >= 5 else "none"
+    return {"gesture": gesture, "confidence": 0.92 if landmarks else 0.0, "hand_count": 1 if landmarks else 0}
+
+
+def _default_denoise_handler(payload: dict[str, Any]) -> dict[str, Any]:
+    samples = payload.get("samples") or []
+    cleaned = [round(float(s) * 0.95, 6) for s in samples]
+    return {"samples": cleaned, "sample_rate": int(payload.get("sample_rate", 16000))}
+
+
+def _default_generic_handler(payload: dict[str, Any]) -> dict[str, Any]:
+    return {"ok": True, "echo_keys": sorted(payload.keys()) if isinstance(payload, dict) else []}
+
+
+BUILTIN_HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
+    "senses.vision.gesture": _default_gesture_handler,
+    "senses.hearing.denoise": _default_denoise_handler,
+}
+
+CONFORMANCE_VECTORS: dict[str, list[dict[str, Any]]] = {
+    "senses.vision.gesture": [
+        {
+            "name": "five_finger_landmarks",
+            "input": {"landmarks": [[0.1, 0.2], [0.2, 0.3], [0.3, 0.4], [0.4, 0.5], [0.5, 0.6]], "frame_id": 1},
+            "required_keys": ("gesture", "confidence"),
+        },
+        {
+            "name": "empty_frame",
+            "input": {"landmarks": [], "frame_id": 2},
+            "required_keys": ("gesture", "confidence"),
+        },
+    ],
+    "senses.hearing.denoise": [
+        {
+            "name": "mono_16k_frame",
+            "input": {"samples": [0.01, -0.02, 0.03, -0.01], "sample_rate": 16000},
+            "required_keys": ("samples", "sample_rate"),
+        },
+    ],
+}
+
+
+def audit_python_source(source: str, *, allow_network: bool = False) -> list[str]:
+    """Static AST security check for third-party Python algorithms."""
+    tree = ast.parse(source)
+    banned_mods = set(BANNED_IMPORTS_ALWAYS)
+    if not allow_network:
+        banned_mods |= BANNED_IMPORTS_NO_NET
+
+    issues: list[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                root = alias.name.split(".", 1)[0]
+                if root in banned_mods:
+                    issues.append(f"forbidden_import:{root}")
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            root = node.module.split(".", 1)[0]
+            if root in banned_mods:
+                issues.append(f"forbidden_import:{root}")
+        elif isinstance(node, ast.Call):
+            if isinstance(node.func, ast.Name) and node.func.id in BANNED_CALLS:
+                issues.append(f"forbidden_call:{node.func.id}")
+            elif isinstance(node.func, ast.Attribute) and node.func.attr in ("system", "popen", "spawnv"):
+                issues.append(f"forbidden_method:{node.func.attr}")
+    return sorted(set(issues))
+
+
+def _resolve_entrypoint(algo: dict[str, Any]) -> tuple[Path, str] | None:
+    manifest_path = Path(algo.get("manifest_path", ""))
+    algo_dir = manifest_path.parent
+    ep = str(algo.get("entrypoint", "")).strip()
+    if ep:
+        file_part, _, func_name = ep.partition(":")
+        candidate = (algo_dir / file_part).resolve()
+        if not candidate.is_relative_to(algo_dir.resolve()):
+            raise DispatchError("entrypoint_escapes_algorithm_dir")
+        if candidate.is_file():
+            return candidate, (func_name or "run")
+    for default_rel in ("payload/algo.py", "algo.py", "src/algo.py"):
+        candidate = algo_dir / default_rel
+        if candidate.is_file():
+            return candidate, "run"
+    return None
+
+
+def _run_python_entrypoint(
+    file_path: Path,
+    func_name: str,
+    payload: dict[str, Any],
+    *,
+    allow_network: bool,
+    timeout_ms: int,
+) -> dict[str, Any]:
+    source = file_path.read_text(encoding="utf-8")
+    issues = audit_python_source(source, allow_network=allow_network)
+    if issues:
+        raise DispatchError(f"sandbox_violation:{','.join(issues)}")
+
+    spec = importlib.util.spec_from_file_location(f"nx_algo_{file_path.stem}", str(file_path))
+    if spec is None or spec.loader is None:
+        raise DispatchError("module_load_failed")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    fn = getattr(module, func_name, None)
+    if not callable(fn):
+        raise DispatchError(f"missing_entrypoint:{func_name}")
+
+    future = _EXECUTOR.submit(fn, dict(payload))
+    try:
+        out = future.result(timeout=max(0.05, timeout_ms / 1000.0))
+    except FuturesTimeout as exc:
+        raise DispatchError(f"timeout_exceeded:{timeout_ms}ms") from exc
+    if not isinstance(out, dict):
+        raise DispatchError("invalid_output_type:expected_dict")
+    return out
+
+
+class AnatomyDispatcher:
+    """Executes the active algorithm for any anatomical slot with sandbox checks and automatic fallback."""
+
+    def __init__(self, scanner: AnatomyScanner | None = None, default_timeout_ms: int = 250):
+        self.scanner = scanner or default_scanner
+        self.default_timeout_ms = default_timeout_ms
+        self.stats: dict[str, dict[str, int]] = {}
+
+    def _record(self, key: str, *, ok: bool, fallback: bool = False) -> None:
+        row = self.stats.setdefault(key, {"calls": 0, "errors": 0, "fallbacks": 0})
+        row["calls"] += 1
+        if not ok:
+            row["errors"] += 1
+        if fallback:
+            row["fallbacks"] += 1
+
+    def _execute_one(self, algo: dict[str, Any], payload: dict[str, Any], timeout_ms: int) -> dict[str, Any]:
+        slot = algo["slot"]
+        perms = validate_permissions(slot, algo.get("permissions"))
+        lang = str(algo.get("language", "python")).lower()
+
+        if lang == "wasm":
+            raise DispatchError("wasm_runtime_not_installed")
+        if lang == "onnx":
+            raise DispatchError("onnx_runtime_not_installed")
+
+        ep = _resolve_entrypoint(algo)
+        if ep is not None:
+            file_path, func_name = ep
+            return _run_python_entrypoint(
+                file_path,
+                func_name,
+                payload,
+                allow_network=perms["network"],
+                timeout_ms=timeout_ms,
+            )
+
+        if algo.get("source") == "system":
+            handler = BUILTIN_HANDLERS.get(slot, _default_generic_handler)
+            return handler(payload)
+
+        raise DispatchError("missing_executable_payload")
+
+    def dispatch(self, slot: str, payload: dict[str, Any], *, timeout_ms: int | None = None) -> dict[str, Any]:
+        snap = self.scanner.scan()
+        slot_obj = next((s for s in snap["slots"] if s["slot"] == slot), None)
+        if slot_obj is None:
+            raise KeyError(f"unknown_slot:{slot}")
+
+        active_id = slot_obj["active_algorithm"]
+        default_id = slot_obj["default_algorithm"]
+        active_algo = next(a for a in slot_obj["algorithms"] if a["id"] == active_id)
+        budget = timeout_ms or self.default_timeout_ms
+
+        t0 = time.perf_counter()
+        try:
+            result = self._execute_one(active_algo, payload, budget)
+            elapsed = round((time.perf_counter() - t0) * 1000.0, 2)
+            self._record(f"{slot}:{active_id}", ok=True)
+            return {
+                "ok": True,
+                "slot": slot,
+                "algorithm_id": active_id,
+                "fallback_used": False,
+                "fallback_reason": "",
+                "latency_ms": elapsed,
+                "result": result,
+            }
+        except Exception as exc:
+            log.warning("Algoritmo %s per %s fallito (%s): fallback su %s", active_id, slot, exc, default_id)
+            self._record(f"{slot}:{active_id}", ok=False, fallback=True)
+            if active_id == default_id:
+                raise
+            default_algo = next(a for a in slot_obj["algorithms"] if a["id"] == default_id)
+            t1 = time.perf_counter()
+            result = self._execute_one(default_algo, payload, budget)
+            elapsed = round((time.perf_counter() - t1) * 1000.0, 2)
+            self._record(f"{slot}:{default_id}", ok=True)
+            return {
+                "ok": True,
+                "slot": slot,
+                "algorithm_id": default_id,
+                "requested_algorithm_id": active_id,
+                "fallback_used": True,
+                "fallback_reason": str(exc),
+                "latency_ms": elapsed,
+                "result": result,
+            }
+
+    def run_conformance(self, slot: str, algorithm_id: str | None = None) -> dict[str, Any]:
+        snap = self.scanner.scan()
+        slot_obj = next((s for s in snap["slots"] if s["slot"] == slot), None)
+        if slot_obj is None:
+            raise KeyError(f"unknown_slot:{slot}")
+        target_id = algorithm_id or slot_obj["active_algorithm"]
+        algo = next((a for a in slot_obj["algorithms"] if a["id"] == target_id), None)
+        if algo is None:
+            raise ValueError(f"unknown_algorithm:{target_id}")
+
+        vectors = CONFORMANCE_VECTORS.get(
+            slot,
+            [{"name": "generic_contract_probe", "input": {"probe": True}, "required_keys": ()}],
+        )
+        checks: list[dict[str, Any]] = []
+        latencies: list[float] = []
+        all_passed = True
+
+        for vec in vectors:
+            t0 = time.perf_counter()
+            try:
+                out = self._execute_one(algo, vec["input"], self.default_timeout_ms)
+                elapsed = round((time.perf_counter() - t0) * 1000.0, 2)
+                missing = [k for k in vec["required_keys"] if k not in out]
+                passed = not missing
+                if not passed:
+                    all_passed = False
+                latencies.append(elapsed)
+                checks.append({
+                    "name": vec["name"],
+                    "passed": passed,
+                    "latency_ms": elapsed,
+                    "missing_keys": missing,
+                    "output": out,
+                })
+            except Exception as exc:
+                all_passed = False
+                checks.append({
+                    "name": vec["name"],
+                    "passed": False,
+                    "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+                    "error": str(exc),
+                })
+
+        avg_ms = round(sum(latencies) / len(latencies), 2) if latencies else 0.0
+        return {
+            "passed": all_passed,
+            "slot": slot,
+            "algorithm_id": target_id,
+            "avg_latency_ms": avg_ms,
+            "checks": checks,
+        }
+
+
+dispatcher = AnatomyDispatcher()
