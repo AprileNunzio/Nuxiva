@@ -1,6 +1,8 @@
 **[🇬🇧 English]** · [🇮🇹 Italiano](../it/README.md) · [🇫🇷 Français](../fr/README.md) · [🇪🇸 Español](../es/README.md)
 
-# Nuxiva Documentation (English)
+# Nuxiva — Distributed Cognitive Meta-OS & Robotics Framework (English)
+
+> **What is Nuxiva technically?** Nuxiva is a **Zero-Trust Distributed Cognitive Meta-OS & Polyglot Robotics Framework** (Rust · C/C++ · Python · TypeScript). Like ROS, it is a *Meta-OS* running above Linux, Windows, Android, and ESP32 — unifying **Zero-Trust Mesh Middleware**, an **Embodied Robotics & AI Framework** (URDF IK, multi-robot HAL, 3D Vision, `.nxpkg` sandbox), and a **WebOS Control Plane** in one platform.
 
 > **From a child to a robotics scientist**: every page starts with a simple story, then gives copy-paste steps, and finishes with the full scientific & engineering spec.
 

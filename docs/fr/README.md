@@ -1,6 +1,8 @@
 [🇬🇧 English](../en/README.md) · [🇮🇹 Italiano](../it/README.md) · **[🇫🇷 Français]** · [🇪🇸 Español](../es/README.md)
 
-# Documentation Nuxiva (Français)
+# Nuxiva — Méta-OS Cognitif Distribué & Framework Robotique (Français)
+
+> **Qu'est-ce que Nuxiva techniquement ?** Nuxiva est un **Méta-OS Cognitif Distribué et Framework Robotique Polyglotte Zero-Trust** (Rust · C/C++ · Python · TypeScript). Comme ROS, il s'exécute au-dessus de Linux, Windows, Android et ESP32 en unifiant **Middleware Mesh Zero-Trust**, **Framework Robotique & IA** et **WebOS Control Plane**.
 
 > **D'un enfant à un chercheur en robotique** : chaque page commence par une explication simple, poursuit avec un guide pratique prêt à copier-coller et termine par la spécification scientifique complète.
 

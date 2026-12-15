@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-15",
+  "title": {
+    "it": "Identità ufficiale Nuxiva: Meta-OS Cognitivo Distribuito e Framework Robotico Zero-Trust",
+    "en": "Official Nuxiva identity: Distributed Cognitive Meta-OS & Zero-Trust Robotics Framework",
+    "fr": "Identité officielle Nuxiva : Méta-OS Cognitif Distribué et Framework Robotique Zero-Trust",
+    "es": "Identidad oficial de Nuxiva: Meta-OS Cognitivo Distribuido y Framework Robótico Zero-Trust"
+  },
+  "features": [
+    {
+      "it": "Allineata la definizione tecnica ufficiale di Nuxiva (Distributed Cognitive Meta-OS & Polyglot Robotics Framework) nel banner hero SVG, nei 4 README (EN/IT/FR/ES) e nei portali docs/ con accesso diretto alla documentazione Diátaxis + ADR.",
+      "en": "Aligned Nuxiva's official technical identity (Distributed Cognitive Meta-OS & Polyglot Robotics Framework) across the hero SVG banner, all 4 READMEs (EN/IT/FR/ES), and docs/ portals with direct links to Diátaxis + ADR documentation.",
+      "fr": "Alignement de l'identité technique officielle de Nuxiva (Méta-OS Cognitif Distribué & Framework Robotique Polyglotte) dans la bannière SVG, les 4 README (EN/IT/FR/ES) et les portails docs/.",
+      "es": "Alineada la identidad técnica oficial de Nuxiva (Meta-OS Cognitivo Distribuido y Framework Robótico Políglota) en el banner SVG, los 4 README (EN/IT/FR/ES) y los portales docs/."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Confermata la risoluzione degli errori pyflakes del commit c0b1535 (variabile guard inutilizzata in robot_orchestrator.py e import List inutilizzato in robot_vision_pose.py).",
+      "en": "Confirmed resolution of pyflakes errors from commit c0b1535 (unused guard variable in robot_orchestrator.py and unused List import in robot_vision_pose.py).",
+      "fr": "Confirmation de la résolution des erreurs pyflakes du commit c0b1535 (variable guard inutilisée dans robot_orchestrator.py et import List inutilisé dans robot_vision_pose.py).",
+      "es": "Confirmada la resolución de los errores pyflakes del commit c0b1535 (variable guard sin usar en robot_orchestrator.py e import List sin usar en robot_vision_pose.py)."
+    }
+  ]
+}

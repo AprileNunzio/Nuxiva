@@ -1,4 +1,4 @@
-# Nuxiva Robotics & Distributed OS — Documentation
+# Nuxiva — Distributed Cognitive Meta-OS & Robotics Framework
 
 **[🇬🇧 English](en/README.md)** · **[🇮🇹 Italiano](it/README.md)** · **[🇫🇷 Français](fr/README.md)** · **[🇪🇸 Español](es/README.md)**
 
