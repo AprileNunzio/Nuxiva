@@ -31,3 +31,4 @@
 ## 5. Architecture Decision Records (ADR)
 - [ADR-0001: Polyglot Rust Real-Time Core + Python AI Orchestration](adr/0001-polyglot-rust-python.md)
 - [ADR-0002: Zero-Trust Ed25519 Hash-Chained Mesh Ledger](adr/0002-zero-trust-mesh-ledger.md)
+- [ADR-0003: Extension Points, Provider Chains and External Repositories](adr/0003-extension-points-and-provider-chains.md)

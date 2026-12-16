@@ -31,3 +31,4 @@
 ## 5. Architecture Decision Records (ADR)
 - [ADR-0001: Núcleo en Tiempo Real Rust + Orquestación IA Python](adr/0001-polyglot-rust-python.md)
 - [ADR-0002: Ledger Mesh Zero-Trust con Cadena de Hash Ed25519](adr/0002-zero-trust-mesh-ledger.md)
+- [ADR-0003: Extension Points, Provider Chains and External Repositories](adr/0003-extension-points-and-provider-chains.md)

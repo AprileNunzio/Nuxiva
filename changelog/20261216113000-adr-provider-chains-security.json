@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-16",
+  "title": {
+    "it": "Progetto dei provider sostituibili e modello di sicurezza delle repository esterne",
+    "en": "Design for replaceable providers and security model for external repositories",
+    "fr": "Conception des fournisseurs remplaçables et modèle de sécurité des dépôts externes",
+    "es": "Diseño de proveedores sustituibles y modelo de seguridad de repositorios externos"
+  },
+  "features": [
+    {
+      "it": "Nuovo documento di progetto (ADR-0003) su slot, catene di provider con fallback multipli, repository esterne e modello di sicurezza contro attacchi da rete locale e remota.",
+      "en": "New design document (ADR-0003) on slots, multi-fallback provider chains, external repositories and a security model against local-network and remote attacks.",
+      "fr": "Nouveau document de conception (ADR-0003) sur les slots, les chaînes de fournisseurs à replis multiples, les dépôts externes et un modèle de sécurité contre les attaques locales et distantes.",
+      "es": "Nuevo documento de diseño (ADR-0003) sobre slots, cadenas de proveedores con varios respaldos, repositorios externos y un modelo de seguridad frente a ataques locales y remotos."
+    }
+  ],
+  "fixes": []
+}
