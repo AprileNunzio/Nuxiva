@@ -80,7 +80,7 @@ def _normalize_entry(data: dict[str, Any], path: Path, default_source: str) -> d
     reqs = data.get("requirements") if isinstance(data.get("requirements"), dict) else {}
     metrics = data.get("metrics") if isinstance(data.get("metrics"), dict) else {}
     source = str(algo.get("source") or default_source).strip()
-    if source not in ("system", "store", "local"):
+    if source not in ("system", "store", "local") or default_source != "system":
         source = default_source
 
     return {

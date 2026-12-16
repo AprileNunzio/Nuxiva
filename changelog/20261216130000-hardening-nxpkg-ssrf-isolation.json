@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "date": "2026-12-16",
+  "title": {
+    "it": "Installazione pacchetti più sicura: firme fidate, isolamento del codice e protezione di rete",
+    "en": "Safer package installs: trusted signatures, code isolation and network protection",
+    "fr": "Installation de paquets plus sûre : signatures de confiance, isolation du code et protection réseau",
+    "es": "Instalación de paquetes más segura: firmas de confianza, aislamiento del código y protección de red"
+  },
+  "features": [
+    {
+      "it": "I pacchetti .nxpkg richiedono una firma di un autore che hai scelto di fidare, oppure una conferma esplicita di rischio, e l'installazione chiede di nuovo la password di amministratore.",
+      "en": "Packages (.nxpkg) now need a signature from an author you chose to trust, or an explicit risk confirmation, and installing asks for the administrator password again.",
+      "fr": "Les paquets .nxpkg exigent la signature d'un auteur de confiance ou une confirmation de risque explicite, et l'installation redemande le mot de passe administrateur.",
+      "es": "Los paquetes .nxpkg exigen la firma de un autor de confianza o una confirmación de riesgo explícita, y la instalación vuelve a pedir la contraseña de administrador."
+    },
+    {
+      "it": "Le versioni vecchie non possono sostituire quelle nuove per errore e l'ultima versione precedente resta disponibile per il ripristino con un clic.",
+      "en": "Older versions can no longer replace newer ones by mistake, and the previous version stays available for one-step rollback.",
+      "fr": "Les anciennes versions ne peuvent plus remplacer les nouvelles par erreur et la version précédente reste disponible pour un retour en une étape.",
+      "es": "Las versiones antiguas ya no pueden sustituir a las nuevas por error y la versión anterior queda disponible para restaurarla en un paso."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Il codice di terzi gira in un processo separato con limiti di tempo, memoria e file, senza rete né scritture; un algoritmo bloccato viene interrotto davvero.",
+      "en": "Third-party code now runs in a separate process with time, memory and file limits, no network and no writes, and a stuck algorithm is really stopped.",
+      "fr": "Le code tiers s'exécute dans un processus séparé avec limites de temps, de mémoire et de fichiers, sans réseau ni écriture, et un algorithme bloqué est réellement arrêté.",
+      "es": "El código de terceros se ejecuta en un proceso aparte con límites de tiempo, memoria y archivos, sin red ni escrituras, y un algoritmo bloqueado se detiene de verdad."
+    },
+    {
+      "it": "Gli indirizzi delle repository esterne accettano solo HTTPS verso server pubblici, e archivi troppo grandi o sospetti vengono rifiutati; i controlli sull'origine delle richieste valgono per tutto il pannello 8080.",
+      "en": "External repository addresses accept only HTTPS to public servers, oversized or suspicious archives are refused, and request-origin checks now cover the whole 8080 panel.",
+      "fr": "Les adresses de dépôts externes n'acceptent que HTTPS vers des serveurs publics, les archives trop grandes ou suspectes sont refusées et le contrôle d'origine couvre tout le panneau 8080.",
+      "es": "Las direcciones de repositorios externos solo aceptan HTTPS hacia servidores públicos, se rechazan archivos demasiado grandes o sospechosos y la comprobación de origen cubre todo el panel 8080."
+    }
+  ]
+}

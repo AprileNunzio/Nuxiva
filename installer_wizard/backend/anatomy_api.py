@@ -3,15 +3,17 @@ from __future__ import annotations
 import tempfile
 from pathlib import Path
 
-from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 
+import auth
 from access import require_admin
 from anatomy_autofit import apply_autofit, hardware_report
 from anatomy_dispatcher import dispatcher
 from anatomy_scanner import scanner
 from embodiment_safety import safety_guard
 from mesh_provisioner import ScopeEscalationError, list_device_plans, mesh_ledger, plan_installation
-from nxpkg import MAX_PACKAGE_BYTES, NxpkgError, install_nxpkg
+from nxpkg import MAX_PACKAGE_BYTES, NxpkgError, install_nxpkg, rollback_nxpkg
+from nxpkg_trust import add_signer, list_signers, remove_signer, trusted_public_pems
 from state import store
 
 admin_routes = APIRouter()
@@ -64,19 +66,41 @@ async def admin_anatomy_profile(request: Request, user: str = Depends(require_ad
     return snapshot
 
 
+UNTRUSTED_CONFIRMATION = "INSTALL UNTRUSTED"
+
+
+def _reauthenticate(request: Request, user: str, password: str) -> None:
+    ip = request.client.host if request.client else ""
+    if not auth.authenticate(user, password, ip):
+        raise HTTPException(403, "reauthentication_failed")
+
+
 @admin_routes.post("/api/anatomy/algorithms/install")
 async def admin_anatomy_install_nxpkg(
+    request: Request,
     file: UploadFile = File(...),
+    password: str = Form(...),
+    allow_untrusted: str = Form(""),
+    allow_downgrade: str = Form(""),
     user: str = Depends(require_admin),
 ):
-    data = await file.read()
+    _reauthenticate(request, user, password)
+    data = await file.read(MAX_PACKAGE_BYTES + 1)
     if not data or len(data) > MAX_PACKAGE_BYTES:
         raise HTTPException(400, "invalid_package_size")
+    untrusted = allow_untrusted == UNTRUSTED_CONFIRMATION
+    if allow_untrusted and not untrusted:
+        raise HTTPException(400, "invalid_untrusted_confirmation")
     with tempfile.NamedTemporaryFile(suffix=".nxpkg", delete=False) as tmp:
         tmp.write(data)
         tmp_path = Path(tmp.name)
     try:
-        installed = install_nxpkg(tmp_path)
+        installed = install_nxpkg(
+            tmp_path,
+            trusted_public_pems=None if untrusted else trusted_public_pems(),
+            require_signature=not untrusted,
+            allow_downgrade=allow_downgrade == "1",
+        )
     except NxpkgError as exc:
         raise HTTPException(400, str(exc))
     finally:
@@ -84,11 +108,67 @@ async def admin_anatomy_install_nxpkg(
     mesh_ledger.append_state_change(
         "store.nxpkg",
         "INSTALL_NXPKG",
-        {"id": installed["id"], "slot": installed["slot"], "version": installed["version"], "fingerprint": installed["fingerprint"], "user": user},
+        {
+            "id": installed["id"],
+            "slot": installed["slot"],
+            "version": installed["version"],
+            "previous_version": installed["previous_version"],
+            "fingerprint": installed["fingerprint"],
+            "trusted": installed["trusted"],
+            "untrusted_override": untrusted,
+            "user": user,
+        },
     )
     store.event("INFO", f"Pacchetto algoritmo «{installed['id']}» ({installed['slot']}) installato da {user}", "algorithms")
     installed.pop("manifest", None)
     return {"installed": installed, "snapshot": scanner.scan()}
+
+
+@admin_routes.post("/api/anatomy/algorithms/rollback")
+async def admin_anatomy_rollback(request: Request, user: str = Depends(require_admin)):
+    body = await request.json()
+    if not isinstance(body, dict):
+        raise HTTPException(400, "invalid_body")
+    _reauthenticate(request, user, str(body.get("password", "")))
+    try:
+        restored = rollback_nxpkg(str(body.get("slot", "")).strip(), str(body.get("algorithm_id", "")).strip())
+    except NxpkgError as exc:
+        raise HTTPException(400, str(exc))
+    mesh_ledger.append_state_change("store.nxpkg", "ROLLBACK_NXPKG", {**restored, "user": user})
+    store.event("INFO", f"Pacchetto algoritmo «{restored['id']}» ripristinato alla versione precedente da {user}", "algorithms")
+    return {"restored": restored, "snapshot": scanner.scan()}
+
+
+@admin_routes.get("/api/anatomy/signers")
+async def admin_anatomy_signers(_: str = Depends(require_admin)):
+    return {"signers": [{"fingerprint": row["fingerprint"], "level": row["level"]} for row in list_signers()]}
+
+
+@admin_routes.post("/api/anatomy/signers")
+async def admin_anatomy_add_signer(request: Request, user: str = Depends(require_admin)):
+    body = await request.json()
+    if not isinstance(body, dict):
+        raise HTTPException(400, "invalid_body")
+    _reauthenticate(request, user, str(body.get("password", "")))
+    try:
+        added = add_signer(str(body.get("public_key_pem", "")).encode("utf-8"))
+    except NxpkgError as exc:
+        raise HTTPException(400, str(exc))
+    mesh_ledger.append_state_change("store.nxpkg", "TRUST_SIGNER", {"fingerprint": added["fingerprint"], "user": user})
+    return added
+
+
+@admin_routes.delete("/api/anatomy/signers/{fingerprint}")
+async def admin_anatomy_remove_signer(fingerprint: str, request: Request, user: str = Depends(require_admin)):
+    _reauthenticate(request, user, request.headers.get("X-Nuxiva-Password", ""))
+    try:
+        removed = remove_signer(fingerprint)
+    except NxpkgError as exc:
+        raise HTTPException(400, str(exc))
+    if not removed:
+        raise HTTPException(404, "signer_not_found")
+    mesh_ledger.append_state_change("store.nxpkg", "UNTRUST_SIGNER", {"fingerprint": fingerprint, "user": user})
+    return {"removed": fingerprint}
 
 
 @admin_routes.post("/api/anatomy/algorithms/test")

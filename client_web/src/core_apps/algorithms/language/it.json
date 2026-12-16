@@ -84,6 +84,10 @@
     "anatomy_reset": "Ripristina predefinito",
     "anatomy_error": "Impossibile aggiornare la selezione dell'algoritmo.",
     "anatomy_install_nxpkg": "Installa .nxpkg",
+    "anatomy_install_password": "Conferma con la password di amministratore",
+    "anatomy_install_untrusted": "Installa anche se il firmatario non è fidato o il pacchetto non è firmato (a tuo rischio)",
+    "anatomy_install_confirm": "Installa",
+    "anatomy_install_cancel": "Annulla",
     "anatomy_autofit": "Auto-Fit Hardware",
     "anatomy_test": "Testa"
   }

@@ -23,9 +23,16 @@ export const testAnatomyAlgorithm = (slot: string, algorithm_id: string) =>
 export const applyAnatomyAutofit = (clear_overrides = false) =>
   sendJson<{ applied_profile: string; snapshot: AnatomySnapshot }>('/api/anatomy/autofit', 'POST', { clear_overrides });
 
-export async function installNxpkgPackage(file: File): Promise<{ snapshot: AnatomySnapshot }> {
+export async function installNxpkgPackage(
+  file: File,
+  password: string,
+  options: { allowUntrusted?: boolean; allowDowngrade?: boolean } = {}
+): Promise<{ snapshot: AnatomySnapshot }> {
   const form = new FormData();
   form.append('file', file);
+  form.append('password', password);
+  if (options.allowUntrusted) form.append('allow_untrusted', 'INSTALL UNTRUSTED');
+  if (options.allowDowngrade) form.append('allow_downgrade', '1');
   const res = await fetch('/api/anatomy/algorithms/install', {
     method: 'POST',
     credentials: 'same-origin',

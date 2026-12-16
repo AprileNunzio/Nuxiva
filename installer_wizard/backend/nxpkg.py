@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import re
 import shutil
 import tempfile
 import tomllib
@@ -18,6 +19,11 @@ from anatomy_scanner import ID_RE, SLOT_RE, user_algorithms_dir
 
 ALLOWED_FS_MODES = ("none", "sandbox_tmp")
 MAX_PACKAGE_BYTES = 128 * 1024 * 1024
+MAX_PACKAGE_FILES = 512
+MAX_MEMBER_BYTES = 64 * 1024 * 1024
+MAX_UNCOMPRESSED_BYTES = 256 * 1024 * 1024
+MAX_COMPRESSION_RATIO = 200
+VERSION_RE = re.compile(r"\d+")
 
 
 class NxpkgError(ValueError):
@@ -167,6 +173,38 @@ def _safe_member_name(name: str) -> str:
     return name
 
 
+def _check_archive_limits(zf: zipfile.ZipFile) -> None:
+    infos = zf.infolist()
+    if len(infos) > MAX_PACKAGE_FILES:
+        raise NxpkgError("too_many_files")
+    names = [i.filename for i in infos]
+    if len(names) != len(set(names)):
+        raise NxpkgError("duplicate_archive_entries")
+    total = 0
+    for info in infos:
+        if info.is_dir():
+            continue
+        mode = (info.external_attr >> 16) & 0o170000
+        if mode and mode != 0o100000:
+            raise NxpkgError(f"unsupported_entry_type:{info.filename}")
+        if info.file_size > MAX_MEMBER_BYTES:
+            raise NxpkgError(f"member_too_large:{info.filename}")
+        if info.compress_size and info.file_size / info.compress_size > MAX_COMPRESSION_RATIO:
+            raise NxpkgError(f"suspicious_compression_ratio:{info.filename}")
+        total += info.file_size
+        if total > MAX_UNCOMPRESSED_BYTES:
+            raise NxpkgError("uncompressed_size_exceeded")
+
+
+def _read_member(zf: zipfile.ZipFile, name: str) -> bytes:
+    info = zf.getinfo(name)
+    with zf.open(info) as handle:
+        data = handle.read(info.file_size + 1)
+    if len(data) != info.file_size:
+        raise NxpkgError(f"size_mismatch:{name}")
+    return data
+
+
 def verify_nxpkg(
     pkg_path: Path,
     *,
@@ -181,6 +219,7 @@ def verify_nxpkg(
         raise NxpkgError("package_too_large")
 
     with zipfile.ZipFile(path, "r") as zf:
+        _check_archive_limits(zf)
         names = [_safe_member_name(n) for n in zf.namelist()]
         if "checksums.json" not in names:
             raise NxpkgError("missing_checksums")
@@ -188,7 +227,7 @@ def verify_nxpkg(
         if not manifest_name:
             raise NxpkgError("missing_manifest")
 
-        checksums_bytes = zf.read("checksums.json")
+        checksums_bytes = _read_member(zf, "checksums.json")
         checksums = json.loads(checksums_bytes.decode("utf-8"))
         if not isinstance(checksums, dict) or manifest_name not in checksums:
             raise NxpkgError("invalid_checksums")
@@ -198,18 +237,18 @@ def verify_nxpkg(
             raise NxpkgError("checksum_file_list_mismatch")
 
         for name, expected_hash in checksums.items():
-            actual = _sha256_bytes(zf.read(name))
+            actual = _sha256_bytes(_read_member(zf, name))
             if actual != expected_hash:
                 raise NxpkgError(f"checksum_mismatch:{name}")
 
-        parsed = _parse_manifest_bytes(manifest_name, zf.read(manifest_name))
+        parsed = _parse_manifest_bytes(manifest_name, _read_member(zf, manifest_name))
         algo, perms = _validate_manifest_dict(parsed)
 
         signed = False
         trusted = False
         fingerprint = ""
         if "signature.json" in names:
-            sig_doc = json.loads(zf.read("signature.json").decode("utf-8"))
+            sig_doc = json.loads(_read_member(zf, "signature.json").decode("utf-8"))
             pub_pem = str(sig_doc.get("public_key_pem", "")).encode("utf-8")
             sig_raw = base64.b64decode(str(sig_doc.get("signature_b64", "")))
             pub = serialization.load_pem_public_key(pub_pem)
@@ -226,8 +265,6 @@ def verify_nxpkg(
                 trusted = fingerprint in trusted_fps
                 if not trusted:
                     raise NxpkgError(f"untrusted_signer:{fingerprint}")
-            else:
-                trusted = True
         elif require_signature:
             raise NxpkgError("signature_required")
 
@@ -245,45 +282,97 @@ def verify_nxpkg(
     }
 
 
+def _version_tuple(value: str) -> tuple[int, ...]:
+    parts = tuple(int(x) for x in VERSION_RE.findall(str(value)))
+    if not parts:
+        raise NxpkgError(f"invalid_version:{value}")
+    return parts
+
+
+def _installed_version(target_dir: Path) -> str | None:
+    for name in ("manifest.toml", "manifest.json"):
+        candidate = target_dir / name
+        if candidate.is_file():
+            try:
+                parsed = _parse_manifest_bytes(name, candidate.read_bytes())
+            except (ValueError, UnicodeDecodeError):
+                return None
+            algo = parsed.get("algorithm")
+            if isinstance(algo, dict):
+                return str(algo.get("version", "1.0.0"))
+    return None
+
+
+def _rollback_dir(base: Path, slot: str, algo_id: str) -> Path:
+    return base.parent / f"{base.name}_rollback" / Path(*slot.split(".")) / algo_id
+
+
 def install_nxpkg(
     pkg_path: Path,
     *,
     user_dir: Path | None = None,
     trusted_public_pems: list[bytes] | None = None,
     require_signature: bool = False,
+    allow_downgrade: bool = False,
 ) -> dict[str, Any]:
-    """Verify and atomically install a .nxpkg archive into the scanned algorithms directory."""
+    """Verify and atomically install a .nxpkg archive, keeping the previous version for rollback."""
     info = verify_nxpkg(pkg_path, trusted_public_pems=trusted_public_pems, require_signature=require_signature)
     base = user_dir if user_dir is not None else user_algorithms_dir()
     target_dir = base / Path(*info["slot"].split(".")) / info["id"]
     target_dir.parent.mkdir(parents=True, exist_ok=True)
 
+    previous = _installed_version(target_dir) if target_dir.exists() else None
+    if previous is not None and not allow_downgrade:
+        if _version_tuple(info["version"]) <= _version_tuple(previous):
+            raise NxpkgError(f"version_not_newer:{info['version']}<={previous}")
+
     staging = Path(tempfile.mkdtemp(prefix=f".stage_{info['id']}_", dir=str(target_dir.parent)))
-    backup: Path | None = None
+    keep = _rollback_dir(base, info["slot"], info["id"])
+    moved = False
     try:
         with zipfile.ZipFile(pkg_path, "r") as zf:
             for member in zf.namelist():
                 safe = _safe_member_name(member)
                 if safe.endswith("/"):
                     continue
-                dest = staging / safe
+                dest = (staging / safe).resolve()
+                if not dest.is_relative_to(staging.resolve()):
+                    raise NxpkgError(f"unsafe_archive_path:{member}")
                 dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_bytes(zf.read(member))
+                dest.write_bytes(_read_member(zf, member))
 
         if target_dir.exists():
-            backup = target_dir.parent / f".backup_{info['id']}"
-            if backup.exists():
-                shutil.rmtree(backup, ignore_errors=True)
-            target_dir.replace(backup)
+            keep.parent.mkdir(parents=True, exist_ok=True)
+            if keep.exists():
+                shutil.rmtree(keep, ignore_errors=True)
+            target_dir.replace(keep)
+            moved = True
 
         staging.replace(target_dir)
-        if backup and backup.exists():
-            shutil.rmtree(backup, ignore_errors=True)
     except Exception:
         if staging.exists():
             shutil.rmtree(staging, ignore_errors=True)
-        if backup and backup.exists() and not target_dir.exists():
-            backup.replace(target_dir)
+        if moved and keep.exists() and not target_dir.exists():
+            keep.replace(target_dir)
         raise
 
-    return {**info, "installed_path": str(target_dir)}
+    return {**info, "installed_path": str(target_dir), "previous_version": previous}
+
+
+def rollback_nxpkg(slot: str, algo_id: str, *, user_dir: Path | None = None) -> dict[str, Any]:
+    """Restore the version that was active before the last install of an algorithm."""
+    if not SLOT_RE.match(slot) or not ID_RE.match(algo_id):
+        raise NxpkgError("invalid_target")
+    base = user_dir if user_dir is not None else user_algorithms_dir()
+    target_dir = base / Path(*slot.split(".")) / algo_id
+    keep = _rollback_dir(base, slot, algo_id)
+    if not keep.is_dir():
+        raise NxpkgError("no_rollback_available")
+    discard = target_dir.parent / f".discard_{algo_id}"
+    if discard.exists():
+        shutil.rmtree(discard, ignore_errors=True)
+    if target_dir.exists():
+        target_dir.replace(discard)
+    keep.replace(target_dir)
+    shutil.rmtree(discard, ignore_errors=True)
+    return {"id": algo_id, "slot": slot, "version": _installed_version(target_dir), "installed_path": str(target_dir)}

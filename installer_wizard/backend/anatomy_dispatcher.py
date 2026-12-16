@@ -2,7 +2,13 @@ from __future__ import annotations
 
 import ast
 import importlib.util
+import json
 import logging
+import os
+import subprocess
+import sys
+import tempfile
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeout
 from pathlib import Path
@@ -18,6 +24,9 @@ BANNED_IMPORTS_NO_NET = {"socket", "urllib", "http", "ftplib", "smtplib", "ssl",
 BANNED_CALLS = {"eval", "exec", "compile", "__import__", "open"}
 
 _EXECUTOR = ThreadPoolExecutor(max_workers=4, thread_name_prefix="nx-algo")
+_RUNNER = Path(__file__).resolve().with_name("algo_runner.py")
+_MAX_ISOLATED_OUTPUT = 1024 * 1024
+_ISOLATED_SLOTS = threading.BoundedSemaphore(4)
 
 
 class DispatchError(RuntimeError):
@@ -112,7 +121,7 @@ def _resolve_entrypoint(algo: dict[str, Any]) -> tuple[Path, str] | None:
     return None
 
 
-def _run_python_entrypoint(
+def _run_isolated(
     file_path: Path,
     func_name: str,
     payload: dict[str, Any],
@@ -120,10 +129,60 @@ def _run_python_entrypoint(
     allow_network: bool,
     timeout_ms: int,
 ) -> dict[str, Any]:
+    if not _ISOLATED_SLOTS.acquire(blocking=False):
+        raise DispatchError("too_many_isolated_runs")
+    try:
+        timeout = max(0.05, timeout_ms / 1000.0)
+        env = {"PATH": "/usr/bin:/bin", "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1", "LC_ALL": "C.UTF-8"}
+        with tempfile.TemporaryDirectory(prefix="nx_algo_") as workdir:
+            try:
+                proc = subprocess.run(
+                    [sys.executable, "-I", str(_RUNNER), str(file_path), func_name, "1" if allow_network else "0", str(int(timeout) + 2)],
+                    input=json.dumps(payload),
+                    capture_output=True,
+                    text=True,
+                    timeout=timeout + 1.0,
+                    cwd=workdir,
+                    env=env,
+                    close_fds=True,
+                    start_new_session=True,
+                )
+            except subprocess.TimeoutExpired as exc:
+                raise DispatchError(f"timeout_exceeded:{timeout_ms}ms") from exc
+        if proc.returncode != 0:
+            raise DispatchError(f"isolated_process_failed:{proc.returncode}")
+        if len(proc.stdout) > _MAX_ISOLATED_OUTPUT:
+            raise DispatchError("output_too_large")
+        try:
+            reply = json.loads(proc.stdout)
+        except ValueError as exc:
+            raise DispatchError("invalid_isolated_output") from exc
+        if not isinstance(reply, dict) or not reply.get("ok"):
+            raise DispatchError(f"sandbox_violation:{str((reply or {}).get('error', 'unknown'))[:200]}")
+        result = reply.get("result")
+        if not isinstance(result, dict):
+            raise DispatchError("invalid_output_type:expected_dict")
+        return result
+    finally:
+        _ISOLATED_SLOTS.release()
+
+
+def _run_python_entrypoint(
+    file_path: Path,
+    func_name: str,
+    payload: dict[str, Any],
+    *,
+    allow_network: bool,
+    timeout_ms: int,
+    isolated: bool = False,
+) -> dict[str, Any]:
     source = file_path.read_text(encoding="utf-8")
     issues = audit_python_source(source, allow_network=allow_network)
     if issues:
         raise DispatchError(f"sandbox_violation:{','.join(issues)}")
+
+    if isolated:
+        return _run_isolated(file_path, func_name, payload, allow_network=allow_network, timeout_ms=timeout_ms)
 
     spec = importlib.util.spec_from_file_location(f"nx_algo_{file_path.stem}", str(file_path))
     if spec is None or spec.loader is None:
@@ -179,6 +238,7 @@ class AnatomyDispatcher:
                 payload,
                 allow_network=perms["network"],
                 timeout_ms=timeout_ms,
+                isolated=algo.get("source") != "system",
             )
 
         if algo.get("source") == "system":

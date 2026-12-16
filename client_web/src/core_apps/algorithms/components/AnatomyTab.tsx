@@ -25,6 +25,9 @@ export const AnatomyTab: React.FC<AnatomyTabProps> = ({ anatomy, t, onUpdated })
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [testResults, setTestResults] = useState<Record<string, AnatomyConformanceReport>>({});
   const fileRef = useRef<HTMLInputElement | null>(null);
+  const [pendingFile, setPendingFile] = useState<File | null>(null);
+  const [installPassword, setInstallPassword] = useState('');
+  const [allowUntrusted, setAllowUntrusted] = useState(false);
 
   const activeDomains = useMemo(() => {
     const used = new Set(anatomy.slots.map((s) => s.domain));
@@ -74,14 +77,29 @@ export const AnatomyTab: React.FC<AnatomyTabProps> = ({ anatomy, t, onUpdated })
     }
   };
 
-  const handleInstallFile = async (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInstallFile = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
+    setErrorMsg(null);
+    setPendingFile(file);
+    setInstallPassword('');
+    setAllowUntrusted(false);
+  };
+
+  const cancelInstall = () => {
+    setPendingFile(null);
+    setInstallPassword('');
+    setAllowUntrusted(false);
+  };
+
+  const confirmInstall = async () => {
+    if (!pendingFile || !installPassword) return;
     try {
       setScanning(true);
       setErrorMsg(null);
-      const res = await installNxpkgPackage(file);
+      const res = await installNxpkgPackage(pendingFile, installPassword, { allowUntrusted });
+      cancelInstall();
       onUpdated(res.snapshot);
     } catch (err: any) {
       setErrorMsg(err?.message || t('anatomy_error'));
@@ -179,6 +197,44 @@ export const AnatomyTab: React.FC<AnatomyTabProps> = ({ anatomy, t, onUpdated })
           </button>
         </div>
       </div>
+
+      {pendingFile ? (
+        <form
+          className="flex flex-col gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-3 text-xs text-amber-900"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void confirmInstall();
+          }}
+        >
+          <div className="font-medium">{pendingFile.name}</div>
+          <label className="flex flex-col gap-1">
+            <span>{t('anatomy_install_password')}</span>
+            <input
+              type="password"
+              autoComplete="current-password"
+              value={installPassword}
+              onChange={(event) => setInstallPassword(event.target.value)}
+              className={inputClass}
+            />
+          </label>
+          <label className="flex items-start gap-2">
+            <input type="checkbox" checked={allowUntrusted} onChange={(event) => setAllowUntrusted(event.target.checked)} />
+            <span>{t('anatomy_install_untrusted')}</span>
+          </label>
+          <div className="flex gap-2">
+            <button
+              type="submit"
+              disabled={scanning || !installPassword}
+              className="rounded-lg border border-cyan-300 bg-cyan-50 px-3 py-1.5 font-medium text-cyan-900 disabled:opacity-50"
+            >
+              {t('anatomy_install_confirm')}
+            </button>
+            <button type="button" onClick={cancelInstall} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-800">
+              {t('anatomy_install_cancel')}
+            </button>
+          </div>
+        </form>
+      ) : null}
 
       {errorMsg ? (
         <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">{errorMsg}</div>
