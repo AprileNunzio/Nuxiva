@@ -86,6 +86,8 @@ export interface AnatomySlot {
   readonly active_algorithm: string;
   readonly selection_source: 'default' | 'profile' | 'user';
   readonly is_custom: boolean;
+  readonly fallback_chain: readonly string[];
+  readonly effective_chain: readonly string[];
   readonly algorithms: readonly AnatomyAlgorithm[];
 }
 

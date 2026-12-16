@@ -26,6 +26,8 @@ _EXECUTOR = ThreadPoolExecutor(max_workers=4, thread_name_prefix="nx-algo")
 _RUNNER = Path(__file__).resolve().with_name("algo_runner.py")
 _MAX_ISOLATED_OUTPUT = 1024 * 1024
 _ISOLATED_SLOTS = threading.BoundedSemaphore(4)
+BREAKER_THRESHOLD = 3
+BREAKER_COOLDOWN_S = 30.0
 
 
 class DispatchError(RuntimeError):
@@ -209,6 +211,7 @@ class AnatomyDispatcher:
         self.scanner = scanner or default_scanner
         self.default_timeout_ms = default_timeout_ms
         self.stats: dict[str, dict[str, int]] = {}
+        self._breaker: dict[str, tuple[int, float]] = {}
 
     def _record(self, key: str, *, ok: bool, fallback: bool = False) -> None:
         row = self.stats.setdefault(key, {"calls": 0, "errors": 0, "fallbacks": 0})
@@ -246,6 +249,19 @@ class AnatomyDispatcher:
 
         raise DispatchError("missing_executable_payload")
 
+    def _tripped(self, key: str) -> bool:
+        row = self._breaker.get(key)
+        if not row or row[0] < BREAKER_THRESHOLD:
+            return False
+        return (time.monotonic() - row[1]) < BREAKER_COOLDOWN_S
+
+    def _breaker_record(self, key: str, ok: bool) -> None:
+        if ok:
+            self._breaker.pop(key, None)
+            return
+        count = self._breaker.get(key, (0, 0.0))[0] + 1
+        self._breaker[key] = (count, time.monotonic())
+
     def dispatch(self, slot: str, payload: dict[str, Any], *, timeout_ms: int | None = None) -> dict[str, Any]:
         snap = self.scanner.scan()
         slot_obj = next((s for s in snap["slots"] if s["slot"] == slot), None)
@@ -253,44 +269,47 @@ class AnatomyDispatcher:
             raise KeyError(f"unknown_slot:{slot}")
 
         active_id = slot_obj["active_algorithm"]
-        default_id = slot_obj["default_algorithm"]
-        active_algo = next(a for a in slot_obj["algorithms"] if a["id"] == active_id)
+        by_id = {a["id"]: a for a in slot_obj["algorithms"]}
+        chain = [i for i in slot_obj.get("effective_chain") or [active_id, slot_obj["default_algorithm"]] if i in by_id]
+        ready = [i for i in chain if not self._tripped(f"{slot}:{i}")]
+        candidates = ready or chain[-1:]
         budget = timeout_ms or self.default_timeout_ms
 
-        t0 = time.perf_counter()
-        try:
-            result = self._execute_one(active_algo, payload, budget)
+        attempts: list[dict[str, Any]] = []
+        last_exc: Exception | None = None
+        for position, algo_id in enumerate(candidates):
+            key = f"{slot}:{algo_id}"
+            t0 = time.perf_counter()
+            try:
+                result = self._execute_one(by_id[algo_id], payload, budget)
+            except Exception as exc:
+                last_exc = exc
+                log.warning("Algoritmo %s per %s fallito (%s)", algo_id, slot, exc)
+                self._record(key, ok=False, fallback=position < len(candidates) - 1)
+                self._breaker_record(key, False)
+                attempts.append({"algorithm_id": algo_id, "ok": False, "error": str(exc)})
+                continue
             elapsed = round((time.perf_counter() - t0) * 1000.0, 2)
-            self._record(f"{slot}:{active_id}", ok=True)
-            return {
+            self._record(key, ok=True)
+            self._breaker_record(key, True)
+            attempts.append({"algorithm_id": algo_id, "ok": True, "error": ""})
+            used_fallback = algo_id != active_id
+            reply = {
                 "ok": True,
                 "slot": slot,
-                "algorithm_id": active_id,
-                "fallback_used": False,
-                "fallback_reason": "",
+                "algorithm_id": algo_id,
+                "fallback_used": used_fallback,
+                "fallback_reason": next((a["error"] for a in attempts if not a["ok"]), "") if used_fallback else "",
                 "latency_ms": elapsed,
+                "attempts": attempts,
                 "result": result,
             }
-        except Exception as exc:
-            log.warning("Algoritmo %s per %s fallito (%s): fallback su %s", active_id, slot, exc, default_id)
-            self._record(f"{slot}:{active_id}", ok=False, fallback=True)
-            if active_id == default_id:
-                raise
-            default_algo = next(a for a in slot_obj["algorithms"] if a["id"] == default_id)
-            t1 = time.perf_counter()
-            result = self._execute_one(default_algo, payload, budget)
-            elapsed = round((time.perf_counter() - t1) * 1000.0, 2)
-            self._record(f"{slot}:{default_id}", ok=True)
-            return {
-                "ok": True,
-                "slot": slot,
-                "algorithm_id": default_id,
-                "requested_algorithm_id": active_id,
-                "fallback_used": True,
-                "fallback_reason": str(exc),
-                "latency_ms": elapsed,
-                "result": result,
-            }
+            if used_fallback:
+                reply["requested_algorithm_id"] = active_id
+            return reply
+        if last_exc is None:
+            raise DispatchError("no_provider_available")
+        raise last_exc
 
     def run_conformance(self, slot: str, algorithm_id: str | None = None) -> dict[str, Any]:
         snap = self.scanner.scan()

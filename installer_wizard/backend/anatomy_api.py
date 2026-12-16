@@ -50,6 +50,26 @@ async def admin_anatomy_select(request: Request, user: str = Depends(require_adm
     return snapshot
 
 
+@admin_routes.put("/api/anatomy/algorithms/chain")
+async def admin_anatomy_chain(request: Request, user: str = Depends(require_admin)):
+    body = await request.json()
+    if not isinstance(body, dict):
+        raise HTTPException(400, "invalid_body")
+    slot = str(body.get("slot", "")).strip()
+    fallbacks = body.get("fallbacks", [])
+    if not slot:
+        raise HTTPException(400, "missing_slot")
+    try:
+        snapshot = scanner.set_chain(slot, fallbacks)
+    except KeyError:
+        raise HTTPException(404, "unknown_slot")
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+    mesh_ledger.append_state_change("algorithms", "SET_FALLBACK_CHAIN", {"slot": slot, "fallbacks": fallbacks, "user": user})
+    store.event("INFO", f"Catena di fallback per «{slot}» aggiornata ({user})", "algorithms")
+    return snapshot
+
+
 @admin_routes.put("/api/anatomy/profile")
 async def admin_anatomy_profile(request: Request, user: str = Depends(require_admin)):
     body = await request.json()
