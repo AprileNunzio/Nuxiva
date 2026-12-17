@@ -8,11 +8,12 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, Uplo
 import auth
 from access import require_admin
 from anatomy_autofit import apply_autofit, hardware_report
-from anatomy_dispatcher import dispatcher
+from anatomy_dispatcher import dispatcher, invalidate_hosts
 from anatomy_scanner import scanner
 from embodiment_safety import safety_guard
 from mesh_provisioner import ScopeEscalationError, list_device_plans, mesh_ledger, plan_installation
-from nxpkg import MAX_PACKAGE_BYTES, NxpkgError, install_nxpkg, rollback_nxpkg
+from agenti.store.egress import approved_hosts, set_approved
+from nxpkg import MAX_PACKAGE_BYTES, NxpkgError, install_nxpkg, rollback_nxpkg, validate_permissions
 from provider_config import provider_secrets
 from nxpkg_trust import add_signer, list_signers, remove_signer, trusted_public_pems
 from state import store
@@ -82,15 +83,48 @@ def _find_algorithm(slot: str, algorithm_id: str) -> dict:
     return algo
 
 
+def _declared_hosts(algo: dict) -> list[str]:
+    try:
+        perms = validate_permissions(algo["slot"], algo.get("permissions"))
+    except NxpkgError:
+        return []
+    return perms["hosts"] if perms["network"] else []
+
+
 @admin_routes.get("/api/anatomy/providers")
 async def admin_anatomy_providers(_: str = Depends(require_admin)):
     snapshot = scanner.scan()
     secrets_set = {}
+    network = {}
     for slot_obj in snapshot["slots"]:
         for algo in slot_obj["algorithms"]:
+            owner = f"{slot_obj['slot']}/{algo['id']}"
             if algo["config"]["secrets"]:
-                secrets_set[f"{slot_obj['slot']}/{algo['id']}"] = provider_secrets.names_set(slot_obj["slot"], algo["id"])
-    return {"snapshot": snapshot, "secrets_set": secrets_set}
+                secrets_set[owner] = provider_secrets.names_set(slot_obj["slot"], algo["id"])
+            declared = _declared_hosts(algo)
+            if declared:
+                network[owner] = {"declared": declared, "approved": approved_hosts(owner, declared)}
+    return {"snapshot": snapshot, "secrets_set": secrets_set, "network": network}
+
+
+@admin_routes.put("/api/anatomy/providers/network")
+async def admin_anatomy_provider_network(request: Request, user: str = Depends(require_admin)):
+    body = await request.json()
+    if not isinstance(body, dict):
+        raise HTTPException(400, "invalid_body")
+    _reauthenticate(request, user, str(body.get("password", "")))
+    slot = str(body.get("slot", "")).strip()
+    algorithm_id = str(body.get("algorithm_id", "")).strip()
+    algo = _find_algorithm(slot, algorithm_id)
+    declared = _declared_hosts(algo)
+    owner = f"{slot}/{algorithm_id}"
+    try:
+        approved = set_approved(owner, declared, body.get("hosts", []))
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+    invalidate_hosts(owner)
+    mesh_ledger.append_state_change("algorithms", "SET_PROVIDER_NETWORK", {"slot": slot, "algorithm_id": algorithm_id, "hosts": approved, "user": user})
+    return {"declared": declared, "approved": approved}
 
 
 @admin_routes.put("/api/anatomy/providers/params")

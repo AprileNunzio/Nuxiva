@@ -76,6 +76,19 @@ class ProviderApiTests(WorkspaceCase):
         self.assertEqual(removed.json(), {"secrets_set": []})
         self.assertEqual(self.client.put("/api/anatomy/providers/secret", headers=HEADERS, json={**body, "delete": True}).status_code, 404)
 
+    def test_network_endpoint_approves_only_declared_hosts(self):
+        directory = self.make_algo("algo_api_net", code=CODE, manifest_edit=lambda t: t.replace("network = false", 'network = true\nhosts = ["api.example.org"]', 1))
+        nxpkg.install_nxpkg(self.pack(directory, "algo_api_net"), user_dir=self.user_dir)
+        os.environ["NUXIVA_EGRESS_FILE"] = str(self.base / "egress.json")
+        self.addCleanup(os.environ.pop, "NUXIVA_EGRESS_FILE", None)
+        listing = self.client.get("/api/anatomy/providers").json()
+        self.assertEqual(listing["network"][f"{SLOT}/algo_api_net"], {"declared": ["api.example.org"], "approved": []})
+        body = {"slot": SLOT, "algorithm_id": "algo_api_net", "hosts": ["api.example.org"], "password": "wrong"}
+        self.assertEqual(self.client.put("/api/anatomy/providers/network", headers=HEADERS, json=body).status_code, 403)
+        body["password"] = "correct-password"
+        self.assertEqual(self.client.put("/api/anatomy/providers/network", headers=HEADERS, json=body).json()["approved"], ["api.example.org"])
+        self.assertEqual(self.client.put("/api/anatomy/providers/network", headers=HEADERS, json={**body, "hosts": ["evil.example.org"]}).status_code, 400)
+
     def test_install_endpoint_requires_password_and_trusted_signature(self):
         priv, pub = nxpkg.generate_keypair()
         directory = self.make_algo("algo_api_new", code=CODE)

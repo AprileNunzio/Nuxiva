@@ -16,6 +16,7 @@ from typing import Any, Callable
 from anatomy_scanner import AnatomyScanner, scanner as default_scanner
 from nxpkg import validate_permissions
 from provider_config import provider_secrets
+from agenti.store.egress import resolve_allowed
 
 log = logging.getLogger("nuxiva.anatomy_dispatcher")
 
@@ -29,6 +30,24 @@ _MAX_ISOLATED_OUTPUT = 1024 * 1024
 _ISOLATED_SLOTS = threading.BoundedSemaphore(4)
 BREAKER_THRESHOLD = 3
 BREAKER_COOLDOWN_S = 30.0
+
+
+_HOST_CACHE: dict[str, tuple[float, tuple[str, ...], dict[str, list[str]]]] = {}
+HOST_CACHE_TTL_S = 60.0
+
+
+def _allowed_hosts(owner: str, declared: list[str]) -> dict[str, list[str]]:
+    key = tuple(declared)
+    cached = _HOST_CACHE.get(owner)
+    if cached and cached[1] == key and time.monotonic() - cached[0] < HOST_CACHE_TTL_S:
+        return cached[2]
+    resolved = resolve_allowed(owner, declared)
+    _HOST_CACHE[owner] = (time.monotonic(), key, resolved)
+    return resolved
+
+
+def invalidate_hosts(owner: str) -> None:
+    _HOST_CACHE.pop(owner, None)
 
 
 class DispatchError(RuntimeError):
@@ -130,6 +149,7 @@ def _run_isolated(
     *,
     allow_network: bool,
     timeout_ms: int,
+    allowed_hosts: dict[str, list[str]] | None = None,
 ) -> dict[str, Any]:
     if not _ISOLATED_SLOTS.acquire(blocking=False):
         raise DispatchError("too_many_isolated_runs")
@@ -139,7 +159,7 @@ def _run_isolated(
         with tempfile.TemporaryDirectory(prefix="nx_algo_") as workdir:
             try:
                 proc = subprocess.run(
-                    [sys.executable, "-I", str(_RUNNER), str(file_path), func_name, "1" if allow_network else "0", str(int(timeout) + 2)],
+                    [sys.executable, "-I", str(_RUNNER), str(file_path), func_name, "1" if allow_network else "0", str(int(timeout) + 2), json.dumps(allowed_hosts or {})],
                     input=json.dumps(payload),
                     capture_output=True,
                     text=True,
@@ -177,6 +197,7 @@ def _run_python_entrypoint(
     allow_network: bool,
     timeout_ms: int,
     isolated: bool = False,
+    allowed_hosts: dict[str, list[str]] | None = None,
 ) -> dict[str, Any]:
     source = file_path.read_text(encoding="utf-8")
     issues = audit_python_source(source, allow_network=allow_network)
@@ -184,7 +205,7 @@ def _run_python_entrypoint(
         raise DispatchError(f"sandbox_violation:{','.join(issues)}")
 
     if isolated:
-        return _run_isolated(file_path, func_name, payload, allow_network=allow_network, timeout_ms=timeout_ms)
+        return _run_isolated(file_path, func_name, payload, allow_network=allow_network and bool(allowed_hosts), timeout_ms=timeout_ms, allowed_hosts=allowed_hosts)
 
     spec = importlib.util.spec_from_file_location(f"nx_algo_{file_path.stem}", str(file_path))
     if spec is None or spec.loader is None:
@@ -235,13 +256,18 @@ class AnatomyDispatcher:
         ep = _resolve_entrypoint(algo)
         if ep is not None:
             file_path, func_name = ep
+            isolated = algo.get("source") != "system"
+            allowed_hosts = None
+            if isolated and perms["network"]:
+                allowed_hosts = _allowed_hosts(f"{slot}/{algo['id']}", perms["hosts"])
             return _run_python_entrypoint(
                 file_path,
                 func_name,
                 payload,
                 allow_network=perms["network"],
                 timeout_ms=timeout_ms,
-                isolated=algo.get("source") != "system",
+                isolated=isolated,
+                allowed_hosts=allowed_hosts,
             )
 
         if algo.get("source") == "system":

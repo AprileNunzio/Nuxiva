@@ -1,5 +1,5 @@
 import { sendJson } from '../shared/http';
-import { AlgorithmDraft, AlgorithmTest, AnatomyConformanceReport, AnatomyProviders, AnatomySnapshot } from './types';
+import { AlgorithmDraft, AlgorithmTest, AnatomyConformanceReport, AnatomyNetworkAccess, AnatomyProviders, AnatomySnapshot } from './types';
 
 export const catalogUrl = '/api/algorithms/catalog';
 export const anatomyUrl = '/api/anatomy/algorithms';
@@ -27,6 +27,8 @@ export const setProviderParams = (slot: string, algorithm_id: string, params: Re
   sendJson<AnatomySnapshot>('/api/anatomy/providers/params', 'PUT', { slot, algorithm_id, params });
 export const setProviderSecret = (slot: string, algorithm_id: string, name: string, value: string, password: string) =>
   sendJson<{ secrets_set: readonly string[] }>('/api/anatomy/providers/secret', 'PUT', { slot, algorithm_id, name, value, password });
+export const setProviderNetwork = (slot: string, algorithm_id: string, hosts: readonly string[], password: string) =>
+  sendJson<AnatomyNetworkAccess>('/api/anatomy/providers/network', 'PUT', { slot, algorithm_id, hosts, password });
 export const deleteProviderSecret = (slot: string, algorithm_id: string, name: string, password: string) =>
   sendJson<{ secrets_set: readonly string[] }>('/api/anatomy/providers/secret', 'PUT', { slot, algorithm_id, name, delete: true, password });
 export const applyAnatomyAutofit = (clear_overrides = false) =>

@@ -6,10 +6,11 @@ import {
   providersUrl,
   selectAnatomyAlgorithm,
   setFallbackChain,
+  setProviderNetwork,
   setProviderParams,
   setProviderSecret
 } from '../api';
-import { AnatomyAlgorithm, AnatomyParamSpec, AnatomyProviders, AnatomySlot, AnatomySnapshot } from '../types';
+import { AnatomyAlgorithm, AnatomyNetworkAccess, AnatomyParamSpec, AnatomyProviders, AnatomySlot, AnatomySnapshot } from '../types';
 
 interface ProvidersTabProps {
   readonly anatomy: AnatomySnapshot;
@@ -78,16 +79,23 @@ const ProviderConfig: React.FC<{
   readonly slot: AnatomySlot;
   readonly algo: AnatomyAlgorithm;
   readonly secretsSet: readonly string[];
+  readonly network: AnatomyNetworkAccess | undefined;
   readonly t: ProvidersTabProps['t'];
   readonly onUpdated: (next: AnatomySnapshot) => void;
   readonly onSecretsChanged: (names: readonly string[]) => void;
+  readonly onNetworkChanged: (access: AnatomyNetworkAccess) => void;
   readonly onError: (message: string | null) => void;
-}> = ({ slot, algo, secretsSet, t, onUpdated, onSecretsChanged, onError }) => {
+}> = ({ slot, algo, secretsSet, network, t, onUpdated, onSecretsChanged, onNetworkChanged, onError }) => {
   const stored = slot.params[algo.id] ?? {};
   const [values, setValues] = useState<Record<string, ParamValue>>({ ...stored });
   const [secretInputs, setSecretInputs] = useState<Record<string, string>>({});
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
+  const [approvedHosts, setApprovedHosts] = useState<readonly string[]>(network?.approved ?? []);
+
+  useEffect(() => {
+    setApprovedHosts(network?.approved ?? []);
+  }, [network]);
 
   useEffect(() => {
     setValues({ ...(slot.params[algo.id] ?? {}) });
@@ -136,16 +144,51 @@ const ProviderConfig: React.FC<{
           </div>
         </div>
       ) : null}
+      {algo.config.secrets.length > 0 || network ? (
+        <label className="flex flex-col gap-1 text-xs">
+          <span>{t('providers_admin_password')}</span>
+          <input className={inputClass} type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} />
+        </label>
+      ) : null}
+      {network ? (
+        <div className="flex flex-col gap-2">
+          <div className="text-xs font-medium text-slate-600">{t('providers_network')}</div>
+          <div className="text-[11px] text-slate-500">{t('providers_network_hint')}</div>
+          {network.declared.map((host) => (
+            <label key={host} className="flex items-center gap-2 text-xs">
+              <input
+                type="checkbox"
+                checked={approvedHosts.includes(host)}
+                onChange={(event) =>
+                  setApprovedHosts((current) => (event.target.checked ? [...current, host] : current.filter((h) => h !== host)))
+                }
+              />
+              <span className="font-mono">{host}</span>
+            </label>
+          ))}
+          <div>
+            <button
+              type="button"
+              className={buttonClass}
+              disabled={busy || !password}
+              onClick={() =>
+                run(async () => {
+                  const res = await setProviderNetwork(slot.slot, algo.id, approvedHosts, password);
+                  onNetworkChanged(res);
+                })
+              }
+            >
+              {t('providers_network_save')}
+            </button>
+          </div>
+        </div>
+      ) : null}
       {algo.config.secrets.length > 0 ? (
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-1 text-xs font-medium text-slate-600">
             <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
             {t('providers_secrets')}
           </div>
-          <label className="flex flex-col gap-1 text-xs">
-            <span>{t('providers_admin_password')}</span>
-            <input className={inputClass} type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} />
-          </label>
           {algo.config.secrets.map((name) => {
             const isSet = secretsSet.includes(name);
             return (
@@ -204,6 +247,7 @@ export const ProvidersTab: React.FC<ProvidersTabProps> = ({ anatomy, t, onUpdate
   const slots = useMemo(() => anatomy.slots.filter((s) => s.algorithms.length > 0), [anatomy.slots]);
   const [slotId, setSlotId] = useState(slots[0]?.slot ?? '');
   const [secrets, setSecrets] = useState<Record<string, readonly string[]>>({});
+  const [networks, setNetworks] = useState<Record<string, AnatomyNetworkAccess>>({});
   const [adding, setAdding] = useState('');
   const [busy, setBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -213,7 +257,10 @@ export const ProvidersTab: React.FC<ProvidersTabProps> = ({ anatomy, t, onUpdate
     fetch(providersUrl, { credentials: 'same-origin', cache: 'no-store' })
       .then((res) => (res.ok ? (res.json() as Promise<AnatomyProviders>) : null))
       .then((data) => {
-        if (data && !cancelled) setSecrets({ ...data.secrets_set });
+        if (data && !cancelled) {
+          setSecrets({ ...data.secrets_set });
+          setNetworks({ ...data.network });
+        }
       })
       .catch(() => undefined);
     return () => {
@@ -230,7 +277,7 @@ export const ProvidersTab: React.FC<ProvidersTabProps> = ({ anatomy, t, onUpdate
   const candidates = slot.algorithms.filter((a) => a.id !== slot.active_algorithm && !slot.fallback_chain.includes(a.id));
   const configurable = slot.effective_chain
     .map((id) => byId.get(id))
-    .filter((a): a is AnatomyAlgorithm => !!a && (Object.keys(a.config.params).length > 0 || a.config.secrets.length > 0));
+    .filter((a): a is AnatomyAlgorithm => !!a && (Object.keys(a.config.params).length > 0 || a.config.secrets.length > 0 || !!networks[`${slot.slot}/${a.id}`]));
 
   const run = async (action: () => Promise<AnatomySnapshot>) => {
     try {
@@ -355,9 +402,11 @@ export const ProvidersTab: React.FC<ProvidersTabProps> = ({ anatomy, t, onUpdate
           slot={slot}
           algo={algo}
           secretsSet={secrets[`${slot.slot}/${algo.id}`] ?? []}
+          network={networks[`${slot.slot}/${algo.id}`]}
           t={t}
           onUpdated={onUpdated}
           onSecretsChanged={(names) => setSecrets((current) => ({ ...current, [`${slot.slot}/${algo.id}`]: names }))}
+          onNetworkChanged={(access) => setNetworks((current) => ({ ...current, [`${slot.slot}/${algo.id}`]: access }))}
           onError={setErrorMsg}
         />
       ))}

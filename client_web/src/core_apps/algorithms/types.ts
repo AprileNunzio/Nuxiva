@@ -95,6 +95,12 @@ export interface AnatomyAlgorithmConfig {
 export interface AnatomyProviders {
   readonly snapshot: AnatomySnapshot;
   readonly secrets_set: Readonly<Record<string, readonly string[]>>;
+  readonly network: Readonly<Record<string, AnatomyNetworkAccess>>;
+}
+
+export interface AnatomyNetworkAccess {
+  readonly declared: readonly string[];
+  readonly approved: readonly string[];
 }
 
 export interface AnatomySlot {

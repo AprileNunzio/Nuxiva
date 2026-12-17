@@ -58,6 +58,20 @@ def _parse_manifest_bytes(name: str, raw: bytes) -> dict[str, Any]:
     return tomllib.loads(text) if name.endswith(".toml") else json.loads(text)
 
 
+HOST_RE = re.compile(r"^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$")
+
+
+def _clean_hosts(values: Any) -> list[str]:
+    hosts: list[str] = []
+    for value in list(values or [])[:16]:
+        host = str(value).strip().lower().rstrip(".")
+        if re.fullmatch(r"[0-9.]+", host) or ":" in host or not HOST_RE.match(host):
+            raise NxpkgError(f"invalid_host:{value}")
+        if host not in hosts:
+            hosts.append(host)
+    return hosts
+
+
 def validate_permissions(slot: str, perms: dict[str, Any] | None) -> dict[str, Any]:
     """Validate and normalize declared sandbox permissions for an algorithm slot."""
     raw = perms if isinstance(perms, dict) else {}
@@ -65,6 +79,7 @@ def validate_permissions(slot: str, perms: dict[str, Any] | None) -> dict[str, A
     network = bool(raw.get("network", False))
     actuators = bool(raw.get("actuators", False))
     fs_mode = str(raw.get("filesystem", "none")).strip()
+    hosts = _clean_hosts(raw.get("hosts"))
     reads = [str(x) for x in (raw.get("reads") or [])]
     writes = [str(x) for x in (raw.get("writes") or [])]
 
@@ -77,6 +92,7 @@ def validate_permissions(slot: str, perms: dict[str, Any] | None) -> dict[str, A
         "reads": reads,
         "writes": writes,
         "network": network,
+        "hosts": hosts,
         "filesystem": fs_mode,
         "actuators": actuators,
     }
@@ -93,6 +109,8 @@ def _validate_manifest_dict(data: dict[str, Any]) -> tuple[dict[str, Any], dict[
     if not SLOT_RE.match(slot):
         raise NxpkgError(f"invalid_slot:{slot}")
     perms = validate_permissions(slot, data.get("permissions"))
+    if perms["network"] and not perms["hosts"]:
+        raise NxpkgError("network_requires_hosts")
     return algo, perms
 
 
