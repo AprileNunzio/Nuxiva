@@ -98,6 +98,8 @@ export interface AnatomyProviders {
   readonly network: Readonly<Record<string, AnatomyNetworkAccess>>;
 }
 
+export type EgressOwners = Readonly<Record<string, AnatomyNetworkAccess>>;
+
 export interface AnatomyNetworkAccess {
   readonly declared: readonly string[];
   readonly approved: readonly string[];

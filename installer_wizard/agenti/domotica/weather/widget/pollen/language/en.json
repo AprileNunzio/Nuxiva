@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "locale": "en",
+    "scope": "widgets/pollen",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Pollen",
+    "nothing": "No pollen data.",
+    "level_low": "low",
+    "level_medium": "medium",
+    "level_high": "high",
+    "simple_title": "Pollen",
+    "say_pollen": "{{kind}} pollen is at {{level}} level",
+    "kind_alder": "alder",
+    "kind_birch": "birch",
+    "kind_grass": "grass",
+    "kind_olive": "olive",
+    "kind_mugwort": "mugwort",
+    "kind_ragweed": "ragweed"
+  }
+}

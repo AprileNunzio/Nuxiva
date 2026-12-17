@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude={latitude}&longitude={longitude}&current=alder_pollen,birch_pollen,grass_pollen,olive_pollen,mugwort_pollen,ragweed_pollen",
+  "ttl": 3600,
+  "map": {
+    "alder": "current.alder_pollen",
+    "birch": "current.birch_pollen",
+    "grass": "current.grass_pollen",
+    "olive": "current.olive_pollen",
+    "mugwort": "current.mugwort_pollen",
+    "ragweed": "current.ragweed_pollen",
+    "at": "current.time"
+  }
+}

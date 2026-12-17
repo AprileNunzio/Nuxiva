@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-17",
+  "title": {
+    "it": "Approvazione dei siti dei widget dalla pagina amministrativa e nuovo widget Pollini",
+    "en": "Widget site approval in the admin page and new Pollen widget",
+    "fr": "Approbation des sites des widgets dans la page d'administration et nouveau widget Pollens",
+    "es": "Aprobación de sitios de widgets en la página de administración y nuevo widget Polen"
+  },
+  "features": [
+    {
+      "it": "Nella pagina Provider dell'amministrazione si scelgono i siti che ogni widget può contattare, confermando con la password.",
+      "en": "In the admin Providers page you choose which sites each widget may contact, confirming with your password.",
+      "fr": "Dans la page Fournisseurs de l'administration, vous choisissez les sites que chaque widget peut contacter, en confirmant avec votre mot de passe.",
+      "es": "En la página Proveedores de la administración eliges los sitios que cada widget puede contactar, confirmando con tu contraseña."
+    },
+    {
+      "it": "Nuovo widget Pollini: mostra la concentrazione di pollini nell'aria con una fonte dichiarativa, attiva solo dopo l'approvazione del sito.",
+      "en": "New Pollen widget: shows airborne pollen levels from a declarative source, active only after the site is approved.",
+      "fr": "Nouveau widget Pollens : affiche la concentration de pollens dans l'air via une source déclarative, actif seulement après l'approbation du site.",
+      "es": "Nuevo widget Polen: muestra la concentración de polen en el aire con una fuente declarativa, activo solo tras aprobar el sitio."
+    }
+  ],
+  "fixes": []
+}

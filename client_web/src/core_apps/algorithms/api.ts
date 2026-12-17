@@ -64,3 +64,6 @@ export async function fetchAlgorithmCode(key: string): Promise<string> {
   }
   return response.text();
 }
+export const egressUrl = '/api/egress';
+export const setEgressApproval = (owner: string, hosts: readonly string[], password: string) =>
+  sendJson<{ owner: string; declared: readonly string[]; approved: readonly string[] }>(egressUrl, 'PUT', { owner, hosts, password });

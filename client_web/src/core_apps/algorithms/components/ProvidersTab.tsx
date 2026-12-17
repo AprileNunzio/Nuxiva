@@ -10,6 +10,7 @@ import {
   setProviderParams,
   setProviderSecret
 } from '../api';
+import { WidgetSitesPanel } from './WidgetSitesPanel';
 import { AnatomyAlgorithm, AnatomyNetworkAccess, AnatomyParamSpec, AnatomyProviders, AnatomySlot, AnatomySnapshot } from '../types';
 
 interface ProvidersTabProps {
@@ -410,6 +411,7 @@ export const ProvidersTab: React.FC<ProvidersTabProps> = ({ anatomy, t, onUpdate
           onError={setErrorMsg}
         />
       ))}
+      <WidgetSitesPanel t={t} onError={setErrorMsg} />
     </div>
   );
 };

@@ -1,0 +1,28 @@
+{
+  "id": "pollen",
+  "name": "Pollini",
+  "icon": "🌼",
+  "priority": 22,
+  "size": "s",
+  "ttl": 3600,
+  "intents": [
+    "pollen",
+    "pollini",
+    "allergie"
+  ],
+  "description": "Concentrazione di pollini nell'aria da una fonte dichiarativa: il sito va approvato dall'amministratore e la posizione si imposta dalle impostazioni del widget.",
+  "tone": "emerald",
+  "category": "ambient",
+  "sensitivity": "public",
+  "chrome": false,
+  "config": {
+    "params": {
+      "latitude": { "type": "float", "label": "Latitude", "min": -90, "max": 90, "default": 41.9 },
+      "longitude": { "type": "float", "label": "Longitude", "min": -180, "max": 180, "default": 12.5 }
+    }
+  },
+  "simple": {
+    "icon": "leaf",
+    "mode": "collapse"
+  }
+}
