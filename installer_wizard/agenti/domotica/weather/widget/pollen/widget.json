@@ -11,7 +11,7 @@
     "allergie"
   ],
   "description": "Concentrazione di pollini nell'aria da una fonte dichiarativa: il sito va approvato dall'amministratore e la posizione si imposta dalle impostazioni del widget.",
-  "tone": "emerald",
+  "tone": "green",
   "category": "ambient",
   "sensitivity": "public",
   "chrome": false,
