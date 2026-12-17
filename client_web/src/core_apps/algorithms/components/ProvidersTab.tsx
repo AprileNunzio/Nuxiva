@@ -113,7 +113,7 @@ const ProviderConfig: React.FC<{
       {paramNames.length > 0 ? (
         <div className="flex flex-col gap-2">
           <div className="text-xs font-medium text-slate-600">{t('providers_params')}</div>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="flex flex-col gap-2">
             {paramNames.map((name) => (
               <ParamField
                 key={name}
