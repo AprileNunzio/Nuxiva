@@ -13,6 +13,7 @@ from anatomy_scanner import scanner
 from embodiment_safety import safety_guard
 from mesh_provisioner import ScopeEscalationError, list_device_plans, mesh_ledger, plan_installation
 from nxpkg import MAX_PACKAGE_BYTES, NxpkgError, install_nxpkg, rollback_nxpkg
+from provider_config import provider_secrets
 from nxpkg_trust import add_signer, list_signers, remove_signer, trusted_public_pems
 from state import store
 
@@ -68,6 +69,68 @@ async def admin_anatomy_chain(request: Request, user: str = Depends(require_admi
     mesh_ledger.append_state_change("algorithms", "SET_FALLBACK_CHAIN", {"slot": slot, "fallbacks": fallbacks, "user": user})
     store.event("INFO", f"Catena di fallback per «{slot}» aggiornata ({user})", "algorithms")
     return snapshot
+
+
+def _find_algorithm(slot: str, algorithm_id: str) -> dict:
+    snapshot = scanner.scan()
+    slot_obj = next((s for s in snapshot["slots"] if s["slot"] == slot), None)
+    if slot_obj is None:
+        raise HTTPException(404, "unknown_slot")
+    algo = next((a for a in slot_obj["algorithms"] if a["id"] == algorithm_id), None)
+    if algo is None:
+        raise HTTPException(404, "unknown_algorithm")
+    return algo
+
+
+@admin_routes.get("/api/anatomy/providers")
+async def admin_anatomy_providers(_: str = Depends(require_admin)):
+    snapshot = scanner.scan()
+    secrets_set = {}
+    for slot_obj in snapshot["slots"]:
+        for algo in slot_obj["algorithms"]:
+            if algo["config"]["secrets"]:
+                secrets_set[f"{slot_obj['slot']}/{algo['id']}"] = provider_secrets.names_set(slot_obj["slot"], algo["id"])
+    return {"snapshot": snapshot, "secrets_set": secrets_set}
+
+
+@admin_routes.put("/api/anatomy/providers/params")
+async def admin_anatomy_provider_params(request: Request, user: str = Depends(require_admin)):
+    body = await request.json()
+    if not isinstance(body, dict):
+        raise HTTPException(400, "invalid_body")
+    slot = str(body.get("slot", "")).strip()
+    algorithm_id = str(body.get("algorithm_id", "")).strip()
+    _find_algorithm(slot, algorithm_id)
+    try:
+        snapshot = scanner.set_params(slot, algorithm_id, body.get("params", {}))
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+    mesh_ledger.append_state_change("algorithms", "SET_PROVIDER_PARAMS", {"slot": slot, "algorithm_id": algorithm_id, "names": sorted((body.get("params") or {}).keys()), "user": user})
+    return snapshot
+
+
+@admin_routes.put("/api/anatomy/providers/secret")
+async def admin_anatomy_provider_secret(request: Request, user: str = Depends(require_admin)):
+    body = await request.json()
+    if not isinstance(body, dict):
+        raise HTTPException(400, "invalid_body")
+    _reauthenticate(request, user, str(body.get("password", "")))
+    slot = str(body.get("slot", "")).strip()
+    algorithm_id = str(body.get("algorithm_id", "")).strip()
+    name = str(body.get("name", "")).strip()
+    algo = _find_algorithm(slot, algorithm_id)
+    try:
+        if body.get("delete") is True:
+            if not provider_secrets.delete(slot, algorithm_id, name):
+                raise HTTPException(404, "secret_not_set")
+            action = "DELETE_PROVIDER_SECRET"
+        else:
+            provider_secrets.set(slot, algorithm_id, algo["config"]["secrets"], name, str(body.get("value", "")))
+            action = "SET_PROVIDER_SECRET"
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+    mesh_ledger.append_state_change("algorithms", action, {"slot": slot, "algorithm_id": algorithm_id, "name": name, "user": user})
+    return {"secrets_set": provider_secrets.names_set(slot, algorithm_id)}
 
 
 @admin_routes.put("/api/anatomy/profile")

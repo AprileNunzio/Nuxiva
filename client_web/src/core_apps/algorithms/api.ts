@@ -1,5 +1,5 @@
 import { sendJson } from '../shared/http';
-import { AlgorithmDraft, AlgorithmTest, AnatomyConformanceReport, AnatomySnapshot } from './types';
+import { AlgorithmDraft, AlgorithmTest, AnatomyConformanceReport, AnatomyProviders, AnatomySnapshot } from './types';
 
 export const catalogUrl = '/api/algorithms/catalog';
 export const anatomyUrl = '/api/anatomy/algorithms';
@@ -20,6 +20,15 @@ export const selectAnatomyProfile = (profile: string, clear_overrides = false) =
   sendJson<AnatomySnapshot>('/api/anatomy/profile', 'PUT', { profile, clear_overrides });
 export const testAnatomyAlgorithm = (slot: string, algorithm_id: string) =>
   sendJson<AnatomyConformanceReport>('/api/anatomy/algorithms/test', 'POST', { slot, algorithm_id });
+export const providersUrl = '/api/anatomy/providers';
+export const setFallbackChain = (slot: string, fallbacks: readonly string[]) =>
+  sendJson<AnatomySnapshot>('/api/anatomy/algorithms/chain', 'PUT', { slot, fallbacks });
+export const setProviderParams = (slot: string, algorithm_id: string, params: Record<string, string | number | boolean>) =>
+  sendJson<AnatomySnapshot>('/api/anatomy/providers/params', 'PUT', { slot, algorithm_id, params });
+export const setProviderSecret = (slot: string, algorithm_id: string, name: string, value: string, password: string) =>
+  sendJson<{ secrets_set: readonly string[] }>('/api/anatomy/providers/secret', 'PUT', { slot, algorithm_id, name, value, password });
+export const deleteProviderSecret = (slot: string, algorithm_id: string, name: string, password: string) =>
+  sendJson<{ secrets_set: readonly string[] }>('/api/anatomy/providers/secret', 'PUT', { slot, algorithm_id, name, delete: true, password });
 export const applyAnatomyAutofit = (clear_overrides = false) =>
   sendJson<{ applied_profile: string; snapshot: AnatomySnapshot }>('/api/anatomy/autofit', 'POST', { clear_overrides });
 

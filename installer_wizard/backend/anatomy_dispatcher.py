@@ -15,6 +15,7 @@ from typing import Any, Callable
 
 from anatomy_scanner import AnatomyScanner, scanner as default_scanner
 from nxpkg import validate_permissions
+from provider_config import provider_secrets
 
 log = logging.getLogger("nuxiva.anatomy_dispatcher")
 
@@ -249,6 +250,14 @@ class AnatomyDispatcher:
 
         raise DispatchError("missing_executable_payload")
 
+    @staticmethod
+    def _provider_payload(slot: str, algo: dict[str, Any], slot_obj: dict[str, Any], payload: dict[str, Any]) -> dict[str, Any]:
+        config = algo.get("config") or {}
+        if not config.get("params") and not config.get("secrets"):
+            return payload
+        secrets = provider_secrets.get(slot, algo["id"], config.get("secrets", [])) if config.get("secrets") else {}
+        return {**payload, "_provider": {"params": dict((slot_obj.get("params") or {}).get(algo["id"], {})), "secrets": secrets}}
+
     def _tripped(self, key: str) -> bool:
         row = self._breaker.get(key)
         if not row or row[0] < BREAKER_THRESHOLD:
@@ -281,7 +290,7 @@ class AnatomyDispatcher:
             key = f"{slot}:{algo_id}"
             t0 = time.perf_counter()
             try:
-                result = self._execute_one(by_id[algo_id], payload, budget)
+                result = self._execute_one(by_id[algo_id], self._provider_payload(slot, by_id[algo_id], slot_obj, payload), budget)
             except Exception as exc:
                 last_exc = exc
                 log.warning("Algoritmo %s per %s fallito (%s)", algo_id, slot, exc)
