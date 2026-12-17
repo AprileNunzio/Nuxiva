@@ -11,6 +11,7 @@ from agenti.store.repositories import (
     add_repository,
     find_custom_package,
     load_repositories,
+    refresh_repository,
     remove_repository,
 )
 from agenti.store.service import store_service
@@ -81,6 +82,20 @@ async def create_store_repository(
         raise HTTPException(400, str(val_err))
 
 
+@admin_routes.post("/api/store/repositories/{repo_id}/refresh")
+async def refresh_store_repository(
+    repo_id: str,
+    _: str = Depends(require_admin),
+    __: None = Depends(_verify_origin_and_csrf),
+) -> JSONResponse:
+    try:
+        repo = await refresh_repository(repo_id)
+    except ValueError as err:
+        raise HTTPException(400, str(err))
+    safe = {k: v for k, v in repo.items() if k != "packages"}
+    return JSONResponse({"ok": True, "repository": safe}, headers=NO_CACHE)
+
+
 @admin_routes.delete("/api/store/repositories/{repo_id}")
 async def delete_store_repository(
     repo_id: str,
@@ -147,16 +162,18 @@ async def install_store_package(
     _: None = Depends(_verify_origin_and_csrf),
 ) -> JSONResponse:
     force = False
+    accept_risk = False
     try:
         body = await request.json()
         if isinstance(body, dict):
             force = bool(body.get("force", False))
+            accept_risk = body.get("accept_risk") is True
     except Exception:
         pass
     if not force:
         force = request.query_params.get("force") == "1"
 
-    res = await store_service.install_package(item_id, user, force=force)
+    res = await store_service.install_package(item_id, user, force=force, accept_risk=accept_risk)
     if res.get("advisory"):
         return JSONResponse(res, status_code=200, headers=NO_CACHE)
     if not res.get("ok"):

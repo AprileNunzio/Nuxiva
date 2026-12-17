@@ -59,7 +59,19 @@ export async function deleteStoreRepository(repoId: string): Promise<void> {
   }
 }
 
-export async function installPackage(itemId: string, force: boolean = false): Promise<StoreInstallResponse> {
+export async function refreshStoreRepository(repoId: string): Promise<void> {
+  const res = await fetch(`/api/store/repositories/${encodeURIComponent(repoId)}/refresh`, {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: { 'X-Nuxiva-Request': '1' }
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.detail || data.error || 'refresh_repository_failed');
+  }
+}
+
+export async function installPackage(itemId: string, force: boolean = false, acceptRisk: boolean = false): Promise<StoreInstallResponse> {
   const res = await fetch(`/api/store/packages/${encodeURIComponent(itemId)}/install`, {
     method: 'POST',
     credentials: 'same-origin',
@@ -67,7 +79,7 @@ export async function installPackage(itemId: string, force: boolean = false): Pr
       'Content-Type': 'application/json',
       'X-Nuxiva-Request': '1'
     },
-    body: JSON.stringify({ force })
+    body: JSON.stringify({ force, accept_risk: acceptRisk })
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {

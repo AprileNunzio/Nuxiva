@@ -9,6 +9,8 @@ from typing import Any, Optional
 from config import STATE_DIR
 from agenti.store.integrity import validate_package_security_contract
 from agenti.store.netguard import UnsafeUrl, validate_public_https_url
+from agenti.store.repository_index import MAX_INDEX_BYTES, IndexInvalid, parse_index, verify_index
+from agenti.store.safe_fetch import FetchError, fetch_bytes
 
 log = logging.getLogger("nuxiva.store.repositories")
 
@@ -212,6 +214,8 @@ def add_repository(name: str, url: str, description: str = "", packages: Optiona
         "description": str(description or "").strip() or "Repository personale configurato dall'utente",
         "official": False,
         "enabled": True,
+        "trust": "manual",
+        "sequence": 0,
         "created_at": time.time(),
         "packages": cached_packages,
         "packages_count": len(cached_packages),
@@ -268,6 +272,10 @@ def get_custom_packages() -> list[dict[str, Any]]:
                     "version": pkg.get("version", "1.0.0"),
                     "language": pkg.get("language", "python"),
                     "contract": pkg.get("contract", ""),
+                    "install_url": pkg.get("install_url", ""),
+                    "checksum": pkg.get("checksum", ""),
+                    "allowed_hosts": list(pkg.get("allowed_hosts") or []),
+                    "capabilities": list(pkg.get("capabilities") or []),
                 })
     return custom_items
 
@@ -278,3 +286,56 @@ def find_custom_package(item_id: str) -> Optional[dict[str, Any]]:
         if it.get("id") == item_id:
             return it
     return None
+
+
+def get_repository(repo_id: str) -> Optional[dict[str, Any]]:
+    return next((r for r in load_repositories() if r.get("id") == repo_id), None)
+
+
+def repository_trust(repo_id: str) -> str:
+    repo = get_repository(repo_id)
+    if repo is None:
+        return "unknown"
+    return "official" if repo.get("official") else str(repo.get("trust") or "manual")
+
+
+async def refresh_repository(repo_id: str, *, transport: Any = None, resolver: Any = None) -> dict[str, Any]:
+    from nxpkg_trust import trusted_public_pems
+
+    repos = load_repositories()
+    repo = next((r for r in repos if r.get("id") == repo_id), None)
+    if repo is None or repo.get("official"):
+        raise ValueError("repository_not_refreshable")
+    try:
+        raw = await fetch_bytes(str(repo["url"]), MAX_INDEX_BYTES, transport=transport, resolver=resolver, accept="application/json")
+        verified = verify_index(parse_index(raw), trusted_public_pems())
+    except (FetchError, IndexInvalid) as exc:
+        raise ValueError(str(exc)) from exc
+    payload = verified["payload"]
+    previous = int(repo.get("sequence") or 0)
+    if int(payload["sequence"]) < previous:
+        raise ValueError("index_rollback_rejected")
+    if repo.get("signer") and verified["fingerprint"] and repo["signer"] != verified["fingerprint"] and verified["trust"] != "trusted":
+        raise ValueError("index_signer_changed")
+
+    packages: list[dict[str, Any]] = []
+    for pkg in payload["packages"][:MAX_PACKAGES_PER_REPOSITORY]:
+        if not isinstance(pkg, dict):
+            continue
+        normalized = _normalize_package(repo_id, pkg, str(repo.get("name", "")))
+        if normalized is None:
+            continue
+        if normalized["install_url"] and not normalized["checksum"]:
+            continue
+        packages.append(normalized)
+
+    repo.update({
+        "trust": verified["trust"],
+        "signer": verified["fingerprint"],
+        "sequence": int(payload["sequence"]),
+        "refreshed_at": time.time(),
+        "packages": packages,
+        "packages_count": len(packages),
+    })
+    save_repositories(repos)
+    return repo

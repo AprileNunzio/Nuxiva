@@ -6,6 +6,7 @@ import {
   addStoreRepository,
   deleteStoreRepository,
   installPackage,
+  refreshStoreRepository,
   uninstallPackage
 } from './api';
 import { StorePackage, StoreResources, StoreInstallResponse, StoreRepository } from './types';
@@ -85,11 +86,11 @@ export function View() {
     setCurrentPage(1);
   }, [activeCategory, searchQuery]);
 
-  const handleInstall = async (pkg: StorePackage, force: boolean = false) => {
+  const handleInstall = async (pkg: StorePackage, force: boolean = false, acceptRisk: boolean = false) => {
     try {
       setBusyId(pkg.id);
       setErrorMsg(null);
-      const res = await installPackage(pkg.id, force);
+      const res = await installPackage(pkg.id, force, acceptRisk);
       if (res.advisory && res.can_force) {
         setAdvisoryData({ pkg, response: res });
         return;
@@ -97,6 +98,11 @@ export function View() {
       setAdvisoryData(null);
       await loadData();
     } catch (err: any) {
+      if (err.message === 'risk_confirmation_required' && !acceptRisk && window.confirm(t('risk_confirm'))) {
+        setBusyId(null);
+        await handleInstall(pkg, force, true);
+        return;
+      }
       setErrorMsg(err.message || t('insufficient_space'));
     } finally {
       setBusyId(null);
@@ -144,6 +150,19 @@ export function View() {
     } catch (err: any) {
       setErrorMsg(err.message || 'Errore durante il collegamento del repository.');
       throw err;
+    }
+  };
+
+  const handleRefreshRepository = async (repoId: string) => {
+    try {
+      setLoading(true);
+      setErrorMsg(null);
+      await refreshStoreRepository(repoId);
+      await loadData();
+    } catch (err: any) {
+      setErrorMsg(err.message || 'refresh_repository_failed');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -326,6 +345,7 @@ export function View() {
           packages={packages}
           onOpenAddRepo={() => setShowAddRepoModal(true)}
           onDeleteRepo={handleDeleteRepository}
+          onRefreshRepo={handleRefreshRepository}
           t={t}
         />
       )}

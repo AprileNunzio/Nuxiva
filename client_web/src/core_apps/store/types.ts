@@ -26,6 +26,7 @@ export interface StoreRepository {
   official: boolean;
   enabled: boolean;
   packages_count?: number;
+  trust?: 'official' | 'trusted' | 'untrusted' | 'unsigned' | 'manual';
 }
 
 export interface StoreCatalogResponse {
