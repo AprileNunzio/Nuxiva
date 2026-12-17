@@ -2,7 +2,7 @@
 
 # ADR-0003: Extension Points, Provider Chains and External Repositories
 
-- **Status**: Proposed · **Date**: 2026-12-16
+- **Status**: Accepted, steps 1-4 implemented · **Date**: 2026-12-16
 
 ## 1. In Simple Words (For Everyone)
 Every part of Nuxiva that can be done in more than one way (a widget, a data source, a tool, an agent, a reasoning method, an algorithm such as number-plate recognition) becomes a **slot**. Each slot holds an ordered list of **providers**: the default first, then as many fallbacks as you want. You manage the lists from the admin page on port `8080`. Anyone can publish their own providers in an external repository, and you can install them at your own risk. Nuxiva works fully on its own without any repository.

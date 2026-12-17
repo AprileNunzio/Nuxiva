@@ -2,7 +2,7 @@
 
 # ADR-0003: Puntos de extensión, cadenas de proveedores y repositorios externos
 
-- **Estado**: Propuesto · **Fecha**: 2026-12-16
+- **Estado**: Aceptado, pasos 1-4 implementados · **Fecha**: 2026-12-16
 
 ## 1. En palabras simples (para todos)
 Cada parte de Nuxiva que se puede hacer de más de una manera (un widget, una fuente de datos, una herramienta, un agente, un método de razonamiento, un algoritmo como el reconocimiento de matrículas) pasa a ser un **slot**. Cada slot contiene una lista ordenada de **proveedores**: primero el predeterminado y después todos los de respaldo que quieras. Gestionas las listas desde la página de administración en el puerto `8080`. Cualquiera puede publicar sus proveedores en un repositorio externo y tú puedes instalarlos bajo tu propio riesgo. Nuxiva funciona por completo por sí solo, sin ningún repositorio.

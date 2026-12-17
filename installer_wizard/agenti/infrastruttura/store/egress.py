@@ -58,6 +58,19 @@ def _save(owners: dict[str, list[str]]) -> None:
         raise
 
 
+_DECLARED: dict[str, list[str]] = {}
+
+
+def register_declared(owner: str, hosts: list[str]) -> None:
+    cleaned = clean_hosts(hosts)
+    if cleaned and (owner in _DECLARED or len(_DECLARED) < MAX_OWNERS):
+        _DECLARED[owner] = cleaned
+
+
+def declared_owners() -> dict[str, dict[str, list[str]]]:
+    return {owner: {"declared": hosts, "approved": approved_hosts(owner, hosts)} for owner, hosts in sorted(_DECLARED.items())}
+
+
 def approved_hosts(owner: str, declared: list[str]) -> list[str]:
     allowed = set(declared)
     return [h for h in _load().get(owner, []) if h in allowed]

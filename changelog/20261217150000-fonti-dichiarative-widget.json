@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-17",
+  "title": {
+    "it": "Fonti dati dichiarative per i widget, con approvazione dei siti",
+    "en": "Declarative data sources for widgets, with site approval",
+    "fr": "Sources de données déclaratives pour les widgets, avec approbation des sites",
+    "es": "Fuentes de datos declarativas para widgets, con aprobación de sitios"
+  },
+  "features": [
+    {
+      "it": "Un widget può ottenere dati da un sito con un semplice file di descrizione (indirizzo, parametri e campi da mostrare), senza eseguire codice di terzi.",
+      "en": "A widget can get data from a website through a simple description file (address, parameters and fields to show), without running third-party code.",
+      "fr": "Un widget peut obtenir des données d'un site grâce à un simple fichier de description (adresse, paramètres et champs à afficher), sans exécuter de code tiers.",
+      "es": "Un widget puede obtener datos de un sitio con un simple archivo de descripción (dirección, parámetros y campos a mostrar), sin ejecutar código de terceros."
+    },
+    {
+      "it": "Il sito deve essere approvato dall'amministratore con la password prima del primo collegamento; le risposte sono limitate in dimensione e riportate solo come testo e numeri.",
+      "en": "The site must be approved by the administrator with the password before the first connection; responses are size-limited and passed on only as text and numbers.",
+      "fr": "Le site doit être approuvé par l'administrateur avec le mot de passe avant la première connexion ; les réponses sont limitées en taille et transmises uniquement sous forme de texte et de nombres.",
+      "es": "El sitio debe ser aprobado por el administrador con la contraseña antes de la primera conexión; las respuestas tienen tamaño limitado y se pasan solo como texto y números."
+    }
+  ],
+  "fixes": []
+}

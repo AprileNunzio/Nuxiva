@@ -2,7 +2,7 @@
 
 # ADR-0003: Punti di estensione, catene di provider e repository esterne
 
-- **Stato**: Proposto · **Data**: 2026-12-16
+- **Stato**: Accettato, passi 1-4 implementati · **Data**: 2026-12-16
 
 ## 1. In parole semplici (per tutti)
 Ogni parte di Nuxiva che si può fare in più modi (un widget, una fonte dati, un tool, un agente, un metodo di ragionamento, un algoritmo come il riconoscimento targhe) diventa uno **slot**. Ogni slot contiene un elenco ordinato di **provider**: prima il default, poi tutti i fallback che vuoi. Gestisci gli elenchi dalla pagina amministrativa sulla porta `8080`. Chiunque può pubblicare i propri provider in una repository esterna e tu puoi installarli a tuo rischio. Nuxiva funziona completamente da solo, senza nessuna repository.

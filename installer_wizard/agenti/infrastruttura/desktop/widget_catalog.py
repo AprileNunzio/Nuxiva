@@ -5,9 +5,12 @@ from pathlib import Path
 
 import native_module
 from agenti import _widget_check
+from agenti.store.declarative_source import SPEC_FILE, DeclarativeSource, SpecError, load_spec
+from provider_config import clean_config
 
 log = logging.getLogger("nuxiva.widgets")
 SOURCE_FILE = "source.py"
+DECLARATIVE_FILE = SPEC_FILE
 
 
 def register_categories(found: dict[str, dict]) -> int:
@@ -41,10 +44,25 @@ def item_fields(m: dict) -> dict:
             "dwell": m.get("dwell"), "hours": m.get("hours")}
 
 
+def _declarative_source(m: dict):
+    path = Path(m["dir"]) / DECLARATIVE_FILE
+    if not path.is_file():
+        return None
+    try:
+        spec = load_spec(path, clean_config(m.get("config"))["params"])
+    except SpecError as exc:
+        log.warning("Fonte dichiarativa del widget %s non valida: %s", m.get("id"), exc)
+        return None
+    params = clean_config(m.get("config"))["params"]
+    return DeclarativeSource(f"widget/{m['id']}", spec, {name: item["default"] for name, item in params.items()})
+
+
 def _load_source(m: dict):
     path = Path(m["dir"]) / SOURCE_FILE
-    if m.get("source") != "system" or path.is_symlink() or not path.is_file():
-        return None
+    if m.get("source") != "system":
+        return _declarative_source(m)
+    if path.is_symlink() or not path.is_file():
+        return _declarative_source(m)
     spec = importlib.util.spec_from_file_location(f"nuxiva_widget_source_{m['id']}", path)
     if spec is None or spec.loader is None:
         return None
