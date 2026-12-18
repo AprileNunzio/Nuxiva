@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-16",
+  "title": {
+    "it": "Verifiche automatiche sulla scelta del server per i microfoni mesh",
+    "en": "Automated checks for mesh microphone server selection",
+    "fr": "Vérifications automatiques du choix du serveur pour les micros mesh",
+    "es": "Comprobaciones automáticas de la elección del servidor para micrófonos mesh"
+  },
+  "features": [
+    {
+      "it": "La scelta del server più potente per i microfoni ESP32 e satellite è ora coperta da test automatici, anche con dati di telemetria incompleti o nodi spenti.",
+      "en": "Picking the strongest server for ESP32 and satellite microphones is now covered by automated tests, including incomplete telemetry and offline nodes.",
+      "fr": "Le choix du serveur le plus puissant pour les micros ESP32 et satellites est désormais couvert par des tests automatiques, y compris avec télémétrie incomplète ou nœuds hors ligne.",
+      "es": "La elección del servidor más potente para micrófonos ESP32 y satélite queda cubierta por pruebas automáticas, incluso con telemetría incompleta o nodos apagados."
+    }
+  ],
+  "fixes": []
+}
