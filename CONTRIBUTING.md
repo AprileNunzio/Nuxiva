@@ -168,6 +168,49 @@ on existing installations (migrations, defaults, upgrade path) and documentation
 Update the four READMEs (and `installer_wizard/MCP.md` for agents and MCP) in the same pull request that changes
 behavior, configuration variables, API routes or security properties.
 
+## Translations and language packs
+
+Nuxiva ships modular, colocated translations in `it`, `en`, `fr` and `es`. Runtime dictionaries live next to the code
+that uses them:
+
+- `installer_wizard/agenti/<category>/<id>/language/<code>.json` (and `.../widget/<id>/language/<code>.json`) for features and widgets;
+- `installer_wizard/web/display/language/<code>.json`, `installer_wizard/skills/`, `installer_wizard/widgets/`,
+  `client_web/src/.../language/<code>.json` and `server/.../language/<code>.json` for display, skills, widgets and core apps;
+- `installer_wizard/bootstrap_language/<code>.txt` and `scripts/os/language/<code>.json` for the installer and OS scripts.
+
+A colocated dictionary is a JSON object with an optional `meta` (whose `locale` matches the file name) and a
+`dictionary` mapping stable snake_case or dotted keys to translated strings. Bundles longer than 500 lines are split:
+`<code>.json` keeps the base keys and `<code>/<area>.json` fragments contain only `{"dictionary": {...}}`, with no
+key duplicated across fragments. Placeholders such as `{{name}}`, `{0}` and `%s` are data, never translated, and must
+appear exactly as in the reference language (`it`, with `en` as fallback). Keep keys, environment variable names and
+paths unchanged; translate only the values, using natural phrasing in the target language.
+
+**Polishing an existing language**: edit the value in the relevant `<code>.json` (or fragment), preserve the keys and
+placeholders, and run the validation commands below.
+
+**Adding a community language pack** (for example `de`, `pt`, `ja` or `zh`):
+
+1. Use a lowercase two-letter code and copy `it.json` (plus every `<code>/<area>.json` fragment) into each scope as
+   `<code>.json`, then translate only the values.
+2. Add `installer_wizard/bootstrap_language/<code>.txt` with the same keys and `%s`/`%d` placeholders as `en.txt`,
+   and `scripts/os/language/<code>.json` mirroring `en.json`.
+3. Register the code in `UI_LANGUAGES` (`installer_wizard/backend/config.py`), `installer_wizard/lang_picker.sh`,
+   `scripts/os/i18n.sh` (`detect_os_lang`), `client_web/src/shared/i18n/locales/` and `translations.ts`, plus the
+   language tuples in `installer_wizard/agenti/_layout.py` and `_widget_check.py`. Update the locale lists in tests
+   that enumerate shipped languages so no scope is left half translated.
+
+**Validation script** (`scripts/ci/i18n_valid.py`, also run by `scripts/ci/check.sh`) checks JSON syntax,
+`meta.locale`, fragment structure and duplicate keys, key and fragment parity with the reference language, and
+placeholder parity; for new language packs it also enforces key and value limits. Run it together with the colocated
+i18n linter used by the `colocated-i18n-ast` pre-commit hook:
+
+```bash
+python scripts/ci/i18n_valid.py
+python installer_wizard/tests/test_colocated_i18n.py
+python scripts/ci/line_limit.py
+(cd installer_wizard && python -m unittest discover -s tests -t .)
+```
+
 ## Licensing of contributions
 
 Current Nuxiva releases are distributed under the **[Nuxiva Personal and Commercial License 1.0](LICENSE)**:
@@ -219,3 +262,4 @@ parte del contributo.
    comportamento, variabili, API o sicurezza.
 9. **Licenza**: i contributi sono regolati dalla [Nuxiva Personal and Commercial License](LICENSE)
    (uso domestico gratuito, uso commerciale a pagamento). I diritti MIT pregressi sono preservati in [LICENSE-MIT-LEGACY](LICENSE-MIT-LEGACY).
+10. **Traduzioni**: i dizionari colocati vivono accanto al codice in `language/`; chiavi e segnaposto (`{{name}}`, `{0}`, `%s`) restano invariati. Per aggiungere una lingua copia `it.json` e i frammenti, traduci solo i valori, registra il codice in `UI_LANGUAGES`, `lang_picker.sh`, `bootstrap_language/`, `scripts/os/i18n.sh` e `client_web`, poi esegui `python scripts/ci/i18n_valid.py` e `python installer_wizard/tests/test_colocated_i18n.py`.
