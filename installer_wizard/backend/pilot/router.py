@@ -28,6 +28,13 @@ class PairingVerifyRequest(BaseModel):
     ticketJson: str = Field(min_length=2, max_length=4096)
 
 
+class ProactivityEventRequest(BaseModel):
+    source: str = Field(min_length=1, max_length=128)
+    summary: str = Field(min_length=1, max_length=512)
+    urgency: str = Field(default="normal")
+    relevanceScore: int = Field(default=70, ge=0, le=100)
+
+
 class PilotStatusResponse(BaseModel):
     state: str
     ownerVerified: bool
@@ -46,6 +53,8 @@ def _native_module():
 
 _ENGINE = None
 _DISTILLER = None
+_LEDGER = None
+_ARBITER = None
 _PAIRING_SECRET = os.urandom(32)
 
 
@@ -61,6 +70,20 @@ def _get_distiller():
     if _DISTILLER is None:
         _DISTILLER = _native_module().RustMacroDistiller(3)
     return _DISTILLER
+
+
+def _get_ledger():
+    global _LEDGER
+    if _LEDGER is None:
+        _LEDGER = _native_module().RustAuditLedger()
+    return _LEDGER
+
+
+def _get_arbiter():
+    global _ARBITER
+    if _ARBITER is None:
+        _ARBITER = _native_module().RustProactivityArbiter(60, 30000)
+    return _ARBITER
 
 
 def _snapshot(redacted_count: int = 0) -> PilotStatusResponse:
@@ -80,15 +103,16 @@ async def get_pilot_status(_: str = Depends(require_admin)) -> PilotStatusRespon
 
 
 @router.post("/kill", response_model=PilotStatusResponse)
-async def kill_pilot(_: str = Depends(require_admin)) -> PilotStatusResponse:
+async def kill_pilot(user: str = Depends(require_admin)) -> PilotStatusResponse:
     _get_engine().halt_by_user()
+    _get_ledger().append(user, "pilot.halt_by_user", int(time.time() * 1000))
     return _snapshot()
 
 
 @router.post("/execute", response_model=PilotStatusResponse)
 async def execute_pilot(
     payload: PilotExecuteRequest,
-    _: str = Depends(require_admin),
+    user: str = Depends(require_admin),
 ) -> PilotStatusResponse:
     native = _native_module()
     engine = _get_engine()
@@ -100,13 +124,14 @@ async def execute_pilot(
         engine.authorize_step("nuxiva.web", "Pilot HUD", False, False, False)
     except ValueError as exc:
         raise HTTPException(status_code=403, detail=str(exc)) from exc
+    _get_ledger().append(user, f"pilot.execute:{sanitized}", int(time.time() * 1000))
     return _snapshot(redacted_count=redacted)
 
 
 @router.post("/macros/record")
 async def record_pilot_macro(
     payload: MacroRecordRequest,
-    _: str = Depends(require_admin),
+    user: str = Depends(require_admin),
 ) -> dict:
     try:
         encoded = _get_distiller().record_confirmed(
@@ -115,13 +140,14 @@ async def record_pilot_macro(
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+    _get_ledger().append(user, f"pilot.macro.record:{payload.triggerPhrase}", int(time.time() * 1000))
     return json.loads(encoded)
 
 
 @router.post("/pair/issue")
 async def issue_qr_pairing(
     payload: PairingIssueRequest,
-    _: str = Depends(require_admin),
+    user: str = Depends(require_admin),
 ) -> dict:
     now_ms = int(time.time() * 1000)
     try:
@@ -133,17 +159,47 @@ async def issue_qr_pairing(
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+    _get_ledger().append(user, f"pilot.pair.issue:{payload.nodeId}", now_ms)
     return json.loads(encoded)
 
 
 @router.post("/pair/verify")
 async def verify_qr_pairing(
     payload: PairingVerifyRequest,
-    _: str = Depends(require_admin),
+    user: str = Depends(require_admin),
 ) -> dict:
     now_ms = int(time.time() * 1000)
     try:
         _native_module().pilot_verify_pairing(_PAIRING_SECRET, payload.ticketJson, now_ms)
     except ValueError as exc:
         raise HTTPException(status_code=403, detail=str(exc)) from exc
+    _get_ledger().append(user, "pilot.pair.verify", now_ms)
     return {"verified": True}
+
+
+@router.get("/audit")
+async def get_pilot_audit(_: str = Depends(require_admin)) -> dict:
+    ledger = _get_ledger()
+    return {
+        "valid": ledger.verify_chain(),
+        "entries": json.loads(ledger.entries_json()),
+    }
+
+
+@router.post("/proactivity/evaluate")
+async def evaluate_proactivity(
+    payload: ProactivityEventRequest,
+    _: str = Depends(require_admin),
+) -> dict:
+    now_ms = int(time.time() * 1000)
+    try:
+        decision = _get_arbiter().evaluate(
+            payload.source,
+            payload.summary,
+            payload.urgency,
+            payload.relevanceScore,
+            now_ms,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {"decision": decision}

@@ -13,5 +13,6 @@
   "pilot.metrics.redacted": "PII Scrubbed: {count}",
   "pilot.input.placeholder": "Target UI element...",
   "pilot.execute.button": "Run",
+  "pilot.pair.button": "Generate Edge QR Ticket",
   "pilot.kill.hint": "Press Esc twice at any time to halt Pilot."
 }

@@ -13,5 +13,6 @@
   "pilot.metrics.redacted": "PII Masqués : {count}",
   "pilot.input.placeholder": "Élément UI cible...",
   "pilot.execute.button": "Exécuter",
+  "pilot.pair.button": "Générer Ticket QR Edge",
   "pilot.kill.hint": "Appuyez deux fois sur Échap à tout moment pour arrêter le Pilot."
 }

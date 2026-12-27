@@ -1,9 +1,10 @@
 use std::sync::Mutex;
 
 use nuxiva_pilot_core::{
-    KillSwitchState, MacroDistiller, MacroStep, PairingTicket, PilotError, PolicyGate,
-    SecurityContext, UiNode, issue_pairing_ticket, plan_target, sanitize_input, scrub_pii,
-    verify_pairing_ticket,
+    AmbientEvent, AuditLedger, KillSwitchState, MacroDistiller, MacroStep, OwnerLock,
+    PairingTicket, PilotError, PolicyGate, ProactivityArbiter, ProactivityDecision,
+    SecurityContext, UiNode, UrgencyLevel, issue_pairing_ticket, plan_target, sanitize_input,
+    scrub_pii, verify_pairing_ticket,
 };
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
@@ -156,9 +157,137 @@ fn pilot_verify_pairing(secret: &[u8], ticket_json: &str, now_epoch_ms: u64) -> 
     verify_pairing_ticket(secret, &ticket, now_epoch_ms).map_err(pilot_error)
 }
 
+#[pyclass(module = "nuxiva_native", frozen)]
+#[derive(Debug)]
+pub struct RustAuditLedger {
+    inner: Mutex<AuditLedger>,
+}
+
+#[pymethods]
+impl RustAuditLedger {
+    #[new]
+    fn new() -> Self {
+        Self {
+            inner: Mutex::new(AuditLedger::new()),
+        }
+    }
+
+    fn append(&self, actor: &str, action: &str, timestamp_ms: u64) -> PyResult<String> {
+        let mut guard = self.inner.lock().map_err(|_| poisoned())?;
+        let entry = guard.append(actor, action, timestamp_ms).map_err(pilot_error)?;
+        serde_json::to_string(&entry)
+            .map_err(|e| PyValueError::new_err(format!("serialize_audit_failed: {e}")))
+    }
+
+    fn entries_json(&self) -> PyResult<String> {
+        let guard = self.inner.lock().map_err(|_| poisoned())?;
+        serde_json::to_string(guard.entries())
+            .map_err(|e| PyValueError::new_err(format!("serialize_audit_failed: {e}")))
+    }
+
+    fn verify_chain(&self) -> PyResult<bool> {
+        let guard = self.inner.lock().map_err(|_| poisoned())?;
+        Ok(guard.verify_chain())
+    }
+}
+
+#[pyclass(module = "nuxiva_native", frozen)]
+#[derive(Debug)]
+pub struct RustProactivityArbiter {
+    inner: Mutex<ProactivityArbiter>,
+}
+
+#[pymethods]
+impl RustProactivityArbiter {
+    #[new]
+    #[pyo3(signature = (min_relevance = 60, cooldown_ms = 30000))]
+    fn new(min_relevance: u8, cooldown_ms: u64) -> Self {
+        Self {
+            inner: Mutex::new(ProactivityArbiter::new(min_relevance, cooldown_ms)),
+        }
+    }
+
+    fn set_quiet_hours(&self, active: bool) -> PyResult<()> {
+        let mut guard = self.inner.lock().map_err(|_| poisoned())?;
+        guard.set_quiet_hours(active);
+        Ok(())
+    }
+
+    fn evaluate(
+        &self,
+        source: &str,
+        summary: &str,
+        urgency: &str,
+        relevance_score: u8,
+        timestamp_ms: u64,
+    ) -> PyResult<String> {
+        let level = match urgency {
+            "low" => UrgencyLevel::Low,
+            "high" => UrgencyLevel::High,
+            "emergency" => UrgencyLevel::Emergency,
+            _ => UrgencyLevel::Normal,
+        };
+        let event = AmbientEvent {
+            source: String::from(source),
+            summary: String::from(summary),
+            urgency: level,
+            relevance_score,
+            timestamp_ms,
+        };
+        let mut guard = self.inner.lock().map_err(|_| poisoned())?;
+        let decision = guard.evaluate(&event).map_err(pilot_error)?;
+        Ok(String::from(match decision {
+            ProactivityDecision::SpeakNow => "speak_now",
+            ProactivityDecision::ShowWidgetOnly => "show_widget_only",
+            ProactivityDecision::Suppress => "suppress",
+        }))
+    }
+}
+
+#[pyclass(module = "nuxiva_native", frozen)]
+#[derive(Debug)]
+pub struct RustOwnerLock {
+    inner: Mutex<OwnerLock>,
+}
+
+#[pymethods]
+impl RustOwnerLock {
+    #[new]
+    #[pyo3(signature = (voiceprint_bytes, ttl_ms = 60000))]
+    fn new(voiceprint_bytes: &[u8], ttl_ms: u64) -> PyResult<Self> {
+        let lock = OwnerLock::enroll(voiceprint_bytes, ttl_ms).map_err(pilot_error)?;
+        Ok(Self {
+            inner: Mutex::new(lock),
+        })
+    }
+
+    fn verify(&self, candidate_bytes: &[u8], now_epoch_ms: u64) -> PyResult<bool> {
+        let mut guard = self.inner.lock().map_err(|_| poisoned())?;
+        match guard.verify(candidate_bytes, now_epoch_ms) {
+            Ok(()) => Ok(true),
+            Err(PilotError::OwnerVerificationFailed) => Ok(false),
+            Err(e) => Err(pilot_error(e)),
+        }
+    }
+
+    fn is_unlocked(&self, now_epoch_ms: u64) -> PyResult<bool> {
+        let guard = self.inner.lock().map_err(|_| poisoned())?;
+        Ok(guard.is_unlocked(now_epoch_ms))
+    }
+
+    fn lock(&self) -> PyResult<()> {
+        let mut guard = self.inner.lock().map_err(|_| poisoned())?;
+        guard.lock();
+        Ok(())
+    }
+}
+
 pub fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<RustPilotEngine>()?;
     m.add_class::<RustMacroDistiller>()?;
+    m.add_class::<RustAuditLedger>()?;
+    m.add_class::<RustProactivityArbiter>()?;
+    m.add_class::<RustOwnerLock>()?;
     m.add_function(wrap_pyfunction!(pilot_scrub_pii, m)?)?;
     m.add_function(wrap_pyfunction!(pilot_plan_target, m)?)?;
     m.add_function(wrap_pyfunction!(pilot_issue_pairing, m)?)?;

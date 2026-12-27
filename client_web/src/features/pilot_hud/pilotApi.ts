@@ -61,3 +61,26 @@ export async function dispatchPilotAction(req: PilotActionRequest): Promise<Pilo
     return null;
   }
 }
+
+export async function issuePairingTicket(nodeId: string): Promise<string | null> {
+  const cleanId = sanitizeQuery(nodeId);
+  if (!cleanId) {
+    return null;
+  }
+  try {
+    const res = await fetch(`${PILOT_API_BASE}/pair/issue`, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nodeId: cleanId, ttlMs: 60000 }),
+    });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    const data = await res.json();
+    return JSON.stringify(data);
+  } catch (err) {
+    reportError('pilot_pair_issue_failed', err, 'warning');
+    return null;
+  }
+}

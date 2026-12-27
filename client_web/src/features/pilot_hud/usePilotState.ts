@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { dispatchPilotAction, fetchPilotStatus, triggerKillSwitch } from './pilotApi';
+import { dispatchPilotAction, fetchPilotStatus, issuePairingTicket, triggerKillSwitch } from './pilotApi';
 import { PilotStatusSnapshot } from './types';
 
 const INITIAL_STATUS: PilotStatusSnapshot = {
@@ -16,6 +16,7 @@ export function usePilotState() {
   const [status, setStatus] = useState<PilotStatusSnapshot>(INITIAL_STATUS);
   const [expanded, setExpanded] = useState<boolean>(false);
   const [query, setQuery] = useState<string>('');
+  const [pairingTicket, setPairingTicket] = useState<string | null>(null);
   const lastEscRef = useRef<number>(0);
 
   const refresh = useCallback(async (signal?: AbortSignal) => {
@@ -40,6 +41,13 @@ export function usePilotState() {
       setQuery('');
     }
   }, [query]);
+
+  const requestPairing = useCallback(async () => {
+    const ticket = await issuePairingTicket('nuxiva-edge');
+    if (ticket) {
+      setPairingTicket(ticket);
+    }
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -70,7 +78,9 @@ export function usePilotState() {
     setExpanded,
     query,
     setQuery,
+    pairingTicket,
     haltNow,
     executeQuery,
+    requestPairing,
   };
 }

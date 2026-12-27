@@ -1,3 +1,4 @@
+pub mod audit;
 pub mod crypto;
 pub mod error;
 pub mod guard;
@@ -5,8 +6,10 @@ pub mod macro_distill;
 pub mod owner_lock;
 pub mod pairing;
 pub mod planner;
+pub mod proactivity;
 pub mod sanitizer;
 
+pub use audit::{AuditEntry, AuditLedger};
 pub use crypto::SealedKey;
 pub use error::{PilotError, PilotResult};
 pub use guard::{KillSwitchState, PolicyGate, SecurityContext, is_sensitive_app};
@@ -14,6 +17,7 @@ pub use macro_distill::{DistilledMacro, MacroDistiller, MacroStep};
 pub use owner_lock::OwnerLock;
 pub use pairing::{PairingTicket, issue_pairing_ticket, verify_pairing_ticket};
 pub use planner::{PilotPlan, UiBounds, UiNode, plan_target};
+pub use proactivity::{AmbientEvent, ProactivityArbiter, ProactivityDecision, UrgencyLevel};
 pub use sanitizer::{ScrubReport, sanitize_input, scrub_pii};
 
 #[cfg(test)]
@@ -117,5 +121,25 @@ mod tests {
                 Err(PilotError::PolicyDenied(String::from("pairing_ticket_expired")))
             );
         }
+    }
+
+    #[test]
+    fn arbitrates_proactivity_and_verifies_audit_chain() {
+        let mut arbiter = ProactivityArbiter::new(60, 10_000);
+        arbiter.set_quiet_hours(true);
+        let normal_event = AmbientEvent {
+            source: String::from("cam.front"),
+            summary: String::from("Courier arrived"),
+            urgency: UrgencyLevel::Normal,
+            relevance_score: 85,
+            timestamp_ms: 50_000,
+        };
+        assert_eq!(arbiter.evaluate(&normal_event), Ok(ProactivityDecision::ShowWidgetOnly));
+
+        let mut ledger = AuditLedger::new();
+        assert!(ledger.append("owner", "click btn_save with 482910", 50_000).is_ok());
+        assert!(ledger.append("pilot", "open settings", 51_000).is_ok());
+        assert!(ledger.verify_chain());
+        assert!(ledger.entries().first().is_some_and(|e| !e.action.contains("482910")));
     }
 }

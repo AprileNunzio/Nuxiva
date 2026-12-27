@@ -1,12 +1,22 @@
 import React from 'react';
-import { ShieldAlert, ShieldCheck, Square, Sparkles, Lock, EyeOff } from 'lucide-react';
+import { ShieldAlert, ShieldCheck, Square, Sparkles, Lock, EyeOff, QrCode } from 'lucide-react';
 import { useScopedI18n } from '../../shared/i18n/useScopedI18n';
 import { usePilotState } from './usePilotState';
 import './pilotHud.css';
 
 export const PilotHudView: React.FC = () => {
   const { t } = useScopedI18n('features/pilot_hud');
-  const { status, expanded, setExpanded, query, setQuery, haltNow, executeQuery } = usePilotState();
+  const {
+    status,
+    expanded,
+    setExpanded,
+    query,
+    setQuery,
+    pairingTicket,
+    haltNow,
+    executeQuery,
+    requestPairing,
+  } = usePilotState();
 
   const statusKey = `pilot.state.${status.state}`;
   const isActive = status.state === 'active';
@@ -79,6 +89,19 @@ export const PilotHudView: React.FC = () => {
               {t('pilot.execute.button')}
             </button>
           </form>
+
+          <button
+            type="button"
+            className="pilot-exec-btn"
+            onClick={() => void requestPairing()}
+          >
+            <QrCode className="pilot-icon-sm" aria-hidden="true" />
+            <span>{t('pilot.pair.button')}</span>
+          </button>
+
+          {pairingTicket && (
+            <code className="pilot-hint">{pairingTicket}</code>
+          )}
 
           <p className="pilot-hint">{t('pilot.kill.hint')}</p>
         </section>
