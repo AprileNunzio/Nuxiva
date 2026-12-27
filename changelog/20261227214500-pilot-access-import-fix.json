@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-27",
+  "title": {
+    "it": "Fix import require_admin da access nel router pilot",
+    "en": "Fix require_admin import from access in pilot router",
+    "fr": "Correction de l'import require_admin depuis access dans le routeur pilot",
+    "es": "Corrección de importación require_admin desde access en el router pilot"
+  },
+  "features": [
+    {
+      "it": "Allineamento dell'import di sicurezza require_admin al modulo access del backend.",
+      "en": "Aligned require_admin security import with the backend access module.",
+      "fr": "Alignement de l'import de sécurité require_admin sur le module access du backend.",
+      "es": "Alineación de la importación de seguridad require_admin con el módulo access del backend."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Risolto ImportError di require_admin nella suite Unit and API Tests.",
+      "en": "Fixed require_admin ImportError in the Unit and API Tests suite.",
+      "fr": "Correction de l'ImportError de require_admin dans la suite Unit and API Tests.",
+      "es": "Corregido el ImportError de require_admin en la suite Unit and API Tests."
+    }
+  ]
+}

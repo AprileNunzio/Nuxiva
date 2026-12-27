@@ -6,9 +6,9 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 try:
-    from auth import require_admin
+    from access import require_admin
 except ImportError:
-    from installer_wizard.backend.auth import require_admin
+    from installer_wizard.backend.access import require_admin
 
 router = APIRouter(prefix="/api/v1/pilot", tags=["pilot"])
 
