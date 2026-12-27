@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-27",
+  "title": {
+    "it": "Fix clippy su nuxiva-native e pulizia import Python per CI verde",
+    "en": "Fix nuxiva-native clippy lint and clean Python imports for green CI",
+    "fr": "Correction clippy sur nuxiva-native et nettoyage des imports Python pour CI verte",
+    "es": "Corrección de clippy en nuxiva-native y limpieza de imports Python para CI verde"
+  },
+  "features": [
+    {
+      "it": "Allineamento completo dei moduli pilot_core, nuxiva-native e client_satellite ai gate strict della pipeline CI.",
+      "en": "Full alignment of pilot_core, nuxiva-native, and client_satellite modules with strict CI pipeline gates.",
+      "fr": "Alignement complet des modules pilot_core, nuxiva-native et client_satellite sur les contrôles stricts de la CI.",
+      "es": "Alineación completa de los módulos pilot_core, nuxiva-native y client_satellite con las puertas estrictas de CI."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Risolto il lint clippy needless_pass_by_value su pilot_error in nuxiva-native e rimossi gli import inutilizzati in uia_bridge.py e test_pilot_uia.py.",
+      "en": "Fixed clippy needless_pass_by_value lint on pilot_error in nuxiva-native and removed unused imports in uia_bridge.py and test_pilot_uia.py.",
+      "fr": "Correction du lint clippy needless_pass_by_value sur pilot_error dans nuxiva-native et suppression des imports inutilisés dans uia_bridge.py et test_pilot_uia.py.",
+      "es": "Corregido el lint clippy needless_pass_by_value en pilot_error de nuxiva-native y eliminados imports sin uso en uia_bridge.py y test_pilot_uia.py."
+    }
+  ]
+}

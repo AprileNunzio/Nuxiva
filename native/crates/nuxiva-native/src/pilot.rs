@@ -11,6 +11,7 @@ use pyo3::prelude::*;
 
 use crate::errors::poisoned;
 
+#[allow(clippy::needless_pass_by_value)]
 fn pilot_error(error: PilotError) -> PyErr {
     PyValueError::new_err(error.to_string())
 }

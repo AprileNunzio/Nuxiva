@@ -1,6 +1,5 @@
 import unittest
 
-from permissions.gate import Gate
 from pilot import PilotSecurityError, UiNodeSnapshot, UiaPilotBridge
 
 

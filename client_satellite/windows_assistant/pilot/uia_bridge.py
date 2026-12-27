@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from typing import Iterable, Optional
 
-from actions.common import ActionError, Outcome, Request
+from actions.common import ActionError, Request
 from permissions.gate import Gate
 
 DENIED_TOKENS = (
