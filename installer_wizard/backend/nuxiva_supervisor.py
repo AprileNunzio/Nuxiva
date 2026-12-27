@@ -321,7 +321,10 @@ def build(admin: bool) -> FastAPI:
             app.include_router(routes)
 
     if admin:
-        from installer_wizard.backend.pilot.admin_mount import mount_admin_extras
+        try:
+            from pilot.admin_mount import mount_admin_extras
+        except ImportError:
+            from installer_wizard.backend.pilot.admin_mount import mount_admin_extras
         mount_admin_extras(app, log)
 
         if client_web_dist.exists() and (client_web_dist / "index.html").exists():

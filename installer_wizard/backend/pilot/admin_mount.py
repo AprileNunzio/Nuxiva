@@ -13,7 +13,10 @@ def mount_admin_extras(app, log) -> None:
         log.warning("Router games_scanner non caricato: %s", exc)
 
     try:
-        from installer_wizard.backend.pilot import router as pilot_router
+        try:
+            from pilot import router as pilot_router
+        except ImportError:
+            from installer_wizard.backend.pilot import router as pilot_router
         app.include_router(pilot_router)
     except Exception as exc:
         log.warning("Router pilot non caricato: %s", exc)

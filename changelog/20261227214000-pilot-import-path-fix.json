@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-27",
+  "title": {
+    "it": "Fix import relativi del modulo pilot in nuxiva_supervisor",
+    "en": "Fix pilot module import paths in nuxiva_supervisor",
+    "fr": "Correction des imports du module pilot dans nuxiva_supervisor",
+    "es": "Corrección de rutas de importación del módulo pilot en nuxiva_supervisor"
+  },
+  "features": [
+    {
+      "it": "Supporto duale per il caricamento del router pilot sia con sys.path su installer_wizard/backend che dalla root del repository.",
+      "en": "Dual import path support for the pilot router under both installer_wizard/backend sys.path and repository root.",
+      "fr": "Prise en charge double du chemin d'import du routeur pilot sous installer_wizard/backend et racine du dépôt.",
+      "es": "Soporte dual de rutas de importación para el router pilot tanto desde installer_wizard/backend como desde la raíz del repositorio."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Risolto ImportError in tests.test_supervisor e negli altri test della suite installer_wizard.",
+      "en": "Fixed ImportError in tests.test_supervisor and dependent tests across the installer_wizard suite.",
+      "fr": "Correction de l'ImportError dans tests.test_supervisor et les tests associés d'installer_wizard.",
+      "es": "Corregido el ImportError en tests.test_supervisor y pruebas dependientes de installer_wizard."
+    }
+  ]
+}
