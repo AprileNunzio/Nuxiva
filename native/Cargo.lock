@@ -2981,6 +2981,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-pilot-core"
+version = "5.8.30"
+dependencies = [
+ "aes",
+ "base64 0.23.1",
+ "cbc",
+ "getrandom 0.3.4",
+ "hmac",
+ "serde",
+ "sha2",
+ "subtle",
+ "unicode-normalization",
+ "zeroize",
+]
+
+[[package]]
 name = "nuxiva-policy-engine"
 version = "5.8.30"
 dependencies = [

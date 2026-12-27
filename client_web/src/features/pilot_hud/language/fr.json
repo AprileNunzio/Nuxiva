@@ -1,0 +1,17 @@
+{
+  "pilot.hud.aria_label": "HUD Pilot Zero-Trust",
+  "pilot.panel.title": "Contrôle Pilot Zero-Trust",
+  "pilot.state.idle": "Pilot Prêt",
+  "pilot.state.active": "Pilot Actif",
+  "pilot.state.halted_by_user": "Arrêté par l'Utilisateur",
+  "pilot.state.halted_by_security": "Bloqué par Politique",
+  "pilot.stop.button": "STOP",
+  "pilot.stop.aria_label": "Arrêt d'Urgence Pilot",
+  "pilot.owner.verified": "Propriétaire Vérifié",
+  "pilot.owner.locked": "Verrou Propriétaire",
+  "pilot.metrics.budget": "Budget : {count}",
+  "pilot.metrics.redacted": "PII Masqués : {count}",
+  "pilot.input.placeholder": "Élément UI cible...",
+  "pilot.execute.button": "Exécuter",
+  "pilot.kill.hint": "Appuyez deux fois sur Échap à tout moment pour arrêter le Pilot."
+}
