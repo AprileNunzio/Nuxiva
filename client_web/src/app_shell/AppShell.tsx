@@ -19,6 +19,7 @@ import { useDesktopShortcuts } from './desktopShortcuts';
 import { useWorkbenchAutoLaunch } from '../apps/repair_workbench/hooks/useWorkbenchAutoLaunch';
 import { LiveCaptionsOverlay } from '../features/live_captions';
 import { RemoteKioskGlobalPrompt } from '../features/remote_kiosk';
+import { PilotHudView } from '../features/pilot_hud';
 import { NetworkFlyout } from './tray/network/NetworkFlyout';
 import { BluetoothFlyout } from './tray/bluetooth/BluetoothFlyout';
 import { FullscreenToggle } from './fullscreen/FullscreenToggle';
@@ -220,6 +221,7 @@ export function WebOSDesktop({ user, onSignOut }: { user: string; onSignOut: () 
       <NotificationCenter visible={notifications} onClose={() => setNotifications(false)} onCountChange={setNotificationCount} />
       <LiveCaptionsOverlay />
       <RemoteKioskGlobalPrompt />
+      <PilotHudView />
     </div>
   );
 }

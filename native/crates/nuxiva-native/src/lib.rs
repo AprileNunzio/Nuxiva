@@ -80,6 +80,7 @@ mod nvr;
 mod onboarding;
 mod peer_ledger;
 mod percept;
+mod pilot;
 mod planner;
 mod presence;
 mod proactivity;
@@ -387,5 +388,6 @@ fn nuxiva_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(update_valid_package, m)?)?;
     onboarding::register(m)?;
     synapse::register(m)?;
+    pilot::register(m)?;
     Ok(())
 }
