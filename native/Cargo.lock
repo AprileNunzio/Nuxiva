@@ -2407,6 +2407,7 @@ name = "nuxiva-egress"
 version = "5.8.30"
 dependencies = [
  "landlock",
+ "nuxiva-pilot-core",
  "serde",
  "serde_json",
  "tokio",
@@ -2858,6 +2859,7 @@ dependencies = [
  "nuxiva-peer-core",
  "nuxiva-peer-ledger",
  "nuxiva-percept-core",
+ "nuxiva-pilot-core",
  "nuxiva-presence-core",
  "nuxiva-proactivity-core",
  "nuxiva-reason-engine",
