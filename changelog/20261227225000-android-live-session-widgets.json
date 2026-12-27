@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-27",
+  "title": {
+    "it": "Modalità Android Live stile Gemini/Claude Live con widget contestuali dinamici",
+    "en": "Android Live Mode (Gemini/Claude Live style) with contextual dynamic widgets",
+    "fr": "Mode Android Live (style Gemini/Claude Live) avec widgets contextuels dynamiques",
+    "es": "Modo Android Live (estilo Gemini/Claude Live) con widgets contextuales dinámicos"
+  },
+  "features": [
+    {
+      "it": "Aggiunti LiveSessionModels e LiveSessionReducer in client_apk/logic con stati Listening/Thinking/Speaking/Paused/Muted, barge-in immediato e gestione widget contestuali.",
+      "en": "Added LiveSessionModels and LiveSessionReducer in client_apk/logic with Listening/Thinking/Speaking/Paused/Muted states, instant barge-in, and contextual widgets.",
+      "fr": "Ajout de LiveSessionModels et LiveSessionReducer dans client_apk/logic avec états Listening/Thinking/Speaking/Paused/Muted, barge-in immédiat et widgets contextuels.",
+      "es": "Añadidos LiveSessionModels y LiveSessionReducer en client_apk/logic con estados Listening/Thinking/Speaking/Paused/Muted, barge-in inmediato y widgets contextuales."
+    },
+    {
+      "it": "Creata l'interfaccia Compose LiveSessionOverlay, LiveControlsBar e LiveWidgetSheet integrata in MobileHubScreen con localizzazione completa IT/EN/FR/ES.",
+      "en": "Created LiveSessionOverlay, LiveControlsBar, and LiveWidgetSheet Compose UI integrated in MobileHubScreen with full IT/EN/FR/ES localization.",
+      "fr": "Création de l'interface Compose LiveSessionOverlay, LiveControlsBar et LiveWidgetSheet intégrée dans MobileHubScreen avec localisation IT/EN/FR/ES.",
+      "es": "Creada la interfaz Compose LiveSessionOverlay, LiveControlsBar y LiveWidgetSheet integrada en MobileHubScreen con localización IT/EN/FR/ES."
+    }
+  ],
+  "fixes": []
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_phase_idle">Tap to talk</string>
+    <string name="live_phase_listening">Listening…</string>
+    <string name="live_phase_thinking">Thinking…</string>
+    <string name="live_phase_speaking">Speaking…</string>
+    <string name="live_phase_paused">Paused</string>
+    <string name="live_phase_muted">Mic Muted</string>
+    <string name="live_barge_in_hint">Tap orb or speak to interrupt</string>
+    <string name="live_btn_mute">Mute</string>
+    <string name="live_btn_unmute">Unmute</string>
+    <string name="live_btn_camera">Vision</string>
+    <string name="live_btn_pause">Pause</string>
+    <string name="live_btn_resume">Resume</string>
+    <string name="live_btn_end">End</string>
+    <string name="live_btn_approve">Approve</string>
+    <string name="live_btn_dismiss">Dismiss</string>
+    <string name="live_widget_timer_seconds">%1$ds</string>
+    <string name="live_mode_toggle">Live</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_phase_idle">Appuyez pour parler</string>
+    <string name="live_phase_listening">À l\'écoute…</string>
+    <string name="live_phase_thinking">Réflexion…</string>
+    <string name="live_phase_speaking">Réponse en cours…</string>
+    <string name="live_phase_paused">En pause</string>
+    <string name="live_phase_muted">Micro coupé</string>
+    <string name="live_barge_in_hint">Touchez l\'orbe ou parlez pour interrompre</string>
+    <string name="live_btn_mute">Muet</string>
+    <string name="live_btn_unmute">Activer</string>
+    <string name="live_btn_camera">Vision</string>
+    <string name="live_btn_pause">Pause</string>
+    <string name="live_btn_resume">Reprendre</string>
+    <string name="live_btn_end">Fin</string>
+    <string name="live_btn_approve">Approuver</string>
+    <string name="live_btn_dismiss">Fermer</string>
+    <string name="live_widget_timer_seconds">%1$ds</string>
+    <string name="live_mode_toggle">Live</string>
+</resources>

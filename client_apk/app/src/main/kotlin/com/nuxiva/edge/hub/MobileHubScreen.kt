@@ -17,6 +17,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -24,6 +25,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -33,6 +37,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.nuxiva.edge.R
 import com.nuxiva.edge.core.AppGraph
+import com.nuxiva.edge.features.live_session.LiveSessionOverlay
 import com.nuxiva.edge.ui.LocalTokens
 import com.nuxiva.edge.ui.Stat
 import com.nuxiva.edge.ui.fullSpan
@@ -44,6 +49,7 @@ private val WIDE_BREAKPOINT = 600.dp
 
 @Composable
 fun MobileHubScreen(graph: AppGraph, prefs: HubPrefs, onMenu: () -> Unit) {
+    var liveOpen by remember { mutableStateOf(false) }
     val tokens = LocalTokens.current
     val vitals by rememberVitals(graph)
     val clock by rememberClock()
@@ -125,6 +131,18 @@ fun MobileHubScreen(graph: AppGraph, prefs: HubPrefs, onMenu: () -> Unit) {
         }
         IconButton(onClick = onMenu, modifier = Modifier.align(Alignment.TopStart)) {
             Icon(Icons.Filled.Menu, contentDescription = stringResource(R.string.hub_menu_title), tint = Color.White)
+        }
+        FilledTonalButton(
+            onClick = { liveOpen = true },
+            modifier = Modifier.align(Alignment.TopEnd).padding(end = 12.dp, top = 4.dp),
+        ) {
+            Text(stringResource(R.string.live_mode_toggle))
+        }
+        if (liveOpen) {
+            LiveSessionOverlay(
+                audioLevel = reading?.level ?: 0f,
+                onClose = { liveOpen = false },
+            )
         }
     }
 }
