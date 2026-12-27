@@ -1,15 +1,15 @@
 package com.nuxiva.logic.pilot
 
-sealed interface OfflineAction {
-    data class SetTimer(val minutes: Int) : OfflineAction
-    data class SetAlarm(val label: String) : OfflineAction
-    data class ToggleFlashlight(val enabled: Boolean) : OfflineAction
-    data class OpenApp(val appName: String) : OfflineAction
-    data object RequiresServerBrain : OfflineAction
+public sealed interface OfflineAction {
+    public data class SetTimer(public val minutes: Int) : OfflineAction
+    public data class SetAlarm(public val label: String) : OfflineAction
+    public data class ToggleFlashlight(public val enabled: Boolean) : OfflineAction
+    public data class OpenApp(public val appName: String) : OfflineAction
+    public data object RequiresServerBrain : OfflineAction
 }
 
-object OfflineEdgeRouter {
-    fun route(rawUtterance: String): OfflineAction {
+public object OfflineEdgeRouter {
+    public fun route(rawUtterance: String): OfflineAction {
         val text = rawUtterance.trim().lowercase()
         if (text.isEmpty()) return OfflineAction.RequiresServerBrain
 

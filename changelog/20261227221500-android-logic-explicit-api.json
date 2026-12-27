@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-27",
+  "title": {
+    "it": "Fix visibilità explicitApi Kotlin in client_apk/logic per build APK Release",
+    "en": "Fix Kotlin explicitApi visibility in client_apk/logic for Release APK build",
+    "fr": "Correction de la visibilité Kotlin explicitApi dans client_apk/logic pour le build APK Release",
+    "es": "Corrección de visibilidad Kotlin explicitApi en client_apk/logic para el build APK Release"
+  },
+  "features": [
+    {
+      "it": "Dichiarazione esplicita public su tutti i tipi e metodi pubblici di PilotGuard e OfflineEdgeRouter.",
+      "en": "Added explicit public modifiers to all public types and methods in PilotGuard and OfflineEdgeRouter.",
+      "fr": "Ajout de modificateurs public explicites sur tous les types et méthodes publics de PilotGuard et OfflineEdgeRouter.",
+      "es": "Añadidos modificadores public explícitos en todos los tipos y métodos públicos de PilotGuard y OfflineEdgeRouter."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Risolto il fallimento di :logic:compileKotlin nel job android / apk del workflow Release.",
+      "en": "Fixed :logic:compileKotlin failure in the android / apk job of the Release workflow.",
+      "fr": "Correction de l'échec de :logic:compileKotlin dans le job android / apk du workflow Release.",
+      "es": "Corregido el fallo de :logic:compileKotlin en el job android / apk del flujo Release."
+    }
+  ]
+}

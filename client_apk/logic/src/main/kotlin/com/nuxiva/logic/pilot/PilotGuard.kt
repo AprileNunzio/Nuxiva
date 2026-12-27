@@ -1,26 +1,26 @@
 package com.nuxiva.logic.pilot
 
-data class UiNodeSpec(
-    val nodeId: String,
-    val label: String,
-    val clickable: Boolean,
-    val isPassword: Boolean,
+public data class UiNodeSpec(
+    public val nodeId: String,
+    public val label: String,
+    public val clickable: Boolean,
+    public val isPassword: Boolean,
 )
 
-enum class PilotKillState {
+public enum class PilotKillState {
     IDLE,
     ACTIVE,
     HALTED_BY_USER,
     HALTED_BY_SECURITY,
 }
 
-sealed interface PilotPlanOutcome {
-    data class ClickNode(val nodeId: String, val sanitizedLabel: String) : PilotPlanOutcome
-    data class RequestVisionCrop(val nodeId: String) : PilotPlanOutcome
-    data class Blocked(val reason: String) : PilotPlanOutcome
+public sealed interface PilotPlanOutcome {
+    public data class ClickNode(public val nodeId: String, public val sanitizedLabel: String) : PilotPlanOutcome
+    public data class RequestVisionCrop(public val nodeId: String) : PilotPlanOutcome
+    public data class Blocked(public val reason: String) : PilotPlanOutcome
 }
 
-object PilotGuard {
+public object PilotGuard {
     private val deniedPackages = listOf(
         "keepass",
         "1password",
@@ -36,13 +36,13 @@ object PilotGuard {
 
     private val secretPrefixes = listOf("sk-", "nvapi-", "ghp_", "gho_", "AIza", "eyJ")
 
-    fun isSensitivePackage(packageName: String, title: String): Boolean {
+    public fun isSensitivePackage(packageName: String, title: String): Boolean {
         val pkg = packageName.lowercase()
         val ttl = title.lowercase()
         return deniedPackages.any { pkg.contains(it) || ttl.contains(it) }
     }
 
-    fun scrubPii(input: String): String {
+    public fun scrubPii(input: String): String {
         return input.split(' ').joinToString(" ") { token ->
             val clean = token.trim(',', '.', ';', ':', '"', '\'', '(', ')', '[', ']')
             when {
@@ -53,7 +53,7 @@ object PilotGuard {
         }
     }
 
-    fun planClick(
+    public fun planClick(
         state: PilotKillState,
         packageName: String,
         windowTitle: String,
