@@ -334,6 +334,12 @@ def build(admin: bool) -> FastAPI:
         except Exception as exc:
             log.warning("Router games_scanner non caricato: %s", exc)
 
+        try:
+            from installer_wizard.backend.pilot import router as pilot_router
+            app.include_router(pilot_router)
+        except Exception as exc:
+            log.warning("Router pilot non caricato: %s", exc)
+
         if client_web_dist.exists() and (client_web_dist / "index.html").exists():
             @app.get("/")
             @app.get("/canvas")

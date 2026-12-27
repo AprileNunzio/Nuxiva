@@ -1,0 +1,18 @@
+{
+  "pilot.hud.aria_label": "Zero-Trust Pilot HUD",
+  "pilot.panel.title": "Pilot Zero-Trust Control",
+  "pilot.state.idle": "Pilot Ready",
+  "pilot.state.active": "Pilot Active",
+  "pilot.state.halted_by_user": "Halted by User",
+  "pilot.state.halted_by_security": "Blocked by Policy",
+  "pilot.stop.button": "STOP",
+  "pilot.stop.aria_label": "Emergency Pilot Stop",
+  "pilot.owner.verified": "Owner Verified",
+  "pilot.owner.locked": "Owner Locked",
+  "pilot.metrics.budget": "Budget: {count}",
+  "pilot.metrics.redacted": "PII Scrubbed: {count}",
+  "pilot.input.placeholder": "Target UI element...",
+  "pilot.execute.button": "Run",
+  "pilot.pair.button": "Generate Edge QR Ticket",
+  "pilot.kill.hint": "Press Esc twice at any time to halt Pilot."
+}
