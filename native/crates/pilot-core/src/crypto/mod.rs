@@ -28,7 +28,9 @@ impl core::fmt::Debug for SealedKey {
 impl SealedKey {
     pub fn from_master(master: &[u8]) -> PilotResult<Self> {
         if master.len() < 32 {
-            return Err(PilotError::CryptoFailure(String::from("master_key_too_short")));
+            return Err(PilotError::CryptoFailure(String::from(
+                "master_key_too_short",
+            )));
         }
         let mut enc_mac = HmacSha256::new_from_slice(master)
             .map_err(|_| PilotError::CryptoFailure(String::from("hmac_init")))?;
@@ -68,7 +70,8 @@ impl SealedKey {
         mac.update(&ciphertext);
         let tag = mac.finalize().into_bytes();
 
-        let mut payload = Vec::with_capacity(16usize.saturating_add(ciphertext.len()).saturating_add(32));
+        let mut payload =
+            Vec::with_capacity(16usize.saturating_add(ciphertext.len()).saturating_add(32));
         payload.extend_from_slice(&iv);
         payload.extend_from_slice(&ciphertext);
         payload.extend_from_slice(&tag);
@@ -89,8 +92,12 @@ impl SealedKey {
         }
 
         let split_mac = raw.len().saturating_sub(32);
-        let body = raw.get(..split_mac).ok_or_else(|| PilotError::CryptoFailure(String::from("slice_bounds")))?;
-        let tag = raw.get(split_mac..).ok_or_else(|| PilotError::CryptoFailure(String::from("slice_bounds")))?;
+        let body = raw
+            .get(..split_mac)
+            .ok_or_else(|| PilotError::CryptoFailure(String::from("slice_bounds")))?;
+        let tag = raw
+            .get(split_mac..)
+            .ok_or_else(|| PilotError::CryptoFailure(String::from("slice_bounds")))?;
 
         let mut mac = HmacSha256::new_from_slice(self.mac_key.as_ref())
             .map_err(|_| PilotError::CryptoFailure(String::from("mac_init")))?;
@@ -101,8 +108,12 @@ impl SealedKey {
             return Err(PilotError::CryptoFailure(String::from("mac_mismatch")));
         }
 
-        let iv = body.get(..16).ok_or_else(|| PilotError::CryptoFailure(String::from("iv_bounds")))?;
-        let ct = body.get(16..).ok_or_else(|| PilotError::CryptoFailure(String::from("ct_bounds")))?;
+        let iv = body
+            .get(..16)
+            .ok_or_else(|| PilotError::CryptoFailure(String::from("iv_bounds")))?;
+        let ct = body
+            .get(16..)
+            .ok_or_else(|| PilotError::CryptoFailure(String::from("ct_bounds")))?;
         let dec = Aes256CbcDec::new_from_slices(self.enc_key.as_ref(), iv)
             .map_err(|_| PilotError::CryptoFailure(String::from("cipher_init")))?;
         let plain = dec

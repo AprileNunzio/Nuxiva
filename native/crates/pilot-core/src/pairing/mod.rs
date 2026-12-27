@@ -25,7 +25,9 @@ pub fn issue_pairing_ticket(
     ttl_ms: u64,
 ) -> PilotResult<PairingTicket> {
     if secret.len() < 32 {
-        return Err(PilotError::CryptoFailure(String::from("pairing_secret_too_short")));
+        return Err(PilotError::CryptoFailure(String::from(
+            "pairing_secret_too_short",
+        )));
     }
     let clean_node = sanitize_input(node_id)?;
     let mut nonce_bytes = [0u8; 16];
@@ -48,10 +50,14 @@ pub fn verify_pairing_ticket(
     now_epoch_ms: u64,
 ) -> PilotResult<()> {
     if secret.len() < 32 {
-        return Err(PilotError::CryptoFailure(String::from("pairing_secret_too_short")));
+        return Err(PilotError::CryptoFailure(String::from(
+            "pairing_secret_too_short",
+        )));
     }
     if now_epoch_ms > ticket.expires_at_epoch_ms {
-        return Err(PilotError::PolicyDenied(String::from("pairing_ticket_expired")));
+        return Err(PilotError::PolicyDenied(String::from(
+            "pairing_ticket_expired",
+        )));
     }
     let expected = sign_fields(
         secret,
@@ -60,12 +66,19 @@ pub fn verify_pairing_ticket(
         ticket.expires_at_epoch_ms,
     )?;
     if !bool::from(expected.as_bytes().ct_eq(ticket.signature.as_bytes())) {
-        return Err(PilotError::PolicyDenied(String::from("pairing_signature_invalid")));
+        return Err(PilotError::PolicyDenied(String::from(
+            "pairing_signature_invalid",
+        )));
     }
     Ok(())
 }
 
-fn sign_fields(secret: &[u8], node_id: &str, nonce: &str, expires_at_epoch_ms: u64) -> PilotResult<String> {
+fn sign_fields(
+    secret: &[u8],
+    node_id: &str,
+    nonce: &str,
+    expires_at_epoch_ms: u64,
+) -> PilotResult<String> {
     let mut mac = HmacSha256::new_from_slice(secret)
         .map_err(|_| PilotError::CryptoFailure(String::from("hmac_init")))?;
     mac.update(b"nuxiva-qr-pair-v1:");

@@ -13,7 +13,9 @@ pub struct OwnerLock {
 impl OwnerLock {
     pub fn enroll(voiceprint_bytes: &[u8], ttl_ms: u64) -> PilotResult<Self> {
         if voiceprint_bytes.len() < 16 {
-            return Err(PilotError::InvalidInput(String::from("voiceprint_too_short")));
+            return Err(PilotError::InvalidInput(String::from(
+                "voiceprint_too_short",
+            )));
         }
         Ok(Self {
             enrolled_digest: digest_voiceprint(voiceprint_bytes),

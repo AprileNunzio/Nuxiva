@@ -29,14 +29,19 @@ impl AuditLedger {
         }
     }
 
-    pub fn append(&mut self, actor: &str, action: &str, timestamp_ms: u64) -> PilotResult<AuditEntry> {
+    pub fn append(
+        &mut self,
+        actor: &str,
+        action: &str,
+        timestamp_ms: u64,
+    ) -> PilotResult<AuditEntry> {
         let clean_actor = scrub_pii(&sanitize_input(actor)?).sanitized_text;
         let clean_action = scrub_pii(&sanitize_input(action)?).sanitized_text;
         let seq = u64::try_from(self.entries.len()).unwrap_or(u64::MAX);
-        let prev = self
-            .entries
-            .last()
-            .map_or_else(|| String::from("0000000000000000"), |e| e.entry_hash.clone());
+        let prev = self.entries.last().map_or_else(
+            || String::from("0000000000000000"),
+            |e| e.entry_hash.clone(),
+        );
         let hash = compute_entry_hash(seq, timestamp_ms, &clean_actor, &clean_action, &prev);
 
         let entry = AuditEntry {

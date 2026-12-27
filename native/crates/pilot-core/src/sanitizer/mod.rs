@@ -12,7 +12,9 @@ pub struct ScrubReport {
 
 pub fn sanitize_input(raw: &str) -> PilotResult<String> {
     if raw.len() > MAX_INPUT_BYTES {
-        return Err(PilotError::InvalidInput(String::from("input_exceeds_max_bytes")));
+        return Err(PilotError::InvalidInput(String::from(
+            "input_exceeds_max_bytes",
+        )));
     }
     let normalized: String = raw
         .nfkc()
@@ -55,20 +57,18 @@ pub fn scrub_pii(input: &str) -> ScrubReport {
 }
 
 fn strip_punctuation(token: &str) -> &str {
-    token.trim_matches(|c: char| matches!(c, ',' | '.' | ';' | ':' | '"' | '\'' | '(' | ')' | '[' | ']'))
+    token.trim_matches(|c: char| {
+        matches!(
+            c,
+            ',' | '.' | ';' | ':' | '"' | '\'' | '(' | ')' | '[' | ']'
+        )
+    })
 }
 
 fn is_secret_token(raw: &str) -> bool {
     let clean = strip_punctuation(raw);
     let prefixes = [
-        "sk-",
-        "nvapi-",
-        "ghp_",
-        "gho_",
-        "AIza",
-        "xoxb-",
-        "xoxp-",
-        "eyJ",
+        "sk-", "nvapi-", "ghp_", "gho_", "AIza", "xoxb-", "xoxp-", "eyJ",
     ];
     if prefixes.iter().any(|p| clean.starts_with(p)) && clean.len() >= 16 {
         return true;

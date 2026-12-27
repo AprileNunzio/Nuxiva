@@ -82,7 +82,9 @@ impl RustPilotEngine {
             focused_is_password,
             requires_owner_lock,
         };
-        guard.authorize_step(&ctx, owner_verified).map_err(pilot_error)
+        guard
+            .authorize_step(&ctx, owner_verified)
+            .map_err(pilot_error)
     }
 }
 
@@ -106,7 +108,9 @@ impl RustMacroDistiller {
         let steps: Vec<MacroStep> = serde_json::from_str(steps_json)
             .map_err(|e| PyValueError::new_err(format!("invalid_steps_json: {e}")))?;
         let mut guard = self.inner.lock().map_err(|_| poisoned())?;
-        let record = guard.record_confirmed(trigger_phrase, steps).map_err(pilot_error)?;
+        let record = guard
+            .record_confirmed(trigger_phrase, steps)
+            .map_err(pilot_error)?;
         serde_json::to_string(&record)
             .map_err(|e| PyValueError::new_err(format!("serialize_macro_failed: {e}")))
     }
@@ -137,15 +141,21 @@ fn pilot_plan_target(
 ) -> PyResult<String> {
     let nodes: Vec<UiNode> = serde_json::from_str(nodes_json)
         .map_err(|e| PyValueError::new_err(format!("invalid_nodes_json: {e}")))?;
-    let plan = plan_target(app_identifier, window_title, &nodes, query_label)
-        .map_err(pilot_error)?;
+    let plan =
+        plan_target(app_identifier, window_title, &nodes, query_label).map_err(pilot_error)?;
     serde_json::to_string(&plan)
         .map_err(|e| PyValueError::new_err(format!("serialize_plan_failed: {e}")))
 }
 
 #[pyfunction]
-fn pilot_issue_pairing(secret: &[u8], node_id: &str, now_epoch_ms: u64, ttl_ms: u64) -> PyResult<String> {
-    let ticket = issue_pairing_ticket(secret, node_id, now_epoch_ms, ttl_ms).map_err(pilot_error)?;
+fn pilot_issue_pairing(
+    secret: &[u8],
+    node_id: &str,
+    now_epoch_ms: u64,
+    ttl_ms: u64,
+) -> PyResult<String> {
+    let ticket =
+        issue_pairing_ticket(secret, node_id, now_epoch_ms, ttl_ms).map_err(pilot_error)?;
     serde_json::to_string(&ticket)
         .map_err(|e| PyValueError::new_err(format!("serialize_ticket_failed: {e}")))
 }
@@ -174,7 +184,9 @@ impl RustAuditLedger {
 
     fn append(&self, actor: &str, action: &str, timestamp_ms: u64) -> PyResult<String> {
         let mut guard = self.inner.lock().map_err(|_| poisoned())?;
-        let entry = guard.append(actor, action, timestamp_ms).map_err(pilot_error)?;
+        let entry = guard
+            .append(actor, action, timestamp_ms)
+            .map_err(pilot_error)?;
         serde_json::to_string(&entry)
             .map_err(|e| PyValueError::new_err(format!("serialize_audit_failed: {e}")))
     }

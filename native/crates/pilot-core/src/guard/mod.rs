@@ -62,12 +62,15 @@ impl PolicyGate {
 
     #[must_use]
     pub fn actions_remaining(&self) -> u32 {
-        self.max_actions_per_session.saturating_sub(self.actions_executed)
+        self.max_actions_per_session
+            .saturating_sub(self.actions_executed)
     }
 
     pub fn activate(&mut self) -> PilotResult<()> {
         if self.state == KillSwitchState::HaltedBySecurity {
-            return Err(PilotError::PolicyDenied(String::from("security_halt_requires_reset")));
+            return Err(PilotError::PolicyDenied(String::from(
+                "security_halt_requires_reset",
+            )));
         }
         self.state = KillSwitchState::Active;
         self.actions_executed = 0;
@@ -87,7 +90,11 @@ impl PolicyGate {
         self.actions_executed = 0;
     }
 
-    pub fn authorize_step(&mut self, ctx: &SecurityContext, owner_verified: bool) -> PilotResult<()> {
+    pub fn authorize_step(
+        &mut self,
+        ctx: &SecurityContext,
+        owner_verified: bool,
+    ) -> PilotResult<()> {
         if self.state != KillSwitchState::Active {
             return Err(PilotError::KillSwitchActive);
         }
@@ -96,11 +103,15 @@ impl PolicyGate {
         }
         if ctx.focused_is_password {
             self.halt_by_security();
-            return Err(PilotError::PolicyDenied(String::from("password_field_blocked")));
+            return Err(PilotError::PolicyDenied(String::from(
+                "password_field_blocked",
+            )));
         }
         if is_sensitive_app(&ctx.app_identifier, &ctx.window_title) {
             self.halt_by_security();
-            return Err(PilotError::PolicyDenied(String::from("sensitive_app_blocked")));
+            return Err(PilotError::PolicyDenied(String::from(
+                "sensitive_app_blocked",
+            )));
         }
         if self.actions_executed >= self.max_actions_per_session {
             return Err(PilotError::RateLimitExceeded);

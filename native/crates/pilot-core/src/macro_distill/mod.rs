@@ -47,7 +47,9 @@ impl MacroDistiller {
         }
         for step in &steps {
             if is_sensitive_app(&step.app_identifier, "") {
-                return Err(PilotError::PolicyDenied(String::from("sensitive_app_in_macro")));
+                return Err(PilotError::PolicyDenied(String::from(
+                    "sensitive_app_in_macro",
+                )));
             }
         }
 

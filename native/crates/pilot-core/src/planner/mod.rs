@@ -42,7 +42,9 @@ pub fn plan_target(
     query_label: &str,
 ) -> PilotResult<PilotPlan> {
     if is_sensitive_app(app_id, window_title) {
-        return Err(PilotError::PolicyDenied(String::from("sensitive_app_blocked")));
+        return Err(PilotError::PolicyDenied(String::from(
+            "sensitive_app_blocked",
+        )));
     }
 
     let needle = query_label.trim().to_ascii_lowercase();
@@ -76,5 +78,7 @@ pub fn plan_target(
         });
     }
 
-    Err(PilotError::InvalidInput(String::from("target_node_not_found")))
+    Err(PilotError::InvalidInput(String::from(
+        "target_node_not_found",
+    )))
 }

@@ -321,24 +321,8 @@ def build(admin: bool) -> FastAPI:
             app.include_router(routes)
 
     if admin:
-        try:
-            from server.web.features.computer_control.api import router as computer_control_router
-        except ImportError as exc:
-            log.error("Router computer_control non caricato: %s", exc)
-        else:
-            app.include_router(computer_control_router)
-
-        try:
-            from server.core.games_scanner.api import router as games_scanner_router
-            app.include_router(games_scanner_router)
-        except Exception as exc:
-            log.warning("Router games_scanner non caricato: %s", exc)
-
-        try:
-            from installer_wizard.backend.pilot import router as pilot_router
-            app.include_router(pilot_router)
-        except Exception as exc:
-            log.warning("Router pilot non caricato: %s", exc)
+        from installer_wizard.backend.pilot.admin_mount import mount_admin_extras
+        mount_admin_extras(app, log)
 
         if client_web_dist.exists() and (client_web_dist / "index.html").exists():
             @app.get("/")

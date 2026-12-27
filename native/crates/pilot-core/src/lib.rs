@@ -37,7 +37,9 @@ mod tests {
         };
         assert_eq!(
             gate.authorize_step(&ctx, true),
-            Err(PilotError::PolicyDenied(String::from("sensitive_app_blocked")))
+            Err(PilotError::PolicyDenied(String::from(
+                "sensitive_app_blocked"
+            )))
         );
         assert_eq!(gate.state(), KillSwitchState::HaltedBySecurity);
     }
@@ -118,7 +120,9 @@ mod tests {
             assert!(verify_pairing_ticket(&secret, &t, 1_010_000).is_ok());
             assert_eq!(
                 verify_pairing_ticket(&secret, &t, 1_050_000),
-                Err(PilotError::PolicyDenied(String::from("pairing_ticket_expired")))
+                Err(PilotError::PolicyDenied(String::from(
+                    "pairing_ticket_expired"
+                )))
             );
         }
     }
@@ -134,12 +138,24 @@ mod tests {
             relevance_score: 85,
             timestamp_ms: 50_000,
         };
-        assert_eq!(arbiter.evaluate(&normal_event), Ok(ProactivityDecision::ShowWidgetOnly));
+        assert_eq!(
+            arbiter.evaluate(&normal_event),
+            Ok(ProactivityDecision::ShowWidgetOnly)
+        );
 
         let mut ledger = AuditLedger::new();
-        assert!(ledger.append("owner", "click btn_save with 482910", 50_000).is_ok());
+        assert!(
+            ledger
+                .append("owner", "click btn_save with 482910", 50_000)
+                .is_ok()
+        );
         assert!(ledger.append("pilot", "open settings", 51_000).is_ok());
         assert!(ledger.verify_chain());
-        assert!(ledger.entries().first().is_some_and(|e| !e.action.contains("482910")));
+        assert!(
+            ledger
+                .entries()
+                .first()
+                .is_some_and(|e| !e.action.contains("482910"))
+        );
     }
 }

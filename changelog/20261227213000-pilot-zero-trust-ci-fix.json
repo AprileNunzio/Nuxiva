@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "date": "2026-12-27",
+  "title": {
+    "it": "Motore Pilot Zero-Trust, PII Scrubber, Proattività, Audit SHA-256 e fix CI",
+    "en": "Zero-Trust Pilot Engine, PII Scrubber, Proactivity Arbiter, SHA-256 Audit, and CI fix",
+    "fr": "Moteur Pilot Zero-Trust, PII Scrubber, Proactivité, Audit SHA-256 et correctif CI",
+    "es": "Motor Pilot Zero-Trust, PII Scrubber, Proactividad, Auditoría SHA-256 y corrección de CI"
+  },
+  "features": [
+    {
+      "it": "Aggiunto il crate Rust nuxiva-pilot-core con PolicyGate, cifratura AES-256-CBC/HMAC-SHA256, sanitizzazione OWASP, PII Scrubber, OwnerLock, distillazione macro a 0 token, pairing QR HMAC, ProactivityArbiter e AuditLedger SHA-256.",
+      "en": "Added nuxiva-pilot-core Rust crate with PolicyGate, AES-256-CBC/HMAC-SHA256 encryption, OWASP sanitization, PII Scrubber, OwnerLock, 0-token macro distillation, HMAC QR pairing, ProactivityArbiter, and SHA-256 AuditLedger.",
+      "fr": "Ajout du crate Rust nuxiva-pilot-core avec PolicyGate, chiffrement AES-256-CBC/HMAC-SHA256, assainissement OWASP, PII Scrubber, OwnerLock, distillation de macros à 0 jeton, appairage QR HMAC, ProactivityArbiter et AuditLedger SHA-256.",
+      "es": "Añadido el crate Rust nuxiva-pilot-core con PolicyGate, cifrado AES-256-CBC/HMAC-SHA256, sanitización OWASP, PII Scrubber, OwnerLock, destilación de macros sin tokens, emparejamiento QR HMAC, ProactivityArbiter y AuditLedger SHA-256."
+    },
+    {
+      "it": "Integrati bridge PyO3 in nuxiva-native, scrubber PII in nuxiva-egress, router FastAPI /api/v1/pilot, bridge cognitivo del Cervello, HUD web responsive multilingua pilot_hud e guardie satellite per Windows e Android.",
+      "en": "Integrated PyO3 bindings in nuxiva-native, PII scrubber in nuxiva-egress, /api/v1/pilot FastAPI router, Brain cognitive bridge, responsive multilingual pilot_hud web UI, and Windows/Android satellite guards.",
+      "fr": "Intégration des liaisons PyO3 dans nuxiva-native, du filtre PII dans nuxiva-egress, du routeur FastAPI /api/v1/pilot, du pont cognitif du Cerveau, de l'interface pilot_hud multilingue responsive et des gardes satellites Windows/Android.",
+      "es": "Integrados enlaces PyO3 en nuxiva-native, filtro PII en nuxiva-egress, router FastAPI /api/v1/pilot, puente cognitivo del Cerebro, interfaz web pilot_hud multilingüe responsive y guardias satélite para Windows y Android."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Applicato rustfmt al workspace nativo, estratto il montaggio dei router admin da nuxiva_supervisor.py sotto il limite di 500 righe e aggiunta la nota di rilascio per la CI.",
+      "en": "Applied rustfmt across the native workspace, extracted admin router mounting from nuxiva_supervisor.py under the 500-line limit, and added the CI release note.",
+      "fr": "Application de rustfmt sur le workspace natif, extraction du montage des routeurs admin de nuxiva_supervisor.py sous la limite de 500 lignes et ajout de la note de version pour la CI.",
+      "es": "Aplicado rustfmt al workspace nativo, extraído el montaje de routers admin de nuxiva_supervisor.py bajo el límite de 500 líneas y añadida la nota de versión para CI."
+    }
+  ]
+}
