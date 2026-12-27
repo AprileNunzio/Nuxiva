@@ -1,14 +1,18 @@
 pub mod crypto;
 pub mod error;
 pub mod guard;
+pub mod macro_distill;
 pub mod owner_lock;
+pub mod pairing;
 pub mod planner;
 pub mod sanitizer;
 
 pub use crypto::SealedKey;
 pub use error::{PilotError, PilotResult};
 pub use guard::{KillSwitchState, PolicyGate, SecurityContext, is_sensitive_app};
+pub use macro_distill::{DistilledMacro, MacroDistiller, MacroStep};
 pub use owner_lock::OwnerLock;
+pub use pairing::{PairingTicket, issue_pairing_ticket, verify_pairing_ticket};
 pub use planner::{PilotPlan, UiBounds, UiNode, plan_target};
 pub use sanitizer::{ScrubReport, sanitize_input, scrub_pii};
 
@@ -82,5 +86,36 @@ mod tests {
                 sanitized_label: String::from("Save Report"),
             })
         );
+    }
+
+    #[test]
+    fn distills_and_replays_zero_token_macro() {
+        let mut distiller = MacroDistiller::new(2);
+        let step = MacroStep {
+            app_identifier: String::from("vlc.exe"),
+            node_id: String::from("btn_play"),
+            action: String::from("click"),
+        };
+        let first = distiller.record_confirmed("Movie Time", vec![step.clone()]);
+        assert!(first.is_ok());
+        assert!(distiller.match_promoted("movie time").is_none());
+
+        let second = distiller.record_confirmed("movie time", vec![step]);
+        assert!(second.is_ok());
+        assert!(distiller.match_promoted("MOVIE TIME").is_some());
+    }
+
+    #[test]
+    fn verifies_and_rejects_expired_qr_pairing() {
+        let secret = [7u8; 32];
+        let ticket = issue_pairing_ticket(&secret, "node-home-01", 1_000_000, 30_000);
+        assert!(ticket.is_ok());
+        if let Ok(t) = ticket {
+            assert!(verify_pairing_ticket(&secret, &t, 1_010_000).is_ok());
+            assert_eq!(
+                verify_pairing_ticket(&secret, &t, 1_050_000),
+                Err(PilotError::PolicyDenied(String::from("pairing_ticket_expired")))
+            );
+        }
     }
 }

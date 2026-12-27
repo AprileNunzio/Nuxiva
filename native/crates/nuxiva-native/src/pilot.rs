@@ -1,8 +1,9 @@
 use std::sync::Mutex;
 
 use nuxiva_pilot_core::{
-    KillSwitchState, PilotError, PolicyGate, SecurityContext, UiNode, plan_target,
-    sanitize_input, scrub_pii,
+    KillSwitchState, MacroDistiller, MacroStep, PairingTicket, PilotError, PolicyGate,
+    SecurityContext, UiNode, issue_pairing_ticket, plan_target, sanitize_input, scrub_pii,
+    verify_pairing_ticket,
 };
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
@@ -84,6 +85,42 @@ impl RustPilotEngine {
     }
 }
 
+#[pyclass(module = "nuxiva_native", frozen)]
+#[derive(Debug)]
+pub struct RustMacroDistiller {
+    inner: Mutex<MacroDistiller>,
+}
+
+#[pymethods]
+impl RustMacroDistiller {
+    #[new]
+    #[pyo3(signature = (promotion_threshold = 3))]
+    fn new(promotion_threshold: u32) -> Self {
+        Self {
+            inner: Mutex::new(MacroDistiller::new(promotion_threshold)),
+        }
+    }
+
+    fn record_confirmed(&self, trigger_phrase: &str, steps_json: &str) -> PyResult<String> {
+        let steps: Vec<MacroStep> = serde_json::from_str(steps_json)
+            .map_err(|e| PyValueError::new_err(format!("invalid_steps_json: {e}")))?;
+        let mut guard = self.inner.lock().map_err(|_| poisoned())?;
+        let record = guard.record_confirmed(trigger_phrase, steps).map_err(pilot_error)?;
+        serde_json::to_string(&record)
+            .map_err(|e| PyValueError::new_err(format!("serialize_macro_failed: {e}")))
+    }
+
+    fn match_promoted(&self, phrase: &str) -> PyResult<Option<String>> {
+        let guard = self.inner.lock().map_err(|_| poisoned())?;
+        match guard.match_promoted(phrase) {
+            Some(found) => serde_json::to_string(found)
+                .map(Some)
+                .map_err(|e| PyValueError::new_err(format!("serialize_macro_failed: {e}"))),
+            None => Ok(None),
+        }
+    }
+}
+
 #[pyfunction]
 fn pilot_scrub_pii(text: &str) -> (String, u32) {
     let report = scrub_pii(text);
@@ -105,9 +142,26 @@ fn pilot_plan_target(
         .map_err(|e| PyValueError::new_err(format!("serialize_plan_failed: {e}")))
 }
 
+#[pyfunction]
+fn pilot_issue_pairing(secret: &[u8], node_id: &str, now_epoch_ms: u64, ttl_ms: u64) -> PyResult<String> {
+    let ticket = issue_pairing_ticket(secret, node_id, now_epoch_ms, ttl_ms).map_err(pilot_error)?;
+    serde_json::to_string(&ticket)
+        .map_err(|e| PyValueError::new_err(format!("serialize_ticket_failed: {e}")))
+}
+
+#[pyfunction]
+fn pilot_verify_pairing(secret: &[u8], ticket_json: &str, now_epoch_ms: u64) -> PyResult<()> {
+    let ticket: PairingTicket = serde_json::from_str(ticket_json)
+        .map_err(|e| PyValueError::new_err(format!("invalid_ticket_json: {e}")))?;
+    verify_pairing_ticket(secret, &ticket, now_epoch_ms).map_err(pilot_error)
+}
+
 pub fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<RustPilotEngine>()?;
+    m.add_class::<RustMacroDistiller>()?;
     m.add_function(wrap_pyfunction!(pilot_scrub_pii, m)?)?;
     m.add_function(wrap_pyfunction!(pilot_plan_target, m)?)?;
+    m.add_function(wrap_pyfunction!(pilot_issue_pairing, m)?)?;
+    m.add_function(wrap_pyfunction!(pilot_verify_pairing, m)?)?;
     Ok(())
 }
