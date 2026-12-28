@@ -64,6 +64,14 @@ class InstallerScriptTest(unittest.TestCase):
         self.assertIn("NUXIVA Assistente.lnk", self.iss)
         self.assertIn("deletevalue", self.iss)
 
+    def test_solar_is_always_part_of_the_same_installer(self):
+        for needle in ("#ifdef WithSolar", "nuxiva-solar.exe", "{app}\\Solar"):
+            self.assertIn(needle, self.iss)
+        self.assertNotIn("[Components]", self.iss)
+        build = (ROOT / "packaging" / "build.ps1").read_text(encoding="utf-8")
+        self.assertIn("/DWithSolar=1", build)
+        self.assertIn("--locked", build)
+
     def test_version_resource_is_generated(self):
         module = load("make_version")
         self.assertEqual(module.parts("5.8.0"), (5, 8, 0, 0))

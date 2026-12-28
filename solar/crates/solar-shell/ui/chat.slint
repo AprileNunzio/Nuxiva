@@ -1,0 +1,93 @@
+export struct MessageRow {
+    mine: bool,
+    text: string,
+}
+
+export component ChatPane inherits Rectangle {
+    in property <[MessageRow]> messages;
+    in property <bool> has-project;
+    in property <int> status;
+    in property <string> status-detail;
+    callback send(string);
+    background: #0d1117;
+    VerticalLayout {
+        padding: 12px;
+        spacing: 8px;
+        if !root.has-project: Text {
+            text: @tr("solar.chat.empty");
+            color: #8b93a1;
+            vertical-alignment: center;
+            horizontal-alignment: center;
+            vertical-stretch: 1;
+        }
+        if root.has-project: Flickable {
+            vertical-stretch: 1;
+            VerticalLayout {
+                spacing: 6px;
+                for message in root.messages: Rectangle {
+                    height: bubble.preferred-height + 16px;
+                    HorizontalLayout {
+                        alignment: message.mine ? end : start;
+                        bubble := Rectangle {
+                            max-width: 560px;
+                            border-radius: 8px;
+                            background: message.mine ? #2f6fed : #1c222b;
+                            Text {
+                                x: 10px;
+                                y: 8px;
+                                width: parent.width - 20px;
+                                text: message.text;
+                                color: #e6e9ef;
+                                wrap: word-wrap;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if root.status == 1: Text {
+            text: @tr("solar.status.error") + " " + root.status-detail;
+            color: #ff6b6b;
+            wrap: word-wrap;
+        }
+        if root.has-project: HorizontalLayout {
+            spacing: 8px;
+            Rectangle {
+                horizontal-stretch: 1;
+                height: 38px;
+                border-radius: 6px;
+                background: #1c222b;
+                draft := TextInput {
+                    x: 10px;
+                    width: parent.width - 20px;
+                    color: #e6e9ef;
+                    single-line: true;
+                    accessible-role: text-input;
+                    accessible-label: @tr("solar.chat.input");
+                    accepted => {
+                        root.send(self.text);
+                        self.text = "";
+                    }
+                }
+            }
+            Rectangle {
+                width: 84px;
+                height: 38px;
+                border-radius: 6px;
+                background: #2f6fed;
+                Text {
+                    text: @tr("solar.chat.send");
+                    color: white;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+                TouchArea {
+                    clicked => {
+                        root.send(draft.text);
+                        draft.text = "";
+                    }
+                }
+            }
+        }
+    }
+}

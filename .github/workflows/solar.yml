@@ -1,0 +1,37 @@
+name: Solar
+
+on:
+  pull_request:
+    paths:
+      - "solar/**"
+      - ".github/workflows/solar.yml"
+  push:
+    branches: [beta]
+    paths:
+      - "solar/**"
+      - ".github/workflows/solar.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  solar:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: solar
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux Libraries
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libfontconfig1-dev libxkbcommon-dev
+      - name: Format
+        run: cargo fmt --all --check
+      - name: Lint
+        run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+      - name: Test
+        run: cargo test --workspace --all-features --no-fail-fast

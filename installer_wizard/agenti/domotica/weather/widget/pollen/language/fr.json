@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "locale": "fr",
+    "scope": "widgets/pollen",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Pollens",
+    "nothing": "Aucune donnée de pollen.",
+    "level_low": "faible",
+    "level_medium": "moyen",
+    "level_high": "élevé",
+    "simple_title": "Pollens",
+    "say_pollen": "Le pollen de {{kind}} est de niveau {{level}}",
+    "kind_alder": "aulne",
+    "kind_birch": "bouleau",
+    "kind_grass": "graminées",
+    "kind_olive": "olivier",
+    "kind_mugwort": "armoise",
+    "kind_ragweed": "ambroisie"
+  }
+}

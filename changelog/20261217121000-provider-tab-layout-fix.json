@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-17",
+  "title": {
+    "it": "Layout della scheda Provider adattato alle regole dell'interfaccia",
+    "en": "Providers tab layout aligned with the interface rules",
+    "fr": "Mise en page de l'onglet Fournisseurs alignée sur les règles de l'interface",
+    "es": "Diseño de la pestaña Proveedores adaptado a las reglas de la interfaz"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Le impostazioni dei provider ora si dispongono in colonna e si adattano a ogni schermo.",
+      "en": "Provider settings now stack in a column and fit every screen.",
+      "fr": "Les réglages des fournisseurs s'empilent désormais en colonne et s'adaptent à chaque écran.",
+      "es": "Los ajustes de los proveedores ahora se apilan en columna y se adaptan a cada pantalla."
+    }
+  ]
+}

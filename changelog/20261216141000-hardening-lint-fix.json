@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-16",
+  "title": {
+    "it": "Pulizia del codice di isolamento dei pacchetti",
+    "en": "Cleanup of the package isolation code",
+    "fr": "Nettoyage du code d'isolation des paquets",
+    "es": "Limpieza del código de aislamiento de paquetes"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Rimosso un import inutilizzato nel gestore degli algoritmi, senza cambiamenti per chi usa Nuxiva.",
+      "en": "Removed an unused import in the algorithm dispatcher, with no change for people using Nuxiva.",
+      "fr": "Suppression d'un import inutilisé dans le répartiteur d'algorithmes, sans changement pour les utilisateurs de Nuxiva.",
+      "es": "Eliminada una importación sin uso en el despachador de algoritmos, sin cambios para quienes usan Nuxiva."
+    }
+  ]
+}

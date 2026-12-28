@@ -1,5 +1,5 @@
 import { sendJson } from '../shared/http';
-import { AlgorithmDraft, AlgorithmTest, AnatomyConformanceReport, AnatomySnapshot } from './types';
+import { AlgorithmDraft, AlgorithmTest, AnatomyConformanceReport, AnatomyNetworkAccess, AnatomyProviders, AnatomySnapshot } from './types';
 
 export const catalogUrl = '/api/algorithms/catalog';
 export const anatomyUrl = '/api/anatomy/algorithms';
@@ -20,12 +20,30 @@ export const selectAnatomyProfile = (profile: string, clear_overrides = false) =
   sendJson<AnatomySnapshot>('/api/anatomy/profile', 'PUT', { profile, clear_overrides });
 export const testAnatomyAlgorithm = (slot: string, algorithm_id: string) =>
   sendJson<AnatomyConformanceReport>('/api/anatomy/algorithms/test', 'POST', { slot, algorithm_id });
+export const providersUrl = '/api/anatomy/providers';
+export const setFallbackChain = (slot: string, fallbacks: readonly string[]) =>
+  sendJson<AnatomySnapshot>('/api/anatomy/algorithms/chain', 'PUT', { slot, fallbacks });
+export const setProviderParams = (slot: string, algorithm_id: string, params: Record<string, string | number | boolean>) =>
+  sendJson<AnatomySnapshot>('/api/anatomy/providers/params', 'PUT', { slot, algorithm_id, params });
+export const setProviderSecret = (slot: string, algorithm_id: string, name: string, value: string, password: string) =>
+  sendJson<{ secrets_set: readonly string[] }>('/api/anatomy/providers/secret', 'PUT', { slot, algorithm_id, name, value, password });
+export const setProviderNetwork = (slot: string, algorithm_id: string, hosts: readonly string[], password: string) =>
+  sendJson<AnatomyNetworkAccess>('/api/anatomy/providers/network', 'PUT', { slot, algorithm_id, hosts, password });
+export const deleteProviderSecret = (slot: string, algorithm_id: string, name: string, password: string) =>
+  sendJson<{ secrets_set: readonly string[] }>('/api/anatomy/providers/secret', 'PUT', { slot, algorithm_id, name, delete: true, password });
 export const applyAnatomyAutofit = (clear_overrides = false) =>
   sendJson<{ applied_profile: string; snapshot: AnatomySnapshot }>('/api/anatomy/autofit', 'POST', { clear_overrides });
 
-export async function installNxpkgPackage(file: File): Promise<{ snapshot: AnatomySnapshot }> {
+export async function installNxpkgPackage(
+  file: File,
+  password: string,
+  options: { allowUntrusted?: boolean; allowDowngrade?: boolean } = {}
+): Promise<{ snapshot: AnatomySnapshot }> {
   const form = new FormData();
   form.append('file', file);
+  form.append('password', password);
+  if (options.allowUntrusted) form.append('allow_untrusted', 'INSTALL UNTRUSTED');
+  if (options.allowDowngrade) form.append('allow_downgrade', '1');
   const res = await fetch('/api/anatomy/algorithms/install', {
     method: 'POST',
     credentials: 'same-origin',
@@ -46,3 +64,6 @@ export async function fetchAlgorithmCode(key: string): Promise<string> {
   }
   return response.text();
 }
+export const egressUrl = '/api/egress';
+export const setEgressApproval = (owner: string, hosts: readonly string[], password: string) =>
+  sendJson<{ owner: string; declared: readonly string[]; approved: readonly string[] }>(egressUrl, 'PUT', { owner, hosts, password });

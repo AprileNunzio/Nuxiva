@@ -1,0 +1,15 @@
+[
+  {"request": {"jsonrpc": "2.0", "id": 1, "method": "system.info"}, "result": {"api_version": "1.0"}},
+  {"request": {"jsonrpc": "2.0", "id": 2, "method": "project.create", "params": {"name": "Demo"}}, "save": {"project": "/result/id"}, "result": {"mode": "sandbox"}},
+  {"request": {"jsonrpc": "2.0", "id": 3, "method": "project.create", "params": {"name": "a/b"}}, "error": "solar.error.label.forbidden_char"},
+  {"request": {"jsonrpc": "2.0", "id": 4, "method": "project.create", "params": {"name": "x", "extra": 1}}, "error": "solar.error.api.params"},
+  {"request": {"jsonrpc": "2.0", "id": 5, "method": "fs.write", "params": {"project": "$project", "path": "src/a.txt", "text": "ciao"}}, "result": {"ok": true}},
+  {"request": {"jsonrpc": "2.0", "id": 6, "method": "fs.read", "params": {"project": "$project", "path": "src/a.txt"}}, "result": {"text": "ciao"}},
+  {"request": {"jsonrpc": "2.0", "id": 7, "method": "fs.read", "params": {"project": "$project", "path": "../x"}}, "error": "solar.error.path.forbidden"},
+  {"request": {"jsonrpc": "2.0", "id": 8, "method": "fs.list", "params": {"project": "$project"}}, "result": {"entries": [{"name": "src", "is_dir": true, "len": 0}]}},
+  {"request": {"jsonrpc": "2.0", "id": 9, "method": "chat.create", "params": {"project": "$project", "title": "Prima"}}, "save": {"conversation": "/result/id"}, "result": {"title": "Prima"}},
+  {"request": {"jsonrpc": "2.0", "id": 10, "method": "chat.send", "params": {"project": "$project", "conversation": "$conversation", "text": "ciao"}}, "result": {"role": "user", "text": "ciao"}},
+  {"request": {"jsonrpc": "2.0", "id": 11, "method": "chat.load", "params": {"project": "$project", "conversation": "$conversation"}}, "result": {"messages": [{"role": "user", "text": "ciao"}]}},
+  {"request": {"jsonrpc": "2.0", "id": 12, "method": "nope"}, "error": "solar.error.api.method"},
+  {"request": {"jsonrpc": "2.0", "id": 13, "method": "project.get", "params": {"id": "zz"}}, "error": "solar.error.id.invalid"}
+]

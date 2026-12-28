@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-17",
+  "title": {
+    "it": "Nuova scheda Provider: ordine dei fallback, impostazioni e chiavi API",
+    "en": "New Providers tab: fallback order, settings and API keys",
+    "fr": "Nouvel onglet Fournisseurs : ordre de repli, réglages et clés API",
+    "es": "Nueva pestaña Proveedores: orden de respaldo, ajustes y claves API"
+  },
+  "features": [
+    {
+      "it": "Dalla pagina Algoritmi (8080) scegli il provider principale di ogni funzione, aggiungi e riordini i fallback e vedi l'ordine effettivo.",
+      "en": "From the Algorithms page (8080) you pick each function's main provider, add and reorder fallbacks and see the order actually used.",
+      "fr": "Depuis la page Algorithmes (8080) vous choisissez le fournisseur principal de chaque fonction, ajoutez et réordonnez les replis et voyez l'ordre réellement utilisé.",
+      "es": "Desde la página Algoritmos (8080) eliges el proveedor principal de cada función, añades y reordenas respaldos y ves el orden realmente usado."
+    },
+    {
+      "it": "Ogni provider può dichiarare impostazioni e chiavi API: le impostazioni sono controllate (tipo, limiti, scelte), le chiavi sono cifrate, non tornano mai al browser e si cambiano solo con la password di amministratore.",
+      "en": "Each provider can declare settings and API keys: settings are checked (type, limits, choices), keys are encrypted, never sent back to the browser and changed only with the administrator password.",
+      "fr": "Chaque fournisseur peut déclarer des réglages et des clés API : les réglages sont vérifiés (type, limites, choix), les clés sont chiffrées, ne reviennent jamais au navigateur et ne se modifient qu'avec le mot de passe administrateur.",
+      "es": "Cada proveedor puede declarar ajustes y claves API: los ajustes se validan (tipo, límites, opciones), las claves se cifran, nunca vuelven al navegador y solo se cambian con la contraseña de administrador."
+    }
+  ],
+  "fixes": []
+}

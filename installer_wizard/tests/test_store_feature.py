@@ -21,6 +21,17 @@ import nuxiva_supervisor
 import setup_api
 
 
+_RESOLVER_PATCH = mock.patch("agenti.store.netguard._system_resolver", return_value=["93.184.216.34"])
+
+
+def setUpModule():
+    _RESOLVER_PATCH.start()
+
+
+def tearDownModule():
+    _RESOLVER_PATCH.stop()
+
+
 class TestStoreCatalogAndService(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         self.service = StoreManagerService()
@@ -234,7 +245,7 @@ class TestStoreEndpoints(unittest.TestCase):
                 # 2. Add repo
                 new_repo_payload = {
                     "name": "Community Plugins",
-                    "url": "https://plugins.community.local/manifest.json",
+                    "url": "https://plugins.community.example.org/manifest.json",
                     "description": "Moduli community",
                     "packages": [
                         {"id": "plugin_x", "title": "Plugin X", "category": "system", "size_gb": 0.1}

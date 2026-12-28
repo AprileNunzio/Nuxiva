@@ -25,11 +25,23 @@ def display_session(request: Request) -> bool:
     return False
 
 
+def same_origin(request: Request) -> bool:
+    if request.headers.get("sec-fetch-site", "").lower() == "cross-site":
+        return False
+    origin = request.headers.get("origin")
+    if origin is None:
+        return True
+    if origin.strip().lower() == "null":
+        return False
+    host = request.headers.get("host", "").strip().lower()
+    return bool(host) and origin.split("://", 1)[-1].rstrip("/").lower() == host
+
+
 def require_admin(request: Request) -> str:
     user = session_user(request)
     if not user:
         raise HTTPException(401, "Accesso richiesto")
-    if request.method in ("POST", "PUT", "PATCH", "DELETE") and request.headers.get("X-Nuxiva-Request") != "1":
+    if request.method in ("POST", "PUT", "PATCH", "DELETE") and (request.headers.get("X-Nuxiva-Request") != "1" or not same_origin(request)):
         raise HTTPException(403, "Richiesta non valida")
     from agenti.authz.access_control import authorize_request
     authorize_request(user, request)

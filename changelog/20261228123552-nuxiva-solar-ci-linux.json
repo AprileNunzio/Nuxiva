@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Nuxiva Solar: verifiche su Linux corrette",
+    "en": "Nuxiva Solar: Linux checks fixed",
+    "fr": "Nuxiva Solar : vérifications Linux corrigées",
+    "es": "Nuxiva Solar: comprobaciones en Linux corregidas"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Le verifiche automatiche di Nuxiva Solar su Linux ora installano le librerie grafiche necessarie.",
+      "en": "Automated checks for Nuxiva Solar on Linux now install the required graphics libraries.",
+      "fr": "Les vérifications automatiques de Nuxiva Solar sous Linux installent désormais les bibliothèques graphiques nécessaires.",
+      "es": "Las comprobaciones automáticas de Nuxiva Solar en Linux ahora instalan las bibliotecas gráficas necesarias."
+    }
+  ]
+}

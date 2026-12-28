@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Nuxiva Solar arriva su beta",
+    "en": "Nuxiva Solar arrives on beta",
+    "fr": "Nuxiva Solar arrive en bêta",
+    "es": "Nuxiva Solar llega a beta"
+  },
+  "features": [
+    {
+      "it": "Nuxiva Solar è integrata nel ramo di prova insieme agli ultimi aggiornamenti: app Windows con progetti, chat cifrate, lavori in background e installer unico.",
+      "en": "Nuxiva Solar is integrated into the test branch with the latest updates: a Windows app with projects, encrypted chats, background jobs and a single installer.",
+      "fr": "Nuxiva Solar est intégrée à la branche de test avec les dernières mises à jour : application Windows avec projets, discussions chiffrées, tâches en arrière-plan et installateur unique.",
+      "es": "Nuxiva Solar está integrada en la rama de pruebas con las últimas actualizaciones: app de Windows con proyectos, chats cifrados, trabajos en segundo plano e instalador único."
+    }
+  ],
+  "fixes": []
+}

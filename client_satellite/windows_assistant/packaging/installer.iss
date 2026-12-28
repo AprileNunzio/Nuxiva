@@ -4,7 +4,11 @@
 #ifndef DistDir
   #define DistDir "..\build\dist\Nuxiva"
 #endif
+#ifndef SolarDir
+  #define SolarDir "..\build\solar"
+#endif
 #define AppName "Nuxiva"
+#define SolarExe "nuxiva-solar.exe"
 #define AppExe "Nuxiva.exe"
 #define Publisher "NunzioTech"
 #define SiteUrl "https://github.com/AprileNunzio/Nuxiva"
@@ -57,14 +61,24 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "fr"; MessagesFile: "compiler:Languages\French.isl"
 Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
 
+#ifdef WithSolar
 [Files]
 Source: "{#DistDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#SolarDir}\{#SolarExe}"; DestDir: "{app}\Solar"; Flags: ignoreversion
+#else
+[Files]
+Source: "{#DistDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+#endif
 Source: "..\..\..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{autoprograms}\{#AppName}\{#AppName}"; Filename: "{app}\{#AppExe}"; IconFilename: "{app}\{#AppExe}"; Comment: "{#AppName}"
 Name: "{autoprograms}\{#AppName}\{cm:UninstallProgram,{#AppName}}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; IconFilename: "{app}\{#AppExe}"
+#ifdef WithSolar
+Name: "{autoprograms}\{#AppName}\Nuxiva Solar"; Filename: "{app}\Solar\{#SolarExe}"; Comment: "Nuxiva Solar"
+Name: "{autodesktop}\Nuxiva Solar"; Filename: "{app}\Solar\{#SolarExe}"; Comment: "Nuxiva Solar"
+#endif
 
 [InstallDelete]
 Type: files; Name: "{userprograms}\NUXIVA Assistente.lnk"
@@ -84,7 +98,12 @@ Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Uninstall\ATENA_i
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""Nuxiva"""; Flags: runhidden waituntilterminated
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall add rule name=""Nuxiva"" dir=in action=allow program=""{app}\{#AppExe}"" enable=yes profile=private,domain remoteip=LocalSubnet"; Flags: runhidden waituntilterminated
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall add rule name=""Nuxiva"" dir=out action=allow program=""{app}\{#AppExe}"" enable=yes profile=any"; Flags: runhidden waituntilterminated
+#ifdef WithSolar
 Filename: "{app}\{#AppExe}"; Parameters: "{code:EnrollmentParameters}"; Flags: nowait
+Filename: "{app}\Solar\{#SolarExe}"; Flags: nowait postinstall skipifsilent runasoriginaluser; Description: "Nuxiva Solar"
+#else
+Filename: "{app}\{#AppExe}"; Parameters: "{code:EnrollmentParameters}"; Flags: nowait
+#endif
 
 [UninstallRun]
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""Nuxiva"""; Flags: runhidden; RunOnceId: "RemoveFirewallRules"

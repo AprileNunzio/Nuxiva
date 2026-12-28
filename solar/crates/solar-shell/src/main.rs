@@ -1,0 +1,172 @@
+#![forbid(unsafe_code)]
+
+use std::cell::RefCell;
+use std::process::ExitCode;
+use std::rc::Rc;
+use std::sync::Arc;
+
+use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
+use solar_domain::SolarResult;
+use solar_shell::{
+    AppWindow, ChatLine, Controller, KeyStore, MessageRow, ProjectLine, ProjectRow, data_dir,
+    open_controller, pick_locale,
+};
+use solar_system::{OsEntropy, SystemClock};
+
+#[cfg(windows)]
+fn system_locale() -> String {
+    solar_winsys::user_locale().unwrap_or_default()
+}
+
+#[cfg(not(windows))]
+fn system_locale() -> String {
+    ["LC_ALL", "LC_MESSAGES", "LANG"]
+        .iter()
+        .find_map(|name| std::env::var(name).ok().filter(|v| !v.is_empty()))
+        .unwrap_or_default()
+}
+
+#[cfg(windows)]
+fn protector() -> Arc<dyn solar_shell::KeyProtector> {
+    Arc::new(solar_shell::DpapiProtector)
+}
+
+#[cfg(not(windows))]
+fn protector() -> Arc<dyn solar_shell::KeyProtector> {
+    Arc::new(solar_shell::DevProtector)
+}
+
+struct State {
+    controller: Controller,
+    projects: Vec<ProjectLine>,
+    selected: Option<usize>,
+}
+
+fn rows(projects: &[ProjectLine]) -> ModelRc<ProjectRow> {
+    ModelRc::new(VecModel::from(
+        projects
+            .iter()
+            .map(|p| ProjectRow {
+                id: SharedString::from(p.id.as_str()),
+                name: SharedString::from(p.name.as_str()),
+            })
+            .collect::<Vec<_>>(),
+    ))
+}
+
+fn lines(history: &[ChatLine]) -> ModelRc<MessageRow> {
+    ModelRc::new(VecModel::from(
+        history
+            .iter()
+            .map(|m| MessageRow {
+                mine: m.mine,
+                text: SharedString::from(m.text.as_str()),
+            })
+            .collect::<Vec<_>>(),
+    ))
+}
+
+fn report(window: &AppWindow, result: &SolarResult<()>) {
+    match result {
+        Ok(()) => {
+            window.set_status(0);
+            window.set_status_detail(SharedString::new());
+        }
+        Err(error) => {
+            window.set_status(1);
+            let detail = error.detail().unwrap_or(error.key());
+            window.set_status_detail(SharedString::from(detail));
+        }
+    }
+}
+
+fn refresh(window: &AppWindow, state: &mut State) -> SolarResult<()> {
+    state.projects = state.controller.projects()?;
+    window.set_projects(rows(&state.projects));
+    let history = match state.selected.and_then(|i| state.projects.get(i)) {
+        Some(project) => state.controller.history(&project.id)?,
+        None => Vec::new(),
+    };
+    window.set_messages(lines(&history));
+    window.set_selected(
+        state
+            .selected
+            .and_then(|i| i32::try_from(i).ok())
+            .unwrap_or(-1),
+    );
+    Ok(())
+}
+
+fn wire(window: &AppWindow, state: &Rc<RefCell<State>>) {
+    let weak = window.as_weak();
+    let shared = Rc::clone(state);
+    window.on_select_project(move |index| {
+        let Some(window) = weak.upgrade() else { return };
+        let mut state = shared.borrow_mut();
+        state.selected = usize::try_from(index).ok();
+        let result = refresh(&window, &mut state);
+        report(&window, &result);
+    });
+    let weak = window.as_weak();
+    let shared = Rc::clone(state);
+    window.on_create_project(move |name| {
+        let Some(window) = weak.upgrade() else { return };
+        let mut state = shared.borrow_mut();
+        let result = state
+            .controller
+            .create_project(name.as_str())
+            .and_then(|created| {
+                state.projects = state.controller.projects()?;
+                state.selected = state.projects.iter().position(|p| p.id == created.id);
+                refresh(&window, &mut state)
+            });
+        report(&window, &result);
+    });
+    let weak = window.as_weak();
+    let shared = Rc::clone(state);
+    window.on_send_message(move |text| {
+        let Some(window) = weak.upgrade() else { return };
+        let mut state = shared.borrow_mut();
+        let Some(project) = state
+            .selected
+            .and_then(|i| state.projects.get(i))
+            .map(|p| p.id.clone())
+        else {
+            return;
+        };
+        let result = state
+            .controller
+            .send(&project, text.as_str())
+            .and_then(|_| refresh(&window, &mut state));
+        report(&window, &result);
+    });
+}
+
+fn run() -> Result<(), Box<dyn std::error::Error>> {
+    slint::select_bundled_translation(pick_locale(&system_locale()))?;
+    let root = data_dir().map_err(|e| e.key())?;
+    let keys = KeyStore::new(root.join("vault.key"), protector(), Arc::new(OsEntropy));
+    let controller = open_controller(&root, &keys, Arc::new(SystemClock), Arc::new(OsEntropy))
+        .map_err(|e| e.key())?;
+    let window = AppWindow::new()?;
+    let state = Rc::new(RefCell::new(State {
+        controller,
+        projects: Vec::new(),
+        selected: None,
+    }));
+    let initial = refresh(&window, &mut state.borrow_mut());
+    report(&window, &initial);
+    wire(&window, &state);
+    window.run()?;
+    Ok(())
+}
+
+fn main() -> ExitCode {
+    match run() {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error) => {
+            eprintln!("{error}");
+            ExitCode::FAILURE
+        }
+    }
+}

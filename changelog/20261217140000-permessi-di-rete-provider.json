@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-17",
+  "title": {
+    "it": "Permessi di rete per provider: solo i siti che approvi",
+    "en": "Network permissions per provider: only the sites you approve",
+    "fr": "Permissions réseau par fournisseur : uniquement les sites que vous approuvez",
+    "es": "Permisos de red por proveedor: solo los sitios que apruebes"
+  },
+  "features": [
+    {
+      "it": "Un provider che ha bisogno di internet deve dichiarare i siti che vuole raggiungere; dalla scheda Provider scegli quali permettere, con la password di amministratore.",
+      "en": "A provider that needs the internet must declare the sites it wants to reach; from the Providers tab you choose which ones to allow, with the administrator password.",
+      "fr": "Un fournisseur qui a besoin d'internet doit déclarer les sites qu'il veut joindre ; depuis l'onglet Fournisseurs vous choisissez lesquels autoriser, avec le mot de passe administrateur.",
+      "es": "Un proveedor que necesita internet debe declarar los sitios que quiere alcanzar; desde la pestaña Proveedores eliges cuáles permitir, con la contraseña de administrador."
+    },
+    {
+      "it": "Il codice di terzi può collegarsi solo ai siti approvati, in HTTPS e verso indirizzi pubblici: tutto il resto, rete di casa compresa, resta bloccato.",
+      "en": "Third-party code can only connect to the approved sites, over HTTPS and to public addresses: everything else, including your home network, stays blocked.",
+      "fr": "Le code tiers ne peut se connecter qu'aux sites approuvés, en HTTPS et vers des adresses publiques : tout le reste, réseau domestique compris, reste bloqué.",
+      "es": "El código de terceros solo puede conectarse a los sitios aprobados, por HTTPS y a direcciones públicas: todo lo demás, incluida tu red doméstica, sigue bloqueado."
+    }
+  ],
+  "fixes": []
+}

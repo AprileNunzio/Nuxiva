@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-16",
+  "title": {
+    "it": "Catene di fallback multiple per gli algoritmi",
+    "en": "Multiple fallback chains for algorithms",
+    "fr": "Chaînes de repli multiples pour les algorithmes",
+    "es": "Cadenas de respaldo múltiples para los algoritmos"
+  },
+  "features": [
+    {
+      "it": "Per ogni funzione puoi scegliere l'algoritmo principale e un elenco ordinato di alternative: se uno fallisce o è troppo lento, Nuxiva passa al successivo, fino a quello di sistema.",
+      "en": "For each function you can pick the main algorithm and an ordered list of alternatives: if one fails or is too slow, Nuxiva moves to the next one, down to the built-in one.",
+      "fr": "Pour chaque fonction vous choisissez l'algorithme principal et une liste ordonnée d'alternatives : si l'un échoue ou est trop lent, Nuxiva passe au suivant, jusqu'à celui du système.",
+      "es": "Para cada función puedes elegir el algoritmo principal y una lista ordenada de alternativas: si uno falla o es demasiado lento, Nuxiva pasa al siguiente, hasta el del sistema."
+    },
+    {
+      "it": "Un algoritmo che fallisce ripetutamente viene saltato per qualche secondo e poi riprovato, così il sistema resta veloce.",
+      "en": "An algorithm that keeps failing is skipped for a few seconds and then tried again, so the system stays fast.",
+      "fr": "Un algorithme qui échoue de façon répétée est ignoré quelques secondes puis réessayé, pour que le système reste rapide.",
+      "es": "Un algoritmo que falla repetidamente se omite unos segundos y luego se reintenta, así el sistema sigue siendo rápido."
+    }
+  ],
+  "fixes": []
+}

@@ -6,3 +6,4 @@ giochi/scacchi-3d/package-lock.json lockfile
 native/Cargo.lock lockfile
 installer_wizard/bootstrap.sh single-file-installer
 client_ios/Nuxiva/Resources/Localizable.xcstrings tool-managed
+solar/Cargo.lock lockfile

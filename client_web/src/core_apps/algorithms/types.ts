@@ -75,6 +75,34 @@ export interface AnatomyAlgorithm {
     readonly gpu: string;
     readonly platforms: readonly string[];
   };
+  readonly config: AnatomyAlgorithmConfig;
+}
+
+export interface AnatomyParamSpec {
+  readonly type: 'str' | 'int' | 'float' | 'bool';
+  readonly label: string;
+  readonly default: string | number | boolean;
+  readonly min?: number;
+  readonly max?: number;
+  readonly choices?: readonly string[];
+}
+
+export interface AnatomyAlgorithmConfig {
+  readonly params: Readonly<Record<string, AnatomyParamSpec>>;
+  readonly secrets: readonly string[];
+}
+
+export interface AnatomyProviders {
+  readonly snapshot: AnatomySnapshot;
+  readonly secrets_set: Readonly<Record<string, readonly string[]>>;
+  readonly network: Readonly<Record<string, AnatomyNetworkAccess>>;
+}
+
+export type EgressOwners = Readonly<Record<string, AnatomyNetworkAccess>>;
+
+export interface AnatomyNetworkAccess {
+  readonly declared: readonly string[];
+  readonly approved: readonly string[];
 }
 
 export interface AnatomySlot {
@@ -86,6 +114,9 @@ export interface AnatomySlot {
   readonly active_algorithm: string;
   readonly selection_source: 'default' | 'profile' | 'user';
   readonly is_custom: boolean;
+  readonly fallback_chain: readonly string[];
+  readonly effective_chain: readonly string[];
+  readonly params: Readonly<Record<string, Readonly<Record<string, string | number | boolean>>>>;
   readonly algorithms: readonly AnatomyAlgorithm[];
 }
 

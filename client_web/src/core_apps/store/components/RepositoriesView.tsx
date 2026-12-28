@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, FolderGit2, Trash2, Plus } from 'lucide-react';
+import { ShieldCheck, FolderGit2, Trash2, Plus, RefreshCw } from 'lucide-react';
 import { StoreRepository, StorePackage } from '../types';
 
 interface RepositoriesViewProps {
@@ -7,6 +7,7 @@ interface RepositoriesViewProps {
   packages: StorePackage[];
   onOpenAddRepo: () => void;
   onDeleteRepo: (id: string) => void;
+  onRefreshRepo: (id: string) => void;
   t: (key: string, params?: Record<string, any>) => string;
 }
 
@@ -15,6 +16,7 @@ export const RepositoriesView: React.FC<RepositoriesViewProps> = ({
   packages,
   onOpenAddRepo,
   onDeleteRepo,
+  onRefreshRepo,
   t
 }) => {
   return (
@@ -65,6 +67,17 @@ export const RepositoriesView: React.FC<RepositoriesViewProps> = ({
                         >
                           {isOfficial ? t('repo_official_badge') : t('repo_custom_badge')}
                         </span>
+                        {!isOfficial ? (
+                          <span
+                            className={`text-[10px] font-semibold px-2 py-0.2 rounded-full border ${
+                              repo.trust === 'trusted'
+                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                : 'bg-rose-50 text-rose-700 border-rose-200'
+                            }`}
+                          >
+                            {t(`repo_trust_${repo.trust ?? 'manual'}`)}
+                          </span>
+                        ) : null}
                       </div>
                       <span className="text-[11px] font-mono text-slate-400 break-all block mt-0.5">
                         {repo.url}
@@ -94,13 +107,22 @@ export const RepositoriesView: React.FC<RepositoriesViewProps> = ({
                     {t('repo_protected')}
                   </span>
                 ) : (
-                  <button
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => onRefreshRepo(repo.id)}
+                      className="flex items-center gap-1.5 px-3 py-1.5 text-slate-700 hover:bg-slate-50 border border-slate-200 rounded-xl transition text-xs font-medium"
+                    >
+                      <RefreshCw className="w-3.5 h-3.5" />
+                      <span>{t('repo_refresh')}</span>
+                    </button>
+                    <button
                     onClick={() => onDeleteRepo(repo.id)}
                     className="flex items-center gap-1.5 px-3 py-1.5 text-rose-600 hover:text-rose-700 hover:bg-rose-50 border border-rose-200 rounded-xl transition text-xs font-medium"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Rimuovi</span>
                   </button>
+                  </div>
                 )}
               </div>
             </div>

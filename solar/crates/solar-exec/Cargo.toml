@@ -1,0 +1,21 @@
+[package]
+name = "nuxiva-solar-exec"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "solar_exec"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+nuxiva-solar-domain = { path = "../solar-domain" }
+nuxiva-solar-guard = { path = "../solar-guard" }
+
+[dev-dependencies]
+tempfile = "3"

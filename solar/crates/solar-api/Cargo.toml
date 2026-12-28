@@ -1,0 +1,30 @@
+[package]
+name = "nuxiva-solar-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "solar_api"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+nuxiva-solar-domain = { path = "../solar-domain" }
+nuxiva-solar-vault = { path = "../solar-vault" }
+nuxiva-solar-projects = { path = "../solar-projects" }
+nuxiva-solar-chat = { path = "../solar-chat" }
+nuxiva-solar-guard = { path = "../solar-guard" }
+nuxiva-solar-exec = { path = "../solar-exec" }
+nuxiva-solar-bridge = { path = "../solar-bridge" }
+blake3 = { version = "1", default-features = false, features = ["std", "pure"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+nuxiva-solar-domain = { path = "../solar-domain", features = ["testing"] }
+tempfile = "3"

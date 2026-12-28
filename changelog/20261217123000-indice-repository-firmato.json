@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-17",
+  "title": {
+    "it": "Repository esterne con indice firmato e installazione verificata",
+    "en": "External repositories with signed index and verified installs",
+    "fr": "Dépôts externes avec index signé et installations vérifiées",
+    "es": "Repositorios externos con índice firmado e instalaciones verificadas"
+  },
+  "features": [
+    {
+      "it": "Una repository esterna pubblica un indice firmato: Nuxiva lo scarica solo da server pubblici in HTTPS, ne verifica la firma e mostra se il firmatario è fidato, sconosciuto o assente.",
+      "en": "An external repository publishes a signed index: Nuxiva downloads it only from public HTTPS servers, checks the signature and shows whether the signer is trusted, unknown or missing.",
+      "fr": "Un dépôt externe publie un index signé : Nuxiva le télécharge uniquement depuis des serveurs HTTPS publics, vérifie la signature et indique si le signataire est de confiance, inconnu ou absent.",
+      "es": "Un repositorio externo publica un índice firmado: Nuxiva lo descarga solo desde servidores HTTPS públicos, comprueba la firma y muestra si el firmante es de confianza, desconocido o ausente."
+    },
+    {
+      "it": "I pacchetti si installano dall'archivio indicato nell'indice, verificandone l'impronta SHA-256; da fonti non fidate serve una conferma esplicita di rischio. Un indice più vecchio di quello già visto viene rifiutato.",
+      "en": "Packages install from the archive named in the index after its SHA-256 is checked; sources you do not trust need an explicit risk confirmation. An index older than the one already seen is refused.",
+      "fr": "Les paquets s'installent depuis l'archive indiquée dans l'index après vérification de son empreinte SHA-256 ; les sources non fiables exigent une confirmation de risque explicite. Un index plus ancien que celui déjà vu est refusé.",
+      "es": "Los paquetes se instalan desde el archivo indicado en el índice tras comprobar su huella SHA-256; las fuentes no fiables exigen una confirmación de riesgo explícita. Se rechaza un índice más antiguo que el ya visto."
+    }
+  ],
+  "fixes": []
+}

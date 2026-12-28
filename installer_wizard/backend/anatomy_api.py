@@ -3,15 +3,19 @@ from __future__ import annotations
 import tempfile
 from pathlib import Path
 
-from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 
+import auth
 from access import require_admin
 from anatomy_autofit import apply_autofit, hardware_report
-from anatomy_dispatcher import dispatcher
+from anatomy_dispatcher import dispatcher, invalidate_hosts
 from anatomy_scanner import scanner
 from embodiment_safety import safety_guard
 from mesh_provisioner import ScopeEscalationError, list_device_plans, mesh_ledger, plan_installation
-from nxpkg import MAX_PACKAGE_BYTES, NxpkgError, install_nxpkg
+from agenti.store.egress import approved_hosts, set_approved
+from nxpkg import MAX_PACKAGE_BYTES, NxpkgError, install_nxpkg, rollback_nxpkg, validate_permissions
+from provider_config import provider_secrets
+from nxpkg_trust import add_signer, list_signers, remove_signer, trusted_public_pems
 from state import store
 
 admin_routes = APIRouter()
@@ -48,6 +52,121 @@ async def admin_anatomy_select(request: Request, user: str = Depends(require_adm
     return snapshot
 
 
+@admin_routes.put("/api/anatomy/algorithms/chain")
+async def admin_anatomy_chain(request: Request, user: str = Depends(require_admin)):
+    body = await request.json()
+    if not isinstance(body, dict):
+        raise HTTPException(400, "invalid_body")
+    slot = str(body.get("slot", "")).strip()
+    fallbacks = body.get("fallbacks", [])
+    if not slot:
+        raise HTTPException(400, "missing_slot")
+    try:
+        snapshot = scanner.set_chain(slot, fallbacks)
+    except KeyError:
+        raise HTTPException(404, "unknown_slot")
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+    mesh_ledger.append_state_change("algorithms", "SET_FALLBACK_CHAIN", {"slot": slot, "fallbacks": fallbacks, "user": user})
+    store.event("INFO", f"Catena di fallback per «{slot}» aggiornata ({user})", "algorithms")
+    return snapshot
+
+
+def _find_algorithm(slot: str, algorithm_id: str) -> dict:
+    snapshot = scanner.scan()
+    slot_obj = next((s for s in snapshot["slots"] if s["slot"] == slot), None)
+    if slot_obj is None:
+        raise HTTPException(404, "unknown_slot")
+    algo = next((a for a in slot_obj["algorithms"] if a["id"] == algorithm_id), None)
+    if algo is None:
+        raise HTTPException(404, "unknown_algorithm")
+    return algo
+
+
+def _declared_hosts(algo: dict) -> list[str]:
+    try:
+        perms = validate_permissions(algo["slot"], algo.get("permissions"))
+    except NxpkgError:
+        return []
+    return perms["hosts"] if perms["network"] else []
+
+
+@admin_routes.get("/api/anatomy/providers")
+async def admin_anatomy_providers(_: str = Depends(require_admin)):
+    snapshot = scanner.scan()
+    secrets_set = {}
+    network = {}
+    for slot_obj in snapshot["slots"]:
+        for algo in slot_obj["algorithms"]:
+            owner = f"{slot_obj['slot']}/{algo['id']}"
+            if algo["config"]["secrets"]:
+                secrets_set[owner] = provider_secrets.names_set(slot_obj["slot"], algo["id"])
+            declared = _declared_hosts(algo)
+            if declared:
+                network[owner] = {"declared": declared, "approved": approved_hosts(owner, declared)}
+    return {"snapshot": snapshot, "secrets_set": secrets_set, "network": network}
+
+
+@admin_routes.put("/api/anatomy/providers/network")
+async def admin_anatomy_provider_network(request: Request, user: str = Depends(require_admin)):
+    body = await request.json()
+    if not isinstance(body, dict):
+        raise HTTPException(400, "invalid_body")
+    _reauthenticate(request, user, str(body.get("password", "")))
+    slot = str(body.get("slot", "")).strip()
+    algorithm_id = str(body.get("algorithm_id", "")).strip()
+    algo = _find_algorithm(slot, algorithm_id)
+    declared = _declared_hosts(algo)
+    owner = f"{slot}/{algorithm_id}"
+    try:
+        approved = set_approved(owner, declared, body.get("hosts", []))
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+    invalidate_hosts(owner)
+    mesh_ledger.append_state_change("algorithms", "SET_PROVIDER_NETWORK", {"slot": slot, "algorithm_id": algorithm_id, "hosts": approved, "user": user})
+    return {"declared": declared, "approved": approved}
+
+
+@admin_routes.put("/api/anatomy/providers/params")
+async def admin_anatomy_provider_params(request: Request, user: str = Depends(require_admin)):
+    body = await request.json()
+    if not isinstance(body, dict):
+        raise HTTPException(400, "invalid_body")
+    slot = str(body.get("slot", "")).strip()
+    algorithm_id = str(body.get("algorithm_id", "")).strip()
+    _find_algorithm(slot, algorithm_id)
+    try:
+        snapshot = scanner.set_params(slot, algorithm_id, body.get("params", {}))
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+    mesh_ledger.append_state_change("algorithms", "SET_PROVIDER_PARAMS", {"slot": slot, "algorithm_id": algorithm_id, "names": sorted((body.get("params") or {}).keys()), "user": user})
+    return snapshot
+
+
+@admin_routes.put("/api/anatomy/providers/secret")
+async def admin_anatomy_provider_secret(request: Request, user: str = Depends(require_admin)):
+    body = await request.json()
+    if not isinstance(body, dict):
+        raise HTTPException(400, "invalid_body")
+    _reauthenticate(request, user, str(body.get("password", "")))
+    slot = str(body.get("slot", "")).strip()
+    algorithm_id = str(body.get("algorithm_id", "")).strip()
+    name = str(body.get("name", "")).strip()
+    algo = _find_algorithm(slot, algorithm_id)
+    try:
+        if body.get("delete") is True:
+            if not provider_secrets.delete(slot, algorithm_id, name):
+                raise HTTPException(404, "secret_not_set")
+            action = "DELETE_PROVIDER_SECRET"
+        else:
+            provider_secrets.set(slot, algorithm_id, algo["config"]["secrets"], name, str(body.get("value", "")))
+            action = "SET_PROVIDER_SECRET"
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+    mesh_ledger.append_state_change("algorithms", action, {"slot": slot, "algorithm_id": algorithm_id, "name": name, "user": user})
+    return {"secrets_set": provider_secrets.names_set(slot, algorithm_id)}
+
+
 @admin_routes.put("/api/anatomy/profile")
 async def admin_anatomy_profile(request: Request, user: str = Depends(require_admin)):
     body = await request.json()
@@ -64,19 +183,41 @@ async def admin_anatomy_profile(request: Request, user: str = Depends(require_ad
     return snapshot
 
 
+UNTRUSTED_CONFIRMATION = "INSTALL UNTRUSTED"
+
+
+def _reauthenticate(request: Request, user: str, password: str) -> None:
+    ip = request.client.host if request.client else ""
+    if not auth.authenticate(user, password, ip):
+        raise HTTPException(403, "reauthentication_failed")
+
+
 @admin_routes.post("/api/anatomy/algorithms/install")
 async def admin_anatomy_install_nxpkg(
+    request: Request,
     file: UploadFile = File(...),
+    password: str = Form(...),
+    allow_untrusted: str = Form(""),
+    allow_downgrade: str = Form(""),
     user: str = Depends(require_admin),
 ):
-    data = await file.read()
+    _reauthenticate(request, user, password)
+    data = await file.read(MAX_PACKAGE_BYTES + 1)
     if not data or len(data) > MAX_PACKAGE_BYTES:
         raise HTTPException(400, "invalid_package_size")
+    untrusted = allow_untrusted == UNTRUSTED_CONFIRMATION
+    if allow_untrusted and not untrusted:
+        raise HTTPException(400, "invalid_untrusted_confirmation")
     with tempfile.NamedTemporaryFile(suffix=".nxpkg", delete=False) as tmp:
         tmp.write(data)
         tmp_path = Path(tmp.name)
     try:
-        installed = install_nxpkg(tmp_path)
+        installed = install_nxpkg(
+            tmp_path,
+            trusted_public_pems=None if untrusted else trusted_public_pems(),
+            require_signature=not untrusted,
+            allow_downgrade=allow_downgrade == "1",
+        )
     except NxpkgError as exc:
         raise HTTPException(400, str(exc))
     finally:
@@ -84,11 +225,67 @@ async def admin_anatomy_install_nxpkg(
     mesh_ledger.append_state_change(
         "store.nxpkg",
         "INSTALL_NXPKG",
-        {"id": installed["id"], "slot": installed["slot"], "version": installed["version"], "fingerprint": installed["fingerprint"], "user": user},
+        {
+            "id": installed["id"],
+            "slot": installed["slot"],
+            "version": installed["version"],
+            "previous_version": installed["previous_version"],
+            "fingerprint": installed["fingerprint"],
+            "trusted": installed["trusted"],
+            "untrusted_override": untrusted,
+            "user": user,
+        },
     )
     store.event("INFO", f"Pacchetto algoritmo «{installed['id']}» ({installed['slot']}) installato da {user}", "algorithms")
     installed.pop("manifest", None)
     return {"installed": installed, "snapshot": scanner.scan()}
+
+
+@admin_routes.post("/api/anatomy/algorithms/rollback")
+async def admin_anatomy_rollback(request: Request, user: str = Depends(require_admin)):
+    body = await request.json()
+    if not isinstance(body, dict):
+        raise HTTPException(400, "invalid_body")
+    _reauthenticate(request, user, str(body.get("password", "")))
+    try:
+        restored = rollback_nxpkg(str(body.get("slot", "")).strip(), str(body.get("algorithm_id", "")).strip())
+    except NxpkgError as exc:
+        raise HTTPException(400, str(exc))
+    mesh_ledger.append_state_change("store.nxpkg", "ROLLBACK_NXPKG", {**restored, "user": user})
+    store.event("INFO", f"Pacchetto algoritmo «{restored['id']}» ripristinato alla versione precedente da {user}", "algorithms")
+    return {"restored": restored, "snapshot": scanner.scan()}
+
+
+@admin_routes.get("/api/anatomy/signers")
+async def admin_anatomy_signers(_: str = Depends(require_admin)):
+    return {"signers": [{"fingerprint": row["fingerprint"], "level": row["level"]} for row in list_signers()]}
+
+
+@admin_routes.post("/api/anatomy/signers")
+async def admin_anatomy_add_signer(request: Request, user: str = Depends(require_admin)):
+    body = await request.json()
+    if not isinstance(body, dict):
+        raise HTTPException(400, "invalid_body")
+    _reauthenticate(request, user, str(body.get("password", "")))
+    try:
+        added = add_signer(str(body.get("public_key_pem", "")).encode("utf-8"))
+    except NxpkgError as exc:
+        raise HTTPException(400, str(exc))
+    mesh_ledger.append_state_change("store.nxpkg", "TRUST_SIGNER", {"fingerprint": added["fingerprint"], "user": user})
+    return added
+
+
+@admin_routes.delete("/api/anatomy/signers/{fingerprint}")
+async def admin_anatomy_remove_signer(fingerprint: str, request: Request, user: str = Depends(require_admin)):
+    _reauthenticate(request, user, request.headers.get("X-Nuxiva-Password", ""))
+    try:
+        removed = remove_signer(fingerprint)
+    except NxpkgError as exc:
+        raise HTTPException(400, str(exc))
+    if not removed:
+        raise HTTPException(404, "signer_not_found")
+    mesh_ledger.append_state_change("store.nxpkg", "UNTRUST_SIGNER", {"fingerprint": fingerprint, "user": user})
+    return {"removed": fingerprint}
 
 
 @admin_routes.post("/api/anatomy/algorithms/test")

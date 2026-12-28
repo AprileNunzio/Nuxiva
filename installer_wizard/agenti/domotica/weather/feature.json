@@ -194,6 +194,7 @@
   },
   "widgets": [
     "moon_tonight",
+    "pollen",
     "rain_soon",
     "weather",
     "weather_3d",

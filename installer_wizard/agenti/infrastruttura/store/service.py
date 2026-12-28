@@ -48,7 +48,43 @@ class StoreManagerService:
         return True, "ok"
 
     @classmethod
-    async def install_package(cls, item_id: str, user: str, force: bool = False) -> dict[str, Any]:
+    async def _install_custom_archive(cls, pkg: dict[str, Any], item_id: str, accept_risk: bool) -> dict[str, Any]:
+        import hashlib
+        import tempfile
+        from pathlib import Path
+
+        from agenti.store.repositories import repository_trust
+        from agenti.store.safe_fetch import FetchError, fetch_bytes
+        from nxpkg import MAX_PACKAGE_BYTES, NxpkgError, install_nxpkg, verify_nxpkg
+
+        trust = repository_trust(item_id.split(":", 1)[0])
+        if trust not in ("official", "trusted") and not accept_risk:
+            return {"ok": False, "error": "risk_confirmation_required", "trust": trust}
+        expected = str(pkg.get("checksum") or "").lower().removeprefix("sha256:")
+        if not expected:
+            return {"ok": False, "error": "checksum_required"}
+        try:
+            data = await fetch_bytes(str(pkg["install_url"]), MAX_PACKAGE_BYTES)
+        except FetchError as exc:
+            return {"ok": False, "error": str(exc)}
+        if hashlib.sha256(data).hexdigest() != expected:
+            return {"ok": False, "error": "checksum_mismatch"}
+        with tempfile.NamedTemporaryFile(suffix=".nxpkg", delete=False) as tmp:
+            tmp.write(data)
+            tmp_path = Path(tmp.name)
+        try:
+            info = verify_nxpkg(tmp_path)
+            if pkg.get("slot") and info["slot"] != pkg["slot"]:
+                return {"ok": False, "error": "slot_mismatch"}
+            installed = install_nxpkg(tmp_path)
+        except NxpkgError as exc:
+            return {"ok": False, "error": str(exc)}
+        finally:
+            tmp_path.unlink(missing_ok=True)
+        return {"ok": True, "algorithm_id": installed["id"], "version": installed["version"], "trust": trust}
+
+    @classmethod
+    async def install_package(cls, item_id: str, user: str, force: bool = False, accept_risk: bool = False) -> dict[str, Any]:
         item = find_item(item_id)
         if not item:
             custom_pkg = find_custom_package(item_id)
@@ -58,10 +94,14 @@ class StoreManagerService:
             if not budget_ok:
                 return {"ok": False, "error": reason}
             sandbox_profile = build_sandbox_profile_for_package(custom_pkg)
-            set_custom_package_installed(item_id, True)
-            if custom_pkg.get("slot"):
+            if custom_pkg.get("install_url") and custom_pkg.get("slot"):
+                archive = await cls._install_custom_archive(custom_pkg, item_id, accept_risk)
+                if not archive.get("ok"):
+                    return archive
+            elif custom_pkg.get("slot"):
                 from anatomy_scanner import install_store_algorithm
                 install_store_algorithm(custom_pkg)
+            set_custom_package_installed(item_id, True)
             return {
                 "ok": True,
                 "applying": False,

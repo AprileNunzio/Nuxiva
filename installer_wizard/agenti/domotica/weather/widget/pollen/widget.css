@@ -1,0 +1,9 @@
+.w-pollen .pl-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.w-pollen .pl-row { display: flex; align-items: baseline; gap: 10px; padding: 6px 0; }
+.w-pollen .pl-row + .pl-row { box-shadow: 0 -1px 0 rgba(var(--tone), 0.08); }
+.w-pollen .pl-row span { flex: 1 1 auto; min-width: 0; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w-pollen .pl-row b { font: 500 14px var(--mono); font-variant-numeric: tabular-nums; }
+.w-pollen .pl-row small { font-size: 10.5px; color: var(--text-faint); }
+.w-pollen .pl-row.ok b { color: var(--green); }
+.w-pollen .pl-row.warn b { color: var(--amber); }
+.w-pollen .pl-row.bad b { color: var(--red); }

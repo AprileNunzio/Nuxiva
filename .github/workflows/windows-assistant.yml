@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "client_satellite/windows_assistant/**"
+      - "solar/**"
       - ".github/workflows/windows-assistant.yml"
   workflow_dispatch:
   workflow_call:

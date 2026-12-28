@@ -5,10 +5,12 @@ import logging
 import re
 import time
 from typing import Any, Optional
-from urllib.parse import urlparse
 
 from config import STATE_DIR
 from agenti.store.integrity import validate_package_security_contract
+from agenti.store.netguard import UnsafeUrl, validate_public_https_url
+from agenti.store.repository_index import MAX_INDEX_BYTES, IndexInvalid, parse_index, verify_index
+from agenti.store.safe_fetch import FetchError, fetch_bytes
 
 log = logging.getLogger("nuxiva.store.repositories")
 
@@ -97,16 +99,88 @@ def set_custom_package_installed(item_id: str, installed: bool) -> None:
         raise
 
 
+MAX_PACKAGES_PER_REPOSITORY = 200
+MAX_HOSTS_PER_PACKAGE = 16
+MAX_CAPABILITIES = 32
+PACKAGE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_.-]{0,63}$")
+SLOT_PATTERN = re.compile(r"^[a-z0-9_]+(\.[a-z0-9_]+){1,3}$")
+CHECKSUM_RE = re.compile(r"^(sha256:)?[0-9a-f]{64}$")
+VERSION_PATTERN = re.compile(r"^[0-9A-Za-z][0-9A-Za-z.+_-]{0,31}$")
+
+
 def validate_repository_url(url: str) -> str:
-    cleaned = str(url or "").strip()
-    if not cleaned:
-        raise ValueError("L'URL del repository non puo essere vuoto.")
-    parsed = urlparse(cleaned)
-    if parsed.scheme not in ("http", "https", "file"):
-        raise ValueError("Protocollo non supportato: usare http://, https:// o file://")
-    if parsed.hostname in ("169.254.169.254", "metadata.google.internal"):
-        raise ValueError("URL riservato non consentito per sicurezza.")
-    return cleaned
+    try:
+        return validate_public_https_url(url)
+    except UnsafeUrl as exc:
+        raise ValueError(f"URL del repository non consentito: {exc}") from exc
+
+
+def _clean_text(value: Any, limit: int) -> str:
+    return "".join(c for c in str(value or "") if c.isprintable())[:limit].strip()
+
+
+def _clean_hosts(values: Any) -> list[str]:
+    hosts: list[str] = []
+    for value in list(values or [])[:MAX_HOSTS_PER_PACKAGE]:
+        host = str(value).strip().lower()
+        if re.fullmatch(r"[0-9.]+", host) or ":" in host:
+            continue
+        if re.match(r"^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$", host) and host not in hosts:
+            hosts.append(host)
+    return hosts
+
+
+def _normalize_package(repo_id: str, pkg: dict[str, Any], default_author: str) -> Optional[dict[str, Any]]:
+    raw_id = str(pkg.get("id") or "").strip()
+    if not PACKAGE_ID_RE.match(raw_id) or not pkg.get("title"):
+        return None
+    try:
+        valid, _ = validate_package_security_contract(pkg)
+    except (TypeError, ValueError):
+        return None
+    if not valid:
+        return None
+    install_url = str(pkg.get("install_url") or "").strip()
+    if install_url:
+        try:
+            install_url = validate_public_https_url(install_url)
+        except UnsafeUrl:
+            return None
+    checksum = str(pkg.get("checksum") or pkg.get("integrity") or "").strip().lower()
+    if checksum and not CHECKSUM_RE.match(checksum):
+        return None
+    slot = str(pkg.get("slot") or "").strip()
+    if slot and not SLOT_PATTERN.match(slot):
+        return None
+    version = str(pkg.get("version") or "1.0.0").strip()
+    if not VERSION_PATTERN.match(version):
+        return None
+    try:
+        size_gb = min(max(float(pkg.get("size_gb", 0.5)), 0.0), 1024.0)
+    except (TypeError, ValueError):
+        return None
+    algorithm_id = str(pkg.get("algorithm_id") or raw_id).strip()
+    if not PACKAGE_ID_RE.match(algorithm_id):
+        return None
+    return {
+        "id": f"{repo_id}:{raw_id}",
+        "raw_id": raw_id,
+        "category": _clean_text(pkg.get("category", "productivity"), 40) or "productivity",
+        "title": _clean_text(pkg["title"], 120),
+        "description": _clean_text(pkg.get("description", ""), 600),
+        "size_gb": size_gb,
+        "removable": bool(pkg.get("removable", True)),
+        "install_url": install_url,
+        "capabilities": [_clean_text(c, 64) for c in list(pkg.get("capabilities") or [])[:MAX_CAPABILITIES]],
+        "allowed_hosts": _clean_hosts(pkg.get("allowed_hosts")),
+        "checksum": checksum,
+        "slot": slot,
+        "algorithm_id": algorithm_id,
+        "author": _clean_text(pkg.get("author") or default_author, 80),
+        "version": version,
+        "language": _clean_text(pkg.get("language") or "python", 16),
+        "contract": _clean_text(pkg.get("contract") or "", 200),
+    }
 
 
 def add_repository(name: str, url: str, description: str = "", packages: Optional[list[dict[str, Any]]] = None) -> dict[str, Any]:
@@ -125,33 +199,13 @@ def add_repository(name: str, url: str, description: str = "", packages: Optiona
         counter += 1
         repo_id = f"{base_id}_{counter}"
 
-    # Normalize packages if provided
     cached_packages: list[dict[str, Any]] = []
     if packages and isinstance(packages, list):
-        for pkg in packages:
-            if isinstance(pkg, dict) and pkg.get("id") and pkg.get("title"):
-                valid, _ = validate_package_security_contract(pkg)
-                if not valid:
-                    continue
-                cached_packages.append({
-                    "id": f"{repo_id}:{pkg['id']}",
-                    "raw_id": str(pkg["id"]),
-                    "category": str(pkg.get("category", "productivity")),
-                    "title": str(pkg["title"]),
-                    "description": str(pkg.get("description", "")),
-                    "size_gb": float(pkg.get("size_gb", 0.5)),
-                    "removable": bool(pkg.get("removable", True)),
-                    "install_url": str(pkg.get("install_url", "")),
-                    "capabilities": list(pkg.get("capabilities") or []),
-                    "allowed_hosts": list(pkg.get("allowed_hosts") or []),
-                    "checksum": str(pkg.get("checksum") or pkg.get("integrity") or ""),
-                    "slot": str(pkg.get("slot") or "").strip(),
-                    "algorithm_id": str(pkg.get("algorithm_id") or pkg["id"]).strip(),
-                    "author": str(pkg.get("author") or name_clean).strip(),
-                    "version": str(pkg.get("version") or "1.0.0").strip(),
-                    "language": str(pkg.get("language") or "python").strip(),
-                    "contract": str(pkg.get("contract") or "").strip(),
-                })
+        for pkg in packages[:MAX_PACKAGES_PER_REPOSITORY]:
+            if isinstance(pkg, dict):
+                normalized = _normalize_package(repo_id, pkg, name_clean)
+                if normalized is not None:
+                    cached_packages.append(normalized)
 
     new_repo: dict[str, Any] = {
         "id": repo_id,
@@ -160,6 +214,8 @@ def add_repository(name: str, url: str, description: str = "", packages: Optiona
         "description": str(description or "").strip() or "Repository personale configurato dall'utente",
         "official": False,
         "enabled": True,
+        "trust": "manual",
+        "sequence": 0,
         "created_at": time.time(),
         "packages": cached_packages,
         "packages_count": len(cached_packages),
@@ -216,6 +272,10 @@ def get_custom_packages() -> list[dict[str, Any]]:
                     "version": pkg.get("version", "1.0.0"),
                     "language": pkg.get("language", "python"),
                     "contract": pkg.get("contract", ""),
+                    "install_url": pkg.get("install_url", ""),
+                    "checksum": pkg.get("checksum", ""),
+                    "allowed_hosts": list(pkg.get("allowed_hosts") or []),
+                    "capabilities": list(pkg.get("capabilities") or []),
                 })
     return custom_items
 
@@ -226,3 +286,56 @@ def find_custom_package(item_id: str) -> Optional[dict[str, Any]]:
         if it.get("id") == item_id:
             return it
     return None
+
+
+def get_repository(repo_id: str) -> Optional[dict[str, Any]]:
+    return next((r for r in load_repositories() if r.get("id") == repo_id), None)
+
+
+def repository_trust(repo_id: str) -> str:
+    repo = get_repository(repo_id)
+    if repo is None:
+        return "unknown"
+    return "official" if repo.get("official") else str(repo.get("trust") or "manual")
+
+
+async def refresh_repository(repo_id: str, *, transport: Any = None, resolver: Any = None) -> dict[str, Any]:
+    from nxpkg_trust import trusted_public_pems
+
+    repos = load_repositories()
+    repo = next((r for r in repos if r.get("id") == repo_id), None)
+    if repo is None or repo.get("official"):
+        raise ValueError("repository_not_refreshable")
+    try:
+        raw = await fetch_bytes(str(repo["url"]), MAX_INDEX_BYTES, transport=transport, resolver=resolver, accept="application/json")
+        verified = verify_index(parse_index(raw), trusted_public_pems())
+    except (FetchError, IndexInvalid) as exc:
+        raise ValueError(str(exc)) from exc
+    payload = verified["payload"]
+    previous = int(repo.get("sequence") or 0)
+    if int(payload["sequence"]) < previous:
+        raise ValueError("index_rollback_rejected")
+    if repo.get("signer") and verified["fingerprint"] and repo["signer"] != verified["fingerprint"] and verified["trust"] != "trusted":
+        raise ValueError("index_signer_changed")
+
+    packages: list[dict[str, Any]] = []
+    for pkg in payload["packages"][:MAX_PACKAGES_PER_REPOSITORY]:
+        if not isinstance(pkg, dict):
+            continue
+        normalized = _normalize_package(repo_id, pkg, str(repo.get("name", "")))
+        if normalized is None:
+            continue
+        if normalized["install_url"] and not normalized["checksum"]:
+            continue
+        packages.append(normalized)
+
+    repo.update({
+        "trust": verified["trust"],
+        "signer": verified["fingerprint"],
+        "sequence": int(payload["sequence"]),
+        "refreshed_at": time.time(),
+        "packages": packages,
+        "packages_count": len(packages),
+    })
+    save_repositories(repos)
+    return repo

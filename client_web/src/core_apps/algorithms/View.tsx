@@ -6,6 +6,7 @@ import { anatomyUrl, catalogUrl } from './api';
 import { AnatomyTab } from './components/AnatomyTab';
 import { CatalogTab } from './components/CatalogTab';
 import { CreateTab } from './components/CreateTab';
+import { ProvidersTab } from './components/ProvidersTab';
 import { AnatomySnapshot, Catalog } from './types';
 
 export const View: React.FC = () => {
@@ -56,6 +57,7 @@ export const View: React.FC = () => {
         onSelect={setTab}
         options={[
           { id: 'anatomy', label: t('tab_anatomy'), count: anatomy?.counts.algorithms },
+          { id: 'providers', label: t('tab_providers') },
           { id: 'catalog', label: t('tab_catalog'), count: data?.entries.length },
           { id: 'create', label: t('tab_create') }
         ]}
@@ -63,6 +65,12 @@ export const View: React.FC = () => {
       {tab === 'anatomy' ? (
         anatomy ? (
           <AnatomyTab anatomy={anatomy} t={t} onUpdated={setAnatomy} />
+        ) : (
+          <Loading label={t('loading')} />
+        )
+      ) : tab === 'providers' ? (
+        anatomy ? (
+          <ProvidersTab anatomy={anatomy} t={t} onUpdated={setAnatomy} />
         ) : (
           <Loading label={t('loading')} />
         )

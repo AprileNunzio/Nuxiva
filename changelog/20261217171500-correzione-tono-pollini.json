@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-17",
+  "title": {
+    "it": "Correzione del colore del widget Pollini",
+    "en": "Fix for the Pollen widget colour",
+    "fr": "Correction de la couleur du widget Pollens",
+    "es": "Corrección del color del widget Polen"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Il widget Pollini usa ora un colore previsto dal sistema dei widget.",
+      "en": "The Pollen widget now uses a colour supported by the widget system.",
+      "fr": "Le widget Pollens utilise désormais une couleur prise en charge par le système de widgets.",
+      "es": "El widget Polen usa ahora un color admitido por el sistema de widgets."
+    }
+  ]
+}

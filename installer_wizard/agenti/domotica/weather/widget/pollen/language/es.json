@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "locale": "es",
+    "scope": "widgets/pollen",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Polen",
+    "nothing": "Sin datos de polen.",
+    "level_low": "bajo",
+    "level_medium": "medio",
+    "level_high": "alto",
+    "simple_title": "Polen",
+    "say_pollen": "El polen de {{kind}} está en nivel {{level}}",
+    "kind_alder": "aliso",
+    "kind_birch": "abedul",
+    "kind_grass": "gramíneas",
+    "kind_olive": "olivo",
+    "kind_mugwort": "artemisa",
+    "kind_ragweed": "ambrosía"
+  }
+}

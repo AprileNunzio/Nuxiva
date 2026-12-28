@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Nuxiva Solar: app completa per Windows",
+    "en": "Nuxiva Solar: complete app for Windows",
+    "fr": "Nuxiva Solar : application complète pour Windows",
+    "es": "Nuxiva Solar: aplicación completa para Windows"
+  },
+  "features": [
+    {
+      "it": "Nuxiva Solar si installa insieme alla chat volante con un solo installer: scegli una modalità o entrambe. Ogni utente Windows ha la propria copia indipendente, con chiavi legate al suo account.",
+      "en": "Nuxiva Solar installs together with the floating chat in a single installer: pick one mode or both. Each Windows user gets an independent copy with keys tied to their account.",
+      "fr": "Nuxiva Solar s'installe avec le chat flottant dans un seul installateur : choisissez un mode ou les deux. Chaque utilisateur Windows a sa propre copie indépendante, avec des clés liées à son compte.",
+      "es": "Nuxiva Solar se instala junto al chat flotante con un solo instalador: elige un modo o ambos. Cada usuario de Windows tiene su propia copia independiente, con claves ligadas a su cuenta."
+    },
+    {
+      "it": "Progetti con cartelle separate, chat cifrate, lavori in background, agenti con approvazioni, integrazione con AutoCAD, ArchiCAD e software 3D, e una fabbrica di progetti per siti web, database, app Windows, Android e ChromeOS.",
+      "en": "Projects with separate folders, encrypted chats, background jobs, agents with approvals, integration with AutoCAD, ArchiCAD and 3D software, and a project factory for websites, databases, Windows, Android and ChromeOS apps.",
+      "fr": "Projets avec dossiers séparés, discussions chiffrées, tâches en arrière-plan, agents avec approbations, intégration avec AutoCAD, ArchiCAD et les logiciels 3D, et une fabrique de projets pour sites web, bases de données, applications Windows, Android et ChromeOS.",
+      "es": "Proyectos con carpetas separadas, chats cifrados, trabajos en segundo plano, agentes con aprobaciones, integración con AutoCAD, ArchiCAD y software 3D, y una fábrica de proyectos para sitios web, bases de datos y apps de Windows, Android y ChromeOS."
+    }
+  ],
+  "fixes": []
+}

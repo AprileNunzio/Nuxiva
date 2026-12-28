@@ -8,10 +8,14 @@ Usage:
   python3 scripts/nuxiva_algo.py pack <algo_dir> [--key PRIV.PEM] [--out FILE.nxpkg]
   python3 scripts/nuxiva_algo.py verify <file.nxpkg> [--require-signature]
   python3 scripts/nuxiva_algo.py install <file.nxpkg> [--require-signature]
+  python3 scripts/nuxiva_algo.py index-sign <index.json> --key PRIV.PEM [--out FILE]
+  python3 scripts/nuxiva_algo.py index-hash <file.nxpkg>
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
+import importlib.util
 import json
 import sys
 import tomllib
@@ -166,6 +170,30 @@ def cmd_install(args: argparse.Namespace) -> int:
     return 0
 
 
+def _repository_index_module():
+    path = REPO_ROOT / "installer_wizard" / "agenti" / "infrastruttura" / "store" / "repository_index.py"
+    spec = importlib.util.spec_from_file_location("nuxiva_repository_index", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def cmd_index_sign(args: argparse.Namespace) -> int:
+    module = _repository_index_module()
+    payload = json.loads(Path(args.index).read_text(encoding="utf-8"))
+    document = module.sign_index(payload, Path(args.key).read_bytes())
+    module.parse_index(json.dumps(document).encode("utf-8"))
+    out = Path(args.out) if args.out else Path(args.index).with_suffix(".signed.json")
+    out.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps({"signed_index": str(out), "packages": len(payload.get("packages", []))}, indent=2))
+    return 0
+
+
+def cmd_index_hash(args: argparse.Namespace) -> int:
+    print(hashlib.sha256(Path(args.package).read_bytes()).hexdigest())
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="nuxiva_algo", description="Nuxiva Algorithm Developer SDK")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -202,6 +230,16 @@ def main(argv: list[str] | None = None) -> int:
     p_inst.add_argument("package")
     p_inst.add_argument("--require-signature", action="store_true")
     p_inst.set_defaults(func=cmd_install)
+
+    p_sign = sub.add_parser("index-sign", help="Sign a repository index with an Ed25519 key")
+    p_sign.add_argument("index")
+    p_sign.add_argument("--key", required=True)
+    p_sign.add_argument("--out", default="")
+    p_sign.set_defaults(func=cmd_index_sign)
+
+    p_hash = sub.add_parser("index-hash", help="Print the SHA-256 to pin a .nxpkg in a repository index")
+    p_hash.add_argument("package")
+    p_hash.set_defaults(func=cmd_index_hash)
 
     args = parser.parse_args(argv)
     return int(args.func(args))

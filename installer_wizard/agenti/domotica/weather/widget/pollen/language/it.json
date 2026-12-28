@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "locale": "it",
+    "scope": "widgets/pollen",
+    "version": "1.0.0"
+  },
+  "dictionary": {
+    "label": "Pollini",
+    "nothing": "Nessun dato sui pollini.",
+    "level_low": "bassa",
+    "level_medium": "media",
+    "level_high": "alta",
+    "simple_title": "Pollini",
+    "say_pollen": "Il polline di {{kind}} è a livello {{level}}",
+    "kind_alder": "ontano",
+    "kind_birch": "betulla",
+    "kind_grass": "graminacee",
+    "kind_olive": "olivo",
+    "kind_mugwort": "artemisia",
+    "kind_ragweed": "ambrosia"
+  }
+}

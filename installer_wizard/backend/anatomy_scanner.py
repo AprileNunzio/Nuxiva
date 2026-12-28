@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from config import STATE_DIR
+from provider_config import ProviderConfigError, clean_config, resolved_params, validate_params
 
 log = logging.getLogger("nuxiva.anatomy_scanner")
 
@@ -33,6 +34,7 @@ DOMAIN_IDS = (
 )
 
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{1,63}$")
+MAX_CHAIN_LENGTH = 8
 SLOT_RE = re.compile(r"^[a-z0-9_]+(\.[a-z0-9_]+){1,3}$")
 
 
@@ -79,8 +81,9 @@ def _normalize_entry(data: dict[str, Any], path: Path, default_source: str) -> d
     parts = slot.split(".")
     reqs = data.get("requirements") if isinstance(data.get("requirements"), dict) else {}
     metrics = data.get("metrics") if isinstance(data.get("metrics"), dict) else {}
+    config = clean_config(data.get("config"))
     source = str(algo.get("source") or default_source).strip()
-    if source not in ("system", "store", "local"):
+    if source not in ("system", "store", "local") or default_source != "system":
         source = default_source
 
     return {
@@ -108,6 +111,7 @@ def _normalize_entry(data: dict[str, Any], path: Path, default_source: str) -> d
         },
         "permissions": data.get("permissions") if isinstance(data.get("permissions"), dict) else {},
         "metrics": metrics,
+        "config": config,
         "manifest_path": str(path),
     }
 
@@ -150,15 +154,21 @@ def load_profiles(profiles_dir: Path | None = None) -> dict[str, dict[str, Any]]
 def load_user_state() -> dict[str, Any]:
     path = selection_state_file()
     if not path.is_file():
-        return {"profile": "default", "overrides": {}}
+        return {"profile": "default", "overrides": {}, "chains": {}, "params": {}}
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
         profile = str(raw.get("profile") or "default")
         overrides = raw.get("overrides") if isinstance(raw.get("overrides"), dict) else {}
-        return {"profile": profile, "overrides": {str(k): str(v) for k, v in overrides.items()}}
+        chains = raw.get("chains") if isinstance(raw.get("chains"), dict) else {}
+        return {
+            "profile": profile,
+            "overrides": {str(k): str(v) for k, v in overrides.items()},
+            "chains": {str(k): [str(i) for i in v][:MAX_CHAIN_LENGTH] for k, v in chains.items() if isinstance(v, list)},
+            "params": raw.get("params") if isinstance(raw.get("params"), dict) else {},
+        }
     except Exception as exc:
         log.warning("Impossibile leggere %s: %s", path, exc)
-        return {"profile": "default", "overrides": {}}
+        return {"profile": "default", "overrides": {}, "chains": {}, "params": {}}
 
 
 def save_user_state(state: dict[str, Any]) -> None:
@@ -187,6 +197,8 @@ class AnatomyScanner:
         active_profile = state["profile"] if state["profile"] in profiles else "default"
         profile_selections = (profiles.get(active_profile) or {}).get("selections", {})
         overrides: dict[str, str] = state["overrides"]
+        chains: dict[str, list[str]] = state["chains"]
+        stored_params: dict[str, Any] = state["params"]
 
         by_slot: dict[str, list[dict[str, Any]]] = {}
         seen_keys: set[tuple[str, str]] = set()
@@ -239,6 +251,21 @@ class AnatomyScanner:
             if is_custom:
                 custom_selections += 1
 
+            known = {a["id"] for a in algos}
+            fallbacks: list[str] = []
+            for candidate in chains.get(slot_id, []):
+                if candidate in known and candidate not in fallbacks:
+                    fallbacks.append(candidate)
+            effective: list[str] = []
+            for candidate in [active_algo, *fallbacks, default_algo]:
+                if candidate not in effective:
+                    effective.append(candidate)
+
+            slot_params: dict[str, dict[str, Any]] = {}
+            for algo in algos:
+                if algo["config"]["params"]:
+                    slot_params[algo["id"]] = resolved_params(algo["config"], (stored_params.get(slot_id) or {}).get(algo["id"]))
+
             parts = slot_id.split(".")
             slots.append({
                 "slot": slot_id,
@@ -249,6 +276,9 @@ class AnatomyScanner:
                 "active_algorithm": active_algo,
                 "selection_source": selection_source,
                 "is_custom": is_custom,
+                "fallback_chain": fallbacks,
+                "effective_chain": effective,
+                "params": slot_params,
                 "algorithms": algos,
             })
 
@@ -286,6 +316,52 @@ class AnatomyScanner:
                 state["overrides"].pop(slot, None)
             else:
                 state["overrides"][slot] = algorithm_id
+        save_user_state(state)
+        return self.scan()
+
+    def set_chain(self, slot: str, fallbacks: list[str]) -> dict[str, Any]:
+        snapshot = self.scan()
+        slot_obj = next((s for s in snapshot["slots"] if s["slot"] == slot), None)
+        if slot_obj is None:
+            raise KeyError(f"unknown_slot:{slot}")
+        if not isinstance(fallbacks, list) or len(fallbacks) > MAX_CHAIN_LENGTH:
+            raise ValueError("invalid_chain")
+        known = {a["id"] for a in slot_obj["algorithms"]}
+        cleaned: list[str] = []
+        for candidate in fallbacks:
+            candidate = str(candidate).strip()
+            if candidate not in known:
+                raise ValueError(f"unknown_algorithm:{candidate}")
+            if candidate in cleaned:
+                raise ValueError(f"duplicate_algorithm:{candidate}")
+            cleaned.append(candidate)
+        state = load_user_state()
+        if cleaned:
+            state["chains"][slot] = cleaned
+        else:
+            state["chains"].pop(slot, None)
+        save_user_state(state)
+        return self.scan()
+
+    def set_params(self, slot: str, algorithm_id: str, values: Any) -> dict[str, Any]:
+        snapshot = self.scan()
+        slot_obj = next((s for s in snapshot["slots"] if s["slot"] == slot), None)
+        if slot_obj is None:
+            raise KeyError(f"unknown_slot:{slot}")
+        algo = next((a for a in slot_obj["algorithms"] if a["id"] == algorithm_id), None)
+        if algo is None:
+            raise ValueError(f"unknown_algorithm:{algorithm_id}")
+        try:
+            cleaned = validate_params(algo["config"], values)
+        except ProviderConfigError as exc:
+            raise ValueError(str(exc)) from exc
+        state = load_user_state()
+        bucket = state["params"].setdefault(slot, {})
+        merged = {**(bucket.get(algorithm_id) or {}), **cleaned}
+        if merged:
+            bucket[algorithm_id] = merged
+        else:
+            bucket.pop(algorithm_id, None)
         save_user_state(state)
         return self.scan()
 

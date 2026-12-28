@@ -1,0 +1,55 @@
+import { Sidebar, ProjectRow } from "sidebar.slint";
+import { ChatPane, MessageRow } from "chat.slint";
+
+export { ProjectRow, MessageRow }
+
+export component AppWindow inherits Window {
+    title: @tr("solar.app.title");
+    min-width: 320px;
+    min-height: 480px;
+    preferred-width: 1100px;
+    preferred-height: 720px;
+    in property <[ProjectRow]> projects;
+    in property <[MessageRow]> messages;
+    in property <int> selected: -1;
+    in property <int> status;
+    in property <string> status-detail;
+    callback select-project(int);
+    callback create-project(string);
+    callback send-message(string);
+    out property <bool> compact: self.width < 720px;
+
+    if !root.compact: HorizontalLayout {
+        Sidebar {
+            width: 280px;
+            projects: root.projects;
+            selected: root.selected;
+            select(index) => { root.select-project(index); }
+            create(name) => { root.create-project(name); }
+        }
+        ChatPane {
+            messages: root.messages;
+            has-project: root.selected >= 0;
+            status: root.status;
+            status-detail: root.status-detail;
+            send(text) => { root.send-message(text); }
+        }
+    }
+    if root.compact: VerticalLayout {
+        Sidebar {
+            height: root.selected >= 0 ? 150px : root.height * 0.5;
+            projects: root.projects;
+            selected: root.selected;
+            select(index) => { root.select-project(index); }
+            create(name) => { root.create-project(name); }
+        }
+        ChatPane {
+            vertical-stretch: 1;
+            messages: root.messages;
+            has-project: root.selected >= 0;
+            status: root.status;
+            status-detail: root.status-detail;
+            send(text) => { root.send-message(text); }
+        }
+    }
+}

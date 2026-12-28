@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Nuxiva Solar: prime fondamenta per Windows",
+    "en": "Nuxiva Solar: first foundations for Windows",
+    "fr": "Nuxiva Solar : premières fondations pour Windows",
+    "es": "Nuxiva Solar: primeras bases para Windows"
+  },
+  "features": [
+    {
+      "it": "Nuxiva Solar è in preparazione per Windows: progetti separati, chat cifrate, consensi espliciti e un ambiente isolato per gli script.",
+      "en": "Nuxiva Solar is being prepared for Windows: separate projects, encrypted chats, explicit consent and an isolated environment for scripts.",
+      "fr": "Nuxiva Solar est en préparation pour Windows : projets séparés, discussions chiffrées, consentements explicites et environnement isolé pour les scripts.",
+      "es": "Nuxiva Solar se está preparando para Windows: proyectos separados, chats cifrados, consentimientos explícitos y un entorno aislado para los scripts."
+    }
+  ],
+  "fixes": []
+}

@@ -1,0 +1,29 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "solar.app.title"
+msgstr "Nuxiva Solar"
+
+msgid "solar.sidebar.projects"
+msgstr "Projects"
+
+msgid "solar.sidebar.new_project"
+msgstr "New project name"
+
+msgid "solar.sidebar.create"
+msgstr "Create project"
+
+msgid "solar.chat.empty"
+msgstr "Select or create a project to begin"
+
+msgid "solar.chat.input"
+msgstr "Write a message"
+
+msgid "solar.chat.send"
+msgstr "Send"
+
+msgid "solar.status.error"
+msgstr "Operation failed:"
+
