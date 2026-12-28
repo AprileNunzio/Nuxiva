@@ -17,7 +17,7 @@ import urllib.request
 import zlib
 from pathlib import Path
 
-VERSION = "5.8.33"
+VERSION = "5.8.34"
 CONFIG = Path(os.environ.get("NUXIVA_NODE_CONFIG", "/etc/nuxiva-node.json"))
 log = logging.getLogger("nuxiva-rpa")
 
