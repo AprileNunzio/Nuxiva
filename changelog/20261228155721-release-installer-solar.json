@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Release: installer con Nuxiva Solar",
+    "en": "Release: installer with Nuxiva Solar",
+    "fr": "Release : installateur avec Nuxiva Solar",
+    "es": "Release: instalador con Nuxiva Solar"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "La pubblicazione di una nuova versione ora allinea automaticamente anche Nuxiva Solar, così l'installer Windows con Solar si compila senza errori.",
+      "en": "Publishing a new version now also aligns Nuxiva Solar automatically, so the Windows installer with Solar builds without errors.",
+      "fr": "La publication d'une nouvelle version aligne désormais aussi Nuxiva Solar automatiquement, l'installateur Windows avec Solar se compile donc sans erreur.",
+      "es": "Publicar una nueva versión ahora también alinea Nuxiva Solar automáticamente, así el instalador de Windows con Solar se compila sin errores."
+    }
+  ]
+}
