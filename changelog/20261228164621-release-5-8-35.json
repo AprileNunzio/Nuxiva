@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Rilascio 5.8.35",
+    "en": "Release 5.8.35",
+    "fr": "Version 5.8.35",
+    "es": "Versión 5.8.35"
+  },
+  "fixes": [
+    {
+      "it": "Versione 5.8.35 allineata su server, app Android e installer Windows.",
+      "en": "Version 5.8.35 aligned across server, Android app and Windows installer.",
+      "fr": "Version 5.8.35 alignée sur le serveur, l'application Android et l'installateur Windows.",
+      "es": "Versión 5.8.35 alineada en servidor, aplicación Android e instalador de Windows."
+    }
+  ]
+}
