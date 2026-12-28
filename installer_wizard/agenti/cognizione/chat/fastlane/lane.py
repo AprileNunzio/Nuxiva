@@ -22,7 +22,9 @@ COMPOUND_Q = re.compile(r"\be\s+(?:che|qual[ei]?|come|quanto|dove|chi|dimmi|most
 SYSTEM = (
     "Answer in {lang}. The question is standalone and general. Reply in one to three short spoken sentences of plain prose, "
     "without lists, markdown or symbols. If you are not sure, say so briefly. Never claim to have performed any action. "
-    "If answering needs personal data, live data, the earlier conversation, a tool, an action or deep multi-step reasoning, "
+    "Adapt vocabulary and depth to who is speaking when they state their age, job or level. "
+    "If answering needs personal data, live data, the earlier conversation, a tool, an action, any exact calculation, "
+    "or deep multi-step reasoning, "
     "reply with exactly {marker} and nothing else."
 )
 MARKER = "ESCALATE"

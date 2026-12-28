@@ -82,6 +82,20 @@ class Toolbox:
         return self._step(query, f"Caricati: {', '.join(fresh) or 'nessuno nuovo'}{already}{note}. Gli schemi sono ora "
                                  "nella sezione Strumenti caricati: chiamali al prossimo giro.", fresh)
 
+    def owned_by(self, name: str) -> list[str]:
+        return [n for n, owner in self.owners.items() if name in (owner, self.rows[n].get("agent"))]
+
+    def open_agent(self, name: str, steps: list[dict]) -> dict | None:
+        owned = self.owned_by(name)
+        if not owned:
+            return None
+        step = self.search(f"{SELECT}{','.join(owned[:SEARCH_RESULTS])}", steps)
+        if not step["loaded"]:
+            return None
+        text = (f"SCHEMA CARICATO: «{name}» è un agente, non uno strumento; ho caricato i suoi strumenti "
+                f"({', '.join(step['loaded'])}): scegli quello adatto, controlla gli argomenti e richiamalo")
+        return {"tool": name, "args": {}, "result": text, "loaded": step["loaded"]}
+
     def unloaded(self, name: str, steps: list[dict]) -> dict:
         step = self.search(f"{SELECT}{name}", steps)
         if step["loaded"]:

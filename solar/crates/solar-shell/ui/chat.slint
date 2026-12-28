@@ -14,7 +14,7 @@ export component ChatPane inherits Rectangle {
         padding: 12px;
         spacing: 8px;
         if !root.has-project: Text {
-            text: @tr("solar.chat.empty");
+            text: @tr("" => "solar.chat.empty");
             color: #8b93a1;
             vertical-alignment: center;
             horizontal-alignment: center;
@@ -46,7 +46,7 @@ export component ChatPane inherits Rectangle {
             }
         }
         if root.status == 1: Text {
-            text: @tr("solar.status.error") + " " + root.status-detail;
+            text: @tr("" => "solar.status.error") + " " + root.status-detail;
             color: #ff6b6b;
             wrap: word-wrap;
         }
@@ -63,7 +63,7 @@ export component ChatPane inherits Rectangle {
                     color: #e6e9ef;
                     single-line: true;
                     accessible-role: text-input;
-                    accessible-label: @tr("solar.chat.input");
+                    accessible-label: @tr("" => "solar.chat.input");
                     accepted => {
                         root.send(self.text);
                         self.text = "";
@@ -76,7 +76,7 @@ export component ChatPane inherits Rectangle {
                 border-radius: 6px;
                 background: #2f6fed;
                 Text {
-                    text: @tr("solar.chat.send");
+                    text: @tr("" => "solar.chat.send");
                     color: white;
                     horizontal-alignment: center;
                     vertical-alignment: center;

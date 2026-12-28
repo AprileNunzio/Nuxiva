@@ -181,6 +181,7 @@ async def _handle(text: str, core_call, speech_lang: dict | None = None) -> dict
         decision = await asyncio.shield(planning)
         chosen = _hint(decision)
         request_context.specialist.set(decision.primary_agent.id if chosen else "")
+        request_context.tooling.set(request_context.wants_tools(decision))
         return chosen
 
     tracking = reasoning_shadow.track()
@@ -373,19 +374,20 @@ async def _route(text: str, core_call, speech_lang: dict | None = None, hint=_no
 
     from agenti.skills.library import library
     async with stages.attempt("skill", "Libreria di algoritmi") as probe:
-        solved = await library.try_answer(text)
+        solved = None if request_context.tooling.get() else await library.try_answer(text)
         if not solved:
             probe.skip()
     if solved:
         agent = f"algoritmo · {solved['name']} ({solved['total_ms']} ms)"
         speech, ui = solved["speech"], {"mode": "face"}
-    elif actions.CALC.search(text) and (calc := await actions.try_calc(text)):
+    elif not request_context.tooling.get() and actions.CALC.search(text) and (calc := await actions.try_calc(text)):
         agent = "calcolo verificato"
         speech, ui = calc
     else:
         from agenti.agent import commands as agent_cmd
         unrouted = bool(understanding.enabled() and not decision.domains and "home" in tried and not agent_cmd.weak(text)
-                        and not actions.ACTIONISH.search(text) and not preferred and not grounding.EXPLICIT.search(text))
+                        and not actions.ACTIONISH.search(text) and not preferred and not request_context.tooling.get()
+                        and not grounding.EXPLICIT.search(text))
         agent, speech, ui = await _converse(text, core_call, unrouted=unrouted)
 
     if ui.get("code"):
@@ -437,7 +439,7 @@ async def _converse(text: str, core_call, unrouted: bool = False) -> tuple[str, 
     from agenti.agent import commands as agent_cmd
     recall = threads.recalls(text)
     tools = not unrouted and agent_cmd.enabled() and not code.wanted(text) and not recall
-    weak = tools and (agent_cmd.weak(text) or bool(request_context.specialist.get()))
+    weak = tools and (agent_cmd.weak(text) or bool(request_context.specialist.get()) or request_context.tooling.get())
     if weak:
         async with stages.stage("agent", "Agente con strumenti"):
             speech, ui = await agent_cmd.answer(text)
@@ -464,7 +466,7 @@ async def _converse(text: str, core_call, unrouted: bool = False) -> tuple[str, 
     async with stages.stage("system2", "Generazione della risposta") as probe:
         data = await core_call(text)
         probe.note(f"Modello: {data.get('agent_id') or 'core'}")
-    reply = data.get("speech_output") or "…"
+    reply = request_context.spoken(data.get("speech_output") or "…")
     blank = not reply.strip(" .…")
     refused = not data.get("withheld") and (blank or ((bool(actions.REFUSAL.search(reply)) or actions.promised(reply))
                                                      and len(reply.strip()) <= REFUSAL_MAX))

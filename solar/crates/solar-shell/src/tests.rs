@@ -7,14 +7,16 @@ use solar_vault::{KeySource, StaticKeySource};
 
 use crate::*;
 
+const TR_OPEN: &str = "@tr(\"\" => \"";
+
 fn ui_keys() -> BTreeSet<String> {
     let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("ui");
     let mut keys = BTreeSet::new();
     for entry in std::fs::read_dir(dir).expect("ui dir") {
         let text = std::fs::read_to_string(entry.expect("entry").path()).expect("read");
         let mut rest = text.as_str();
-        while let Some(at) = rest.find("@tr(\"") {
-            let tail = &rest[at + 5..];
+        while let Some(at) = rest.find(TR_OPEN) {
+            let tail = &rest[at + TR_OPEN.len()..];
             let end = tail.find('"').expect("close");
             keys.insert(tail[..end].to_owned());
             rest = &tail[end..];

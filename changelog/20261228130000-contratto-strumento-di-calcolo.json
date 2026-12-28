@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Lo strumento di calcolo esatto è ora disponibile a tutti i profili",
+    "en": "The exact calculation tool is now available to every profile",
+    "fr": "L'outil de calcul exact est maintenant disponible pour tous les profils",
+    "es": "La herramienta de cálculo exacto está ahora disponible para todos los perfiles"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Il calcolo esatto delle equazioni non era utilizzabile perché lo strumento non aveva un livello di rischio dichiarato: ora è consentito a ogni persona, anche ospite.",
+      "en": "Exact equation solving was unusable because the tool had no declared risk level: it is now allowed for every person, including guests.",
+      "fr": "Le calcul exact des équations était inutilisable car l'outil n'avait pas de niveau de risque déclaré : il est maintenant autorisé pour tout le monde, invités compris.",
+      "es": "El cálculo exacto de ecuaciones no se podía usar porque la herramienta no tenía un nivel de riesgo declarado: ahora se permite a cualquier persona, también invitados."
+    }
+  ]
+}

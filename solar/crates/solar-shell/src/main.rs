@@ -143,12 +143,12 @@ fn wire(window: &AppWindow, state: &Rc<RefCell<State>>) {
 }
 
 fn run() -> Result<(), Box<dyn std::error::Error>> {
-    slint::select_bundled_translation(pick_locale(&system_locale()))?;
     let root = data_dir().map_err(|e| e.key())?;
     let keys = KeyStore::new(root.join("vault.key"), protector(), Arc::new(OsEntropy));
     let controller = open_controller(&root, &keys, Arc::new(SystemClock), Arc::new(OsEntropy))
         .map_err(|e| e.key())?;
     let window = AppWindow::new()?;
+    slint::select_bundled_translation(pick_locale(&system_locale()))?;
     let state = Rc::new(RefCell::new(State {
         controller,
         projects: Vec::new(),

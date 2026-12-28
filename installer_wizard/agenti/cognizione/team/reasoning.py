@@ -16,6 +16,7 @@ TIMEOUT = 9.0
 STRONG_SCORE = 18.0
 STRONG_MARGIN = 0.3
 ASSISTANT = "assistant"
+TOOLER = "agent"
 cache: OrderedDict[str, tuple[float, dict | None]] = OrderedDict()
 FLIGHT = inflight.Flight()
 SYSTEM = ("You are the chief orchestrator of a home-assistant platform. Decide which single specialist agent must handle the user's request. "
@@ -38,9 +39,14 @@ def describe(agent) -> str:
     return f"{agent.id} | {agent.name} | {agent.description[:150]} | {caps[:160]}{' | nouns: ' + nouns if nouns else ''}"
 
 
-def prompt(text: str, shortlist: list) -> str:
+TOOLER_ROW = (f"{TOOLER} | Tool agent | performs real actions and exact computations with tools: alarms, reminders, timers, "
+              "calculations and equations, device and file operations, anything the user asks to DO or compute")
+
+
+def prompt(text: str, shortlist: list, tools: bool = False) -> str:
     rows = "\n".join(describe(a) for a in shortlist)
-    return (f"<request>\n{text[:400]}\n</request>\n<agents>\n{rows}\n{ASSISTANT} | General assistant | plain conversation, questions, explanations, anything that is not a specialist job\n</agents>\n"
+    rows += f"\n{TOOLER_ROW}" if tools else ""
+    return (f"<request>\n{text[:400]}\n</request>\n<agents>\n{rows}\n{ASSISTANT} | General assistant | plain conversation, questions and explanations that need no action and no exact computation\n</agents>\n"
             "Think about the goal of the request, which agent owns that goal, and what each wrong candidate would do instead. "
             "Return {\"agent\":id from the list,\"reason\":one short sentence in Italian,\"confidence\":0..1,\"also\":[ids that must help, max 2]}.")
 
@@ -68,10 +74,11 @@ async def think(text: str, agents: dict, ranked: list[tuple[str, float, list[str
 
 async def _verdict(text: str, key: str, agents: dict, ranked: list[tuple[str, float, list[str]]]) -> dict | None:
     shortlist = [agents[aid] for aid, _, _ in ranked[:CANDIDATES] if aid in agents]
-    allowed = {a.id for a in shortlist} | {ASSISTANT}
+    tools = TOOLER in agents and TOOLER not in {a.id for a in shortlist}
+    allowed = {a.id for a in shortlist} | {ASSISTANT} | ({TOOLER} if tools else set())
     verdict = None
     try:
-        data = await generate(prompt(text, shortlist), as_json=True, max_tokens=260, temperature=0.1, kind="chat", system=SYSTEM, component="ceo", timeout=TIMEOUT)
+        data = await generate(prompt(text, shortlist, tools), as_json=True, max_tokens=260, temperature=0.1, kind="chat", system=SYSTEM, component="ceo", timeout=TIMEOUT)
         verdict = parse(data, allowed)
     except (BrainUnavailable, asyncio.TimeoutError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
         log.info("CEO reasoning skipped (%s)", type(exc).__name__)

@@ -16,7 +16,7 @@ def _seconds(value) -> float:
     return seconds
 
 
-@tool("set_timer", "avvia un timer con conto alla rovescia visibile sul display e suono alla fine",
+@tool("set_timer", "avvia un timer con conto alla rovescia visibile sul display e suono alla fine: SOLO per durate relative come tra dieci minuti; per sveglie e orari come alle sette usa set_reminder",
       {"seconds": "durata in secondi", "label": "nome breve facoltativo, per esempio pasta o lavatrice"})
 async def set_timer(seconds: float, label: str = "") -> str:
     item = timers.add(_seconds(seconds), label, owner=ownership.current())

@@ -6,7 +6,7 @@ from agenti.authz.principal import acting
 from agenti.tasks.reminders import parse_when, reminders
 
 
-@tool("set_reminder", "salva un promemoria con data e ora: compare sul display un'ora prima con il conto alla rovescia e suona all'ora giusta",
+@tool("set_reminder", "salva un promemoria o una sveglia a un orario preciso, per esempio domani alle 7: compare sul display un'ora prima con il conto alla rovescia e suona all'ora giusta",
       {"text": "cosa ricordare, per esempio andare dal cliente", "when": "data e ora ISO 8601 oppure HH:MM, oppure a parole come domani alle 9",
        "where": "luogo facoltativo"})
 async def set_reminder(text: str, when: str, where: str = "") -> str:

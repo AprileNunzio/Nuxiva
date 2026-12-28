@@ -127,9 +127,9 @@ body:has(.remote-lock-hint:not([hidden])) .privacy-veil {
 .remote-lock-hint {
   position: fixed;
   left: 50%;
-  bottom: max(54px, calc(env(safe-area-inset-bottom) + 46px));
+  top: max(16px, env(safe-area-inset-top));
   transform: translateX(-50%);
-  width: min(92vw, 560px);
+  width: min(44vw, 520px);
   margin: 0;
   padding: 10px 14px;
   border-radius: 12px;
@@ -141,4 +141,13 @@ body:has(.remote-lock-hint:not([hidden])) .privacy-veil {
   text-align: center;
   z-index: 40;
   pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .remote-lock-hint {
+    top: max(92px, calc(env(safe-area-inset-top) + 76px));
+    width: min(92vw, 520px);
+    font-size: 12px;
+    padding: 8px 12px;
+  }
 }

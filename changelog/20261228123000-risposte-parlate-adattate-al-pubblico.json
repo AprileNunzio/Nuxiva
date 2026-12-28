@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Risposte parlate più pulite, adattate a chi parla e con calcolo sempre esatto",
+    "en": "Cleaner spoken answers, adapted to the speaker and with always exact calculation",
+    "fr": "Réponses parlées plus propres, adaptées à l'interlocuteur et avec un calcul toujours exact",
+    "es": "Respuestas habladas más limpias, adaptadas a quien habla y con cálculo siempre exacto"
+  },
+  "features": [
+    {
+      "it": "Gli esperti adattano lessico e profondità a età, mestiere e livello di chi parla e hanno sempre a disposizione il calcolo esatto.",
+      "en": "Experts adapt vocabulary and depth to the speaker's age, job and level and always have exact calculation available.",
+      "fr": "Les experts adaptent le vocabulaire et la profondeur à l'âge, au métier et au niveau de l'interlocuteur et disposent toujours du calcul exact.",
+      "es": "Los expertos adaptan el vocabulario y la profundidad a la edad, el oficio y el nivel de quien habla y siempre disponen del cálculo exacto."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Le risposte lette ad alta voce non contengono più simboli di formule o grassetti.",
+      "en": "Answers read aloud no longer contain formula symbols or bold markers.",
+      "fr": "Les réponses lues à voix haute ne contiennent plus de symboles de formules ni de gras.",
+      "es": "Las respuestas leídas en voz alta ya no contienen símbolos de fórmulas ni negritas."
+    },
+    {
+      "it": "Se il modello remoto tronca una risposta lunga, l'esperto risponde comunque in modo diretto invece di mostrare un errore tecnico.",
+      "en": "If the remote model truncates a long answer, the expert still answers directly instead of showing a technical error.",
+      "fr": "Si le modèle distant tronque une longue réponse, l'expert répond quand même directement au lieu d'afficher une erreur technique.",
+      "es": "Si el modelo remoto trunca una respuesta larga, el experto responde igualmente de forma directa en lugar de mostrar un error técnico."
+    },
+    {
+      "it": "La corsia rapida non risolve più a memoria i calcoli esatti, che passano agli strumenti.",
+      "en": "The fast lane no longer solves exact calculations from memory; they go to the tools.",
+      "fr": "La voie rapide ne résout plus de mémoire les calculs exacts, qui passent aux outils.",
+      "es": "La vía rápida ya no resuelve de memoria los cálculos exactos, que pasan a las herramientas."
+    }
+  ]
+}

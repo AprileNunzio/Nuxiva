@@ -139,6 +139,9 @@ def _usable(names: list[str]) -> list[dict]:
     return [registry.TOOLS[n] for n in names if n in open_tools and gate.within_role(n)]
 
 
+UNIVERSAL_TOOLS = ("calculate",)
+
+
 def _free_tools(expert: Expert) -> list[str]:
     covered = {t for s in expert.skills for t in skills.tools_of(s)}
     return [t for t in expert.tools if t not in covered]
@@ -150,11 +153,17 @@ def scope(expert: Expert, active: str | None) -> list[dict]:
         names += [t for t in skills.tools_of(active) if t in expert.tools]
     elif not expert.skills:
         names = list(expert.tools)
-    return _usable(list(dict.fromkeys(names)))
+    return _usable(list(dict.fromkeys(names + list(UNIVERSAL_TOOLS))))
 
 
 def _listing(tools: list[dict]) -> str:
     return "\n".join(f"- {t['name']}({', '.join(f'{k}: {v}' for k, v in t['args'].items())}): {t['description']}" for t in tools)
+
+
+SPOKEN = ("La risposta finale viene letta ad alta voce: niente markdown, tabelle, LaTeX o emoji, formule a parole. "
+          "Adatta lessico, tono e profondità a chi parla: età, mestiere e livello dichiarati o deducibili dal modo di scrivere "
+          "(a un bambino immagini concrete e parole semplici, a uno studente passi guidati, a un esperto terminologia precisa). "
+          "Per ogni calcolo o equazione usa lo strumento calculate se lo hai, mai il calcolo a mente.")
 
 
 def _system(expert: Expert, lang: str) -> str:
@@ -173,7 +182,7 @@ def _system(expert: Expert, lang: str) -> str:
         + '{"tool": "nome_strumento", "args": {...}} per usare UNO strumento della competenza attiva e vederne l\'esito;\n'
         + handoff +
         '{"answer": "risposta finale"} quando hai finito.\n'
-        f"Regole: la risposta finale va scritta in {LANG_NAMES.get(lang, 'italiano')}, da esperto, chiara e concreta; "
+        f"Regole: la risposta finale va scritta in {LANG_NAMES.get(lang, 'italiano')}, da esperto, chiara e concreta. {SPOKEN} "
         "usa gli strumenti per ogni dato che può cambiare nel tempo; non inventare esiti né numeri; se uno strumento fallisce "
         "prova un'alternativa o spiega il problema; non rispondere MAI «non posso» o «non è di mia competenza»: se la richiesta (o una parte) esce dalla tua specialità, usa escalate "
         "con la richiesta completa e poi riferisci l\'esito reale all\'utente, usando i dati della tua specialità per arricchirla (per esempio orari, date, squadre)." + build
@@ -262,6 +271,18 @@ async def _escalate(expert: Expert, task: str, steps: list[dict]) -> None:
     steps.append({"tool": ESCALATE_STEP, "args": {"task": task[:200]}, "result": str(result)[:1500]})
 
 
+async def _direct(expert: Expert, question: str, lang: str) -> str:
+    from agenti.brain.llm import BrainUnavailable, generate
+    system = (f"Sei l'esperto «{expert.role}», specialità: {expert.specialty}. Rispondi in {LANG_NAMES.get(lang, 'italiano')}, "
+              f"da esperto, chiaro e concreto. {SPOKEN}")
+    try:
+        reply = await generate(question, max_tokens=1500, temperature=0.3, kind="deep", system=system, timeout=240)
+    except BrainUnavailable as exc:
+        store.event("WARN", f"Risposta diretta dell'esperto non riuscita ({expert.role}): {exc}", "experts")
+        return ""
+    return str(reply or "").strip()[:4000]
+
+
 async def _loop(expert: Expert, question: str, lang: str, steps: list[dict]) -> dict:
     from agenti.brain.components import agent_component
     from agenti.brain.llm import BrainUnavailable, generate
@@ -275,6 +296,9 @@ async def _loop(expert: Expert, question: str, lang: str, steps: list[dict]) -> 
                                   temperature=0.15, kind="deep", system=system, timeout=240,
                                   component=agent_component(f"expert-{expert.id}"))
         except BrainUnavailable as exc:
+            direct = await _direct(expert, question, lang) if not steps else ""
+            if direct:
+                return {"text": direct, "steps": steps}
             return {"text": f"Il modello non è raggiungibile ({exc}).", "steps": steps, "error": "brain"}
         move = move if isinstance(move, dict) else {}
         if move.get("skill") and not move.get("tool"):
@@ -309,6 +333,9 @@ def _finish(expert: Expert, question: str, out: dict, lang: str) -> dict:
         _show(expert, question, "waiting", out["steps"], lang)
         return out
     text = out["text"] or "Nessuna risposta."
+    if "```" not in text:
+        from agenti.agent.agent import plain
+        text = plain(text) or text
     row = experts.remember(expert.id, "expert", text, out["steps"])
     _show(expert, question, "done", out["steps"], lang, text)
     return {**out, "text": text, "turn": row}

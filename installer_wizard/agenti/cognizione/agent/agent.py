@@ -122,7 +122,9 @@ def _unknown(name: str, box) -> str:
         return f"ERRORE: '{name}' è un agente, non uno strumento. Usa uno dei suoi strumenti: {', '.join(owned[:6])}"
     stem = name.removeprefix("app_").lower()
     near = [n for n, r in box.rows.items() if stem and (stem in n.lower() or stem in r.get("description", "").lower())][:6]
-    return f"ERRORE: strumento '{name}' inesistente o non consentito" + (f". Prova con: {', '.join(near)}" if near else "")
+    hint = f". Prova con: {', '.join(near)}" if near else ""
+    return (f"ERRORE: strumento '{name}' inesistente o non consentito{hint}. Se serviva proprio questo, non sostituirlo con uno strumento "
+            "che fa un'altra cosa: spiega all'utente che potrebbe servire una verifica d'identità più forte")
 
 
 class Agent:
@@ -176,7 +178,7 @@ class Agent:
         if name == SEARCH:
             return box.search(str(args.get("query", "")), steps)
         if name not in box.rows:
-            return {"tool": name, "args": {}, "result": _unknown(name, box)}
+            return box.open_agent(name, steps) or {"tool": name, "args": {}, "result": _unknown(name, box)}
         if name not in box.loaded(steps):
             return box.unloaded(name, steps)
         repeat = guard.repeated(steps, name, registry.clean_args(name, args))

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Collaudo di ragionamento, voce e calcolo: richieste eseguite davvero e risposte esatte",
+    "en": "Reasoning, voice and calculation review: requests really carried out and exact answers",
+    "fr": "Contrôle du raisonnement, de la voix et du calcul : demandes vraiment exécutées et réponses exactes",
+    "es": "Revisión de razonamiento, voz y cálculo: peticiones realmente ejecutadas y respuestas exactas"
+  },
+  "features": [
+    {
+      "it": "Nuovo strumento di calcolo esatto: equazioni, espressioni e radici si risolvono con precisione invece di affidarsi al modello.",
+      "en": "New exact calculation tool: equations, expressions and roots are solved precisely instead of relying on the language model.",
+      "fr": "Nouvel outil de calcul exact : équations, expressions et racines sont résolues avec précision au lieu de s'en remettre au modèle.",
+      "es": "Nueva herramienta de cálculo exacto: ecuaciones, expresiones y raíces se resuelven con precisión en lugar de fiarse del modelo."
+    },
+    {
+      "it": "Quando il coordinatore capisce che serve fare qualcosa, la richiesta passa davvero all'agente con strumenti invece di restare una semplice risposta a parole.",
+      "en": "When the coordinator understands that something must be done, the request really goes to the tool agent instead of staying a plain spoken answer.",
+      "fr": "Quand le coordinateur comprend qu'il faut agir, la demande passe vraiment à l'agent avec outils au lieu de rester une simple réponse parlée.",
+      "es": "Cuando el coordinador entiende que hay que hacer algo, la petición pasa de verdad al agente con herramientas en lugar de quedarse en una respuesta hablada."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Il riconoscimento vocale non si interrompe più a ogni frase: l'isolatore della voce andava in errore e ora ha anche un ripiego sulla pulizia classica.",
+      "en": "Voice recognition no longer stops on every sentence: the voice isolator was failing and now also falls back to classic cleaning.",
+      "fr": "La reconnaissance vocale ne s'interrompt plus à chaque phrase : l'isolateur de voix échouait et dispose maintenant d'un repli sur le nettoyage classique.",
+      "es": "El reconocimiento de voz ya no se interrumpe en cada frase: el aislador de voz fallaba y ahora tiene además un repliegue a la limpieza clásica."
+    },
+    {
+      "it": "Un'equazione di secondo grado non viene più scambiata per una semplice sottrazione dalla libreria di algoritmi.",
+      "en": "A quadratic equation is no longer mistaken for a simple subtraction by the algorithm library.",
+      "fr": "Une équation du second degré n'est plus prise pour une simple soustraction par la bibliothèque d'algorithmes.",
+      "es": "Una ecuación de segundo grado ya no se confunde con una simple resta en la biblioteca de algoritmos."
+    },
+    {
+      "it": "Le sveglie a un orario preciso non diventano più timer da sette ore: se manca il permesso Nuxiva lo dice in modo onesto.",
+      "en": "Alarms at a precise time no longer become seven-hour timers: if permission is missing Nuxiva says so honestly.",
+      "fr": "Les réveils à une heure précise ne deviennent plus des minuteurs de sept heures : si l'autorisation manque, Nuxiva le dit honnêtement.",
+      "es": "Las alarmas a una hora precisa ya no se convierten en temporizadores de siete horas: si falta el permiso, Nuxiva lo dice con honestidad."
+    },
+    {
+      "it": "Se il modello nomina un agente al posto di uno strumento, Nuxiva carica gli strumenti di quell'agente invece di fermarsi con un errore.",
+      "en": "If the model names an agent instead of a tool, Nuxiva loads that agent's tools instead of stopping with an error.",
+      "fr": "Si le modèle nomme un agent au lieu d'un outil, Nuxiva charge les outils de cet agent au lieu de s'arrêter sur une erreur.",
+      "es": "Si el modelo nombra a un agente en lugar de una herramienta, Nuxiva carga las herramientas de ese agente en lugar de detenerse con un error."
+    },
+    {
+      "it": "Pagina 80: l'avviso di accesso remoto non copre più la barra di scrittura e la didascalia.",
+      "en": "Page 80: the remote access notice no longer covers the input bar and the caption.",
+      "fr": "Page 80 : l'avis d'accès à distance ne couvre plus la barre de saisie ni la légende.",
+      "es": "Página 80: el aviso de acceso remoto ya no tapa la barra de escritura ni el subtítulo."
+    }
+  ]
+}

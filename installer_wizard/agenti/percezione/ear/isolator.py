@@ -348,13 +348,13 @@ class NeuralIsolator:
         for i in range(self.n_layers):
             u_cur = outs[1 + i]
             self.convs[i][:, :, :-1] = self.convs[i][:, :, 1:]
-            self.convs[i][:, :, -1] = u_cur[:, :, 0]
+            self.convs[i][:, :, -1] = np.asarray(u_cur, dtype=np.float32).reshape(self.convs[i].shape[:-1])
             self.ssms[i] = outs[1 + self.n_layers + i]
         for j in range(self.n_attn):
             slot = self.slots[j]
             self.ks[j][:, :, slot, :] = outs[kv_base + 2 * j][:, :, 0, :]
             self.vs[j][:, :, slot, :] = outs[kv_base + 2 * j + 1][:, :, 0, :]
-            self.vals[j][0, slot] = 1.0
+            self.vals[j][..., slot] = 1.0
             self.slots[j] = (slot + 1) % self.w_pasts[j]
 
         if self._rust_fe is not None:

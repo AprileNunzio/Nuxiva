@@ -36,6 +36,14 @@ NEED = re.compile(
     r"|iva|sconto|interess[ei]|rata|mutuo|bmi|indice di massa|in (km|chilometri|miglia|metri|litri|kg|grammi|fahrenheit|celsius)"
     r"|codice fiscale|numero primo|primi (fino|tra)|mcm|mcd|equazione)\b", re.I)
 
+UNCOVERED_MATH = re.compile(r"[=^²³√∫]|\d[xyz]\b|\b[xyz]\s*[+\-*/]\s*\d")
+
+
+def _covers(pattern, text: str) -> bool:
+    if not pattern.search(text):
+        return False
+    return not UNCOVERED_MATH.search(text) or bool(UNCOVERED_MATH.search(pattern.pattern))
+
 
 def _slug(text: str) -> str:
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
@@ -169,7 +177,7 @@ class Library:
         return self.stats.get(key, {}).get("enabled", True)
 
     def candidates(self, text: str) -> list[dict]:
-        out = [m for k, m in self.skills.items() if self.is_enabled(k) and any(p.search(text) for p in m["_patterns"])]
+        out = [m for k, m in self.skills.items() if self.is_enabled(k) and any(_covers(p, text) for p in m["_patterns"])]
         return sorted(out, key=lambda m: -m["priority"])
 
     async def try_answer(self, text: str) -> dict | None:

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Nuxiva Solar ora si avvia su Windows e mostra i testi tradotti",
+    "en": "Nuxiva Solar now starts on Windows and shows translated texts",
+    "fr": "Nuxiva Solar démarre maintenant sous Windows et affiche les textes traduits",
+    "es": "Nuxiva Solar ahora se inicia en Windows y muestra los textos traducidos"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "L'app Solar si chiudeva subito all'avvio con un errore sulle traduzioni e, una volta avviata, mostrava le chiavi al posto dei testi: ora la lingua viene scelta dopo la creazione della finestra e i testi it, en, fr, es vengono trovati.",
+      "en": "The Solar app exited at startup with a translation error and, once started, showed keys instead of texts: the language is now chosen after the window is created and the it, en, fr, es texts are found.",
+      "fr": "L'application Solar se fermait au démarrage avec une erreur de traduction et, une fois lancée, affichait des clés au lieu des textes : la langue est maintenant choisie après la création de la fenêtre et les textes it, en, fr, es sont trouvés.",
+      "es": "La aplicación Solar se cerraba al iniciar con un error de traducción y, una vez iniciada, mostraba claves en lugar de textos: ahora el idioma se elige después de crear la ventana y se encuentran los textos it, en, fr, es."
+    }
+  ]
+}

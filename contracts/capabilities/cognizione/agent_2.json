@@ -349,6 +349,28 @@
    "nodes": [
     "server"
    ]
+  },
+  {
+   "id": "calculate",
+   "version": 1,
+   "origin": "local",
+   "summary": "Compute exact results for math expressions and solve equations, including quadratic ones.",
+   "inputs": [
+    {
+     "name": "expression",
+     "ty": "text",
+     "required": true
+    }
+   ],
+   "output": "text",
+   "effects": [
+    "read"
+   ],
+   "reversible": true,
+   "min_role": "guest",
+   "nodes": [
+    "server"
+   ]
   }
  ]
 }

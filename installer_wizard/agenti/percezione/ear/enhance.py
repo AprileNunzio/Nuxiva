@@ -1,3 +1,4 @@
+import logging
 import os
 
 import numpy as np
@@ -18,6 +19,8 @@ def _env_f(key: str, default: float, lo: float, hi: float) -> float:
         return max(lo, min(hi, float(os.environ.get(key, default))))
     except (TypeError, ValueError):
         return default
+
+log = logging.getLogger("nuxiva.ear")
 
 RATE = 16000
 N_FFT = 512
@@ -176,7 +179,11 @@ def harmochrono_clean(x: np.ndarray, fallback: np.ndarray) -> np.ndarray | None:
     engine = isolator.get_utterance_isolator()
     if engine is None:
         return None
-    isolated = engine.process_utterance(x)
+    try:
+        isolated = engine.process_utterance(x)
+    except (IndexError, ValueError, RuntimeError) as exc:
+        log.error("Isolatore vocale in errore, uso la pulizia classica: %s", exc)
+        return None
     settings = isolator.IsolatorSettings.from_env()
     if settings.far_field_guard:
         guarded, _ = isolator.apply_energy_drop_guard(isolated, fallback, settings.min_retention)
