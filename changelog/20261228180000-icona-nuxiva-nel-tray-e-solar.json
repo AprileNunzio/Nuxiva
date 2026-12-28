@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Nuxiva compare vicino all'orologio e Solar ha la sua icona",
+    "en": "Nuxiva appears next to the clock and Solar has its own icon",
+    "fr": "Nuxiva apparaît près de l'horloge et Solar a sa propre icône",
+    "es": "Nuxiva aparece junto al reloj y Solar tiene su propio icono"
+  },
+  "features": [
+    {
+      "it": "La chat volante ora ha un'icona nell'area di notifica di Windows: clic per aprirla, clic destro per parlare, aprire Nuxiva Solar, i widget, i permessi, le impostazioni o uscire.",
+      "en": "The floating chat now has an icon in the Windows notification area: click to open it, right-click to talk, open Nuxiva Solar, widgets, permissions, settings or quit.",
+      "fr": "Le chat flottant a maintenant une icône dans la zone de notification de Windows : clic pour l'ouvrir, clic droit pour parler, ouvrir Nuxiva Solar, les widgets, les autorisations, les paramètres ou quitter.",
+      "es": "El chat flotante ahora tiene un icono en el área de notificaciones de Windows: clic para abrirlo, clic derecho para hablar, abrir Nuxiva Solar, widgets, permisos, ajustes o salir."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "I collegamenti di Nuxiva Solar nel menu Start e sul desktop mostravano un'icona generica: ora usano l'icona di Nuxiva.",
+      "en": "The Nuxiva Solar shortcuts in the Start menu and on the desktop showed a generic icon: they now use the Nuxiva icon.",
+      "fr": "Les raccourcis de Nuxiva Solar dans le menu Démarrer et sur le bureau affichaient une icône générique : ils utilisent maintenant l'icône de Nuxiva.",
+      "es": "Los accesos directos de Nuxiva Solar en el menú Inicio y en el escritorio mostraban un icono genérico: ahora usan el icono de Nuxiva."
+    }
+  ]
+}

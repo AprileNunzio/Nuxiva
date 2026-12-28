@@ -43,6 +43,8 @@
   "menu.mute": "Microphone paused",
   "menu.permissions": "Permissions…",
   "menu.settings": "Settings…",
+  "menu.solar": "Open Nuxiva Solar",
+  "tray.tooltip": "Nuxiva: click to open the chat, right-click for the menu",
   "menu.quit": "Quit",
   "link.signature_rejected": "The server rejected this PC's signature ({code}). Check the PC date and time; if it persists, re-pair the PC.",
   "mode.title": "Where Nuxiva thinks",

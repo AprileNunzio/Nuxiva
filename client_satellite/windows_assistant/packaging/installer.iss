@@ -76,8 +76,8 @@ Name: "{autoprograms}\{#AppName}\{#AppName}"; Filename: "{app}\{#AppExe}"; IconF
 Name: "{autoprograms}\{#AppName}\{cm:UninstallProgram,{#AppName}}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; IconFilename: "{app}\{#AppExe}"
 #ifdef WithSolar
-Name: "{autoprograms}\{#AppName}\Nuxiva Solar"; Filename: "{app}\Solar\{#SolarExe}"; Comment: "Nuxiva Solar"
-Name: "{autodesktop}\Nuxiva Solar"; Filename: "{app}\Solar\{#SolarExe}"; Comment: "Nuxiva Solar"
+Name: "{autoprograms}\{#AppName}\Nuxiva Solar"; Filename: "{app}\Solar\{#SolarExe}"; IconFilename: "{app}\{#AppExe}"; Comment: "Nuxiva Solar"
+Name: "{autodesktop}\Nuxiva Solar"; Filename: "{app}\Solar\{#SolarExe}"; IconFilename: "{app}\{#AppExe}"; Comment: "Nuxiva Solar"
 #endif
 
 [InstallDelete]

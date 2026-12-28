@@ -15,6 +15,7 @@ from autonomy.router import Router
 from autonomy.sync import Sync
 from autonomy.vault import KeyFile, Vault
 from app.errors import errors
+from app import solar_launcher
 from app.interface import Interface
 from app import tvwindow
 from app.voice import Voice
@@ -113,6 +114,7 @@ class Assistant:
             "autostart": autostart.enabled, "fingerprint": lambda: tls.short(self.cfg["pin"]),
             "settings_saved": self._settings_saved, "unpair": self.unpair, "policy": lambda: self.policy,
             "permissions_changed": self._permissions_changed, "widgets": self.open_widgets,
+            "open_solar": solar_launcher.launch, "solar_available": solar_launcher.available,
             "models": lambda: [m["name"] for m in self.ollama.read()["models"]], "hardware": lambda: self.hardware,
         }
 
@@ -227,6 +229,7 @@ class Assistant:
 
     def start(self) -> None:
         self.ui.root.after(2500, self._audit_access)
+        self.ui.start_tray(sys.executable)
         self.focus.start()
         self.voice.start()
         if self.has_server:

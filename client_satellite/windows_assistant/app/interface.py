@@ -14,6 +14,7 @@ from ui.orb import Orb
 from ui.panel import Panel
 from ui.permissions_view import PermissionsWindow
 from ui.settings_view import SettingsWindow
+from ui.tray import Tray, TrayEntry
 
 
 class Interface:
@@ -32,6 +33,22 @@ class Interface:
                             "settings": self.open_settings, "permissions": self.open_permissions,
                             "widgets": actions["widgets"]}, cfg.get("agent_name", ""))
         self.root.after(1000, self._autohide)
+        self.tray = None
+
+    def start_tray(self, icon_path: str) -> bool:
+        self.tray = Tray(t("tray.tooltip"), icon_path, self._tray_entries, self.toggle_panel, self.dispatch.post)
+        return self.tray.start()
+
+    def _tray_entries(self) -> list:
+        self.muted.set(self.actions["is_muted"]())
+        entries = [TrayEntry(t("menu.open"), self.toggle_panel), TrayEntry(t("menu.listen"), self.actions["listen"])]
+        if self.actions["solar_available"]():
+            entries.append(TrayEntry(t("menu.solar"), self.actions["open_solar"]))
+        entries += [TrayEntry(t("menu.widgets"), self.actions["widgets"]),
+                    TrayEntry(t("menu.mute"), lambda: self.actions["mute"](not self.muted.get()), self.muted.get()),
+                    TrayEntry(""), TrayEntry(t("menu.permissions"), self.open_permissions),
+                    TrayEntry(t("menu.settings"), self.open_settings), TrayEntry(""), TrayEntry(t("menu.quit"), self.actions["quit"])]
+        return entries
 
     def _menu(self) -> list:
         self.muted.set(self.actions["is_muted"]())
@@ -62,6 +79,8 @@ class Interface:
         self.root.mainloop()
 
     def quit(self) -> None:
+        if self.tray:
+            self.tray.stop()
         self.root.quit()
 
     def set_state(self, state: str) -> None:
