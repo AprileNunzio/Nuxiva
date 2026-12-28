@@ -151,5 +151,20 @@ class AssociateTest(FacesTest):
         self.assertIsNotNone(people.load("ospite-1"))
 
 
+class UpdateWithVisionDownTest(FacesTest):
+    def test_saving_a_person_survives_a_vision_outage(self):
+        people.ensure("ospite-1", "Ospite 1")
+        request = mock.AsyncMock()
+        request.json.return_value = {"name": "Ciro"}
+        from agenti.people import api
+        down = HTTPException(503, "Servizio di visione non disponibile")
+        with mock.patch.object(api, "vision_proxy", new_callable=mock.AsyncMock, side_effect=down), \
+                mock.patch.object(api, "background"), mock.patch.object(api, "sync_person_neuron", new=mock.Mock()):
+            result = asyncio.run(api.admin_person_update("ospite-1", request, "admin"))
+        self.assertTrue(result["ok"])
+        self.assertFalse(result["vision_synced"])
+        self.assertEqual(people.load("ospite-1")["name"], "Ciro")
+
+
 if __name__ == "__main__":
     unittest.main()

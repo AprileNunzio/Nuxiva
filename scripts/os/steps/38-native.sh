@@ -26,6 +26,10 @@ SCAN_BIN="$NATIVE_HOME/bin/nuxiva-scan"
 CAM_DISCOVER_BIN="$NATIVE_HOME/bin/nuxiva-cam-discover"
 CAM_HWSCAN_BIN="$NATIVE_HOME/bin/nuxiva-cam-hwscan"
 NVRD_BIN="$NATIVE_HOME/bin/nuxiva-nvrd"
+ARGO_BIN="$NATIVE_HOME/bin/nuxiva-argo"
+ARGO_MODEL="$NATIVE_HOME/models/yolox_nano.onnx"
+ARGO_MODEL_URL="https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_nano.onnx"
+ARGO_MODEL_SHA256="c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d"
 CAM_RULES_BIN="$NATIVE_HOME/bin/nuxiva-cam-rules"
 CAM_PTZ_BIN="$NATIVE_HOME/bin/nuxiva-cam-ptz"
 CAM_DETECT_BIN="$NATIVE_HOME/bin/nuxiva-cam-detect"
@@ -66,7 +70,7 @@ step_check() {
         return
     fi
     [ -x "$VENV/bin/python" ] || return 0
-    native_loaded && [ -x "$EGRESS_BIN" ] && [ -x "$NETGUARD_BIN" ] && [ -x "$DNS_BIN" ] && [ -x "$SCAN_BIN" ] && [ -x "$CAM_DISCOVER_BIN" ] && [ -x "$CAM_HWSCAN_BIN" ] && [ -x "$NVRD_BIN" ] && [ -x "$CAM_RULES_BIN" ] && [ -x "$CAM_PTZ_BIN" ] && [ -x "$CAM_DETECT_BIN" ] && [ -x "$BENCH_BIN" ] && [ -x "$STUDIO_BIN" ] && [ -x "$BLENDER_PLAN_BIN" ] && [ -x "$APP_BRIDGE_BIN" ] && [ -x "$AGENCY_BIN" ] && [ -x "$DISPLAY_BIN" ] && [ -x "$SHOT_BIN" ] \
+    native_loaded && [ -x "$EGRESS_BIN" ] && [ -x "$NETGUARD_BIN" ] && [ -x "$DNS_BIN" ] && [ -x "$SCAN_BIN" ] && [ -x "$CAM_DISCOVER_BIN" ] && [ -x "$CAM_HWSCAN_BIN" ] && [ -x "$NVRD_BIN" ] && [ -x "$ARGO_BIN" ] && [ -x "$CAM_RULES_BIN" ] && [ -x "$CAM_PTZ_BIN" ] && [ -x "$CAM_DETECT_BIN" ] && [ -x "$BENCH_BIN" ] && [ -x "$STUDIO_BIN" ] && [ -x "$BLENDER_PLAN_BIN" ] && [ -x "$APP_BRIDGE_BIN" ] && [ -x "$AGENCY_BIN" ] && [ -x "$DISPLAY_BIN" ] && [ -x "$SHOT_BIN" ] \
         && cmp -s "$AGENCY_UNIT_SRC" "$AGENCY_UNIT_DST" && cmp -s "$DISPLAY_UNIT_SRC" "$DISPLAY_UNIT_DST" && cmp -s "$SHOT_UNIT_SRC" "$SHOT_UNIT_DST" && [ -n "$(src_hash)" ] && [ "$(cat "$STAMP" 2>/dev/null)" = "$(src_hash)" ]
 }
 
@@ -303,12 +307,24 @@ step_apply() {
     BUILD_STAGE=cam-engine
     (
         cd "$NATIVE_SRC"
-        cargo_stream "Compilazione del motore di registrazione delle telecamere" 81 81 nuxiva-nvrd cargo build --profile "$BUILD_PROFILE" --locked -p nuxiva-cam-hwscan --bin nuxiva-cam-hwscan -p nuxiva-cam-record --bin nuxiva-nvrd -p nuxiva-cam-rules --bin nuxiva-cam-rules -p nuxiva-cam-ptz --bin nuxiva-cam-ptz -p nuxiva-cam-detect --bin nuxiva-cam-detect
+        cargo_stream "Compilazione del motore di registrazione delle telecamere" 81 81 nuxiva-nvrd cargo build --profile "$BUILD_PROFILE" --locked -p nuxiva-cam-hwscan --bin nuxiva-cam-hwscan -p nuxiva-cam-record --bin nuxiva-nvrd -p nuxiva-cam-rules --bin nuxiva-cam-rules -p nuxiva-cam-ptz --bin nuxiva-cam-ptz -p nuxiva-cam-detect --bin nuxiva-cam-detect -p nuxiva-nvr-argo --bin nuxiva-argo
     ) || fail "Compilazione del motore di registrazione delle telecamere non riuscita"
     install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-cam-hwscan" "$CAM_HWSCAN_BIN.new"
     mv -f "$CAM_HWSCAN_BIN.new" "$CAM_HWSCAN_BIN"
     install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-nvrd" "$NVRD_BIN.new"
     mv -f "$NVRD_BIN.new" "$NVRD_BIN"
+    install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-argo" "$ARGO_BIN.new"
+    mv -f "$ARGO_BIN.new" "$ARGO_BIN"
+    if [ ! -f "$ARGO_MODEL" ] || ! echo "$ARGO_MODEL_SHA256  $ARGO_MODEL" | sha256sum -c --status - 2>/dev/null; then
+        install -d -m 0755 -o root -g root "$NATIVE_HOME/models"
+        if curl -fsSL --max-time 120 -o "$ARGO_MODEL.new" "$ARGO_MODEL_URL" && echo "$ARGO_MODEL_SHA256  $ARGO_MODEL.new" | sha256sum -c --status -; then
+            chmod 0644 "$ARGO_MODEL.new"
+            mv -f "$ARGO_MODEL.new" "$ARGO_MODEL"
+        else
+            rm -f "$ARGO_MODEL.new"
+            warn "Modello di riconoscimento oggetti non scaricato: l'NVR usera solo il rilevamento del movimento"
+        fi
+    fi
     install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-cam-rules" "$CAM_RULES_BIN.new"
     mv -f "$CAM_RULES_BIN.new" "$CAM_RULES_BIN"
     install -m 0755 -o root -g root "$CARGO_TARGET_DIR/$BUILD_PROFILE/nuxiva-cam-ptz" "$CAM_PTZ_BIN.new"

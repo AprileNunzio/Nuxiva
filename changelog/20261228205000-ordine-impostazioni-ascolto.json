@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Controlli di qualità: ordine delle impostazioni dell'ascolto",
+    "en": "Quality checks: listening settings order",
+    "fr": "Contrôles qualité : ordre des réglages d'écoute",
+    "es": "Controles de calidad: orden de los ajustes de escucha"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Il controllo automatico delle impostazioni dell'ascolto ora conosce la nuova scelta CPU o GPU del riconoscimento vocale.",
+      "en": "The automatic check of the listening settings now knows the new CPU or GPU choice for speech recognition.",
+      "fr": "Le contrôle automatique des réglages d'écoute connaît désormais le nouveau choix CPU ou GPU pour la reconnaissance vocale.",
+      "es": "El control automático de los ajustes de escucha ahora conoce la nueva opción CPU o GPU del reconocimiento de voz."
+    }
+  ]
+}

@@ -1,10 +1,9 @@
 import React from 'react';
 import { Star, Bell, Volume2 } from 'lucide-react';
-import { saveSportPrefs } from '../../api';
 import { HockeyState } from './useHockeyModule';
 
 export const HockeyFavoritesStep: React.FC<{ readonly s: HockeyState }> = ({ s }) => {
-  const { favoriteTeams, voiceAlerts, setVoiceAlerts, goalHornAlerts, setGoalHornAlerts, preferredTvChannel, toggleFavorite } = s;
+  const { favoriteTeams, voiceAlerts, setVoiceAlerts, goalHornAlerts, setGoalHornAlerts, toggleFavorite } = s;
   return (
     <div className="flex flex-col gap-4 max-w-3xl">
       <div className="rounded-2xl border border-slate-200 bg-white/90 p-4 shadow-sm">
@@ -30,13 +29,6 @@ export const HockeyFavoritesStep: React.FC<{ readonly s: HockeyState }> = ({ s }
               checked={goalHornAlerts}
               onChange={(e) => {
                 setGoalHornAlerts(e.target.checked);
-                void saveSportPrefs('household', {
-                  default_sport: 'hockey',
-                  favorite_teams: favoriteTeams,
-                  voice_alerts: voiceAlerts,
-                  notify_goals: e.target.checked,
-                  preferred_tv_channel: preferredTvChannel,
-                });
               }}
               className="h-4 w-4 rounded accent-cyan-500"
             />
@@ -55,13 +47,6 @@ export const HockeyFavoritesStep: React.FC<{ readonly s: HockeyState }> = ({ s }
               checked={voiceAlerts}
               onChange={(e) => {
                 setVoiceAlerts(e.target.checked);
-                void saveSportPrefs('household', {
-                  default_sport: 'hockey',
-                  favorite_teams: favoriteTeams,
-                  voice_alerts: e.target.checked,
-                  notify_goals: goalHornAlerts,
-                  preferred_tv_channel: preferredTvChannel,
-                });
               }}
               className="h-4 w-4 rounded accent-cyan-500"
             />

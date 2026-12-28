@@ -1,6 +1,7 @@
 import { createSportModule } from '../genericSportModule';
 
 export const CyclingModule = createSportModule({
+  sportId: 'cycling',
   sportName: 'Ciclismo su Strada',
   sportIcon: '🚴',
   defaultTvChannel: 'Eurosport 1 HD',

@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
-import { SportStep } from '../types';
+import { SportId, SportStep } from '../types';
+import { PersonPicker } from '../person/PersonPicker';
+import { usePersonPicks } from '../person/usePersonPicks';
 import { StepNavigator } from '../StepNavigator';
 import { Trophy, Tv, Star, Calendar, BarChart3, Bell } from 'lucide-react';
 
 export interface SportModuleConfig {
+  readonly sportId: SportId;
   readonly sportName: string;
   readonly sportIcon: string;
   readonly defaultTvChannel: string;
@@ -36,17 +39,13 @@ export function createSportModule(config: SportModuleConfig) {
   }) {
     const [currentStep, setCurrentStep] = useState<SportStep>('competition');
     const [selectedComp, setSelectedComp] = useState<string>(config.competitions[0]?.code || '');
-    const [favorites, setFavorites] = useState<string[]>([...config.defaultFavorites]);
-
-    const toggleFavorite = (item: string) => {
-      setFavorites((prev) =>
-        prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]
-      );
-    };
+    const { picks: favorites, toggle: toggleFavorite } = usePersonPicks(config.sportId);
 
     return (
       <div className="flex flex-col gap-4">
         <StepNavigator currentStep={currentStep} onSelectStep={setCurrentStep} />
+
+        <PersonPicker />
 
         {/* STEP 1: COMPETIZIONI */}
         {currentStep === 'competition' && (
@@ -275,7 +274,7 @@ export function createSportModule(config: SportModuleConfig) {
                   <button
                     key={fav}
                     type="button"
-                    onClick={() => toggleFavorite(fav)}
+                    onClick={() => void toggleFavorite(fav)}
                     className={`flex items-center justify-between p-3 rounded-lg border text-xs font-semibold transition ${
                       isFav
                         ? 'border-amber-500/50 bg-amber-500/10 text-amber-700'

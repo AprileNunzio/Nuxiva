@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Voce: ascolto continuo, Whisper su GPU e filtro delle frasi fantasma",
+    "en": "Voice: continuous listening, Whisper on GPU and phantom phrase filter",
+    "fr": "Voix : écoute continue, Whisper sur GPU et filtre des phrases fantômes",
+    "es": "Voz: escucha continua, Whisper en GPU y filtro de frases fantasma"
+  },
+  "features": [
+    {
+      "it": "L'ascolto resta attivo in modo continuo e il riconoscimento vocale Whisper usa la scheda video quando disponibile.",
+      "en": "Listening stays continuously active and Whisper speech recognition uses the graphics card when available.",
+      "fr": "L'écoute reste active en continu et la reconnaissance vocale Whisper utilise la carte graphique lorsqu'elle est disponible.",
+      "es": "La escucha permanece activa de forma continua y el reconocimiento de voz Whisper usa la tarjeta gráfica cuando está disponible."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Le frasi inventate dal riconoscimento nel silenzio vengono scartate.",
+      "en": "Phrases invented by recognition during silence are discarded.",
+      "fr": "Les phrases inventées par la reconnaissance pendant le silence sont écartées.",
+      "es": "Las frases inventadas por el reconocimiento durante el silencio se descartan."
+    }
+  ]
+}

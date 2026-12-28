@@ -1,5 +1,28 @@
 [
   {
+    "key": "NUXIVA_STT_DEVICE",
+    "label": "Dove riconoscere la voce",
+    "type": "select",
+    "default": "auto",
+    "apply": [
+      "ear"
+    ],
+    "options": [
+      {
+        "value": "auto",
+        "label": "Automatico (GPU se adatta, altrimenti CPU)"
+      },
+      {
+        "value": "cpu",
+        "label": "Sempre CPU"
+      },
+      {
+        "value": "gpu",
+        "label": "GPU quando possibile"
+      }
+    ]
+  },
+  {
     "key": "NUXIVA_EAR_MODE",
     "label": "Modalità di ascolto e riconoscimento",
     "type": "select",

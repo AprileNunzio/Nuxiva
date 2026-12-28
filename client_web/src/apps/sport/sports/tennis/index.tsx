@@ -1,6 +1,7 @@
 import { createSportModule } from '../genericSportModule';
 
 export const TennisModule = createSportModule({
+  sportId: 'tennis',
   sportName: 'Tennis',
   sportIcon: '🎾',
   defaultTvChannel: 'Sky Sport Tennis HD',

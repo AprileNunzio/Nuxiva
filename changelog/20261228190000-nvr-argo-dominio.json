@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "NVR Argo: dominio delle fasi 1-9",
+    "en": "NVR Argo: domain for phases 1-9",
+    "fr": "NVR Argo : domaine des phases 1 à 9",
+    "es": "NVR Argo: dominio de las fases 1 a 9"
+  },
+  "features": [
+    {
+      "it": "Nuovi moduli dell'NVR: impostazioni indipendenti cifrate, cancello di movimento, pre-registrazione, clip, schede modello con licenze verificate, tracker, eventi, archivio cifrato a catena, ricerca, notifiche firmate, limiti della diretta, ruoli e consensi MCP, offload e pacchetto prova firmato.",
+      "en": "New NVR modules: independent encrypted settings, motion gate, pre-recording, clips, model cards with verified licenses, tracker, events, chained encrypted store, search, signed notifications, live limits, MCP roles and consents, offload and signed evidence package.",
+      "fr": "Nouveaux modules NVR : réglages indépendants chiffrés, filtre de mouvement, pré-enregistrement, clips, fiches de modèle aux licences vérifiées, suivi, événements, stockage chiffré chaîné, recherche, notifications signées, limites du direct, rôles et consentements MCP, délégation et paquet de preuve signé.",
+      "es": "Nuevos módulos del NVR: ajustes independientes cifrados, filtro de movimiento, pregrabación, clips, fichas de modelo con licencias verificadas, seguimiento, eventos, almacén cifrado encadenado, búsqueda, notificaciones firmadas, límites del directo, roles y consentimientos MCP, delegación y paquete de prueba firmado."
+    },
+    {
+      "it": "Nuovo demone nuxiva-argo: misura l'hardware, tiene impostazioni cifrate separate dal resto di Nuxiva, rileva movimento sul sotto-flusso e registra eventi cifrati; nuove rotte /api/nvr/v2/status e /api/nvr/v2/settings.",
+      "en": "New nuxiva-argo daemon: measures hardware, keeps encrypted settings separate from the rest of Nuxiva, detects motion on the sub-stream and records encrypted events; new /api/nvr/v2/status and /api/nvr/v2/settings routes.",
+      "fr": "Nouveau démon nuxiva-argo : mesure le matériel, garde des réglages chiffrés séparés du reste de Nuxiva, détecte le mouvement sur le sous-flux et enregistre des événements chiffrés ; nouvelles routes /api/nvr/v2/status et /api/nvr/v2/settings.",
+      "es": "Nuevo demonio nuxiva-argo: mide el hardware, mantiene ajustes cifrados separados del resto de Nuxiva, detecta movimiento en el subflujo y registra eventos cifrados; nuevas rutas /api/nvr/v2/status y /api/nvr/v2/settings."
+    }
+  ],
+  "fixes": []
+}

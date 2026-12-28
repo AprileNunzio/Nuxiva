@@ -1,10 +1,9 @@
 import React from 'react';
 import { Star, Bell, Volume2 } from 'lucide-react';
-import { saveSportPrefs } from '../../api';
 import { FootballState } from './useFootballModule';
 
 export const FootballFavoritesStep: React.FC<{ readonly s: FootballState }> = ({ s }) => {
-  const { favoriteTeams, voiceAlerts, setVoiceAlerts, notifyGoals, setNotifyGoals, preferredTvChannel, teams, toggleFavorite } = s;
+  const { voiceAlerts, setVoiceAlerts, notifyGoals, setNotifyGoals, teams, toggleFavorite, isFavorite } = s;
   return (
     <div className="flex flex-col gap-4 max-w-3xl">
       <div className="rounded-2xl border border-slate-200 bg-white/90 p-4 shadow-sm">
@@ -29,14 +28,7 @@ export const FootballFavoritesStep: React.FC<{ readonly s: FootballState }> = ({
               type="checkbox"
               checked={voiceAlerts}
               onChange={(e) => {
-                setVoiceAlerts(e.target.checked);
-                void saveSportPrefs('household', {
-                  default_sport: 'football',
-                  favorite_teams: favoriteTeams,
-                  voice_alerts: e.target.checked,
-                  notify_goals: notifyGoals,
-                  preferred_tv_channel: preferredTvChannel,
-                });
+                void setVoiceAlerts(e.target.checked);
               }}
               className="h-4 w-4 rounded accent-cyan-500"
             />
@@ -54,14 +46,7 @@ export const FootballFavoritesStep: React.FC<{ readonly s: FootballState }> = ({
               type="checkbox"
               checked={notifyGoals}
               onChange={(e) => {
-                setNotifyGoals(e.target.checked);
-                void saveSportPrefs('household', {
-                  default_sport: 'football',
-                  favorite_teams: favoriteTeams,
-                  voice_alerts: voiceAlerts,
-                  notify_goals: e.target.checked,
-                  preferred_tv_channel: preferredTvChannel,
-                });
+                void setNotifyGoals(e.target.checked);
               }}
               className="h-4 w-4 rounded accent-cyan-500"
             />
@@ -73,12 +58,12 @@ export const FootballFavoritesStep: React.FC<{ readonly s: FootballState }> = ({
         <h4 className="text-xs font-bold text-slate-900 mb-3">Tutte le 20 Squadre della Serie A</h4>
         <div className="grid grid-cols-2 cq-sm:grid-cols-3 cq-md:grid-cols-4 gap-2.5">
           {teams.map((team) => {
-            const isFav = favoriteTeams.includes(team.name);
+            const isFav = isFavorite(team);
             return (
               <button
                 key={team.id || team.name}
                 type="button"
-                onClick={() => toggleFavorite(team.name)}
+                onClick={() => toggleFavorite(team)}
                 className={`flex items-center justify-between p-3 rounded-xl border text-xs font-semibold transition ${
                   isFav
                     ? 'border-amber-500/60 bg-gradient-to-r from-amber-500/20 to-slate-50 text-amber-800 shadow-sm'

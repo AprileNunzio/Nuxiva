@@ -10,6 +10,8 @@ from agenti.nvr.playback_api import routes as playback_routes
 from agenti.nvr.transcript_api import routes as transcript_routes
 from agenti.nvr.find_api import routes as find_routes
 from agenti.nvr.privacy_api import routes as privacy_routes
+from agenti.nvr.argo_api import routes as argo_routes
+from agenti.nvr.argo_live import routes as argo_live_routes
 from agenti.nvr.vault import media_vault
 
 admin_routes = APIRouter()
@@ -18,6 +20,8 @@ admin_routes.include_router(playback_routes)
 admin_routes.include_router(transcript_routes)
 admin_routes.include_router(find_routes)
 admin_routes.include_router(privacy_routes)
+admin_routes.include_router(argo_routes)
+admin_routes.include_router(argo_live_routes)
 
 
 @admin_routes.get("/api/nvr/overview")

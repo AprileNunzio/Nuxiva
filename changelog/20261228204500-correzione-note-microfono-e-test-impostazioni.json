@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Controlli di qualità: nota del microfono più breve e conteggio impostazioni aggiornato",
+    "en": "Quality checks: shorter microphone note and updated settings count",
+    "fr": "Contrôles qualité : note du micro plus courte et nombre de réglages mis à jour",
+    "es": "Controles de calidad: nota del micrófono más corta y recuento de ajustes actualizado"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Sistemati i controlli automatici che verificano le note di rilascio e le impostazioni dell'ascolto, così gli aggiornamenti restano affidabili.",
+      "en": "Fixed the automatic checks that verify release notes and listening settings, keeping updates reliable.",
+      "fr": "Correction des contrôles automatiques qui vérifient les notes de version et les réglages d'écoute, pour des mises à jour fiables.",
+      "es": "Se corrigieron los controles automáticos que verifican las notas de versión y los ajustes de escucha, para mantener las actualizaciones fiables."
+    }
+  ]
+}

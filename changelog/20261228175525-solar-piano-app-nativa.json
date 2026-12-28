@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Nuxiva Solar: piano dell'app completa",
+    "en": "Nuxiva Solar: complete app plan",
+    "fr": "Nuxiva Solar : plan de l'application complète",
+    "es": "Nuxiva Solar: plan de la app completa"
+  },
+  "features": [
+    {
+      "it": "Definito il piano a fasi per Nuxiva Solar: consensi, lavori in background, modello reale, agenti, strumenti, accessi, fabbrica di progetti e impostazioni.",
+      "en": "Defined the phased plan for Nuxiva Solar: consents, background jobs, real model, agents, tools, access, project factory and settings.",
+      "fr": "Plan par phases défini pour Nuxiva Solar : consentements, tâches en arrière-plan, vrai modèle, agents, outils, accès, fabrique de projets et réglages.",
+      "es": "Definido el plan por fases de Nuxiva Solar: consentimientos, trabajos en segundo plano, modelo real, agentes, herramientas, accesos, fábrica de proyectos y ajustes."
+    }
+  ],
+  "fixes": []
+}

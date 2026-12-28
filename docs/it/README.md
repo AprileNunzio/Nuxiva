@@ -28,7 +28,11 @@
 - [Matrice Hardware, Porte e HTTPS](reference/hardware-and-ports.md) — PC, Windows, Raspberry Pi, ESP32, Android/TV, Robot e regole firewall TLS.
 - [Client MCP, WebOS, Connettori e CI](reference/mcp-webos-and-ci.md) — MCP per Claude/Cursor/VS Code, app WebOS, bridge software e canali `main`/`beta`.
 
+## 4b. Piani di sviluppo
+- [NVR Argo: piano di potenziamento della videosorveglianza](nvr/00-panoramica-e-confronto.md) — studio di Viseron, moduli, API/MCP, sicurezza zero-trust, prestazioni e fasi.
+
 ## 5. Architecture Decision Records (ADR)
 - [ADR-0001: Core Real-Time in Rust + Orchestrazione AI in Python](adr/0001-polyglot-rust-python.md)
 - [ADR-0002: Ledger Mesh Zero-Trust con Catena di Hash Ed25519](adr/0002-zero-trust-mesh-ledger.md)
 - [ADR-0003: Extension Points, Provider Chains and External Repositories](adr/0003-extension-points-and-provider-chains.md)
+- [ADR-0005: NVR Argo, videosorveglianza con autocalibrazione](adr/0005-nvr-argo.md)

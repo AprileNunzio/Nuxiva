@@ -6,6 +6,8 @@ import subprocess
 import time
 from typing import Any, Callable, Dict, List, Optional
 
+from backend import gpu_pci
+
 
 def _safe_run_text(cmd: List[str], run_cmd: Callable[..., Any] = subprocess.run, timeout: int = 8) -> str:
     try:
@@ -284,6 +286,7 @@ def collect_node_tasks(capabilities: Dict[str, bool], run_cmd: Callable[..., Any
         "cpu": {"percent": cpu_pct, "cores": cpu_cores, "freq_mhz": cpu_freq_mhz},
         "ram": ram_data,
         "gpu": gpu_data,
+        "gpu_hint": None if gpu_data else gpu_pci.discrete_without_driver(),
         "processes": processes[:80],
         "capabilities": capabilities,
     }

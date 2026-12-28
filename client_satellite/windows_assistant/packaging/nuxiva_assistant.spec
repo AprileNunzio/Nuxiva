@@ -5,8 +5,10 @@ from PyInstaller.utils.hooks import collect_all, collect_data_files
 ROOT = Path(SPECPATH).parent
 datas, binaries, hiddenimports = [], [], []
 datas += collect_data_files("docx")
+datas += [(str(ROOT / "autonomy" / "phantoms.json"), "autonomy")]
 datas += [(str(path), "i18n") for path in (ROOT / "i18n").glob("*.json")]
-for package in ("customtkinter", "uiautomation", "comtypes"):
+for package in ("customtkinter", "uiautomation", "comtypes", "faster_whisper", "ctranslate2", "onnxruntime",
+                "tokenizers", "av", "nvidia.cublas", "nvidia.cudnn"):
     pkg_datas, pkg_binaries, pkg_hidden = collect_all(package)
     datas += pkg_datas
     binaries += pkg_binaries

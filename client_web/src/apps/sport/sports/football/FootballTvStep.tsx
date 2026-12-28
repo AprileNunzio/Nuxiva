@@ -1,10 +1,9 @@
 import React from 'react';
 import { Tv } from 'lucide-react';
-import { saveSportPrefs } from '../../api';
 import { FootballState } from './useFootballModule';
 
 export const FootballTvStep: React.FC<{ readonly s: FootballState }> = ({ s }) => {
-  const { onOpenTvChannel, favoriteTeams, voiceAlerts, notifyGoals, preferredTvChannel, setPreferredTvChannel } = s;
+  const { onOpenTvChannel, preferredTvChannel, setPreferredTvChannel } = s;
   return (
     <div className="flex flex-col gap-4">
       <div className="rounded-2xl border border-slate-200 bg-white/90 p-4 shadow-sm">
@@ -41,14 +40,7 @@ export const FootballTvStep: React.FC<{ readonly s: FootballState }> = ({ s }) =
               <button
                 type="button"
                 onClick={() => {
-                  setPreferredTvChannel(ch.name);
-                  void saveSportPrefs('household', {
-                    default_sport: 'football',
-                    favorite_teams: favoriteTeams,
-                    voice_alerts: voiceAlerts,
-                    notify_goals: notifyGoals,
-                    preferred_tv_channel: ch.name,
-                  });
+                  void setPreferredTvChannel(ch.name);
                 }}
                 className={`flex-1 rounded-xl px-3 py-1.5 text-xs font-semibold border transition ${
                   preferredTvChannel === ch.name

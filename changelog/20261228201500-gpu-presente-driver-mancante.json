@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Nuxiva riconosce la scheda video anche senza il driver NVIDIA",
+    "en": "Nuxiva recognises the graphics card even without the NVIDIA driver",
+    "fr": "Nuxiva reconnaît la carte graphique même sans le pilote NVIDIA",
+    "es": "Nuxiva reconoce la tarjeta gráfica incluso sin el controlador NVIDIA"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Una GPU NVIDIA o AMD collegata ma gestita solo dal driver libero (per esempio nouveau) risultava come assente: ora viene letta dall'hardware e segnalata come presente con driver mancante o non adatto.",
+      "en": "An NVIDIA or AMD GPU that was plugged in but handled only by the free driver (for example nouveau) was shown as missing: it is now read from the hardware and reported as present with a missing or unsuitable driver.",
+      "fr": "Un GPU NVIDIA ou AMD branché mais géré uniquement par le pilote libre (par exemple nouveau) apparaissait comme absent : il est maintenant lu depuis le matériel et signalé comme présent avec un pilote manquant ou inadapté.",
+      "es": "Una GPU NVIDIA o AMD conectada pero gestionada solo por el controlador libre (por ejemplo nouveau) aparecía como ausente: ahora se lee del hardware y se indica como presente con controlador ausente o no adecuado."
+    }
+  ]
+}

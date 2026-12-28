@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Solar: campo del nome visibile ed errori in chiaro",
+    "en": "Solar: visible name field and readable errors",
+    "fr": "Solar : champ du nom visible et erreurs lisibles",
+    "es": "Solar: campo de nombre visible y errores legibles"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "In Solar il campo per il nome del nuovo progetto era invisibile e un errore mostrava una chiave tecnica come solar.error.label.empty: ora il campo ha un riquadro e un suggerimento, anche nella chat, e gli errori sono frasi chiare in italiano, inglese, francese e spagnolo.",
+      "en": "In Solar the field for the new project name was invisible and an error showed a technical key such as solar.error.label.empty: the field now has a box and a hint, also in the chat, and errors are clear sentences in Italian, English, French and Spanish.",
+      "fr": "Dans Solar le champ du nom du nouveau projet était invisible et une erreur affichait une clé technique comme solar.error.label.empty : le champ a maintenant un cadre et une indication, aussi dans le chat, et les erreurs sont des phrases claires en italien, anglais, français et espagnol.",
+      "es": "En Solar el campo del nombre del nuevo proyecto era invisible y un error mostraba una clave técnica como solar.error.label.empty: ahora el campo tiene un recuadro y una pista, también en el chat, y los errores son frases claras en italiano, inglés, francés y español."
+    }
+  ]
+}

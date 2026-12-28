@@ -122,15 +122,22 @@ async def admin_person_update(slug: str, request: Request, _: str = Depends(requ
     changes = await request.json()
     try:
         p = people.update(slug, changes)
-        if changes.get("name"):
-            await vision_proxy(f"/people/{slug}", "PATCH", {"name": p["name"]})
     except KeyError:
         raise HTTPException(404, "Persona non trovata")
     except ValueError as exc:
         raise HTTPException(400, str(exc))
+    vision_synced = True
+    if changes.get("name"):
+        try:
+            await vision_proxy(f"/people/{people.slugify(slug)}", "PATCH", {"name": p["name"]})
+        except HTTPException as exc:
+            if exc.status_code != 503:
+                raise
+            vision_synced = False
+            log.warning("Nome salvato ma servizio di visione non raggiungibile: %s", people.slugify(slug))
     mentions.invalidate()
     background(sync_person_neuron(slug))
-    return {"ok": True, "updated_at": p["updated_at"]}
+    return {"ok": True, "updated_at": p["updated_at"], "vision_synced": vision_synced}
 
 
 @admin_routes.post("/api/people/{slug}/voice-training/start")
@@ -222,6 +229,11 @@ async def admin_person_delete(slug: str, user: str = Depends(require_admin)):
     fingerprint_bindings.forget(slug)
     wellbeing_service.forget(slug)
     vitals_journal.forget(slug)
+    from agenti.sports.prefs import prefs as sports_prefs
+    try:
+        sports_prefs.forget(slug)
+    except OSError as exc:
+        log.warning("Preferenze sportive di %s non cancellate: %s", slug, exc)
     from agenti.habits.service import habits
     try:
         habits.journal.forget(slug)

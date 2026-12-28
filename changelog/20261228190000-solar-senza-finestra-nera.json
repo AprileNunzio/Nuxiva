@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Solar si apre senza la finestra nera del prompt dei comandi",
+    "en": "Solar opens without the black command prompt window",
+    "fr": "Solar s'ouvre sans la fenêtre noire de l'invite de commandes",
+    "es": "Solar se abre sin la ventana negra del símbolo del sistema"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "All'avvio di Solar compariva una finestra del prompt dei comandi dietro l'app: ora Solar è un'applicazione Windows grafica e, se non riesce ad avviarsi, scrive il motivo in solar-error.log nella cartella dei dati.",
+      "en": "When Solar started, a command prompt window appeared behind the app: Solar is now a graphical Windows application and, if it fails to start, writes the reason to solar-error.log in the data folder.",
+      "fr": "Au démarrage de Solar, une fenêtre d'invite de commandes apparaissait derrière l'application : Solar est maintenant une application Windows graphique et, si le démarrage échoue, écrit la raison dans solar-error.log dans le dossier de données.",
+      "es": "Al iniciar Solar aparecía una ventana del símbolo del sistema detrás de la aplicación: ahora Solar es una aplicación gráfica de Windows y, si no logra iniciarse, escribe el motivo en solar-error.log en la carpeta de datos."
+    }
+  ]
+}

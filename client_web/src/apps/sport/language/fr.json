@@ -30,6 +30,23 @@
     "nfl": "Football Américain (NFL)",
     "baseball": "Baseball (MLB)",
     "athletics": "Athlétisme & Natation",
-    "hockey": "Hockey sur glace"
+    "hockey": "Hockey sur glace",
+    "person_label": "Préférences de",
+    "person_household": "Toute la maison",
+    "person_saving": "Enregistrement…",
+    "person_saved": "Enregistré",
+    "person_save_error": "Échec de l'enregistrement",
+    "settings_open": "Options et préférences",
+    "settings_title": "Préférences et options sport",
+    "settings_short": "Réglages",
+    "settings_default_sport": "Sport par défaut",
+    "settings_tv_channel": "Chaîne TV par défaut pour ce sport",
+    "settings_tv_placeholder": "Ex. Sky Sport Calcio HD ou DAZN 1 HD",
+    "settings_voice": "Annonces vocales de l'assistant",
+    "settings_voice_hint": "Annonce à voix haute les débuts de match et les buts à la maison",
+    "settings_goals": "Notifications de buts en direct",
+    "settings_goals_hint": "Affiche une alerte en temps réel lors d'un but",
+    "settings_cancel": "Annuler",
+    "settings_save": "Enregistrer les réglages"
   }
 }

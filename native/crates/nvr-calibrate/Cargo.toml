@@ -1,0 +1,15 @@
+[package]
+name = "nuxiva-nvr-calibrate"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+nuxiva-nvr-core = { path = "../nvr-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

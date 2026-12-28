@@ -9,6 +9,9 @@
     "live": "In diretta",
     "empty_widget": "Nessun dato disponibile",
     "meta_stale": "dato fermo, aggiornato {{when}}",
-    "meta_source": "fonte: {{name}}"
+    "meta_source": "fonte: {{name}}",
+    "ack_button": "Ho capito",
+    "ack_done": "Ok, confermato: non te lo mostro più finché non cambia qualcosa.",
+    "ack_phrases": "ho capito|capito|confermo|ok ho capito|ricevuto|ho visto"
   }
 }

@@ -1,6 +1,7 @@
 import { createSportModule } from '../genericSportModule';
 
 export const NflModule = createSportModule({
+  sportId: 'nfl',
   sportName: 'Football Americano (NFL)',
   sportIcon: '🏈',
   defaultTvChannel: 'DAZN NFL Game Pass',

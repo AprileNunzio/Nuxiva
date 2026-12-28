@@ -1,8 +1,14 @@
 import { getJson, sendJson } from '../shared/http';
 
+export interface SportsPerson {
+  slug: string;
+  name: string;
+  role: string;
+}
+
 export interface SportsOverviewResponse {
   leagues: Array<{ code: string; name: string; flag: string; cup: boolean }>;
-  people: Array<{ slug: string; name: string; role: string }>;
+  people: SportsPerson[];
   prefs: Record<string, SportPreferences>;
   live: Array<any>;
   error?: string | null;
@@ -52,15 +58,48 @@ export interface ScoreboardMatch {
   }>;
 }
 
-export interface SportPreferences {
-  default_sport?: string;
-  favorite_teams?: string[];
-  favorite_driver?: string;
-  voice_alerts?: boolean;
-  notify_goals?: boolean;
-  preferred_tv_channel?: string;
-  leagues?: string[];
+export interface SportFollowedTeam {
+  league: string;
+  id: string;
+  name: string;
+  abbr: string;
+  color: string;
 }
+
+export interface SportAlerts {
+  goals: boolean;
+  kickoff: boolean;
+  results: boolean;
+  f1: boolean;
+}
+
+export interface SportPreferences {
+  teams: SportFollowedTeam[];
+  f1: boolean;
+  f1_drivers: string[];
+  f1_teams: string[];
+  alerts: SportAlerts;
+  proximity: boolean;
+  voice: boolean;
+  default_sport: string;
+  tv: Record<string, string>;
+  picks: Record<string, string[]>;
+}
+
+export const HOUSEHOLD_SLUG = '_casa';
+
+export const blankPrefs = (): SportPreferences => ({
+  teams: [],
+  f1: false,
+  f1_drivers: [],
+  f1_teams: [],
+  alerts: { goals: true, kickoff: true, results: true, f1: true },
+  proximity: true,
+  voice: true,
+  default_sport: '',
+  tv: {},
+  picks: {},
+});
 
 export const fetchSportsOverview = () =>
   getJson<SportsOverviewResponse>('/api/sports');

@@ -1,4 +1,5 @@
 #![forbid(unsafe_code)]
+#![cfg_attr(windows, windows_subsystem = "windows")]
 
 use std::cell::RefCell;
 use std::process::ExitCode;
@@ -8,8 +9,8 @@ use std::sync::Arc;
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 use solar_domain::SolarResult;
 use solar_shell::{
-    AppWindow, ChatLine, Controller, KeyStore, MessageRow, ProjectLine, ProjectRow, data_dir,
-    open_controller, pick_locale,
+    AppWindow, ChatLine, Controller, ErrorText, KeyStore, MessageRow, ProjectLine, ProjectRow,
+    data_dir, open_controller, pick_locale,
 };
 use solar_system::{OsEntropy, SystemClock};
 
@@ -74,8 +75,10 @@ fn report(window: &AppWindow, result: &SolarResult<()>) {
         }
         Err(error) => {
             window.set_status(1);
-            let detail = error.detail().unwrap_or(error.key());
-            window.set_status_detail(SharedString::from(detail));
+            let text = window
+                .global::<ErrorText>()
+                .invoke_describe(SharedString::from(error.key()));
+            window.set_status_detail(text);
         }
     }
 }
@@ -161,11 +164,23 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
+fn record_failure(message: &str) {
+    eprintln!("{message}");
+    let Ok(root) = data_dir() else { return };
+    if std::fs::create_dir_all(&root).is_err() {
+        return;
+    }
+    let target = root.join("solar-error.log");
+    if let Err(error) = std::fs::write(&target, message) {
+        eprintln!("{error}");
+    }
+}
+
 fn main() -> ExitCode {
     match run() {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("{error}");
+            record_failure(&error.to_string());
             ExitCode::FAILURE
         }
     }

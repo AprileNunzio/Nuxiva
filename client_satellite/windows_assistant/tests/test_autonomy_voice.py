@@ -84,12 +84,58 @@ class SegmenterTest(unittest.TestCase):
         seg = Segmenter()
         self.assertEqual(seg.feed(self.pcm(0.003, 200)), [])
 
+    def test_short_blip_is_ignored(self):
+        seg, out = Segmenter(), []
+        for chunk in (self.pcm(0.002, 20), self.pcm(0.1, 9), self.pcm(0.002, 60)):
+            out += seg.feed(chunk)
+        self.assertEqual(out, [])
+
     def test_odd_chunk_sizes_are_buffered(self):
         seg, out = Segmenter(), []
         data = self.pcm(0.002, 20) + self.pcm(0.1, 30) + self.pcm(0.002, 40)
         for i in range(0, len(data), 1000):
             out += seg.feed(data[i:i + 1000])
         self.assertEqual(len(out), 1)
+
+
+class PhantomTest(unittest.TestCase):
+    def test_known_hallucinations_are_rejected(self):
+        from autonomy.phantoms import is_phantom
+        for text in ("Sottotitoli e revisione a cura di QTSS", "Thanks for watching!", "...", " ", "mmm",
+                     "grazie grazie grazie grazie grazie"):
+            self.assertTrue(is_phantom(text), text)
+
+    def test_real_speech_is_kept(self):
+        from autonomy.phantoms import is_phantom
+        for text in ("Aria apri il browser", "che tempo fa domani a Roma", "grazie"):
+            self.assertFalse(is_phantom(text), text)
+
+    def test_low_confidence_segments_are_dropped(self):
+        from types import SimpleNamespace as S
+        from autonomy.stt import keep_segment
+        self.assertFalse(keep_segment(S(no_speech_prob=0.9, avg_logprob=-1.2, compression_ratio=1.0)))
+        self.assertFalse(keep_segment(S(no_speech_prob=0.1, avg_logprob=-2.0, compression_ratio=1.0)))
+        self.assertFalse(keep_segment(S(no_speech_prob=0.1, avg_logprob=-0.3, compression_ratio=3.0)))
+        self.assertTrue(keep_segment(S(no_speech_prob=0.05, avg_logprob=-0.3, compression_ratio=1.2)))
+
+    def test_phantom_text_never_becomes_an_event(self):
+        events, done = [], threading.Event()
+
+        def on_event(event):
+            events.append(event)
+            done.set()
+
+        ear = LocalEar(FakeEngine("Sottotitoli e revisione a cura di QTSS"), lambda: ["Aria"], on_event)
+        ear.start()
+        ear.send(type="listen")
+        ear.jobs.put(b"\0\0" * 1000)
+        self.assertTrue(done.wait(3))
+        ear.stop()
+        self.assertNotIn("transcript", [e["type"] for e in events])
+
+    def test_gpu_chosen_for_mid_range_cards(self):
+        hardware = profile.Hardware(8, 48.0, "RTX 4060 Ti", 8.0)
+        self.assertEqual(profile.stt_choice(hardware, profile.recommend(hardware)), ("large-v3-turbo", True))
 
 
 class FakeEngine:

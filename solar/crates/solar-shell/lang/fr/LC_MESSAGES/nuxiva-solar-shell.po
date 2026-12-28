@@ -27,3 +27,26 @@ msgstr "Envoyer"
 msgid "solar.status.error"
 msgstr "L'opération a échoué :"
 
+msgid "solar.error.label.empty"
+msgstr "Écris un nom pour le projet."
+
+msgid "solar.error.label.too_long"
+msgstr "Le nom est trop long."
+
+msgid "solar.error.label.forbidden_char"
+msgstr "Le nom contient des caractères non autorisés."
+
+msgid "solar.error.message.empty"
+msgstr "Écris un message avant d'envoyer."
+
+msgid "solar.error.message.too_long"
+msgstr "Le message est trop long."
+
+msgid "solar.error.message.nul"
+msgstr "Le message contient des caractères non autorisés."
+
+msgid "solar.error.project.not_found"
+msgstr "Projet introuvable."
+
+msgid "solar.error.generic"
+msgstr "Un problème est survenu. Réessaie."

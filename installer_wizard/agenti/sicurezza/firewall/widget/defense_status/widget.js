@@ -7,7 +7,7 @@
     headline(d, ctx) {
       const data = d && typeof d === "object" ? d : {};
       const p = String(data.posture ?? data.mode ?? "calm").toLowerCase();
-      if (p === "attack" || p === "alert") return { text: ctx.t("say_alert"), tone: "bad" };
+      if (p === "attack" || p === "alert") return { text: ctx.t("say_alert"), tone: "bad", ack: true, sig: "defense_status", mag: p === "attack" ? 2 : 1 };
       if (p === "watch") return { text: ctx.t("say_watch"), tone: "warn" };
       return { text: ctx.t("say_calm"), tone: "ok" };
     },

@@ -8,8 +8,8 @@ import numpy as np
 
 log = logging.getLogger("nuxiva.localear.far_field")
 
-TARGET_RMS = 0.075
-MAX_GAIN = 14.0
+TARGET_RMS = 0.06
+MAX_GAIN = 4.0
 PEAK = 0.96
 HIGHPASS_HZ = 90.0
 RATE = 16000.0

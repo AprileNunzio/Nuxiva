@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Microfono e riconoscimento vocale scelti in automatico",
+    "en": "Microphone and speech recognition chosen automatically",
+    "fr": "Microphone et reconnaissance vocale choisis automatiquement",
+    "es": "Micrófono y reconocimiento de voz elegidos automáticamente"
+  },
+  "features": [
+    {
+      "it": "Nuxiva sceglie da solo il microfono migliore (USB o Bluetooth dedicato prima di webcam e scheda interna); sul singolo nodo puoi indicare il tuo. Il riconoscimento vocale usa la GPU quando è adatta, altrimenti la CPU, con ripiego automatico se la GPU dà errore; dalle impostazioni puoi forzare CPU o GPU.",
+      "en": "Nuxiva picks the best microphone by itself (dedicated USB or Bluetooth before a webcam or internal card); on each node you can name your own. Speech recognition uses the GPU when suitable, otherwise the CPU, falling back automatically if the GPU fails; in settings you can force CPU or GPU.",
+      "fr": "Nuxiva choisit seul le meilleur micro (USB ou Bluetooth dédié avant webcam et carte interne) ; sur chaque nœud vous pouvez indiquer le vôtre. La reconnaissance vocale utilise le GPU s'il est adapté, sinon le CPU, avec repli automatique si le GPU échoue ; dans les réglages vous pouvez forcer CPU ou GPU.",
+      "es": "Nuxiva elige por sí mismo el mejor micrófono (USB o Bluetooth dedicado antes que webcam y tarjeta interna); en cada nodo puedes indicar el tuyo. El reconocimiento de voz usa la GPU si es adecuada y si no la CPU, con retroceso automático si la GPU falla; en los ajustes puedes forzar CPU o GPU."
+    }
+  ],
+  "fixes": []
+}

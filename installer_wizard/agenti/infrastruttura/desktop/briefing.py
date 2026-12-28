@@ -121,7 +121,9 @@ def sun() -> tuple[str, dict, int] | None:
     return ("sun_cycle", data, 20) if data else None
 
 
-def headlines(items: list[dict], page: int = 0) -> tuple[str, dict, int] | None:
+def headlines(items: list[dict], page: int = 0, known: frozenset[str] = frozenset()) -> tuple[str, dict, int] | None:
+    from agenti.desktop.recall import normalize
+    items = [n for n in items if normalize(n["title"]) not in known]
     if not items:
         return None
     pages = max(1, (len(items) + NEWS_PAGE - 1) // NEWS_PAGE)

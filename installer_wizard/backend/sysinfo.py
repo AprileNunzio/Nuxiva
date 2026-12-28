@@ -8,6 +8,7 @@ import time
 import psutil
 
 import native_core
+from backend import gpu_pci
 
 _last_net = {"t": time.time(), "rx": 0, "tx": 0}
 _last_gpu = {"t": 0.0, "data": None}
@@ -48,6 +49,8 @@ def _gpu() -> dict:
         "temp": None,
         "clock_mhz": None,
         "available": False,
+        "present": False,
+        "state": "absent",
     }
 
     nvsmi = shutil.which("nvidia-smi")
@@ -82,6 +85,12 @@ def _gpu() -> dict:
         except (OSError, subprocess.SubprocessError, ValueError) as exc:
             data["error"] = str(exc)[:200]
 
+    if not data.get("available"):
+        found = gpu_pci.discrete_without_driver()
+        if found:
+            data.update({"name": found["name"], "present": True, "state": found["state"], "driver": found["driver"]})
+    else:
+        data.update({"present": True, "state": "driver_ready"})
     _last_gpu["t"] = now
     _last_gpu["data"] = data
     return data

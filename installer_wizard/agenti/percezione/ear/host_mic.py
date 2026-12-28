@@ -14,16 +14,17 @@ from types import ModuleType
 from typing import Any
 
 try:
-    from agenti.ear import earconf
+    from agenti.ear import earconf, mic_choice
     from agenti.ear.array_capture import ArrayCapture, discover
     from agenti.ear.conditioner import from_env as conditioner_from_env
 except ImportError:
     try:
         import earconf
+        import mic_choice
         from array_capture import ArrayCapture, discover
         from conditioner import from_env as conditioner_from_env
     except ImportError:
-        from installer_wizard.agenti.ear import earconf
+        from installer_wizard.agenti.ear import earconf, mic_choice
         from installer_wizard.agenti.ear.array_capture import ArrayCapture, discover
         from installer_wizard.agenti.ear.conditioner import from_env as conditioner_from_env
 
@@ -135,6 +136,9 @@ def get_capture_candidates() -> list[list[str]]:
     uid = _get_kiosk_uid()
     latency = capture_latency_ms()
     parec = ["parec", "--rate=16000", "--channels=1", "--format=s16le", f"--latency-msec={latency}"]
+    chosen = mic_choice.source(pulse_prefix()) if shutil.which("pactl") else None
+    if chosen:
+        parec.append(f"--device={chosen}")
     if shutil.which("parec"):
         if os.name != "nt" and hasattr(os, "getuid") and os.getuid() == 0 and uid is not None and shutil.which("runuser"):
             cmds.append(["runuser", "-u", KIOSK_USER, "--", "env", f"XDG_RUNTIME_DIR=/run/user/{uid}", *parec])

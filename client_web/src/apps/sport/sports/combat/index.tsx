@@ -1,6 +1,7 @@
 import { createSportModule } from '../genericSportModule';
 
 export const CombatModule = createSportModule({
+  sportId: 'combat',
   sportName: 'Boxe & MMA',
   sportIcon: '🥊',
   defaultTvChannel: 'DAZN Fight Channel',

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Avvisi di attacco confermabili, notizie più varie e suggerimenti più discreti",
+    "en": "Confirmable attack alerts, more varied news and more discreet hints",
+    "fr": "Alertes d'attaque confirmables, actualités plus variées et suggestions plus discrètes",
+    "es": "Avisos de ataque confirmables, noticias más variadas y sugerencias más discretas"
+  },
+  "features": [
+    {
+      "it": "Gli avvisi di attacco si confermano a voce o a mano e restano silenziosi fino a un nuovo pericolo.",
+      "en": "Attack alerts can be confirmed by voice or by hand and stay quiet until a new danger appears.",
+      "fr": "Les alertes d'attaque se confirment à la voix ou à la main et restent silencieuses jusqu'à un nouveau danger.",
+      "es": "Los avisos de ataque se confirman por voz o a mano y permanecen en silencio hasta un nuevo peligro."
+    },
+    {
+      "it": "Le notizie seguono gli interessi indicati nella scheda del proprietario.",
+      "en": "News follows the interests set in the owner's profile card.",
+      "fr": "Les actualités suivent les centres d'intérêt indiqués dans la fiche du propriétaire.",
+      "es": "Las noticias siguen los intereses indicados en la ficha del propietario."
+    },
+    {
+      "it": "Il demone nuxiva-argo dell'NVR mostra stato e impostazioni dalle rotte /api/nvr/v2.",
+      "en": "The NVR nuxiva-argo daemon shows status and settings through the /api/nvr/v2 routes.",
+      "fr": "Le démon nuxiva-argo du NVR affiche l'état et les réglages via les routes /api/nvr/v2.",
+      "es": "El demonio nuxiva-argo del NVR muestra estado y ajustes mediante las rutas /api/nvr/v2."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Le notizie già mostrate non vengono riproposte per 24 ore.",
+      "en": "News already shown is not offered again for 24 hours.",
+      "fr": "Les actualités déjà affichées ne sont pas reproposées pendant 24 heures.",
+      "es": "Las noticias ya mostradas no se vuelven a proponer durante 24 horas."
+    },
+    {
+      "it": "I suggerimenti sugli oggetti tenuti in mano sono disattivati di default.",
+      "en": "Hints about objects held in hand are off by default.",
+      "fr": "Les suggestions sur les objets tenus en main sont désactivées par défaut.",
+      "es": "Las sugerencias sobre objetos sostenidos en la mano están desactivadas por defecto."
+    }
+  ]
+}

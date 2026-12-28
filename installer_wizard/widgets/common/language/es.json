@@ -9,6 +9,9 @@
     "live": "En directo",
     "empty_widget": "Sin datos disponibles",
     "meta_stale": "dato detenido, actualizado {{when}}",
-    "meta_source": "fuente: {{name}}"
+    "meta_source": "fuente: {{name}}",
+    "ack_button": "Entendido",
+    "ack_done": "De acuerdo, confirmado: no lo muestro más hasta que cambie algo.",
+    "ack_phrases": "entendido|lo entiendo|confirmo|confirmado|recibido|lo vi"
   }
 }

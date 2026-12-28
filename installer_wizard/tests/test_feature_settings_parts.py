@@ -64,8 +64,8 @@ class SettingsPartsTest(unittest.TestCase):
 
     def test_ear_settings_load_complete(self):
         keys = [s["key"] for s in read_manifest(AGENTS / "ear" / "feature.json")["settings"]]
-        self.assertEqual(len(keys), 60)
-        self.assertEqual(keys[0], "NUXIVA_EAR_MODE")
+        self.assertEqual(len(keys), 62)
+        self.assertEqual(keys[0], "NUXIVA_STT_DEVICE")
         self.assertEqual(keys[-1], "NUXIVA_EAR_JOURNAL_MAX_MB")
 
 

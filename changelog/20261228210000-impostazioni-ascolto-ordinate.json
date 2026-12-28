@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Impostazioni dell'ascolto riordinate",
+    "en": "Listening settings reordered",
+    "fr": "Réglages d'écoute réordonnés",
+    "es": "Ajustes de escucha reordenados"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Le impostazioni del riconoscimento vocale sono in un ordine più chiaro e la scelta CPU o GPU è raggruppata con le altre.",
+      "en": "Speech recognition settings follow a clearer order and the CPU or GPU choice is grouped with the others.",
+      "fr": "Les réglages de reconnaissance vocale suivent un ordre plus clair et le choix CPU ou GPU est regroupé avec les autres.",
+      "es": "Los ajustes del reconocimiento de voz siguen un orden más claro y la opción CPU o GPU se agrupa con las demás."
+    }
+  ]
+}

@@ -15,6 +15,7 @@ from agenti.cameras.cameras import cameras
 NATIVE = Path(os.environ.get("NUXIVA_NATIVE_HOME", "/opt/nuxiva-native")) / "bin"
 HWSCAN = NATIVE / "nuxiva-cam-hwscan"
 DAEMON = NATIVE / "nuxiva-nvrd"
+ARGO = NATIVE / "nuxiva-argo"
 ROOT = STATE_DIR / "nvrd"
 CONFIG = ROOT / "config.json"
 STATUS = ROOT / "status.json"
@@ -178,6 +179,7 @@ def overview() -> dict:
 
 async def supervise() -> None:
     proc = None
+    argo = None
     while True:
         try:
             if enabled():
@@ -185,9 +187,15 @@ async def supervise() -> None:
                 if proc is None or proc.returncode is not None:
                     proc = await asyncio.create_subprocess_exec(str(DAEMON), "--config", str(CONFIG), stdin=asyncio.subprocess.DEVNULL,
                                                                 stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL)
-            elif proc is not None and proc.returncode is None:
-                proc.terminate()
-                proc = None
+                if ARGO.exists() and (argo is None or argo.returncode is not None):
+                    argo = await asyncio.create_subprocess_exec(str(ARGO), "--config", str(CONFIG), "--state", str(ROOT / "argo"),
+                                                                stdin=asyncio.subprocess.DEVNULL, stdout=asyncio.subprocess.DEVNULL,
+                                                                stderr=asyncio.subprocess.DEVNULL)
+            else:
+                for running in (proc, argo):
+                    if running is not None and running.returncode is None:
+                        running.terminate()
+                proc = argo = None
         except OSError:
-            proc = None
+            proc = argo = None
         await asyncio.sleep(15)

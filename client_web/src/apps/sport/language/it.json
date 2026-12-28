@@ -30,6 +30,23 @@
     "nfl": "Football NFL",
     "baseball": "Baseball MLB",
     "athletics": "Atletica & Nuoto",
-    "hockey": "Hockey su Ghiaccio"
+    "hockey": "Hockey su Ghiaccio",
+    "person_label": "Preferenze di",
+    "person_household": "Tutta la casa",
+    "person_saving": "Salvataggio…",
+    "person_saved": "Salvato",
+    "person_save_error": "Salvataggio non riuscito",
+    "settings_open": "Opzioni e preferenze",
+    "settings_title": "Preferenze e opzioni sport",
+    "settings_short": "Impostazioni",
+    "settings_default_sport": "Sport predefinito",
+    "settings_tv_channel": "Canale TV predefinito per questo sport",
+    "settings_tv_placeholder": "Es. Sky Sport Calcio HD o DAZN 1 HD",
+    "settings_voice": "Annunci vocali dell'assistente",
+    "settings_voice_hint": "Avvisa a voce in casa per inizio gare e gol",
+    "settings_goals": "Notifiche gol in diretta",
+    "settings_goals_hint": "Mostra un avviso in tempo reale quando c'è un gol",
+    "settings_cancel": "Annulla",
+    "settings_save": "Salva impostazioni"
   }
 }

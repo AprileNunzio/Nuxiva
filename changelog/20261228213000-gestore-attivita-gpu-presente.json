@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Il Gestore Attività mostra la scheda video anche senza driver",
+    "en": "Task Manager shows the graphics card even without a driver",
+    "fr": "Le Gestionnaire des tâches affiche la carte graphique même sans pilote",
+    "es": "El Administrador de tareas muestra la tarjeta gráfica incluso sin controlador"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Nel Gestore Attività una scheda NVIDIA o AMD collegata ma senza driver adatto compariva come «GPU dedicata non rilevata»: ora ne mostra il nome e indica che il driver è mancante o non adatto.",
+      "en": "In Task Manager an NVIDIA or AMD card that was plugged in but had no suitable driver showed as \"Dedicated GPU not detected\": it now shows its name and says the driver is missing or unsuitable.",
+      "fr": "Dans le Gestionnaire des tâches, une carte NVIDIA ou AMD branchée mais sans pilote adapté apparaissait comme « GPU dédié non détecté » : elle affiche maintenant son nom et indique que le pilote est manquant ou inadapté.",
+      "es": "En el Administrador de tareas, una tarjeta NVIDIA o AMD conectada pero sin controlador adecuado aparecía como «GPU dedicada no detectada»: ahora muestra su nombre e indica que el controlador falta o no es adecuado."
+    }
+  ]
+}

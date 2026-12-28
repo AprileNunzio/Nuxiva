@@ -6,6 +6,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+from backend import gpu_pci
 from config import env_get
 from state import store
 
@@ -70,7 +71,12 @@ class SoupTrainer:
 
     async def probe_gpu(self) -> dict:
         if not shutil.which("nvidia-smi"):
-            self.gpu = {"present": False, "usable": False, "reason": "Nessuna GPU NVIDIA rilevata"}
+            found = gpu_pci.discrete_without_driver()
+            if found:
+                self.gpu = {"present": True, "usable": False, "name": found["name"], "state": found["state"],
+                            "reason": "GPU presente ma driver mancante o non adatto"}
+            else:
+                self.gpu = {"present": False, "usable": False, "reason": "Nessuna GPU NVIDIA rilevata"}
             return self.gpu
         try:
             proc = await asyncio.create_subprocess_exec(

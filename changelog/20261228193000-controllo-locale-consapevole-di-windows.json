@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Il controllo prima del push riconosce Windows e verifica anche Solar",
+    "en": "The pre-push check recognises Windows and also verifies Solar",
+    "fr": "Le contrôle avant push reconnaît Windows et vérifie aussi Solar",
+    "es": "La comprobación previa al push reconoce Windows y también verifica Solar"
+  },
+  "features": [
+    {
+      "it": "Il controllo locale esegue formattazione, clippy e test di Solar quando cambia solar/, e su Windows salta soltanto i test Python e Kernel che dipendono da Linux, elencando quali sono e perché; la CI su GitHub li esegue comunque.",
+      "en": "The local check runs formatting, clippy and tests for Solar when solar/ changes, and on Windows skips only the Python and Kernel tests that depend on Linux, listing which ones and why; GitHub CI still runs them.",
+      "fr": "Le contrôle local exécute le formatage, clippy et les tests de Solar quand solar/ change, et sous Windows ne saute que les tests Python et Kernel qui dépendent de Linux, en listant lesquels et pourquoi ; la CI GitHub les exécute quand même.",
+      "es": "La comprobación local ejecuta formato, clippy y pruebas de Solar cuando cambia solar/, y en Windows solo omite las pruebas de Python y Kernel que dependen de Linux, indicando cuáles y por qué; la CI de GitHub las ejecuta igualmente."
+    }
+  ],
+  "fixes": []
+}

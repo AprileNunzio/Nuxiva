@@ -1,6 +1,7 @@
 import { createSportModule } from '../genericSportModule';
 
 export const MotogpModule = createSportModule({
+  sportId: 'motogp',
   sportName: 'MotoGP',
   sportIcon: '🏍️',
   defaultTvChannel: 'Sky Sport MotoGP HD',

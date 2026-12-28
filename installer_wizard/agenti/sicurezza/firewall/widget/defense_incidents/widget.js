@@ -24,8 +24,11 @@
   NuxivaDesk.register("defense_incidents", {
     headline(d, ctx) {
       const data = d && typeof d === "object" ? d : {};
-      const n = ctx.arr(data.incidents, 100).length;
-      return n ? { text: ctx.count("say_n", n), tone: "warn" } : { text: ctx.t("say_none"), tone: "ok" };
+      const list = ctx.arr(data.incidents, 100).filter((i) => i && typeof i === "object");
+      const n = list.length;
+      if (!n) return { text: ctx.t("say_none"), tone: "ok" };
+      const keys = new Set(list.map((i) => `${KINDS.has(i.kind) ? i.kind : "port_scan"}|${i.origin === "lan" ? "lan" : ctx.str(i.country, 2)}|${LEVELS.has(i.level) ? i.level : "low"}`));
+      return { text: ctx.count("say_n", n), tone: "warn", ack: true, sig: [...keys].sort().join(";"), mag: n };
     },
     render(el, raw, ctx) {
       const d = raw && typeof raw === "object" ? raw : {};

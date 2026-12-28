@@ -69,6 +69,12 @@ export component ChatPane inherits Rectangle {
                         self.text = "";
                     }
                 }
+                if draft.text == "": Text {
+                    x: 10px;
+                    text: @tr("" => "solar.chat.input");
+                    color: #6b7585;
+                    vertical-alignment: center;
+                }
             }
             Rectangle {
                 width: 84px;

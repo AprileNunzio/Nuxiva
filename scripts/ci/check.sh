@@ -15,6 +15,12 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 STEPS=0
 FAILED=()
+SKIPPED=()
+
+case "$(uname -s)" in
+    MINGW*|MSYS*|CYGWIN*) HOST=windows ;;
+    *) HOST=other ;;
+esac
 
 step() {
     STEPS=$((STEPS + 1))
@@ -33,6 +39,13 @@ run() {
     if ! "$@"; then
         fail "$label"
     fi
+}
+
+skip() {
+    local label="$1" reason="$2"
+    step "$label"
+    SKIPPED+=("$label: $reason")
+    printf '== SALTATO SU WINDOWS / SKIPPED ON WINDOWS: %s\n   Motivo / Reason: %s\n   La CI su GitHub lo esegue / GitHub CI runs it.\n' "$label" "$reason"
 }
 
 changed_files() {
@@ -102,6 +115,15 @@ unit_checks() {
     "$PY" scripts/ci/unit.py --top installer_wizard --title "Installer wizard" --network report --summary "$TMP/unit.md"
 }
 
+solar_checks() {
+    (
+        cd solar || exit 1
+        cargo fmt --all --check || exit 1
+        cargo clippy --workspace --all-targets --all-features --locked -- -D warnings || exit 1
+        cargo test --workspace --all-features --locked --no-fail-fast || exit 1
+    ) || return 1
+}
+
 kernel_checks() {
     "$PY" scripts/ci/unit.py --top . --start server/tests --title "Kernel" --network report
 }
@@ -121,12 +143,24 @@ fi
 if [ "$MODE" = "full" ] || touches '^client_web/'; then
     run "Client web: build e test / Web client: build and tests" web_checks
 fi
+if [ "$MODE" = "full" ] || touches '^solar/'; then
+    run "Solar: fmt, clippy, test / Solar: fmt, clippy, tests" solar_checks
+fi
 if [ "$MODE" = "full" ] || touches '^(installer_wizard|server|sandbox_broker|scripts|native)/'; then
-    run "Test unitari Python con classificazione / Python unit tests with classification" unit_checks
-    run "Test del kernel / Kernel tests" kernel_checks
+    if [ "$HOST" = "windows" ]; then
+        skip "Test unitari Python con classificazione / Python unit tests with classification" "dipendono da Linux (sandbox, hardware, rete) / they depend on Linux (sandbox, hardware, network)"
+        skip "Test del kernel / Kernel tests" "dipendono da Linux (fcntl, sandbox, percorsi) / they depend on Linux (fcntl, sandbox, paths)"
+    else
+        run "Test unitari Python con classificazione / Python unit tests with classification" unit_checks
+        run "Test del kernel / Kernel tests" kernel_checks
+    fi
 fi
 
 printf '\n'
+if [ "${#SKIPPED[@]}" -gt 0 ]; then
+    printf 'CONTROLLI SALTATI / CHECKS SKIPPED (%s):\n' "${#SKIPPED[@]}"
+    printf ' - %s\n' "${SKIPPED[@]}"
+fi
 if [ "${#FAILED[@]}" -gt 0 ]; then
     printf 'CONTROLLI FALLITI / CHECKS FAILED (%s):\n' "${#FAILED[@]}" >&2
     printf ' - %s\n' "${FAILED[@]}" >&2

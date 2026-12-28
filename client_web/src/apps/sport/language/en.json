@@ -30,6 +30,23 @@
     "nfl": "NFL Football",
     "baseball": "MLB Baseball",
     "athletics": "Athletics & Swimming",
-    "hockey": "Ice Hockey"
+    "hockey": "Ice Hockey",
+    "person_label": "Preferences of",
+    "person_household": "Whole household",
+    "person_saving": "Saving…",
+    "person_saved": "Saved",
+    "person_save_error": "Could not save",
+    "settings_open": "Options & preferences",
+    "settings_title": "Sport preferences and options",
+    "settings_short": "Settings",
+    "settings_default_sport": "Default sport",
+    "settings_tv_channel": "Default TV channel for this sport",
+    "settings_tv_placeholder": "E.g. Sky Sport Calcio HD or DAZN 1 HD",
+    "settings_voice": "Assistant voice announcements",
+    "settings_voice_hint": "Announce match starts and goals aloud at home",
+    "settings_goals": "Live goal notifications",
+    "settings_goals_hint": "Show a real-time alert when a goal is scored",
+    "settings_cancel": "Cancel",
+    "settings_save": "Save settings"
   }
 }

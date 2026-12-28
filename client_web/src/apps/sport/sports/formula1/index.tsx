@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { SportStep } from '../../types';
 import { StepNavigator } from '../../StepNavigator';
+import { PersonPicker } from '../../person/PersonPicker';
+import { usePersonPicks } from '../../person/usePersonPicks';
 import { Flag, Trophy, Tv, Star, Timer, Gauge, Bell } from 'lucide-react';
 
 interface Formula1ModuleProps {
@@ -9,7 +11,7 @@ interface Formula1ModuleProps {
 
 export const Formula1Module: React.FC<Formula1ModuleProps> = ({ onOpenTvChannel }) => {
   const [currentStep, setCurrentStep] = useState<SportStep>('competition');
-  const [favoriteDrivers, setFavoriteDrivers] = useState<string[]>(['Charles Leclerc', 'Lewis Hamilton']);
+  const { picks: favoriteDrivers, toggle: toggleFavorite } = usePersonPicks('formula1');
 
   const grandPrixList = [
     { name: 'Gran Premio d’Italia - Monza', round: 16, country: '🇮🇹', date: 'Settembre', status: 'post' },
@@ -35,15 +37,11 @@ export const Formula1Module: React.FC<Formula1ModuleProps> = ({ onOpenTvChannel 
     { rank: 6, name: 'Lewis Hamilton', team: 'Mercedes AMG', pts: 177, wins: 2 },
   ];
 
-  const toggleFavorite = (driver: string) => {
-    setFavoriteDrivers((prev) =>
-      prev.includes(driver) ? prev.filter((d) => d !== driver) : [...prev, driver]
-    );
-  };
-
   return (
     <div className="flex flex-col gap-4">
       <StepNavigator currentStep={currentStep} onSelectStep={setCurrentStep} />
+
+      <PersonPicker />
 
       {/* STEP 1: COMPETIZIONE & GP */}
       {currentStep === 'competition' && (
@@ -266,7 +264,7 @@ export const Formula1Module: React.FC<Formula1ModuleProps> = ({ onOpenTvChannel 
                   <button
                     key={driver}
                     type="button"
-                    onClick={() => toggleFavorite(driver)}
+                    onClick={() => void toggleFavorite(driver)}
                     className={`flex items-center justify-between p-3 rounded-lg border text-xs font-semibold transition ${
                       isFav
                         ? 'border-amber-500/50 bg-amber-500/10 text-amber-700'

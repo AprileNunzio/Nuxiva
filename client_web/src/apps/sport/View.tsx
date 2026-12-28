@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useScopedI18n } from '../../shared/i18n/useScopedI18n';
 import { OSAppLayout, OSSidebar, Empty } from '../shared/kit';
 import { SportId } from './types';
@@ -10,13 +10,13 @@ import {
   ChevronRight,
   Sliders,
 } from 'lucide-react';
-import { fetchSportsOverview, saveSportPrefs, SportPreferences } from './api';
+import { SportPersonProvider } from './person/PersonContext';
 
 import { SPORTS } from './catalog';
 import { SPORT_MODULES } from './sportModules';
 import { SportSettingsModal } from './components/SportSettingsModal';
 
-export const View: React.FC = () => {
+const SportHub: React.FC = () => {
   const { t } = useScopedI18n('apps/sport');
 
   const [selectedSport, setSelectedSport] = useState<SportId | null>(null);
@@ -24,42 +24,6 @@ export const View: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   const [showSettingsModal, setShowSettingsModal] = useState<boolean>(false);
-  const [globalPrefs, setGlobalPrefs] = useState<SportPreferences>({
-    default_sport: 'football',
-    favorite_teams: ['Inter', 'Napoli', 'Juventus', 'Milan'],
-    voice_alerts: true,
-    notify_goals: true,
-    preferred_tv_channel: 'Sky Sport Calcio HD',
-  });
-  const [saveStatus, setSaveStatus] = useState<string | null>(null);
-
-  useEffect(() => {
-    fetchSportsOverview()
-      .then((res) => {
-        const hPrefs = res?.prefs?.household;
-        if (hPrefs) {
-          setGlobalPrefs((prev) => ({ ...prev, ...hPrefs }));
-          if (hPrefs.default_sport && !selectedSport) {
-          }
-        }
-      })
-      .catch(() => {});
-  }, []);
-
-  const handleSaveGlobalPrefs = async () => {
-    setSaveStatus('Salvataggio...');
-    try {
-      await saveSportPrefs('household', globalPrefs);
-      setSaveStatus('Preferenze salvate con successo!');
-      setTimeout(() => {
-        setSaveStatus(null);
-        setShowSettingsModal(false);
-      }, 1500);
-    } catch {
-      setSaveStatus('Errore durante il salvataggio');
-      setTimeout(() => setSaveStatus(null), 3000);
-    }
-  };
 
   const sportsList = SPORTS;
 
@@ -126,7 +90,7 @@ export const View: React.FC = () => {
                   className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white/90 hover:bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-800 transition"
                 >
                   <Sliders className="h-3.5 w-3.5 text-cyan-600" />
-                  <span>Opzioni & Preferenze</span>
+                  <span>{t('settings_open')}</span>
                 </button>
                 <div className="text-[10px] text-slate-500 text-center">
                   13 Discipline con Dirette TV
@@ -187,10 +151,10 @@ export const View: React.FC = () => {
                   type="button"
                   onClick={() => setShowSettingsModal(true)}
                   className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/90 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition"
-                  title="Preferenze e opzioni predefinite"
+                  title={t('settings_title')}
                 >
                   <Sliders className="h-3.5 w-3.5 text-cyan-600" />
-                  <span className="hidden sm:inline">Impostazioni</span>
+                  <span className="hidden sm:inline">{t('settings_short')}</span>
                 </button>
               </div>
             </div>
@@ -285,15 +249,17 @@ export const View: React.FC = () => {
       {showSettingsModal && (
         <SportSettingsModal
             sportsList={sportsList}
-            globalPrefs={globalPrefs}
-            setGlobalPrefs={setGlobalPrefs}
-            saveStatus={saveStatus}
-            setShowSettingsModal={setShowSettingsModal}
-            handleSaveGlobalPrefs={() => void handleSaveGlobalPrefs()}
+            onClose={() => setShowSettingsModal(false)}
           />
       )}
     </div>
   );
 };
+
+export const View: React.FC = () => (
+  <SportPersonProvider>
+    <SportHub />
+  </SportPersonProvider>
+);
 
 export default View;

@@ -27,7 +27,7 @@ mod ui {
     slint::include_modules!();
 }
 
-pub use ui::{AppWindow, MessageRow, ProjectRow};
+pub use ui::{AppWindow, ErrorText, MessageRow, ProjectRow};
 
 #[cfg(test)]
 #[allow(

@@ -56,8 +56,14 @@ class Microphone:
         raw_bytes = pcm16.tobytes()
         clean_bytes, is_gated, level = self.cleaner.clean_frame(raw_bytes, self.media_state)
         self.level = level
-        if not self.muted and not is_gated:
+        if self.muted:
+            return
+        if not is_gated:
             self.on_pcm(clean_bytes)
+        elif self.media_state.is_active:
+            self.on_pcm(bytes(len(raw_bytes)))
+        else:
+            self.on_pcm(raw_bytes)
 
     def _native(self, data, frames, moment, status) -> None:
         self._emit(data[:, 0].copy())

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "NVR Argo: piano e autocalibrazione",
+    "en": "NVR Argo: plan and auto-calibration",
+    "fr": "NVR Argo : plan et autocalibrage",
+    "es": "NVR Argo: plan y autocalibración"
+  },
+  "features": [
+    {
+      "it": "Piano di potenziamento della videosorveglianza e primo crate di autocalibrazione, che sceglie da solo cadenza, modello e provider in base all'hardware.",
+      "en": "Surveillance upgrade plan and the first auto-calibration crate, which picks frame rate, model and provider from the hardware by itself.",
+      "fr": "Plan d'amélioration de la vidéosurveillance et premier crate d'autocalibrage, qui choisit seul cadence, modèle et fournisseur selon le matériel.",
+      "es": "Plan de mejora de la videovigilancia y primer crate de autocalibración, que elige solo cadencia, modelo y proveedor según el hardware."
+    }
+  ],
+  "fixes": []
+}

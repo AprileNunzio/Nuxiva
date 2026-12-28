@@ -1,0 +1,12 @@
+export global ErrorText {
+    pure public function describe(key: string) -> string {
+        if key == "solar.error.label.empty" { return @tr("" => "solar.error.label.empty"); }
+        if key == "solar.error.label.too_long" { return @tr("" => "solar.error.label.too_long"); }
+        if key == "solar.error.label.forbidden_char" { return @tr("" => "solar.error.label.forbidden_char"); }
+        if key == "solar.error.message.empty" { return @tr("" => "solar.error.message.empty"); }
+        if key == "solar.error.message.too_long" { return @tr("" => "solar.error.message.too_long"); }
+        if key == "solar.error.message.nul" { return @tr("" => "solar.error.message.nul"); }
+        if key == "solar.error.project.not_found" { return @tr("" => "solar.error.project.not_found"); }
+        return @tr("" => "solar.error.generic");
+    }
+}

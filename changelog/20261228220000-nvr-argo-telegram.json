@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "NVR Argo: notifiche Telegram",
+    "en": "NVR Argo: Telegram notifications",
+    "fr": "NVR Argo : notifications Telegram",
+    "es": "NVR Argo: notificaciones de Telegram"
+  },
+  "features": [
+    {
+      "it": "L'NVR può inviare su Telegram un messaggio quando riconosce una persona, un veicolo, un animale o un pacco; il token del bot è salvato cifrato nelle impostazioni indipendenti dell'NVR e non viene mai mostrato.",
+      "en": "The NVR can send a Telegram message when it recognizes a person, vehicle, animal or package; the bot token is stored encrypted in the NVR's independent settings and is never shown.",
+      "fr": "Le NVR peut envoyer un message Telegram quand il reconnaît une personne, un véhicule, un animal ou un colis ; le jeton du bot est stocké chiffré dans les réglages indépendants du NVR et n'est jamais affiché.",
+      "es": "El NVR puede enviar un mensaje de Telegram al reconocer una persona, un vehículo, un animal o un paquete; el token del bot se guarda cifrado en los ajustes independientes del NVR y nunca se muestra."
+    }
+  ],
+  "fixes": []
+}

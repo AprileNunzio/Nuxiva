@@ -113,6 +113,10 @@ class Nvr:
         self.ingest.configure(self.settings)
         from agenti.nvr.scribe import get_dispatcher
         self.scribe_task = asyncio.create_task(get_dispatcher().run(lambda: bool(self.settings.get("ai_audio_transcription", True))))
+        from agenti.nvr import argo_live, argo_publish, argo_telegram
+        self.publish_task = asyncio.create_task(argo_publish.run(lambda: self.settings))
+        self.live_task = asyncio.create_task(argo_live.reap_loop())
+        self.telegram_task = asyncio.create_task(argo_telegram.run())
         last_prune = 0.0
         while True:
             try:

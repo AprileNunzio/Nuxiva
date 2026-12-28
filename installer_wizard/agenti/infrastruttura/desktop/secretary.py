@@ -6,7 +6,7 @@ import time
 from config import STATE_DIR, env_get
 from state import store
 
-from agenti.desktop import briefing, context, extra_cards
+from agenti.desktop import briefing, context, extra_cards, interests
 from agenti.desktop.recall import Recall, signature
 from agenti.desktop.news import news
 
@@ -63,6 +63,13 @@ class Secretary:
             self.owner_at = time.time()
         return self.owner_slug
 
+    def owner_feeds(self) -> list[str]:
+        slug = self.owner()
+        if not slug:
+            return []
+        from agenti.people import people
+        return interests.feeds(people.load(slug))
+
     def sighting(self) -> tuple[bool, bool]:
         slug = self.owner()
         mine = [p for p in (store.presence or {}).get("people", []) if p.get("known") and p.get("slug") == slug]
@@ -94,7 +101,7 @@ class Secretary:
                 continue
             if card:
                 out.append((name, card))
-        card = briefing.headlines(await news.headlines(), self.rotation)
+        card = briefing.headlines(await news.headlines(self.owner_feeds()), self.rotation, self.recall.known_lines())
         if card:
             out.append(("news", card))
         card = await self.forecast()
@@ -140,7 +147,7 @@ class Secretary:
         for name, (wid, data, priority) in cards:
             if name in self.chosen:
                 desk.show(wid, data, key=PREFIX + name, ttl=TTL, priority=priority)
-                lines = data.get("lines") if name == "important" and isinstance(data, dict) else None
+                lines = data.get("lines") if name in ("important", "news") and isinstance(data, dict) else None
                 self.pending[name] = (signature(wid, data, True), lines)
         self.refreshed = now
 

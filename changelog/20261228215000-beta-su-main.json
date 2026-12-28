@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "NVR Argo, voce, avvisi di attacco, notizie, sport per persona e rilevamento GPU",
+    "en": "NVR Argo, voice, attack alerts, news, per-person sports and GPU detection",
+    "fr": "NVR Argo, voix, alertes d'attaque, actualités, sports par personne et détection GPU",
+    "es": "NVR Argo, voz, avisos de ataque, noticias, deportes por persona y detección de GPU"
+  },
+  "features": [
+    {
+      "it": "NVR Argo con diretta, notifiche Telegram, ricerca degli eventi e pannello web; ascolto continuo con riconoscimento vocale su CPU o GPU e microfono scelto in automatico.",
+      "en": "NVR Argo with live view, Telegram notifications, event search and web panel; continuous listening with speech recognition on CPU or GPU and automatic microphone choice.",
+      "fr": "NVR Argo avec direct, notifications Telegram, recherche d'événements et panneau web ; écoute continue avec reconnaissance vocale sur CPU ou GPU et micro choisi automatiquement.",
+      "es": "NVR Argo con directo, notificaciones de Telegram, búsqueda de eventos y panel web; escucha continua con reconocimiento de voz en CPU o GPU y micrófono elegido automáticamente."
+    },
+    {
+      "it": "Avvisi di attacco confermabili, notizie secondo gli interessi, preferenze sportive per persona e riconoscimento della scheda video anche senza driver.",
+      "en": "Confirmable attack alerts, news by interests, per-person sports preferences and graphics card detection even without drivers.",
+      "fr": "Alertes d'attaque confirmables, actualités selon les intérêts, préférences sportives par personne et détection de la carte graphique même sans pilote.",
+      "es": "Avisos de ataque confirmables, noticias según los intereses, preferencias deportivas por persona y detección de la tarjeta gráfica incluso sin controladores."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Il salvataggio del nome di una persona non dà più errore 503 se la visione non è raggiungibile.",
+      "en": "Saving a person's name no longer fails with a 503 error when vision is unreachable.",
+      "fr": "L'enregistrement du nom d'une personne n'échoue plus avec une erreur 503 si la vision est injoignable.",
+      "es": "Guardar el nombre de una persona ya no falla con error 503 si la visión no está disponible."
+    }
+  ]
+}

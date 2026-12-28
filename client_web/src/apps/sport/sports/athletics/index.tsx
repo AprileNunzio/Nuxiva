@@ -1,6 +1,7 @@
 import { createSportModule } from '../genericSportModule';
 
 export const AthleticsModule = createSportModule({
+  sportId: 'athletics',
   sportName: 'Atletica & Nuoto',
   sportIcon: '🏊',
   defaultTvChannel: 'Rai Sport HD',

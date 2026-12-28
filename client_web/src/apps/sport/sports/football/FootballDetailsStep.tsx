@@ -3,7 +3,7 @@ import { Star } from 'lucide-react';
 import { FootballState } from './useFootballModule';
 
 export const FootballDetailsStep: React.FC<{ readonly s: FootballState }> = ({ s }) => {
-  const { favoriteTeams, teams, toggleFavorite } = s;
+  const { teams, toggleFavorite, isFavorite } = s;
   return (
     <div className="flex flex-col gap-4">
       <div className="rounded-2xl border border-slate-200 bg-white/90 p-4 shadow-sm">
@@ -15,7 +15,7 @@ export const FootballDetailsStep: React.FC<{ readonly s: FootballState }> = ({ s
 
       <div className="grid grid-cols-1 cq-sm:grid-cols-2 cq-lg:grid-cols-3 gap-3">
         {teams.map((t) => {
-          const isFav = favoriteTeams.includes(t.name);
+          const isFav = isFavorite(t);
           return (
             <div
               key={t.id || t.name}
@@ -32,7 +32,7 @@ export const FootballDetailsStep: React.FC<{ readonly s: FootballState }> = ({ s
               </div>
               <button
                 type="button"
-                onClick={() => toggleFavorite(t.name)}
+                onClick={() => toggleFavorite(t)}
                 className={`rounded-xl p-2 transition ${
                   isFav ? 'text-amber-600 bg-amber-500/10' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
                 }`}

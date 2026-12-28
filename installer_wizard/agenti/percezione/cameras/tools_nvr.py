@@ -1,4 +1,5 @@
 import asyncio
+import time
 from functools import partial
 
 from agenti.agent.registry import tool
@@ -9,6 +10,7 @@ from agenti.cameras.ptz import ptz
 from agenti.cameras import cameras as cameras_module
 from agenti.cameras.cameras import cameras
 from agenti.agent.tools_cameras import pick
+from agenti.nvr import argo
 
 nvr = partial(tool, agent="cameras")
 
@@ -283,3 +285,14 @@ async def camera_diary(question: str = "", name: str = "", hours: float = 24) ->
         return "nessuna annotazione trovata nel diario delle telecamere"
     import time
     return "\n".join(f"- {time.strftime('%d/%m %H:%M', time.localtime(r['at']))} {r['camera']}: {r['text']}" for r in rows)
+
+
+@nvr("nvr_cerca_eventi", "cerca negli eventi registrati dall'NVR con una frase come «persona ieri» o «auto oggi»; restituisce solo etichetta, telecamera e orario, mai immagini", {"query": "frase di ricerca", "limit": "quanti risultati al massimo (1-50)"})
+async def nvr_cerca_eventi(query: str = "", limit: int = 10) -> str:
+    try:
+        hits = await asyncio.to_thread(argo.search, query, max(1, min(50, int(limit))), 0)
+    except (argo.ArgoError, ValueError) as exc:
+        return f"ricerca non riuscita: {getattr(exc, 'code', 'nvr.search.invalid')}"
+    if not hits:
+        return "nessun evento trovato"
+    return "\n".join(f"- {h['event']['label']} su {h['event']['camera']} alle {time.strftime('%d/%m %H:%M', time.localtime(h['event']['start_ms'] / 1000))}" for h in hits)

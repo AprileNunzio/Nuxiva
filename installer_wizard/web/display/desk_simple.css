@@ -18,3 +18,7 @@
 @container wg (min-width: 480px) { .ws-title { font-size: calc(var(--wg-fs-micro) * 1.1); } .ws-say { font-size: calc(var(--wg-fs-value) * 1.15); } }
 @media (forced-colors: active) { .ws-say { color: CanvasText; text-shadow: none !important; } }
 .widget.fullscreen > .ws, .widget.takeover > .ws { display: none; }
+.ws-ack { flex: none; min-height: 44px; min-width: 44px; padding: 0 16px; border: 1px solid rgba(var(--tone), 0.7); border-radius: 999px; background: rgba(var(--tone), 0.16); color: #f6fcff; font: 500 var(--wg-fs-body)/1 var(--mono); cursor: pointer; touch-action: manipulation; }
+.ws-ack:hover { background: rgba(var(--tone), 0.3); }
+.ws-ack:focus-visible { outline: 2px solid rgb(var(--tone)); outline-offset: 2px; }
+@container wg (max-width: 320px) { .widget.simple > .ws { flex-wrap: wrap; } .ws-ack { width: 100%; } }

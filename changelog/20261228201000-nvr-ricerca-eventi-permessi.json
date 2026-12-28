@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "NVR Argo: la ricerca negli eventi ha un livello di rischio esplicito",
+    "en": "NVR Argo: event search has an explicit risk level",
+    "fr": "NVR Argo : la recherche d'événements a un niveau de risque explicite",
+    "es": "NVR Argo: la búsqueda de eventos tiene un nivel de riesgo explícito"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Lo strumento che cerca negli eventi dell'NVR ora richiede il riconoscimento della persona, come le altre funzioni sui dati personali.",
+      "en": "The tool that searches NVR events now requires recognising the person, like other features touching personal data.",
+      "fr": "L'outil qui recherche dans les événements du NVR exige désormais la reconnaissance de la personne, comme les autres fonctions touchant aux données personnelles.",
+      "es": "La herramienta que busca en los eventos del NVR ahora exige reconocer a la persona, como otras funciones con datos personales."
+    }
+  ]
+}

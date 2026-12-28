@@ -1,22 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { SportStep } from '../../types';
-import { fetchSportsOverview, saveSportPrefs } from '../../api';
+import { usePersonPicks } from '../../person/usePersonPicks';
 import { HockeyModuleProps, HockeyTeamStanding, HockeyMatch } from './model';
 
 export function useHockeyModule({ onOpenTvChannel }: HockeyModuleProps) {
   const [currentStep, setCurrentStep] = useState<SportStep>('competition');
   const [selectedLeague, setSelectedLeague] = useState<string>('nhl');
   const [selectedDivision, setSelectedDivision] = useState<string>('Atlantic');
-  const [favoriteTeams, setFavoriteTeams] = useState<string[]>([
-    'New York Rangers',
-    'Boston Bruins',
-    'Edmonton Oilers',
-    'HC Bolzano',
-  ]);
-  const [voiceAlerts, setVoiceAlerts] = useState<boolean>(true);
-  const [goalHornAlerts, setGoalHornAlerts] = useState<boolean>(true);
-  const [preferredTvChannel, setPreferredTvChannel] = useState<string>('Sky Sport Arena');
-  const [saveSuccess, setSaveSuccess] = useState<boolean>(false);
+  const { picks, toggle, tvChannel, setTvChannel, voice, setVoice, goalAlerts, setGoalAlerts } = usePersonPicks('hockey');
 
   const leagues = [
     { code: 'nhl', name: 'NHL (National Hockey League)', flag: '🇺🇸 🇨🇦', count: 32, desc: 'Il campionato di hockey su ghiaccio più prestigioso al mondo' },
@@ -141,45 +132,6 @@ export function useHockeyModule({ onOpenTvChannel }: HockeyModuleProps) {
     { rank: 8, name: 'San Jose Sharks', abbr: 'SJS', division: 'Pacific', gp: 12, w: 3, l: 7, otl: 2, pts: 8, gf: 29, ga: 45, diff: -16 },
   ];
 
-  useEffect(() => {
-    fetchSportsOverview()
-      .then((res) => {
-        const hPrefs = res?.prefs?.household;
-        if (hPrefs) {
-          if (Array.isArray(hPrefs.favorite_teams) && hPrefs.favorite_teams.length > 0) {
-            setFavoriteTeams(hPrefs.favorite_teams);
-          }
-          if (typeof hPrefs.voice_alerts === 'boolean') setVoiceAlerts(hPrefs.voice_alerts);
-          if (hPrefs.preferred_tv_channel) setPreferredTvChannel(hPrefs.preferred_tv_channel);
-        }
-      })
-      .catch(() => {});
-  }, []);
-
-  const handleSavePreferences = async (newFavs: string[]) => {
-    try {
-      await saveSportPrefs('household', {
-        default_sport: 'hockey',
-        favorite_teams: newFavs,
-        voice_alerts: voiceAlerts,
-        notify_goals: goalHornAlerts,
-        preferred_tv_channel: preferredTvChannel,
-      });
-      setSaveSuccess(true);
-      setTimeout(() => setSaveSuccess(false), 3000);
-    } catch (err) {
-      console.error('Errore salvataggio hockey:', err);
-    }
-  };
-
-  const toggleFavorite = (teamName: string) => {
-    const updated = favoriteTeams.includes(teamName)
-      ? favoriteTeams.filter((t) => t !== teamName)
-      : [...favoriteTeams, teamName];
-    setFavoriteTeams(updated);
-    void handleSavePreferences(updated);
-  };
-
   const filteredStandings = nhlStandings.filter((s) => s.division === selectedDivision);
 
   return {
@@ -190,21 +142,17 @@ export function useHockeyModule({ onOpenTvChannel }: HockeyModuleProps) {
     setSelectedLeague,
     selectedDivision,
     setSelectedDivision,
-    favoriteTeams,
-    setFavoriteTeams,
-    voiceAlerts,
-    setVoiceAlerts,
-    goalHornAlerts,
-    setGoalHornAlerts,
-    preferredTvChannel,
-    setPreferredTvChannel,
-    saveSuccess,
-    setSaveSuccess,
+    favoriteTeams: picks,
+    voiceAlerts: voice,
+    setVoiceAlerts: setVoice,
+    goalHornAlerts: goalAlerts,
+    setGoalHornAlerts: setGoalAlerts,
+    preferredTvChannel: tvChannel,
+    setPreferredTvChannel: setTvChannel,
     leagues,
     matches,
     nhlStandings,
-    handleSavePreferences,
-    toggleFavorite,
+    toggleFavorite: toggle,
     filteredStandings,
   };
 }

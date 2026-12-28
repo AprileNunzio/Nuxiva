@@ -77,12 +77,14 @@ export const MetricCards: React.FC<{ readonly summary: NodeTasksSummary }> = ({ 
             </span>
             <div className="min-w-0">
               <strong className="text-xs font-bold uppercase tracking-wider text-slate-300 truncate block">
-                {summary.gpu ? summary.gpu.name : t('gpu_not_detected')}
+                {summary.gpu ? summary.gpu.name : summary.gpu_hint ? summary.gpu_hint.name : t('gpu_not_detected')}
               </strong>
               <span className="block text-[11px] font-mono text-slate-400">
                 {summary.gpu
                   ? `${Math.round(summary.gpu.memory_used_mb)} MB / ${Math.round(summary.gpu.memory_total_mb)} MB`
-                  : t('gpu_integrated_cpu')}
+                  : summary.gpu_hint
+                    ? t('gpu_driver_missing')
+                    : t('gpu_integrated_cpu')}
               </span>
             </div>
           </div>

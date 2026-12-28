@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Salvataggio persona anche con visione ferma",
+    "en": "Saving a person even when vision is down",
+    "fr": "Enregistrement d'une personne même sans vision",
+    "es": "Guardar una persona aunque la visión esté caída"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Modificare il nome di una persona non fallisce più con errore 503 se il servizio di visione non è raggiungibile: il salvataggio riesce e la visione si allinea appena torna disponibile.",
+      "en": "Renaming a person no longer fails with a 503 error when the vision service is unreachable: the change is saved and vision catches up once it is back.",
+      "fr": "Renommer une personne n'échoue plus avec une erreur 503 quand le service de vision est injoignable : la modification est enregistrée et la vision se met à jour à son retour.",
+      "es": "Renombrar a una persona ya no falla con un error 503 si el servicio de visión no es accesible: el cambio se guarda y la visión se actualiza cuando vuelve."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[package]
+name = "nuxiva-nvr-event"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+nuxiva-nvr-track = { path = "../nvr-track" }
+nuxiva-nvr-infer = { path = "../nvr-infer" }

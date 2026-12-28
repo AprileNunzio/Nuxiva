@@ -13,6 +13,7 @@
   "cores_logical": "core",
   "gpu_not_detected": "GPU Dedicata non rilevata",
   "gpu_integrated_cpu": "Rendering tramite CPU / Grafica integrata",
+  "gpu_driver_missing": "GPU presente, driver mancante o non adatto",
   "gpu_software_render": "Rendering CPU",
   "mesh_workload_capabilities_title": "Distribuzione Carichi e Capacità Mesh del Nodo",
   "mesh_workload_capabilities_desc": "Abilita o disabilita componenti neurali e computazionali in base alla potenza di questa macchina.",

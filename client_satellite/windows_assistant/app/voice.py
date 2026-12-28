@@ -32,10 +32,12 @@ class Voice:
         self.speaker = Speaker()
         self.has_server = bool(cfg.get("server") and cfg.get("token"))
         self.ear = EarStream(client, self.on_event, self.on_link, on_security)
-        tier = profile.recommend(profile.detect())
-        engine = stt.pick_engine(cfg.get("stt_model") or tier.stt_model, str(paths.DATA_DIR / "models"), tier.gpu,
-                                 i18n_language())
-        self.local_ear = LocalEar(engine, lambda: [agent_name.clean(cfg.get("agent_name")), "nuxiva"], self.on_event)
+        hardware = profile.detect()
+        model, gpu = profile.stt_choice(hardware, profile.recommend(hardware))
+        names = lambda: [agent_name.clean(cfg.get("agent_name")), "nuxiva"]
+        engine = stt.pick_engine(cfg.get("stt_model") or model, str(paths.DATA_DIR / "models"), gpu,
+                                 cfg.get("stt_language") or i18n_language(), names)
+        self.local_ear = LocalEar(engine, names, self.on_event)
         self.local_tts = SapiSpeech()
         self.server_down_until = 0.0
         self.mic = Microphone(self._audio, cfg.get("mic_device"))

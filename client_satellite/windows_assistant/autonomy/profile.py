@@ -32,6 +32,7 @@ class Tier:
     gpu: bool
 
 
+GPU_STT_MIN_VRAM_GB = 5.0
 TIERS = (
     Tier("workstation", "large-v3", ("qwen3:32b", "llama3.3:70b", "qwen3:14b"), True),
     Tier("performance", "medium", ("qwen3:14b", "qwen3:8b"), True),
@@ -134,6 +135,14 @@ def recommend(hardware: Hardware) -> Tier:
     if hardware.ram_gb >= 8 and hardware.cores >= 4:
         return TIERS[3]
     return TIERS[4]
+
+
+def stt_choice(hardware: Hardware, tier: Tier) -> tuple[str, bool]:
+    if hardware.vram_gb >= GPU_STT_MIN_VRAM_GB:
+        return "large-v3-turbo", True
+    if hardware.ram_gb >= 16 and hardware.cores >= 8:
+        return "large-v3-turbo", False
+    return tier.stt_model, tier.gpu
 
 
 def pick_model(tier: Tier, installed: list[str], preferred: str = "") -> str:

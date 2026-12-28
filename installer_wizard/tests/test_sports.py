@@ -97,12 +97,41 @@ class PrefsTest(unittest.TestCase):
 
     def test_store_followed_and_corrupt_file(self):
         with tempfile.TemporaryDirectory() as root:
-            path = Path(root) / "sports.json"
-            store = SportsPrefs(path)
+            path, key = Path(root) / "sports.sealed", Path(root) / "sports.key"
+            store = SportsPrefs(path, key)
             store.put("mario", {"teams": [{"league": "ita.1", "id": "114", "name": "Napoli"}], "f1": True})
-            self.assertEqual(SportsPrefs(path).followed_teams()[("ita.1", "114")]["fans"], ["mario"])
-            path.write_text("{broken", encoding="utf-8")
-            self.assertEqual(SportsPrefs(path).everyone(), {})
+            self.assertEqual(SportsPrefs(path, key).followed_teams()[("ita.1", "114")]["fans"], ["mario"])
+            self.assertNotIn(b"Napoli", path.read_bytes())
+            path.write_bytes(b"broken")
+            self.assertEqual(SportsPrefs(path, key).everyone(), {})
+            self.assertTrue(path.with_suffix(".corrotto").exists())
+
+    def test_people_are_isolated(self):
+        with tempfile.TemporaryDirectory() as root:
+            store = SportsPrefs(Path(root) / "s.sealed", Path(root) / "k")
+            napoli = {"league": "ita.1", "id": "114", "name": "Napoli"}
+            inter = {"league": "ita.1", "id": "110", "name": "Inter"}
+            store.put("mario", {"teams": [napoli], "tv": {"football": "DAZN 1 HD"}, "picks": {"hockey": ["Bruins", "Bruins"]}})
+            store.put("lucia", {"teams": [inter]})
+            self.assertEqual([t["id"] for t in store.get("mario")["teams"]], ["114"])
+            self.assertEqual([t["id"] for t in store.get("lucia")["teams"]], ["110"])
+            self.assertEqual(store.get("mario")["picks"], {"hockey": ["Bruins"]})
+            self.assertEqual(store.get("lucia")["tv"], {})
+            self.assertTrue(store.forget("mario"))
+            self.assertEqual(store.get("mario")["teams"], [])
+            self.assertEqual([t["id"] for t in SportsPrefs(Path(root) / "s.sealed", Path(root) / "k").get("lucia")["teams"]], ["110"])
+
+    def test_legacy_plaintext_is_migrated_and_removed(self):
+        with tempfile.TemporaryDirectory() as root:
+            legacy = Path(root) / "sports.json"
+            legacy.write_text('{"household": {"teams": [{"league": "ita.1", "id": "114", "name": "Napoli"}]}, "mario": {"f1": true}, "../x": {}}', encoding="utf-8")
+            path, key = Path(root) / "sports.sealed", Path(root) / "k"
+            store = SportsPrefs(path, key, legacy)
+            self.assertEqual(store.get("_casa")["teams"][0]["id"], "114")
+            self.assertTrue(store.get("mario")["f1"])
+            self.assertFalse(legacy.exists())
+            self.assertNotIn(b"Napoli", path.read_bytes())
+            self.assertEqual(SportsPrefs(path, key).get("_casa")["teams"][0]["id"], "114")
 
 
 class VoiceTest(unittest.TestCase):

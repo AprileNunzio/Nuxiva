@@ -38,11 +38,28 @@ export component Sidebar inherits Rectangle {
                 }
             }
         }
-        name-input := TextInput {
-            color: #e6e9ef;
-            single-line: true;
-            accessible-role: text-input;
-            accessible-label: @tr("" => "solar.sidebar.new_project");
+        Rectangle {
+            height: 34px;
+            border-radius: 6px;
+            background: #1c222b;
+            name-input := TextInput {
+                x: 10px;
+                width: parent.width - 20px;
+                color: #e6e9ef;
+                single-line: true;
+                accessible-role: text-input;
+                accessible-label: @tr("" => "solar.sidebar.new_project");
+                accepted => {
+                    root.create(self.text);
+                    self.text = "";
+                }
+            }
+            if name-input.text == "": Text {
+                x: 10px;
+                text: @tr("" => "solar.sidebar.new_project");
+                color: #6b7585;
+                vertical-alignment: center;
+            }
         }
         Rectangle {
             height: 34px;

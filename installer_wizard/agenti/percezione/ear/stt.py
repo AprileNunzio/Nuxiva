@@ -22,6 +22,7 @@ if BACKEND not in sys.path:
 
 import acoustic
 import langpick
+import stt_device
 from learner import learner
 from words import WordFixer
 try:
@@ -90,9 +91,9 @@ FALLBACK = "base" if MODEL_SIZE not in ("base", "tiny") else "tiny"
 
 started = time.time()
 if WhisperModel is not None:
-    model = WhisperModel(MODEL_SIZE, device="cpu", compute_type="int8", cpu_threads=THREADS, download_root=MODEL_DIR)
-    wake_model = model if WAKE_MODEL == MODEL_SIZE else WhisperModel(
-        WAKE_MODEL, device="cpu", compute_type="int8", cpu_threads=max(2, THREADS // 2), download_root=MODEL_DIR)
+    model = stt_device.build(WhisperModel, MODEL_SIZE, THREADS, MODEL_DIR)
+    wake_model = model if WAKE_MODEL == MODEL_SIZE else stt_device.build(
+        WhisperModel, WAKE_MODEL, max(2, THREADS // 2), MODEL_DIR)
     VAD = VadOptions(threshold=0.5, min_speech_duration_ms=250, min_silence_duration_ms=300)
     log.info("Modelli pronti in %.1fs: comandi=%s, attivazione=%s (%d thread)",
              time.time() - started, MODEL_SIZE, WAKE_MODEL, THREADS)
@@ -162,8 +163,8 @@ def _adapt(seconds: float, audio_seconds: float) -> None:
     if len(SPEED) == SPEED.maxlen and sum(SPEED) / len(SPEED) > SLOW_RTF:
         log.warning("Trascrizione lenta su questo hardware (%.1fx il tempo reale): passo al modello %s",
                     sum(SPEED) / len(SPEED), FALLBACK)
-        ACTIVE.update(model=wake_model if WAKE_MODEL == FALLBACK else WhisperModel(
-            FALLBACK, device="cpu", compute_type="int8", cpu_threads=THREADS, download_root=MODEL_DIR), name=FALLBACK)
+        ACTIVE.update(model=wake_model if WAKE_MODEL == FALLBACK else stt_device.build(
+            WhisperModel, FALLBACK, THREADS, MODEL_DIR), name=FALLBACK)
 
 
 def transcribe(audio: np.ndarray, fast: bool = False, detect: bool = False, stages: dict | None = None) -> tuple[str, str]:
@@ -250,8 +251,7 @@ def review_model(name: str):
     if name in ("", "same", ACTIVE["name"]):
         return ACTIVE["model"]
     if name not in REVIEW_MODELS:
-        REVIEW_MODELS[name] = WhisperModel(name, device="cpu", compute_type="int8", cpu_threads=max(2, THREADS // 2),
-                                           download_root=MODEL_DIR)
+        REVIEW_MODELS[name] = stt_device.build(WhisperModel, name, max(2, THREADS // 2), MODEL_DIR)
     return REVIEW_MODELS[name]
 
 

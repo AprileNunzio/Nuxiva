@@ -1,5 +1,15 @@
 [
   {
+    "key": "NUXIVA_EAR_MIC_SOURCE",
+    "label": "Microfono preferito (auto = sceglie Nuxiva; altrimenti il nome della sorgente audio)",
+    "type": "text",
+    "default": "auto",
+    "apply": [
+      "ear"
+    ],
+    "help": "Con «auto» Nuxiva preferisce un microfono USB o Bluetooth dedicato rispetto a una webcam o alla scheda interna. Su ogni nodo puoi indicare quello che preferisci."
+  },
+  {
     "key": "NUXIVA_EAR_MAX_GAIN",
     "label": "Amplificazione massima per sentire da lontano (2 - 80)",
     "type": "number",

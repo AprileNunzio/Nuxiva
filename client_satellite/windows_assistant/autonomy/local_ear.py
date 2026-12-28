@@ -3,6 +3,7 @@ import queue
 import threading
 
 from autonomy.far_field import condition_far_field
+from autonomy.phantoms import is_phantom
 from autonomy.segmenter import Segmenter
 from autonomy.wake import WakeGate
 
@@ -64,6 +65,10 @@ class LocalEar:
             self._route(text, lang)
 
     def _route(self, text: str, lang: str) -> None:
+        if is_phantom(text):
+            self.listening = False
+            self.on_event({"type": "state", "state": "idle", "origin": True})
+            return
         directed = self.gate.process(text)
         forced, self.listening = self.listening, False
         if directed is None and not forced:

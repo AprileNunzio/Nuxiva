@@ -13,6 +13,7 @@
   "cores_logical": "cœurs",
   "gpu_not_detected": "GPU Dédié non détecté",
   "gpu_integrated_cpu": "Rendu logiciel CPU / Graphiques integrés",
+  "gpu_driver_missing": "GPU présent, pilote manquant ou inadapté",
   "gpu_software_render": "Rendu CPU",
   "mesh_workload_capabilities_title": "Distribution des Charges et Capacités Mesh du Nœud",
   "mesh_workload_capabilities_desc": "Activez ou désactivez les composants neuronaux selon les performances de cette machine.",

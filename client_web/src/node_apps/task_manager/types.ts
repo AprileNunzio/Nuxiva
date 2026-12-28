@@ -31,6 +31,12 @@ export interface GpuStats {
   readonly temperature_c: number;
 }
 
+export interface GpuHint {
+  readonly name: string;
+  readonly state: string;
+  readonly driver: string;
+}
+
 export interface NodeCapabilities {
   readonly voice_studio: boolean;
   readonly brain_llm: boolean;
@@ -42,6 +48,7 @@ export interface NodeTasksSummary {
   readonly cpu: CpuStats;
   readonly ram: RamStats;
   readonly gpu: GpuStats | null;
+  readonly gpu_hint?: GpuHint | null;
   readonly processes: readonly SystemProcess[];
   readonly capabilities: NodeCapabilities;
 }

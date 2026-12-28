@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "NVR Argo: pulizia del modulo di pubblicazione",
+    "en": "NVR Argo: publishing module cleanup",
+    "fr": "NVR Argo : nettoyage du module de publication",
+    "es": "NVR Argo: limpieza del módulo de publicación"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Rimosso codice inutilizzato dal modulo che pubblica gli eventi dell'NVR, per mantenere i controlli di qualità verdi.",
+      "en": "Removed unused code from the module that publishes NVR events, keeping quality checks green.",
+      "fr": "Code inutilisé retiré du module qui publie les événements du NVR, pour garder les contrôles de qualité au vert.",
+      "es": "Se eliminó código sin usar del módulo que publica los eventos del NVR para mantener verdes los controles de calidad."
+    }
+  ]
+}

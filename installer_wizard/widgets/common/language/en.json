@@ -9,6 +9,9 @@
     "live": "Live",
     "empty_widget": "No data available",
     "meta_stale": "stale data, updated {{when}}",
-    "meta_source": "source: {{name}}"
+    "meta_source": "source: {{name}}",
+    "ack_button": "Got it",
+    "ack_done": "Okay, confirmed: I won't show it again unless something changes.",
+    "ack_phrases": "got it|understood|i confirm|confirmed|acknowledged|i saw it"
   }
 }

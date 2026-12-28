@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Sport: preferenze collegate a ogni persona",
+    "en": "Sport: preferences linked to each person",
+    "fr": "Sport : préférences liées à chaque personne",
+    "es": "Deporte: preferencias vinculadas a cada persona"
+  },
+  "features": [
+    {
+      "it": "Squadre, piloti, canale TV e avvisi dello sport sono ora associati a una persona del gestore identità (o a tutta la casa) e si cambiano dal selettore in cima a ogni sport; i dati sono salvati cifrati e quelli esistenti vengono migrati in automatico.",
+      "en": "Teams, drivers, TV channel and alerts for each sport are now tied to a person from the identity manager (or to the whole household) and can be switched from the selector at the top of each sport; data is stored encrypted and existing data is migrated automatically.",
+      "fr": "Équipes, pilotes, chaîne TV et alertes de chaque sport sont désormais liés à une personne du gestionnaire d'identité (ou à toute la maison) et se changent depuis le sélecteur en haut de chaque sport ; les données sont chiffrées et les données existantes sont migrées automatiquement.",
+      "es": "Equipos, pilotos, canal de TV y avisos de cada deporte quedan vinculados a una persona del gestor de identidad (o a toda la casa) y se cambian desde el selector en la parte superior de cada deporte; los datos se guardan cifrados y los existentes se migran automáticamente."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Nel calcio, scegliendo una sola squadra non ne compaiono più altre selezionate al ritorno: le scelte ora vengono davvero salvate e non si mescolano più con squadre predefinite.",
+      "en": "In football, choosing a single team no longer shows other teams selected when you come back: choices are now actually saved and no longer mix with preset teams.",
+      "fr": "Au football, choisir une seule équipe n'affiche plus d'autres équipes sélectionnées au retour : les choix sont désormais réellement enregistrés et ne se mélangent plus aux équipes prédéfinies.",
+      "es": "En fútbol, al elegir un solo equipo ya no aparecen otros seleccionados al volver: las elecciones ahora se guardan de verdad y ya no se mezclan con equipos predefinidos."
+    }
+  ]
+}

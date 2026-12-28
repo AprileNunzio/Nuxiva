@@ -1,6 +1,7 @@
 import { createSportModule } from '../genericSportModule';
 
 export const BaseballModule = createSportModule({
+  sportId: 'baseball',
   sportName: 'Baseball (MLB)',
   sportIcon: '⚾',
   defaultTvChannel: 'Sky Sport Max HD',

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "NVR Argo: riconoscimento con IA, ricerca e pannello",
+    "en": "NVR Argo: AI recognition, search and panel",
+    "fr": "NVR Argo : reconnaissance par IA, recherche et panneau",
+    "es": "NVR Argo: reconocimiento con IA, búsqueda y panel"
+  },
+  "features": [
+    {
+      "it": "L'NVR riconosce persone, veicoli, animali e pacchi con un modello a licenza permissiva eseguito in locale, scelto e dosato in automatico in base all'hardware; senza modello usa il solo movimento.",
+      "en": "The NVR recognizes people, vehicles, animals and packages with a permissively licensed model running locally, chosen and tuned automatically for the hardware; without a model it uses motion only.",
+      "fr": "Le NVR reconnaît personnes, véhicules, animaux et colis avec un modèle sous licence permissive exécuté en local, choisi et réglé automatiquement selon le matériel ; sans modèle il utilise le seul mouvement.",
+      "es": "El NVR reconoce personas, vehículos, animales y paquetes con un modelo de licencia permisiva ejecutado en local, elegido y ajustado automáticamente según el hardware; sin modelo usa solo el movimiento."
+    },
+    {
+      "it": "Nuove rotte per eventi e ricerca in italiano, pubblicazione eventi su MQTT con scoperta Home Assistant, strumento nvr_cerca_eventi per gli agenti e nuovo pannello NVR Argo con impostazioni indipendenti e stato della calibrazione.",
+      "en": "New routes for events and Italian-language search, event publishing over MQTT with Home Assistant discovery, nvr_cerca_eventi tool for agents and a new NVR Argo panel with independent settings and calibration status.",
+      "fr": "Nouvelles routes pour les événements et la recherche en italien, publication des événements sur MQTT avec découverte Home Assistant, outil nvr_cerca_eventi pour les agents et nouveau panneau NVR Argo avec réglages indépendants et état de l'étalonnage.",
+      "es": "Nuevas rutas para eventos y búsqueda en italiano, publicación de eventos en MQTT con descubrimiento de Home Assistant, herramienta nvr_cerca_eventi para los agentes y nuevo panel NVR Argo con ajustes independientes y estado de la calibración."
+    },
+    {
+      "it": "Diretta nel pannello NVR Argo: flusso HLS a bassa latenza avviato solo quando serve, con limite di telecamere contemporanee e chiusura automatica.",
+      "en": "Live view in the NVR Argo panel: low-latency HLS stream started only on demand, with a limit on simultaneous cameras and automatic shutdown.",
+      "fr": "Direct dans le panneau NVR Argo : flux HLS à faible latence lancé seulement à la demande, avec limite de caméras simultanées et arrêt automatique.",
+      "es": "Directo en el panel NVR Argo: flujo HLS de baja latencia iniciado solo bajo demanda, con límite de cámaras simultáneas y cierre automático."
+    }
+  ],
+  "fixes": []
+}
