@@ -1,0 +1,1 @@
+import"./useResource-B3F8pJH1.js";
