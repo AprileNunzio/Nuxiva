@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Pilot sempre visibile e spiegato",
+    "en": "Pilot always visible and explained",
+    "fr": "Pilot toujours visible et expliqué",
+    "es": "Pilot siempre visible y explicado"
+  },
+  "features": [
+    {
+      "it": "Il pannello Pilot ora spiega a cosa serve: usa le app al posto tuo con budget di azioni, dati personali oscurati e STOP immediato.",
+      "en": "The Pilot panel now explains its purpose: it uses apps for you with an action budget, hidden personal data and an immediate STOP.",
+      "fr": "Le panneau Pilot explique désormais son rôle : il utilise les applications à votre place avec un budget d'actions, des données personnelles masquées et un STOP immédiat.",
+      "es": "El panel de Pilot ahora explica para qué sirve: usa las apps por ti con presupuesto de acciones, datos personales ocultos y un STOP inmediato."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Il pulsante Pilot Pronto non finisce più sotto la barra delle applicazioni e resta visibile su telefono e computer.",
+      "en": "The Pilot Ready button no longer ends up under the taskbar and stays visible on phones and computers.",
+      "fr": "Le bouton Pilot Prêt ne passe plus sous la barre des tâches et reste visible sur téléphone et ordinateur.",
+      "es": "El botón Pilot Listo ya no queda bajo la barra de tareas y se ve en móviles y ordenadores."
+    }
+  ]
+}

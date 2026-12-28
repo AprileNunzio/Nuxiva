@@ -1,8 +1,11 @@
 .pilot-hud-root {
   position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 60;
+  --pilot-taskbar-clearance: calc(3.9rem + 0.75rem + env(safe-area-inset-bottom, 0px));
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: var(--pilot-taskbar-clearance);
+  z-index: 200003;
+  max-height: calc(100dvh - var(--pilot-taskbar-clearance) - 0.75rem);
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -103,6 +106,13 @@
   color: #f8fafc;
 }
 
+.pilot-purpose {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #cbd5e1;
+}
+
 .pilot-hint {
   margin: 0;
   font-size: 0.75rem;
@@ -123,7 +133,6 @@
   .pilot-hud-root {
     left: 0.75rem;
     right: 0.75rem;
-    bottom: 0.75rem;
     align-items: stretch;
     max-width: none;
   }

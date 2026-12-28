@@ -14,5 +14,10 @@
   "pilot.input.placeholder": "Elemento UI obiettivo...",
   "pilot.execute.button": "Esegui",
   "pilot.pair.button": "Genera Ticket QR Edge",
-  "pilot.kill.hint": "Premi Esc due volte in qualsiasi momento per fermare il Pilot."
+  "pilot.kill.hint": "Premi Esc due volte in qualsiasi momento per fermare il Pilot.",
+  "pilot.orb.hint": "Apri il pannello di controllo di Pilot",
+  "pilot.panel.purpose": "Pilot è l'assistente che usa le app al posto tuo: trova un elemento dell'interfaccia e lo esegue. Ogni azione ha un budget, i dati personali vengono oscurati e STOP lo ferma subito.",
+  "pilot.metrics.budget_hint": "Azioni ancora consentite a Pilot",
+  "pilot.metrics.redacted_hint": "Dati personali nascosti prima dell'invio",
+  "pilot.pair.hint": "Collega un dispositivo edge con un codice QR monouso"
 }

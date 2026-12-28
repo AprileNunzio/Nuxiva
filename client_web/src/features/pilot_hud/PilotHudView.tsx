@@ -29,6 +29,7 @@ export const PilotHudView: React.FC = () => {
           className={`pilot-orb-btn ${isActive ? 'pilot-orb-active' : ''}`}
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
+          title={t('pilot.orb.hint')}
         >
           <Sparkles className="pilot-icon" aria-hidden="true" />
           <span className="pilot-orb-label">{t(statusKey)}</span>
@@ -59,12 +60,14 @@ export const PilotHudView: React.FC = () => {
             </span>
           </header>
 
+          <p className="pilot-purpose">{t('pilot.panel.purpose')}</p>
+
           <div className="pilot-metrics">
-            <div className="pilot-metric">
+            <div className="pilot-metric" title={t('pilot.metrics.budget_hint')}>
               <Lock className="pilot-icon-sm" aria-hidden="true" />
               <span>{t('pilot.metrics.budget', { count: status.actionsRemaining })}</span>
             </div>
-            <div className="pilot-metric">
+            <div className="pilot-metric" title={t('pilot.metrics.redacted_hint')}>
               <EyeOff className="pilot-icon-sm" aria-hidden="true" />
               <span>{t('pilot.metrics.redacted', { count: status.piiRedactedCount })}</span>
             </div>
@@ -94,6 +97,7 @@ export const PilotHudView: React.FC = () => {
             type="button"
             className="pilot-exec-btn"
             onClick={() => void requestPairing()}
+            title={t('pilot.pair.hint')}
           >
             <QrCode className="pilot-icon-sm" aria-hidden="true" />
             <span>{t('pilot.pair.button')}</span>

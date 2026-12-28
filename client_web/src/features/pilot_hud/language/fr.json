@@ -14,5 +14,10 @@
   "pilot.input.placeholder": "Élément UI cible...",
   "pilot.execute.button": "Exécuter",
   "pilot.pair.button": "Générer Ticket QR Edge",
-  "pilot.kill.hint": "Appuyez deux fois sur Échap à tout moment pour arrêter le Pilot."
+  "pilot.kill.hint": "Appuyez deux fois sur Échap à tout moment pour arrêter le Pilot.",
+  "pilot.orb.hint": "Ouvrir le panneau de contrôle de Pilot",
+  "pilot.panel.purpose": "Pilot est l'assistant qui utilise les applications à votre place : il trouve un élément de l'interface et l'exécute. Chaque action a un budget, les données personnelles sont masquées et STOP l'arrête aussitôt.",
+  "pilot.metrics.budget_hint": "Actions que Pilot peut encore effectuer",
+  "pilot.metrics.redacted_hint": "Données personnelles masquées avant l'envoi",
+  "pilot.pair.hint": "Associer un appareil edge avec un code QR à usage unique"
 }
