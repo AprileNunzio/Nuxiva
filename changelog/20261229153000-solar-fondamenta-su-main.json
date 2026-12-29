@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Solar: memoria, connessioni, sincronizzazione, voce e console in arrivo",
+    "en": "Solar: memory, connections, sync, voice and console arriving",
+    "fr": "Solar : mémoire, connexions, synchronisation, voix et console en route",
+    "es": "Solar: memoria, conexiones, sincronización, voz y consola en camino"
+  },
+  "features": [
+    {
+      "it": "Solar si arricchisce di memoria cifrata a livelli, scelta automatica del modello, connessioni con permessi, sincronizzazione tra PC, comandi vocali locali, estensioni isolate e console di amministrazione protetta sulla porta 8080.",
+      "en": "Solar gains encrypted layered memory, automatic model choice, connections with permissions, PC sync, local voice commands, isolated extensions and a protected admin console on port 8080.",
+      "fr": "Solar gagne une mémoire chiffrée à niveaux, le choix automatique du modèle, des connexions avec permissions, la synchronisation entre PC, des commandes vocales locales, des extensions isolées et une console d'administration protégée sur le port 8080.",
+      "es": "Solar incorpora memoria cifrada por niveles, elección automática del modelo, conexiones con permisos, sincronización entre PC, comandos de voz locales, extensiones aisladas y una consola de administración protegida en el puerto 8080."
+    }
+  ]
+}

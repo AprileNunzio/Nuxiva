@@ -1,0 +1,21 @@
+[package]
+name = "nuxiva-solar-models"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "solar_models"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+nuxiva-solar-domain = { path = "../solar-domain" }
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+nuxiva-solar-domain = { path = "../solar-domain", features = ["testing"] }

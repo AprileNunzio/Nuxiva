@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Solar: console di amministrazione protetta sulla porta 8080",
+    "en": "Solar: protected admin console on port 8080",
+    "fr": "Solar : console d'administration protégée sur le port 8080",
+    "es": "Solar: consola de administración protegida en el puerto 8080"
+  },
+  "features": [
+    {
+      "it": "La console di amministrazione risponde solo dalla rete di casa, con intestazioni di sicurezza, protezione dalle richieste false e blocco dopo troppi tentativi. L'apertura a Internet richiede una scelta esplicita.",
+      "en": "The admin console answers only from the home network, with security headers, protection against forged requests and a block after too many attempts. Opening it to the Internet requires an explicit choice.",
+      "fr": "La console d'administration répond seulement depuis le réseau local, avec en-têtes de sécurité, protection contre les requêtes falsifiées et blocage après trop d'essais. L'ouverture à Internet exige un choix explicite.",
+      "es": "La consola de administración responde solo desde la red local, con cabeceras de seguridad, protección contra peticiones falsas y bloqueo tras demasiados intentos. Abrirla a Internet exige una elección explícita."
+    }
+  ]
+}

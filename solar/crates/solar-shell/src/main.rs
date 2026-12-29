@@ -7,10 +7,11 @@ use std::rc::Rc;
 use std::sync::Arc;
 
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
+use solar_design::{MotionPreference, Theme, ThemeKind};
 use solar_domain::SolarResult;
 use solar_shell::{
     AppWindow, ChatLine, Controller, ErrorText, KeyStore, MessageRow, ProjectLine, ProjectRow,
-    data_dir, open_controller, pick_locale,
+    apply_theme, data_dir, open_controller, pick_locale,
 };
 use solar_system::{OsEntropy, SystemClock};
 
@@ -151,6 +152,10 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let controller = open_controller(&root, &keys, Arc::new(SystemClock), Arc::new(OsEntropy))
         .map_err(|e| e.key())?;
     let window = AppWindow::new()?;
+    apply_theme(
+        &window,
+        &Theme::new(ThemeKind::Dark, MotionPreference::Full),
+    );
     slint::select_bundled_translation(pick_locale(&system_locale()))?;
     let state = Rc::new(RefCell::new(State {
         controller,

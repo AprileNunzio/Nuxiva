@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/solar-domain", "crates/solar-system", "crates/solar-vault", "crates/solar-projects", "crates/solar-chat", "crates/solar-guard", "crates/solar-api", "crates/solar-mcp", "crates/solar-exec", "crates/solar-winsys", "crates/solar-jobs", "crates/solar-agents", "crates/solar-bridge", "crates/solar-templates", "crates/solar-shell"]
+members = ["crates/solar-domain", "crates/solar-system", "crates/solar-vault", "crates/solar-projects", "crates/solar-chat", "crates/solar-guard", "crates/solar-api", "crates/solar-mcp", "crates/solar-exec", "crates/solar-winsys", "crates/solar-jobs", "crates/solar-agents", "crates/solar-bridge", "crates/solar-templates", "crates/solar-shell", "crates/solar-contract", "crates/solar-events", "crates/solar-plugin", "crates/solar-design", "crates/solar-memory", "crates/solar-models", "crates/solar-hub", "crates/solar-sync", "crates/solar-fleet", "crates/solar-console", "crates/solar-voice", "crates/solar-wasm"]
 
 [workspace.package]
 version = "0.1.0"

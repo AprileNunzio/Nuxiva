@@ -5,6 +5,7 @@ mod keystore;
 mod layout;
 mod locale;
 mod runtime;
+mod theme;
 
 pub use controller::{ChatLine, Controller, ProjectLine};
 #[cfg(not(windows))]
@@ -15,6 +16,7 @@ pub use keystore::{KeyProtector, KeyStore};
 pub use layout::{Layout, layout_for};
 pub use locale::{LOCALES, pick_locale};
 pub use runtime::{data_dir, open_controller};
+pub use theme::{apply_theme, to_color};
 
 #[allow(
     unsafe_code,
@@ -27,7 +29,7 @@ mod ui {
     slint::include_modules!();
 }
 
-pub use ui::{AppWindow, ErrorText, MessageRow, ProjectRow};
+pub use ui::{AppWindow, ErrorText, MessageRow, ProjectRow, Tokens};
 
 #[cfg(test)]
 #[allow(

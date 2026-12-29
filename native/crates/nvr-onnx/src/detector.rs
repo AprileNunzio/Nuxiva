@@ -3,7 +3,7 @@ use tract_onnx::prelude::*;
 
 use crate::decode::{FIELDS, decode, expected_rows};
 
-type Plan = SimplePlan<TypedFact, Box<dyn TypedOp>, Graph<TypedFact, Box<dyn TypedOp>>>;
+type Plan = std::sync::Arc<TypedRunnableModel>;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum OnnxError {
@@ -75,7 +75,7 @@ impl Detector for OnnxDetector {
             .map_err(|_| InferError::Unavailable)?;
         let output = result.first().ok_or(InferError::BadOutput)?;
         let view = output
-            .to_array_view::<f32>()
+            .to_plain_array_view::<f32>()
             .map_err(|_| InferError::BadOutput)?;
         let raw: Vec<f32> = view.iter().copied().collect();
         if raw.len() != expected_rows(side).saturating_mul(FIELDS) {

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Solar: fondamenta modulari per plugin ed estensioni",
+    "en": "Solar: modular foundations for plugins and extensions",
+    "fr": "Solar : fondations modulaires pour plugins et extensions",
+    "es": "Solar: bases modulares para plugins y extensiones"
+  },
+  "features": [
+    {
+      "it": "Solar è ora organizzato in moduli indipendenti con contratti versionati, eventi interni, plugin con permessi dichiarati e un sistema di design accessibile. Puoi scegliere la cartella dei file locali, di default Documenti/Nuxiva.",
+      "en": "Solar is now organized in independent modules with versioned contracts, internal events, plugins with declared permissions and an accessible design system. You can choose the local files folder, by default Documents/Nuxiva.",
+      "fr": "Solar est désormais organisé en modules indépendants avec contrats versionnés, événements internes, plugins aux permissions déclarées et système de design accessible. Vous choisissez le dossier des fichiers locaux, par défaut Documents/Nuxiva.",
+      "es": "Solar se organiza ahora en módulos independientes con contratos versionados, eventos internos, plugins con permisos declarados y un sistema de diseño accesible. Puedes elegir la carpeta de archivos locales, por defecto Documentos/Nuxiva."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Allineamento delle versioni interne a 5.8.36",
+    "en": "Internal versions aligned to 5.8.36",
+    "fr": "Alignement des versions internes sur 5.8.36",
+    "es": "Alineación de las versiones internas a 5.8.36"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Le versioni interne dei componenti nativi sono allineate alla 5.8.36, così le compilazioni restano coerenti.",
+      "en": "Internal versions of the native components are aligned to 5.8.36, keeping builds consistent.",
+      "fr": "Les versions internes des composants natifs sont alignées sur 5.8.36 pour garder des compilations cohérentes.",
+      "es": "Las versiones internas de los componentes nativos se alinean a la 5.8.36 para mantener compilaciones coherentes."
+    }
+  ]
+}

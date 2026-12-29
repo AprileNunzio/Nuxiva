@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Solar: comandi vocali in quattro lingue che restano sul PC",
+    "en": "Solar: voice commands in four languages that stay on the PC",
+    "fr": "Solar : commandes vocales en quatre langues qui restent sur le PC",
+    "es": "Solar: comandos de voz en cuatro idiomas que se quedan en el PC"
+  },
+  "features": [
+    {
+      "it": "Solar capisce comandi vocali in italiano, inglese, francese e spagnolo. L'audio resta sul tuo PC e non viene registrato; esce solo se lo abiliti e lo confermi ogni volta.",
+      "en": "Solar understands voice commands in Italian, English, French and Spanish. Audio stays on your PC and is not recorded; it leaves only if you enable it and confirm each time.",
+      "fr": "Solar comprend les commandes vocales en italien, anglais, français et espagnol. L'audio reste sur votre PC et n'est pas enregistré ; il ne sort que si vous l'activez et le confirmez à chaque fois.",
+      "es": "Solar entiende comandos de voz en italiano, inglés, francés y español. El audio se queda en tu PC y no se graba; solo sale si lo activas y lo confirmas cada vez."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Videosorveglianza: motore di riconoscimento aggiornato",
+    "en": "Video surveillance: recognition engine updated",
+    "fr": "Vidéosurveillance : moteur de reconnaissance mis à jour",
+    "es": "Videovigilancia: motor de reconocimiento actualizado"
+  },
+  "fixes": [
+    {
+      "it": "Il motore che riconosce persone e oggetti nelle telecamere usa ora una versione più recente della libreria di inferenza, che corregge una vulnerabilità di sicurezza nota.",
+      "en": "The engine that recognizes people and objects on cameras now uses a newer inference library version, which fixes a known security vulnerability.",
+      "fr": "Le moteur qui reconnaît personnes et objets sur les caméras utilise désormais une version plus récente de la bibliothèque d'inférence, qui corrige une vulnérabilité de sécurité connue.",
+      "es": "El motor que reconoce personas y objetos en las cámaras usa ahora una versión más reciente de la biblioteca de inferencia, que corrige una vulnerabilidad de seguridad conocida."
+    }
+  ]
+}

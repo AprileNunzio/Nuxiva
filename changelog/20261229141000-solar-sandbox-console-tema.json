@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Solar: estensioni isolate, console attiva e tema accessibile",
+    "en": "Solar: isolated extensions, live console and accessible theme",
+    "fr": "Solar : extensions isolées, console active et thème accessible",
+    "es": "Solar: extensiones aisladas, consola activa y tema accesible"
+  },
+  "features": [
+    {
+      "it": "Le estensioni di Solar girano in un'area isolata con limiti di calcolo e memoria. La console di amministrazione ora risponde davvero in rete e la finestra usa colori con contrasto verificato, controlli sulle librerie in CI.",
+      "en": "Solar extensions now run in an isolated area with compute and memory limits. The admin console now actually answers on the network and the window uses colors with verified contrast, with library checks in CI.",
+      "fr": "Les extensions de Solar s'exécutent dans une zone isolée avec limites de calcul et de mémoire. La console répond maintenant vraiment sur le réseau et la fenêtre utilise des couleurs au contraste vérifié, avec contrôles des bibliothèques en CI.",
+      "es": "Las extensiones de Solar se ejecutan en un área aislada con límites de cálculo y memoria. La consola responde ya de verdad en la red y la ventana usa colores con contraste verificado, con revisión de librerías en CI."
+    }
+  ]
+}

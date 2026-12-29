@@ -10,5 +10,5 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
-tract-onnx = "0.21"
+tract-onnx = "0.23"
 nuxiva-nvr-infer = { path = "../nvr-infer" }

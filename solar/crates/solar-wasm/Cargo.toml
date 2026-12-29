@@ -1,0 +1,21 @@
+[package]
+name = "nuxiva-solar-wasm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "solar_wasm"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+nuxiva-solar-domain = { path = "../solar-domain" }
+wasmtime = { version = "52", default-features = false, features = ["runtime", "cranelift", "std"] }
+
+[dev-dependencies]
+wat = "1"

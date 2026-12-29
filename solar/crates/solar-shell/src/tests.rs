@@ -157,3 +157,9 @@ fn controller_end_to_end_with_restart() {
     assert_eq!(history.len(), 1);
     assert_eq!(history[0].text, "ciao");
 }
+
+#[test]
+fn theme_colors_map_without_loss() {
+    let color = to_color(solar_design::Rgb(12, 34, 56));
+    assert_eq!((color.red(), color.green(), color.blue()), (12, 34, 56));
+}

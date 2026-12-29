@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Solar: più PC sincronizzati, anche offline, con backup ordinati",
+    "en": "Solar: several PCs in sync, even offline, with tidy backups",
+    "fr": "Solar : plusieurs PC synchronisés, même hors ligne, avec sauvegardes ordonnées",
+    "es": "Solar: varios PC sincronizados, incluso sin conexión, con copias ordenadas"
+  },
+  "features": [
+    {
+      "it": "Più PC possono condividere lo stesso lavoro: ciascuno approvato a mano, modifiche unite senza perdite anche dopo uno stop, copie di conflitto al posto delle sovrascritture, backup 7 giornalieri, 4 settimanali, 6 mensili e avvisi sul disco.",
+      "en": "Several PCs can share the same work: each one approved by hand, changes merged without loss even after downtime, conflict copies instead of overwrites, 7 daily, 4 weekly and 6 monthly backups, and disk warnings.",
+      "fr": "Plusieurs PC peuvent partager le même travail : chacun approuvé à la main, modifications fusionnées sans perte même après un arrêt, copies de conflit plutôt qu'écrasements, sauvegardes 7 quotidiennes, 4 hebdomadaires, 6 mensuelles et alertes disque.",
+      "es": "Varios PC pueden compartir el mismo trabajo: cada uno aprobado a mano, cambios unidos sin pérdidas incluso tras una parada, copias de conflicto en lugar de sobrescribir, copias 7 diarias, 4 semanales y 6 mensuales y avisos del disco."
+    }
+  ]
+}

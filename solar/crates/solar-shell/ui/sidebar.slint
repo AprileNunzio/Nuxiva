@@ -1,3 +1,4 @@
+import { Tokens } from "tokens.slint";
 export struct ProjectRow {
     id: string,
     name: string,
@@ -8,13 +9,13 @@ export component Sidebar inherits Rectangle {
     in property <int> selected: -1;
     callback select(int);
     callback create(string);
-    background: #14181f;
+    background: Tokens.surface;
     VerticalLayout {
         padding: 12px;
         spacing: 8px;
         Text {
             text: @tr("" => "solar.sidebar.projects");
-            color: #e6e9ef;
+            color: Tokens.text;
             font-size: 16px;
             font-weight: 700;
         }
@@ -24,11 +25,11 @@ export component Sidebar inherits Rectangle {
                 for row[index] in root.projects: Rectangle {
                     height: 36px;
                     border-radius: 6px;
-                    background: index == root.selected ? #2f6fed : transparent;
+                    background: index == root.selected ? Tokens.accent : transparent;
                     Text {
                         x: 10px;
                         text: row.name;
-                        color: #e6e9ef;
+                        color: index == root.selected ? Tokens.on-accent : Tokens.text;
                         vertical-alignment: center;
                         overflow: elide;
                     }
@@ -41,11 +42,11 @@ export component Sidebar inherits Rectangle {
         Rectangle {
             height: 34px;
             border-radius: 6px;
-            background: #1c222b;
+            background: Tokens.surface;
             name-input := TextInput {
                 x: 10px;
                 width: parent.width - 20px;
-                color: #e6e9ef;
+                color: Tokens.text;
                 single-line: true;
                 accessible-role: text-input;
                 accessible-label: @tr("" => "solar.sidebar.new_project");
@@ -57,17 +58,17 @@ export component Sidebar inherits Rectangle {
             if name-input.text == "": Text {
                 x: 10px;
                 text: @tr("" => "solar.sidebar.new_project");
-                color: #6b7585;
+                color: Tokens.muted;
                 vertical-alignment: center;
             }
         }
         Rectangle {
             height: 34px;
             border-radius: 6px;
-            background: #2f6fed;
+            background: Tokens.accent;
             Text {
                 text: @tr("" => "solar.sidebar.create");
-                color: white;
+                color: Tokens.on-accent;
                 horizontal-alignment: center;
                 vertical-alignment: center;
             }

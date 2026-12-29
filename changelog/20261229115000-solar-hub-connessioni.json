@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Solar: connessioni esterne con permessi e registro verificabile",
+    "en": "Solar: external connections with permissions and verifiable log",
+    "fr": "Solar : connexions externes avec permissions et journal vérifiable",
+    "es": "Solar: conexiones externas con permisos y registro verificable"
+  },
+  "features": [
+    {
+      "it": "Solar gestisce più account per servizio con livelli lettura, scrittura e amministrazione. Le azioni di modifica chiedono consenso a ogni chiamata, tutto finisce in un registro a catena verificabile e le competenze installate hanno una firma.",
+      "en": "Solar handles several accounts per service with read, write and admin levels. Changing actions ask for consent on every call, everything goes into a verifiable chained log and installed skills carry a signature.",
+      "fr": "Solar gère plusieurs comptes par service avec niveaux lecture, écriture et administration. Les actions de modification demandent un consentement à chaque appel, tout est inscrit dans un journal chaîné vérifiable et les compétences installées sont signées.",
+      "es": "Solar gestiona varias cuentas por servicio con niveles de lectura, escritura y administración. Las acciones que modifican piden consentimiento en cada llamada, todo queda en un registro encadenado verificable y las competencias instaladas llevan firma."
+    }
+  ]
+}

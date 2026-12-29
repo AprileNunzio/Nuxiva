@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Solar: squadre di agenti, esecuzione su altri PC e modifiche sicure",
+    "en": "Solar: agent teams, execution on other PCs and safe edits",
+    "fr": "Solar : équipes d'agents, exécution sur d'autres PC et modifications sûres",
+    "es": "Solar: equipos de agentes, ejecución en otros PC y cambios seguros"
+  },
+  "features": [
+    {
+      "it": "Solar può mandare un lavoro al PC giusto della rete, eseguire flussi a passi con budget e verifica da un agente diverso, e modificare disegni e modelli solo dopo copia di lavoro, anteprima e conferma.",
+      "en": "Solar can send a job to the right PC on the network, run step-by-step flows with budgets and checks by a different agent, and edit drawings and models only after a working copy, preview and confirmation.",
+      "fr": "Solar peut envoyer un travail au bon PC du réseau, exécuter des flux par étapes avec budgets et contrôle par un autre agent, et modifier dessins et modèles seulement après copie de travail, aperçu et confirmation.",
+      "es": "Solar puede enviar un trabajo al PC adecuado de la red, ejecutar flujos por pasos con presupuestos y revisión de otro agente, y editar dibujos y modelos solo tras copia de trabajo, vista previa y confirmación."
+    }
+  ]
+}

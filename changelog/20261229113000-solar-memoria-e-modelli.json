@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Solar: memoria cifrata a livelli e scelta automatica del modello",
+    "en": "Solar: encrypted layered memory and automatic model choice",
+    "fr": "Solar : mémoire chiffrée à niveaux et choix automatique du modèle",
+    "es": "Solar: memoria cifrada por niveles y elección automática del modelo"
+  },
+  "features": [
+    {
+      "it": "Solar ricorda a livelli (sessione, progetto, utente, organizzazione) con versioni annullabili, ricerca e copia cifrata. Sceglie da solo il modello adatto tra CPU, GPU e remoto, rispettando privacy e budget.",
+      "en": "Solar remembers in layers (session, project, user, organization) with undoable versions, search and an encrypted copy. It picks the right model across CPU, GPU and remote by itself, respecting privacy and budget.",
+      "fr": "Solar mémorise par niveaux (session, projet, utilisateur, organisation) avec versions annulables, recherche et copie chiffrée. Il choisit seul le bon modèle entre CPU, GPU et distant, en respectant confidentialité et budget.",
+      "es": "Solar recuerda por niveles (sesión, proyecto, usuario, organización) con versiones reversibles, búsqueda y copia cifrada. Elige solo el modelo adecuado entre CPU, GPU y remoto, respetando privacidad y presupuesto."
+    }
+  ]
+}

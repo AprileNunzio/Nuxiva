@@ -1,3 +1,4 @@
+import { Tokens } from "tokens.slint";
 export struct MessageRow {
     mine: bool,
     text: string,
@@ -9,13 +10,13 @@ export component ChatPane inherits Rectangle {
     in property <int> status;
     in property <string> status-detail;
     callback send(string);
-    background: #0d1117;
+    background: Tokens.background;
     VerticalLayout {
         padding: 12px;
         spacing: 8px;
         if !root.has-project: Text {
             text: @tr("" => "solar.chat.empty");
-            color: #8b93a1;
+            color: Tokens.muted;
             vertical-alignment: center;
             horizontal-alignment: center;
             vertical-stretch: 1;
@@ -31,13 +32,13 @@ export component ChatPane inherits Rectangle {
                         bubble := Rectangle {
                             max-width: 560px;
                             border-radius: 8px;
-                            background: message.mine ? #2f6fed : #1c222b;
+                            background: message.mine ? Tokens.accent : Tokens.surface;
                             Text {
                                 x: 10px;
                                 y: 8px;
                                 width: parent.width - 20px;
                                 text: message.text;
-                                color: #e6e9ef;
+                                color: message.mine ? Tokens.on-accent : Tokens.text;
                                 wrap: word-wrap;
                             }
                         }
@@ -47,7 +48,7 @@ export component ChatPane inherits Rectangle {
         }
         if root.status == 1: Text {
             text: @tr("" => "solar.status.error") + " " + root.status-detail;
-            color: #ff6b6b;
+            color: Tokens.danger;
             wrap: word-wrap;
         }
         if root.has-project: HorizontalLayout {
@@ -56,11 +57,11 @@ export component ChatPane inherits Rectangle {
                 horizontal-stretch: 1;
                 height: 38px;
                 border-radius: 6px;
-                background: #1c222b;
+                background: Tokens.surface;
                 draft := TextInput {
                     x: 10px;
                     width: parent.width - 20px;
-                    color: #e6e9ef;
+                    color: Tokens.text;
                     single-line: true;
                     accessible-role: text-input;
                     accessible-label: @tr("" => "solar.chat.input");
@@ -72,7 +73,7 @@ export component ChatPane inherits Rectangle {
                 if draft.text == "": Text {
                     x: 10px;
                     text: @tr("" => "solar.chat.input");
-                    color: #6b7585;
+                    color: Tokens.muted;
                     vertical-alignment: center;
                 }
             }
@@ -80,10 +81,10 @@ export component ChatPane inherits Rectangle {
                 width: 84px;
                 height: 38px;
                 border-radius: 6px;
-                background: #2f6fed;
+                background: Tokens.accent;
                 Text {
                     text: @tr("" => "solar.chat.send");
-                    color: white;
+                    color: Tokens.on-accent;
                     horizontal-alignment: center;
                     vertical-alignment: center;
                 }
