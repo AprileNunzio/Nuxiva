@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Aggiornamenti di Windows fino a 2 GB",
+    "en": "Windows updates up to 2 GB",
+    "fr": "Mises à jour de Windows jusqu'à 2 Go",
+    "es": "Actualizaciones de Windows de hasta 2 GB"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "L'aggiornamento automatico di Windows accetta pacchetti fino a 2 GB, necessari ora che il riconoscimento vocale su GPU include le librerie CUDA.",
+      "en": "Automatic Windows updates accept packages up to 2 GB, needed now that GPU speech recognition includes the CUDA libraries.",
+      "fr": "La mise à jour automatique de Windows accepte des paquets jusqu'à 2 Go, nécessaires maintenant que la reconnaissance vocale sur GPU inclut les bibliothèques CUDA.",
+      "es": "La actualización automática de Windows acepta paquetes de hasta 2 GB, necesarios ahora que el reconocimiento de voz en GPU incluye las bibliotecas CUDA."
+    }
+  ]
+}

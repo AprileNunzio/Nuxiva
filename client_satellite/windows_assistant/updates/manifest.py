@@ -15,7 +15,7 @@ PUBLIC_KEY = "rQra6b4Ba+SD1RBgDTPWULpO+/zt7xhusF58fM9Y7s0="
 REPOSITORY = "AprileNunzio/NUXIVA"
 DOWNLOAD_RE = re.compile(rf"https://github\.com/{re.escape(REPOSITORY)}/releases/download/(?:assistant-)?v[0-9.]+/[A-Za-z0-9_.-]+\.exe")
 VERSION_RE = re.compile(r"\d+(?:\.\d+){1,3}")
-MAX_SIZE = 400 * 1024 * 1024
+MAX_SIZE = 2 * 1024 * 1024 * 1024
 
 
 class UpdateRejected(UpdateFailure):
