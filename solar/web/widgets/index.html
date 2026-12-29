@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title data-i18n="app.title">Nuxiva Solar</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/render.js" defer></script>
+<script src="/webauthn.js" defer></script>
+<script src="/panel.js" defer></script>
+<script src="/security.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="bar">
+<h1 data-i18n="app.title">Nuxiva Solar</h1>
+<div class="bar-actions">
+<label class="sr-only" for="lang" data-i18n="ui.language">Language</label>
+<select id="lang">
+<option value="it">Italiano</option>
+<option value="en">English</option>
+<option value="fr">Français</option>
+<option value="es">Español</option>
+</select>
+<button id="fullscreen" type="button" data-i18n="ui.fullscreen">Fullscreen</button>
+<button id="add-device" type="button" hidden data-i18n="ui.add_device">Add device</button>
+<button id="logout" type="button" hidden data-i18n="ui.logout">Sign out</button>
+</div>
+</header>
+<main>
+<section id="login" class="login">
+<button id="passkey-login" type="button" hidden data-i18n="login.passkey">Sign in with passkey</button>
+<div id="bootstrap" hidden>
+<p class="sub" data-i18n="bootstrap.hint">First start: create the administrator.</p>
+<label for="admin-name" data-i18n="bootstrap.name">Administrator name</label>
+<input id="admin-name" autocomplete="username" maxlength="48">
+<button id="bootstrap-go" type="button" data-i18n="bootstrap.go">Create administrator passkey</button>
+</div>
+<div id="invite" hidden>
+<p id="invite-hello" class="sub"></p>
+<button id="invite-go" type="button" data-i18n="invite.go">Register my passkey</button>
+</div>
+<p id="closed" class="sub" hidden data-i18n="login.closed">Not enrolled. Ask an administrator for an invite.</p>
+<p id="login-error" class="error" role="alert" hidden></p>
+</section>
+<nav id="tabs" class="tabs" hidden>
+<button type="button" data-tab="widgets" data-i18n="tab.widgets">Widgets</button>
+<button type="button" data-tab="apps" data-i18n="tab.apps">Applications</button>
+<button type="button" data-tab="users" data-i18n="tab.users" hidden>Users</button>
+<button type="button" data-tab="security" data-i18n="tab.security" hidden>Security</button>
+</nav>
+<section id="panel" class="panel" hidden></section>
+<section id="stage" class="stage" aria-live="polite" hidden></section>
+<p id="status" class="status" hidden></p>
+</main>
+</body>
+</html>

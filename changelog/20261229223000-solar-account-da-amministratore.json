@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Solar: accesso con l'identità Nuxiva, gestito dall'amministratore",
+    "en": "Solar: sign-in with the Nuxiva identity, managed by the administrator",
+    "fr": "Solar : connexion avec l'identité Nuxiva, gérée par l'administrateur",
+    "es": "Solar: acceso con la identidad Nuxiva, gestionado por el administrador"
+  },
+  "features": [
+    {
+      "it": "Il servizio Solar accetta l'accesso dalla pagina di amministrazione solo per gli utenti che l'amministratore ha autorizzato, senza password da digitare. Quando l'amministratore revoca un utente, le sue sessioni Solar si chiudono subito.",
+      "en": "The Solar service accepts sign-in from the administration page only for users the administrator has authorised, with no password to type. When the administrator revokes a user, their Solar sessions close at once.",
+      "fr": "Le service Solar accepte la connexion depuis la page d'administration uniquement pour les utilisateurs autorisés par l'administrateur, sans mot de passe à saisir. Quand l'administrateur révoque un utilisateur, ses sessions Solar se ferment aussitôt.",
+      "es": "El servicio Solar acepta el acceso desde la página de administración solo para los usuarios autorizados por el administrador, sin contraseña que escribir. Cuando el administrador revoca a un usuario, sus sesiones de Solar se cierran de inmediato."
+    }
+  ]
+}

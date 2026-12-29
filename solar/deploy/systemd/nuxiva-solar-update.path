@@ -1,0 +1,9 @@
+[Unit]
+Description=Nuxiva Solar signed update inbox
+
+[Path]
+PathChanged=/var/lib/nuxiva-solar-update/inbox
+Unit=nuxiva-solar-update.service
+
+[Install]
+WantedBy=multi-user.target

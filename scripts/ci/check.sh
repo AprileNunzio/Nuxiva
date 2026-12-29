@@ -9,7 +9,12 @@ export PYTHONHASHSEED=0
 
 MODE="${1:-full}"
 REMOTE="${NUXIVA_REMOTE:-origin}"
-BRANCH="${NUXIVA_BRANCH:-main}"
+CURRENT="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo main)"
+if git rev-parse --verify --quiet "$REMOTE/$CURRENT" >/dev/null; then
+    BRANCH="${NUXIVA_BRANCH:-$CURRENT}"
+else
+    BRANCH="${NUXIVA_BRANCH:-main}"
+fi
 PY="${NUXIVA_PYTHON:-python3}"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -79,7 +84,7 @@ changelog_check() {
 
 python_static() {
     "$PY" -m pyflakes server sandbox_broker installer_wizard client_satellite || return 1
-    "$PY" -m py_compile $(find server sandbox_broker installer_wizard client_satellite -name "*.py") || return 1
+    find server sandbox_broker installer_wizard client_satellite -name "*.py" -print0 | xargs -0 -n 200 "$PY" -m py_compile || return 1
 }
 
 script_syntax() {
@@ -96,6 +101,11 @@ rust_checks() {
     cargo fmt --manifest-path native/Cargo.toml --all --check || return 1
     cargo metadata --manifest-path native/Cargo.toml --locked --format-version 1 >/dev/null || return 1
     if [ "$MODE" = "full" ] || touches '^native/'; then
+        if [ "$HOST" = "windows" ]; then
+            SKIPPED+=("Rust nativo: clippy e test del workspace / Native Rust: workspace clippy and tests: API solo Unix / Unix-only APIs")
+            printf '== SALTATO SU WINDOWS / SKIPPED ON WINDOWS: clippy e test del workspace nativo (API solo Unix) / native workspace clippy and tests (Unix-only APIs)\n'
+            return 0
+        fi
         cargo clippy --manifest-path native/Cargo.toml --workspace --all-targets --locked -- -D warnings || return 1
         cargo test --manifest-path native/Cargo.toml --workspace --locked || return 1
     fi

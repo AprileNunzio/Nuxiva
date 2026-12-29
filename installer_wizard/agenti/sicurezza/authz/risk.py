@@ -59,7 +59,7 @@ TOOLS: dict[str, Risk] = {
     "debian_status": Risk.PERSONAL, "debian_logs": Risk.PERSONAL, "debian_service": Risk.PERSONAL,
     "debian_processes": Risk.PERSONAL, "debian_network": Risk.PERSONAL, "apt_search": Risk.INFO, "ssh_public_key": Risk.PERSONAL,
     "serverops_describe": Risk.INFO, "serverops_credentials": Risk.PERSONAL, "serverops_hosts": Risk.PERSONAL, "serverops_pending": Risk.PERSONAL, "serverops_audit": Risk.PERSONAL, "serverops_scan": Risk.PERSONAL, "serverops_revoke": Risk.PERSONAL, "serverops_exec": Risk.CRITICAL, "serverops_transfer": Risk.CRITICAL, "serverops_forge": Risk.FILES, "serverops_deliver": Risk.CRITICAL, "serverops_verify": Risk.PERSONAL, "serverops_probe": Risk.PERSONAL, "serverops_api": Risk.CRITICAL, "serverops_runbook": Risk.CRITICAL, "serverops_runbook_status": Risk.PERSONAL, "serverops_dns": Risk.PERSONAL, "serverops_cert": Risk.PERSONAL, "serverops_tls_script": Risk.FILES, "serverops_backup": Risk.CRITICAL, "serverops_study": Risk.PERSONAL, "serverops_playbooks": Risk.PERSONAL, "serverops_ask_team": Risk.HOME,
-    "system_file_read": Risk.PERSONAL, "system_file_write": Risk.CRITICAL, "apt_install": Risk.CRITICAL, "apt_remove": Risk.CRITICAL,
+    "system_file_read": Risk.PERSONAL, "system_file_write": Risk.CRITICAL, "apt_install": Risk.CRITICAL, "gpu_drivers": Risk.CRITICAL, "apt_remove": Risk.CRITICAL,
     "apt_maintain": Risk.CRITICAL, "service_control": Risk.CRITICAL, "power_control": Risk.CRITICAL, "ssh_exec": Risk.CRITICAL,
     "debian_shell": Risk.CRITICAL, "process_kill": Risk.CRITICAL, "collaudo_describe": Risk.INFO,
     "spatial_hud_status": Risk.INFO, "spatial_hud_set_mode": Risk.HOME, "spatial_hud_set_shape": Risk.HOME,

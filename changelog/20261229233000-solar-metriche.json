@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Nuxiva Solar: metriche senza dati personali",
+    "en": "Nuxiva Solar: metrics without personal data",
+    "fr": "Nuxiva Solar : métriques sans données personnelles",
+    "es": "Nuxiva Solar: métricas sin datos personales"
+  },
+  "features": [
+    {
+      "it": "L'amministratore legge dalla 8080 le metriche di Solar (richieste, esiti, latenza, sessioni, eventi di sicurezza, uptime) senza nomi, indirizzi o credenziali.",
+      "en": "The administrator reads Solar metrics from 8080 (requests, outcomes, latency, sessions, security events, uptime) with no names, addresses or credentials.",
+      "fr": "L'administrateur lit depuis la 8080 les métriques de Solar (requêtes, résultats, latence, sessions, événements de sécurité, disponibilité) sans noms, adresses ni identifiants.",
+      "es": "El administrador lee desde la 8080 las métricas de Solar (peticiones, resultados, latencia, sesiones, eventos de seguridad, tiempo activo) sin nombres, direcciones ni credenciales."
+    }
+  ]
+}

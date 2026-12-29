@@ -159,6 +159,37 @@ fn controller_end_to_end_with_restart() {
 }
 
 #[test]
+fn unreadable_conversation_does_not_block_the_project() {
+    use solar_domain::Entropy;
+    let dir = tempfile::tempdir().expect("tmp");
+    let mut first = open_controller(
+        dir.path(),
+        &StaticKeySource::new([9; 32]),
+        Arc::new(FixedClock::new(5_000)),
+        Arc::new(CounterEntropy::default()),
+    )
+    .expect("controller");
+    let project = first.create_project("Mia Casa").expect("create");
+    first.send(&project.id, "ciao").expect("send");
+    drop(first);
+    let offset = CounterEntropy::default();
+    for _ in 0..50 {
+        offset.fill(&mut [0u8; 16]).expect("fill");
+    }
+    let mut second = open_controller(
+        dir.path(),
+        &StaticKeySource::new([7; 32]),
+        Arc::new(FixedClock::new(6_000)),
+        Arc::new(offset),
+    )
+    .expect("controller");
+    assert!(second.history(&project.id).expect("history").is_empty());
+    assert_eq!(second.damaged(), 1);
+    second.send(&project.id, "di nuovo").expect("send");
+    assert_eq!(second.history(&project.id).expect("history").len(), 1);
+}
+
+#[test]
 fn theme_colors_map_without_loss() {
     let color = to_color(solar_design::Rgb(12, 34, 56));
     assert_eq!((color.red(), color.green(), color.blue()), (12, 34, 56));

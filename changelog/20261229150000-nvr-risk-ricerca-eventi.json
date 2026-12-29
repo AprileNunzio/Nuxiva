@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Correzione classificazione rischio ricerca eventi NVR",
+    "en": "Fix risk classification of NVR event search",
+    "fr": "Correction de la classification du risque de la recherche d'événements NVR",
+    "es": "Corrección de la clasificación de riesgo de la búsqueda de eventos NVR"
+  },
+  "features": [],
+  "fixes": [
+    {
+      "it": "Lo strumento per cercare gli eventi dell'NVR ora ha una classe di rischio esplicita e richiede il consenso adatto ai dati personali.",
+      "en": "The tool that searches NVR events now has an explicit risk class and requires the consent suited to personal data.",
+      "fr": "L'outil de recherche d'événements NVR a maintenant une classe de risque explicite et exige le consentement adapté aux données personnelles.",
+      "es": "La herramienta de búsqueda de eventos del NVR ahora tiene una clase de riesgo explícita y exige el consentimiento adecuado para datos personales."
+    }
+  ]
+}

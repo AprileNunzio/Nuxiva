@@ -47,10 +47,11 @@ pub fn create(api: &Api, params: Value) -> SolarResult<Value> {
 pub fn list(api: &Api, params: Value) -> SolarResult<Value> {
     let p: ByProject = parse(params)?;
     let chats = api.chats(project_id(&p.project)?)?;
-    let items = chats.list()?;
-    Ok(
-        json!({"conversations": items.iter().map(|c| json!({"id": c.id.to_string(), "title": c.title.as_str(), "created_ms": c.created_ms})).collect::<Vec<_>>()}),
-    )
+    let listing = chats.list_with_damage()?;
+    Ok(json!({
+        "conversations": listing.readable.iter().map(|c| json!({"id": c.id.to_string(), "title": c.title.as_str(), "created_ms": c.created_ms})).collect::<Vec<_>>(),
+        "damaged": listing.damaged.iter().map(|d| json!({"id": d.id.to_string(), "reason": d.reason})).collect::<Vec<_>>(),
+    }))
 }
 
 pub fn load(api: &Api, params: Value) -> SolarResult<Value> {

@@ -36,3 +36,4 @@
 - [ADR-0002: Ledger Mesh Zero-Trust con Catena di Hash Ed25519](adr/0002-zero-trust-mesh-ledger.md)
 - [ADR-0003: Extension Points, Provider Chains and External Repositories](adr/0003-extension-points-and-provider-chains.md)
 - [ADR-0005: NVR Argo, videosorveglianza con autocalibrazione](adr/0005-nvr-argo.md)
+- [ADR-0006: Nodi e dispositivi, nucleo congelato](adr/0006-nodi-e-dispositivi.md)

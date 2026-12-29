@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Solar: una conversazione illeggibile non blocca più il progetto",
+    "en": "Solar: an unreadable conversation no longer blocks the project",
+    "fr": "Solar : une conversation illisible ne bloque plus le projet",
+    "es": "Solar: una conversación ilegible ya no bloquea el proyecto"
+  },
+  "fixes": [
+    {
+      "it": "Se una conversazione salvata non si può decifrare (codice solar.error.vault.open), Solar la segnala senza cancellarla e ne apre una nuova, invece di mostrare «Operazione non riuscita» a ogni avvio.",
+      "en": "If a saved conversation cannot be decrypted (code solar.error.vault.open), Solar reports it without deleting it and opens a new one, instead of showing the generic failure at every start.",
+      "fr": "Si une conversation enregistrée ne peut pas être déchiffrée (code solar.error.vault.open), Solar la signale sans la supprimer et en ouvre une nouvelle, au lieu d'afficher l'échec générique à chaque démarrage.",
+      "es": "Si una conversación guardada no se puede descifrar (código solar.error.vault.open), Solar la señala sin borrarla y abre una nueva, en lugar de mostrar el fallo genérico en cada inicio."
+    }
+  ]
+}

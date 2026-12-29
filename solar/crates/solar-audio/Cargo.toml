@@ -1,0 +1,18 @@
+[package]
+name = "nuxiva-solar-audio"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "solar_audio"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+nuxiva-solar-domain = { path = "../solar-domain" }
+nuxiva-solar-node = { path = "../solar-node" }

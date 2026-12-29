@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "title": {
+    "it": "Nuxiva propone il driver giusto per la scheda video",
+    "en": "Nuxiva suggests the right graphics driver",
+    "fr": "Nuxiva propose le bon pilote graphique",
+    "es": "Nuxiva propone el controlador gráfico adecuado"
+  },
+  "features": [
+    {
+      "it": "Nuxiva riconosce la scheda video, cerca il driver adatto nei repository ufficiali e lo propone; l'installazione parte solo dopo la tua conferma e non riavvia mai da sola. Se non esiste un driver adatto, lo dice.",
+      "en": "Nuxiva recognises the graphics card, looks for the right driver in the official repositories and proposes it; installation only starts after your confirmation and never reboots by itself. If no suitable driver exists, it says so.",
+      "fr": "Nuxiva reconnaît la carte graphique, cherche le bon pilote dans les dépôts officiels et le propose ; l'installation ne démarre qu'après votre confirmation et ne redémarre jamais seule. S'il n'existe pas de pilote adapté, il le dit.",
+      "es": "Nuxiva reconoce la tarjeta gráfica, busca el controlador adecuado en los repositorios oficiales y lo propone; la instalación solo empieza tras tu confirmación y nunca reinicia sola. Si no existe un controlador adecuado, lo dice."
+    }
+  ],
+  "fixes": []
+}

@@ -21,6 +21,8 @@ Questo documento registra cosa è stato realizzato in `solar/` e dove l'implemen
 | `solar-bridge` | Adattatore verso `app-bridge` (AutoCAD, ArchiCAD, Blender, FreeCAD, Godot, FFmpeg, Unity, Unreal, Krita) |
 | `solar-templates` | Fabbrica di progetti: 8 profili validati con scheletri |
 | `solar-shell` | Guscio Slint responsive, chiavi i18n it/en/fr/es, chiave DPAPI per utente Windows |
+| `solar-node`, `solar-registry`, `solar-pairing`, `solar-router` | Nodi: contratti, registro e scoperta, associazione e canale sicuro, misure e router (ADR-0006) |
+| `solar-people`, `solar-audio`, `solar-profiles`, `solar-safety`, `solar-standby`, `solar-gate` | Persone e bambini, audio dal nodo più vicino, profili comunitari, sicurezza fisica, coordinatore di riserva, cancello di architettura |
 
 ## Scostamenti dal piano
 

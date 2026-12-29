@@ -24,6 +24,9 @@ msgstr "Écrivez un message"
 msgid "solar.chat.send"
 msgstr "Envoyer"
 
+msgid "solar.warning.damaged"
+msgstr "Conversations illisibles, conservées sans modification :"
+
 msgid "solar.status.error"
 msgstr "L'opération a échoué :"
 

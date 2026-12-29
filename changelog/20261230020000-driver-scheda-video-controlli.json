@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "title": {
+    "it": "Driver della scheda video: controlli di sicurezza completati",
+    "en": "Video card drivers: security checks completed",
+    "fr": "Pilotes de la carte vidéo : contrôles de sécurité complétés",
+    "es": "Controladores de la tarjeta de vídeo: controles de seguridad completados"
+  },
+  "fixes": [
+    {
+      "it": "L'installazione guidata dei driver della scheda video ora ha un livello di rischio e un contratto dichiarati come le altre azioni di amministrazione e legge le sorgenti di sistema senza accessi diretti ai file.",
+      "en": "Guided video card driver installation now has a declared risk level and contract like the other administration actions and reads system sources without direct file access.",
+      "fr": "L'installation guidée des pilotes de la carte vidéo a désormais un niveau de risque et un contrat déclarés comme les autres actions d'administration et lit les sources système sans accès direct aux fichiers.",
+      "es": "La instalación guiada de controladores de la tarjeta de vídeo ahora tiene un nivel de riesgo y un contrato declarados como las demás acciones de administración y lee las fuentes del sistema sin acceso directo a archivos."
+    }
+  ]
+}

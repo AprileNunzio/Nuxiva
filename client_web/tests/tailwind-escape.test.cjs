@@ -3,6 +3,8 @@ const path = require('node:path');
 const postcss = require('postcss');
 const tailwind = require('tailwindcss');
 
+process.chdir(path.resolve(__dirname, '..'));
+
 (async () => {
   const config = path.resolve(__dirname, '../tailwind.config.js');
   const result = await postcss([

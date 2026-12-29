@@ -1,0 +1,21 @@
+[package]
+name = "nuxiva-solar-gate"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "solar_gate"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+nuxiva-solar-domain = { path = "../solar-domain" }
+nuxiva-solar-node = { path = "../solar-node", features = ["testing"] }
+nuxiva-solar-registry = { path = "../solar-registry" }
+nuxiva-solar-router = { path = "../solar-router" }
+nuxiva-solar-pairing = { path = "../solar-pairing" }

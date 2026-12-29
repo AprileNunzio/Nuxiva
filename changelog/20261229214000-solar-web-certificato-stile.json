@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Solar web: certificato valido per indirizzi IP e stile compatibile con la sicurezza",
+    "en": "Solar web: certificate valid for IP addresses and security-compatible styling",
+    "fr": "Solar web : certificat valable pour les adresses IP et style compatible avec la sécurité",
+    "es": "Solar web: certificado válido para direcciones IP y estilo compatible con la seguridad"
+  },
+  "fixes": [
+    {
+      "it": "Il certificato interno del servizio Solar ora è valido anche per gli indirizzi IP e lo stile della pagina di accesso non è più bloccato dalla politica di sicurezza del browser.",
+      "en": "The Solar service internal certificate is now valid for IP addresses too, and the sign-in page styling is no longer blocked by the browser security policy.",
+      "fr": "Le certificat interne du service Solar est maintenant valable aussi pour les adresses IP et le style de la page de connexion n'est plus bloqué par la politique de sécurité du navigateur.",
+      "es": "El certificado interno del servicio Solar ahora es válido también para direcciones IP y el estilo de la página de acceso ya no lo bloquea la política de seguridad del navegador."
+    }
+  ]
+}

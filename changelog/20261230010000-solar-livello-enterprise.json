@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "title": {
+    "it": "Nuxiva Solar: accesso senza shell, applicazioni e sicurezza enterprise",
+    "en": "Nuxiva Solar: shell-free access, applications and enterprise security",
+    "fr": "Nuxiva Solar : accès sans shell, applications et sécurité entreprise",
+    "es": "Nuxiva Solar: acceso sin shell, aplicaciones y seguridad empresarial"
+  },
+  "features": [
+    {
+      "it": "Solar si usa solo dalla pagina HTTPS: il primo amministratore registra la propria passkey dalla pagina (rete locale, 10 minuti), poi crea account e inviti monouso. Ogni utente ha le sue passkey, permessi granulari e una scheda Applicazioni per avviare e fermare i servizi.",
+      "en": "Solar is used only from the HTTPS page: the first administrator registers a passkey there (local network, 10 minutes), then creates accounts and single-use invites. Each user has their own passkeys, granular permissions and an Applications tab to start and stop services.",
+      "fr": "Solar s'utilise uniquement depuis la page HTTPS : le premier administrateur y enregistre sa passkey (réseau local, 10 minutes), puis crée comptes et invitations à usage unique. Chaque utilisateur a ses passkeys, des permissions fines et un onglet Applications pour démarrer et arrêter les services.",
+      "es": "Solar se usa solo desde la página HTTPS: el primer administrador registra su passkey allí (red local, 10 minutos) y luego crea cuentas e invitaciones de un solo uso. Cada usuario tiene sus passkeys, permisos granulares y una pestaña Aplicaciones para iniciar y detener servicios."
+    },
+    {
+      "it": "Nuova scheda Sicurezza: registro di audit firmato e a prova di manomissione, conferma con passkey per le azioni sensibili, certificato TLS ruotabile senza interruzioni con avviso di scadenza, backup cifrato con ripristino, metriche di salute e limite alle richieste.",
+      "en": "New Security tab: signed tamper-evident audit log, passkey confirmation for sensitive actions, TLS certificate rotation without downtime with an expiry warning, encrypted backup with restore, health metrics and request rate limiting.",
+      "fr": "Nouvel onglet Sécurité : journal d'audit signé et inviolable, confirmation par passkey des actions sensibles, rotation du certificat TLS sans interruption avec alerte d'expiration, sauvegarde chiffrée avec restauration, métriques de santé et limitation des requêtes.",
+      "es": "Nueva pestaña Seguridad: registro de auditoría firmado a prueba de manipulación, confirmación con passkey de las acciones sensibles, rotación del certificado TLS sin interrupción con aviso de caducidad, copia cifrada con restauración, métricas de salud y límite de solicitudes."
+    }
+  ]
+}

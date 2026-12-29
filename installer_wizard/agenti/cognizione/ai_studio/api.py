@@ -11,9 +11,11 @@ from .inference_service import StudioBrainUnavailable
 from .service import StudioService
 from .streaming_service import StreamingService
 from .voice_log.api import routes as voice_routes
+from .solar_link.api import routes as solar_routes
 
 admin_routes = APIRouter(prefix="/api/ai_studio", tags=["ai_studio"])
 admin_routes.include_router(voice_routes)
+admin_routes.include_router(solar_routes)
 
 service = StudioService()
 

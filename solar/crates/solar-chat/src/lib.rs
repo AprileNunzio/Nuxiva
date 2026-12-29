@@ -3,7 +3,9 @@
 mod frame;
 mod store;
 
-pub use store::{ConversationStore, ConversationSummary, MAX_MESSAGES};
+pub use store::{
+    ConversationListing, ConversationStore, ConversationSummary, DamagedConversation, MAX_MESSAGES,
+};
 
 #[cfg(test)]
 #[allow(

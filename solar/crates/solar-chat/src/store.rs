@@ -4,8 +4,8 @@ use std::sync::Arc;
 
 use serde::{Deserialize, Serialize};
 use solar_domain::{
-    Clock, ConversationId, Entropy, Label, Message, MessageId, MessageText, ProjectId, Role,
-    SolarError, SolarResult,
+    Clock, ConversationId, Entropy, ErrorKind, Label, Message, MessageId, MessageText, ProjectId,
+    Role, SolarError, SolarResult,
 };
 use solar_vault::Vault;
 
@@ -26,6 +26,18 @@ pub struct ConversationSummary {
     pub id: ConversationId,
     pub title: Label,
     pub created_ms: u64,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DamagedConversation {
+    pub id: ConversationId,
+    pub reason: &'static str,
+}
+
+#[derive(Debug, Default)]
+pub struct ConversationListing {
+    pub readable: Vec<ConversationSummary>,
+    pub damaged: Vec<DamagedConversation>,
 }
 
 #[derive(Debug)]
@@ -145,9 +157,17 @@ impl ConversationStore {
     }
 
     pub fn list(&self) -> SolarResult<Vec<ConversationSummary>> {
+        let listing = self.list_with_damage()?;
+        match listing.damaged.first() {
+            Some(damaged) => Err(SolarError::integrity(damaged.reason)),
+            None => Ok(listing.readable),
+        }
+    }
+
+    pub fn list_with_damage(&self) -> SolarResult<ConversationListing> {
         let reader =
             fs::read_dir(&self.dir).map_err(|e| SolarError::io("solar.error.chat.list", &e))?;
-        let mut out = Vec::new();
+        let mut listing = ConversationListing::default();
         for item in reader {
             let item = item.map_err(|e| SolarError::io("solar.error.chat.list", &e))?;
             let name = item.file_name().to_string_lossy().into_owned();
@@ -155,14 +175,22 @@ impl ConversationStore {
                 continue;
             };
             let id = ConversationId::parse(stem)?;
-            let (header, _) = self.open_frames(id)?;
-            out.push(ConversationSummary {
-                id,
-                title: header.title,
-                created_ms: header.created_ms,
-            });
+            match self.open_frames(id) {
+                Ok((header, _)) => listing.readable.push(ConversationSummary {
+                    id,
+                    title: header.title,
+                    created_ms: header.created_ms,
+                }),
+                Err(error) if error.kind() == ErrorKind::Integrity => {
+                    listing.damaged.push(DamagedConversation {
+                        id,
+                        reason: error.key(),
+                    });
+                }
+                Err(error) => return Err(error),
+            }
         }
-        out.sort_by_key(|c| c.created_ms);
-        Ok(out)
+        listing.readable.sort_by_key(|c| c.created_ms);
+        Ok(listing)
     }
 }

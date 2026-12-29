@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Solar: nodi e dispositivi con router, associazione sicura e profili",
+    "en": "Solar: nodes and devices with router, secure pairing and profiles",
+    "fr": "Solar : nœuds et appareils avec routeur, appairage sûr et profils",
+    "es": "Solar: nodos y dispositivos con enrutador, emparejamiento seguro y perfiles"
+  },
+  "features": [
+    {
+      "it": "Solar gestisce dispositivi come nodi: scoperta, approvazione, associazione sicura, scelta automatica del nodo giusto per ogni compito, voce, profili per dispositivo e modalità bambini. Nuovi dispositivi si aggiungono solo con dati.",
+      "en": "Solar handles devices as nodes: discovery, approval, secure pairing, automatic choice of the right node for each task, voice, device profiles and child mode. New devices are added with data only.",
+      "fr": "Solar gère les appareils comme des nœuds : découverte, approbation, appairage sûr, choix automatique du bon nœud par tâche, voix, profils d'appareil et mode enfant. Les nouveaux appareils s'ajoutent avec des données seulement.",
+      "es": "Solar gestiona dispositivos como nodos: descubrimiento, aprobación, emparejamiento seguro, elección automática del nodo adecuado por tarea, voz, perfiles y modo infantil. Los nuevos dispositivos se añaden solo con datos."
+    }
+  ]
+}

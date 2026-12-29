@@ -19,6 +19,7 @@ pub struct Controller {
     api: Api,
     session: Session,
     next_id: u64,
+    damaged: usize,
 }
 
 fn text_of(value: &Value, pointer: &str) -> SolarResult<String> {
@@ -36,6 +37,7 @@ impl Controller {
             api,
             session: Session::owner(),
             next_id: 1,
+            damaged: 0,
         }
     }
 
@@ -92,8 +94,17 @@ impl Controller {
         })
     }
 
+    #[must_use]
+    pub const fn damaged(&self) -> usize {
+        self.damaged
+    }
+
     fn conversation(&mut self, project: &str) -> SolarResult<String> {
         let list = self.call("chat.list", &json!({"project": project}))?;
+        self.damaged = list
+            .get("damaged")
+            .and_then(Value::as_array)
+            .map_or(0, Vec::len);
         if let Some(first) = list
             .get("conversations")
             .and_then(Value::as_array)

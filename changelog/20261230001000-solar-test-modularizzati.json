@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "title": {
+    "it": "Nuxiva Solar: test del servizio web suddivisi",
+    "en": "Nuxiva Solar: web service tests split",
+    "fr": "Nuxiva Solar : tests du service web scindés",
+    "es": "Nuxiva Solar: pruebas del servicio web divididas"
+  },
+  "fixes": [
+    {
+      "it": "I test del servizio web Solar sono divisi in file sotto le 500 righe, senza cambiare il comportamento del servizio.",
+      "en": "The Solar web service tests are split into files under 500 lines, with no change to service behaviour.",
+      "fr": "Les tests du service web Solar sont scindés en fichiers de moins de 500 lignes, sans changer le comportement du service.",
+      "es": "Las pruebas del servicio web Solar se dividen en archivos de menos de 500 líneas, sin cambiar el comportamiento del servicio."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[Unit]
+Description=Nuxiva Solar signed update installer
+After=nuxiva-solar-web.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/nuxiva-solar-web/nuxiva-solar-web apply-inbox
+Environment=NUXIVA_SOLAR_INSTALL_DIR=/opt/nuxiva-solar-web
+Environment=NUXIVA_SOLAR_UPDATE_PUBKEY=/etc/nuxiva-solar-update/release.pub
+Environment=NUXIVA_SOLAR_UPDATE_STATE=/var/lib/nuxiva-solar-update
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/nuxiva-solar-web /var/lib/nuxiva-solar-update
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+UMask=0077

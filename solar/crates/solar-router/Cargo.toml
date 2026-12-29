@@ -1,0 +1,24 @@
+[package]
+name = "nuxiva-solar-router"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "solar_router"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+nuxiva-solar-domain = { path = "../solar-domain" }
+nuxiva-solar-node = { path = "../solar-node" }
+nuxiva-solar-registry = { path = "../solar-registry" }
+blake3 = { version = "1", default-features = false, features = ["std", "pure"] }
+ed25519-dalek = { version = "2", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+nuxiva-solar-node = { path = "../solar-node", features = ["testing"] }

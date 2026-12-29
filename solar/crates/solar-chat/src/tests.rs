@@ -8,7 +8,15 @@ use solar_vault::{StaticKeySource, Vault};
 use crate::*;
 
 fn make(dir: &tempfile::TempDir, key: u8, project: u8) -> ConversationStore {
+    make_after(dir, key, project, 0)
+}
+
+fn make_after(dir: &tempfile::TempDir, key: u8, project: u8, skip: usize) -> ConversationStore {
+    use solar_domain::Entropy;
     let entropy = Arc::new(CounterEntropy::default());
+    for _ in 0..skip {
+        entropy.fill(&mut [0u8; 16]).expect("fill");
+    }
     let vault =
         Vault::from_source(&StaticKeySource::new([key; 32]), entropy.clone()).expect("vault");
     ConversationStore::new(
@@ -86,4 +94,21 @@ fn rejects_bad_input_and_unknown_conversation() {
     let other = solar_domain::ConversationId::from_bytes([9; 16]);
     assert!(s.append(other, Role::User, "x").is_err());
     assert!(s.load(other).is_err());
+}
+
+#[test]
+fn unreadable_conversation_is_reported_and_does_not_block_listing() {
+    let dir = tempfile::tempdir().expect("tmp");
+    let mut old = make(&dir, 1, 1);
+    let lost = old.create("vecchia").expect("create");
+    let mut current = make_after(&dir, 2, 1, 50);
+    let fresh = current.create("nuova").expect("create");
+    let listing = current.list_with_damage().expect("listing");
+    assert_eq!(listing.readable.len(), 1);
+    assert_eq!(listing.readable[0].id, fresh.id);
+    assert_eq!(listing.damaged.len(), 1);
+    assert_eq!(listing.damaged[0].id, lost.id);
+    assert_eq!(listing.damaged[0].reason, "solar.error.vault.open");
+    assert!(current.list().is_err());
+    assert!(dir.path().join(format!("{}.nxc", lost.id)).exists());
 }

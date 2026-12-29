@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "capabilities": [
+    {
+      "id": "gpu_drivers",
+      "version": 1,
+      "origin": "local",
+      "summary": "Check the video card and plan or install the right driver, always asking confirmation and never rebooting by itself.",
+      "inputs": [
+        {
+          "name": "action",
+          "ty": "text",
+          "required": false
+        }
+      ],
+      "output": "text",
+      "effects": [
+        "write"
+      ],
+      "reversible": false,
+      "min_role": "owner",
+      "nodes": [
+        "server"
+      ]
+    }
+  ]
+}

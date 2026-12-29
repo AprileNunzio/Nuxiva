@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Solar: trasporto dei nodi, accesso alla console e integrazioni",
+    "en": "Solar: node transport, console sign-in and integrations",
+    "fr": "Solar : transport des nœuds, accès à la console et intégrations",
+    "es": "Solar: transporte de nodos, acceso a la consola e integraciones"
+  },
+  "features": [
+    {
+      "it": "La console di Solar mostra l'elenco dei nodi solo dopo l'accesso. Aggiunti il trasporto leggero con consegna garantita, la conversazione vocale con interruzione, le guardie per domotica e telecamere e il piano di autoscoperta.",
+      "en": "The Solar console shows the node list only after sign-in. Added lightweight transport with guaranteed delivery, voice conversation with barge-in, safeguards for home automation and cameras, and the self-discovery plan.",
+      "fr": "La console de Solar affiche la liste des nœuds seulement après connexion. Ajout du transport léger à livraison garantie, de la conversation vocale avec interruption, des garde-fous domotique et caméras et du plan d'autodécouverte.",
+      "es": "La consola de Solar muestra la lista de nodos solo tras iniciar sesión. Se añaden el transporte ligero con entrega garantizada, la conversación por voz con interrupción, las protecciones de domótica y cámaras y el plan de autodescubrimiento."
+    }
+  ]
+}

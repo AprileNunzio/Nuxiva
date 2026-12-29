@@ -1,6 +1,7 @@
 use solar_domain::{SolarError, SolarResult};
 
 pub const MAX_HEAD_BYTES: usize = 8 * 1024;
+pub const MAX_BODY_BYTES: usize = 1024 * 1024;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Request {
@@ -9,6 +10,8 @@ pub struct Request {
     pub origin: Option<String>,
     pub csrf: Option<String>,
     pub session: Option<String>,
+    pub invite: Option<String>,
+    pub body: Vec<u8>,
 }
 
 fn safe_path(path: &str) -> bool {
@@ -21,7 +24,12 @@ fn safe_path(path: &str) -> bool {
             .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'/' | b'-' | b'_' | b'.'))
 }
 
-pub fn parse_request(head: &[u8]) -> SolarResult<Request> {
+pub fn parse_request(raw: &[u8]) -> SolarResult<Request> {
+    let split = raw
+        .windows(4)
+        .position(|w| w == b"\r\n\r\n")
+        .map_or(raw.len(), |p| p.saturating_add(4));
+    let (head, body) = raw.split_at(split);
     if head.len() > MAX_HEAD_BYTES {
         return Err(SolarError::limit("solar.error.console.head_size"));
     }
@@ -42,7 +50,10 @@ pub fn parse_request(head: &[u8]) -> SolarResult<Request> {
         origin: None,
         csrf: None,
         session: None,
+        invite: None,
+        body: Vec::new(),
     };
+    let mut declared = 0usize;
     for line in lines.take_while(|l| !l.is_empty()) {
         let Some((name, value)) = line.split_once(':') else {
             return Err(SolarError::invalid("solar.error.console.header"));
@@ -52,16 +63,34 @@ pub fn parse_request(head: &[u8]) -> SolarResult<Request> {
             "origin" => request.origin = Some(value),
             "x-csrf-token" => request.csrf = Some(value),
             "x-session" => request.session = Some(value),
+            "x-invite" => request.invite = Some(value),
+            "content-length" => {
+                declared = value
+                    .parse()
+                    .map_err(|_| SolarError::invalid("solar.error.console.content_length"))?;
+            }
             _ => {}
         }
     }
+    if declared > MAX_BODY_BYTES {
+        return Err(SolarError::limit("solar.error.console.body_size"));
+    }
+    if body.len() < declared {
+        return Err(SolarError::invalid("solar.error.console.body_truncated"));
+    }
+    request.body = body.get(..declared).unwrap_or_default().to_vec();
     Ok(request)
 }
 
 #[must_use]
 pub fn render(status: u16, reason: &str, body: &str) -> Vec<u8> {
+    render_typed(status, reason, "application/json", body)
+}
+
+#[must_use]
+pub fn render_typed(status: u16, reason: &str, content_type: &str, body: &str) -> Vec<u8> {
     let mut out = format!(
-        "HTTP/1.1 {status} {reason}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n",
+        "HTTP/1.1 {status} {reason}\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nConnection: close\r\n",
         body.len()
     );
     for (name, value) in crate::headers::SECURITY_HEADERS {

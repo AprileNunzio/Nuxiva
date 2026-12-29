@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Nuxiva Solar come programma installato: manifesto e stato",
+    "en": "Nuxiva Solar as an installed program: manifest and status",
+    "fr": "Nuxiva Solar comme programme installé : manifeste et état",
+    "es": "Nuxiva Solar como programa instalado: manifiesto y estado"
+  },
+  "features": [
+    {
+      "it": "Nuxiva Solar ha un manifesto da programma (porta, servizio, permessi, canale di aggiornamento) e la pagina di amministrazione può leggerne stato e versione.",
+      "en": "Nuxiva Solar has a program manifest (port, service, permissions, update channel) and the administration page can read its status and version.",
+      "fr": "Nuxiva Solar dispose d'un manifeste de programme (port, service, permissions, canal de mise à jour) et la page d'administration peut en lire l'état et la version.",
+      "es": "Nuxiva Solar tiene un manifiesto de programa (puerto, servicio, permisos, canal de actualización) y la página de administración puede leer su estado y versión."
+    }
+  ]
+}

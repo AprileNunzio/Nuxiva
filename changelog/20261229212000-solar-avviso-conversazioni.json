@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Solar: avviso quando ci sono conversazioni non leggibili",
+    "en": "Solar: warning when conversations are unreadable",
+    "fr": "Solar : avertissement quand des conversations sont illisibles",
+    "es": "Solar: aviso cuando hay conversaciones ilegibles"
+  },
+  "features": [
+    {
+      "it": "Solar mostra un avviso con il numero di conversazioni che non si riesce a leggere. Restano conservate senza modifiche e il progetto continua a funzionare in una nuova conversazione.",
+      "en": "Solar shows a warning with the number of conversations that cannot be read. They are kept unchanged and the project keeps working in a new conversation.",
+      "fr": "Solar affiche un avertissement avec le nombre de conversations illisibles. Elles sont conservées sans modification et le projet continue de fonctionner dans une nouvelle conversation.",
+      "es": "Solar muestra un aviso con el número de conversaciones que no se pueden leer. Se conservan sin cambios y el proyecto sigue funcionando en una conversación nueva."
+    }
+  ]
+}

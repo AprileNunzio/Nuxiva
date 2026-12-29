@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Nuxiva Solar: backup e ripristino cifrati",
+    "en": "Nuxiva Solar: encrypted backup and restore",
+    "fr": "Nuxiva Solar : sauvegarde et restauration chiffrées",
+    "es": "Nuxiva Solar: copia de seguridad y restauración cifradas"
+  },
+  "features": [
+    {
+      "it": "Dalla pagina 8080 l'amministratore crea, verifica e ripristina backup cifrati di account, concessioni e audit di Solar; il ripristino fa prima una copia di sicurezza, rifiuta file alterati e non riscrive la storia dell'audit.",
+      "en": "From the 8080 page the administrator creates, verifies and restores encrypted backups of Solar accounts, grants and audit; restore first takes a safety copy, refuses tampered files and never rewrites audit history.",
+      "fr": "Depuis la page 8080 l'administrateur crée, vérifie et restaure des sauvegardes chiffrées des comptes, autorisations et audit de Solar ; la restauration fait d'abord une copie de sécurité, refuse les fichiers altérés et ne réécrit jamais l'historique d'audit.",
+      "es": "Desde la página 8080 el administrador crea, verifica y restaura copias cifradas de cuentas, concesiones y auditoría de Solar; la restauración hace antes una copia de seguridad, rechaza archivos alterados y nunca reescribe el historial de auditoría."
+    }
+  ]
+}

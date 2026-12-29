@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "title": {
+    "it": "Nuxiva Solar: aggiornamenti firmati con rollback automatico",
+    "en": "Nuxiva Solar: signed updates with automatic rollback",
+    "fr": "Nuxiva Solar : mises à jour signées avec retour arrière automatique",
+    "es": "Nuxiva Solar: actualizaciones firmadas con reversión automática"
+  },
+  "features": [
+    {
+      "it": "L'amministratore carica dalla 8080 un pacchetto di aggiornamento di Solar firmato (Ed25519): viene verificato prima dell'installazione, rifiuta pacchetti alterati, di altra firma o più vecchi, conserva la versione precedente e torna indietro da solo se il servizio non parte, senza sudo manuale.",
+      "en": "The administrator uploads a signed (Ed25519) Solar update package from 8080: it is verified before installation, tampered, foreign-signed or older packages are refused, the previous version is kept and the service rolls back on its own if it fails to start, with no manual sudo.",
+      "fr": "L'administrateur envoie depuis la 8080 un paquet de mise à jour Solar signé (Ed25519) : il est vérifié avant l'installation, les paquets altérés, d'une autre signature ou plus anciens sont refusés, la version précédente est conservée et le service revient en arrière seul s'il ne démarre pas, sans sudo manuel.",
+      "es": "El administrador sube desde la 8080 un paquete de actualización de Solar firmado (Ed25519): se verifica antes de instalar, se rechazan paquetes alterados, de otra firma o más antiguos, se conserva la versión anterior y el servicio revierte solo si no arranca, sin sudo manual."
+    }
+  ]
+}

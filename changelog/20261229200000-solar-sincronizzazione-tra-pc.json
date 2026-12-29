@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Solar: sincronizzazione tra PC in rete",
+    "en": "Solar: network sync between PCs",
+    "fr": "Solar : synchronisation réseau entre PC",
+    "es": "Solar: sincronización en red entre PC"
+  },
+  "features": [
+    {
+      "it": "Solar riallinea in rete i dati di due PC dopo il lavoro offline, scambiando solo ciò che manca e scartando i dispositivi non approvati. Provato su una connessione reale.",
+      "en": "Solar now realigns the data of two PCs over the network after offline work, exchanging only what is missing and rejecting unapproved devices. Tested over a real connection.",
+      "fr": "Solar réaligne en réseau les données de deux PC après un travail hors ligne, en n'échangeant que ce qui manque et en écartant les appareils non approuvés. Testé sur une vraie connexion.",
+      "es": "Solar realinea en red los datos de dos PC tras el trabajo sin conexión, intercambiando solo lo que falta y rechazando dispositivos no aprobados. Probado en una conexión real."
+    }
+  ]
+}

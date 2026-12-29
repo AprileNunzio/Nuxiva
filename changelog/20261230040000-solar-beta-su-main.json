@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "title": {
+    "it": "Nuxiva Solar con accesso senza shell e livello enterprise",
+    "en": "Nuxiva Solar with shell-free access and enterprise level",
+    "fr": "Nuxiva Solar avec accès sans shell et niveau entreprise",
+    "es": "Nuxiva Solar con acceso sin shell y nivel empresarial"
+  },
+  "features": [
+    {
+      "it": "Porta su main tutte le novità di Solar della beta: accesso con passkey dalla sola pagina HTTPS, account e inviti, applicazioni, audit firmato, backup cifrato, rotazione TLS e dipendenze di sistema aggiornate.",
+      "en": "Brings to main all the Solar changes from beta: passkey access from the HTTPS page only, accounts and invites, applications, signed audit, encrypted backup, TLS rotation and updated system dependencies.",
+      "fr": "Apporte sur main toutes les nouveautés de Solar de la bêta : accès par passkey depuis la seule page HTTPS, comptes et invitations, applications, audit signé, sauvegarde chiffrée, rotation TLS et dépendances système mises à jour.",
+      "es": "Lleva a main todas las novedades de Solar de la beta: acceso con passkey solo desde la página HTTPS, cuentas e invitaciones, aplicaciones, auditoría firmada, copia cifrada, rotación TLS y dependencias del sistema actualizadas."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nuxiva-solar-web",
+  "kind": "service",
+  "name": "Nuxiva Solar",
+  "port": 8081,
+  "protocol": "https",
+  "unit": "nuxiva-solar-web.service",
+  "install_dir": "/opt/nuxiva-solar-web",
+  "data_dir": "/var/lib/nuxiva-solar-web",
+  "user": "nuxiva-solar-web",
+  "permissions": ["network.listen.private", "storage.own"],
+  "isolation": ["process", "cookie", "keys", "data"],
+  "update": {"channel": "signed-release", "automatic": false, "signature": "required"}
+}

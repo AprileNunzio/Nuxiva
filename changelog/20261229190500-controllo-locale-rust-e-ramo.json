@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Il controllo locale salta il Rust solo-Unix su Windows e confronta con il ramo pubblicato",
+    "en": "The local check skips Unix-only Rust on Windows and compares with the branch being published",
+    "fr": "Le contrôle local saute le Rust réservé à Unix sous Windows et compare avec la branche publiée",
+    "es": "La comprobación local omite el Rust solo Unix en Windows y compara con la rama publicada"
+  },
+  "features": [
+    {
+      "it": "Su Windows il controllo prima del push salta clippy e test del workspace nativo, che usa API solo Unix, dicendolo chiaramente nel riepilogo; inoltre confronta note di rilascio e allineamento con il ramo che si sta pubblicando, come la CI su GitHub.",
+      "en": "On Windows the pre-push check skips clippy and tests of the native workspace, which uses Unix-only APIs, saying so clearly in the summary; it also compares release notes and alignment with the branch being published, like GitHub CI.",
+      "fr": "Sous Windows le contrôle avant push saute clippy et les tests du workspace natif, qui utilise des API réservées à Unix, en le disant clairement dans le résumé ; il compare aussi les notes de version et l'alignement avec la branche publiée, comme la CI GitHub.",
+      "es": "En Windows la comprobación previa al push omite clippy y las pruebas del workspace nativo, que usa API solo Unix, indicándolo claramente en el resumen; además compara notas de versión y alineación con la rama que se publica, como la CI de GitHub."
+    }
+  ],
+  "fixes": []
+}

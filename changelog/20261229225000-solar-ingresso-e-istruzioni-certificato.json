@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Nuxiva Solar: ingresso con un clic e istruzioni per installare il certificato",
+    "en": "Nuxiva Solar: one-click entry and certificate installation instructions",
+    "fr": "Nuxiva Solar : entrée en un clic et instructions pour installer le certificat",
+    "es": "Nuxiva Solar: entrada con un clic e instrucciones para instalar el certificado"
+  },
+  "features": [
+    {
+      "it": "Dal pulsante di Nuxiva Solar si entra nel servizio con la propria identità Nuxiva, in una nuova finestra. L'amministratore autorizza o revoca gli utenti dallo stesso pannello.",
+      "en": "The Nuxiva Solar button signs you in to the service with your own Nuxiva identity, in a new window. The administrator authorises or revokes users from the same panel.",
+      "fr": "Le bouton Nuxiva Solar vous connecte au service avec votre propre identité Nuxiva, dans une nouvelle fenêtre. L'administrateur autorise ou révoque les utilisateurs depuis le même panneau.",
+      "es": "El botón de Nuxiva Solar te conecta al servicio con tu propia identidad Nuxiva, en una ventana nueva. El administrador autoriza o revoca a los usuarios desde el mismo panel."
+    },
+    {
+      "it": "La pagina dei certificati spiega come installare il certificato di Nuxiva su Windows, macOS, Android, iOS e Linux, così i browser non mostrano più avvisi.",
+      "en": "The certificates page explains how to install the Nuxiva certificate on Windows, macOS, Android, iOS and Linux, so browsers stop showing warnings.",
+      "fr": "La page des certificats explique comment installer le certificat Nuxiva sur Windows, macOS, Android, iOS et Linux, afin que les navigateurs n'affichent plus d'avertissements.",
+      "es": "La página de certificados explica cómo instalar el certificado de Nuxiva en Windows, macOS, Android, iOS y Linux, para que los navegadores dejen de mostrar avisos."
+    }
+  ]
+}

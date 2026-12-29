@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Nuxiva Solar: sessioni più corte, rotazione e blocco account",
+    "en": "Nuxiva Solar: shorter sessions, rotation and account lockout",
+    "fr": "Nuxiva Solar : sessions plus courtes, rotation et verrouillage de compte",
+    "es": "Nuxiva Solar: sesiones más cortas, rotación y bloqueo de cuenta"
+  },
+  "features": [
+    {
+      "it": "Le sessioni Solar scadono dopo 10 minuti di inattività e 4 ore in assoluto, ogni accesso ruota l'identificativo, ogni utente ha al massimo 3 sessioni (la più vecchia viene chiusa) e l'account si blocca per 15 minuti dopo 5 tentativi falliti da qualsiasi indirizzo.",
+      "en": "Solar sessions expire after 10 idle minutes and 4 hours overall, every sign-in rotates the session id, each user has at most 3 sessions (the oldest is closed) and the account locks for 15 minutes after 5 failed attempts from any address.",
+      "fr": "Les sessions Solar expirent après 10 minutes d'inactivité et 4 heures au total, chaque connexion renouvelle l'identifiant, chaque utilisateur a au plus 3 sessions (la plus ancienne est fermée) et le compte est verrouillé 15 minutes après 5 échecs depuis n'importe quelle adresse.",
+      "es": "Las sesiones de Solar caducan tras 10 minutos de inactividad y 4 horas en total, cada acceso rota el identificador, cada usuario tiene como máximo 3 sesiones (se cierra la más antigua) y la cuenta se bloquea 15 minutos tras 5 intentos fallidos desde cualquier dirección."
+    }
+  ]
+}

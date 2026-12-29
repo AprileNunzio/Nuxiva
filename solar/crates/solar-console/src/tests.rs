@@ -175,3 +175,210 @@ fn serves_over_a_real_socket() {
     serve_one(&listener, &mut console(), 0).expect("serve");
     assert!(client.join().expect("join").contains("\"status\":\"ok\""));
 }
+
+#[derive(Debug)]
+struct Fixed;
+
+impl solar_domain::Entropy for Fixed {
+    fn fill(&self, buf: &mut [u8]) -> solar_domain::SolarResult<()> {
+        for (i, b) in buf.iter_mut().enumerate() {
+            *b = u8::try_from(i).unwrap_or(0).wrapping_mul(7).wrapping_add(3);
+        }
+        Ok(())
+    }
+}
+
+#[derive(Debug)]
+struct Stub;
+
+impl NodeSource for Stub {
+    fn nodes_json(&self) -> String {
+        r#"{"nodes":[]}"#.to_owned()
+    }
+}
+
+#[derive(Debug)]
+struct StubWidgets;
+
+impl crate::WidgetSource for StubWidgets {
+    fn widgets_json(&self, now_ms: u64) -> String {
+        format!(r#"{{"now_ms":{now_ms},"widgets":[]}}"#)
+    }
+
+    fn data_json(&self, now_ms: u64) -> String {
+        format!(r#"{{"now_ms":{now_ms}}}"#)
+    }
+}
+
+#[derive(Debug)]
+struct StubAssets;
+
+impl crate::AssetSource for StubAssets {
+    fn asset(&self, path: &str) -> Option<crate::Asset> {
+        (path == "/").then_some(crate::Asset {
+            content_type: "text/html; charset=utf-8",
+            body: "<p>ok</p>",
+        })
+    }
+}
+
+#[derive(Debug)]
+struct StubExt;
+
+impl crate::ApiExtension for StubExt {
+    fn handle(
+        &mut self,
+        request: &crate::Request,
+        session_user: Option<&str>,
+        _peer: &str,
+        _now_ms: u64,
+    ) -> Option<crate::ApiReply> {
+        match request.path.as_str() {
+            "/api/webauthn/login/finish" => Some(crate::ApiReply {
+                status: if request.body == b"ok" { 200 } else { 401 },
+                body: r#"{"ok":true}"#.to_owned(),
+                grant_session: true,
+                subject: Some("u1".to_owned()),
+                revoke: None,
+            }),
+            "/api/webauthn/register/begin" => Some(crate::ApiReply {
+                status: if session_user == Some("u1") { 200 } else { 401 },
+                body: r#"{"challenge":"x"}"#.to_owned(),
+                grant_session: false,
+                subject: None,
+                revoke: None,
+            }),
+            _ => None,
+        }
+    }
+}
+
+fn admin() -> AdminConsole {
+    AdminConsole {
+        inner: console(),
+        auth: AdminAuth::new(),
+        nodes: Box::new(Stub),
+        widgets: Box::new(StubWidgets),
+        assets: Box::new(StubAssets),
+        entropy: Box::new(Fixed),
+        ext: Box::new(StubExt),
+    }
+}
+
+fn login(c: &mut AdminConsole, now: u64) -> String {
+    let raw = text(&c.handle(
+        "ip",
+        now,
+        b"POST /api/webauthn/login/finish HTTP/1.1\r\nContent-Length: 2\r\n\r\nok",
+    ));
+    assert!(raw.starts_with("HTTP/1.1 200"), "{raw}");
+    raw.split("\"session\":\"")
+        .nth(1)
+        .and_then(|r| r.split('"').next())
+        .expect("session")
+        .to_owned()
+}
+
+#[test]
+fn extension_can_grant_a_session_and_see_session_state() {
+    let mut c = admin();
+    let denied = text(&c.handle(
+        "ip",
+        0,
+        b"POST /api/webauthn/login/finish HTTP/1.1\r\nContent-Length: 2\r\n\r\nno",
+    ));
+    assert!(denied.starts_with("HTTP/1.1 401"));
+    let anon = text(&c.handle(
+        "ip",
+        0,
+        b"POST /api/webauthn/register/begin HTTP/1.1\r\n\r\n",
+    ));
+    assert!(anon.starts_with("HTTP/1.1 401"));
+    let session = login(&mut c, 1);
+    let req = format!("POST /api/webauthn/register/begin HTTP/1.1\r\nX-Session: {session}\r\n\r\n");
+    assert!(text(&c.handle("ip", 2, req.as_bytes())).starts_with("HTTP/1.1 200"));
+}
+
+#[test]
+fn request_body_is_parsed_and_bounded() {
+    let raw = b"POST /api/x HTTP/1.1\r\nContent-Length: 3\r\n\r\nabcEXTRA";
+    assert_eq!(parse_request(raw).expect("req").body, b"abc");
+    assert!(parse_request(b"POST /api/x HTTP/1.1\r\nContent-Length: 9\r\n\r\nabc").is_err());
+    let huge = format!(
+        "POST /api/x HTTP/1.1\r\nContent-Length: {}\r\n\r\n",
+        MAX_BODY_BYTES + 1
+    );
+    assert!(parse_request(huge.as_bytes()).is_err());
+}
+
+#[test]
+fn login_route_issues_widgets_access() {
+    let mut c = admin();
+    let session = login(&mut c, 1);
+    let req = format!("GET /api/widgets HTTP/1.1\r\nX-Session: {session}\r\n\r\n");
+    assert!(text(&c.handle("ip", 2, req.as_bytes())).contains("\"widgets\""));
+    let data = format!("GET /api/data HTTP/1.1\r\nX-Session: {session}\r\n\r\n");
+    assert!(text(&c.handle("ip", 2, data.as_bytes())).contains("now_ms"));
+    assert!(
+        text(&c.handle("ip", 2, b"GET /api/widgets HTTP/1.1\r\n\r\n")).starts_with("HTTP/1.1 401")
+    );
+}
+
+#[test]
+fn static_assets_are_served_with_their_type() {
+    let mut c = admin();
+    let page = text(&c.handle("ip", 0, b"GET / HTTP/1.1\r\n\r\n"));
+    assert!(
+        page.starts_with("HTTP/1.1 200")
+            && page.contains("text/html")
+            && page.contains("<p>ok</p>")
+    );
+    assert!(text(&c.handle("ip", 0, b"GET /nope HTTP/1.1\r\n\r\n")).starts_with("HTTP/1.1 404"));
+}
+
+#[test]
+fn node_list_needs_a_logged_in_session() {
+    let mut c = admin();
+    let anon = text(&c.handle("ip", 0, b"GET /api/nodes HTTP/1.1\r\n\r\n"));
+    assert!(anon.starts_with("HTTP/1.1 401"));
+    let token = login(&mut c, 1);
+    let ok = format!("GET /api/nodes HTTP/1.1\r\nX-Session: {token}\r\n\r\n");
+    let reply = text(&c.handle("ip", 2, ok.as_bytes()));
+    assert!(reply.starts_with("HTTP/1.1 200") && reply.contains("\"nodes\""));
+    assert!(text(&c.handle("ip", 20 * 60 * 1000, ok.as_bytes())).starts_with("HTTP/1.1 401"));
+    c.auth.logout(&token);
+    assert!(!c.auth.valid(&token, 3));
+    assert!(text(&c.handle("ip", 3, b"GET /health HTTP/1.1\r\n\r\n")).starts_with("HTTP/1.1 200"));
+}
+
+#[test]
+fn revoking_a_subject_ends_its_sessions() {
+    let mut c = admin();
+    let session = login(&mut c, 1);
+    assert!(c.auth.valid(&session, 2));
+    c.auth.revoke_subject("u1");
+    assert!(!c.auth.valid(&session, 2));
+}
+
+#[test]
+fn every_route_is_rate_limited_per_peer() {
+    let mut c = admin();
+    c.inner.limiter = AttemptLimiter::new(5, 1000);
+    let get = b"GET /api/data HTTP/1.1\r\nHost: x\r\n\r\n";
+    let statuses: Vec<u16> = (0..8)
+        .map(|_| {
+            let reply = c.handle("10.0.0.1", 1, get);
+            String::from_utf8_lossy(&reply)[9..12]
+                .parse()
+                .expect("status")
+        })
+        .collect();
+    assert_eq!(&statuses[..5], &[401; 5]);
+    assert_eq!(&statuses[5..], &[429; 3]);
+    let other = c.handle("10.0.0.2", 1, get);
+    assert!(String::from_utf8_lossy(&other).contains(" 401 "));
+    let later = c.handle("10.0.0.1", 2000, get);
+    assert!(String::from_utf8_lossy(&later).contains(" 401 "));
+    let asset = c.handle("10.0.0.3", 1, b"GET / HTTP/1.1\r\nHost: x\r\n\r\n");
+    assert!(String::from_utf8_lossy(&asset).contains(" 200 "));
+}

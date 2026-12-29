@@ -17,6 +17,7 @@ export component AppWindow inherits Window {
     in property <int> selected: -1;
     in property <int> status;
     in property <string> status-detail;
+    in property <int> damaged;
     callback select-project(int);
     callback create-project(string);
     callback send-message(string);
@@ -35,6 +36,7 @@ export component AppWindow inherits Window {
             has-project: root.selected >= 0;
             status: root.status;
             status-detail: root.status-detail;
+            damaged: root.damaged;
             send(text) => { root.send-message(text); }
         }
     }
@@ -52,6 +54,7 @@ export component AppWindow inherits Window {
             has-project: root.selected >= 0;
             status: root.status;
             status-detail: root.status-detail;
+            damaged: root.damaged;
             send(text) => { root.send-message(text); }
         }
     }

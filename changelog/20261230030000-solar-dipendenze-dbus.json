@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "title": {
+    "it": "Nuxiva Solar: dipendenze di sistema aggiornate per la sicurezza",
+    "en": "Nuxiva Solar: system dependencies updated for security",
+    "fr": "Nuxiva Solar : dépendances système mises à jour pour la sécurité",
+    "es": "Nuxiva Solar: dependencias del sistema actualizadas por seguridad"
+  },
+  "fixes": [
+    {
+      "it": "Aggiornati i componenti di Solar che parlano con D-Bus: un messaggio malformato non può più bloccare il programma né consumarne la memoria.",
+      "en": "Updated the Solar components that talk to D-Bus: a malformed message can no longer block the program or use up its memory.",
+      "fr": "Composants de Solar qui parlent à D-Bus mis à jour : un message mal formé ne peut plus bloquer le programme ni épuiser sa mémoire.",
+      "es": "Actualizados los componentes de Solar que hablan con D-Bus: un mensaje mal formado ya no puede bloquear el programa ni agotar su memoria."
+    }
+  ]
+}

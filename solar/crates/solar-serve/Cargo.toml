@@ -1,0 +1,36 @@
+[package]
+name = "nuxiva-solar-serve"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "solar-serve"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+nuxiva-solar-domain = { path = "../solar-domain" }
+nuxiva-solar-system = { path = "../solar-system" }
+nuxiva-solar-console = { path = "../solar-console" }
+nuxiva-solar-widgets = { path = "../solar-widgets" }
+nuxiva-solar-node = { path = "../solar-node" }
+nuxiva-solar-registry = { path = "../solar-registry" }
+nuxiva-solar-events = { path = "../solar-events" }
+nuxiva-solar-memory = { path = "../solar-memory" }
+ed25519-dalek = { version = "2", default-features = false, features = ["std", "zeroize"] }
+blake3 = { version = "1", default-features = false, features = ["std", "pure"] }
+nuxiva-solar-webauthn = { path = "../solar-webauthn" }
+nuxiva-solar-accounts = { path = "../solar-accounts" }
+nuxiva-solar-apps = { path = "../solar-apps" }
+serde = { version = "1", features = ["derive"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rcgen = { version = "0.13", default-features = false, features = ["pem", "ring"] }
+serde_json = "1"
+time = { version = "0.3", default-features = false }
+nuxiva-solar-audit = { path = "../solar-audit" }
+nuxiva-solar-vault = { path = "../solar-vault" }

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Controlli di qualità: il test degli stili non dipende più dalla cartella di avvio",
+    "en": "Quality checks: the styles test no longer depends on the launch folder",
+    "fr": "Contrôles qualité : le test des styles ne dépend plus du dossier de lancement",
+    "es": "Controles de calidad: la prueba de estilos ya no depende de la carpeta de inicio"
+  },
+  "fixes": [
+    {
+      "it": "Il controllo degli stili ora dà lo stesso risultato da qualunque cartella venga avviato.",
+      "en": "The styles check now gives the same result from whichever folder it is launched.",
+      "fr": "Le contrôle des styles donne maintenant le même résultat quel que soit le dossier de lancement.",
+      "es": "El control de estilos da ahora el mismo resultado desde cualquier carpeta de inicio."
+    }
+  ]
+}

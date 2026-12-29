@@ -76,10 +76,16 @@ fn report(window: &AppWindow, result: &SolarResult<()>) {
         }
         Err(error) => {
             window.set_status(1);
+            let code = error.detail().unwrap_or_else(|| error.key());
             let text = window
                 .global::<ErrorText>()
-                .invoke_describe(SharedString::from(error.key()));
-            window.set_status_detail(text);
+                .invoke_describe(SharedString::from(code));
+            window.set_status_detail(SharedString::from(format!("{text} ({code})")));
+            record_failure(&format!(
+                "{} {}",
+                error.key(),
+                error.detail().unwrap_or_default()
+            ));
         }
     }
 }
@@ -92,6 +98,7 @@ fn refresh(window: &AppWindow, state: &mut State) -> SolarResult<()> {
         None => Vec::new(),
     };
     window.set_messages(lines(&history));
+    window.set_damaged(i32::try_from(state.controller.damaged()).unwrap_or(i32::MAX));
     window.set_selected(
         state
             .selected

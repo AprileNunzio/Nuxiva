@@ -4,6 +4,9 @@ all-features = true
 [advisories]
 version = 2
 yanked = "deny"
+ignore = [
+  { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.5 arriva da p256 usato da Solar solo per verificare firme WebAuthn su dati pubblici; la vulnerabilità riguarda operazioni con segreti e non esiste una versione compatibile corretta" },
+]
 
 [licenses]
 version = 2
@@ -14,6 +17,7 @@ allow = [
   "BSD-2-Clause",
   "BSD-3-Clause",
   "ISC",
+  "OpenSSL",
   "Unicode-3.0",
   "Zlib",
   "CC0-1.0",

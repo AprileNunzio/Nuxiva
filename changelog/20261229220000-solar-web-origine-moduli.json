@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Solar web: l'accesso dal browser non viene più respinto",
+    "en": "Solar web: sign-in from the browser is no longer rejected",
+    "fr": "Solar web : la connexion depuis le navigateur n'est plus refusée",
+    "es": "Solar web: el acceso desde el navegador ya no se rechaza"
+  },
+  "fixes": [
+    {
+      "it": "Premendo Entra nella pagina di accesso di Solar compariva un errore di origine e non si poteva accedere. Ora l'accesso dal browser funziona e il servizio accetta solo gli indirizzi per cui è configurato.",
+      "en": "Pressing Enter on the Solar sign-in page showed an origin error and sign-in was impossible. Sign-in from the browser now works and the service accepts only the addresses it is configured for.",
+      "fr": "Appuyer sur Entrer sur la page de connexion de Solar affichait une erreur d'origine et la connexion était impossible. La connexion depuis le navigateur fonctionne maintenant et le service n'accepte que les adresses pour lesquelles il est configuré.",
+      "es": "Al pulsar Entrar en la página de acceso de Solar aparecía un error de origen y no se podía acceder. Ahora el acceso desde el navegador funciona y el servicio solo acepta las direcciones para las que está configurado."
+    }
+  ]
+}

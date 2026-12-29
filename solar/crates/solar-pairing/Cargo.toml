@@ -1,0 +1,26 @@
+[package]
+name = "nuxiva-solar-pairing"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "solar_pairing"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+nuxiva-solar-domain = { path = "../solar-domain" }
+nuxiva-solar-node = { path = "../solar-node" }
+blake3 = { version = "1", default-features = false, features = ["std", "pure"] }
+ed25519-dalek = { version = "2", default-features = false, features = ["std", "zeroize"] }
+spake2 = { version = "0.4", default-features = false, features = ["std"] }
+zeroize = "1"
+rand_core = "0.6"
+
+[dev-dependencies]
+nuxiva-solar-node = { path = "../solar-node", features = ["testing"] }

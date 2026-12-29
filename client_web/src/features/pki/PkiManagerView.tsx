@@ -16,6 +16,15 @@ import { useScopedI18n } from '../../shared/i18n/useScopedI18n';
 import { downloadClientBundle, fetchPkiStatus, generateEnterpriseCertificate } from './pkiApi';
 import { PkiStatus } from './types';
 
+const CA_SYSTEMS = ['windows', 'macos', 'android', 'ios', 'linux'] as const;
+const CA_SYSTEM_NAMES: Record<(typeof CA_SYSTEMS)[number], string> = {
+  windows: 'Windows',
+  macos: 'macOS',
+  android: 'Android',
+  ios: 'iOS',
+  linux: 'Linux',
+};
+
 export const PkiManagerView: React.FC = () => {
   const { t } = useScopedI18n('features/pki');
   const [status, setStatus] = useState<PkiStatus | null>(null);
@@ -182,6 +191,18 @@ export const PkiManagerView: React.FC = () => {
               {t('download_ca_pem')}
             </a>
           </div>
+          <details className="mt-3 rounded-xl border border-outline-variant/40 p-3 text-xs text-on-surface-variant">
+            <summary className="cursor-pointer font-semibold text-on-surface">{t('ca_help_title')}</summary>
+            <p className="mt-2">{t('ca_help_intro')}</p>
+            <dl className="mt-2 space-y-2">
+              {CA_SYSTEMS.map((system) => (
+                <div key={system}>
+                  <dt className="font-semibold text-on-surface">{CA_SYSTEM_NAMES[system]}</dt>
+                  <dd>{t(`ca_help_${system}`)}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
         </div>
 
         <div className="flex flex-col justify-between rounded-2xl border border-outline-variant/60 bg-surface-container p-5 shadow-sm">

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Solar: l'amministratore autorizza gli utenti dalla pagina di amministrazione",
+    "en": "Solar: the administrator authorises users from the administration page",
+    "fr": "Solar : l'administrateur autorise les utilisateurs depuis la page d'administration",
+    "es": "Solar: el administrador autoriza a los usuarios desde la página de administración"
+  },
+  "features": [
+    {
+      "it": "Solo l'amministratore può autorizzare o revocare l'accesso a Solar per un utente Nuxiva esistente. Ogni utente autorizzato entra in Solar con la propria identità Nuxiva, senza password da digitare e senza poter entrare come un altro utente.",
+      "en": "Only the administrator can authorise or revoke Solar access for an existing Nuxiva user. Each authorised user enters Solar with their own Nuxiva identity, with no password to type and no way to enter as someone else.",
+      "fr": "Seul l'administrateur peut autoriser ou révoquer l'accès à Solar pour un utilisateur Nuxiva existant. Chaque utilisateur autorisé entre dans Solar avec sa propre identité Nuxiva, sans mot de passe à saisir et sans pouvoir entrer sous un autre nom.",
+      "es": "Solo el administrador puede autorizar o revocar el acceso a Solar para un usuario Nuxiva existente. Cada usuario autorizado entra en Solar con su propia identidad Nuxiva, sin contraseña que escribir y sin poder entrar como otro usuario."
+    }
+  ]
+}

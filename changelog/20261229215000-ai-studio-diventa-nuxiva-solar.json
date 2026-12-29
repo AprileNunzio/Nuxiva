@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "AI Studio diventa Nuxiva Solar, con accesso separato sulla porta 8081",
+    "en": "AI Studio becomes Nuxiva Solar, with a separate sign-in on port 8081",
+    "fr": "AI Studio devient Nuxiva Solar, avec une connexion séparée sur le port 8081",
+    "es": "AI Studio pasa a llamarse Nuxiva Solar, con acceso separado en el puerto 8081"
+  },
+  "features": [
+    {
+      "it": "L'app si chiama ora Nuxiva Solar in tutte le lingue. Un nuovo pulsante apre in una nuova finestra il servizio Solar indipendente sulla porta 8081, con il suo accesso. Chat, memoria e cartelle di rete restano disponibili come prima.",
+      "en": "The app is now called Nuxiva Solar in every language. A new button opens the independent Solar service on port 8081 in a new window, with its own sign-in. Chats, memory and network folders remain available as before.",
+      "fr": "L'application s'appelle désormais Nuxiva Solar dans toutes les langues. Un nouveau bouton ouvre dans une nouvelle fenêtre le service Solar indépendant sur le port 8081, avec sa propre connexion. Les conversations, la mémoire et les dossiers réseau restent disponibles comme avant.",
+      "es": "La aplicación se llama ahora Nuxiva Solar en todos los idiomas. Un nuevo botón abre en una ventana nueva el servicio Solar independiente en el puerto 8081, con su propio acceso. Los chats, la memoria y las carpetas de red siguen disponibles como antes."
+    }
+  ]
+}

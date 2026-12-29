@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Solar: gli errori mostrano il codice per trovare la causa",
+    "en": "Solar: errors show their code to help find the cause",
+    "fr": "Solar : les erreurs affichent leur code pour trouver la cause",
+    "es": "Solar: los errores muestran su código para hallar la causa"
+  },
+  "fixes": [
+    {
+      "it": "Quando Solar non riesce a fare un'operazione, ora mostra anche il codice dell'errore e lo salva nel file solar-error.log, così il problema si può individuare e correggere.",
+      "en": "When Solar fails to complete an operation, it now also shows the error code and saves it to the solar-error.log file, so the problem can be found and fixed.",
+      "fr": "Quand Solar n'arrive pas à terminer une opération, il affiche maintenant le code d'erreur et l'enregistre dans le fichier solar-error.log pour trouver et corriger le problème.",
+      "es": "Cuando Solar no logra completar una operación, ahora muestra también el código del error y lo guarda en el archivo solar-error.log para poder localizar y corregir el problema."
+    }
+  ]
+}

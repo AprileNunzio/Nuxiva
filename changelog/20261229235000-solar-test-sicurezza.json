@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Nuxiva Solar: test di sicurezza e parser HTTP più rigoroso",
+    "en": "Nuxiva Solar: security tests and stricter HTTP parser",
+    "fr": "Nuxiva Solar : tests de sécurité et analyseur HTTP plus strict",
+    "es": "Nuxiva Solar: pruebas de seguridad y analizador HTTP más estricto"
+  },
+  "fixes": [
+    {
+      "it": "Il servizio Solar rifiuta intestazioni HTTP duplicate (Host, Origin, Cookie, Content-Length), con caratteri di controllo o con nome non valido.",
+      "en": "The Solar service refuses duplicate HTTP headers (Host, Origin, Cookie, Content-Length), headers with control characters or invalid names.",
+      "fr": "Le service Solar refuse les en-têtes HTTP dupliqués (Host, Origin, Cookie, Content-Length), avec caractères de contrôle ou nom invalide.",
+      "es": "El servicio Solar rechaza cabeceras HTTP duplicadas (Host, Origin, Cookie, Content-Length), con caracteres de control o nombre no válido."
+    }
+  ]
+}

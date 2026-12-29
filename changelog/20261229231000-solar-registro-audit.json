@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "title": {
+    "it": "Nuxiva Solar: registro di audit a catena di hash",
+    "en": "Nuxiva Solar: hash-chained audit log",
+    "fr": "Nuxiva Solar : journal d'audit à chaîne de hachage",
+    "es": "Nuxiva Solar: registro de auditoría con cadena de hash"
+  },
+  "features": [
+    {
+      "it": "Il servizio Solar registra accessi, uscite, concessioni, revoche e rifiuti in un registro append-only a catena di hash con chiave: ogni modifica, rimozione o riordino è rilevata, e l'amministratore lo consulta e lo verifica dalla pagina 8080.",
+      "en": "The Solar service records logins, logouts, grants, revocations and refusals in an append-only keyed hash-chained log: any edit, removal or reordering is detected, and the administrator reads and verifies it from the 8080 page.",
+      "fr": "Le service Solar enregistre connexions, déconnexions, autorisations, révocations et refus dans un journal en ajout seul à chaîne de hachage à clé : toute modification, suppression ou réordonnancement est détecté, et l'administrateur le consulte et le vérifie depuis la page 8080.",
+      "es": "El servicio Solar registra accesos, salidas, concesiones, revocaciones y rechazos en un registro de solo adición con cadena de hash con clave: cualquier edición, eliminación o reordenación se detecta, y el administrador lo consulta y verifica desde la página 8080."
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useStudioI18n } from '../scope';
 import type { Project, Thread, Workpiece3DData } from '../types';
 import { VOICE_VIEW_ID } from '../voice/constants';
+import { SolarLauncher } from './SolarLauncher';
 
 interface ProjectSidebarProps {
   projects: Project[];
@@ -66,6 +67,8 @@ export const ProjectSidebar: React.FC<ProjectSidebarProps> = ({
           <span>＋</span>
           <span>{t('new_chat')}</span>
         </button>
+
+        <SolarLauncher />
 
         <div className="flex items-center justify-between gap-1 pt-1">
           <div className="flex-1 relative">

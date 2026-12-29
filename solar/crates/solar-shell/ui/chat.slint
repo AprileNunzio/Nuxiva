@@ -9,6 +9,7 @@ export component ChatPane inherits Rectangle {
     in property <bool> has-project;
     in property <int> status;
     in property <string> status-detail;
+    in property <int> damaged;
     callback send(string);
     background: Tokens.background;
     VerticalLayout {
@@ -45,6 +46,11 @@ export component ChatPane inherits Rectangle {
                     }
                 }
             }
+        }
+        if root.damaged > 0: Text {
+            text: @tr("" => "solar.warning.damaged") + " " + root.damaged;
+            color: Tokens.warning;
+            wrap: word-wrap;
         }
         if root.status == 1: Text {
             text: @tr("" => "solar.status.error") + " " + root.status-detail;
