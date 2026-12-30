@@ -1,0 +1,74 @@
+import { Tokens } from "../tokens.slint";
+import { JobRow } from "rows.slint";
+import { ControlLabels } from "labels.slint";
+import { ActionButton } from "button.slint";
+
+component JobCard inherits Rectangle {
+    in property <JobRow> entry;
+    callback cancel();
+    callback resume(bool);
+    height: card.preferred-height + 24px;
+    border-radius: 8px;
+    background: Tokens.surface;
+    card := VerticalLayout {
+        x: 12px;
+        y: 12px;
+        width: parent.width - 24px;
+        spacing: 8px;
+        Text {
+            text: root.entry.title;
+            color: Tokens.text;
+            font-weight: 700;
+            wrap: word-wrap;
+        }
+        Text {
+            text: ControlLabels.describe(root.entry.state) + " · " + ControlLabels.describe(root.entry.class);
+            color: Tokens.muted;
+            wrap: word-wrap;
+        }
+        if root.entry.detail != "": Text {
+            text: root.entry.detail;
+            color: Tokens.muted;
+            wrap: word-wrap;
+        }
+        if root.entry.needs-confirmation: Text {
+            text: @tr("" => "solar.job.confirm_hint");
+            color: Tokens.warning;
+            wrap: word-wrap;
+        }
+        HorizontalLayout {
+            spacing: 8px;
+            alignment: start;
+            if root.entry.can-resume: ActionButton {
+                label: root.entry.needs-confirmation ? @tr("" => "solar.job.resume_confirmed") : @tr("" => "solar.job.resume");
+                clicked => { root.resume(root.entry.needs-confirmation); }
+            }
+            if root.entry.can-cancel: ActionButton {
+                label: @tr("" => "solar.job.cancel");
+                danger: true;
+                clicked => { root.cancel(); }
+            }
+        }
+    }
+}
+
+export component JobList inherits Flickable {
+    in property <[JobRow]> rows;
+    callback cancel(string);
+    callback resume(string, bool);
+    content-height: column.preferred-height;
+    column := VerticalLayout {
+        width: parent.width;
+        spacing: 8px;
+        padding: 12px;
+        if root.rows.length == 0: Text {
+            text: @tr("" => "solar.job.none");
+            color: Tokens.muted;
+        }
+        for item in root.rows: JobCard {
+            entry: item;
+            cancel => { root.cancel(item.id); }
+            resume(confirmed) => { root.resume(item.id, confirmed); }
+        }
+    }
+}

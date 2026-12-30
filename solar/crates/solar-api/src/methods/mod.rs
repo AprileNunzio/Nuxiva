@@ -3,6 +3,7 @@ mod chat;
 mod consent;
 mod exec;
 mod fs;
+mod jobs;
 mod project;
 mod system;
 
@@ -40,9 +41,9 @@ fn scope_of(method: &str) -> Option<SessionScope> {
         | "fs.read" | "chat.list" | "chat.load" | "bridge.catalog" | "bridge.plan" => {
             Some(SessionScope::Read)
         }
-        "project.create" | "fs.write" | "fs.mkdir" | "fs.remove" | "chat.create" | "chat.send" => {
-            Some(SessionScope::Write)
-        }
+        "job.list" => Some(SessionScope::Read),
+        "job.submit" | "job.cancel" | "job.resume" | "project.create" | "fs.write" | "fs.mkdir"
+        | "fs.remove" | "chat.create" | "chat.send" | "chat.reply" => Some(SessionScope::Write),
         "exec.run" | "exec.shell" | "exec.install" | "bridge.run" => Some(SessionScope::Exec),
         "consent.pending" | "consent.answer" => Some(SessionScope::Consent),
         "project.set_mode" => Some(SessionScope::Admin),
@@ -89,6 +90,11 @@ pub fn dispatch(api: &Api, session: &Session, method: &str, params: Value) -> So
         "chat.list" => chat::list(api, params),
         "chat.load" => chat::load(api, params),
         "chat.send" => chat::send(api, params),
+        "chat.reply" => chat::reply(api, params),
+        "job.list" => jobs::list(api, params),
+        "job.submit" => jobs::submit(api, params),
+        "job.cancel" => jobs::cancel(api, params),
+        "job.resume" => jobs::resume(api, session, params),
         "consent.pending" => Ok(consent::pending(api)),
         "consent.answer" => consent::answer(api, session, params),
         _ => Err(SolarError::not_found("solar.error.api.method")),

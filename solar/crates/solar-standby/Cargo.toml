@@ -16,5 +16,12 @@ workspace = true
 [dependencies]
 nuxiva-solar-domain = { path = "../solar-domain" }
 nuxiva-solar-node = { path = "../solar-node" }
+nuxiva-solar-memory = { path = "../solar-memory" }
+nuxiva-solar-sync = { path = "../solar-sync" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 blake3 = { version = "1", default-features = false, features = ["std", "pure"] }
 ed25519-dalek = { version = "2", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+nuxiva-solar-domain = { path = "../solar-domain", features = ["testing"] }

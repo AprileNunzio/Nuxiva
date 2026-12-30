@@ -73,3 +73,26 @@ fn destinations_are_allowlisted_https_only() {
         Err(DestError::NotAllowed)
     );
 }
+
+#[test]
+fn mqtt_packets_are_well_formed() {
+    let c = mqtt::connect("nuxiva", Some("u"), Some("p"), 30).unwrap_or_default();
+    assert_eq!(c.first(), Some(&0x10));
+    assert_eq!(
+        c.get(1).copied(),
+        Some(u8::try_from(c.len() - 2).unwrap_or(0))
+    );
+    let p = mqtt::publish("nuxiva/nvr/cam1/event/person", b"on", true).unwrap_or_default();
+    assert_eq!(p.first(), Some(&0x31));
+    assert!(p.ends_with(b"on"));
+    assert_eq!(mqtt::publish("a/#", b"x", false), Err(MqttError::Field));
+    assert_eq!(mqtt::connect("", None, None, 10), Err(MqttError::Field));
+    assert_eq!(mqtt::check_connack(&[0x20, 2, 0, 0]), Ok(()));
+    assert_eq!(
+        mqtt::check_connack(&[0x20, 2, 0, 5]),
+        Err(MqttError::Refused)
+    );
+    let big = vec![0u8; 300];
+    let long = mqtt::publish("t", &big, false).unwrap_or_default();
+    assert_eq!(long.get(1).copied().map(|b| b & 0x80), Some(0x80));
+}

@@ -22,6 +22,11 @@ impl Dispatcher {
         Self::default()
     }
 
+    #[must_use]
+    pub fn targets(&self) -> &[Target] {
+        &self.targets
+    }
+
     pub fn register(&mut self, target: Target) -> SolarResult<()> {
         if self.targets.len() >= MAX_TARGETS {
             return Err(SolarError::limit("solar.error.fleet.too_many_targets"));

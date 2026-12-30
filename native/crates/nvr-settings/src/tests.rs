@@ -83,3 +83,21 @@ fn telegram_requires_well_formed_token_and_chat_and_old_files_still_load() {
     let bytes = serde_json::to_vec(&legacy).unwrap_or_default();
     assert!(crate::migrate::load(&bytes).is_ok());
 }
+
+#[test]
+fn broker_requires_valid_host_and_port_when_mqtt_is_on() {
+    let mut s = sample();
+    s.integration.mqtt = true;
+    assert_eq!(s.validate(), Err(SettingsError::Invalid));
+    s.broker.host = "broker.example.org".to_owned();
+    s.broker.port = 8883;
+    assert!(s.validate().is_ok());
+    s.broker.host = "bad host/".to_owned();
+    assert_eq!(s.validate(), Err(SettingsError::Invalid));
+    s.broker.host = "broker.example.org".to_owned();
+    s.broker.pass = "x".to_owned();
+    assert_eq!(s.validate(), Err(SettingsError::Invalid));
+    s.broker.user = "u".to_owned();
+    let blob = seal(&s, &[7u8; 32], &[1u8; 24]).unwrap_or_default();
+    assert_eq!(open(&blob, &[7u8; 32]), Ok(s));
+}

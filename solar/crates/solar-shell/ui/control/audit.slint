@@ -1,0 +1,44 @@
+import { Tokens } from "../tokens.slint";
+import { AuditRow } from "rows.slint";
+import { ControlLabels } from "labels.slint";
+
+export component AuditList inherits Flickable {
+    in property <[AuditRow]> rows;
+    in property <string> total;
+    in property <bool> intact: true;
+    content-height: column.preferred-height;
+    column := VerticalLayout {
+        width: parent.width;
+        spacing: 6px;
+        padding: 12px;
+        Text {
+            text: root.intact ? @tr("" => "solar.audit.intact") + " " + root.total : @tr("" => "solar.audit.broken");
+            color: root.intact ? Tokens.text : Tokens.danger;
+            font-weight: 700;
+            wrap: word-wrap;
+        }
+        for row in root.rows: Rectangle {
+            height: line.preferred-height + 16px;
+            border-radius: 6px;
+            background: Tokens.surface;
+            line := VerticalLayout {
+                x: 10px;
+                y: 8px;
+                width: parent.width - 20px;
+                Text {
+                    text: row.seq + " " + row.actor;
+                    color: Tokens.muted;
+                }
+                Text {
+                    text: row.capability;
+                    color: Tokens.text;
+                    wrap: word-wrap;
+                }
+                Text {
+                    text: ControlLabels.describe(row.outcome);
+                    color: row.outcome == "denied" || row.outcome == "failed_outcome" ? Tokens.danger : Tokens.text;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,26 @@
+import { Tokens } from "../tokens.slint";
+
+export component ActionButton inherits Rectangle {
+    in property <string> label;
+    in property <bool> enabled: true;
+    in property <bool> danger: false;
+    callback clicked();
+    min-width: 88px;
+    height: 44px;
+    border-radius: 6px;
+    background: !root.enabled ? Tokens.surface : root.danger ? Tokens.danger : Tokens.accent;
+    opacity: root.enabled ? 1 : 0.5;
+    accessible-role: button;
+    accessible-label: root.label;
+    accessible-enabled: root.enabled;
+    Text {
+        text: root.label;
+        color: Tokens.on-accent;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    TouchArea {
+        enabled: root.enabled;
+        clicked => { root.clicked(); }
+    }
+}

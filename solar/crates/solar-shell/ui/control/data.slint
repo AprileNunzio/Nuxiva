@@ -1,0 +1,15 @@
+import { ConsentRow, JobRow, AuditRow } from "rows.slint";
+
+export global ControlData {
+    in-out property <int> tab: 0;
+    in property <[ConsentRow]> consents;
+    in property <[JobRow]> jobs;
+    in property <[AuditRow]> audit;
+    in property <string> audit-total: "0";
+    in property <bool> audit-intact: true;
+    in property <string> error;
+    callback refresh();
+    callback answer(string, string);
+    callback cancel-job(string);
+    callback resume-job(string, bool);
+}

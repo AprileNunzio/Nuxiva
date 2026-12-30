@@ -15,6 +15,8 @@ mod local_node;
 mod metrics;
 mod nodes;
 mod ops_routes;
+mod os_mode;
+mod os_routes;
 mod services;
 mod shared;
 mod state;
@@ -113,7 +115,10 @@ fn build(config: &Config) -> SolarResult<Built> {
             live: Live::boot(&OsEntropy, SystemClock.now_ms())?,
             apps: Arc::clone(&apps),
         }),
-        assets: Box::new(WebAssets),
+        assets: match &config.os_dir {
+            Some(dir) => Box::new(os_mode::OsAssets::open(dir)?),
+            None => Box::new(WebAssets),
+        },
         entropy: Box::new(OsEntropy),
         ext: Box::new({
             let mut ext = AuthExt::new(
@@ -126,6 +131,9 @@ fn build(config: &Config) -> SolarResult<Built> {
                 now,
             );
             ext.fresh_ms = config.fresh_ms;
+            if config.os_dir.is_some() {
+                ext.os = Some(os_mode::api(&config.state_dir)?);
+            }
             ext
         }),
     };

@@ -1,0 +1,67 @@
+import { Tokens } from "../tokens.slint";
+import { Cards } from "cards.slint";
+import { Stage } from "stage.slint";
+import { MemoryCell, HubCell, FleetCell, DeviceCell, StandbyCell } from "rows.slint";
+
+export component OverviewPage inherits Rectangle {
+    in property <[MemoryCell]> memory;
+    in property <string> memory-total;
+    in property <float> memory-weight;
+    in property <[HubCell]> hub;
+    in property <bool> audit-intact: true;
+    in property <string> audit-entries;
+    in property <[FleetCell]> fleet;
+    in property <[DeviceCell]> devices;
+    in property <StandbyCell> standby;
+    in property <bool> motion: true;
+    property <bool> compact: self.width < 720px;
+    background: Tokens.background;
+
+    if !root.compact: HorizontalLayout {
+        Stage {
+            horizontal-stretch: 1;
+            nodes: root.fleet;
+            memory-weight: root.memory-weight;
+            motion: root.motion;
+            standby-alert: root.standby.proposal;
+        }
+        Flickable {
+            width: 380px;
+            content-height: wide-cards.preferred-height;
+            wide-cards := Cards {
+                width: parent.width;
+                memory: root.memory;
+                memory-total: root.memory-total;
+                hub: root.hub;
+                audit-intact: root.audit-intact;
+                audit-entries: root.audit-entries;
+                fleet: root.fleet;
+                devices: root.devices;
+                standby: root.standby;
+            }
+        }
+    }
+    if root.compact: Flickable {
+        content-height: compact-column.preferred-height;
+        compact-column := VerticalLayout {
+            width: parent.width;
+            Stage {
+                height: max(180px, min(root.height * 0.4, root.width));
+                nodes: root.fleet;
+                memory-weight: root.memory-weight;
+                motion: root.motion;
+                standby-alert: root.standby.proposal;
+            }
+            Cards {
+                memory: root.memory;
+                memory-total: root.memory-total;
+                hub: root.hub;
+                audit-intact: root.audit-intact;
+                audit-entries: root.audit-entries;
+                fleet: root.fleet;
+                devices: root.devices;
+                standby: root.standby;
+            }
+        }
+    }
+}

@@ -60,6 +60,15 @@ impl AuditLog {
         Ok(())
     }
 
+    pub fn restore(entries: Vec<AuditEntry>) -> SolarResult<Self> {
+        if entries.len() > MAX_ENTRIES {
+            return Err(SolarError::limit("solar.error.audit.full"));
+        }
+        let log = Self { entries };
+        log.verify()?;
+        Ok(log)
+    }
+
     pub fn tamper_for_test(&mut self, index: usize, action: &str) {
         if let Some(entry) = self.entries.get_mut(index) {
             action.clone_into(&mut entry.action);

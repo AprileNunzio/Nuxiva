@@ -1,0 +1,23 @@
+[package]
+name = "nuxiva-solar-osapi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "solar_osapi"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+nuxiva-solar-domain = { path = "../solar-domain" }
+nuxiva-solar-console = { path = "../solar-console" }
+nuxiva-solar-vfs = { path = "../solar-vfs" }
+nuxiva-solar-settings = { path = "../solar-settings" }
+nuxiva-solar-profile = { path = "../solar-profile" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

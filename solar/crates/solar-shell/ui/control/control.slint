@@ -1,0 +1,61 @@
+import { Tokens } from "../tokens.slint";
+import { ControlData } from "data.slint";
+import { ConsentList } from "consents.slint";
+import { JobList } from "jobs.slint";
+import { AuditList } from "audit.slint";
+
+export component ControlPage inherits Rectangle {
+    background: Tokens.background;
+    VerticalLayout {
+        Rectangle {
+            height: 48px;
+            background: Tokens.surface;
+            HorizontalLayout {
+                padding: 4px;
+                spacing: 4px;
+                for tab[index] in 3: Rectangle {
+                    min-width: 44px;
+                    border-radius: 6px;
+                    background: index == ControlData.tab ? Tokens.accent : transparent;
+                    Text {
+                        text: index == 0 ? @tr("" => "solar.control.consents") : index == 1 ? @tr("" => "solar.control.jobs") : @tr("" => "solar.control.audit");
+                        color: index == ControlData.tab ? Tokens.on-accent : Tokens.text;
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
+                        overflow: elide;
+                    }
+                    TouchArea {
+                        accessible-role: button;
+                        accessible-label: index == 0 ? @tr("" => "solar.control.consents") : index == 1 ? @tr("" => "solar.control.jobs") : @tr("" => "solar.control.audit");
+                        clicked => {
+                            ControlData.tab = index;
+                            ControlData.refresh();
+                        }
+                    }
+                }
+            }
+        }
+        if ControlData.error != "": Text {
+            text: @tr("" => "solar.status.error") + " " + ControlData.error;
+            color: Tokens.danger;
+            wrap: word-wrap;
+        }
+        if ControlData.tab == 0: ConsentList {
+            vertical-stretch: 1;
+            rows: ControlData.consents;
+            answer(id, choice) => { ControlData.answer(id, choice); }
+        }
+        if ControlData.tab == 1: JobList {
+            vertical-stretch: 1;
+            rows: ControlData.jobs;
+            cancel(id) => { ControlData.cancel-job(id); }
+            resume(id, confirmed) => { ControlData.resume-job(id, confirmed); }
+        }
+        if ControlData.tab == 2: AuditList {
+            vertical-stretch: 1;
+            rows: ControlData.audit;
+            total: ControlData.audit-total;
+            intact: ControlData.audit-intact;
+        }
+    }
+}

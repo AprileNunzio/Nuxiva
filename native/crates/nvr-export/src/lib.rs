@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+pub mod bundle;
 pub mod manifest;
 pub mod package;
 

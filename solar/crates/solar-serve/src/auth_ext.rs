@@ -28,6 +28,7 @@ pub struct AuthExt {
     pub services: Services,
     pub fresh: BTreeMap<String, u64>,
     pub fresh_ms: u64,
+    pub os: Option<solar_osapi::OsApi>,
 }
 
 pub fn reply(status: u16, body: String) -> ApiReply {
@@ -109,6 +110,7 @@ impl AuthExt {
             services,
             fresh: BTreeMap::new(),
             fresh_ms: FRESH_MS,
+            os: None,
         }
     }
 
@@ -165,6 +167,9 @@ impl ApiExtension for AuthExt {
         now_ms: u64,
     ) -> Option<ApiReply> {
         let path = request.path.as_str();
+        if solar_osapi::OsApi::owns(path) {
+            return self.os_route(request, session_user, now_ms);
+        }
         if !routed(path) {
             return None;
         }

@@ -16,6 +16,7 @@ pub struct Config {
     pub state_dir: PathBuf,
     pub tls_names: Vec<String>,
     pub fresh_ms: u64,
+    pub os_dir: Option<PathBuf>,
 }
 
 fn var(name: &str) -> Option<String> {
@@ -53,6 +54,7 @@ impl Config {
         Ok(Self {
             bind,
             fresh_ms,
+            os_dir: var("SOLAR_OS_DIR").map(PathBuf::from),
             rp_id,
             origin,
             state_dir: PathBuf::from(

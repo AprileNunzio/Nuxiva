@@ -1986,13 +1986,27 @@ dependencies = [
 name = "nuxiva-blender-bridge"
 version = "5.8.38"
 dependencies = [
+ "nuxiva-bridge-exec",
  "serde",
  "serde_json",
 ]
 
 [[package]]
+name = "nuxiva-bridge-exec"
+version = "5.8.37"
+
+[[package]]
 name = "nuxiva-bus-core"
 version = "5.8.38"
+
+[[package]]
+name = "nuxiva-cad-bridge"
+version = "5.8.37"
+dependencies = [
+ "nuxiva-bridge-exec",
+ "serde",
+ "serde_json",
+]
 
 [[package]]
 name = "nuxiva-cam-detect"
@@ -2278,6 +2292,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-device-surface"
+version = "5.8.37"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-devid-core"
 version = "5.8.38"
 dependencies = [
@@ -2431,6 +2453,13 @@ version = "5.8.38"
 dependencies = [
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "nuxiva-firmware-core"
+version = "5.8.37"
+dependencies = [
+ "serde",
 ]
 
 [[package]]
@@ -2924,6 +2953,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-node-linux"
+version = "5.8.37"
+dependencies = [
+ "serde",
+]
+
+[[package]]
 name = "nuxiva-nvr-api"
 version = "5.8.38"
 dependencies = [
@@ -3039,9 +3075,11 @@ version = "5.8.38"
 dependencies = [
  "hmac",
  "nuxiva-nvr-core",
+ "rustls",
  "serde",
  "serde_json",
  "sha2",
+ "webpki-roots",
 ]
 
 [[package]]
@@ -3491,6 +3529,14 @@ version = "5.8.38"
 dependencies = [
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "nuxiva-surface-jni"
+version = "5.8.37"
+dependencies = [
+ "jni",
+ "nuxiva-device-surface",
 ]
 
 [[package]]

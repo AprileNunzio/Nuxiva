@@ -1,4 +1,7 @@
-export type LoginFailure = 'invalid_credentials' | 'rate_limited' | 'rejected' | 'unreachable';
+import { solarBackend } from '../../shared/solar_backend/mode';
+import { PasskeyError, passkeyLogin } from '../../shared/solar_backend/passkey';
+
+export type LoginFailure = 'invalid_credentials' | 'rate_limited' | 'rejected' | 'unreachable' | 'passkey_unsupported' | 'passkey_cancelled';
 
 export class LoginError extends Error {
   constructor(readonly reason: LoginFailure) {
@@ -31,7 +34,31 @@ export async function fetchSessionUser(): Promise<string | null> {
   return typeof user === 'string' && isValidUsername(user) ? user : null;
 }
 
+const PASSKEY_FAILURES: Readonly<Record<PasskeyError['reason'], LoginFailure>> = {
+  unsupported: 'passkey_unsupported',
+  cancelled: 'passkey_cancelled',
+  rejected: 'invalid_credentials',
+  rate_limited: 'rate_limited',
+  unreachable: 'unreachable',
+};
+
+async function loginWithPasskey(): Promise<string> {
+  try {
+    await passkeyLogin();
+  } catch (cause) {
+    throw new LoginError(cause instanceof PasskeyError ? PASSKEY_FAILURES[cause.reason] : 'rejected');
+  }
+  const user = await fetchSessionUser();
+  if (user === null) {
+    throw new LoginError('rejected');
+  }
+  return user;
+}
+
 export async function login(username: string, password: string): Promise<string> {
+  if (solarBackend) {
+    return loginWithPasskey();
+  }
   if (!isValidUsername(username) || password.length === 0 || password.length > 1024) {
     throw new LoginError('invalid_credentials');
   }

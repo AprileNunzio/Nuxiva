@@ -14,15 +14,26 @@ pub struct ChatLine {
     pub text: String,
 }
 
+#[derive(Clone)]
+pub(crate) struct ModelHandle(pub(crate) std::sync::Arc<dyn solar_agents::ModelClient>);
+
+impl core::fmt::Debug for ModelHandle {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        f.write_str("ModelHandle")
+    }
+}
+
 #[derive(Debug)]
 pub struct Controller {
     api: Api,
     session: Session,
     next_id: u64,
     damaged: usize,
+    pub(crate) model: Option<ModelHandle>,
+    pub(crate) audit: Option<(std::path::PathBuf, std::sync::Arc<solar_vault::Vault>)>,
 }
 
-fn text_of(value: &Value, pointer: &str) -> SolarResult<String> {
+pub(crate) fn text_of(value: &Value, pointer: &str) -> SolarResult<String> {
     value
         .pointer(pointer)
         .and_then(Value::as_str)
@@ -38,10 +49,28 @@ impl Controller {
             session: Session::owner(),
             next_id: 1,
             damaged: 0,
+            audit: None,
+            model: None,
         }
     }
 
-    fn call(&mut self, method: &str, params: &Value) -> SolarResult<Value> {
+    #[must_use]
+    pub fn with_model(mut self, model: std::sync::Arc<dyn solar_agents::ModelClient>) -> Self {
+        self.model = Some(ModelHandle(model));
+        self
+    }
+
+    #[must_use]
+    pub fn with_audit(
+        mut self,
+        path: std::path::PathBuf,
+        vault: std::sync::Arc<solar_vault::Vault>,
+    ) -> Self {
+        self.audit = Some((path, vault));
+        self
+    }
+
+    pub(crate) fn call(&mut self, method: &str, params: &Value) -> SolarResult<Value> {
         let id = self.next_id;
         self.next_id = self.next_id.saturating_add(1);
         let request = json!({"jsonrpc": "2.0", "id": id, "method": method, "params": params});
@@ -99,7 +128,7 @@ impl Controller {
         self.damaged
     }
 
-    fn conversation(&mut self, project: &str) -> SolarResult<String> {
+    pub(crate) fn conversation(&mut self, project: &str) -> SolarResult<String> {
         let list = self.call("chat.list", &json!({"project": project}))?;
         self.damaged = list
             .get("damaged")

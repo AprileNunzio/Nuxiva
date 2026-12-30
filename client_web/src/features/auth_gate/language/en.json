@@ -16,6 +16,10 @@
     "error_invalid_credentials": "Invalid credentials or unauthorized user.",
     "error_rate_limited": "Too many attempts: try again in a few minutes.",
     "error_rejected": "Request rejected by the server.",
-    "error_unreachable": "Server unreachable."
+    "error_unreachable": "Server unreachable.",
+    "passkey_submit": "Sign in with passkey",
+    "hint_passkey": "Use the passkey registered on your Nuxiva account.",
+    "error_passkey_unsupported": "This browser does not support passkeys on this connection.",
+    "error_passkey_cancelled": "Sign-in cancelled or passkey unavailable."
   }
 }

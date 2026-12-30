@@ -271,3 +271,24 @@ fn firmware_planner_respects_budget_and_adds_sensor_by_data_only() {
     assert!(catalog.plan(&small_flash, &["wake"]).is_err());
     assert!(catalog.plan(&budget, &["ghost"]).is_err());
 }
+
+#[test]
+fn signed_revocation_lists_apply_once_and_cannot_roll_back() {
+    let authority = signer(9);
+    let mut store = ProfileStore::new(authority.verifying_key());
+    store
+        .install(SignedProfile::sign(profile(1, 10), &authority).expect("firma"))
+        .expect("v1");
+    let list = RevocationList::sign(5, vec![("acme-mic-one-fw1".to_owned(), 1)], &authority)
+        .expect("lista");
+    assert_eq!(store.apply_revocations(&list).expect("applica"), 1);
+    assert!(store.find("Acme", "Mic One").is_none());
+    assert!(store.apply_revocations(&list).is_err());
+    let old = RevocationList::sign(4, vec![], &authority).expect("vecchia");
+    assert!(store.apply_revocations(&old).is_err());
+    let forged = RevocationList::sign(9, vec![("x".to_owned(), 1)], &signer(1)).expect("falsa");
+    assert!(store.apply_revocations(&forged).is_err());
+    let mut tampered = RevocationList::sign(10, vec![], &authority).expect("ok");
+    tampered.entries.push(("acme-mic-one-fw1".to_owned(), 0));
+    assert!(store.apply_revocations(&tampered).is_err());
+}

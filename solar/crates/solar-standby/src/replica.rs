@@ -154,6 +154,11 @@ impl Standby {
     }
 
     #[must_use]
+    pub const fn proposal_pending(&self) -> bool {
+        self.proposal
+    }
+
+    #[must_use]
     pub const fn accepts_from_epoch(&self, epoch: u64) -> bool {
         epoch >= self.epoch
     }

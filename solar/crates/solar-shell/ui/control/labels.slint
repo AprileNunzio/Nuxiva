@@ -1,0 +1,25 @@
+export global ControlLabels {
+    pure public function describe(key: string) -> string {
+        if key == "contained" { return @tr("" => "solar.risk.contained"); }
+        if key == "personal" { return @tr("" => "solar.risk.personal"); }
+        if key == "files" { return @tr("" => "solar.risk.files"); }
+        if key == "critical" { return @tr("" => "solar.risk.critical"); }
+        if key == "queued" { return @tr("" => "solar.job.queued"); }
+        if key == "waiting_consent" { return @tr("" => "solar.job.waiting_consent"); }
+        if key == "running" { return @tr("" => "solar.job.running"); }
+        if key == "paused" { return @tr("" => "solar.job.paused"); }
+        if key == "succeeded" { return @tr("" => "solar.job.succeeded"); }
+        if key == "failed" { return @tr("" => "solar.job.failed"); }
+        if key == "cancelled" { return @tr("" => "solar.job.cancelled"); }
+        if key == "expired" { return @tr("" => "solar.job.expired"); }
+        if key == "interactive" { return @tr("" => "solar.job.class_interactive"); }
+        if key == "normal" { return @tr("" => "solar.job.class_normal"); }
+        if key == "night" { return @tr("" => "solar.job.class_night"); }
+        if key == "allowed" { return @tr("" => "solar.audit.allowed"); }
+        if key == "denied" { return @tr("" => "solar.audit.denied"); }
+        if key == "asked" { return @tr("" => "solar.audit.asked"); }
+        if key == "executed" { return @tr("" => "solar.audit.executed"); }
+        if key == "failed_outcome" { return @tr("" => "solar.audit.failed"); }
+        return @tr("" => "solar.error.generic");
+    }
+}

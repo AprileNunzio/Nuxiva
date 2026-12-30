@@ -16,6 +16,10 @@
     "error_invalid_credentials": "Credenciales no válidas o usuario no autorizado.",
     "error_rate_limited": "Demasiados intentos: inténtalo de nuevo en unos minutos.",
     "error_rejected": "El servidor rechazó la solicitud.",
-    "error_unreachable": "Servidor inalcanzable."
+    "error_unreachable": "Servidor inalcanzable.",
+    "passkey_submit": "Iniciar sesión con passkey",
+    "hint_passkey": "Usa la passkey registrada en tu cuenta Nuxiva.",
+    "error_passkey_unsupported": "Este navegador no admite passkeys en esta conexión.",
+    "error_passkey_cancelled": "Inicio de sesión cancelado o passkey no disponible."
   }
 }

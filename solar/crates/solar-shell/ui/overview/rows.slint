@@ -1,0 +1,29 @@
+export struct MemoryCell {
+    label-key: string,
+    count: string,
+}
+
+export struct HubCell {
+    service: string,
+    account: string,
+    level-key: string,
+}
+
+export struct FleetCell {
+    device: string,
+    state-key: string,
+    load: string,
+    online: bool,
+    trusted: bool,
+}
+
+export struct DeviceCell {
+    device: string,
+    state-key: string,
+}
+
+export struct StandbyCell {
+    role-key: string,
+    epoch: string,
+    proposal: bool,
+}

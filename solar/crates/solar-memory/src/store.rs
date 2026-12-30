@@ -57,7 +57,8 @@ impl MemoryStore {
         Self::default()
     }
 
-    fn count(&self, level: MemoryLevel) -> usize {
+    #[must_use]
+    pub fn count(&self, level: MemoryLevel) -> usize {
         self.entries.keys().filter(|(l, _)| *l == level).count()
     }
 

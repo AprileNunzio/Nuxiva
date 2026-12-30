@@ -1,0 +1,80 @@
+import { Tokens } from "../tokens.slint";
+import { ConsentRow } from "rows.slint";
+import { ControlLabels } from "labels.slint";
+import { ActionButton } from "button.slint";
+
+component ConsentCard inherits Rectangle {
+    in property <ConsentRow> entry;
+    callback answer(string);
+    property <bool> ready: false;
+    height: card.preferred-height + 24px;
+    border-radius: 8px;
+    background: Tokens.surface;
+    Timer {
+        running: !root.ready;
+        interval: max(root.entry.delay-ms, 1) * 1ms;
+        triggered => { root.ready = true; }
+    }
+    card := VerticalLayout {
+        x: 12px;
+        y: 12px;
+        width: parent.width - 24px;
+        spacing: 8px;
+        Text {
+            text: root.entry.capability;
+            color: Tokens.text;
+            wrap: word-wrap;
+        }
+        Text {
+            text: ControlLabels.describe(root.entry.risk);
+            color: root.entry.risk == "critical" ? Tokens.danger : Tokens.warning;
+        }
+        if !root.ready: Text {
+            text: @tr("" => "solar.consent.wait");
+            color: Tokens.muted;
+        }
+        HorizontalLayout {
+            spacing: 8px;
+            alignment: start;
+            ActionButton {
+                label: @tr("" => "solar.consent.deny");
+                danger: true;
+                clicked => { root.answer("deny"); }
+            }
+            ActionButton {
+                label: @tr("" => "solar.consent.once");
+                enabled: root.ready;
+                clicked => { root.answer("once"); }
+            }
+            if root.entry.can-session: ActionButton {
+                label: @tr("" => "solar.consent.session");
+                enabled: root.ready;
+                clicked => { root.answer("session"); }
+            }
+            if root.entry.can-project: ActionButton {
+                label: @tr("" => "solar.consent.project");
+                enabled: root.ready;
+                clicked => { root.answer("project"); }
+            }
+        }
+    }
+}
+
+export component ConsentList inherits Flickable {
+    in property <[ConsentRow]> rows;
+    callback answer(string, string);
+    content-height: column.preferred-height;
+    column := VerticalLayout {
+        width: parent.width;
+        spacing: 8px;
+        padding: 12px;
+        if root.rows.length == 0: Text {
+            text: @tr("" => "solar.consent.none");
+            color: Tokens.muted;
+        }
+        for item in root.rows: ConsentCard {
+            entry: item;
+            answer(choice) => { root.answer(item.id, choice); }
+        }
+    }
+}

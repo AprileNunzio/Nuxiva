@@ -103,3 +103,28 @@ pub fn render_typed(status: u16, reason: &str, content_type: &str, body: &str) -
     out.push_str(body);
     out.into_bytes()
 }
+
+#[must_use]
+pub fn render_bytes(content_type: &str, body: &[u8], immutable: bool) -> Vec<u8> {
+    let cache = if immutable {
+        "public, max-age=31536000, immutable"
+    } else {
+        "no-cache"
+    };
+    let mut out = format!(
+        "HTTP/1.1 200 OK\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nConnection: close\r\nCache-Control: {cache}\r\n",
+        body.len()
+    );
+    for (name, value) in crate::headers::SECURITY_HEADERS {
+        if name != "Cache-Control" {
+            out.push_str(name);
+            out.push_str(": ");
+            out.push_str(value);
+            out.push_str("\r\n");
+        }
+    }
+    out.push_str("\r\n");
+    let mut bytes = out.into_bytes();
+    bytes.extend_from_slice(body);
+    bytes
+}

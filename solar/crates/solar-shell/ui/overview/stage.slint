@@ -1,0 +1,58 @@
+import { Tokens } from "../tokens.slint";
+import { FleetCell } from "rows.slint";
+
+export component Stage inherits Rectangle {
+    in property <[FleetCell]> nodes;
+    in property <float> memory-weight: 0;
+    in property <bool> motion: true;
+    in property <bool> standby-alert: false;
+    property <duration> tick: root.motion ? animation-tick() : 0ms;
+    property <length> span: min(root.width, root.height);
+    property <length> core: root.span * (0.16 + root.memory-weight * 0.10);
+    property <angle> spin: root.tick / 1s * 18deg;
+    property <float> pulse: 0.5 + 0.5 * sin(root.tick / 1s * 130deg);
+    background: @radial-gradient(circle, Tokens.surface 0%, Tokens.background 100%);
+    clip: true;
+    accessible-role: image;
+    accessible-label: @tr("" => "solar.overview.stage");
+
+    for ring[i] in 3: Rectangle {
+        width: root.span * (0.38 + i * 0.22);
+        height: self.width;
+        x: (root.width - self.width) / 2;
+        y: (root.height - self.height) / 2;
+        border-radius: self.width / 2;
+        border-width: 1px;
+        border-color: Tokens.muted.with-alpha(0.22 - i * 0.05);
+    }
+    Rectangle {
+        width: root.core * (1.0 + root.pulse * 0.12);
+        height: self.width;
+        x: (root.width - self.width) / 2;
+        y: (root.height - self.height) / 2;
+        border-radius: self.width / 2;
+        background: @radial-gradient(circle, Tokens.accent.with-alpha(0.95) 0%, Tokens.accent.with-alpha(0.12) 100%);
+    }
+    Rectangle {
+        width: root.core * 2.2;
+        height: self.width;
+        x: (root.width - self.width) / 2;
+        y: (root.height - self.height) / 2;
+        border-radius: self.width / 2;
+        border-width: 2px;
+        border-color: root.standby-alert ? Tokens.warning.with-alpha(0.4 + root.pulse * 0.5) : Tokens.accent.with-alpha(0.25);
+    }
+    for node[i] in root.nodes: Rectangle {
+        property <angle> theta: i * 360deg / max(root.nodes.length, 1) + root.spin * (1.0 + (mod(i, 3)) * 0.35);
+        property <length> orbit: root.span * (0.19 + mod(i, 3) * 0.11);
+        property <length> size: root.span * 0.045 + (node.online ? root.span * 0.012 * root.pulse : 0px);
+        width: self.size;
+        height: self.size;
+        x: root.width / 2 + self.orbit * cos(self.theta) - self.size / 2;
+        y: root.height / 2 + self.orbit * sin(self.theta) - self.size / 2;
+        border-radius: self.size / 2;
+        background: !node.online ? Tokens.muted.with-alpha(0.5) : node.trusted ? Tokens.accent : Tokens.warning;
+        border-width: node.trusted ? 0px : 2px;
+        border-color: Tokens.danger;
+    }
+}

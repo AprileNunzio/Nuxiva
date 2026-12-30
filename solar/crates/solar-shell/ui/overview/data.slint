@@ -1,0 +1,14 @@
+import { MemoryCell, HubCell, FleetCell, DeviceCell, StandbyCell } from "rows.slint";
+
+export global OverviewData {
+    in property <[MemoryCell]> memory;
+    in property <string> memory-total: "0";
+    in property <float> memory-weight: 0;
+    in property <[HubCell]> hub;
+    in property <bool> audit-intact: true;
+    in property <string> audit-entries: "0";
+    in property <[FleetCell]> fleet;
+    in property <[DeviceCell]> devices;
+    in property <StandbyCell> standby;
+    in property <bool> motion: true;
+}

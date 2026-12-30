@@ -4,4 +4,15 @@
     <string name="wake_missing_library">Wake word engine not installed: listening is off.</string>
     <string name="wake_missing_model">No wake word model on this device: listening is off.</string>
     <string name="wake_invalid_model">The wake word model is invalid: listening is off.</string>
+    <string name="surface_title">Listening mode</string>
+    <string name="surface_listening_background">Always listening</string>
+    <string name="surface_listening_foreground">Only while the app is open</string>
+    <string name="surface_listening_ptt">Push to talk</string>
+    <string name="surface_listening_none">Listening off</string>
+    <string name="surface_platform_title">Device type</string>
+    <string name="surface_platform_phone">Phone</string>
+    <string name="surface_platform_tablet">Tablet</string>
+    <string name="surface_platform_tv">TV</string>
+    <string name="surface_platform_wall">Wall panel</string>
+    <string name="wake_surface_off">Listening is off on this device.</string>
 </resources>

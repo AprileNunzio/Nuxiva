@@ -1,3 +1,5 @@
+use std::fmt::Write;
+
 use ed25519_dalek::SigningKey;
 
 use crate::*;
@@ -73,4 +75,29 @@ fn tampered_segment_or_manifest_is_detected() {
 fn empty_export_refused() {
     let key = SigningKey::from_bytes(&[5u8; 32]);
     assert_eq!(build(manifest(), &[], &key), Err(ExportError::Segment));
+}
+
+#[test]
+fn directory_bundle_verifies_and_detects_tampering() {
+    let key = SigningKey::from_bytes(&[5u8; 32]);
+    let p = build(manifest(), &segs(), &key).unwrap_or_else(|_| unreachable!());
+    let dir = std::env::temp_dir().join(format!("nvr-export-test-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    assert!(std::fs::create_dir_all(dir.join("segments")).is_ok());
+    assert!(std::fs::write(dir.join("manifest.json"), &p.manifest_json).is_ok());
+    assert!(std::fs::write(dir.join("manifest.sig"), p.signature).is_ok());
+    for (id, data) in segs() {
+        assert!(std::fs::write(dir.join("segments").join(id), data).is_ok());
+    }
+    let public = key.verifying_key();
+    assert!(bundle::verify_dir(&dir, &public).is_ok());
+    assert!(std::fs::write(dir.join("segments").join("s1"), b"zzz").is_ok());
+    assert_eq!(bundle::verify_dir(&dir, &public), Err(ExportError::Segment));
+    let mut hex = String::new();
+    for b in public.to_bytes() {
+        let _ = write!(hex, "{b:02x}");
+    }
+    assert_eq!(bundle::parse_public_key(&hex), Ok(public));
+    assert!(bundle::parse_public_key("zz").is_err());
+    let _ = std::fs::remove_dir_all(&dir);
 }

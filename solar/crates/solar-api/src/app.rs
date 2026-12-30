@@ -39,6 +39,7 @@ pub struct Api {
     sessions: Mutex<Sessions>,
     direct: Mutex<HashMap<ProjectId, u64>>,
     pub(crate) exec: Option<crate::execution::ExecConfig>,
+    pub(crate) jobs: Option<Arc<Mutex<solar_jobs::Engine>>>,
     pub(crate) bridge_apps: std::collections::BTreeMap<String, std::path::PathBuf>,
 }
 
@@ -75,6 +76,7 @@ impl Api {
             sessions: Mutex::new(Sessions::default()),
             direct: Mutex::new(HashMap::new()),
             exec: None,
+            jobs: None,
             bridge_apps: std::collections::BTreeMap::new(),
         }
     }
@@ -85,6 +87,12 @@ impl Api {
         apps: std::collections::BTreeMap<String, std::path::PathBuf>,
     ) -> Self {
         self.bridge_apps = apps;
+        self
+    }
+
+    #[must_use]
+    pub fn with_jobs(mut self, engine: Arc<Mutex<solar_jobs::Engine>>) -> Self {
+        self.jobs = Some(engine);
         self
     }
 

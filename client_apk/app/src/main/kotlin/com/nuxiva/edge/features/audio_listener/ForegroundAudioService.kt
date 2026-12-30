@@ -13,6 +13,8 @@ import com.nuxiva.edge.R
 import com.nuxiva.edge.core.NuxivaApplication
 import com.nuxiva.edge.core.graph
 import com.nuxiva.edge.features.sensor_uplink.SensorUplink
+import com.nuxiva.edge.features.surface.SurfaceListening
+import com.nuxiva.edge.features.surface.SurfaceProbe
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -48,11 +50,14 @@ class ForegroundAudioService : Service(), WakeWordDetector.WakeWordCallback {
         uplink = profile?.let(::SensorUplink)
 
         val modelFile = File(filesDir, WAKE_MODEL_FILE)
-        val ready = modelFile.isFile && wakeDetector.loadModel(modelFile.readBytes()) == WakeWordDetector.State.Ready
+        val surface = SurfaceProbe(this).resolve()
+        val mayListen = surface == null || surface.listening == SurfaceListening.BACKGROUND || surface.listening == SurfaceListening.FOREGROUND_ONLY
+        val ready = mayListen && modelFile.isFile && wakeDetector.loadModel(modelFile.readBytes()) == WakeWordDetector.State.Ready
         val notification: Notification = NotificationCompat.Builder(this, NuxivaApplication.AUDIO_CHANNEL_ID)
             .setContentTitle("Nuxiva Edge")
             .setContentText(
                 when {
+                    !mayListen -> getString(R.string.wake_surface_off)
                     ready -> getString(R.string.wake_listening)
                     wakeDetector.state == WakeWordDetector.State.MissingLibrary -> getString(R.string.wake_missing_library)
                     wakeDetector.state == WakeWordDetector.State.InvalidModel -> getString(R.string.wake_invalid_model)

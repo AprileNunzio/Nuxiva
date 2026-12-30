@@ -1,0 +1,46 @@
+import { Tokens } from "../tokens.slint";
+
+export component Card inherits Rectangle {
+    in property <string> title;
+    in property <bool> empty: false;
+    background: Tokens.surface;
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: Tokens.muted.with-alpha(0.25);
+    min-height: 72px;
+    VerticalLayout {
+        padding: 12px;
+        spacing: 6px;
+        Text {
+            text: root.title;
+            color: Tokens.text;
+            font-size: 15px;
+            font-weight: 700;
+            overflow: elide;
+        }
+        if root.empty: Text {
+            text: @tr("" => "solar.overview.empty");
+            color: Tokens.muted;
+            wrap: word-wrap;
+        }
+        @children
+    }
+}
+
+export component Line inherits HorizontalLayout {
+    in property <string> name;
+    in property <string> value;
+    in property <color> tone: Tokens.muted;
+    spacing: 8px;
+    Text {
+        text: root.name;
+        color: Tokens.text;
+        overflow: elide;
+        horizontal-stretch: 1;
+    }
+    Text {
+        text: root.value;
+        color: root.tone;
+        horizontal-alignment: right;
+    }
+}

@@ -4,4 +4,15 @@
     <string name="wake_missing_library">Motore della parola di attivazione non installato: ascolto spento.</string>
     <string name="wake_missing_model">Nessun modello della parola di attivazione su questo dispositivo: ascolto spento.</string>
     <string name="wake_invalid_model">Il modello della parola di attivazione non è valido: ascolto spento.</string>
+    <string name="surface_title">Modalità di ascolto</string>
+    <string name="surface_listening_background">Sempre in ascolto</string>
+    <string name="surface_listening_foreground">Solo con l\'app aperta</string>
+    <string name="surface_listening_ptt">Premi per parlare</string>
+    <string name="surface_listening_none">Ascolto spento</string>
+    <string name="surface_platform_title">Tipo di dispositivo</string>
+    <string name="surface_platform_phone">Telefono</string>
+    <string name="surface_platform_tablet">Tablet</string>
+    <string name="surface_platform_tv">TV</string>
+    <string name="surface_platform_wall">Pannello a muro</string>
+    <string name="wake_surface_off">L\'ascolto è disattivato su questo dispositivo.</string>
 </resources>

@@ -4,6 +4,7 @@ mod aggregate;
 mod firmware;
 mod profile;
 mod report;
+mod revocation;
 mod scrub;
 
 pub use aggregate::{Aggregator, Thresholds};
@@ -12,6 +13,7 @@ pub use profile::{
     Budget, DeviceMatch, DeviceProfile, Maturity, PROFILE_SCHEMA, ProfileStore, SignedProfile,
 };
 pub use report::{Aggregates, Consent, Report, ReportDraft, install_id};
+pub use revocation::RevocationList;
 pub use scrub::{contains_personal, scrub};
 
 #[cfg(test)]

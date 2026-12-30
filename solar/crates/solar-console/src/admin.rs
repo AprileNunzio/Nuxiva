@@ -4,7 +4,7 @@ use solar_domain::{Entropy, SolarError, SolarResult};
 
 use crate::assets::{AssetSource, WidgetSource};
 use crate::ext::{ApiExtension, ApiReply};
-use crate::http::{Request, parse_request, render, render_typed};
+use crate::http::{Request, parse_request, render, render_bytes, render_typed};
 use crate::server::{Console, Handler};
 
 const SESSION_TTL_MS: u64 = 15 * 60 * 1000;
@@ -138,8 +138,22 @@ impl AdminConsole {
         if request.method != "GET" || request.path.starts_with("/api/") {
             return None;
         }
-        let asset = self.assets.asset(&request.path)?;
-        Some(render_typed(200, "OK", asset.content_type, asset.body))
+        if let Some(asset) = self.assets.asset(&request.path) {
+            return Some(render_typed(200, "OK", asset.content_type, asset.body));
+        }
+        match self.assets.bytes_asset(&request.path) {
+            Ok(Some(asset)) => Some(render_bytes(
+                asset.content_type,
+                &asset.body,
+                asset.immutable,
+            )),
+            Ok(None) => None,
+            Err(e) => Some(render(
+                500,
+                "Internal Server Error",
+                &format!(r#"{{"error":"{}"}}"#, e.key()),
+            )),
+        }
     }
 }
 

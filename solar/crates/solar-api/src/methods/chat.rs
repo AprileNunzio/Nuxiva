@@ -67,3 +67,14 @@ pub fn send(api: &Api, params: Value) -> SolarResult<Value> {
     let m = chats.append(ConversationId::parse(&p.conversation)?, Role::User, &p.text)?;
     Ok(message(&m))
 }
+
+pub fn reply(api: &Api, params: Value) -> SolarResult<Value> {
+    let p: Send = parse(params)?;
+    let mut chats = api.chats(project_id(&p.project)?)?;
+    let m = chats.append(
+        ConversationId::parse(&p.conversation)?,
+        Role::Assistant,
+        &p.text,
+    )?;
+    Ok(message(&m))
+}

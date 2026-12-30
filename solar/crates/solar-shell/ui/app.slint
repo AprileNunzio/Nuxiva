@@ -2,8 +2,14 @@ import { Sidebar, ProjectRow } from "sidebar.slint";
 import { ChatPane, MessageRow } from "chat.slint";
 import { ErrorText } from "errors.slint";
 import { Tokens } from "tokens.slint";
+import { OverviewPage } from "overview/overview.slint";
+import { OverviewData } from "overview/data.slint";
+import { ControlPage } from "control/control.slint";
+import { ControlData } from "control/data.slint";
+import { ConsentRow, JobRow, AuditRow } from "control/rows.slint";
+import { MemoryCell, HubCell, FleetCell, DeviceCell, StandbyCell } from "overview/rows.slint";
 
-export { ProjectRow, MessageRow, ErrorText, Tokens }
+export { ConsentRow, JobRow, AuditRow, ControlData, ProjectRow, MessageRow, ErrorText, Tokens, OverviewData, MemoryCell, HubCell, FleetCell, DeviceCell, StandbyCell }
 
 export component AppWindow inherits Window {
     title: @tr("" => "solar.app.title");
@@ -20,8 +26,57 @@ export component AppWindow inherits Window {
     in property <int> damaged;
     callback select-project(int);
     callback create-project(string);
+    in-out property <int> page: 0;
     callback send-message(string);
+    callback open-overview();
     out property <bool> compact: self.width < 720px;
+
+    VerticalLayout {
+        Rectangle {
+            height: 40px;
+            background: Tokens.surface;
+            HorizontalLayout {
+                padding: 4px;
+                spacing: 4px;
+                for tab[index] in 3: Rectangle {
+                    border-radius: 6px;
+                    background: index == root.page ? Tokens.accent : transparent;
+                    Text {
+                        text: index == 0 ? @tr("" => "solar.nav.chat") : index == 1 ? @tr("" => "solar.nav.overview") : @tr("" => "solar.nav.control");
+                        color: index == root.page ? Tokens.on-accent : Tokens.text;
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
+                    }
+                    TouchArea {
+                        accessible-role: button;
+                        accessible-label: index == 0 ? @tr("" => "solar.nav.chat") : index == 1 ? @tr("" => "solar.nav.overview") : @tr("" => "solar.nav.control");
+                        clicked => {
+                            root.page = index;
+                            if index == 1 { root.open-overview(); }
+                            if index == 2 { ControlData.refresh(); }
+                        }
+                    }
+                }
+            }
+        }
+        if root.page == 1: OverviewPage {
+            vertical-stretch: 1;
+            memory: OverviewData.memory;
+            memory-total: OverviewData.memory-total;
+            memory-weight: OverviewData.memory-weight;
+            hub: OverviewData.hub;
+            audit-intact: OverviewData.audit-intact;
+            audit-entries: OverviewData.audit-entries;
+            fleet: OverviewData.fleet;
+            devices: OverviewData.devices;
+            standby: OverviewData.standby;
+            motion: OverviewData.motion;
+        }
+        if root.page == 2: ControlPage {
+            vertical-stretch: 1;
+        }
+        if root.page == 0: Rectangle {
+            vertical-stretch: 1;
 
     if !root.compact: HorizontalLayout {
         Sidebar {
@@ -56,6 +111,8 @@ export component AppWindow inherits Window {
             status-detail: root.status-detail;
             damaged: root.damaged;
             send(text) => { root.send-message(text); }
+        }
+    }
         }
     }
 }

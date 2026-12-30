@@ -53,3 +53,198 @@ msgstr "Progetto non trovato."
 
 msgid "solar.error.generic"
 msgstr "Qualcosa è andato storto. Riprova."
+
+msgid "solar.nav.chat"
+msgstr "Chat"
+
+msgid "solar.nav.overview"
+msgstr "Panoramica"
+
+msgid "solar.overview.stage"
+msgstr "Mappa animata di nodi e memoria"
+
+msgid "solar.overview.empty"
+msgstr "Nessun elemento"
+
+msgid "solar.overview.memory"
+msgstr "Memoria"
+
+msgid "solar.overview.total"
+msgstr "Totale voci"
+
+msgid "solar.overview.hub"
+msgstr "Collegamenti"
+
+msgid "solar.overview.audit"
+msgstr "Voci di audit"
+
+msgid "solar.overview.audit_broken"
+msgstr "Il registro di audit risulta alterato"
+
+msgid "solar.overview.fleet"
+msgstr "Flotta"
+
+msgid "solar.overview.devices"
+msgstr "Dispositivi"
+
+msgid "solar.overview.standby"
+msgstr "Coordinatore di riserva"
+
+msgid "solar.overview.role"
+msgstr "Ruolo"
+
+msgid "solar.overview.epoch"
+msgstr "Epoca"
+
+msgid "solar.overview.proposal"
+msgstr "Il principale non risponde: serve l'approvazione di una persona per subentrare"
+
+msgid "solar.level.read"
+msgstr "Lettura"
+
+msgid "solar.level.write"
+msgstr "Scrittura"
+
+msgid "solar.level.admin"
+msgstr "Amministrazione"
+
+msgid "solar.role.none"
+msgstr "Non configurato"
+
+msgid "solar.role.standby"
+msgstr "In attesa"
+
+msgid "solar.role.primary"
+msgstr "Principale"
+
+msgid "solar.device.pending"
+msgstr "In attesa di approvazione"
+
+msgid "solar.device.trusted"
+msgstr "Fidato"
+
+msgid "solar.device.revoked"
+msgstr "Revocato"
+
+msgid "solar.memory.session"
+msgstr "Sessione"
+
+msgid "solar.memory.project"
+msgstr "Progetto"
+
+msgid "solar.memory.user"
+msgstr "Utente"
+
+msgid "solar.memory.organization"
+msgstr "Organizzazione"
+
+msgid "solar.nav.control"
+msgstr "Controllo"
+
+msgid "solar.control.consents"
+msgstr "Consensi"
+
+msgid "solar.control.jobs"
+msgstr "Lavori"
+
+msgid "solar.control.audit"
+msgstr "Audit"
+
+msgid "solar.risk.contained"
+msgstr "Rischio contenuto"
+
+msgid "solar.risk.personal"
+msgstr "Rischio personale"
+
+msgid "solar.risk.files"
+msgstr "Rischio sui file"
+
+msgid "solar.risk.critical"
+msgstr "Rischio critico"
+
+msgid "solar.job.queued"
+msgstr "In coda"
+
+msgid "solar.job.waiting_consent"
+msgstr "In attesa di consenso"
+
+msgid "solar.job.running"
+msgstr "In esecuzione"
+
+msgid "solar.job.paused"
+msgstr "In pausa"
+
+msgid "solar.job.succeeded"
+msgstr "Completato"
+
+msgid "solar.job.failed"
+msgstr "Non riuscito"
+
+msgid "solar.job.cancelled"
+msgstr "Annullato"
+
+msgid "solar.job.expired"
+msgstr "Scaduto"
+
+msgid "solar.job.class_interactive"
+msgstr "Interattivo"
+
+msgid "solar.job.class_normal"
+msgstr "Normale"
+
+msgid "solar.job.class_night"
+msgstr "Notturno"
+
+msgid "solar.job.confirm_hint"
+msgstr "Il lavoro aveva effetti e si è interrotto al riavvio: conferma di riprenderlo."
+
+msgid "solar.job.resume_confirmed"
+msgstr "Conferma e riprendi"
+
+msgid "solar.job.resume"
+msgstr "Riprendi"
+
+msgid "solar.job.cancel"
+msgstr "Annulla"
+
+msgid "solar.job.none"
+msgstr "Nessun lavoro in background"
+
+msgid "solar.audit.allowed"
+msgstr "Consentito"
+
+msgid "solar.audit.denied"
+msgstr "Negato"
+
+msgid "solar.audit.asked"
+msgstr "Richiesto"
+
+msgid "solar.audit.executed"
+msgstr "Eseguito"
+
+msgid "solar.audit.failed"
+msgstr "Fallito"
+
+msgid "solar.audit.intact"
+msgstr "Catena di audit verificata, voci:"
+
+msgid "solar.audit.broken"
+msgstr "Il registro di audit risulta alterato"
+
+msgid "solar.consent.wait"
+msgstr "Attendi prima di confermare"
+
+msgid "solar.consent.deny"
+msgstr "Nega"
+
+msgid "solar.consent.once"
+msgstr "Solo questa volta"
+
+msgid "solar.consent.session"
+msgstr "Per la sessione"
+
+msgid "solar.consent.project"
+msgstr "Per il progetto"
+
+msgid "solar.consent.none"
+msgstr "Nessuna richiesta in attesa"

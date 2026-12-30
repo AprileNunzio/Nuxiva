@@ -50,13 +50,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "aes"
+version = "0.8.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b169f7a6d4742236a0a00c541b845991d0ac43e546831af1249753ab4c3aa3a0"
+dependencies = [
+ "cfg-if",
+ "cipher",
+ "cpufeatures 0.2.17",
+]
+
+[[package]]
 name = "ahash"
 version = "0.8.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860"
 dependencies = [
  "cfg-if",
- "getrandom 0.3.4",
  "getrandom 0.4.4",
  "once_cell",
  "serde",
@@ -149,7 +159,7 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "parking_lot",
  "percent-encoding",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
  "x11rb",
 ]
 
@@ -594,6 +604,18 @@ dependencies = [
  "jobserver",
  "libc",
  "shlex",
+]
+
+[[package]]
+name = "ccm"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9ae3c82e4355234767756212c570e29833699ab63e6ffd161887314cc5b43847"
+dependencies = [
+ "aead",
+ "cipher",
+ "ctr",
+ "subtle",
 ]
 
 [[package]]
@@ -1115,6 +1137,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "ctr"
+version = "0.9.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0369ee1ad671834580515889b80f2ea915f23b8be8d0daa4bbaf2ac5c7590835"
+dependencies = [
+ "cipher",
+]
+
+[[package]]
 name = "cursor-icon"
 version = "1.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1423,7 +1454,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2918,6 +2949,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dae608c151f68243f2b000364e1f7b186d9c29845f7d2d85bd31b9ad77ad552b"
 
 [[package]]
+name = "md-5"
+version = "0.10.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d89e7ee0cfbedfc4da3340218492196241d89eefb6dab27de5df917a6d2e78cf"
+dependencies = [
+ "cfg-if",
+ "digest",
+]
+
+[[package]]
 name = "memchr"
 version = "2.8.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3151,9 +3192,14 @@ dependencies = [
 name = "nuxiva-blender-bridge"
 version = "5.8.38"
 dependencies = [
+ "nuxiva-bridge-exec",
  "serde",
  "serde_json",
 ]
+
+[[package]]
+name = "nuxiva-bridge-exec"
+version = "5.8.37"
 
 [[package]]
 name = "nuxiva-solar-accounts"
@@ -3184,6 +3230,7 @@ dependencies = [
  "nuxiva-solar-domain",
  "nuxiva-solar-exec",
  "nuxiva-solar-guard",
+ "nuxiva-solar-jobs",
  "nuxiva-solar-projects",
  "nuxiva-solar-vault",
  "serde",
@@ -3335,10 +3382,16 @@ dependencies = [
 name = "nuxiva-solar-integrations"
 version = "0.1.0"
 dependencies = [
+ "aes",
+ "ccm",
+ "hkdf",
+ "md-5",
  "nuxiva-solar-domain",
  "nuxiva-solar-node",
  "serde",
  "serde_json",
+ "sha2",
+ "zeroize",
 ]
 
 [[package]]
@@ -3398,6 +3451,45 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-solar-ollama"
+version = "0.1.0"
+dependencies = [
+ "nuxiva-solar-agents",
+ "nuxiva-solar-domain",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "nuxiva-solar-osapi"
+version = "0.1.0"
+dependencies = [
+ "nuxiva-solar-console",
+ "nuxiva-solar-domain",
+ "nuxiva-solar-profile",
+ "nuxiva-solar-settings",
+ "nuxiva-solar-vfs",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "nuxiva-solar-overview"
+version = "0.1.0"
+dependencies = [
+ "ed25519-dalek",
+ "nuxiva-solar-domain",
+ "nuxiva-solar-fleet",
+ "nuxiva-solar-hub",
+ "nuxiva-solar-memory",
+ "nuxiva-solar-standby",
+ "nuxiva-solar-sync",
+ "nuxiva-solar-vault",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nuxiva-solar-pairing"
 version = "0.1.0"
 dependencies = [
@@ -3424,6 +3516,23 @@ dependencies = [
  "nuxiva-solar-contract",
  "nuxiva-solar-domain",
  "nuxiva-solar-events",
+ "serde_json",
+]
+
+[[package]]
+name = "nuxiva-solar-procs"
+version = "0.1.0"
+dependencies = [
+ "nuxiva-solar-domain",
+ "serde",
+]
+
+[[package]]
+name = "nuxiva-solar-profile"
+version = "0.1.0"
+dependencies = [
+ "nuxiva-solar-domain",
+ "serde",
  "serde_json",
 ]
 
@@ -3492,7 +3601,9 @@ dependencies = [
  "nuxiva-solar-events",
  "nuxiva-solar-memory",
  "nuxiva-solar-node",
+ "nuxiva-solar-osapi",
  "nuxiva-solar-registry",
+ "nuxiva-solar-settings",
  "nuxiva-solar-system",
  "nuxiva-solar-vault",
  "nuxiva-solar-webauthn",
@@ -3525,13 +3636,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuxiva-solar-settings"
+version = "0.1.0"
+dependencies = [
+ "nuxiva-solar-domain",
+ "serde",
+]
+
+[[package]]
 name = "nuxiva-solar-shell"
 version = "0.1.0"
 dependencies = [
+ "nuxiva-solar-agents",
  "nuxiva-solar-api",
  "nuxiva-solar-design",
  "nuxiva-solar-domain",
  "nuxiva-solar-guard",
+ "nuxiva-solar-jobs",
+ "nuxiva-solar-ollama",
+ "nuxiva-solar-overview",
  "nuxiva-solar-projects",
  "nuxiva-solar-system",
  "nuxiva-solar-vault",
@@ -3549,7 +3672,11 @@ dependencies = [
  "blake3",
  "ed25519-dalek",
  "nuxiva-solar-domain",
+ "nuxiva-solar-memory",
  "nuxiva-solar-node",
+ "nuxiva-solar-sync",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -3594,6 +3721,14 @@ dependencies = [
  "chacha20poly1305",
  "nuxiva-solar-domain",
  "zeroize",
+]
+
+[[package]]
+name = "nuxiva-solar-vfs"
+version = "0.1.0"
+dependencies = [
+ "nuxiva-solar-domain",
+ "serde",
 ]
 
 [[package]]
@@ -4767,7 +4902,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.12.1",
- "windows-sys 0.52.0",
+ "windows-sys 0.101.0",
 ]
 
 [[package]]
@@ -5452,10 +5587,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.4",
  "once_cell",
  "rustix 1.1.7",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -6564,7 +6699,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.48.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

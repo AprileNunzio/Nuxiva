@@ -19,6 +19,34 @@ fn call(account: &str, needs: Level, consent: bool) -> ToolCall<'_> {
 }
 
 #[test]
+fn restore_verifies_chain_and_identifiers() {
+    let mut hub = Hub::new();
+    hub.connect(
+        Connection {
+            service: "mail".to_owned(),
+            account: "anna".to_owned(),
+            granted: Level::Read,
+        },
+        1,
+    )
+    .expect("connect");
+    let entries = hub.audit().entries().to_vec();
+    let connections: Vec<Connection> = hub.connections().cloned().collect();
+    let back = Hub::restore(
+        connections.clone(),
+        AuditLog::restore(entries.clone()).expect("chain"),
+    )
+    .expect("restore");
+    assert_eq!(back.connections().count(), 1);
+    let mut forged = entries;
+    forged[0].action = "allow:x".to_owned();
+    assert!(AuditLog::restore(forged).is_err());
+    let mut bad = connections;
+    bad[0].service = "Mail!".to_owned();
+    assert!(Hub::restore(bad, AuditLog::new()).is_err());
+}
+
+#[test]
 fn multiple_accounts_have_separate_levels() {
     let mut hub = Hub::new();
     hub.connect(conn("posta", "lavoro", Level::Write), 1)

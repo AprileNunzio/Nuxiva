@@ -6,6 +6,7 @@ import { SupportedLanguage } from '../../shared/i18n/translations';
 import { useScopedI18n } from '../../shared/i18n/useScopedI18n';
 import { useTheme } from '../../shared/theme/ThemeContext';
 import { LoginError, LoginFailure, login } from './authApi';
+import { solarBackend } from '../../shared/solar_backend/mode';
 import { availableLanguages, languageName } from '../../shared/i18n/languageRegistry';
 import './auth_gate.css';
 
@@ -92,7 +93,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ expired, onSignedIn }) => 
           <p className="ag-subtitle">{t(expired ? 'subtitle_expired' : 'subtitle')}</p>
         </div>
 
-        <div className="ag-form-fields">
+        {!solarBackend && (<div className="ag-form-fields">
           <label className="ag-field-wrap">
             <span className="sr-only">{t('username')}</span>
             <User className="ag-field-icon" aria-hidden="true" />
@@ -133,7 +134,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ expired, onSignedIn }) => 
               {reveal ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
             </button>
           </label>
-        </div>
+        </div>)}
 
         {failure && (
           <p id="ag-error" role="alert" className="ag-error-alert">
@@ -147,9 +148,9 @@ export const LoginView: React.FC<LoginViewProps> = ({ expired, onSignedIn }) => 
           className="ag-submit-btn"
         >
           {pending && <Loader2 size={16} className="network-spinning" aria-hidden="true" />}
-          {t('submit')}
+          {t(solarBackend ? 'passkey_submit' : 'submit')}
         </button>
-        <p className="ag-hint">{t('hint_admin')}</p>
+        <p className="ag-hint">{t(solarBackend ? 'hint_passkey' : 'hint_admin')}</p>
       </form>
     </main>
   );

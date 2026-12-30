@@ -28,7 +28,7 @@ impl std::io::Write for Duplex {
     }
 }
 
-fn api_in(dir: &tempfile::TempDir, timeout_ms: u64) -> Api {
+pub(crate) fn api_in(dir: &tempfile::TempDir, timeout_ms: u64) -> Api {
     let clock = Arc::new(FixedClock::new(1_000_000));
     let entropy = Arc::new(CounterEntropy::default());
     let store = ProjectStore::open(dir.path(), clock.clone(), entropy.clone()).expect("store");
@@ -48,7 +48,7 @@ fn api_in(dir: &tempfile::TempDir, timeout_ms: u64) -> Api {
     )
 }
 
-fn call(api: &Api, session: &Session, value: &Value) -> Value {
+pub(crate) fn call(api: &Api, session: &Session, value: &Value) -> Value {
     let bytes = serde_json::to_vec(value).expect("enc");
     serde_json::from_slice(&api.handle(session, &bytes).expect("reply")).expect("dec")
 }

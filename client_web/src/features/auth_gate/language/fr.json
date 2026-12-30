@@ -16,6 +16,10 @@
     "error_invalid_credentials": "Identifiants invalides ou utilisateur non autorisé.",
     "error_rate_limited": "Trop de tentatives : réessayez dans quelques minutes.",
     "error_rejected": "Requête refusée par le serveur.",
-    "error_unreachable": "Serveur injoignable."
+    "error_unreachable": "Serveur injoignable.",
+    "passkey_submit": "Se connecter avec une clé d'accès",
+    "hint_passkey": "Utilisez la clé d'accès enregistrée sur votre compte Nuxiva.",
+    "error_passkey_unsupported": "Ce navigateur ne prend pas en charge les clés d'accès sur cette connexion.",
+    "error_passkey_cancelled": "Connexion annulée ou clé d'accès indisponible."
   }
 }

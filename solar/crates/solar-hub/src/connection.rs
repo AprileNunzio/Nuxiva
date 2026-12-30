@@ -93,6 +93,30 @@ impl Hub {
         Ok(Verdict::Allowed)
     }
 
+    pub fn connections(&self) -> impl Iterator<Item = &Connection> {
+        self.connections.values()
+    }
+
+    pub fn restore(connections: Vec<Connection>, audit: AuditLog) -> SolarResult<Self> {
+        if connections.len() > MAX_CONNECTIONS {
+            return Err(SolarError::limit("solar.error.hub.too_many"));
+        }
+        let mut map = BTreeMap::new();
+        for connection in connections {
+            if !ident(&connection.service) || !ident(&connection.account) {
+                return Err(SolarError::invalid("solar.error.hub.identifier"));
+            }
+            let slot = (connection.service.clone(), connection.account.clone());
+            if map.insert(slot, connection).is_some() {
+                return Err(SolarError::conflict("solar.error.hub.duplicate"));
+            }
+        }
+        Ok(Self {
+            connections: map,
+            audit,
+        })
+    }
+
     #[must_use]
     pub const fn audit(&self) -> &AuditLog {
         &self.audit

@@ -5,6 +5,8 @@ use serde::{Deserialize, Serialize};
 use solar_domain::{SolarError, SolarResult};
 use solar_node::{CapabilityId, SemVer, signing};
 
+use crate::revocation::RevocationList;
+
 pub const PROFILE_SCHEMA: &str = "profile/1";
 const MAX_PROFILE_BYTES: usize = 16 * 1024;
 const DOMAIN: &str = "nuxiva.profile.v1";
@@ -119,6 +121,7 @@ pub struct ProfileStore {
     authority: VerifyingKey,
     installed: BTreeMap<String, SignedProfile>,
     revoked: BTreeMap<String, u32>,
+    revocation_sequence: u64,
 }
 
 impl ProfileStore {
@@ -128,6 +131,7 @@ impl ProfileStore {
             authority,
             installed: BTreeMap::new(),
             revoked: BTreeMap::new(),
+            revocation_sequence: 0,
         }
     }
 
@@ -149,6 +153,21 @@ impl ProfileStore {
         }
         self.installed.insert(id, signed);
         Ok(())
+    }
+
+    pub fn apply_revocations(&mut self, list: &RevocationList) -> SolarResult<usize> {
+        list.verify(&self.authority)?;
+        if list.sequence <= self.revocation_sequence {
+            return Err(SolarError::denied(
+                "solar.error.profiles.revocation_rollback",
+            ));
+        }
+        self.revocation_sequence = list.sequence;
+        for (id, revision) in &list.entries {
+            let keep = self.revoked.get(id).copied().unwrap_or(0).max(*revision);
+            self.revoke(id, keep);
+        }
+        Ok(list.entries.len())
     }
 
     pub fn revoke(&mut self, id: &str, revision: u32) {

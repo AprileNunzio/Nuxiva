@@ -4,4 +4,15 @@
     <string name="wake_missing_library">Moteur du mot d\'activation non installé : écoute désactivée.</string>
     <string name="wake_missing_model">Aucun modèle du mot d\'activation sur cet appareil : écoute désactivée.</string>
     <string name="wake_invalid_model">Le modèle du mot d\'activation est invalide : écoute désactivée.</string>
+    <string name="surface_title">Mode d\'écoute</string>
+    <string name="surface_listening_background">Toujours à l\'écoute</string>
+    <string name="surface_listening_foreground">Seulement app ouverte</string>
+    <string name="surface_listening_ptt">Appuyer pour parler</string>
+    <string name="surface_listening_none">Écoute désactivée</string>
+    <string name="surface_platform_title">Type d\'appareil</string>
+    <string name="surface_platform_phone">Téléphone</string>
+    <string name="surface_platform_tablet">Tablette</string>
+    <string name="surface_platform_tv">TV</string>
+    <string name="surface_platform_wall">Panneau mural</string>
+    <string name="wake_surface_off">L\'écoute est désactivée sur cet appareil.</string>
 </resources>

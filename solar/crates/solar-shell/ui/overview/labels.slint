@@ -1,0 +1,18 @@
+export global Labels {
+    pure public function describe(key: string) -> string {
+        if key == "solar.level.read" { return @tr("" => "solar.level.read"); }
+        if key == "solar.level.write" { return @tr("" => "solar.level.write"); }
+        if key == "solar.level.admin" { return @tr("" => "solar.level.admin"); }
+        if key == "solar.role.none" { return @tr("" => "solar.role.none"); }
+        if key == "solar.role.standby" { return @tr("" => "solar.role.standby"); }
+        if key == "solar.role.primary" { return @tr("" => "solar.role.primary"); }
+        if key == "solar.device.pending" { return @tr("" => "solar.device.pending"); }
+        if key == "solar.device.trusted" { return @tr("" => "solar.device.trusted"); }
+        if key == "solar.device.revoked" { return @tr("" => "solar.device.revoked"); }
+        if key == "solar.memory.session" { return @tr("" => "solar.memory.session"); }
+        if key == "solar.memory.project" { return @tr("" => "solar.memory.project"); }
+        if key == "solar.memory.user" { return @tr("" => "solar.memory.user"); }
+        if key == "solar.memory.organization" { return @tr("" => "solar.memory.organization"); }
+        return @tr("" => "solar.error.generic");
+    }
+}

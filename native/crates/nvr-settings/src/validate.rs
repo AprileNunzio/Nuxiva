@@ -26,7 +26,31 @@ fn chat_ok(chat: &str) -> bool {
     (1..=20).contains(&digits.len()) && digits.bytes().all(|b| b.is_ascii_digit())
 }
 
+fn host_ok(host: &str) -> bool {
+    (1..=253).contains(&host.len())
+        && host
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'.' || b == b'-')
+        && !host.starts_with(['.', '-'])
+}
+
+fn plain_ok(value: &str) -> bool {
+    value.len() <= 128 && !value.chars().any(char::is_control)
+}
+
 impl NvrSettings {
+    fn broker_ok(&self) -> bool {
+        let b = &self.broker;
+        if b.host.is_empty() {
+            return !self.integration.mqtt && b.user.is_empty() && b.pass.is_empty() && b.port == 0;
+        }
+        host_ok(&b.host)
+            && b.port != 0
+            && plain_ok(&b.user)
+            && plain_ok(&b.pass)
+            && (b.pass.is_empty() || !b.user.is_empty())
+    }
+
     fn telegram_ok(&self) -> bool {
         let t = &self.telegram;
         let empty = t.token.is_empty() && t.chat.is_empty();
@@ -53,6 +77,7 @@ impl NvrSettings {
             && retention_ok
             && locks_ok
             && self.telegram_ok()
+            && self.broker_ok()
         {
             Ok(())
         } else {

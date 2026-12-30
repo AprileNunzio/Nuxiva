@@ -167,6 +167,7 @@
     }
     let impl;
     try { impl = await load(inst); } catch (err) { console.warn(err); return null; }
+    card = cards.get(inst.key);
     if (!card || card.rev !== inst.rev) {
       if (card) remove(inst.key, true);
       const el = document.createElement("section");
@@ -307,7 +308,6 @@
     hooks.onStage(null);
     return true;
   }
-
   function clipAbove(z, rects, gap) {
     let bottom = z.y + z.h;
     for (const r of rects) {
@@ -414,6 +414,7 @@
     const stage = zone ? { ...zone, cx: zone.x + zone.w / 2, cy: zone.y + zone.h / 2 } : null;
     const sig = JSON.stringify(stage); if (sig !== lastZone) { lastZone = sig; hooks.onStage(stage); }
     if (window.NuxivaDeskDensity) { window.NuxivaDeskDensity.apply(current, W); if (current.some((c) => c.dirty)) scheduleLayout(); }
+    if (window.NuxivaDeskGuard) window.NuxivaDeskGuard.after(current, scheduleLayout);
   }
   function resized(entries) {
     let changed = false;
@@ -459,7 +460,6 @@
     if (window.NuxivaShutter && typeof window.NuxivaShutter.syncCards === "function") window.NuxivaShutter.syncCards();
     scheduleLayout();
   }
-
   function hello() {
     fetch("/api/desk/hello", { method: "POST", headers: { "Content-Type": "application/json", "X-Nuxiva-Client": hooks.clientId || "" },
       body: JSON.stringify({ screen: hooks.screen, x: hooks.x || 0, w: window.innerWidth, h: window.innerHeight,

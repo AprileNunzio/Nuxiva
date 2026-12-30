@@ -4,4 +4,15 @@
     <string name="wake_missing_library">Motor de la palabra de activación no instalado: escucha desactivada.</string>
     <string name="wake_missing_model">No hay modelo de la palabra de activación en este dispositivo: escucha desactivada.</string>
     <string name="wake_invalid_model">El modelo de la palabra de activación no es válido: escucha desactivada.</string>
+    <string name="surface_title">Modo de escucha</string>
+    <string name="surface_listening_background">Siempre escuchando</string>
+    <string name="surface_listening_foreground">Solo con la app abierta</string>
+    <string name="surface_listening_ptt">Pulsar para hablar</string>
+    <string name="surface_listening_none">Escucha apagada</string>
+    <string name="surface_platform_title">Tipo de dispositivo</string>
+    <string name="surface_platform_phone">Teléfono</string>
+    <string name="surface_platform_tablet">Tableta</string>
+    <string name="surface_platform_tv">TV</string>
+    <string name="surface_platform_wall">Panel de pared</string>
+    <string name="wake_surface_off">La escucha está desactivada en este dispositivo.</string>
 </resources>

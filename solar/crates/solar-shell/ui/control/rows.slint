@@ -1,0 +1,26 @@
+export struct ConsentRow {
+    id: string,
+    capability: string,
+    risk: string,
+    delay-ms: int,
+    can-session: bool,
+    can-project: bool,
+}
+
+export struct JobRow {
+    id: string,
+    title: string,
+    state: string,
+    class: string,
+    detail: string,
+    can-cancel: bool,
+    can-resume: bool,
+    needs-confirmation: bool,
+}
+
+export struct AuditRow {
+    seq: string,
+    actor: string,
+    capability: string,
+    outcome: string,
+}

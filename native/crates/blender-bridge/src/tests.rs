@@ -241,3 +241,13 @@ fn renders_video_with_real_blender_when_available() {
     assert_eq!(bytes.get(4..8), Some(&b"ftyp"[..]));
     std::fs::remove_dir_all(dir).expect("cleanup");
 }
+
+#[test]
+fn execute_reports_missing_blender_as_typed_error() {
+    let scene = parse(&sample()).expect("scene");
+    let plan = RenderPlan::new(&scene, Budget::default()).expect("plan");
+    let work = std::env::temp_dir().join(format!("nuxiva-blender-exec-{}", std::process::id()));
+    let result = crate::execute("no-such-blender-binary", &work, &plan);
+    assert_eq!(result, Err(BridgeError::Invalid("run")));
+    assert!(work.join("scene.json").exists());
+}

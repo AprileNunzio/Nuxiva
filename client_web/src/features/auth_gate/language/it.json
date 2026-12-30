@@ -16,6 +16,10 @@
     "error_invalid_credentials": "Credenziali non valide o utente non autorizzato.",
     "error_rate_limited": "Troppi tentativi: riprova tra qualche minuto.",
     "error_rejected": "Richiesta rifiutata dal server.",
-    "error_unreachable": "Server non raggiungibile."
+    "error_unreachable": "Server non raggiungibile.",
+    "passkey_submit": "Accedi con passkey",
+    "hint_passkey": "Usa la passkey registrata sul tuo account Nuxiva.",
+    "error_passkey_unsupported": "Questo browser non supporta le passkey su questa connessione.",
+    "error_passkey_cancelled": "Accesso annullato o passkey non disponibile."
   }
 }

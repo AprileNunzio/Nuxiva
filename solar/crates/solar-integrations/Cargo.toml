@@ -14,7 +14,13 @@ path = "src/lib.rs"
 workspace = true
 
 [dependencies]
+aes = "0.8"
+ccm = "0.5"
+hkdf = "0.12"
+md-5 = "0.10"
 nuxiva-solar-domain = { path = "../solar-domain" }
 nuxiva-solar-node = { path = "../solar-node" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+sha2 = "0.10"
+zeroize = "1"

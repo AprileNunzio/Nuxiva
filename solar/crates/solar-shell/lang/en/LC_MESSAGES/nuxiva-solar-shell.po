@@ -53,3 +53,198 @@ msgstr "Project not found."
 
 msgid "solar.error.generic"
 msgstr "Something went wrong. Try again."
+
+msgid "solar.nav.chat"
+msgstr "Chat"
+
+msgid "solar.nav.overview"
+msgstr "Overview"
+
+msgid "solar.overview.stage"
+msgstr "Animated map of nodes and memory"
+
+msgid "solar.overview.empty"
+msgstr "Nothing here yet"
+
+msgid "solar.overview.memory"
+msgstr "Memory"
+
+msgid "solar.overview.total"
+msgstr "Total entries"
+
+msgid "solar.overview.hub"
+msgstr "Connections"
+
+msgid "solar.overview.audit"
+msgstr "Audit entries"
+
+msgid "solar.overview.audit_broken"
+msgstr "The audit log appears tampered with"
+
+msgid "solar.overview.fleet"
+msgstr "Fleet"
+
+msgid "solar.overview.devices"
+msgstr "Devices"
+
+msgid "solar.overview.standby"
+msgstr "Standby coordinator"
+
+msgid "solar.overview.role"
+msgstr "Role"
+
+msgid "solar.overview.epoch"
+msgstr "Epoch"
+
+msgid "solar.overview.proposal"
+msgstr "The primary is silent: a person must approve the takeover"
+
+msgid "solar.level.read"
+msgstr "Read"
+
+msgid "solar.level.write"
+msgstr "Write"
+
+msgid "solar.level.admin"
+msgstr "Administer"
+
+msgid "solar.role.none"
+msgstr "Not configured"
+
+msgid "solar.role.standby"
+msgstr "Standing by"
+
+msgid "solar.role.primary"
+msgstr "Primary"
+
+msgid "solar.device.pending"
+msgstr "Awaiting approval"
+
+msgid "solar.device.trusted"
+msgstr "Trusted"
+
+msgid "solar.device.revoked"
+msgstr "Revoked"
+
+msgid "solar.memory.session"
+msgstr "Session"
+
+msgid "solar.memory.project"
+msgstr "Project"
+
+msgid "solar.memory.user"
+msgstr "User"
+
+msgid "solar.memory.organization"
+msgstr "Organization"
+
+msgid "solar.nav.control"
+msgstr "Control"
+
+msgid "solar.control.consents"
+msgstr "Consents"
+
+msgid "solar.control.jobs"
+msgstr "Jobs"
+
+msgid "solar.control.audit"
+msgstr "Audit"
+
+msgid "solar.risk.contained"
+msgstr "Contained risk"
+
+msgid "solar.risk.personal"
+msgstr "Personal risk"
+
+msgid "solar.risk.files"
+msgstr "File risk"
+
+msgid "solar.risk.critical"
+msgstr "Critical risk"
+
+msgid "solar.job.queued"
+msgstr "Queued"
+
+msgid "solar.job.waiting_consent"
+msgstr "Waiting for consent"
+
+msgid "solar.job.running"
+msgstr "Running"
+
+msgid "solar.job.paused"
+msgstr "Paused"
+
+msgid "solar.job.succeeded"
+msgstr "Succeeded"
+
+msgid "solar.job.failed"
+msgstr "Failed"
+
+msgid "solar.job.cancelled"
+msgstr "Cancelled"
+
+msgid "solar.job.expired"
+msgstr "Expired"
+
+msgid "solar.job.class_interactive"
+msgstr "Interactive"
+
+msgid "solar.job.class_normal"
+msgstr "Normal"
+
+msgid "solar.job.class_night"
+msgstr "Overnight"
+
+msgid "solar.job.confirm_hint"
+msgstr "This job had side effects and stopped at restart: confirm to resume it."
+
+msgid "solar.job.resume_confirmed"
+msgstr "Confirm and resume"
+
+msgid "solar.job.resume"
+msgstr "Resume"
+
+msgid "solar.job.cancel"
+msgstr "Cancel"
+
+msgid "solar.job.none"
+msgstr "No background jobs"
+
+msgid "solar.audit.allowed"
+msgstr "Allowed"
+
+msgid "solar.audit.denied"
+msgstr "Denied"
+
+msgid "solar.audit.asked"
+msgstr "Asked"
+
+msgid "solar.audit.executed"
+msgstr "Executed"
+
+msgid "solar.audit.failed"
+msgstr "Failed"
+
+msgid "solar.audit.intact"
+msgstr "Audit chain verified, entries:"
+
+msgid "solar.audit.broken"
+msgstr "The audit log has been tampered with"
+
+msgid "solar.consent.wait"
+msgstr "Wait before confirming"
+
+msgid "solar.consent.deny"
+msgstr "Deny"
+
+msgid "solar.consent.once"
+msgstr "Only once"
+
+msgid "solar.consent.session"
+msgstr "For the session"
+
+msgid "solar.consent.project"
+msgstr "For the project"
+
+msgid "solar.consent.none"
+msgstr "No pending requests"

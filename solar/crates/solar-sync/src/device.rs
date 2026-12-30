@@ -73,6 +73,10 @@ impl DeviceRegistry {
             .ok_or_else(|| SolarError::not_found("solar.error.sync.device_unknown"))
     }
 
+    pub fn devices(&self) -> impl Iterator<Item = (&DeviceId, DeviceState)> {
+        self.devices.iter().map(|(id, state)| (id, *state))
+    }
+
     #[must_use]
     pub fn is_trusted(&self, id: &DeviceId) -> bool {
         self.devices.get(id) == Some(&DeviceState::Trusted)

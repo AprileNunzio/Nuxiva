@@ -97,6 +97,7 @@ fun HomeScreen(model: AppViewModel, onPair: () -> Unit) {
             item("cpu") { Stat(stringResource(R.string.field_cpu), stringResource(R.string.value_cores, current.cores)) }
             item("gpu") { Stat(stringResource(R.string.field_gpu), current.gpu.ifEmpty { "-" }) }
         }
+        fullSpan("surface") { SurfaceCard() }
         fullSpan("sharing") {
             InfoCard(stringResource(R.string.share_title)) {
                 Text(sharing, style = MaterialTheme.typography.titleSmall, color = tokens.accent)

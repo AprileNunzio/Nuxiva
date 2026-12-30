@@ -40,8 +40,12 @@ nuxiva-solar-system = { path = "../solar-system" }
 nuxiva-solar-vault = { path = "../solar-vault" }
 nuxiva-solar-projects = { path = "../solar-projects" }
 nuxiva-solar-guard = { path = "../solar-guard" }
+nuxiva-solar-jobs = { path = "../solar-jobs" }
+nuxiva-solar-agents = { path = "../solar-agents" }
+nuxiva-solar-ollama = { path = "../solar-ollama" }
 nuxiva-solar-api = { path = "../solar-api" }
 nuxiva-solar-design = { path = "../solar-design" }
+nuxiva-solar-overview = { path = "../solar-overview" }
 serde_json = "1"
 slint = { version = "1", default-features = false, features = ["std", "compat-1-2", "renderer-software", "backend-winit"] }
 

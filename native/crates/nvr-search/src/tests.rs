@@ -70,3 +70,13 @@ fn semantic_ranks_similar_first() {
     assert_eq!(r.len(), 1);
     assert_eq!(cosine_permille(&[1, 2], &[1]), 0);
 }
+
+#[test]
+fn embedding_ranks_similar_text_above_unrelated() {
+    let a = embed("persona al cancello");
+    let b = embed("persona al cancello principale");
+    let c = embed("zzzz qqqq xxxx");
+    assert_eq!(a.len(), DIM);
+    assert!(cosine_permille(&a, &b) > cosine_permille(&a, &c));
+    assert_eq!(embed(""), vec![0; DIM]);
+}

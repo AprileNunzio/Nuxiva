@@ -1,0 +1,31 @@
+[package]
+name = "nuxiva-solar-overview"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "solar_overview"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ed25519-dalek = { version = "2", default-features = false, features = ["std"] }
+nuxiva-solar-domain = { path = "../solar-domain" }
+nuxiva-solar-vault = { path = "../solar-vault" }
+nuxiva-solar-memory = { path = "../solar-memory" }
+nuxiva-solar-hub = { path = "../solar-hub" }
+nuxiva-solar-fleet = { path = "../solar-fleet" }
+nuxiva-solar-sync = { path = "../solar-sync" }
+nuxiva-solar-standby = { path = "../solar-standby" }
+
+[dev-dependencies]
+nuxiva-solar-domain = { path = "../solar-domain", features = ["testing"] }
+nuxiva-solar-vault = { path = "../solar-vault" }
+ed25519-dalek = { version = "2", default-features = false, features = ["std"] }

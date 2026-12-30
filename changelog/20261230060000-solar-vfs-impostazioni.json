@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "title": {
+    "it": "La pagina 8080 diventa un computer nel browser: prime basi",
+    "en": "The 8080 page becomes a computer in the browser: first foundations",
+    "fr": "La page 8080 devient un ordinateur dans le navigateur : premières bases",
+    "es": "La página 8080 se convierte en un ordenador en el navegador: primeras bases"
+  },
+  "features": [
+    {
+      "it": "Accesso con passkey alla scrivania Nuxiva sulla porta 8080 solo in HTTPS, con profilo, impostazioni e permessi sui file gestiti dal server. Moduli per file, quote, cestino, servizi e profilo.",
+      "en": "Passkey sign-in to the Nuxiva desktop on port 8080, HTTPS only, with profile, settings and file permissions managed by the server. Modules for files, quotas, trash, services and profile.",
+      "fr": "Connexion par clé d'accès au bureau Nuxiva sur le port 8080, en HTTPS uniquement, avec profil, réglages et droits des fichiers gérés par le serveur. Modules pour fichiers, quotas, corbeille, services et profil.",
+      "es": "Inicio de sesión con passkey en el escritorio Nuxiva del puerto 8080, solo HTTPS, con perfil, ajustes y permisos de archivos gestionados por el servidor. Módulos de archivos, cuotas, papelera, servicios y perfil."
+    }
+  ]
+}

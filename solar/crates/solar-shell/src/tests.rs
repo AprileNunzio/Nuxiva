@@ -9,11 +9,27 @@ use crate::*;
 
 const TR_OPEN: &str = "@tr(\"\" => \"";
 
+fn ui_files() -> Vec<PathBuf> {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("ui");
+    let mut found = Vec::new();
+    let mut pending = vec![root];
+    while let Some(dir) = pending.pop() {
+        for entry in std::fs::read_dir(dir).expect("ui dir") {
+            let path = entry.expect("entry").path();
+            if path.is_dir() {
+                pending.push(path);
+            } else {
+                found.push(path);
+            }
+        }
+    }
+    found
+}
+
 fn ui_keys() -> BTreeSet<String> {
-    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("ui");
     let mut keys = BTreeSet::new();
-    for entry in std::fs::read_dir(dir).expect("ui dir") {
-        let text = std::fs::read_to_string(entry.expect("entry").path()).expect("read");
+    for path in ui_files() {
+        let text = std::fs::read_to_string(path).expect("read");
         let mut rest = text.as_str();
         while let Some(at) = rest.find(TR_OPEN) {
             let tail = &rest[at + TR_OPEN.len()..];
@@ -61,9 +77,8 @@ fn every_ui_key_is_translated_in_every_locale() {
 
 #[test]
 fn ui_has_no_hardcoded_visible_text() {
-    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("ui");
-    for entry in std::fs::read_dir(dir).expect("ui dir") {
-        let text = std::fs::read_to_string(entry.expect("entry").path()).expect("read");
+    for path in ui_files() {
+        let text = std::fs::read_to_string(path).expect("read");
         for line in text.lines().filter(|l| l.trim_start().starts_with("text:")) {
             assert!(
                 !line.contains(": \"") || line.contains("@tr(") || line.contains("\"\""),

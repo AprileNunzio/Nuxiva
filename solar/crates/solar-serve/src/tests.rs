@@ -21,6 +21,7 @@ fn config(dir: PathBuf) -> Config {
         state_dir: dir,
         tls_names: vec!["localhost".to_owned()],
         fresh_ms: 300_000,
+        os_dir: None,
     }
 }
 
@@ -87,4 +88,58 @@ fn rotation_swaps_the_certificate_and_tracks_expiry() {
     let expired = tls::CertStore::open(&dir, &names, now + 200 * 86_400_000).expect("expired");
     assert_ne!(expired.leaf_der(), store.leaf_der());
     assert!(std::fs::remove_dir_all(dir).is_ok());
+}
+
+#[test]
+fn os_mode_serves_the_shell_and_guards_v1() {
+    use solar_console::Handler;
+    let dir = scratch("osmode");
+    let web = dir.join("web");
+    std::fs::create_dir_all(web.join("assets")).expect("dirs");
+    std::fs::write(web.join("index.html"), b"<html>shell</html>").expect("index");
+    std::fs::write(web.join("assets/a-1.js"), b"1").expect("asset");
+    let mut config = config(dir.clone());
+    config.os_dir = Some(web);
+    let built = build(&config).expect("build");
+    let mut console = built.shared.0.lock().expect("lock");
+    let shell = String::from_utf8(console.handle("p", 1, b"GET / HTTP/1.1\r\nHost: x\r\n\r\n"))
+        .expect("utf8");
+    assert!(shell.contains("shell"));
+    assert!(shell.contains("Strict-Transport-Security"));
+    let asset = String::from_utf8(console.handle(
+        "p",
+        2,
+        b"GET /assets/a-1.js HTTP/1.1\r\nHost: x\r\n\r\n",
+    ))
+    .expect("utf8");
+    assert!(asset.contains("immutable"));
+    let widgets =
+        String::from_utf8(console.handle("p", 3, b"GET /widgets HTTP/1.1\r\nHost: x\r\n\r\n"))
+            .expect("utf8");
+    assert!(widgets.contains("text/html"));
+    assert!(!widgets.contains("shell"));
+    let api = String::from_utf8(console.handle(
+        "p",
+        4,
+        b"GET /api/v1/session HTTP/1.1\r\nHost: x\r\n\r\n",
+    ))
+    .expect("utf8");
+    assert!(api.starts_with("HTTP/1.1 401"));
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+#[test]
+fn v1_is_absent_without_os_mode() {
+    use solar_console::Handler;
+    let dir = scratch("noos");
+    let built = build(&config(dir.clone())).expect("build");
+    let mut console = built.shared.0.lock().expect("lock");
+    let reply = String::from_utf8(console.handle(
+        "p",
+        1,
+        b"GET /api/v1/session HTTP/1.1\r\nHost: x\r\n\r\n",
+    ))
+    .expect("utf8");
+    assert!(!reply.contains("200 OK"));
+    let _ = std::fs::remove_dir_all(dir);
 }

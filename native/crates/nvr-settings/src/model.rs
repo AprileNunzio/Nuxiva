@@ -35,6 +35,15 @@ pub struct Telegram {
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
+pub struct Broker {
+    pub host: String,
+    pub port: u16,
+    pub user: String,
+    pub pass: String,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Locks {
     pub keys: BTreeSet<String>,
 }
@@ -51,6 +60,8 @@ pub struct NvrSettings {
     pub integration: Integration,
     #[serde(default)]
     pub telegram: Telegram,
+    #[serde(default)]
+    pub broker: Broker,
     pub locks: Locks,
 }
 
@@ -77,6 +88,7 @@ impl NvrSettings {
                 mqtt: false,
             },
             telegram: Telegram::default(),
+            broker: Broker::default(),
             locks: Locks::default(),
         }
     }

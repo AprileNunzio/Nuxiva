@@ -9,9 +9,11 @@ use std::sync::Arc;
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 use solar_design::{MotionPreference, Theme, ThemeKind};
 use solar_domain::SolarResult;
+use solar_overview::Workspace;
 use solar_shell::{
     AppWindow, ChatLine, Controller, ErrorText, KeyStore, MessageRow, ProjectLine, ProjectRow,
-    apply_theme, data_dir, open_controller, pick_locale,
+    apply_theme, data_dir, model_from_env, open_controller, open_workspace, pick_locale,
+    show_overview, wire_control,
 };
 use solar_system::{OsEntropy, SystemClock};
 
@@ -40,6 +42,8 @@ fn protector() -> Arc<dyn solar_shell::KeyProtector> {
 
 struct State {
     controller: Controller,
+    workspace: Workspace,
+    motion: bool,
     projects: Vec<ProjectLine>,
     selected: Option<usize>,
 }
@@ -109,6 +113,13 @@ fn refresh(window: &AppWindow, state: &mut State) -> SolarResult<()> {
 }
 
 fn wire(window: &AppWindow, state: &Rc<RefCell<State>>) {
+    let shared = Rc::clone(state);
+    let weak = window.as_weak();
+    window.on_open_overview(move || {
+        let Some(window) = weak.upgrade() else { return };
+        let state = shared.borrow();
+        show_overview(&window, &state.workspace.overview(), state.motion);
+    });
     let weak = window.as_weak();
     let shared = Rc::clone(state);
     window.on_select_project(move |index| {
@@ -148,6 +159,7 @@ fn wire(window: &AppWindow, state: &Rc<RefCell<State>>) {
         let result = state
             .controller
             .send(&project, text.as_str())
+            .and_then(|_| state.controller.reply(&project))
             .and_then(|_| refresh(&window, &mut state));
         report(&window, &result);
     });
@@ -156,22 +168,34 @@ fn wire(window: &AppWindow, state: &Rc<RefCell<State>>) {
 fn run() -> Result<(), Box<dyn std::error::Error>> {
     let root = data_dir().map_err(|e| e.key())?;
     let keys = KeyStore::new(root.join("vault.key"), protector(), Arc::new(OsEntropy));
-    let controller = open_controller(&root, &keys, Arc::new(SystemClock), Arc::new(OsEntropy))
+    let mut controller = open_controller(&root, &keys, Arc::new(SystemClock), Arc::new(OsEntropy))
         .map_err(|e| e.key())?;
+    if let Some(model) = model_from_env() {
+        controller = controller.with_model(model);
+    }
+    let workspace = open_workspace(
+        &root,
+        &keys,
+        Arc::new(OsEntropy),
+        solar_domain::Clock::now_ms(&SystemClock),
+    )
+    .map_err(|e| e.key())?;
     let window = AppWindow::new()?;
-    apply_theme(
-        &window,
-        &Theme::new(ThemeKind::Dark, MotionPreference::Full),
-    );
+    let theme = Theme::new(ThemeKind::Dark, MotionPreference::Full);
+    let motion = theme.motion.parallax;
+    apply_theme(&window, &theme);
     slint::select_bundled_translation(pick_locale(&system_locale()))?;
     let state = Rc::new(RefCell::new(State {
         controller,
+        workspace,
+        motion,
         projects: Vec::new(),
         selected: None,
     }));
     let initial = refresh(&window, &mut state.borrow_mut());
     report(&window, &initial);
     wire(&window, &state);
+    let _control_timer = wire_control(&window, &state, |s: &mut State| &mut s.controller);
     window.run()?;
     Ok(())
 }

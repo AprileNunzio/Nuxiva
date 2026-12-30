@@ -1,0 +1,80 @@
+import { Tokens } from "../tokens.slint";
+import { Card, Line } from "card.slint";
+import { Labels } from "labels.slint";
+import { MemoryCell, HubCell, FleetCell, DeviceCell, StandbyCell } from "rows.slint";
+
+export component Cards inherits VerticalLayout {
+    in property <[MemoryCell]> memory;
+    in property <string> memory-total;
+    in property <[HubCell]> hub;
+    in property <bool> audit-intact;
+    in property <string> audit-entries;
+    in property <[FleetCell]> fleet;
+    in property <[DeviceCell]> devices;
+    in property <StandbyCell> standby;
+    padding: 12px;
+    spacing: 10px;
+    Card {
+        title: @tr("" => "solar.overview.memory");
+        Line {
+            name: @tr("" => "solar.overview.total");
+            value: root.memory-total;
+            tone: Tokens.accent;
+        }
+        for cell in root.memory: Line {
+            name: Labels.describe(cell.label-key);
+            value: cell.count;
+        }
+    }
+    Card {
+        title: @tr("" => "solar.overview.hub");
+        empty: root.hub.length == 0;
+        for row in root.hub: Line {
+            name: row.service + " / " + row.account;
+            value: Labels.describe(row.level-key);
+        }
+        Line {
+            name: @tr("" => "solar.overview.audit");
+            value: root.audit-entries;
+            tone: root.audit-intact ? Tokens.accent : Tokens.danger;
+        }
+        if !root.audit-intact: Text {
+            text: @tr("" => "solar.overview.audit_broken");
+            color: Tokens.danger;
+            wrap: word-wrap;
+        }
+    }
+    Card {
+        title: @tr("" => "solar.overview.fleet");
+        empty: root.fleet.length == 0;
+        for row in root.fleet: Line {
+            name: row.device;
+            value: row.load + "%";
+            tone: row.online ? Tokens.accent : Tokens.muted;
+        }
+    }
+    Card {
+        title: @tr("" => "solar.overview.devices");
+        empty: root.devices.length == 0;
+        for row in root.devices: Line {
+            name: row.device;
+            value: Labels.describe(row.state-key);
+        }
+    }
+    Card {
+        title: @tr("" => "solar.overview.standby");
+        Line {
+            name: @tr("" => "solar.overview.role");
+            value: Labels.describe(root.standby.role-key);
+        }
+        Line {
+            name: @tr("" => "solar.overview.epoch");
+            value: root.standby.epoch;
+        }
+        if root.standby.proposal: Text {
+            text: @tr("" => "solar.overview.proposal");
+            color: Tokens.warning;
+            wrap: word-wrap;
+        }
+    }
+}

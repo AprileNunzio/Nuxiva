@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "title": {
+    "it": "Nodi, firmware, superfici, ponti CAD, NVR e widget senza sovrapposizioni",
+    "en": "Nodes, firmware, surfaces, CAD bridges, NVR and overlap-free widgets",
+    "fr": "Nœuds, firmware, surfaces, ponts CAO, NVR et widgets sans chevauchement",
+    "es": "Nodos, firmware, superficies, puentes CAD, NVR y widgets sin superposición"
+  },
+  "features": [
+    {
+      "it": "Piano firmware ESP32 con budget e OTA con rollback, servizio Raspberry indurito, ascolto e overlay di telefono e TV decisi dai permessi, ponti AutoCAD e Blender con esecuzione a tempo limitato.",
+      "en": "ESP32 firmware plan with budgets and OTA rollback, hardened Raspberry service, phone and TV listening and overlay decided by permissions, AutoCAD and Blender bridges with time-limited execution.",
+      "fr": "Plan firmware ESP32 avec budgets et OTA avec retour arrière, service Raspberry durci, écoute et overlay du téléphone et de la TV selon les permissions, ponts AutoCAD et Blender à durée limitée.",
+      "es": "Plan de firmware ESP32 con presupuestos y OTA con reversión, servicio Raspberry reforzado, escucha y overlay de móvil y TV según permisos, puentes AutoCAD y Blender con ejecución limitada."
+    },
+    {
+      "it": "Solar nativa: panoramica a orbita, controllo, integrazioni di rete (RTSP, CoAP, SSDP), lavori, revoca dei profili e standby primario/riserva; NVR con esportazione verificabile, notifiche MQTT e ricerca.",
+      "en": "Native Solar: orbit overview, control, network integrations (RTSP, CoAP, SSDP), jobs, profile revocation and primary/standby; NVR with verifiable export, MQTT notifications and search.",
+      "fr": "Solar natif : vue en orbite, contrôle, intégrations réseau (RTSP, CoAP, SSDP), tâches, révocation des profils et veille primaire/secours ; NVR avec export vérifiable, notifications MQTT et recherche.",
+      "es": "Solar nativa: vista en órbita, control, integraciones de red (RTSP, CoAP, SSDP), trabajos, revocación de perfiles y reserva primaria/secundaria; NVR con exportación verificable, notificaciones MQTT y búsqueda."
+    }
+  ],
+  "fixes": [
+    {
+      "it": "Sulla pagina del display un widget lento a caricarsi poteva comparire due volte e sovrapporsi: ora i duplicati sono evitati e rimossi, le collisioni rimisurate e il meno prioritario si nasconde.",
+      "en": "On the display page a slow-loading widget could appear twice and overlap: duplicates are now prevented and removed, collisions re-measured and the lowest priority one hidden.",
+      "fr": "Sur la page d'affichage, un widget lent à charger pouvait apparaître deux fois et se superposer : les doublons sont évités et supprimés, les collisions remesurées et le moins prioritaire masqué.",
+      "es": "En la página de pantalla un widget lento en cargar podía aparecer dos veces y superponerse: ahora se evitan y eliminan los duplicados, se vuelven a medir las colisiones y se oculta el de menor prioridad."
+    }
+  ]
+}
