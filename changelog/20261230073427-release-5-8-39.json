@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "title": {
+    "it": "Rilascio 5.8.39",
+    "en": "Release 5.8.39",
+    "fr": "Version 5.8.39",
+    "es": "Versión 5.8.39"
+  },
+  "fixes": [
+    {
+      "it": "Versione 5.8.39 allineata su server, app Android e installer Windows.",
+      "en": "Version 5.8.39 aligned across server, Android app and Windows installer.",
+      "fr": "Version 5.8.39 alignée sur le serveur, l'application Android et l'installateur Windows.",
+      "es": "Versión 5.8.39 alineada en servidor, aplicación Android e instalador de Windows."
+    }
+  ]
+}

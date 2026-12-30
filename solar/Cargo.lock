@@ -3181,7 +3181,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-app-bridge"
-version = "5.8.38"
+version = "5.8.39"
 dependencies = [
  "nuxiva-blender-bridge",
  "serde",
@@ -3190,7 +3190,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-blender-bridge"
-version = "5.8.38"
+version = "5.8.39"
 dependencies = [
  "nuxiva-bridge-exec",
  "serde",
@@ -3199,7 +3199,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-bridge-exec"
-version = "5.8.38"
+version = "5.8.39"
 
 [[package]]
 name = "nuxiva-solar-accounts"
