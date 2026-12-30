@@ -1993,7 +1993,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-bridge-exec"
-version = "5.8.37"
+version = "5.8.38"
 
 [[package]]
 name = "nuxiva-bus-core"
@@ -2001,7 +2001,7 @@ version = "5.8.38"
 
 [[package]]
 name = "nuxiva-cad-bridge"
-version = "5.8.37"
+version = "5.8.38"
 dependencies = [
  "nuxiva-bridge-exec",
  "serde",
@@ -2293,7 +2293,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-device-surface"
-version = "5.8.37"
+version = "5.8.38"
 dependencies = [
  "serde",
  "serde_json",
@@ -2457,7 +2457,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-firmware-core"
-version = "5.8.37"
+version = "5.8.38"
 dependencies = [
  "serde",
 ]
@@ -2954,7 +2954,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-node-linux"
-version = "5.8.37"
+version = "5.8.38"
 dependencies = [
  "serde",
 ]
@@ -3533,7 +3533,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-surface-jni"
-version = "5.8.37"
+version = "5.8.38"
 dependencies = [
  "jni",
  "nuxiva-device-surface",

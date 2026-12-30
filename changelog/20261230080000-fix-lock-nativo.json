@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "title": {
+    "it": "Correzione del blocco delle dipendenze native",
+    "en": "Native dependency lock fix",
+    "fr": "Correction du verrou des dépendances natives",
+    "es": "Corrección del bloqueo de dependencias nativas"
+  },
+  "fixes": [
+    {
+      "it": "Allineato il file di blocco delle dipendenze native alla versione 5.8.38, così la verifica con blocco passa.",
+      "en": "Aligned the native dependency lock file to version 5.8.38 so the locked check passes.",
+      "fr": "Fichier de verrou des dépendances natives aligné sur la version 5.8.38 pour que la vérification verrouillée passe.",
+      "es": "Archivo de bloqueo de dependencias nativas alineado con la versión 5.8.38 para que la verificación bloqueada pase."
+    }
+  ]
+}
