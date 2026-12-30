@@ -3140,7 +3140,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-app-bridge"
-version = "5.8.37"
+version = "5.8.38"
 dependencies = [
  "nuxiva-blender-bridge",
  "serde",
@@ -3149,7 +3149,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-blender-bridge"
-version = "5.8.37"
+version = "5.8.38"
 dependencies = [
  "serde",
  "serde_json",
