@@ -3199,7 +3199,7 @@ dependencies = [
 
 [[package]]
 name = "nuxiva-bridge-exec"
-version = "5.8.37"
+version = "5.8.38"
 
 [[package]]
 name = "nuxiva-solar-accounts"

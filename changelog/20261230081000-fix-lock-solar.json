@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "title": {
+    "it": "Allineamento del blocco dipendenze di Solar",
+    "en": "Solar dependency lock alignment",
+    "fr": "Alignement du verrou des dépendances de Solar",
+    "es": "Alineación del bloqueo de dependencias de Solar"
+  },
+  "fixes": [
+    {
+      "it": "Allineato il file di blocco di Solar alla versione 5.8.38 per il ponte di esecuzione.",
+      "en": "Aligned the Solar lock file to version 5.8.38 for the execution bridge.",
+      "fr": "Fichier de verrou de Solar aligné sur la version 5.8.38 pour le pont d'exécution.",
+      "es": "Archivo de bloqueo de Solar alineado con la versión 5.8.38 para el puente de ejecución."
+    }
+  ]
+}
